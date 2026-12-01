@@ -1,0 +1,81 @@
+# Canonical lattice filtration equations
+
+A small classical research prototype that computes exact canonical filtrations of selected Euclidean lattices and expresses the resulting inclusion graphs with [python-category-equations](https://github.com/kummahiih/python-category-equations). Inspired by the canonical filtration used in Anthropic's November 2026 [lattice research](https://github.com/anthropics/formal-math/tree/main/lattices), not an implementation of its quantum algorithm or a cryptographic attack.
+
+## Install and run
+
+Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit.
+
+```sh
+python -m pip install .
+python -m lattice_filtration_equations
+python -m lattice_filtration_equations --gram '[[5,6],[6,8]]'
+python -m unittest discover -s tests -v
+```
+
+The first command-line example uses the Gram matrix diag(1,4,16), i.e. an orthogonal basis with lengths 1, 2 and 4. The predicted filtration is
+
+```text
+L0 = 0
+L1 = Z e1
+L2 = Z e1 + Z e2
+L3 = Z e1 + Z e2 + Z e3
+```
+
+Here the e_i are coefficient vectors in the supplied basis, rather than ambient Euclidean unit vectors. The successive quotient covolumes are 1, 2 and 4. Squared cumulative covolumes are 1, 1, 4 and 64.
+
+## Equations
+
+The library builds genuine terms using `from_operator`:
+
+```python
+from lattice_filtration_equations import canonical_filtration, filtration_equations
+
+stages = canonical_filtration([[1, 0, 0], [0, 4, 0], [0, 0, 16]])
+e = filtration_equations(stages)
+print(e.chain)
+print(e.adjacent)
+print(e.transitive)
+assert e.chain_edges == e.adjacent_edges
+```
+
+In the notation of the underlying library, these three terms are:
+
+```text
+chain      = C(L0) * C(L1) * C(L2) * C(L3)
+adjacent   = C(L0)*C(L1) + C(L1)*C(L2) + C(L2)*C(L3)
+transitive = C(L0)*C(L1,L2,L3) + C(L1)*C(L2,L3) + C(L2)*C(L3)
+```
+
+The transitive term is constructed in expanded pairwise form in the code. The grouped expression above describes the same edges. `+` is a union of connections; `*` creates directed connections. `evaluate()` calls the real connector callback to collect inclusion edges. The chain and adjacent representations should have the same edges, **not necessarily the same exposed sinks and sources**; they are not claimed to be equal as library objects. `transitive` explicitly constructs all strict inclusion edges; it does not pretend the library automatically computes graph closure. Node labels map to `Stage` objects containing the actual integer coefficient bases, squared covolumes and quotient ranks.
+
+## Mathematics and exactness
+
+For a Euclidean lattice L, define the slope of a nonzero lattice M as log(det(M))/rank(M), where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
+
+The prototype implements two exact cases:
+
+1. **Orthogonal basis, arbitrary rank.** Sort the squared lengths and group ties. For any rank-r sublattice with integer coefficient basis, Cauchy–Binet expresses its squared covolume as a sum of products of r squared axis lengths times squared integer minors. At least one minor is nonzero, so the covolume is no smaller than that of the r shortest axes. At a strict gap, their span is the unique minimizing rank-r subspace; equal-length axes form a single semistable block. This gives exactly the canonical filtration.
+2. **Arbitrary rank-two positive definite integer Gram matrix.** Gauss reduction finds a primitive shortest vector u with squared norm a. Let D be the Gram determinant. The line Zu is destabilizing exactly when a² < D. If it is, the projected quotient has squared covolume D/a, which is strictly greater than a. Otherwise the full lattice is semistable, including equality, and no intermediate step is added. In the destabilizing case the line is unique: two independent vectors with squared lengths a would generate a sublattice of squared covolume at most a² < D, impossible. The returned rank-two basis is unimodular in the original coordinates.
+
+All determinant and threshold computations use Python integers and fractions, not floating-point logarithms. A rank-r quotient's squared covolume is stored as a rational number; its slope is log(quotient_det_squared)/(2*r). The graph uses the actual filtration stages as nodes. The library is not itself a numerical lattice solver: the arithmetic algorithm determines which stages are canonical, then the graph equations encode them.
+
+Nonorthogonal lattices of rank three or greater are deliberately unsupported; diagonal Gram matrices are supported at any positive rank. This is not a general Harder–Narasimhan algorithm, a speedup claim, or a recreation of the paper's quantum sampler. The orthogonal method takes O(n²) input inspection and O(n log n) sorting; the graph closure uses O(k²) explicit edges for k stages. Graph term construction may cost more due to upstream implementation details.
+
+## Tests and verification
+
+- Exact arithmetic tests cover equal slopes, noncoordinate shortest vectors, stable lattices, invalid input and a brute-force rank-two cross-check.
+- Graph integration tests check the actual library's evaluated edges for a multi-step filtration and a semistable lattice.
+- The arithmetic suite was executed successfully when this project was assembled. The integration suite was not executable in that environment because the upstream package was not installed and network access was unavailable. GitHub Actions is configured to run both suites when published.
+
+## Research directions
+
+A natural next experiment is to add an exact low-rank general solver or bounded candidate enumeration (clearly labeled heuristic unless certified). Then compare the original equation term with simplified graph expressions using `EquationMap` and `simplify`. Graph compactness is a separate question from mathematical correctness or numerical running time.
+
+## References
+
+- [Anthropic, Galactic quasi-polynomial quantum algorithms for integral and module lattices (2026), formalization and paper collection](https://github.com/anthropics/formal-math/tree/main/lattices).
+- [Subspace Flatness Conjecture, canonical filtration discussion](https://epubs.siam.org/doi/full/10.1137/25M1795546).
+- [python-category-equations upstream documentation](https://github.com/kummahiih/python-category-equations/blob/master/README.md).
+
+No license has been selected for this new project; the upstream library retains its own MIT license.
