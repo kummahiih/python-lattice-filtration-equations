@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-lattice-filtration-equations"
+version = "0.1.0"
+description = "Exact small Euclidean lattice filtrations expressed as category equations"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["python-category-equations @ git+https://github.com/kummahiih/python-category-equations.git@8e5d64cd6f68738aed76812e82e0a05af973a558"]
+
+[project.scripts]
+lattice-filtration = "lattice_filtration_equations.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
