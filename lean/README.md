@@ -40,6 +40,12 @@ lake build
   composition. It does not formalize integral matrices, Euclidean
   quotient metrics or the Python transformation e-graph.
 
+- **ParametricFiltration.lean** proves the denominator-cleared mixed
+  threshold, equality wall, positivity and three-component coordinate
+  cancellation over integers. These are arithmetic identities, not a
+  formal proof of the Euclidean extension theorem or the symbolic
+  checker.
+
 ## Scope
 
 The predicate model generalizes finite sets, but does not formalize Python
