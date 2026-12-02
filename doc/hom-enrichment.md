@@ -69,6 +69,13 @@ arrow satisfying the requests. A negative observation is compatible
 iff it is absent from that closure (and not forced). This yields an
 explicit least completion with human-readable prerequisite paths.
 
+    >>> d.least_with([PASS])==top
+    True
+    >>> d.least_with([PASS],[("edge","x","x")]) is None
+    True
+    >>> d.ideal(d.least_with([("left","x")]))=={("left","x"),("edge","x","x")}
+    True
+
 ## 2. Composition distributes over nonempty joins
 
 In the balanced state product, each output bit is a disjunction of
@@ -191,6 +198,11 @@ from the surjectivity of the flag functor on each hom. This is a
 different, lossy construction; even passing boundary and edge
 information is collapsed, unlike the free completion.
 
+    >>> FlagArrow.quotient(join(a,b))==FlagArrow.quotient(a)
+    True
+    >>> FlagArrow.quotient(b)==FlagArrow.quotient(z)
+    True
+
 ## 5. Verification and limits
 
 Run python -m lattice_filtration_equations.hom_enrichment_examples.
@@ -205,4 +217,10 @@ size or measurements of runtime improvement. The general derivations
 above are mathematical proofs; Lean extends the graph-model typed
 laws, not the entire universal-property argument or Birkhoff theorem.
 No geometry, dependency changes or upstream changes are needed.
+An independent 4-bit Boolean state model executed during the session
+predicts 196 homs, 471 arrows, 1911 parallel ordered pairs, 191282
+binary distribution checks and 7808 meet failures (both sides
+combined). There were 2440 bottom-absorption failures on each side.
+These are model counts, not actual upstream or Lean CI results. The
+regression asserts the first five counts against the actual term table.
 CI status and actual counts must be recorded after the exact head runs.
