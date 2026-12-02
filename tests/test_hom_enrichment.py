@@ -3,7 +3,7 @@ from itertools import product
 
 from lattice_filtration_equations.categorical_foundations import Frame,State,finite_states
 from lattice_filtration_equations.categorical_completion import KaroubiObject,KaroubiArrow
-from lattice_filtration_equations.hom_enrichment import dependencies,join,meet,ZeroArrow,ReesArrow,PASS
+from lattice_filtration_equations.hom_enrichment import dependencies,join,meet,ZeroArrow,ReesArrow,FlagArrow,PASS
 from lattice_filtration_equations.hom_enrichment_examples import exhaustive,witnesses
 
 
@@ -11,9 +11,7 @@ class HomEnrichmentTests(unittest.TestCase):
     def test_singleton_actual_table(self):
         h,m,p,j,fail = exhaustive()
         self.assertEqual((h,m),(196,471))
-        self.assertGreater(p,0)
-        self.assertGreater(j,0)
-        self.assertGreater(fail,0)
+        self.assertEqual((p,j,fail),(1911,191282,7808))
 
     def test_actual_witnesses_and_quotients(self):
         a,b,z,c = witnesses()
@@ -79,6 +77,30 @@ class HomEnrichmentTests(unittest.TestCase):
                 self.assertEqual(ReesArrow.quotient(x.ordinary.then(y.ordinary)),
                                  ReesArrow.quotient(x.ordinary).then(ReesArrow.quotient(y.ordinary)))
         self.assertEqual(ReesArrow.identity(n),ReesArrow(n,n))
+
+    def test_least_completion_and_flag_quotient(self):
+        a,b,z,c = witnesses()
+        f = a.source.frame
+        e = KaroubiObject(f,State(frozenset(),f.universe,frozenset(),True))
+        q = KaroubiObject(f,State(f.universe,frozenset(),frozenset(),True))
+        d = dependencies(e,q)
+        edge = ("edge","x","x")
+        m = d.least_with([PASS])
+        self.assertEqual(d.ideal(m),d.optional)
+        self.assertIsNone(d.least_with([PASS],[edge]))
+        self.assertEqual(d.ideal(d.least_with([("left","x")])),
+                         {("left","x"),edge})
+        self.assertEqual(d.ideal(d.least_with(negative=[PASS])),frozenset())
+        self.assertEqual(FlagArrow.quotient(join(a,b)),FlagArrow.quotient(a))
+        self.assertNotEqual(ReesArrow.quotient(join(a,b)),ReesArrow.quotient(a))
+        self.assertEqual(FlagArrow.quotient(b),FlagArrow.quotient(z))
+        p = a.source
+        for x,y in product((a,b,z,c),repeat=2):
+            u,v = FlagArrow.quotient(x),FlagArrow.quotient(y)
+            self.assertEqual(FlagArrow.quotient(join(x,y)),u.join(v))
+            self.assertEqual(FlagArrow.quotient(x.then(y)),u.then(v))
+            self.assertEqual(FlagArrow.identity(p).then(u),u)
+            self.assertEqual(u.then(FlagArrow(p,p)),FlagArrow(p,p))
 
     def test_wrong_types(self):
         a,b,z,c = witnesses()
