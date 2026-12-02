@@ -24,6 +24,7 @@ jobs:
       - run: python -m lattice_filtration_equations.collective
       - run: python -m lattice_filtration_equations.transformations
       - run: python -m lattice_filtration_equations.symbolic_examples
+      - run: python -m lattice_filtration_equations.parametric
   lean:
     runs-on: ubuntu-latest
     steps:

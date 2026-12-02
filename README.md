@@ -108,6 +108,13 @@ map expressions, bounded semantic-class saturation, checked algebraic
 witnesses and explicit pullback metric expansions. Run
 `python -m lattice_filtration_equations.symbolic_examples`.
 
+The [ninth collection](doc/parametric-families.md) derives exact symbolic
+parameter regions for equal coupled A2 components and a three-component
+LDL family. It checks rational specializations with the existing flag
+certifier, merges equal-slope blocks by the extension theorem, and
+retains symbolic and typed metric identities separately. Run
+`python -m lattice_filtration_equations.parametric`.
+
 ## Research directions
 
 [Continuation prompt](doc/continuation-prompt.md): research checkpoint and next parametric lattice-family experiments.

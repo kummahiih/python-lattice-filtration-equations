@@ -1,0 +1,34 @@
+import Std.Tactic
+
+/-! Integer, denominator-cleared identities for the parametric families.
+The real/rational metric and semistable extension theorem are separate
+mathematical arguments in doc/parametric-families.md. -/
+
+namespace ParametricFiltration
+
+/-- Twice the mixed pivot is less than twice the projected pivot
+exactly beyond the threshold. Positivity assumptions specify the domain. -/
+theorem mixed_threshold (a t : Int) (_ha : 0 < a)
+    (_ht : 0 ≤ t) (_hlt : t < a) :
+    4 * (a - t) < a + t ↔ 3 * a < 5 * t := by
+  omega
+
+theorem mixed_wall (a t : Int) (_ha : 0 < a)
+    (_ht : 0 ≤ t) (_hlt : t < a) :
+    4 * (a - t) = a + t ↔ 3 * a = 5 * t := by
+  omega
+
+theorem mixed_positive (a t : Int) (ha : 0 < a)
+    (ht : 0 ≤ t) (hlt : t < a) :
+    0 < 2 * (a - t) ∧ 0 < a + t := by
+  omega
+
+/-- Write adapted entries as p,u,v,q,w,r. Undoing B=(sum,e2,e3)
+produces the indicated original coordinate diagonal and cross terms.
+Their sum is p, for all entries, not only the baseline example. -/
+theorem collective_cancellation (p u v q w r : Int) :
+    ((p - 2*u - 2*v + q + 2*w + r) + q + r) +
+      (2*(u-q-w) + 2*(v-w-r) + 2*w) = p := by
+  omega
+
+end ParametricFiltration
