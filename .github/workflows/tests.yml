@@ -69,6 +69,7 @@ jobs:
       - run: python -m lattice_filtration_equations.masked_examples
       - run: python -m lattice_filtration_equations.overlap_examples
       - run: python -m lattice_filtration_equations.projection_examples
+      - run: python -m lattice_filtration_equations.categorical_examples
   lean:
     runs-on: ubuntu-latest
     steps:
