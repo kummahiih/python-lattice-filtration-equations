@@ -115,6 +115,13 @@ certifier, merges equal-slope blocks by the extension theorem, and
 retains symbolic and typed metric identities separately. Run
 `python -m lattice_filtration_equations.parametric`.
 
+## Dependency security
+
+See the [dependency vulnerability assessment](doc/vulnerability-assessment.md)
+for the reviewed dependency inventory, known advisories, CI hash checks and
+residual risks. [AGENTS.md](AGENTS.md) links the research and security guidance
+for contributors and coding agents.
+
 ## Research directions
 
 [Continuation prompt](doc/continuation-prompt.md): research checkpoint and next parametric lattice-family experiments.
