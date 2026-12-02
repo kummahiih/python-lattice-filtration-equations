@@ -280,3 +280,44 @@ they are not the next standalone objective. The XII certifier remains
 available for supplied rank-two/four tensor quotients, with tied blocks
 merged only by the extension theorem. A failed search is never a
 semistability proof.
+
+## XIII checkpoint: collective graph incidence (proposed increment)
+
+PR #23 was merged at 8ca50518aff1adb72791825162315eb16eb3351e after
+exact-head CI 46871798869 passed Python 3.10/3.12 and Lean. The new
+[graph relations experiment](graph-relations.md) begins with a real four-row
+category equation. Balanced exact cancellation constrains column signatures
+to cross pairs or all four; the joint rewrite is checked with residual
+stars and repaired boundaries. Direct column grouping achieves the same
+result and handles nonzero residuals where the geometric gate fails.
+A typed primitive-line quotient uses independent pivot elimination and
+adapted-basis composition. This is not a canonical-filtration proof.
+
+The local environment could not clone GitHub or run Lean. The first PR #24 head 785a9167e9a343ed254632f5aa98c4431014d762 passed
+105 unit tests on 3.12 and Lean, but failed a doctest on group ordering
+(CI 46872952927). Corrected signature ordering and added opt-in matched
+saturation modes, a common-column and missing-edge regression, and a
+finite graph edge/boundary theorem. Recheck exact-head CI before merge;
+check logs for actual counts and control costs.
+No dependency or upstream changes were made. Next: inspect actual CI,
+expand exhaustive Python incidence and boundary controls, explore
+nonunit coefficients and partial residual corrections, and compare
+new saturation modes against direct grouping.
+Try graph-derived multi-stage quotient towers and a full finite-graph Lean
+bridge; preserve separate typed and geometric semantics. Do not treat
+short expression length or the exact relation as proof of a speedup.
+
+### Observed XIII controls and proof revision
+
+Both Python CI jobs on PR #24 head 42c9647cf7f48a7dad2d8e85776d92a7787e7217
+(run 46873331173) passed 107 unit tests, all doctests and the executable
+collections. Both upstream 20-expansion searches retained tree cost 35.
+Under two saturation rounds and 500 enodes, plain/intersection/lattice
+retained 35; grouping and collective reached 27. Proposals/enodes were
+59/32, 142/103, 59/32, 108/70, 81/54 respectively. All verified;
+no rejected rewrite proposals. Near-relation root gate rejected all
+three tested signs. No runtime claim. The Lean graph-bridge proof hit
+a deterministic heartbeat timeout on that head, so the final proof
+attempt uses the six already-proved Boolean signatures directly.
+Verify the newest head, not this historical Python-only result, before
+merging; no proof failure may be ignored.

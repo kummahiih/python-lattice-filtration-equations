@@ -171,3 +171,9 @@ mathematical models and do not certify the full Python implementation.
 - [python-category-equations upstream documentation](https://github.com/kummahiih/python-category-equations/blob/master/README.md).
 
 No license has been selected for this new project; the upstream library retains its own MIT license.
+
+## Category-equations-first research
+
+[XIII: collective incidence relations and checked quotient derivations](doc/graph-relations.md)
+starts from real category terms and compares geometry with direct column grouping.
+Run `python -m lattice_filtration_equations.graph_relations` for the experiment.

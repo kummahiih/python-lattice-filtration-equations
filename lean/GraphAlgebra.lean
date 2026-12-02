@@ -192,4 +192,16 @@ theorem pair_factor_edges {α : Type} (a b x y : Ports α) (u v : Port α) :
   by_cases ha : a u <;> by_cases hb : b u <;>
     by_cases hx : x v <;> by_cases hy : y v <;> simp [ha, hb, hx, hy]
 
+/-- Four balanced incidence bits admit only cross pairs or all four.
+This is the discrete premise behind the collective geometric gate. -/
+theorem balanced_four_signatures (a b c d : Bool)
+    (h : a.toNat + b.toNat = c.toNat + d.toNat) :
+    (a = false ∧ b = false ∧ c = false ∧ d = false) ∨
+    (a = true ∧ b = false ∧ c = true ∧ d = false) ∨
+    (a = true ∧ b = false ∧ c = false ∧ d = true) ∨
+    (a = false ∧ b = true ∧ c = true ∧ d = false) ∨
+    (a = false ∧ b = true ∧ c = false ∧ d = true) ∨
+    (a = true ∧ b = true ∧ c = true ∧ d = true) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> simp_all
+
 end GraphAlgebra

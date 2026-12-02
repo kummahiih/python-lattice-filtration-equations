@@ -128,7 +128,9 @@ def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000,
     """Optimize by adding verified equivalences, rebuilding and extracting.
 
     Modes: plain (ordinary local rules), intersection (plus all pairwise
-    intersection proposals), lattice (plus canonical rank-two proposals).
+    intersection proposals), lattice (plus canonical rank-two proposals),
+    grouping (direct column signatures), collective (balanced four-row
+    relations, at most 100 sign patterns per semantic signature).
     Geometry is applied once per distinct full semantic signature represented
     in the e-graph. Ordinary rules are evaluated on each node instantiated
     using its cheapest known children, so this is a bounded concrete-matching
@@ -140,7 +142,7 @@ def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000,
     A too-small budget for the input raises NodeBudgetExceeded. Exhaustion
     during saturation returns a verified best-so-far result.
     """
-    if mode not in ("plain", "intersection", "lattice"):
+    if mode not in ("plain", "intersection", "lattice", "grouping", "collective"):
         raise ValueError("Unknown saturation mode")
     if type(max_rounds) is not int or max_rounds < 0:
         raise ValueError("max_rounds must be a nonnegative integer")
@@ -156,7 +158,7 @@ def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000,
     def propose(owner, before, rule, after):
         nonlocal proposals, geometric_proposals, rejected_proposals
         proposals += 1
-        if rule == "lattice-factor":
+        if rule in ("lattice-factor", "collective-factor"):
             geometric_proposals += 1
         if not context_equal(before, after):
             rejected_proposals += 1
@@ -191,12 +193,22 @@ def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000,
                 if mode == "plain" or key in geometry_seen:
                     continue
                 geometry_seen.add(key)
-                candidates = (lattice_candidates(expression, regularizer)
-                              if mode == "lattice" else
-                              intersection_candidates(expression, regularizer))
-                rule = "lattice-factor" if mode == "lattice" else "intersection-factor"
-                for candidate in candidates:
-                    propose(owner, expression, rule, candidate.expression)
+                if mode in ("grouping", "collective"):
+                    from .graph_relations import direct_grouping, collective_candidates
+                    if mode == "grouping":
+                        candidate = direct_grouping(expression, regularizer)
+                        candidates = () if candidate is None else (candidate,)
+                    else:
+                        _, candidates = collective_candidates(expression, regularizer)
+                    for candidate in candidates:
+                        propose(owner, expression, mode + "-factor", candidate.result)
+                else:
+                    candidates = (lattice_candidates(expression, regularizer)
+                                  if mode == "lattice" else
+                                  intersection_candidates(expression, regularizer))
+                    rule = "lattice-factor" if mode == "lattice" else "intersection-factor"
+                    for candidate in candidates:
+                        propose(owner, expression, rule, candidate.expression)
         except NodeBudgetExceeded:
             stop = "node_budget"
             graph.rebuild()
