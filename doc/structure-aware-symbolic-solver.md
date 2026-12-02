@@ -72,12 +72,14 @@ neighborhood and keeps each residual row.
     >>> candidate.savings > 0
     True
 
-The candidate constructor currently accepts only equations whose complete
-semantics equal a sum of outgoing row stars. A chain can expose different
-boundary sets, so such an input is explicitly rejected rather than silently
-rewritten. An edgeless input has no pair candidates. All accepted
-candidates are compared with the original category term, including both
-endpoint sets. The certificate stores the pair Gram matrix and exact
+The candidate constructor now repairs the row-star boundary to match the
+input, using the original algebra: C(S)*O exposes only sinks, O*C(T)
+exposes only sources, subtraction removes extra endpoints without removing
+edges, and addition restores missing ones. The geometry is still on the
+edge matrix; endpoint sets and literal dispatch flags are retained as
+metadata and checked, not inferred from adjacency. An edgeless input has
+no pair candidates. All accepted candidates are checked using full
+contextual equality, including both endpoint sets. The certificate stores the pair Gram matrix and exact
 filtration stages; the expression is checked by graph equality, not by
 assuming the lattice implies equality. No claim is made that the candidate
 is the shortest expression or an elementary rewrite path.

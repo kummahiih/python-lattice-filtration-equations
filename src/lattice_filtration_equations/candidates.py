@@ -7,6 +7,7 @@ from typing import Any, Hashable
 
 from .embedding import embed_equation, _order
 from .filtration import Stage, canonical_filtration
+from .semantics import context_equal, check_atom
 
 
 @dataclass(frozen=True)
@@ -31,18 +32,36 @@ def _candidates(term, regularizer, guided):
     embedding = embed_equation(term, regularizer)
     if not embedding.rows:
         return
-    _, _, C = from_operator(term.operator)
+    I, O, C = from_operator(term.operator)
+    for endpoint in term.sinks | term.sources:
+        check_atom(endpoint, term.operator)
+    for edge in term.operations:
+        check_atom(edge.source, term.operator)
+        check_atom(edge.sink, term.operator)
     rows, neighborhoods = embedding.rows, embedding.neighborhoods
 
     def row(i, ns):
         return C(rows[i]) * C(*_order(ns))
 
-    # This first experiment supports exactly expressions whose full
-    # semantics can be represented as a sum of outgoing row stars.
-    # In particular, do not erase exposed endpoints of an arbitrary chain.
-    normal = reduce(add, (row(i, ns) for i, ns in enumerate(neighborhoods)))
-    if normal != term:
-        raise ValueError("Equation has endpoints not represented by row stars")
+    def boundary(sinks, sources):
+        # C(S)*O exposes only sinks; O*C(T) exposes only sources.
+        pieces = []
+        if sinks:
+            pieces.append(C(*_order(sinks)) * O)
+        if sources:
+            pieces.append(O * C(*_order(sources)))
+        return reduce(add, pieces) if pieces else None
+
+    def repair(expression):
+        extra = boundary(expression.sinks - term.sinks,
+                         expression.sources - term.sources)
+        if extra is not None:
+            expression = expression - extra
+        missing = boundary(term.sinks - expression.sinks,
+                           term.sources - expression.sources)
+        if missing is not None:
+            expression = expression + missing
+        return expression
 
     original_cost = len(str(term))
     for i, j in combinations(range(len(rows)), 2):
@@ -62,11 +81,11 @@ def _candidates(term, regularizer, guided):
             residual = ns - shared if k in (i, j) else ns
             if residual:
                 pieces.append(row(k, residual))
-        expression = reduce(add, pieces)
+        expression = repair(reduce(add, pieces))
 
         # The graph equation library is the semantic oracle. A geometry
         # heuristic is never sufficient to establish symbolic equality.
-        if expression != term:
+        if not context_equal(expression, term):
             raise AssertionError("Candidate failed graph-semantic verification")
         yield FactorCandidate((rows[i], rows[j]), shared, gram, stages,
                               expression, original_cost, len(str(expression)))
@@ -76,7 +95,8 @@ def lattice_candidates(term, regularizer: int = 1):
     """Propose pairwise factorizations with a canonical difference line.
 
     Each candidate is verified against the complete original equation,
-    including exposed sinks and sources. Candidates need not be cheaper
+    including exposed sinks and sources, repaired using O and subtraction.
+    Candidates need not be cheaper
     under the reported cost; the caller can decide whether to use them.
     """
     return tuple(_candidates(term, regularizer, guided=True))

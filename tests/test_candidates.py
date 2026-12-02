@@ -70,11 +70,26 @@ class CandidateTests(unittest.TestCase):
 
     def test_reject_incompatible_endpoints_and_regularizer(self):
         C = self.C
-        with self.assertRaises(ValueError):
-            lattice_candidates(C(1) * C(2) * C(3))
+        self.assertEqual(lattice_candidates(C(1) * C(2) * C(3)), ())
         for value in (0, -1, 0.5, True):
             with self.assertRaises(ValueError):
                 embed_equation(self.example(), value)
+
+    def test_boundary_repair_uses_upstream_operators(self):
+        from lattice_filtration_equations import context_equal
+        C, I, O = self.C, self.I, self.O
+        original = self.example() * O + O * C(9) + C(I)
+        candidate, = lattice_candidates(original)
+        self.assertTrue(context_equal(candidate.expression, original))
+        self.assertEqual(candidate.expression.sinks, original.sinks)
+        self.assertEqual(candidate.expression.sources, original.sources)
+        self.assertEqual(candidate.expression.operations, original.operations)
+        embedding = embed_equation(original)
+        self.assertEqual(embedding.sinks, frozenset(original.sinks))
+        self.assertEqual(embedding.sources, frozenset(original.sources))
+        self.assertIn(I, embedding.sinks)
+        self.assertTrue(embed_equation(I).is_identity)
+        self.assertTrue(embed_equation(O).is_zero)
 
     def test_exhaustive_small_row_pairs(self):
         C = self.C

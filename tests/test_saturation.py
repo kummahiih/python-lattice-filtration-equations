@@ -2,7 +2,7 @@ import unittest
 
 from category_equations import from_operator
 from lattice_filtration_equations import (
-    EGraph, NodeBudgetExceeded, expression_cost, saturate,
+    EGraph, NodeBudgetExceeded, expression_cost, saturate, context_equal,
 )
 
 
@@ -30,14 +30,61 @@ class EGraphTests(unittest.TestCase):
         self.assertTrue(all(w.verify() for w in g.witnesses))
         self.assertFalse(self.edges)
 
-    def test_reject_inequivalent_unions_and_unsupported_fragment(self):
+    def test_full_algebra_and_unsafe_unions(self):
         C, I, O = self.C, self.I, self.O
         g = EGraph(self.connect)
         with self.assertRaises(ValueError):
             g.union(g.add(C(1)), g.add(C(2)))
-        for term in (I, O, C(I), C(1)*I, C(1)-C(2), C()):
-            with self.assertRaises(ValueError):
-                g.add(term)
+        for term in (I, O, C(I), C(O), C(1,I), C(1)*I, C(1)-C(2), C(),
+                     C(1)*(C(2)+I)*C(3), C(1)*(C(2)+O*C(4))*C(3)):
+            result = g.extract(g.add(term))
+            self.assertTrue(context_equal(result.expression, term))
+        self.assertEqual(I, I+I)
+        self.assertNotEqual(I*O, (I+I)*O)
+        self.assertFalse(context_equal(I, I+I))
+        with self.assertRaises(ValueError):
+            g.union(g.add(I), g.add(I+I))
+        self.assertEqual(O, C(1)-C(1))
+        with self.assertRaises(ValueError):
+            g.union(g.add(O), g.add(C(1)-C(1)))
+        with self.assertRaises(ValueError):
+            g.add(C(I+I))
+
+    def test_contextual_congruence_exhaustive_small_terms(self):
+        C, I, O = self.C, self.I, self.O
+        leaves = [I, O, C(), C(1), C(2), C(I), C(O), C(1,I)]
+        ops = (lambda a,b:a+b, lambda a,b:a*b, lambda a,b:a-b)
+        terms = leaves + [op(a,b) for a in leaves for b in leaves for op in ops]
+        groups = {}
+        from lattice_filtration_equations import context_key
+        for term in terms:
+            groups.setdefault(context_key(term), []).append(term)
+        for group in groups.values():
+            a = group[0]
+            for b in group[1:]:
+                self.assertTrue(context_equal(a,b))
+                for x in leaves:
+                    for op in ops:
+                        self.assertTrue(context_equal(op(a,x),op(b,x)))
+                        self.assertTrue(context_equal(op(x,a),op(x,b)))
+
+    def test_identity_zero_subtraction_and_optional_middle(self):
+        C, I, O = self.C, self.I, self.O
+        expanded = C(1)*C(2)*C(3) + C(1)*C(3)
+        result = saturate(expanded, mode="plain", max_rounds=4)
+        self.assertTrue(result.verify())
+        self.assertTrue(context_equal(result.expression, C(1)*(C(2)+I)*C(3)))
+        self.assertLess(result.cost, result.original_cost)
+        self.assertTrue(any(w.rule == "optional-middle" for w in result.witnesses))
+        for term in (I*O, (I+I)*O, O*C(1), C(1)*O,
+                     C(1)*(C(2)+O*C(4))*C(3),
+                     C(1,2)*C(3,4)-C(2)*C(4),
+                     (C(1)-C(2))-C(3), C(1)*I, C(1)-C(1)):
+            for mode in ("plain","intersection","lattice"):
+                result = saturate(term, mode=mode, max_rounds=3, max_nodes=500)
+                self.assertTrue(result.verify())
+                self.assertTrue(context_equal(result.expression, term))
+                self.assertLessEqual(result.cost, result.original_cost)
 
     def test_cyclic_class_extraction(self):
         C = self.C

@@ -7,8 +7,10 @@ from .candidates import FactorCandidate, lattice_candidates, intersection_candid
 
 from .egraph import EGraph, NodeBudgetExceeded, RewriteWitness, expression_cost
 from .saturation import SaturationResult, saturate
+from .semantics import context_key, context_equal
 
 __all__ = ["Stage", "canonical_filtration", "filtration_equations",
            "GraphEmbedding", "embed_equation", "FactorCandidate",
            "lattice_candidates", "intersection_candidates", "EGraph", "NodeBudgetExceeded",
-           "RewriteWitness", "expression_cost", "SaturationResult", "saturate"]
+           "RewriteWitness", "expression_cost", "SaturationResult", "saturate",
+           "context_key", "context_equal"]
