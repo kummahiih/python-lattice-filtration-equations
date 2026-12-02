@@ -5,7 +5,75 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XXVII proposed mathematical increment — simultaneous category equations
+## XXVIII proposed mathematical increment — repeated and exact equations
+
+XXVII merged as [PR #47](https://github.com/kummahiih/python-lattice-filtration-equations/pull/47)
+at ed3c5c34c0178bc16a7986ceea4652cc04c5f66e.
+Exact head a73dbab7efcb42fb092eef8ae794fb8933b90f84
+passed [46940022136](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46940022136)
+and [46939933747](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46939933747).
+Both Python jobs ran 197 unit tests and 976 doctests. Actual singleton
+counts (9338,159902,103329,3087,6251,8082,6251,17080,3240,4981,7280).
+Different failed commits had an ordinary-state comparison against
+None in the table top calculation; corrected head excludes formal
+zero from ordinary extrema. Main [46949093784](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46949093784)
+passed all three jobs. Upstream master unchanged
+89b692af5b861c19be0add210ed5a9253811ea1e.
+
+[XXVIII](exact-equations.md) proves ordinary typed square inequalities
+are x<=h plus the cross-port rectangle inclusion. Square roots exist
+exactly for idempotent targets; all are one interval [m,h], with
+boundaries and passage fixed and least frozen edges
+(E minus T times S) union object edges union typed boundary rectangles.
+For formal zero the only root is formal zero. The two-label full
+rectangle example has 16 roots and a least one. A singleton cap
+with both boundaries but no loop has two incomparable upper maxima
+and no exact square root.
+
+The lifted generator compiler of XXVII extends to repeated variables
+by identifying atoms from the two occurrences. Diagonal conflicts
+are forbidden singleton atoms, off-diagonal conflicts prohibit pairs.
+Fixed generators substitute truth. Exact targets add positive cover
+clauses (disjunctions of supports of size at most two). Implications,
+conflicts, required atoms and covers are equivalent in both directions
+to the typed product system. Propagation records originating clauses
+and required/excluded bits. For upper-only systems least positive
+closure decides feasibility and greedy closed addition gives a
+maximal solution, relative to observations. Bounded complete branching
+enumerates all solutions; partial results cannot certify global
+extrema. A three-variable exact union example has 5 solutions,
+2 incomparable minima, and a greatest tuple. Minimal is not least
+expression cost. No general complexity or speedup claim.
+
+Independent singleton model predicts 70 queries, 570 candidates,
+245 upper-feasible candidates, 70 exact roots, 68 targets with roots,
+2 targets with multiple roots and 2 multiple-maxima targets.
+Actual-table regression checks every candidate against the root
+formula, Boolean search and upper maxima; separate controls check
+two-label roots, shared exact alternatives, empty frame and budget.
+Lean extends square inequality, typed square idempotence/interval
+and repeated four-product laws. Full typed least-root and solver
+correspondence not formalized. Recheck exact head CI; merge only
+if Python and Lean all pass, then verify main CI.
+
+**Next mathematical task (XXIX), after XXVIII is verified:** study
+the structure of square closure and exact systems under multiplication
+and addition. Derive when square closure commutes with joins or
+composition, and characterize the maximal closed subcategories
+or domains where it is a nucleus, with actual counterexamples
+elsewhere. Explore whether the closure of a join can be described
+by only cross terms of its two root rectangles, and whether roots
+of a fixed idempotent yield a canonical quotient or category of
+root choices. Independently investigate exact systems with a
+variable right-hand target: derive the finite signed generator
+formula for a*b=c, including repeated variables and equality of
+typed output bits; preserve formal-zero distinction and certify
+both directions with small actual controls. Choose the most
+mathematically productive direction, no premature general
+complexity/optimization claim. Preserve original operations,
+all prior tests/security pins and continuous I–XXVIII collection.
+
+## Prior XXVII mathematical increment (verified above)
 
 XXVI merged as [PR #46](https://github.com/kummahiih/python-lattice-filtration-equations/pull/46)
 at cc7b8f9ef1a84034c2f7091fa5be827368f1e153.
