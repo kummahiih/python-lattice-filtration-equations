@@ -75,7 +75,10 @@ canonical stages, equal-slope refinements, optional paths, boundary
 termination, subtraction and changes of basis become readable symbolic
 equations. They retain exact lattice metadata and check the inclusions.
 Run `python -m lattice_filtration_equations.examples` to compare all
-three solver modes with hand-written forms.
+three solver modes with hand-written forms. The [second collection](doc/advanced-lattice-examples.md)
+adds summand interleavings, slope merging, meet/join and exact projected
+quotient maps. Run `python -m lattice_filtration_equations.advanced_examples`
+for the corresponding solver comparisons.
 
 ## Research directions
 

@@ -238,8 +238,10 @@ necessarily the clearest mathematical explanation.
 
 ## Next examples
 
-General nonorthogonal higher-rank filtrations, genuine projected quotient
-maps, and compatible decompositions remain research targets. In
+Continue with [summand interleavings, meet/join and quotient towers](advanced-lattice-examples.md).
+
+General nonorthogonal higher-rank filtrations and a general calculus of
+projected quotient maps and compatible decompositions remain research targets. In
 particular, distinguish the ambient Euclidean geometry from the auxiliary
 graph-neighborhood lattice throughout. Neither the solver nor these
 examples establish a general symbolic calculus for lattice quotients.
