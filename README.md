@@ -68,6 +68,15 @@ Nonorthogonal lattices of rank three or greater are deliberately unsupported; di
 - Graph integration tests check the actual library's evaluated edges for a multi-step filtration and a semistable lattice.
 - The arithmetic suite was executed successfully when this project was assembled. The integration suite was not executable in that environment because the upstream package was not installed and network access was unavailable. GitHub Actions is configured to run both suites when published.
 
+## Worked examples for human reasoning
+
+[Executable lattice examples](doc/worked-lattice-examples.md) show how
+canonical stages, equal-slope refinements, optional paths, boundary
+termination, subtraction and changes of basis become readable symbolic
+equations. They retain exact lattice metadata and check the inclusions.
+Run `python -m lattice_filtration_equations.examples` to compare all
+three solver modes with hand-written forms.
+
 ## Research directions
 
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
