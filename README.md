@@ -127,6 +127,11 @@ every positive binary K tensor A2, including unequal components, by
 rotation-invariant planes and exact rank-two reduction. Run
 `python -m lattice_filtration_equations.unequal_classification`.
 
+The [twelfth collection](doc/a2-larger-blocks.md) certifies supplied A2 tensor
+flags with genuine rank-four semistable quotient blocks, and derives exact
+rank-six parameter regions and equality walls. Run
+`python -m lattice_filtration_equations.a2_blocks`.
+
 ## Dependency security
 
 See the [dependency vulnerability assessment](doc/vulnerability-assessment.md)
