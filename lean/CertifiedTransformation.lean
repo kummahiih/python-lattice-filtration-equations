@@ -497,3 +497,18 @@ theorem divided_zero_relation (d x : Int) (hd : d ≠ 0)
   exact (Int.mul_eq_zero.mp h).resolve_left hd
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- Distinct nonzero signed weights, not negatives of each other,
+make all four binary sums distinct. This is a sufficient condition
+for local two-bit decoding, independent of the scheduling score. -/
+theorem weighted_pair_unique (p q : Int) (a b c d : Bool)
+    (hp : p ≠ 0) (hq : q ≠ 0) (hne : p ≠ q) (hopp : p ≠ -q)
+    (h : p * Int.ofNat a.toNat + q * Int.ofNat b.toNat =
+      p * Int.ofNat c.toNat + q * Int.ofNat d.toNat) :
+    a = c ∧ b = d := by
+  cases a <;> cases b <;> cases c <;> cases d <;>
+    simp_all [Bool.toNat] <;> omega
+
+end GraphAlgebra

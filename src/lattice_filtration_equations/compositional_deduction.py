@@ -11,7 +11,7 @@ from itertools import product
 from math import lcm
 from operator import add
 
-from category_equations import from_operator
+from category_equations import Adder, Identity, Zero, from_operator
 from .graph_completion import (_edges, _frame, _restore_boundary,
                                complete_relations, framed_gram)
 from .semantics import context_equal
@@ -170,6 +170,31 @@ def _construct(term,rows,columns,known,p,comp):
                              for u,parts in by_output.items())
 
 
+def expression_cost(term):
+    """Additive category tree cost, matching EGraph.extract_all.
+
+    Count each C atom (empty C costs one), each literal and each binary
+    operation. Shared subtrees count at each occurrence, not once.
+    """
+    if type(term) in (Identity,Zero):
+        return 1
+    if type(term) is Adder:
+        return max(1,len(term._items))
+    p = term.processed_term
+    return 1+expression_cost(p.sink)+expression_cost(p.source)
+
+
+def _adaptive_key(step, before):
+    # Actual syntax, not Euclidean relation length. Include boundary
+    # repair and append operations, excluding the existing expression.
+    width = len(step.stars)
+    cost = expression_cost(step.result)-expression_cost(before)
+    return (F(cost,width),-width,
+            sum(c!=0 for c in step.premise.coefficients),
+            sum(c*c for c in step.premise.coefficients),
+            step.premise.coefficients)
+
+
 @dataclass(frozen=True)
 class DeductionStep:
     known_before: tuple
@@ -267,19 +292,22 @@ class Deduction:
 
 
 def deduce(term,rows,columns,unknown,relations,*,residuals=None,
-           max_local_unknown=2,eliminate=True):
+           max_local_unknown=2,eliminate=True,adaptive=False):
     """Schedule local unique deductions, optionally reducing a stalled system.
 
     Local pattern count includes failed/ambiguous attempts; it excludes
     formula synthesis, elimination and verification. The local width
     bounds binary pattern enumeration, not time or expression size.
-    A stalled result is inconclusive, never proof of ambiguity.
+    Adaptive mode examines all eligible premises at each prefix, retaining
+    the least incremental tree cost per inferred row among unique local
+    completions. A certified contradiction takes priority. A stalled result
+    is inconclusive, never proof of ambiguity.
     """
     rows,columns,unknown,_ = _frame(term,rows,columns,unknown)
     if type(max_local_unknown) is not int or not 1<=max_local_unknown<=12:
         raise ValueError("Expected local unknown width between 1 and 12")
-    if type(eliminate) is not bool:
-        raise ValueError("Expected Boolean elimination option")
+    if type(eliminate) is not bool or type(adaptive) is not bool:
+        raise ValueError("Expected Boolean scheduling options")
     originals = _premises(rows,columns,relations,residuals)
     known = set(rows)-set(unknown)
     before,steps,tests = term,[],0
@@ -299,6 +327,7 @@ def deduce(term,rows,columns,unknown,relations,*,residuals=None,
         for p in premises:
             if not _unknown_support(rows,known,p) and not _holds(before,rows,columns,p):
                 return "conflict",p
+        best = None
         for p in premises:
             active = _unknown_support(rows,known,p)
             if not active or len(active)>max_local_unknown:
@@ -322,11 +351,17 @@ def deduce(term,rows,columns,unknown,relations,*,residuals=None,
                                  rule,stars,raw,result)
             if not step.verify(before,rows,columns,known,originals,2**max_local_unknown):
                 raise AssertionError("Local category derivation failed")
-            steps.append(step)
-            known.update(active)
-            before = result
-            return "progress",None
-        return "stalled",None
+            if not adaptive:
+                best = step
+                break
+            if best is None or _adaptive_key(step,before)<_adaptive_key(best,before):
+                best = step
+        if best is None:
+            return "stalled",None
+        steps.append(best)
+        known.update(u for u,_ in best.stars)
+        before = best.result
+        return "progress",None
 
     while True:
         action,p = scan(originals)

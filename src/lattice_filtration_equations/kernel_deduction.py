@@ -210,7 +210,7 @@ class GramProgram:
     def selected(self):
         if self.mode=="raw":
             return self.discovery.raw
-        if self.mode=="pool":
+        if self.mode in ("pool","adaptive"):
             return tuple(sorted(self.discovery.candidates,key=_key))
         return self.discovery.sparse
 
@@ -231,7 +231,7 @@ class GramProgram:
         kernel relation. A rational spanning basis preserves all kernel
         constraints, even if it is not an integral lattice basis.
         """
-        if self.mode not in ("raw","sparse","pool") or not self.discovery.verify():
+        if self.mode not in ("raw","sparse","pool","adaptive") or not self.discovery.verify():
             return False
         g,r = self.discovery.gram,self.discovery.regularizer
         if len(g)!=len(self.rows):
@@ -260,7 +260,7 @@ class GramProgram:
     def metric_certificate(self):
         if self.status!="verified" or not self.verify():
             raise ValueError("Expected a verified Gram program")
-        if self.mode!="pool":
+        if self.mode not in ("pool","adaptive"):
             return relation_block(self.deduction,self.discovery.regularizer)
         c = tuple(v.coefficients for v in self.metric_basis)
         r = self.discovery.regularizer
@@ -282,12 +282,14 @@ def program_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,
     Pool mode retains all certified candidates, sorted by support and
     length, and the scheduler reconsiders their availability after each
     successful deduction. This is a fixed pool, not a dynamic search for
-    new relations. No successful graph is exposed on stalled/inconsistent
+    new relations. Adaptive mode uses the identical pool but compares
+    actual uniquely decoded category expressions after each prefix.
+    No successful graph is exposed on stalled/inconsistent
     cases.
     """
     rows,columns,unknown,_ = _frame(term,rows,columns,unknown)
-    if mode not in ("raw","sparse","pool"):
-        raise ValueError("Expected raw, sparse or pool kernel mode")
+    if mode not in ("raw","sparse","pool","adaptive"):
+        raise ValueError("Expected raw, sparse, pool or adaptive kernel mode")
     # Raw control performs no combination search.
     discovery = discover_kernel(gram,regularizer,radius=radius,
                                 max_combinations=0 if mode=="raw" else max_combinations)
@@ -300,10 +302,11 @@ def program_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,
         out = GramProgram(*args,None,"inconsistent_known_block")
     else:
         selected = (discovery.raw if mode=="raw" else
-                    tuple(sorted(discovery.candidates,key=_key)) if mode=="pool" else
+                    tuple(sorted(discovery.candidates,key=_key)) if mode in ("pool","adaptive") else
                     discovery.sparse)
         d = deduce(term,rows,columns,unknown,tuple(v.coefficients for v in selected),
-                   max_local_unknown=max_local_unknown,eliminate=eliminate)
+                   max_local_unknown=max_local_unknown,eliminate=eliminate,
+                   adaptive=mode=="adaptive")
         if d.status=="unique":
             actual = framed_gram(d.result,rows,columns,regularizer)
             out = GramProgram(*args,d,"verified" if actual==discovery.gram else "inconsistent_gram",actual)

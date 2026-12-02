@@ -99,3 +99,7 @@ XVI adds `recover_carry_union`, `recover_total_relation` and
 raw full-adder relation system with its sparse alternative. Matrix
 kernel computation, rank selection and Python scheduling remain outside
 this Lean slice.
+
+XVII adds `weighted_pair_unique`: nonzero distinct signed weights that
+are not negatives of one another yield injective two-bit sums. It does
+not prove the greedy scheduler optimal or formalize Python costs.
