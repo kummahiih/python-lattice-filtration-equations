@@ -98,6 +98,11 @@ a prescribed coordinate pairing. It includes a reusable symbolic selection
 identity and exact metric expansion. Run
 `python -m lattice_filtration_equations.collective`.
 
+The [seventh collection](doc/transformation-calculus.md) adds typed lattice
+maps, changes of basis, quotient projections, duality and metric cancellation,
+with exact path equality and commuting-diagram checks alongside graph
+rewriting. Run `python -m lattice_filtration_equations.transformations`.
+
 ## Research directions
 
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
