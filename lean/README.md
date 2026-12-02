@@ -121,3 +121,8 @@ using a retained product fact, and frozen-edge equivalence for
 re-rooted category intersection. General finite-sum saturation is
 argued in the documentation, not formalized; neither the product
 scheduler nor its Python implementation is a Lean theorem.
+
+XXI adds two weighted product exclusions, a positive suffix implication
+and frozen-edge equivalence for a projected-region difference.
+The finite projection soundness argument is in the documentation;
+no Lean correspondence theorem for the enumerator or scheduler is claimed.

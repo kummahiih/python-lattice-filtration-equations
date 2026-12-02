@@ -2,8 +2,8 @@
 
 This extends the finite observation model, not the upstream graph
 algebra. Product facts are separate from observed incidence bits.
-Only saturation of conservative column bounds is used; no global
-Gram search is performed by the proof scheduler.
+Only saturation of sound column bounds is used; optional local
+kernel projections tighten those bounds without global Gram search.
 """
 from dataclasses import dataclass
 from itertools import combinations, product
@@ -96,32 +96,40 @@ class Inference:
     forced: tuple | None
     products: tuple = ()
     bounds: tuple = ()
+    projection: object = None
 
 
 def _choose(obs,values,facts,selected,g,r,max_patterns,diagonal,mode):
-    tests,diags,pairs = 0,0,0
+    tests,diags,pairs,probes = 0,0,0,0
     for i,rel in enumerate(selected):
         forced,n = _kernel_probe(obs,values,facts,rel.coefficients,max_patterns)
         tests += n
         if forced is None or forced:
-            return Inference("kernel",i,forced),tests,diags,pairs
+            return Inference("kernel",i,forced),tests,diags,pairs,probes
     if diagonal:
         for i in range(len(obs.rows)):
             diags += 1
             forced = _diagonal_probe(obs,values,i,g[i][i]-r)
             if forced is None or forced:
-                return Inference("diagonal",i,forced),tests,diags,pairs
+                return Inference("diagonal",i,forced),tests,diags,pairs,probes
     if mode!="off":
         for i,pair in enumerate(_pairs(obs)):
             u,w = (obs.rows.index(x) for x in pair)
             pairs += 1
-            change,bounds = _pair_probe(obs,values,facts,pair,g[u][w],mode=="relational")
+            evidence = None
+            if mode=="projected":
+                from .projection_deduction import projected_pair
+                change,bounds,evidence,n = projected_pair(
+                    obs,values,facts,pair,g[u][w],selected,max_patterns)
+                probes += n
+            else:
+                change,bounds = _pair_probe(obs,values,facts,pair,g[u][w],mode=="relational")
             if change is None:
-                return Inference("overlap",i,None,bounds=bounds),tests,diags,pairs
+                return Inference("overlap",i,None,bounds=bounds,projection=evidence),tests,diags,pairs,probes
             forced,new = change
             if forced or new:
-                return Inference("overlap",i,forced,new,bounds),tests,diags,pairs
-    return None,tests,diags,pairs
+                return Inference("overlap",i,forced,new,bounds,evidence),tests,diags,pairs,probes
+    return None,tests,diags,pairs,probes
 
 
 def _construct(obs,values,facts,choice,selected):
@@ -131,6 +139,9 @@ def _construct(obs,values,facts,choice,selected):
     output incidence. All constructed edges are independently checked.
     """
     kind,i,forced = choice.kind,choice.index,choice.forced
+    if kind=="overlap" and choice.projection is not None:
+        from .projection_deduction import projected_stars
+        return projected_stars(obs,values,_pairs(obs)[i],choice)
     if kind=="diagonal" or (kind=="kernel" and not facts):
         return _formula(obs,values,kind,i,forced,selected)
     _,_,C = from_operator(obs.term.operator)
@@ -230,6 +241,7 @@ class OverlapProgram:
     diagonal_tests: int
     pair_tests: int
     formula_cells: int
+    projection_tests: int
     conflict: Inference | None = None
 
     @property
@@ -257,18 +269,18 @@ class OverlapProgram:
     def verify(self):
         obs,g,r = self.observation,self.discovery.gram,self.discovery.regularizer
         if (self.kernel_mode not in ("raw","pool")
-                or self.overlap_mode not in ("off","bits","relational")
+                or self.overlap_mode not in ("off","bits","relational","projected")
                 or type(self.diagonal) is not bool
                 or type(self.max_patterns) is not int or self.max_patterns<1
                 or len(g)!=len(obs.rows) or not self.discovery.verify()):
             return False
         values,facts = obs.initial(),{}
         before = obs.term
-        counts = [0,0,0,0]
+        counts = [0,0,0,0,0]
         for s in self.steps:
-            choice,n,d,p = _choose(obs,values,facts,self.selected,g,r,
+            choice,n,d,p,q = _choose(obs,values,facts,self.selected,g,r,
                                    self.max_patterns,self.diagonal,self.overlap_mode)
-            counts[0]+=n; counts[1]+=d; counts[2]+=p
+            counts[0]+=n; counts[1]+=d; counts[2]+=p; counts[4]+=q
             if choice!=s.inference or choice.forced is None or not (choice.forced or choice.products):
                 return False
             stars,labels,k = _construct(obs,values,facts,choice,self.selected)
@@ -290,10 +302,10 @@ class OverlapProgram:
             if any(int(p in actual)!=b for p,b in values.items()):
                 return False
             before = result
-        choice,n,d,p = _choose(obs,values,facts,self.selected,g,r,
+        choice,n,d,p,q = _choose(obs,values,facts,self.selected,g,r,
                                self.max_patterns,self.diagonal,self.overlap_mode)
-        counts[0]+=n; counts[1]+=d; counts[2]+=p
-        if tuple(counts)!=(self.pattern_tests,self.diagonal_tests,self.pair_tests,self.formula_cells):
+        counts[0]+=n; counts[1]+=d; counts[2]+=p; counts[4]+=q
+        if tuple(counts)!=(self.pattern_tests,self.diagonal_tests,self.pair_tests,self.formula_cells,self.projection_tests):
             return False
         if choice is not None:
             return choice.forced is None and self.status=="infeasible" and self.conflict==choice
@@ -341,15 +353,16 @@ class OverlapProgram:
 
 def solve_overlap(obs,gram,regularizer=1,*,overlap_mode="relational",kernel_mode="raw",
                   diagonal=True,max_patterns=256,radius=2,max_combinations=128):
-    """Matched off/bits/relational controls.
+    """Matched off/bits/relational/projected controls.
 
     The per-column kernel pattern cap is unchanged; pair bounds are
-    computed analytically. Pair tests count row-pair scans, not bit
-    patterns, arithmetic operations or wall time. Every step makes
+    computed analytically, optionally tightened by local enumeration.
+    Projection tests separately count every examined support pattern.
+    Pair tests count row-pair scans, not operations or wall time. Every step makes
     progress in bits or retained product facts, hence terminates.
     """
     values,facts = obs.initial(),{}
-    if (overlap_mode not in ("off","bits","relational") or kernel_mode not in ("raw","pool")
+    if (overlap_mode not in ("off","bits","relational","projected") or kernel_mode not in ("raw","pool")
             or type(diagonal) is not bool or type(max_patterns) is not int or max_patterns<1):
         raise ValueError("Invalid overlap mode or pattern cap")
     discovery = discover_kernel(gram,regularizer,radius=radius,
@@ -359,10 +372,10 @@ def solve_overlap(obs,gram,regularizer=1,*,overlap_mode="relational",kernel_mode
         raise ValueError("Gram dimension must match row frame")
     selected = discovery.raw if kernel_mode=="raw" else tuple(sorted(discovery.candidates,key=_key))
     before = obs.term
-    steps,counts,conflict = [],[0,0,0,0],None
+    steps,counts,conflict = [],[0,0,0,0,0],None
     while True:
-        choice,n,d,p = _choose(obs,values,facts,selected,g,r,max_patterns,diagonal,overlap_mode)
-        counts[0]+=n; counts[1]+=d; counts[2]+=p
+        choice,n,d,p,q = _choose(obs,values,facts,selected,g,r,max_patterns,diagonal,overlap_mode)
+        counts[0]+=n; counts[1]+=d; counts[2]+=p; counts[4]+=q
         if choice is None:
             status = ("stalled" if len(values)!=len(obs.frame) else
                       "verified" if framed_gram(before,obs.rows,obs.columns,r)==g else

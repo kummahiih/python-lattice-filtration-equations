@@ -670,3 +670,42 @@ theorem overlap_intersection_edges {α : Type} (p A B : Ports α) (u v : Port α
     simp [sub, ordinary, Graph.sub, star_edges,ha,hb,hp,hu,hv]
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- On a column with no carry or D incidence, the input
+pair cannot both be positive. -/
+theorem project_ab_without_d (a b d e f : Bool)
+    (h : a.toNat+b.toNat=d.toNat+e.toNat+2*f.toNat)
+    (hd : d=false) (hf : f=false) :
+    a.toNat*b.toNat=0 := by
+  cases a <;> cases b <;> cases d <;> cases e <;> cases f <;> simp_all
+
+/-- With no carry, retained B*D=0 excludes A*B=1. -/
+theorem project_ab_without_bd (a b d e f : Bool)
+    (h : a.toNat+b.toNat=d.toNat+e.toNat+2*f.toNat)
+    (hf : f=false) (hp : b.toNat*d.toNat=0) :
+    a.toNat*b.toNat=0 := by
+  cases a <;> cases b <;> cases d <;> cases e <;> cases f <;> simp_all
+
+/-- The remaining saturated product forces positive bits and the
+collective relation then forces the remaining positive output. -/
+theorem projected_positive_suffix (a b d e f : Bool)
+    (h : a.toNat+b.toNat=d.toNat+e.toNat+2*f.toNat)
+    (hb : b=true) (hd : d=true) (hf : f=false)
+    (hp : a.toNat*b.toNat=1) :
+    a=true ∧ e=true := by
+  cases a <;> cases b <;> cases d <;> cases e <;> cases f <;> simp_all
+
+/-- A named projected region, after excluding the observed domain,
+has the frozen edges of the new positive incidence star. -/
+theorem projected_region_edges {α : Type} (p U Z K : Ports α) (u v : Port α) :
+    (sub (sub (star p U) (star p Z)) (star p K)).graph.edges u v ↔
+      (star p (fun w => U w ∧ ¬ Z w ∧ ¬ K w)).graph.edges u v := by
+  classical
+  by_cases hu : U v <;> by_cases hz : Z v <;> by_cases hk : K v <;>
+    by_cases hp : p u <;> by_cases hi : u = .identity <;>
+    by_cases hj : v = .identity <;>
+    simp [sub, ordinary, Graph.sub, star_edges,hu,hz,hk,hp,hi,hj]
+
+end GraphAlgebra
