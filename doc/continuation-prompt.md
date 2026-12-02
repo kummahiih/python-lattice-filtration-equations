@@ -5,26 +5,105 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XXIII proposed increment: intrinsic categorical completion
+## Latest verified mathematical checkpoint XXIII and next increment XXIV
 
-XXII merged as [PR #40](https://github.com/kummahiih/python-lattice-filtration-equations/pull/40)
-at `b05842846511c9ed8cd373b62557aed716ed7a27`.
-[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46925482933)
-passed on `b91ec419e2d63cdfcb1de8551d26b70ca5fb02f4`;
-[main CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46930934265)
-passed: both Python versions 167 unit tests and 857 doctests,
-all examples, audits and six Lean modules.
-Upstream master and dependency pin unchanged.
-User requests intrinsic category theory, not merely geometric notation.
-[XXIII](categorical-completion.md) classifies balanced idempotents,
-their least refinement closure, all Karoubi homs and isomorphisms,
-boundary splitting and nonpassing equivalence to the cospan category
-of the Boolean edge-set lattice. The typed category embeds fully
-faithfully and its own Karoubi completion has the same equivalence.
-The completed cospan category has a union dagger compact tensor
-and a binary product iff endpoints cover the edge universe.
-Verify exact-head CI before merge, measure finite controls, then
-update this checkpoint. No geometry or dependencies needed.
+XXIII merged as [PR #41](https://github.com/kummahiih/python-lattice-filtration-equations/pull/41)
+at `ba8f964c67406cde1dece8db96397e24c1af939d`.
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46931723960)
+passed on `d426d974eb3e60a36f05ee9591e329bbf0f0c153`:
+both Python versions 174 unit tests, 886 doctests, all executable
+collections and dependency audits; all six Lean modules built.
+[Post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46932006446)
+was queued; recheck it and the live main head.
+XXII merged as PR #40 at b05842846511c9ed8cd373b62557aed716ed7a27;
+its [main CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46930934265)
+passed (167 unit tests, 857 doctests per Python version, Lean).
+Upstream master rechecked at 89b692af5b861c19be0add210ed5a9253811ea1e;
+no upstream or dependency changes.
+
+**Research priority:** the user explicitly requests development of
+the category-theoretic interpretation itself, not treating category
+equations merely as notation for geometric computations. Joint
+Gram-overlap research remains deferred.
+
+[XXIII](categorical-completion.md) classifies all balanced idempotents:
+a=(S,T,E,p) is idempotent iff T times S is contained in E.
+The actual square adds that rectangle, is itself idempotent, and
+is the least idempotent above a. Squaring is an extensive monotone
+idempotent closure, left adjoint to the idempotent-subposet inclusion.
+The full Karoubi hom characterization follows from the two
+fixed-point equations e*m=m=m*f. Two idempotents are isomorphic
+iff their edge sets and pass flags agree, and for passing objects
+their boundaries also agree. Nonpassing objects with equal edge
+sets have explicit inverse arrows and a canonical empty-boundary
+representative. Every idempotent Karoubi endomorphism splits at
+its own state. In the XXII clique-boundary category, every endomorphism
+is idempotent but splits iff its edge set is a complete clique
+B squared, in which case the splitting object B is uniquely
+determined by the diagonal. Non-clique counterexample H={(a,a),(a,b)}
+has no splitting there, but splits after Karoubi completion.
+
+The typed boundary category embeds fully faithfully into Cospan(L)
+on the clique objects A squared, where L is the Boolean lattice
+of edge sets, ordered by inclusion. This is not a vertex-network
+cospan construction. The nonpassing full subcategory of the balanced
+monoid's Karoubi envelope is equivalent to Cospan(L) via edge sets;
+the Karoubi completion of the typed boundary category has the
+same equivalence. Actual multiplication on composable nonpassing
+arrows becomes pushout composition (apex union). Passing idempotents
+are not covered by this equivalence. Cospan(L) has a strict symmetric
+union tensor, dagger reversal, self-dual cups/caps and snake laws;
+this tensor is not the upstream multiplication, and the clique
+subcategory is not closed under it. A binary categorical product
+exists iff the two objects' union covers the full edge universe.
+When it exists its object is their intersection, projections have
+the original object apexes, mediator has the intersection of cone
+apexes. Necessity follows from hom cardinalities at the empty
+test object and a singleton missing from both. The full edge set
+is a zero object, whereas the tensor unit is empty.
+
+Both Python jobs reproduced singleton controls: 16 states, 14
+idempotents, 471 Karoubi arrows, 32 isomorphic ordered object pairs
+and 54 split idempotent endomorphisms. Two-label controls checked
+all 512 states (322 idempotents), all ordered pairs of 16 edge
+objects for the product criterion, and snake identities on all
+16 objects. General proofs are in the docs; Lean proves graph-level
+idempotence, square closure, nonpassing hom criterion and pointwise
+union splitting/product laws. Full categorical Lean instances
+and Python correspondence remain open.
+
+**Next mathematical task (XXIV):** study the passing part of the
+full balanced Karoubi envelope and its interaction with nonpassing
+objects. Characterize every hom-set with edge/boundary inclusion
+conditions and construct explicit descriptions of composition,
+possibly as a category of cospans with additional boundary data.
+Determine whether the nonpassing cospan category is reflective,
+coreflective, an ideal, or neither in the full envelope. Do not
+infer an adjunction from object-level closure alone: derive
+natural hom bijections or rigorous counterexamples. Investigate
+the relation of the original term multiplication to a categorical
+tensor on the Karoubi completion: the tensor of idempotents is
+not necessarily idempotent in a noncommutative monoid, so find
+conditions or counterexamples and compare with the separately
+proved union tensor on edge cospans. In particular explore whether
+the least-idempotent square closure is a monoidal nucleus (test
+a squared times b squared below (a times b) squared, with a
+minimal actual category-term counterexample if it fails).
+If meaningful, formalize the new categorical laws with Lean
+structures for objects, morphisms and composition rather than
+only pointwise identities, maintaining the existing graph-model
+bridge. Preserve actual upstream semantics, explicit types and
+the distinction between categorical isomorphism, contextual
+equality, refinement and geometric isometry. Geometry is
+secondary; introduce it only for a precise categorical theorem.
+No claim of general novelty without comparison to established
+category theory.
+
+Maintain the continuous [research and worked examples](../README.md#research-and-worked-examples-for-human-reasoning)
+I–XXIII list; append XXIV only for a mathematical increment.
+Preserve existing regression coverage, proof obligations and security
+pins. Work on a PR, merge only after exact-head CI, and verify
+default-branch CI.
 
 ## Prior verified mathematical checkpoint XXII
 
