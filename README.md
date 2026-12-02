@@ -86,8 +86,10 @@ This prototype does not claim a speedup.
 See [lean/README.md](lean/README.md) for the upstream Set/product identity,
 the graph-algebra model (including I/O dispatch and boundary repair), and
 exact rank-two lattice arithmetic. Run `lake build` from the root.
-The Lean proofs are mathematical models and do not certify the full Python
-implementation.
+The Lean proofs also connect a computed rank-two lattice certificate to a
+contextually equivalent category expression with delta-boundary repair;
+see [certified transformation](doc/certified-transformation.md). They are
+mathematical models and do not certify the full Python implementation.
 
 ## References
 

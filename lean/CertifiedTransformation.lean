@@ -1,0 +1,272 @@
+import LatticeFiltration
+
+/-! A bridge from a finite graph neighborhood to a checked lattice gate
+and a contextually equivalent category expression. The gate is an exact
+destabilizing-difference certificate, not an implementation of Gauss
+reduction. The factorization is sound independently of that gate. -/
+
+namespace GraphAlgebra
+
+/-- The Python optimizer subtracts only extra ports and adds only missing
+ports. The two boundary terms have no frozen connections. -/
+def deltaRepair {α : Type} (a : Term α) (s t : Ports α) : Term α :=
+  let trimmed := sub a (boundary (fun p => a.graph.sinks p ∧ ¬ s p)
+                                 (fun p => a.graph.sources p ∧ ¬ t p))
+  add trimmed (boundary (fun p => s p ∧ ¬ trimmed.graph.sinks p)
+                        (fun p => t p ∧ ¬ trimmed.graph.sources p))
+
+theorem delta_repair_sinks {α : Type} (a : Term α) (s t : Ports α) (p : Port α) :
+    (deltaRepair a s t).graph.sinks p ↔ s p := by
+  classical
+  by_cases ha : a.graph.sinks p <;> by_cases hs : s p <;>
+    simp [deltaRepair, add, sub, ordinary, Graph.add, Graph.sub,
+      boundary_sinks, ha, hs]
+
+theorem delta_repair_sources {α : Type} (a : Term α) (s t : Ports α) (p : Port α) :
+    (deltaRepair a s t).graph.sources p ↔ t p := by
+  classical
+  by_cases ha : a.graph.sources p <;> by_cases ht : t p <;>
+    simp [deltaRepair, add, sub, ordinary, Graph.add, Graph.sub,
+      boundary_sources, ha, ht]
+
+theorem delta_repair_edges {α : Type} (a : Term α) (s t : Ports α) (u v : Port α) :
+    (deltaRepair a s t).graph.edges u v ↔ a.graph.edges u v := by
+  simp [deltaRepair, add, sub, ordinary, Graph.add, Graph.sub, boundary_no_edges]
+
+/-- Delta repair equals full repair, even with special I/O ports. -/
+theorem delta_repair_eq_repair {α : Type} (a : Term α) (s t : Ports α) :
+    contextEq (deltaRepair a s t) (repair a s t) := by
+  have hg : (deltaRepair a s t).graph = (repair a s t).graph := by
+    apply graph_ext
+    · intro p
+      exact (delta_repair_sinks a s t p).trans (repair_sinks a s t p).symm
+    · intro p
+      exact (delta_repair_sources a s t p).trans (repair_sources a s t p).symm
+    · intro u v
+      exact (delta_repair_edges a s t u v).trans (repair_edges a s t u v).symm
+  unfold contextEq
+  change ordinary (deltaRepair a s t).graph = ordinary (repair a s t).graph
+  rw [hg]
+
+/-- A row-star is an actual upstream-style product C(S)*C(T). -/
+def star {α : Type} (s t : Ports α) : Term α := mul (C s) (C t)
+
+theorem star_edges {α : Type} (s t : Ports α) (u v : Port α) :
+    (star s t).graph.edges u v ↔
+      (s u ∧ t v ∧ u ≠ .identity ∧ v ≠ .identity) := by
+  simp [star, mul, C, ordinary, Graph.mul, emptyEdges]
+
+end GraphAlgebra
+
+namespace CertifiedTransformation
+
+open GraphAlgebra LatticeFiltration
+
+/-- Two distinct graph rows, with finite neighborhoods without duplicates.
+Literal I cannot be a frozen edge endpoint in the upstream model.
+Literal O may occur as an ordinary vertex. -/
+structure PairNeighborhoods (α : Type) where
+  left : Port α
+  right : Port α
+  x : List (Port α)
+  y : List (Port α)
+  distinct : left ≠ right
+  leftNotI : left ≠ .identity
+  rightNotI : right ≠ .identity
+  xNotI : Port.identity ∉ x
+  yNotI : Port.identity ∉ y
+  xNodup : x.Nodup
+  yNodup : y.Nodup
+
+def row {α : Type} (a : Port α) : Ports α := fun p => p = a
+
+def leftNeighbors {α : Type} (p : PairNeighborhoods α) : Ports α :=
+  fun v => v ∈ p.x
+
+def rightNeighbors {α : Type} (p : PairNeighborhoods α) : Ports α :=
+  fun v => v ∈ p.y
+
+def shared {α : Type} (p : PairNeighborhoods α) : Ports α :=
+  fun v => leftNeighbors p v ∧ rightNeighbors p v
+
+def leftOnly {α : Type} (p : PairNeighborhoods α) : Ports α :=
+  fun v => leftNeighbors p v ∧ ¬ rightNeighbors p v
+
+def rightOnly {α : Type} (p : PairNeighborhoods α) : Ports α :=
+  fun v => rightNeighbors p v ∧ ¬ leftNeighbors p v
+
+def commonCount {α : Type} [DecidableEq α] (p : PairNeighborhoods α) : Nat :=
+  (p.x.filter (fun v => decide (v ∈ p.y))).length
+
+def leftCount {α : Type} [DecidableEq α] (p : PairNeighborhoods α) : Nat :=
+  (p.x.filter (fun v => decide (v ∉ p.y))).length
+
+def rightCount {α : Type} [DecidableEq α] (p : PairNeighborhoods α) : Nat :=
+  (p.y.filter (fun v => decide (v ∉ p.x))).length
+
+/-- The matrix is computed from the actual neighborhoods, not supplied
+independently of the symbolic expression. -/
+def gram {α : Type} [DecidableEq α] (p : PairNeighborhoods α) (r : Nat) : PairGram :=
+  pairGram (commonCount p) (leftCount p) (rightCount p) r
+
+theorem computed_difference_norm {α : Type} [DecidableEq α]
+    (p : PairNeighborhoods α) (r : Nat) :
+    normSq (gram p r) 1 (-1) = (leftCount p : Int) + rightCount p + 2 * r := by
+  exact difference_norm (commonCount p) (leftCount p) (rightCount p) r
+
+/-- Exact, decidable gate: positive regularizer, common neighborhood, and
+the primitive difference direction passes the strict slope comparison. -/
+def passes {α : Type} [DecidableEq α] (p : PairNeighborhoods α) (r : Nat) : Bool :=
+  decide (0 < r ∧ 0 < commonCount p ∧
+    normSq (gram p r) 1 (-1) * normSq (gram p r) 1 (-1) < determinant (gram p r))
+
+theorem passes_iff {α : Type} [DecidableEq α] (p : PairNeighborhoods α) (r : Nat) :
+    passes p r = true ↔
+      0 < r ∧ 0 < commonCount p ∧ destabilizing (gram p r) 1 (-1) := by
+  simp [passes, destabilizing]
+
+def expanded {α : Type} (p : PairNeighborhoods α) : Term α :=
+  add (star (row p.left) (leftNeighbors p))
+      (star (row p.right) (rightNeighbors p))
+
+def factored {α : Type} (p : PairNeighborhoods α) : Term α :=
+  add (add (star (fun u => row p.left u ∨ row p.right u) (shared p))
+           (star (row p.left) (leftOnly p)))
+      (star (row p.right) (rightOnly p))
+
+/-- The proof concerns real C,+,* expressions, not only an abstract
+relation. It retains the upstream exclusion of I from frozen edges. -/
+theorem factor_edges {α : Type} (p : PairNeighborhoods α) (u v : Port α) :
+    (factored p).graph.edges u v ↔ (expanded p).graph.edges u v := by
+  classical
+  change ((star (fun w => row p.left w ∨ row p.right w) (shared p)).graph.edges u v ∨
+      (star (row p.left) (leftOnly p)).graph.edges u v) ∨
+      (star (row p.right) (rightOnly p)).graph.edges u v ↔
+      (star (row p.left) (leftNeighbors p)).graph.edges u v ∨
+      (star (row p.right) (rightNeighbors p)).graph.edges u v
+  simp only [star_edges, shared, leftOnly, rightOnly]
+  by_cases ha : row p.left u <;> by_cases hb : row p.right u <;>
+    by_cases hx : leftNeighbors p v <;> by_cases hy : rightNeighbors p v <;>
+    by_cases hu : u = .identity <;> by_cases hv : v = .identity <;>
+    simp [ha, hb, hx, hy, hu, hv]
+
+/-- Include all unmodified rows or other connections in rest, then
+restore precisely the original exposed boundary using C,O,+,-. -/
+def transformed {α : Type} (p : PairNeighborhoods α) (rest original : Term α) : Term α :=
+  deltaRepair (add (factored p) rest) original.graph.sinks original.graph.sources
+
+theorem transformed_sound {α : Type} (p : PairNeighborhoods α) (rest original : Term α)
+    (hk : original.kind = .ordinary)
+    (he : ∀ u v, original.graph.edges u v ↔
+      (expanded p).graph.edges u v ∨ rest.graph.edges u v) :
+    contextEq (transformed p rest original) original := by
+  unfold transformed
+  have hrepair := delta_repair_eq_repair (add (factored p) rest)
+    original.graph.sinks original.graph.sources
+  unfold contextEq at hrepair ⊢
+  rw [hrepair]
+  apply repair_recovers _ original hk
+  intro u v
+  change ((factored p).graph.edges u v ∨ rest.graph.edges u v) ↔ original.graph.edges u v
+  rw [factor_edges p u v]
+  exact (he u v).symm
+
+/-- The geometric gate decides whether to propose the transformation.
+A rejected gate returns none, not a purported proof of inequivalence. -/
+def guidedCandidate {α : Type} [DecidableEq α] (p : PairNeighborhoods α)
+    (r : Nat) (rest original : Term α) : Option (Term α) :=
+  if passes p r then some (transformed p rest original) else none
+
+/-- Main bridge theorem: a returned proposal carries a computed lattice
+certificate and full contextual equality, given the edge decomposition of
+the original ordinary term. The edge decomposition is the graph-side
+precondition, independent of geometry. -/
+theorem guidedCandidate_sound {α : Type} [DecidableEq α]
+    (p : PairNeighborhoods α) (r : Nat) (rest original result : Term α)
+    (hk : original.kind = .ordinary)
+    (he : ∀ u v, original.graph.edges u v ↔
+      (expanded p).graph.edges u v ∨ rest.graph.edges u v)
+    (h : guidedCandidate p r rest original = some result) :
+    (0 < r ∧ 0 < commonCount p ∧ destabilizing (gram p r) 1 (-1)) ∧
+      contextEq result original := by
+  by_cases hp : passes p r = true
+  · have hr : transformed p rest original = result := by
+      simpa [guidedCandidate, hp] using h
+    exact ⟨(passes_iff p r).mp hp, hr ▸ transformed_sound p rest original hk he⟩
+  · simp [guidedCandidate, hp] at h
+
+/-- The gate does not change the mathematical meaning of the rewrite:
+even a rejected pair admits a sound transformation. It only filters
+which proposals enter the search. -/
+theorem guidedCandidate_complete_for_gate {α : Type} [DecidableEq α]
+    (p : PairNeighborhoods α) (r : Nat) (rest original : Term α)
+    (h : 0 < r ∧ 0 < commonCount p ∧ destabilizing (gram p r) 1 (-1)) :
+    guidedCandidate p r rest original = some (transformed p rest original) := by
+  simp [guidedCandidate, (passes_iff p r).mpr h]
+
+/-! Concrete certificate: two rows share six destinations and each has
+one exclusive destination. The input terminates its sources with O,
+and the proof preserves this boundary rather than equating edge sets alone. -/
+
+def examplePair : PairNeighborhoods Nat where
+  left := .atom 10
+  right := .atom 11
+  x := [.atom 1, .atom 2, .atom 3, .atom 4, .atom 5, .atom 6, .atom 7]
+  y := [.atom 1, .atom 2, .atom 3, .atom 4, .atom 5, .atom 6, .atom 8]
+  distinct := by decide
+  leftNotI := by decide
+  rightNotI := by decide
+  xNotI := by decide
+  yNotI := by decide
+  xNodup := by decide
+  yNodup := by decide
+
+theorem example_counts :
+    (commonCount examplePair, leftCount examplePair, rightCount examplePair) =
+      (6, 1, 1) := by decide
+
+theorem example_computed_gram : gram examplePair 1 = ⟨8, 6, 8⟩ := by rfl
+
+theorem example_passes : passes examplePair 1 = true := by decide
+
+def exampleOriginal : Term Nat := mul (expanded examplePair) O
+
+def exampleResult : Term Nat := transformed examplePair O exampleOriginal
+
+theorem example_returned :
+    guidedCandidate examplePair 1 O exampleOriginal = some exampleResult := by
+  simp [guidedCandidate, example_passes, exampleResult]
+
+theorem example_contextually_equal : contextEq exampleResult exampleOriginal := by
+  apply transformed_sound examplePair O exampleOriginal
+  · rfl
+  · intro u v
+    simp [exampleOriginal, mul, expanded, add, ordinary, O, emptyEdges]
+
+theorem example_sources_empty (p : Port Nat) :
+    ¬ exampleResult.graph.sources p := by
+  have h := example_contextually_equal
+  unfold contextEq at h
+  rw [h]
+  simp [exampleOriginal, mul, expanded, add, ordinary, O, emptyPorts]
+
+/-- An unrelated but overlapping pair is rejected at regularizer 1. -/
+def weakPair : PairNeighborhoods Nat where
+  left := .atom 10
+  right := .atom 11
+  x := [.atom 1, .atom 2]
+  y := [.atom 2, .atom 3]
+  distinct := by decide
+  leftNotI := by decide
+  rightNotI := by decide
+  xNotI := by decide
+  yNotI := by decide
+  xNodup := by decide
+  yNodup := by decide
+
+theorem weak_rejected :
+    guidedCandidate weakPair 1 O (expanded weakPair) = none := by
+  have h : passes weakPair 1 = false := by decide
+  simp [guidedCandidate, h]
+
+end CertifiedTransformation
