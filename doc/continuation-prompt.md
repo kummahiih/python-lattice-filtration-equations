@@ -34,7 +34,12 @@ and empty-frame tests, zero/quotient tests, and typed Lean join and
 formal-zero laws are proposed on the XXV branch. Recheck exact PR
 head CI, record real test counts and failures, and merge only after
 both Python versions and Lean pass. Verify default-branch CI after
-merge. No runtime improvement or verified counts are claimed yet;
+merge. An independent Boolean-state control predicts 196 homs, 471 arrows,
+1911 parallel pairs, 191282 distributivity checks, 7808 meet failures
+and 2440 least-arrow absorption failures on each side. The actual
+upstream term table regression asserts the first five counts; the
+flag quotient and least requested-bit completion are also exercised.
+No runtime improvement or upstream CI counts are claimed yet;
 no changes to dependencies, security pins or upstream.
 
 **Next mathematical task (XXVI), after XXV is verified:** investigate
