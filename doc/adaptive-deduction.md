@@ -189,6 +189,23 @@ improve the full expression on any of these cases; it used fewer
 steps on the cycle (2 rather than 3) but a larger expression (103
 rather than 91). This is a concrete negative result against the greedy
 score as a global objective. It also performed considerably more
-pattern probes; these are not elapsed-time measurements. The targeted
-competing-formula control was added after the initial run and still
-requires exact-head CI.
+pattern probes; these are not elapsed-time measurements. The revised [exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46905039695)
+passed Python 3.10/3.12 (138 unit tests and 720 doctests each), Lean,
+all executable examples and the dependency audit. Both Python jobs
+reproduced the four measurements above and the added controls.
+The targeted competing-formula example examined eight combinations
+in sparse/pool/adaptive modes. Raw and raw+elimination used no
+combination search. Fixed pool and sparse used eight pattern tests,
+star cost 25, final tree cost 62; adaptive used 56 pattern tests,
+star cost 7, final tree cost 48; raw used eight pattern tests,
+star cost 7, final tree cost 48. Simultaneous used eight patterns.
+All five sequential programs had one step and the same verified
+completed graph. In the nonempty-kernel example the local solvers
+stalled with eight pattern tests, or sixteen with elimination,
+and the simultaneous control reported underdetermined_by_kernel
+with eight patterns. Neither completion is chosen silently.
+
+The exact-head Lean retry was needed because the first attempt failed
+to download the pinned bootstrap (HTTP 403); no source changes or
+verification bypass were made. PR #30 was merged only after the
+successful exact-head run.
