@@ -178,3 +178,8 @@ idempotence and the interval implication for typed square roots, plus
 the repeated-variable four-product law in the lifted hom. The explicit
 least-root formula and finite Boolean reduction are proved in the
 chapter and checked in Python, not claimed as a Lean correspondence.
+
+XXIX adds the four-rectangle square-join edge law and a pointwise
+complement-rectangle nucleus criterion for balanced ordinary products.
+The greatest-domain theorem and quotient construction are proved in the
+chapter, not a fully mechanized quantale instance or Python correspondence.
