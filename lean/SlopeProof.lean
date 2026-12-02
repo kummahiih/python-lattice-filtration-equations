@@ -107,4 +107,23 @@ theorem image_index_budget (source image saturation budget loss : Int)
     (index_nonneg : 0 ≤ loss) :
     source + loss ≤ saturation + budget ∧ source ≤ saturation + budget := by omega
 
+/-- Vanishing of a pairing on a larger set implies its vanishing
+on a smaller set. No bidual or metric assumption is encoded. -/
+theorem annihilator_antitone {X Y : Type}
+    (zero : X → Y → Prop) (s t : X → Prop)
+    (h : ∀ x, s x → t x) (y : Y) (ann : ∀ x, t x → zero x y) :
+    ∀ x, s x → zero x y :=
+  fun x hx => ann x (h x hx)
+
+/-- Negation turns an attained integer minimum into an attained maximum. -/
+theorem neg_min_is_max {X : Type} (score : X → Int) (m : Int)
+    (lower : ∀ x, m ≤ score x) (attains : ∃ x, score x = m) :
+    (∀ x, -score x ≤ -m) ∧ (∃ x, -score x = -m) := by
+  constructor
+  · intro x
+    have := lower x
+    omega
+  · obtain ⟨x, h⟩ := attains
+    exact ⟨x, by rw [h]⟩
+
 end SlopeProof

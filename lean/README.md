@@ -189,3 +189,5 @@ XXX adds SlopeProof.lean: integer score closure, greatest optimizer, threshold r
 XXXI adds two conditional integer degree ledgers in SlopeProof.lean for Lemma 10.10(a,b). The quotient factorization, norm bound, real degree additivity, finite index and ideal norm are not Lean conclusions here. The exact Euclidean rank-two checks run in Python; the source's metric Lean proofs are referenced, not duplicated.
 
 XXXII adds conditional integer Lean ledgers for the rank-two Schur determinant equation and for Images followed by Index. The pseudo-basis, positive-semidefinite norm certificate, ideal norm and real-log arguments are mathematical proofs in the chapter with exact Euclidean checks in Python, not locally formalized number-field geometry.
+
+XXXIII adds pointwise antitonicity of annihilators and the sign reversal of attained integer extrema. The double annihilator identity, number-field metric duality and the canonical dual filtration are source-grounded arguments in the documentation, not full local Lean theorems. Exact Python tests compare the projected Gram matrices and dual typed paths.
