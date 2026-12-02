@@ -72,6 +72,24 @@ class Dependencies:
                 return frozenset(out)
             out = new
 
+    def least_with(self,positive=(),negative=()):
+        """Least arrow satisfying named positive/negative observations.
+
+        Return None on contradiction, not an ordinary or formal zero.
+        Unknown bits are a malformed request, not an infeasible one.
+        """
+        yes,no = frozenset(positive),frozenset(negative)
+        if not yes|no<=self.forced|self.forbidden|self.optional:
+            raise ValueError("Unknown observation bit")
+        if yes&self.forbidden or no&self.forced:
+            return None
+        chosen = frozenset()
+        for x in yes&self.optional:
+            chosen |= self.principal(x)
+        if chosen&no:
+            return None
+        return self.arrow(chosen)
+
 
 def dependencies(a,b):
     if a.frame is not b.frame:
@@ -190,3 +208,33 @@ class ReesArrow:
         if self.passing is None or other.passing is None:
             return ReesArrow(self.source,other.target)
         return ReesArrow.quotient(self.passing.then(other.passing))
+
+
+@dataclass(frozen=True)
+class FlagArrow:
+    """The join-preserving ideal quotient, not the Rees quotient."""
+    source: object
+    target: object
+    passes: bool = False
+
+    def __post_init__(self):
+        if (self.source.frame is not self.target.frame or type(self.passes) is not bool
+                or (self.passes and not (self.source.state.passes and self.target.state.passes))):
+            raise ValueError("Invalid flag arrow")
+
+    @classmethod
+    def quotient(cls,m):
+        return cls(m.source,m.target,m.state.passes)
+
+    @classmethod
+    def identity(cls,a):
+        return cls(a,a,a.state.passes)
+
+    def join(self,other):
+        _same_hom(self,other)
+        return FlagArrow(self.source,self.target,self.passes or other.passes)
+
+    def then(self,other):
+        if self.target!=other.source:
+            raise ValueError("Wrong compositional type")
+        return FlagArrow(self.source,other.target,self.passes and other.passes)
