@@ -271,3 +271,39 @@ No geometric or numerical evidence is needed for these
 categorical results. Run python -m
 lattice_filtration_equations.passing_categories_examples
 for the controls and actual category terms.
+
+## 7. Measured verification
+
+Both Python versions reproduced these exact finite control counts:
+
+| Control | Count |
+| --- | ---: |
+| Balanced singleton states | 16 |
+| Idempotents | 14 |
+| Karoubi morphisms | 471 |
+| Passing morphisms | 98 |
+| Nonpassing factorizations | 373 |
+| Reflectable objects | 10 |
+| Coreflectable objects | 10 |
+| Reflection hom bijections | 70 |
+| Coreflection hom bijections | 70 |
+| Composable pairs | 19287 |
+| Reflection composition checks | 2432 |
+| Coreflection composition checks | 2432 |
+
+The two-label and empty-frame controls also passed. All
+179 unit tests and 917 documentation doctests per Python
+version, all runnable examples and dependency audits passed.
+The initial Lean build failed on an unqualified reserved
+keyword in three simp expressions; qualifying KHom.then
+fixed the build, without changing the statement or proof
+obligations. All six Lean modules passed on the revised
+[exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46932675264)
+before PR #43 merged. No upstream or dependency changes.
+
+The next natural categorical question concerns the hom-set
+orders: whether they are distributive lattices with an
+explicit poset of dependencies, which joins and meets
+composition preserves, and whether a formal zero-adjoining
+construction produces a quantaloid. This is separate from
+the quotient by the already established factorization ideal.
