@@ -5,28 +5,103 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XXIV proposed increment: passing morphisms and adjunctions
+## Latest verified mathematical checkpoint XXIV and next increment XXV
 
-User reiterates intrinsic categorical development. Live main
-rechecked at `f82a2d157bb92db6b3af20a33c56191995f3e622`
-(PR #42); XXIII mathematical main CI 46932006446 passed,
-and #42 exact-head push CI 46932168986 passed. Upstream unchanged.
-[XXIV](passing-categories.md) gives solved hom regions and counts
-for all Karoubi objects; nonpassing arrows form the two-sided
-factorization ideal through the nonpassing category. Reflection
-exists exactly for nonpassing objects or passing objects with
-full left boundary, coreflection dually for full right boundary.
-Terminal/initial full-edge cospan hom counts prove necessity,
-explicit universal factors and naturality prove sufficiency.
-On the corresponding full subcategories, the adjoints preserve
-composition by edge union. The full category has a contravariant
-reversal; naive boundary-forgetting fails on a passing midpoint.
-Actual singleton terms refute idempotent closure under product
-and the monoidal-nucleus inequality for square closure. Lean
-defines typed KObj/KHom and proves identity, associativity,
-ideal flag laws and full-boundary composition edge union.
-No geometry or new dependencies. Verify exact-head CI before
-merge; record finite controls and a next intrinsic category task.
+XXIV merged as [PR #43](https://github.com/kummahiih/python-lattice-filtration-equations/pull/43)
+at `a2ea2e426d37c533f1cfb36d972a2e41bd7c587e`.
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46932675264)
+passed for `10a0cea5129f5454ee0c43dd8978cd8ff985eb46`:
+both Python versions 179 unit tests, 917 doctests, all executable
+collections and dependency audits; six Lean modules built.
+The first head's Lean build failed only because an unqualified
+composition name was a reserved keyword in simp. Qualifying KHom.then
+fixed it without changing the theorems; both first-head Python jobs
+also passed. Post-merge CI was not yet visible; recheck it and live main.
+XXIII mathematical main CI 46932006446 passed at
+ba8f964c67406cde1dece8db96397e24c1af939d; documentation PR #42
+merged at f82a2d157bb92db6b3af20a33c56191995f3e622 after its
+exact-head CI 46932168986. Upstream master unchanged at
+89b692af5b861c19be0add210ed5a9253811ea1e; no dependency changes.
+
+**Research priority:** intrinsic category theory of the actual
+category algebra. The user reiterated that it should not merely be
+notation for geometry. Joint Gram search remains deferred.
+
+[XXIV](passing-categories.md) solves all Karoubi hom-sets as
+admissible flag and boundary choices plus arbitrary supersets of
+the required edge set, with exact finite counting formula.
+The nonpassing arrows are a two-sided composition ideal and
+precisely the arrows factoring through a canonical nonpassing
+idempotent with the same edge set and empty boundaries. An arrow
+into a passing midpoint and out of it can add a new cross-port
+rectangle even if both edge apexes are empty. This rules out a
+naive edge-forgetting functor on the full category.
+A passing object has a reflection into the nonpassing full
+subcategory iff its left boundary is the full frame; coreflection
+iff its right boundary is full. Every nonpassing object has both.
+Necessity follows from hom counts to/from the terminal/initial
+full-edge nonpassing object; sufficiency from unique explicit
+universal factors and their naturality. On each maximal full
+subcategory of eligible objects, the corresponding adjoint
+maps objects to their canonical nonpassing edge object and
+arrows to their edge apex, with union composition. In a nonempty
+frame the entire nonpassing subcategory is neither reflective nor
+coreflective. The full category has a contravariant involutive
+reversal of boundaries AND edges, not the apex-preserving cospan
+dagger. Raw product of idempotents need not be idempotent and
+square closure is not a monoidal nucleus; both have singleton
+actual-expression counterexamples. These obstructions do not
+refute the independently defined cospan union tensor.
+
+Both Python jobs reproduced the singleton table: 14 idempotents,
+471 arrows (98 passing, 373 nonpassing factorizations), 10
+reflectable and 10 coreflectable objects, 70 hom bijections
+in each direction, 19287 composable pairs, 2432 checked
+compositions of each adjoint. Empty and two-label controls
+confirm boundary conditions and actual universal factors.
+Lean now defines typed KObj/KHom with actual graph-product
+composition and proves identities, associativity, ideal flag
+laws and full-boundary composition edge union. No Mathlib
+category instance, formal full adjunction proof or Python
+correspondence theorem is claimed.
+
+**Next mathematical task (XXV):** investigate enrichment and
+universal completion of the full Karoubi category. For every
+hom-set prove or refute that componentwise meet and join
+are closed and form a finite distributive lattice. Solve the
+fixed-point conditions as unary implications between variable
+boundary, edge and pass-through bits, separating forced bits;
+derive a canonical poset of dependencies whose order ideals
+represent the hom lattice (if valid), and verify an exact
+bijection on all small hom-sets. Analyze how actual categorical
+composition acts on these lattices: nonempty join preservation,
+whether meets are preserved, and whether the least morphism
+is absorbing for composition. Use explicit minimal actual
+category terms for any counterexample. If ordinary least
+morphisms are not absorbing, investigate freely adjoining a
+distinct formal zero morphism below every hom lattice to
+obtain a quantaloid (category enriched in complete join
+semilattices, composition preserving even empty joins).
+Prove the categorical laws and the universal extension
+property for functors preserving nonempty joins; keep the
+adjoined zero distinct from C(), the literal O and ordinary
+least arrows. If a smaller natural completion exists, identify
+its premises and limits. Also consider the quotient by the
+nonpassing factorization ideal, with zero morphisms, and
+whether it has a useful universal property distinct from
+zero-adjunction. Do not equate these two constructions.
+Formalize key typed category and enrichment laws in Lean
+where feasible, with actual upstream expression realization
+and independent finite checks. No geometry needed unless
+it yields a precise categorical theorem. Compare with
+standard enriched/category completion constructions before
+claiming novelty.
+
+Maintain the continuous [research and worked examples](../README.md#research-and-worked-examples-for-human-reasoning)
+I–XXIV list; append XXV only for a mathematical increment.
+Preserve existing regression coverage, proof obligations and security
+pins. Work on a PR, merge only after exact-head CI, and verify
+default-branch CI.
 
 ## Prior verified mathematical checkpoint XXIII and original task XXIV
 
