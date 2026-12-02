@@ -24,7 +24,7 @@ a symbolic rewrite from being mistaken for a geometric theorem.
 
 For coefficient columns, the integral unimodular matrix B sends
 adapted coordinates to original coordinates. Its adapted Gram is
-B^T G B. The inverse coordinate map is B^{-1}.
+$B^TGB$. The inverse coordinate map is $B^{-1}$.
 
     >>> from lattice_filtration_equations.transformations import Lattice,LatticeMap,change_basis
     >>> L=Lattice("L",((2,1),(1,2)))
@@ -57,10 +57,10 @@ not be an isometry; pullback computes its induced metric.
 
 The quotient map q sends integral coordinates to integral quotient
 coordinates. Its lift s chooses the orthogonal representative in the
-original rational ambient space. Here s(1)=e2-e1/2 is not a lattice
+original rational ambient space. Here $s(1)=e_2-e_1/2$ is not a lattice
 vector of L. Thus s is not an integral lattice map. The certificate
-checks q s = id, s q = P, P^2 = P, P^T G = G P, and the quotient
-metric s^T G s. A diagram of quotient maps must not confuse this
+checks $qs=\mathrm{id}$, $sq=P$, $P^2=P$, $P^TG=GP$, and the quotient
+metric $s^TGs$. A diagram of quotient maps must not confuse this
 rational section with an integral splitting of lattices.
 
 ## 32. From automatically discovered basis to quotient diagram
@@ -81,10 +81,12 @@ adapted basis A, and forms the quotient Q by its first generator.
     >>> e.verify()
     True
 
-Let b:A->L be the change of basis, q:A->Q the coordinate quotient,
-and p:L->Q the direct quotient in the original basis. The equation
+Let $b:A\to L$ be the change of basis, $q:A\to Q$ the coordinate quotient,
+and $p:L\to Q$ the direct quotient in the original basis. The equation
 
-    p = q composed with b^{-1}
+$$
+p=q\circ b^{-1}
+$$
 
 is checked with exact matrices:
 
@@ -112,10 +114,10 @@ Termination removes an exposed interface, not the internal maps.
 
 ## 33. Duality reverses composition
 
-For an integral map f:L->M, its algebraic dual f*:M*->L*
+For an integral map $f:L\to M$, its algebraic dual $f^*:M^*\to L^*$
 is represented by the transpose in dual bases, whose Grams are
 inverses of the original metrics. It is not the metric adjoint
-in the original bases. Thus (g composed with f)* = f* composed with g*.
+in the original bases. Thus $(g\circ f)^*=f^*\circ g^*$.
 
     >>> f=e.basis_change.inverse()
     >>> q=e.quotient.map
@@ -141,7 +143,7 @@ This is not a general reversal law for the upstream literal I/O algebra.
 ## 34. Collective metric cancellation as a sum of maps
 
 The rank-six example from the previous collection has three
-matching component injections f1,f2,f3:W->L, where W has Gram H
+matching component injections $f_1,f_2,f_3:W\to L$, where W has Gram H
 and the three separate images have Grams 16H,5H,10H.
 
     >>> from lattice_filtration_equations.transformations import metric_cancellation_example,map_sum
@@ -157,10 +159,10 @@ and the three separate images have Grams 16H,5H,10H.
     >>> m.sum.is_isometric_embedding
     True
 
-The map sum f=f1+f2+f3 is pointwise addition of actual integral
+The map sum $f=f_1+f_2+f_3$ is pointwise addition of actual integral
 matrices, a distinct operation called map_sum. Its metric expands
-as sum_i f_i^T G f_i plus the cross terms
-sum_{i<j}(f_i^T G f_j+f_j^T G f_i). The latter cancel 30H
+as $\sum_i f_i^TGf_i$ plus the cross terms
+$\sum_{i<j}(f_i^TGf_j+f_j^TGf_i)$. The latter cancel 30H
 of the 31H diagonal contribution. The resulting isometric embedding
 is the first discovered canonical sublattice.
 

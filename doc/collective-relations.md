@@ -7,15 +7,18 @@ symbolic description makes that relationship visible.
 
 ## 27. A relation that cannot be found by the pairwise generator
 
-Let H = [[2,1],[1,2]] and G = K tensor H, with
+Let $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and $G=K\otimes H$, with
 
-    K = [[16,-5,-11],[-5,5,1],[-11,1,10]]
+$$
+K=\begin{pmatrix}16&-5&-11\\-5&5&1\\-11&1&10\end{pmatrix}
+$$
 
 The components individually have Gram 16H, 5H and 10H. For matching
-generators the collective combination c=(1,1,1) has Gram
+generators the collective combination $c=(1,1,1)$ has Gram
 
-    G(c) = sum_i c_i^2 G_ii
-           + sum_{i<j} c_i c_j (G_ij + G_ji).
+$$
+G(c)=\sum_i c_i^2G_{ii}+\sum_{i<j}c_ic_j(G_{ij}+G_{ji}).
+$$
 
 Here the diagonal contribution is 31H and the cross contribution
 is -30H. The entire sum has Gram H. This is why the mixed component
@@ -44,7 +47,7 @@ the bounded search uses coefficients 0,+1,-1.
     >>> r.certificate.ranks
     (0, 2, 4, 6)
 
-The first stage is W = span_Z(e1+e3+e5, e2+e4+e6).
+The first stage is $W=\operatorname{span}_{\mathbb Z}(e_1+e_3+e_5,e_2+e_4+e_6)$.
 The old pairwise generator cannot propose this first stage; a
 certified strictly increasing flag must be the canonical one, so
 it cannot replace W with a different stage. The wider generator
@@ -70,7 +73,9 @@ choice of candidate generator.
 
 The next example takes the rank-three Gram
 
-    [[12,-6,-6],[-6,5,2],[-6,2,4]]
+$$
+\begin{pmatrix}12&-6&-6\\-6&5&2\\-6&2&4\end{pmatrix}
+$$
 
 and does not divide the input into coordinate pairs. Candidate
 generators use individual coordinate vectors and signed sums of
@@ -95,7 +100,7 @@ moves available from another complement.
     True
 
 The short line is Z(e1+e2+e3), and its projected quotient has
-a rank-two semistable Gram isometric to [[4,2],[2,4]]. The algorithm
+a rank-two semistable Gram isometric to $\begin{pmatrix}4&2\\2&4\end{pmatrix}$. The algorithm
 compares slopes across different ranks using integer powers of exact
 squared covolumes. A rank-one-only search cannot certify this flag:
 

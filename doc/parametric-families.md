@@ -2,12 +2,12 @@
 
 We now derive a sufficient (and for the specified strict flag necessary)
 parameter region, before substituting numerical values. The slope
-convention is unchanged. The coefficient Gram is K tensor H, with
-H = [[2,1],[1,2]]. For integers m,n not both zero,
-m^2+mn+n^2 is a positive integer (complete the square), hence the
-shortest squared norm of H is 2. Its determinant is 3; 2^2 >= 3.
+convention is unchanged. The coefficient Gram is $K\otimes H$, with
+$H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. For integers m,n not both zero,
+$m^2+mn+n^2$ is a positive integer (complete the square), hence the
+shortest squared norm of H is 2. Its determinant is 3; $2^2\ge3$.
 Consequently every positive multiple dH is semistable by the
-rank-two criterion. Its squared covolume is 3d^2, so the slopes of
+rank-two criterion. Its squared covolume is $3d^2$, so the slopes of
 such blocks are ordered exactly as their positive scalars d.
 
 We use SymPy 1.14.0 for exact rational-function normalization and
@@ -21,28 +21,31 @@ e-graph or a general canonical filtration algorithm.
 
 ## 43. Two equal components, either sign
 
-Write a>0, 0<=t<a, b=s*t with s=+1 or -1. Thus t=|b|.
+Write $a>0,\quad 0\le t<a,\quad b=st$ with $s=\pm1$. Thus $t=|b|$.
 The coordinate blocks are aH. The mixed first generator is
-(1,-s), with complement (0,1); the determinant of this basis is 1.
-The pullback expansion is aH+aH-2tH = 2(a-t)H.
+$(1,-s)$, with complement $(0,1)$; the determinant of this basis is 1.
+The pullback expansion is $aH+aH-2tH=2(a-t)H$.
 
 In the adapted component basis the scalar matrix is
 
-    [[2(a-t), -s(a-t)],
-     [-s(a-t), a]]
+$$
+\begin{pmatrix}2(a-t)&-s(a-t)\\-s(a-t)&a\end{pmatrix}
+$$
 
 and its scalar Schur complement is
 
-    a - (a-t)^2/(2(a-t)) = (a+t)/2.
+$$
+a-\frac{(a-t)^2}{2(a-t)}=\frac{a+t}{2}.
+$$
 
 For any scalar block matrix tensored with H, the Schur complement
 is the scalar Schur complement tensored with H, since
-(dH)^(-1)=(1/d)H^(-1). Both pivots are positive on the domain,
+$(dH)^{-1}=d^{-1}H^{-1}$. Both pivots are positive on the domain,
 which also proves positivity of the original Gram by congruence.
-Saturation follows from the unimodular basis tensored with I_2.
+Saturation follows from the unimodular basis tensored with $I_2$.
 
-The strict inequality 2(a-t)<(a+t)/2 is equivalent to 3a<5t.
-Thus the mixed rank-two stage is canonical exactly when t>3a/5
+The strict inequality $2(a-t)<(a+t)/2$ is equivalent to $3a<5t$.
+Thus the mixed rank-two stage is canonical exactly when $t>3a/5$
 (for this proposed full two-stage flag). The opposite sign
 changes the actual sublattice, not the inequality.
 
@@ -67,16 +70,16 @@ changes the actual sublattice, not the inequality.
 
 ### The equality wall
 
-At t=3a/5, both quotient slopes coincide. A saturated extension
+At $t=3a/5$, both quotient slopes coincide. A saturated extension
 of semistable Euclidean lattices of the same slope mu is semistable:
-for any nonzero sublattice M, let N=M intersect W and P be its
-image under orthogonal projection to L/W. The kernel N and image P
+for any nonzero sublattice M, let $N=M\cap W$ and P be its
+image under orthogonal projection to $L/W$. The kernel N and image P
 are lattices, and ranks add. Orthogonal projection is contractive;
 using a basis of N and lifts of a basis of P, the volume formula
-gives covol(M) >= covol(N)covol(P). The rank-zero factor is 1.
-Semistability bounds the two factors below by exp(mu rank(N))
-and exp(mu rank(P)). Thus slope(M)>=mu. The volume formula for
-the full saturated extension gives slope(L)=mu. The same argument
+gives $\operatorname{covol}(M)\ge\operatorname{covol}(N)\operatorname{covol}(P)$. The rank-zero factor is 1.
+Semistability bounds the two factors below by $\exp(\mu\operatorname{rank}N)$
+and $\exp(\mu\operatorname{rank}P)$. Thus $\operatorname{slope}(M)\ge\mu$. The volume formula for
+the full saturated extension gives $\operatorname{slope}(L)=\mu$. The same argument
 applies inside any quotient, so consecutive tied blocks merge.
 
     >>> wall=family.specialize(5,3)
@@ -103,28 +106,35 @@ it rejects rather than extrapolating through a singular metric.
 
 ## 44. A collective rank-six family
 
-Use the unimodular component basis B=(e1+e2+e3,e2,e3).
-In that basis prescribe A = T D T^T, where
+Use the unimodular component basis $B=(e_1+e_2+e_3,e_2,e_3)$.
+In that basis prescribe $A=TDT^T$, where
 
-    T = [[1,0,0],[x,1,0],[y,z,1]]
-    D = diag(p,q,r)
+$$
+T=\begin{pmatrix}1&0&0\\x&1&0\\y&z&1\end{pmatrix},\qquad D=\operatorname{diag}(p,q,r)
+$$
 
-and p,q,r>0 with x,y,z arbitrary real scalars (rational in
-the executable specialization). Return K=B^(-T) A B^(-1).
+and $p,q,r>0$ with x,y,z arbitrary real scalars (rational in
+the executable specialization). Return $K=B^{-T}AB^{-1}$.
 Explicitly A has entries
 
-    A11=p, A12=px, A13=py,
-    A22=px^2+q, A23=pxy+qz, A33=py^2+qz^2+r.
+$$
+\begin{aligned}
+A_{11}&=p,& A_{12}&=px,& A_{13}&=py,\\
+A_{22}&=px^2+q,& A_{23}&=pxy+qz,& A_{33}&=py^2+qz^2+r.
+\end{aligned}
+$$
 
 Subtracting the first projection leaves
 
-    [[q,qz],[qz,qz^2+r]],
+$$
+\begin{pmatrix}q&qz\\qz&qz^2+r\end{pmatrix},
+$$
 
 and subtracting the second leaves r. These are exact symbolic
 cancellations, not fits to samples. The triangular congruence
-also proves positivity iff p,q,r>0. The proposed full strict
-flag has ranks 0,2,4,6 iff p<q<r on that domain.
-For p<=q<=r, merge adjacent equal pivots using the extension
+also proves positivity iff $p,q,r>0$. The proposed full strict
+flag has ranks 0,2,4,6 iff $p<q<r$ on that domain.
+For $p\le q\le r$, merge adjacent equal pivots using the extension
 argument above; decreasing pivots leave this flag inconclusive.
 There is no assertion that arbitrary coupling produces this flag.
 

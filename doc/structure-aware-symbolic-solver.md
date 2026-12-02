@@ -23,14 +23,18 @@ edges and one column per vertex with incoming edges. Store row neighborhoods
 as sets; no connector is executed. Given a positive integer regularizer
 lambda, define
 
-    G = A A^T + lambda I
-    ||v||_G^2 = ||A^T v||_2^2 + lambda ||v||_2^2.
+$$
+\begin{aligned}
+G&=AA^T+\lambda I\\
+\|v\|_G^2&=\|A^Tv\|_2^2+\lambda\|v\|_2^2.
+\end{aligned}
+$$
 
 G is positive definite even when A is rank deficient. Its Euclidean lattice
 is on integer row coefficients. Row and column permutations do not change
 the geometric problem except for a corresponding coordinate permutation.
 The regularizer and embedding are design choices, not a proven optimal
-representation. The dual construction A^T A could expose shared sources;
+representation. The dual construction $A^TA$ could expose shared sources;
 it is future work.
 
 A short difference e_i-e_j measures the symmetric difference of the two
@@ -50,7 +54,7 @@ not the canonical filtration of the full row lattice.
 
 The worked example uses six common destinations and one distinct destination
 per row. Its Gram matrix is ((8,6),(6,8)), determinant 28. The shortest
-difference has squared length 4, so 4^2 < 28 and the canonical filtration
+difference has squared length 4, so $4^2<28$ and the canonical filtration
 has a rank-one intermediate stage. The factorization shares the common
 neighborhood and keeps each residual row.
 

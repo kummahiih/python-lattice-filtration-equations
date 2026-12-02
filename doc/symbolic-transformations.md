@@ -119,7 +119,7 @@ metrics. Neither objective replaces the user's choice of explanation.
 
 ## 40. Expose why a collective lattice is short
 
-The metric of f is the pullback f^T G f. The expansion keeps diagonal
+The metric of f is the pullback $f^TGf$. The expansion keeps diagonal
 and paired cross terms with their symbolic operands and exact matrices.
 For three components it has three diagonal and three symmetrized
 cross contributions.
@@ -142,8 +142,12 @@ cross contributions.
 
 Thus the symbolic derivation is
 
-    f^T G f = (16 + 5 + 10)H + (-10 - 22 + 2)H
-            = 31H - 30H = H.
+$$
+\begin{aligned}
+f^TGf&=(16+5+10)H+(-10-22+2)H\\
+&=31H-30H=H.
+\end{aligned}
+$$
 
 The full matrix computation independently verifies the expanded metric,
 including repeated operands. Scalar grouping is optional: it rejects

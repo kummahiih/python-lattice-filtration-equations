@@ -7,8 +7,8 @@ Euclidean lattice, not the auxiliary row-neighborhood lattice.
 
 ## 13. A direct sum of groups is not an orthogonal decomposition
 
-Take L with Gram [[2,1],[1,2]] and the coordinate lines U=Z e1,
-V=Z e2. The group L is U direct-sum V, but the two directions have
+Take L with Gram $\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and the coordinate lines $U=\mathbb Z e_1$,
+$V=\mathbb Z e_2$. The group L is U direct-sum V, but the two directions have
 nonzero inner product. The quotient L/U uses the orthogonal projection
 of e2, not e2 itself.
 
@@ -28,9 +28,9 @@ norm is 2 and the squared covolume is 3). The canonical diagram is
 just C(Z)*C(L). A group decomposition does not certify geometric
 semistability of the whole filtration.
 
-For an unstable example use G=[[5,7],[7,12]]. The short line is
-u=e1-e2 and v=2e1-e2 is a complementary generator. Their basis
-change is unimodular; their Gram is [[3,1],[1,4]].
+For an unstable example use $G=\begin{pmatrix}5&7\\7&12\end{pmatrix}$. The short line is
+$u=e_1-e_2$ and $v=2e_1-e_2$ is a complementary generator. Their basis
+change is unimodular; their Gram is $\begin{pmatrix}3&1\\1&4\end{pmatrix}$.
 
     >>> basis,g,t=adapted_oblique_split()
     >>> basis
@@ -49,7 +49,7 @@ higher-rank filtration algorithm is still not implemented.
 
 ## 14. The dual reverses a non-coordinate canonical filtration
 
-For a lattice with Gram G, its dual basis has Gram G^{-1}. If u and v
+For a lattice with Gram G, its dual basis has Gram $G^{-1}$. If u and v
 are coefficient vectors in the original basis and its dual basis,
 their pairing is the ordinary integer dot product. The annihilator
 of a saturated sublattice A is the sublattice of the dual consisting
@@ -89,7 +89,7 @@ The quotient ranks reverse, and squared covolumes reciprocate.
 The program independently computes the dual flag, rather than merely
 reversing the primal output. To use the integer Gram solver, it clears
 rational denominators, computes the flag and divides each squared
-covolume by scale^rank. Uniform Gram scaling shifts every slope by
+covolume by $\operatorname{scale}^{\operatorname{rank}}$. Uniform Gram scaling shifts every slope by
 the same constant. The returned full bases are checked to be
 unimodular; complementary ranks and the integral pairing establish
 the annihilator relationship.
@@ -125,8 +125,8 @@ principle; they are not a formal proof for all Euclidean lattices.
 ## 16. Annihilator duality of a whole refinement diagram
 
 Return to the equal-slope diamond A -> P,Q -> B from the first
-collection. Annihilators reverse every inclusion: B^ann is contained
-in P^ann and Q^ann, which are contained in A^ann.
+collection. Annihilators reverse every inclusion: $B^{\mathrm{ann}}$ is contained
+in $P^{\mathrm{ann}}$ and $Q^{\mathrm{ann}}$, which are contained in $A^{\mathrm{ann}}$.
 
     C(A)*(C(P,Q)+I)*C(B)
 
