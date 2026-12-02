@@ -73,9 +73,12 @@ Nonorthogonal lattices of rank three or greater are deliberately unsupported; di
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
 Version 0.2.0 adds graph-to-lattice embedding, exact rank-two filtration-guided
 factorization candidates, and a direct neighborhood-intersection control.
-All candidates preserve the original graph equation's semantics. The full
-e-graph, higher-order lattice search and performance comparison remain future
-work. This prototype does not claim a speedup.
+All candidates preserve the original graph equation's semantics. Version 0.3.0 adds a bounded, proof-checked e-graph for ordinary C, + and *
+expressions, with congruence rebuilding, additive cost extraction, and
+plain/intersection/lattice modes. See [equality saturation](doc/equality-saturation.md)
+for worked examples, invariants, and limits. Higher-order lattice search,
+complete e-matching and performance comparisons remain future work.
+This prototype does not claim a speedup.
 
 ## References
 
