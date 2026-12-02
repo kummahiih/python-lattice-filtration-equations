@@ -189,3 +189,60 @@ implications, the weighted carry implication and re-rooted
 intersection frozen-edge equivalence. General finite-sum
 saturation is argued above, not formalized; the scheduler
 and Python correspondence remain outside Lean scope.
+
+## 5. Verified measurements and limitations
+
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46914232348)
+passed both Python versions (156 unit tests, 802 doctests, all
+executable collections and dependency audits) and all six Lean
+modules on the first attempt. PR #36 merged only after that
+success. Both Python jobs reproduced the following results.
+Off, bits and relational are the three matched inference modes.
+
+| Example | Full-Gram solutions | Off | Bits | Relational |
+| --- | --- | --- | --- | --- |
+| Disjoint | 1 | Stalled | Verified | Verified |
+| Maximal | 1 | Stalled | Verified | Verified |
+| Intermediate | 2 | Stalled | Stalled | Stalled |
+| Overlap conflict | 0 | Stalled | Infeasible | Infeasible |
+| Both full | 1 | Verified | Verified | Verified |
+| Collective | 4 | Stalled | Stalled | Stalled |
+| Width-limited collective | 4 | Stalled | Stalled | Stalled |
+
+In both active modes the kernel-free disjoint and maximal
+examples used zero kernel pattern tests, six diagonal checks,
+two pair scans and one formula cell. Their completed expression
+tree costs were respectively 33 and 34. In the intermediate
+case one pair scan yielded no additional bits. The conflicting
+case was rejected after one pair scan. The already-deducible
+both-full control had cost 49 in all modes; active modes added
+a pair scan without any deductive or expression improvement.
+
+| Collective mode | Known bits | Retained products | Kernel patterns | Diagonal checks | Pair scans | Formula cells |
+| --- | --- | --- | --- | --- | --- | --- |
+| Off | 13 | 0 | 121 | 10 | 0 | 3 |
+| Bits | 14 | 0 | 154 | 15 | 11 | 3 |
+| Relational | 15 | 7 | 245 | 25 | 25 | 3 |
+| Cap-one off | 11 | 0 | 0 | 10 | 0 | 1 |
+| Cap-one bits | 14 | 0 | 2 | 25 | 22 | 3 |
+| Cap-one relational | 14 | 11 | 3 | 35 | 36 | 3 |
+
+The independent exhaustive oracle examined 16, 8, 16, 8, 16,
+32768 and 32768 global assignments for the seven cases respectively.
+The collective example is a strict negative-bit prefix gain, not
+a demonstration of a shorter completed expression, a unique
+full-Gram solution or a faster computation. No strict additional
+bit gain occurred in the cap-one relational control, despite more
+retained facts. The product-filtered positive signature construction
+is implemented, but this collective example does not establish a
+positive incidence gained specifically from retaining products.
+The measured pair and pattern work increases rather than decreases
+here; work counters are not elapsed time or memory measurements.
+
+The finite-sum bound argument guarantees sound inference, not
+completeness. The next increment should investigate sound local
+projection of certified kernel/product constraints into the pair
+bounds, using explicit budgets and reproducible proof provenance.
+A useful positive control would be a category construction forced
+by that stronger projection but not by XX. A stalled result is
+inconclusive unless independently supported by a full-Gram oracle.

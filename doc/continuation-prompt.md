@@ -5,26 +5,99 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XX proposed increment: off-diagonal overlap deduction
+## Latest verified mathematical checkpoint XX and next increment XXI
 
-Live main rechecked at `2fc8aa3a682ae4d8aa3e6b9aec64fdbaef51a19e`
-(PR #35), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46911721891)
-passed (151 unit tests, 780 doctests per Python version, Lean).
-Upstream master unchanged. [XX](overlap-deduction.md) adds
-conservative per-column product bounds, exact sum saturation,
-retained product facts separate from observation bits and
-product-filtered collective kernel probes. Matched off/bits/
-relational controls include kernel-free differences, maximal
-overlap, intermediate stall, contradiction, width limit and a
-strict collective prefix gain despite four full-Gram solutions.
-Independent oracle, actual category stars, replay, full Gram,
-typed pair and kernel inclusions remain separate. Lean adds
-two-column saturation, product implications, weighted carry
-and re-rooted intersection. Verify exact-head CI before merge;
-record measurements and limitations. No dependency or upstream
-changes. Next explore projecting local kernel/product constraints
-into overlap bounds and collective saturation across several
-pairs without turning category deduction into global brute force.
+XX merged as [PR #36](https://github.com/kummahiih/python-lattice-filtration-equations/pull/36)
+at `f27e88642b16ceb1155984d64e781da98c7250c9`.
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46914232348)
+passed for `89779a05cfb163227301536b88bf2f1b10863652` on attempt 1:
+Python 3.10/3.12 each passed 156 unit tests, 802 doctests, all executable
+collections and dependency audits; Lean built all six modules.
+[Post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46914563741)
+was started; recheck it and the live main head. XIX final
+documentation CI 46911721891 passed on 2fc8aa3a682ae4d8aa3e6b9aec64fdbaef51a19e.
+Upstream master rechecked at 89b692af5b861c19be0add210ed5a9253811ea1e;
+no upstream or dependency changes.
+
+[Off-diagonal overlap deductions](overlap-deduction.md) adds active
+pairwise Gram premises. Per-column conservative product domains
+are calculated from the observed bits and retained same-pair facts.
+Their lower/upper sums bound the target overlap. Equality to either
+bound forces every individual product to the corresponding extremum.
+A forced product one forces both bits; product zero with a known
+positive partner forces the other absent. Product zero with neither
+bit known is a relational premise, not two zero bits. Retained
+products filter subsequent kernel patterns when both endpoints
+are in the relation support. The scheduler does not yet project
+all kernel and product constraints into the overlap bounds.
+Three modes off/bits/relational retain identical kernel caps and
+diagonal settings, and mode off is checked against XIX.
+Actual category differences, upper-saturation formulas and
+product-augmented signature cells are synthesized only from
+prior known domains, positives and certified product classes.
+Replay checks all prefixes, actual edges and boundary repair;
+a complete graph must match the independent full Gram and
+typed pair inclusion, plus the independent kernel inclusion
+when nonempty. The small global oracle is strictly a control.
+Lean proves two-column saturation, product implications,
+weighted carry with a product premise and re-rooted intersection
+frozen-edge equivalence. General finite-sum saturation is proved
+mathematically in the docs, not formalized. The complete scheduler
+and Python correspondence are not Lean theorems.
+
+Both Python jobs reproduced the results: disjoint and maximal
+overlap examples (kernel rank zero) stall without overlaps and
+verify in both active modes, with final tree costs 33 and 34.
+An intermediate overlap leaves two full-Gram realizations and
+all modes stall. An incompatible positive overlap is rejected
+by the active modes; the original stalls. In the 25-incidence
+weighted collective example, four full-Gram realizations exist.
+The off/bits/relational modes all stall, but know 13/14/15
+incidences respectively; the relational mode retains seven
+product facts. Local pattern tests are 121/154/245, diagonal
+checks 10/15/25, pair scans 0/11/25, formula cells 3/3/3.
+The local cap-one case knows 11/14/14 incidences and gains
+no additional bit from retained products over bit-only.
+No runtime improvement or full-Gram completeness is claimed.
+A positive gain specifically attributable to product-filtered
+kernel inference has not yet been established in the collective
+experiment; its strict gain is a negative bit.
+
+**Next mathematical task (XXI):** project the consequences
+of certified local kernel relations and already retained
+product facts into overlap and diagonal bounds. Start with
+the actual category relation a+b=d+e+2f and derive the exact
+set of possible products within an enumerated column support.
+Unlike XX, the projected domains may exclude a product even
+when neither endpoint is individually known. Intersect only
+sound projected domains; with insufficient pattern budget use
+the conservative prior domain, not an empty set. Compare
+against XX off/bits/relational controls with matched budgets.
+Investigate whether projected pair bounds or a small certified
+joint sum of overlap entries can force previously unresolved
+positive incidences, and construct corresponding category
+formulas from named observation and constraint classes.
+Prefer a minimal explicit example with independently specified
+Gram and a proof-level derivation. Include cases where the
+stronger projection still stalls, full-Gram ambiguity remains,
+or a false target is rejected. Test all claimed bits and
+product facts against the exhaustive small full-Gram oracle
+where feasible, including incomplete prefixes, and measure
+pattern work, pair probes, formula cells and actual expression
+cost separately. Consider proof provenance for projected
+products (relation index, support, retained facts, column
+choice set or reproducible certificate). Keep kernel and
+product constraints as mathematical premises for category
+deduction, not an unrestricted brute-force Gram solver.
+Explore Lean lemmas about projection and saturation and
+preserve existing formal scope. No upstream change absent a
+demonstrated category-algebra deficiency.
+
+Maintain the continuous [research and worked examples](../README.md#research-and-worked-examples-for-human-reasoning)
+I–XX list; append XXI only for a mathematical increment.
+Preserve existing regression coverage, proof obligations and security
+pins. Work on a PR, merge only after exact-head CI, and verify
+default-branch CI.
 
 ## Prior verified mathematical checkpoint XIX and original task XX
 
