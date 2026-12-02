@@ -110,6 +110,8 @@ witnesses and explicit pullback metric expansions. Run
 
 ## Research directions
 
+[Continuation prompt](doc/continuation-prompt.md): research checkpoint and next parametric lattice-family experiments.
+
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
 Version 0.2.0 adds graph-to-lattice embedding, exact rank-two filtration-guided
 factorization candidates, and a direct neighborhood-intersection control.
