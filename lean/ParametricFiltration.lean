@@ -58,4 +58,13 @@ theorem three_norm_lower_bound (m p q s : Int)
       (m ≤ q ∧ m ≤ s)) : 2*m ≤ p+q+s := by
   omega
 
+/-- Denominator-cleared Schur cancellation for any entry of the
+binary tail in a rank-six collective tensor family. Division by p
+in the rational Gram calculation requires p > 0 separately. -/
+theorem binary_tail_schur (p b x y : Int) :
+    p * (b + p*x*y) - (p*x)*(p*y) = p*b := by
+  have h : p * (p*x*y) = (p*x)*(p*y) := by ac_rfl
+  rw [Int.mul_add, h]
+  omega
+
 end ParametricFiltration
