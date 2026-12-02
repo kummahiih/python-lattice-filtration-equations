@@ -46,6 +46,7 @@ theorem example_norm :
 theorem example_det : determinant (pairGram 6 1 1 1) = 28 := by decide
 
 theorem example_destabilizing : destabilizing (pairGram 6 1 1 1) 1 (-1) := by
+  unfold destabilizing
   decide
 
 /-- A contrasting pair with only one common destination. -/
