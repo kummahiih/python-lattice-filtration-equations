@@ -50,7 +50,9 @@ theorem example_destabilizing : destabilizing (pairGram 6 1 1 1) 1 (-1) := by
 
 /-- A contrasting pair with only one common destination. -/
 theorem example_not_destabilizing :
-    ¬ destabilizing (pairGram 1 1 1 1) 1 (-1) := by decide
+    ¬ destabilizing (pairGram 1 1 1 1) 1 (-1) := by
+  unfold destabilizing
+  decide
 
 /-- A rank-two quotient has squared covolume D/a. Express the strict
 slope comparison by the exact cross-multiplied inequality (a > 0),
