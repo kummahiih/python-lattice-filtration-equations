@@ -32,18 +32,19 @@ theorem greatest_optimizer {X : Type} (le : X → X → Prop)
   have he : score (join a f)=score f := by omega
   have hr := hrank (join a f) he
   have eq := hstrict f (join a f) (hright a f) hr
-  rw [← eq]
+  rw [eq]
   exact hleft a f
 
 /-- Cross-threshold optimality rules out any positive rank gap. -/
 theorem nested_gap (a b m j t u k : Int)
     (ht : u<t) (hk : 0≤k) (ha : m≤a) (hb : j≤b)
     (hc : a+b+(t-u)*k≤m+j) : k=0 := by
-  by_contra hn
-  have hp : 0<k := by omega
-  have hd : 0<t-u := by omega
-  have hprod := Int.mul_pos hd hp
-  omega
+  by_cases hn : k=0
+  · exact hn
+  · have hp : 0<k := by omega
+    have hd : 0<t-u := by omega
+    have hprod := Int.mul_pos hd hp
+    omega
 
 theorem split_bound (w a m j : Int)
     (hs : w+a≤m+j) : w≤m+(j-a) := by omega
@@ -74,8 +75,9 @@ theorem rectangle_cap {X : Type} (h l : X → Prop) (e : X → X → Prop) :
   classical
   constructor
   · intro hn b hb a ha
-    by_contra he
-    exact hn a b ⟨⟨ha,hb⟩,he⟩
+    by_cases he : e a b
+    · exact he
+    · exact False.elim (hn a b ⟨⟨ha,hb⟩,he⟩)
   · intro he a b hn
     exact hn.2 (he b hn.1.2 a hn.1.1)
 
