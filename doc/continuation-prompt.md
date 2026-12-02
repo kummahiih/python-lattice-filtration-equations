@@ -14,9 +14,13 @@ and security hardening. Read the current
 and [vulnerability assessment](vulnerability-assessment.md). The
 weak-coupling rank-four region is now proved semistable by the
 swap/rotation symmetry argument, not by unsuccessful discovery.
-The next open research directions are larger semistable blocks,
-unequal-component families and symbolic discovery of invariant
-subspaces or adapted bases. Recheck CI and dependencies before changes.
+The [unequal-component classification](unequal-family-classification.md)
+now covers all positive binary component Grams. The
+[larger A2 blocks](a2-larger-blocks.md) certify supplied flags with
+rank-two/four tensor quotients, including a collective rank-six family
+and equal-slope extensions. Open directions include exact discovery of
+adapted bases in larger component dimensions and certificates for
+semistable blocks beyond these tensor families. Recheck CI and dependencies before changes.
 
 ## Objective
 
@@ -107,7 +111,7 @@ does not prove commutativity: 2 then 3 differs from direct 5.
 For map composition, f.then(g) means first f then g, hence matrix GF.
 Use $f^TGf$ for pullback, not an ambiguous dual/adjoint notation.
 
-## Next task: parametric lattice families
+## Historical task: parametric lattice families (implemented in IX–XII)
 
 Build worked examples and reusable exact symbolic derivations of
 conditions on coupling parameters for a whole family to have a given
@@ -170,5 +174,31 @@ distinguish what is proved from what Python tests establish.
   and remaining limitations honestly. Do not publish packages unless
   explicitly requested.
 
-Start the next session by inspecting the baseline and implementing
-the parametric examples, not by repeating the already-completed work.
+## Next research session
+
+Recheck main and the CI state of [PR #22](https://github.com/kummahiih/python-lattice-filtration-equations/pull/22)
+before relying on the new implementation. The exact-head verification
+and merge are not implied by this checkpoint.
+
+- Read XII and the new a2_blocks.py before extending the certifier.
+  Its input is a supplied unimodular component row basis and component
+  ranks with increments one or two. Output ranks are doubled; the
+  unrestricted certify_flag API remains unchanged. The collective
+  family has a canonical (0,2,6) flag exactly when the binary tail B
+  is semistable and the first scale satisfies p^2 < det B; equality
+  merges by the extension theorem. A decreasing or unstable proposed
+  flag is inconclusive, not proof of semistability.
+- Investigate full rank-six tensor classification via common rotation
+  and duality: proper invariant canonical stages have rank two or four,
+  and a rank-four first stage corresponds to a rank-two annihilator in
+  the dual flag. Derive and check exact primal/dual minimum bounds,
+  including the scaling in the dual A2 Gram. This is a proposed
+  research direction, not a result established by XII.
+- Develop auditable exact rank-three component minimum certificates
+  and adapted-basis discovery (including nonunit coefficients), using
+  the supplied-flag certificate as an independent check where supported.
+  Record negative controls and keep all proof/implementation boundaries
+  explicit. Do not equate failed discovery with a semistability proof.
+
+Start by inspecting the current CI and repository rather than repeating
+completed examples or relying on historical test counts.
