@@ -525,7 +525,7 @@ theorem KHom.then_passes {α : Type} {a b c : KObj α}
     (f : KHom a b) (g : KHom b c) :
     (f.then g).graph.sinks .identity ↔
       f.graph.sinks .identity ∧ g.graph.sinks .identity := by
-  simp [then, Graph.mul]
+  simp [KHom.then, Graph.mul]
 
 theorem KHom.nonpass_ideal_left {α : Type} {a b c : KObj α}
     (f : KHom a b) (g : KHom b c) (hf : ¬ f.graph.sinks .identity) :
@@ -547,7 +547,7 @@ theorem KHom.full_left_edge_union {α : Type} {a b c : KObj α}
     (f.then g).graph.edges u v ↔ f.graph.edges u v ∨ g.graph.edges u v := by
   have fixed := congrArg (fun z : Graph α => z.edges u v) f.right_fixed
   simp only [Graph.mul] at fixed
-  simp only [then, Graph.mul]
+  simp only [KHom.then, Graph.mul]
   grind
 
 theorem KHom.full_right_edge_union {α : Type} {a b c : KObj α}
@@ -556,7 +556,7 @@ theorem KHom.full_right_edge_union {α : Type} {a b c : KObj α}
     (f.then g).graph.edges u v ↔ f.graph.edges u v ∨ g.graph.edges u v := by
   have fixed := congrArg (fun z : Graph α => z.edges u v) g.left_fixed
   simp only [Graph.mul] at fixed
-  simp only [then, Graph.mul]
+  simp only [KHom.then, Graph.mul]
   grind
 
 end GraphAlgebra
