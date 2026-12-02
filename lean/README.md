@@ -76,3 +76,9 @@ or general shortest-vector theorem is claimed.
 `four_grouped_context` in CertifiedTransformation states the graph rewrite
 with arbitrary residual edges and repaired interfaces under the explicit
 balanced-column premise. It does not formalize the Python norm search.
+
+XIV adds `missing_bit_necessary`, `missing_bit_sufficient`, `missing_bit_unique`,
+`inferred_star_edges` and `inferred_completion_context`: the Boolean deduction
+and category-algebra completion with an explicit edge premise and repaired ports.
+The Python integer-pattern enumeration and Gram nullspace computation are not
+formalized in Lean.

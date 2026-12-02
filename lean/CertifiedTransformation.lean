@@ -331,3 +331,72 @@ theorem four_grouped_context {α : Type} (ra rb rc rd : Ports α)
     (add (fourExpanded ra rb rc rd a b c d) rest).graph.edges u v).trans (he u v)
 
 end GraphAlgebra
+
+
+namespace GraphAlgebra
+
+/-- The Boolean formula for the unique missing incidence. -/
+def missingBit (a b c : Bool) : Bool :=
+  ((a || b) && !c) || (a && b)
+
+theorem missing_bit_necessary (a b c d : Bool)
+    (h : a.toNat + b.toNat = c.toNat + d.toNat) :
+    d = missingBit a b c := by
+  cases a <;> cases b <;> cases c <;> cases d <;> simp_all [missingBit]
+
+/-- The two containment conditions suffice for the construction. -/
+theorem missing_bit_sufficient (a b c : Bool)
+    (h₁ : a && b = true → c = true)
+    (h₂ : c = true → a || b = true) :
+    a.toNat + b.toNat = c.toNat + (missingBit a b c).toNat := by
+  cases a <;> cases b <;> cases c <;> simp_all [missingBit]
+
+theorem missing_bit_unique (a b c d e : Bool)
+    (hd : a.toNat + b.toNat = c.toNat + d.toNat)
+    (he : a.toNat + b.toNat = c.toNat + e.toNat) : d = e :=
+  (missing_bit_necessary a b c d hd).trans
+    (missing_bit_necessary a b c e he).symm
+
+/-- The actual category + and - expression, with a common re-rooted row.
+Port repair is intentionally separate from this edge statement. -/
+def inferredStar {α : Type} (p : Ports α) (a b c : Port α → Bool) : Term α :=
+  let x := star p (fun v => a v = true)
+  let y := star p (fun v => b v = true)
+  let z := star p (fun v => c v = true)
+  add (sub (add x y) z) (sub x (sub x y))
+
+theorem inferred_star_edges {α : Type} (p : Ports α)
+    (a b c d : Port α → Bool)
+    (h : ∀ v, (a v).toNat + (b v).toNat = (c v).toNat + (d v).toNat)
+    (u v : Port α) :
+    (inferredStar p a b c).graph.edges u v ↔
+      (star p (fun w => d w = true)).graph.edges u v := by
+  have hd := missing_bit_necessary (a v) (b v) (c v) (d v) (h v)
+  clear h
+  simp only [inferredStar, add, sub, ordinary, Graph.add, Graph.sub, star_edges]
+  rw [hd]
+  by_cases hp : p u <;> by_cases hu : u = .identity <;>
+    by_cases hv : v = .identity <;> cases ha : a v <;>
+    cases hb : b v <;> cases hc : c v <;>
+    simp [hp,hu,hv,ha,hb,hc,missingBit]
+
+/-- Adding the inferred star and repairing the boundary recovers a
+complete ordinary term, provided its remaining edges are the known rest.
+The theorem does not identify that term with the incomplete graph. -/
+theorem inferred_completion_context {α : Type} (p : Ports α)
+    (a b c d : Port α → Bool) (rest original : Term α)
+    (h : ∀ v, (a v).toNat + (b v).toNat = (c v).toNat + (d v).toNat)
+    (hk : original.kind = .ordinary)
+    (he : ∀ u v, (add rest (star p (fun w => d w = true))).graph.edges u v ↔
+      original.graph.edges u v) :
+    contextEq (repair (add rest (inferredStar p a b c))
+      original.graph.sinks original.graph.sources) original := by
+  apply repair_recovers _ _ hk
+  intro u v
+  exact (by
+    simp only [add, ordinary, Graph.add]
+    rw [inferred_star_edges p a b c d h u v] :
+    (add rest (inferredStar p a b c)).graph.edges u v ↔
+    (add rest (star p (fun w => d w = true))).graph.edges u v).trans (he u v)
+
+end GraphAlgebra

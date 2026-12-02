@@ -177,3 +177,8 @@ No license has been selected for this new project; the upstream library retains 
 [XIII: collective incidence relations and checked quotient derivations](doc/graph-relations.md)
 starts from real category terms and compares geometry with direct column grouping.
 Run `python -m lattice_filtration_equations.graph_relations` for the experiment.
+
+[XIV: deduction of missing category equations](doc/graph-completion.md)
+uses exact Gram kernel constraints and integer relations to reconstruct unknown
+binary neighborhoods, distinguishing completion from equivalence rewriting.
+Run `python -m lattice_filtration_equations.graph_completion`.
