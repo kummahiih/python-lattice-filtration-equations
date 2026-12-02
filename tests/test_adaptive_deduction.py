@@ -1,6 +1,6 @@
 import unittest
 
-from lattice_filtration_equations.adaptive_examples import batch, compare, metrics
+from lattice_filtration_equations.adaptive_examples import batch, compare, metrics, competing_formulas, nonempty_stall
 from lattice_filtration_equations.compositional_deduction import deduce, expression_cost
 from lattice_filtration_equations.deduction_examples import contradiction, full_adder
 from lattice_filtration_equations.kernel_examples import adder
@@ -13,9 +13,9 @@ class AdaptiveDeductionTests(unittest.TestCase):
             with self.subTest(example=ex.name):
                 programs,control = compare(ex)
                 adaptive = programs[3]
-                if ex.name in ("adder","permuted-adder","cycle","four-input"):
+                if ex.name in ("adder","permuted-adder","cycle","four-input","competing-formulas"):
                     self.assertEqual(adaptive.status,"verified")
-                elif ex.name=="no-kernel":
+                elif ex.name in ("no-kernel","nonempty-stall"):
                     self.assertEqual(adaptive.status,"stalled")
                 elif ex.name=="fractional":
                     self.assertEqual(adaptive.status,"infeasible")
@@ -36,6 +36,21 @@ class AdaptiveDeductionTests(unittest.TestCase):
             self.assertTrue(step.premise.follows_from(p.deduction.premises))
         self.assertTrue(context_equal(p.result,ex.solve("pool").result))
         self.assertGreater(metrics(p)[4],0)
+
+    def test_competing_formulas(self):
+        programs,_ = compare(competing_formulas())
+        fixed,adaptive = programs[2:4]
+        self.assertEqual(fixed.deduction.steps[0].rule,"signature")
+        self.assertEqual(adaptive.deduction.steps[0].rule,"disjoint-union")
+        self.assertLess(metrics(adaptive)[-1],metrics(fixed)[-1])
+        self.assertTrue(context_equal(fixed.result,adaptive.result))
+
+    def test_stalled_nonempty_kernel(self):
+        programs,control = compare(nonempty_stall())
+        self.assertTrue(programs[3].discovery.basis)
+        self.assertEqual(programs[3].status,"stalled")
+        self.assertEqual(control.status,"underdetermined_by_kernel")
+        self.assertIsNone(programs[3].result)
 
     def test_conflict_and_cost(self):
         ex = contradiction()

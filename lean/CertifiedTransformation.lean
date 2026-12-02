@@ -509,6 +509,6 @@ theorem weighted_pair_unique (p q : Int) (a b c d : Bool)
       p * Int.ofNat c.toNat + q * Int.ofNat d.toNat) :
     a = c ∧ b = d := by
   cases a <;> cases b <;> cases c <;> cases d <;>
-    simp_all [Bool.toNat] <;> omega
+    simp [Bool.toNat] at h <;> simp <;> omega
 
 end GraphAlgebra

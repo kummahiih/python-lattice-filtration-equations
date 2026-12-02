@@ -26,6 +26,27 @@ def four_input():
                        "verified","verified","verified")
 
 
+def competing_formulas():
+    rows = ("c","e","a","b","d")
+    columns = tuple("xyzw")
+    term = _start((("c","x"),("e","y"),("a","xyzw"),("b","zw")),boundary=True)
+    # Independent counts: D has size two and is disjoint from B.
+    gram = ((2,0,1,0,1),(0,2,1,0,1),(1,1,5,2,2),
+            (0,0,2,3,0),(1,1,2,0,3))
+    return GramExample("competing-formulas",term,rows,columns,("d",),gram,
+                       "verified","verified","verified")
+
+
+def nonempty_stall():
+    # A=xy is observed. D and E are disjoint singletons but neither
+    # their Gram nor their sum tells which singleton is which.
+    term = _start((("a","xy"),))
+    gram = ((3,1,1),(1,2,0),(1,0,2))
+    return GramExample("nonempty-stall",term,tuple("ade"),tuple("xy"),
+                       tuple("de"),gram,"stalled","stalled",
+                       "underdetermined_by_kernel")
+
+
 def metrics(program):
     d = program.deduction
     return (program.status,program.discovery.examined,
@@ -56,8 +77,8 @@ def compare(ex):
 
 
 def batch():
-    return (adder(),adder(permuted=True),cycle(),four_input(),no_kernel(),
-            fractional(),wrong_metric(),wrong_known())
+    return (adder(),adder(permuted=True),cycle(),four_input(),competing_formulas(),
+            no_kernel(),nonempty_stall(),fractional(),wrong_metric(),wrong_known())
 
 
 def main():

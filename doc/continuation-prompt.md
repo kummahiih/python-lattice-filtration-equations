@@ -21,6 +21,23 @@ compare actual proof choices and global costs, and investigate bounded
 lookahead or explicit partial observation masks if supported by a concrete
 category-equation obstruction. No upstream or dependency changes.
 
+### XVII initial observations and revision
+
+PR #30 first head ce6ac73c95544ff5faed0667c6bcf3b990479cac
+[CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46904461358)
+passed the Python 3.12 executable batch; Lean failed due to simp
+recursion. The revised tactic uses simplification only on the arithmetic
+equation before omega. The first four examples showed no improvement
+over the fixed pool and much more pattern work. The cycle had fewer
+steps (2 vs 3) but worse final tree cost (103 vs 91).
+A mathematical closure argument proves order independence for a
+consistent fixed pool under exhaustive local rescanning. The revision
+adds a positive control (union versus generic difference signature)
+and a nonempty-kernel ambiguity control. Recheck all exact-head jobs,
+record the new observations and do not merge on a Python-only success.
+The suggested next direction is a specialized category difference
+rule and proof-level cost/limited lookahead, not geometric optimization.
+
 ## Prior verified checkpoint and original task XVII
 
 Start from main at `a0f8dac18a9d087ec0e558a4571facf8129c018f`
