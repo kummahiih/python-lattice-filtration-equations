@@ -5,6 +5,49 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
+## Latest verified checkpoint and next increment XVII
+
+Start from main at `a0f8dac18a9d087ec0e558a4571facf8129c018f`
+(PR #28, documentation-only). [Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46899776600)
+passed for `a5b2185e3cbcd40785512d991405e00c1a26d3e2` on attempt 2,
+after retrying a Lean bootstrap HTTP 403. [Post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46900084463)
+passed all three jobs on attempt 1. XVI remains the latest mathematical
+increment (133 unit tests and 697 doctests per Python version, executable
+collections, dependency audit and Lean build). Upstream master was
+rechecked at `89b692af5b861c19be0add210ed5a9253811ea1e`; retain the
+existing immutable dependency pin. Recheck the live heads and CI at the
+start of the next session.
+
+**Presentation:** [Research and worked examples for human reasoning](../README.md#research-and-worked-examples-for-human-reasoning)
+is now one continuous numbered collection I–XVI. Append XVII there,
+with a descriptive title, human-readable mathematical explanation,
+executable documentation and a runnable example module. Do not separate
+category-equations-first work from human-readable examples, and do not
+count this documentation-only PR as a research increment.
+
+**Next mathematical task (XVII):** adaptive premise selection from a
+certified, overcomplete Gram-kernel pool. Read
+[kernel deduction](kernel-deduction.md) and
+[compositional deduction](compositional-deduction.md) first.
+The existing pool mode is fixed-order with rescanning, not adaptive
+scoring. Explore currently known neighborhoods, active unknown support,
+unique binary decodability and the size/readability of actual category
+expressions. Retain all original spanning constraints, check integer
+provenance and replay every step, then independently compare the entire
+target Gram and verify the typed inclusion using an independent basis.
+Keep the original category algebra unchanged.
+
+Compare the new strategy with raw, sparse, fixed-pool, elimination and
+simultaneous controls under explicit matched budgets. Include the
+permuted adder, cyclic negative control, a larger composed example and
+genuinely stalled or inconsistent cases. Report combination and pattern
+counts separately from expression costs; do not infer runtime or memory
+improvement from counts. Preserve negative results and distinguish
+inconclusive search from infeasibility or ambiguity. Add executable
+examples, regression tests and relevant Lean lemmas where feasible.
+Partial observation masks remain an open follow-on, not an assumed
+capability. Update this checkpoint and merge only after exact-head CI.
+
 ## Current priority: category equations first
 
 The original category-equations algebra is the primary research subject.
