@@ -19,6 +19,7 @@ jobs:
       - run: python -m lattice_filtration_equations.examples
       - run: python -m lattice_filtration_equations.advanced_examples
       - run: python -m lattice_filtration_equations.dual_examples
+      - run: python -m lattice_filtration_equations.coupled_examples
   lean:
     runs-on: ubuntu-latest
     steps:
