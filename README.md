@@ -60,7 +60,7 @@ The prototype implements two exact cases:
 
 All determinant and threshold computations use Python integers and fractions, not floating-point logarithms. A rank-r quotient's squared covolume is stored as a rational number; its slope is log(quotient_det_squared)/(2*r). The graph uses the actual filtration stages as nodes. The library is not itself a numerical lattice solver: the arithmetic algorithm determines which stages are canonical, then the graph equations encode them.
 
-Nonorthogonal lattices of rank three or greater are deliberately unsupported; diagonal Gram matrices are supported at any positive rank. This is not a general Harder–Narasimhan algorithm, a speedup claim, or a recreation of the paper's quantum sampler. The orthogonal method takes O(n²) input inspection and O(n log n) sorting; the graph closure uses O(k²) explicit edges for k stages. Graph term construction may cost more due to upstream implementation details.
+General canonical flag discovery for nonorthogonal lattices of rank three or greater is deliberately unsupported; the worked examples can certify supplied flags with rank-one/two quotients. diagonal Gram matrices are supported at any positive rank. This is not a general Harder–Narasimhan algorithm, a speedup claim, or a recreation of the paper's quantum sampler. The orthogonal method takes O(n²) input inspection and O(n log n) sorting; the graph closure uses O(k²) explicit edges for k stages. Graph term construction may cost more due to upstream implementation details.
 
 ## Tests and verification
 
@@ -81,7 +81,10 @@ quotient maps. Run `python -m lattice_filtration_equations.advanced_examples`
 for the corresponding solver comparisons. The [third collection](doc/dual-lattice-examples.md)
 adds oblique decompositions, rational quotient metrics, dual canonical flags
 and annihilator reversal of refinement diagrams. Run
-`python -m lattice_filtration_equations.dual_examples` for its comparisons.
+`python -m lattice_filtration_equations.dual_examples` for its comparisons. The [fourth collection](doc/coupled-lattice-examples.md)
+certifies supplied higher-rank flags in coupled semistable components and
+uses the symbolic algebra to select the canonical subdiagram. Run
+`python -m lattice_filtration_equations.coupled_examples`.
 
 ## Research directions
 

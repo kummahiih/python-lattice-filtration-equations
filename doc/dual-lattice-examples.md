@@ -192,3 +192,7 @@ mathematical duality theorem on its own.
 The next natural step is to explore more complicated direct sums
 of semistable pieces and genuinely nonorthogonal higher-rank flags,
 where a simple ordering of basis lengths is insufficient.
+
+## Continue
+
+[Worked examples IV: coupled semistable components](coupled-lattice-examples.md).
