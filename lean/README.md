@@ -126,3 +126,12 @@ XXI adds two weighted product exclusions, a positive suffix implication
 and frozen-edge equivalence for a projected-region difference.
 The finite projection soundness argument is in the documentation;
 no Lean correspondence theorem for the enumerator or scheduler is claimed.
+
+XXII extends GraphAlgebra with balanced ordinary multiplication laws,
+componentwise refinement and universal meet/join, boundary clique
+identities and necessity, matched edge union and an unrestricted
+associativity counterexample. These prove the key graph-model laws
+used by the categorical interpretation. The category constructions
+and relabeling Gram functor are proved mathematically in the docs and
+checked in Python, not instantiated as Mathlib categories; full
+Python correspondence remains outside Lean scope.

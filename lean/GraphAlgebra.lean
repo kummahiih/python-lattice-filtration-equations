@@ -205,3 +205,176 @@ theorem balanced_four_signatures (a b c d : Bool)
   cases a <;> cases b <;> cases c <;> cases d <;> simp_all
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- Equality of the two ordinary pass-through flags. -/
+def Balanced {α : Type} (g : Graph α) : Prop :=
+  g.sinks .identity ↔ g.sources .identity
+
+def GraphLe {α : Type} (a b : Graph α) : Prop :=
+  (∀ p, a.sinks p → b.sinks p) ∧
+  (∀ p, a.sources p → b.sources p) ∧
+  (∀ u v, a.edges u v → b.edges u v)
+
+def passUnit {α : Type} : Graph α :=
+  (C (fun p => p = .identity)).graph
+
+theorem balanced_closed {α : Type} (a b : Graph α)
+    (ha : Balanced a) (hb : Balanced b) : Balanced (a.mul b) := by
+  simp [Balanced, Graph.mul] at *
+  grind
+
+/-- Only the middle flag equality is needed for associativity
+of ordinary multiplication; no literal dispatch is assumed. -/
+theorem balanced_mul_assoc {α : Type} (a b c : Graph α)
+    (hb : Balanced b) : (a.mul b).mul c = a.mul (b.mul c) := by
+  unfold Balanced at hb
+  apply graph_ext
+  · intro p
+    simp only [Graph.mul]
+    grind
+  · intro p
+    simp only [Graph.mul]
+    grind
+  · intro u v
+    simp only [Graph.mul]
+    grind
+
+theorem passUnit_left {α : Type} (a : Graph α) :
+    passUnit.mul a = a := by
+  apply graph_ext
+  · intro p
+    simp [passUnit, C, Graph.mul]
+  · intro p
+    simp only [passUnit, C, Graph.mul]
+    grind
+  · intro u v
+    simp [passUnit, C, Graph.mul, emptyEdges]
+    <;> grind
+
+theorem passUnit_right {α : Type} (a : Graph α) :
+    a.mul passUnit = a := by
+  apply graph_ext
+  · intro p
+    simp only [passUnit, C, Graph.mul]
+    grind
+  · intro p
+    simp [passUnit, C, Graph.mul]
+  · intro u v
+    simp [passUnit, C, Graph.mul, emptyEdges]
+    <;> grind
+
+theorem graphLe_mul {α : Type} {a b c d : Graph α}
+    (h : GraphLe a b) (k : GraphLe c d) :
+    GraphLe (a.mul c) (b.mul d) := by
+  rcases h with ⟨hs,ht,he⟩
+  rcases k with ⟨ks,kt,ke⟩
+  refine ⟨?_,?_,?_⟩
+  · intro p
+    simp only [Graph.mul]
+    grind
+  · intro p
+    simp only [Graph.mul]
+    grind
+  · intro u v
+    simp only [Graph.mul]
+    grind
+
+theorem graph_join_universal {α : Type} (a b c : Graph α) :
+    GraphLe (a.add b) c ↔ GraphLe a c ∧ GraphLe b c := by
+  simp only [GraphLe, Graph.add]
+  grind
+
+theorem graph_meet_universal {α : Type} (a b c : Graph α) :
+    GraphLe c (a.sub (a.sub b)) ↔ GraphLe c a ∧ GraphLe c b := by
+  classical
+  simp only [GraphLe, Graph.sub]
+  grind
+
+def cliqueGraph {α : Type} (s : Ports α) : Graph α :=
+  ⟨s,s,fun u v => s u ∧ s v⟩
+
+theorem clique_realized {α : Type} (s : Ports α) (h : ¬ s .identity) :
+    (C s).graph.mul (C s).graph = cliqueGraph s := by
+  apply graph_ext
+  · intro p
+    simp only [C, Graph.mul, cliqueGraph]
+    grind
+  · intro p
+    simp only [C, Graph.mul, cliqueGraph]
+    grind
+  · intro u v
+    simp only [C, Graph.mul, cliqueGraph, emptyEdges]
+    grind
+
+theorem clique_left_identity {α : Type} (a : Graph α)
+    (hs : ¬ a.sinks .identity) (ht : ¬ a.sources .identity)
+    (h : ∀ u v, a.sinks u → a.sinks v → a.edges u v) :
+    (cliqueGraph a.sinks).mul a = a := by
+  apply graph_ext
+  · intro p
+    simp only [cliqueGraph, Graph.mul]
+    grind
+  · intro p
+    simp only [cliqueGraph, Graph.mul]
+    grind
+  · intro u v
+    simp only [cliqueGraph, Graph.mul]
+    grind
+
+theorem clique_right_identity {α : Type} (a : Graph α)
+    (hs : ¬ a.sinks .identity) (ht : ¬ a.sources .identity)
+    (h : ∀ u v, a.sources u → a.sources v → a.edges u v) :
+    a.mul (cliqueGraph a.sources) = a := by
+  apply graph_ext
+  · intro p
+    simp only [cliqueGraph, Graph.mul]
+    grind
+  · intro p
+    simp only [cliqueGraph, Graph.mul]
+    grind
+  · intro u v
+    simp only [cliqueGraph, Graph.mul]
+    grind
+
+theorem clique_left_necessary {α : Type} (a : Graph α)
+    (h : (cliqueGraph a.sinks).mul a = a) :
+    ∀ u v, a.sinks u → a.sinks v → a.edges u v := by
+  intro u v hu hv
+  have hh : ((cliqueGraph a.sinks).mul a).edges u v :=
+    Or.inl ⟨hu,hv⟩
+  rwa [h] at hh
+
+theorem clique_right_necessary {α : Type} (a : Graph α)
+    (h : a.mul (cliqueGraph a.sources) = a) :
+    ∀ u v, a.sources u → a.sources v → a.edges u v := by
+  intro u v hu hv
+  have hh : (a.mul (cliqueGraph a.sources)).edges u v :=
+    Or.inr (Or.inl ⟨hu,hv⟩)
+  rwa [h] at hh
+
+theorem matched_product_union {α : Type} (a b : Graph α)
+    (hmatch : a.sources = b.sinks)
+    (hclique : ∀ u v, a.sources u → a.sources v → a.edges u v)
+    (u v : Port α) :
+    (a.mul b).edges u v ↔ a.edges u v ∨ b.edges u v := by
+  simp only [Graph.mul]
+  rw [← hmatch]
+  grind
+
+/-- Actual ordinary middle term with an unmatched I port destroys
+associativity of the unrestricted upstream multiplication. -/
+theorem unbalanced_assoc_counterexample :
+    ¬ graphEq
+      (mul (mul (C (fun p : Port Bool => p = .atom false))
+                 (mul (C (fun p => p = .identity)) O))
+           (C (fun p => p = .atom true)))
+      (mul (C (fun p : Port Bool => p = .atom false))
+           (mul (mul (C (fun p => p = .identity)) O)
+                (C (fun p => p = .atom true)))) := by
+  intro h
+  have hp := congrArg (fun g : Graph Bool => g.edges (.atom false) (.atom true)) h
+  simp [mul, C, O, ordinary, Graph.mul, emptyEdges, emptyPorts] at hp
+
+end GraphAlgebra
