@@ -5,7 +5,40 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## Latest verified checkpoint and next increment XVII
+## XVII proposed increment: adaptive premise selection
+
+Live main was rechecked at `f510d2483ca16ba7bec28b9444eac76688c9b20e`
+(PR #29), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46902878172) successful. Upstream master unchanged.
+The proposed [XVII](adaptive-deduction.md) retains the fixed certified pool,
+replays every step, scores locally unique actual category expressions by
+incremental tree cost per inferred row, and checks full Gram and an
+independent typed basis. Includes matched controls and a four-input carry
+chain, executable documentation, regressions and a signed binary-weight
+Lean lemma. Local cloning and Lean were unavailable; exact-head CI and
+actual output counts must be checked before merging. Do not infer a runtime
+improvement from pattern or expression counts. Next inspect CI results,
+compare actual proof choices and global costs, and investigate bounded
+lookahead or explicit partial observation masks if supported by a concrete
+category-equation obstruction. No upstream or dependency changes.
+
+### XVII initial observations and revision
+
+PR #30 first head ce6ac73c95544ff5faed0667c6bcf3b990479cac
+[CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46904461358)
+passed the Python 3.12 executable batch; Lean failed due to simp
+recursion. The revised tactic uses simplification only on the arithmetic
+equation before omega. The first four examples showed no improvement
+over the fixed pool and much more pattern work. The cycle had fewer
+steps (2 vs 3) but worse final tree cost (103 vs 91).
+A mathematical closure argument proves order independence for a
+consistent fixed pool under exhaustive local rescanning. The revision
+adds a positive control (union versus generic difference signature)
+and a nonempty-kernel ambiguity control. Recheck all exact-head jobs,
+record the new observations and do not merge on a Python-only success.
+The suggested next direction is a specialized category difference
+rule and proof-level cost/limited lookahead, not geometric optimization.
+
+## Prior verified checkpoint and original task XVII
 
 Start from main at `a0f8dac18a9d087ec0e558a4571facf8129c018f`
 (PR #28, documentation-only). [Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46899776600)
