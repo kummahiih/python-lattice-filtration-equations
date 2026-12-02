@@ -115,6 +115,13 @@ certifier, merges equal-slope blocks by the extension theorem, and
 retains symbolic and typed metric identities separately. Run
 `python -m lattice_filtration_equations.parametric`.
 
+The [tenth collection](doc/equal-family-classification.md) completes the
+equal-component rank-four family by symmetry: the swap and common A2
+rotation exclude every other proper canonical stage. This proves
+semistability for the entire weak-coupling region, independently of
+bounded discovery. Run
+`python -m lattice_filtration_equations.equal_classification`.
+
 ## Dependency security
 
 See the [dependency vulnerability assessment](doc/vulnerability-assessment.md)

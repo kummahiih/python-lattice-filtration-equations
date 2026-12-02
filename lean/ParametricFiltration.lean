@@ -31,4 +31,23 @@ theorem collective_cancellation (p u v q w r : Int) :
       (2*(u-q-w) + 2*(v-w-r) + 2*w) = p := by
   omega
 
+/-- Coordinate rotation on one A2 component. -/
+def rotate (v : Int × Int) : Int × Int := (-v.2, v.1 + v.2)
+
+/-- The integer coordinate identity J^2 - J + I = 0.
+The real eigenline argument using its negative discriminant is in the
+documentation, not a formal real vector-space theorem here. -/
+theorem rotation_relation (v : Int × Int) :
+    rotate (rotate v) = ((rotate v).1 - v.1, (rotate v).2 - v.2) := by
+  apply Prod.ext <;> simp [rotate] <;> omega
+
+/-- Adding and subtracting the unnormalized swap projections recovers
+twice the respective component coordinates. -/
+theorem swap_split (u v : Int × Int) :
+    ((u.1+v.1)+(u.1-v.1), (u.2+v.2)+(u.2-v.2)) =
+        (2*u.1,2*u.2) ∧
+    ((u.1+v.1)-(u.1-v.1), (u.2+v.2)-(u.2-v.2)) =
+        (2*v.1,2*v.2) := by
+  constructor <;> apply Prod.ext <;> omega
+
 end ParametricFiltration
