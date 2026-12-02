@@ -15,7 +15,7 @@ coordinates. For $p>0$, $a>0$, $D=ac-b^2>0$ and arbitrary real x,y, set
 $$
 B=\begin{pmatrix}a&b\cr b&c\end{pmatrix},\qquad
 T=\begin{pmatrix}1&0&0\cr x&1&0\cr y&0&1\end{pmatrix},
-\qquad A=T\,\mathrm{diag}(p,B)\,T^T.
+\qquad A=T \mathrm{diag}(p,B) T^T.
 $$
 
 Here K is the original scalar Gram, given by $K=U^{-1}AU^{-T}$,
