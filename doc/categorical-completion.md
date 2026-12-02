@@ -279,3 +279,28 @@ is claimed. No lattice computation or new dependency is
 needed. The next direction is to construct categorical
 operations and their certificates directly in the completed
 interpretation, with the original expressions as realizations.
+
+## 7. Verified results
+
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46931723960)
+passed for the implementation on Python 3.10 and 3.12 (174 unit
+tests and 886 doctests per version), all executable collections,
+dependency audits and six Lean modules. PR #41 merged after success.
+Both Python jobs reproduced the singleton controls:
+
+| Finite check | Count |
+| --- | ---: |
+| Contextual states | 16 |
+| Idempotents | 14 |
+| Karoubi arrows | 471 |
+| Isomorphic ordered object pairs | 32 |
+| Split idempotent endomorphisms | 54 |
+
+The two-label regression checked all 512 states, including 322
+idempotents, and all 256 ordered pairs of the 16 edge objects
+for the product criterion. The 81 covering pairs have 4096
+cones across their possible test objects, each checked against
+its unique mediator. The remaining pairs are excluded by
+hom-cardinality comparisons over every candidate product object.
+These are finite controls of the general proofs, not evidence of
+an unrestricted category interpretation or runtime advantage.
