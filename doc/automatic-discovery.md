@@ -124,3 +124,7 @@ Run:
 
 The output shows candidate choices, certificates and solver comparisons.
 The geometric search and graph reconstruction are separate algorithms.
+
+## Continue
+
+[Collective relations and unpaired discovery](collective-relations.md).

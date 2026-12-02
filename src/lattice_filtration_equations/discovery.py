@@ -6,7 +6,7 @@ projected covolume. All successful flags pass the independent verifier.
 Failure to find a certificate is explicitly inconclusive.
 """
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 from functools import reduce
 from operator import mul, add
 
@@ -39,28 +39,33 @@ class DiscoveryResult:
         return self.certificate is not None
 
 
-def _moves(blocks):
-    """Choose one block or add/subtract a second matching block.
+def _moves(blocks, max_support=2):
+    """Choose a signed combination of up to max_support matching blocks.
 
-    Replace the first selected block by its combination and retain all
-    other blocks. Moving that block to the front is unimodular.
+    The first nonzero coefficient is +1. Replacing that pivot block by
+    the combination, then moving it to the front, is unimodular.
     """
     for i in range(len(blocks)):
         c = tuple(int(j == i) for j in range(len(blocks)))
         yield c, blocks[i], blocks[:i]+blocks[i+1:]
-    for i,j in combinations(range(len(blocks)),2):
-        for sign in (-1,1):
-            c = tuple(1 if k==i else sign if k==j else 0
-                      for k in range(len(blocks)))
-            b = tuple(tuple(x+sign*y for x,y in zip(u,v))
-                      for u,v in zip(blocks[i],blocks[j]))
-            yield c,b,blocks[:i]+blocks[i+1:]
+    for width in range(2,min(max_support,len(blocks))+1):
+        for indices in combinations(range(len(blocks)),width):
+            i = indices[0]
+            for signs in product((-1,1),repeat=width-1):
+                weights = dict(zip(indices,(1,)+signs))
+                c = tuple(weights.get(j,0) for j in range(len(blocks)))
+                b = tuple(tuple(sum(c[j]*blocks[j][k][l] for j in indices)
+                                for l in range(len(blocks[i][k])))
+                          for k in range(len(blocks[i])))
+                yield c,b,blocks[:i]+blocks[i+1:]
 
 
-def discover_block_flag(matrix,max_candidates=1000):
+def discover_block_flag(matrix,max_candidates=1000, *, max_support=2):
     """Search a bounded family of rank-two quotient flags.
 
-    Input coordinates are grouped into consecutive pairs. At each step
+    Input coordinates are grouped into consecutive pairs. max_support=2
+    preserves the pairwise baseline; larger values allow collective moves.
+    At each step
     project away from the accepted prefix and rank the proposed next
     blocks by squared covolume. Require exact rank-two semistability and
     a strict increase from the previous quotient. Backtrack if necessary.
@@ -68,6 +73,8 @@ def discover_block_flag(matrix,max_candidates=1000):
     A successful result is a canonical flag by the certificate theorem;
     a failure does not establish semistability or nonexistence of a flag.
     """
+    if type(max_support) is not int or max_support < 1:
+        raise ValueError("max_support must be a positive integer")
     if type(max_candidates) is not int or max_candidates < 0:
         raise ValueError("max_candidates must be a nonnegative integer")
     g = _rational_matrix(matrix)
@@ -90,7 +97,7 @@ def discover_block_flag(matrix,max_candidates=1000):
                 raise AssertionError("Search produced an invalid certificate")
             return cert, steps
         candidates = []
-        for combination,b,rest in _moves(remaining):
+        for combination,b,rest in _moves(remaining,max_support):
             if examined >= max_candidates:
                 break
             examined += 1
@@ -120,13 +127,13 @@ def discover_block_flag(matrix,max_candidates=1000):
     return DiscoveryResult(found[0],found[1],examined,"certified")
 
 
-def discovered_diagram(matrix,max_candidates=1000):
+def discovered_diagram(matrix,max_candidates=1000, *, max_support=2):
     """A discovered flag and its genuine category-equation inclusion chain.
 
     Stage labels refer to prefixes of the certificate's unimodular basis.
     This constructs the graph only after the geometric certificate passes.
     """
-    result = discover_block_flag(matrix,max_candidates)
+    result = discover_block_flag(matrix,max_candidates,max_support=max_support)
     if not result.found:
         return result,None
     _,_,C = from_operator(lambda a,b: None)

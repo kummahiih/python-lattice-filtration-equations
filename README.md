@@ -92,6 +92,12 @@ resulting flag. It also compares the upstream opt-in structural rule
 with the original solver. Run `python -m lattice_filtration_equations.discovery`.
 The search is bounded and does not discover arbitrary higher-rank flags.
 
+The [sixth collection](doc/collective-relations.md) discovers collective
+signed relations across three components and rank-one/two flags without
+a prescribed coordinate pairing. It includes a reusable symbolic selection
+identity and exact metric expansion. Run
+`python -m lattice_filtration_equations.collective`.
+
 ## Research directions
 
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
