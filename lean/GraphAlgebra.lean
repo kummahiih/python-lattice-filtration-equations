@@ -560,3 +560,104 @@ theorem KHom.full_right_edge_union {α : Type} {a b c : KObj α}
   grind
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- Original graph addition distributes on each side of the ordinary
+product. These laws do not assert preservation of the empty join. -/
+theorem graph_mul_add {α : Type} (a b c : Graph α) :
+    a.mul (b.add c) = (a.mul b).add (a.mul c) := by
+  apply graph_ext
+  · intro p; simp only [Graph.mul, Graph.add]; grind
+  · intro p; simp only [Graph.mul, Graph.add]; grind
+  · intro u v; simp only [Graph.mul, Graph.add]; grind
+
+theorem graph_add_mul {α : Type} (a b c : Graph α) :
+    (a.add b).mul c = (a.mul c).add (b.mul c) := by
+  apply graph_ext
+  · intro p; simp only [Graph.mul, Graph.add]; grind
+  · intro p; simp only [Graph.mul, Graph.add]; grind
+  · intro u v; simp only [Graph.mul, Graph.add]; grind
+
+def KHom.join {α : Type} {a b : KObj α}
+    (f g : KHom a b) : KHom a b where
+  graph := f.graph.add g.graph
+  balanced := by
+    have hf := f.balanced
+    have hg := g.balanced
+    simp only [Balanced, Graph.add] at *
+    grind
+  left_fixed := by rw [graph_mul_add, f.left_fixed, g.left_fixed]
+  right_fixed := by rw [graph_add_mul, f.right_fixed, g.right_fixed]
+
+theorem KHom.join_then {α : Type} {a b c : KObj α}
+    (f g : KHom a b) (h : KHom b c) :
+    (f.join g).then h = (f.then h).join (g.then h) := by
+  apply ext_graph
+  exact graph_add_mul _ _ _
+
+theorem KHom.then_join {α : Type} {a b c : KObj α}
+    (f : KHom a b) (g h : KHom b c) :
+    f.then (g.join h) = (f.then g).join (f.then h) := by
+  apply ext_graph
+  exact graph_mul_add _ _ _
+
+/-- The unary implication constraints are closed under both meet and join.
+The finite dependency representation uses these pointwise laws. -/
+theorem unary_dependency_lattice (a b c d : Prop)
+    (h : a → b) (k : c → d) :
+    ((a ∧ c) → (b ∧ d)) ∧ ((a ∨ c) → (b ∨ d)) := by
+  grind
+
+/-- The lifted zero is a new constructor, not the original literal O
+nor any ordinary graph, even the least graph of the hom. -/
+abbrev ZHom {α : Type} (a b : KObj α) := Option (KHom a b)
+
+def zId {α : Type} (a : KObj α) : ZHom a a :=
+  some (KHom.identity a)
+
+def zComp {α : Type} {a b c : KObj α}
+    (f : ZHom a b) (g : ZHom b c) : ZHom a c :=
+  match f, g with
+  | some x, some y => some (x.then y)
+  | _, _ => none
+
+def zJoin {α : Type} {a b : KObj α}
+    (f g : ZHom a b) : ZHom a b :=
+  match f, g with
+  | some x, some y => some (x.join y)
+  | none, y => y
+  | x, none => x
+
+theorem zComp_assoc {α : Type} {a b c d : KObj α}
+    (f : ZHom a b) (g : ZHom b c) (h : ZHom c d) :
+    zComp (zComp f g) h = zComp f (zComp g h) := by
+  cases f <;> cases g <;> cases h <;> simp [zComp, KHom.then_assoc]
+
+theorem zComp_identity_left {α : Type} {a b : KObj α} (f : ZHom a b) :
+    zComp (zId a) f = f := by
+  cases f <;> simp [zComp, zId, KHom.identity_then]
+
+theorem zComp_identity_right {α : Type} {a b : KObj α} (f : ZHom a b) :
+    zComp f (zId b) = f := by
+  cases f <;> simp [zComp, zId, KHom.then_identity]
+
+theorem zComp_zero_left {α : Type} {a b c : KObj α} (f : ZHom b c) :
+    zComp (none : ZHom a b) f = none := by
+  cases f <;> rfl
+
+theorem zComp_zero_right {α : Type} {a b c : KObj α} (f : ZHom a b) :
+    zComp f (none : ZHom b c) = none := by
+  cases f <;> rfl
+
+theorem zComp_join_left {α : Type} {a b c : KObj α}
+    (f g : ZHom a b) (h : ZHom b c) :
+    zComp (zJoin f g) h = zJoin (zComp f h) (zComp g h) := by
+  cases f <;> cases g <;> cases h <;> simp [zComp, zJoin, KHom.join_then]
+
+theorem zComp_join_right {α : Type} {a b c : KObj α}
+    (f : ZHom a b) (g h : ZHom b c) :
+    zComp f (zJoin g h) = zJoin (zComp f g) (zComp f h) := by
+  cases f <;> cases g <;> cases h <;> simp [zComp, zJoin, KHom.then_join]
+
+end GraphAlgebra

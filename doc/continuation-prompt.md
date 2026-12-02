@@ -5,7 +5,60 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## Latest verified mathematical checkpoint XXIV and next increment XXV
+## XXV proposed mathematical increment — awaiting exact-head verification
+
+Live main at session start: 4d84b3e3ad81c7e762c9e3dbcad7b56326e12fef
+(PR #44); upstream master unchanged at 89b692af5b861c19be0add210ed5a9253811ea1e.
+XXIV PR #43's three jobs were rechecked as successful; workflow search
+did not return post-merge runs for #43 or #44. The local runtime could
+not resolve GitHub, and neither the pinned Python package nor Lean was
+installed. No local integration or Lean build is claimed.
+
+[XXV](hom-enrichment.md) derives the least typed arrow and all hom
+states as order ideals of an explicit acyclic dependency poset,
+with forced/forbidden bits removed. The poset is the canonical
+join-irreducible poset by principal-ideal generation. Actual addition
+and difference intersection realize the lattice operations; actual
+multiplication distributes over nonempty joins but fails meet
+preservation and least-arrow absorption in a singleton frame.
+The distinct formal bottom extension is a quantaloid with the
+universal nonempty-join functor extension property; every hom needs
+a new zero for faithful completion in a nonempty frame. The Rees
+quotient by the nonpassing ideal is a category with zero morphisms
+but is not join preserving in general. Imposing join preservation
+as well forces the flag-only quotient. These constructions are
+distinct from literal O, C(), and geometric or typed-map equality.
+
+New runnable example, exhaustive singleton control, selected two-label
+and empty-frame tests, zero/quotient tests, and typed Lean join and
+formal-zero laws are proposed on the XXV branch. Recheck exact PR
+head CI, record real test counts and failures, and merge only after
+both Python versions and Lean pass. Verify default-branch CI after
+merge. An independent Boolean-state control predicts 196 homs, 471 arrows,
+1911 parallel pairs, 191282 distributivity checks, 7808 meet failures
+and 2440 least-arrow absorption failures on each side. The actual
+upstream term table regression asserts the first five counts; the
+flag quotient and least requested-bit completion are also exercised.
+No runtime improvement or upstream CI counts are claimed yet;
+no changes to dependencies, security pins or upstream.
+
+**Next mathematical task (XXVI), after XXV is verified:** investigate
+residuation in the free-zero quantaloid. For fixed arrows, derive
+explicit greatest compatible left and right factors whose product
+is below a specified typed target; use dependency ideals and forced
+bits to explain infeasibility and when the result is the new zero.
+Derive a human-readable residual rule from the actual graph product,
+compare with independent exhaustive hom enumeration, and examine when
+an inequality solution becomes an exact factorization. Explore
+composition of principal ideals as a compact human proof calculus.
+Prove the adjoint inequalities and universal maximality, check
+singleton, empty and two-label examples, and formalize key typed
+laws in Lean where feasible. Preserve category semantics and all
+previous controls. Do not equate order residuals with the original
+category subtraction or claim a speedup without measurements.
+Keep the continuous I–XXV list; append XXVI only for new mathematics.
+
+## Prior verified mathematical checkpoint XXIV and original task XXV
 
 XXIV merged as [PR #43](https://github.com/kummahiih/python-lattice-filtration-equations/pull/43)
 at `a2ea2e426d37c533f1cfb36d972a2e41bd7c587e`.

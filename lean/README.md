@@ -150,3 +150,10 @@ Graph.mul. These are intrinsic category laws in the existing model,
 not Mathlib instances. The reflection/coreflection hom bijections and
 factorization criterion are proved in the docs and checked in Python;
 full Python correspondence remains open.
+
+XXV adds typed hom joins and their two composition-distribution laws,
+a pointwise implication closure lemma, and the typed Option extension
+with separate zero, identity, associativity, zero absorption and binary
+join-distribution laws. The full finite ideal representation, meet
+closure and universal properties are mathematical proofs in the docs;
+no full Sup category instance or Python correspondence is claimed.
