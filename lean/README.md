@@ -24,19 +24,31 @@ lake build
   difference-vector norm formula and positivity, and checks both the
   destabilizing and contrasting examples with exact arithmetic.
 
+- **CertifiedTransformation.lean** connects a finite pair of actual graph
+  neighborhoods to their computed Gram matrix, exact destabilizing gate,
+  and a real C,+,* expression with delta-boundary repair using O and -.
+  Its main theorem `guidedCandidate_sound` proves that every returned
+  proposal has a valid arithmetic certificate and is contextually equal
+  to the original ordinary term, given the original's edge decomposition.
+  It proves the relation-to-expression bridge, delta repair equivalence
+  and an example with terminated sources. A contrasting pair is rejected.
+
 ## Scope
 
 The predicate model generalizes finite sets, but does not formalize Python
 runtime objects, arbitrary category-valued atoms, callback execution, or
 the exact implementation of the e-graph. The literal kind models the
-upstream dispatch and the term equality model retains it. Boundary repair
-is specified by removing the entire old boundary and adding the desired
-one; the Python code uses only the differences. The pairwise factoring
-lemma is a relation-level identity, not a theorem that every lattice
-relation yields a graph rewrite.
+upstream dispatch and the term equality model retains it. Boundary repair now has both a full specification and a proved equivalent
+delta-set version. The latter always includes the empty boundary terms;
+Python skips empty ones and omits empty residual stars for compactness.
+The bridge proves the two-row factorization plus unchanged connections
+under an explicit edge-decomposition premise. It is not a theorem that
+every lattice relation yields a graph rewrite.
 
 The lattice arithmetic proves the stated certificate, not general
 canonical filtration, shortest-vector optimality, or Gauss reduction.
-A full proof of the rank-two canonical filtration algorithm, exact
-delta-repair equivalence, and e-graph extraction remain future work.
+The gate tests a destabilizing primitive difference line; it does not
+prove it is the shortest line selected by Gauss reduction. A full proof
+of the rank-two canonical filtration algorithm, correspondence with all
+Python control-flow choices, and e-graph extraction remain future work.
 There are no admitted theorems (sorry) in these files.
