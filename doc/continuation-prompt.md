@@ -16,7 +16,9 @@ and [46936859196](https://github.com/kummahiih/python-lattice-filtration-equatio
 Both latter Python logs confirm 191 unit tests, 960 doctests, all
 examples and audits, including actual singleton residual counts
 (71598,319804,48212,23386,39284,32314,10198).
-Post-merge verification: not yet confirmed complete; recheck exact main commit.
+Post-merge [46938745856](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46938745856)
+and [46938479087](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46938479087)
+passed all six reported checks on the exact merge commit.
 Upstream master unchanged at 89b692af5b861c19be0add210ed5a9253811ea1e.
 
 [XXVII](simultaneous-equations.md) handles finite fixed-target upper
