@@ -74,6 +74,7 @@ jobs:
       - run: python -m lattice_filtration_equations.passing_categories_examples
       - run: python -m lattice_filtration_equations.hom_enrichment_examples
       - run: python -m lattice_filtration_equations.residuation_examples
+      - run: python -m lattice_filtration_equations.simultaneous_equations_examples
   lean:
     runs-on: ubuntu-latest
     steps:
