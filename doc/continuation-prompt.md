@@ -1,9 +1,29 @@
-# Continuation prompt: symbolic lattice filtration research
+# Continuation prompt: category-equations-first symbolic research
 
 Checkpoint: 2026-12-02. Use this file as the prompt for the next research
 session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
+
+## Current priority: category equations first
+
+The original category-equations algebra is the primary research subject.
+Lattice filtration, exact geometry and typed maps are instruments for
+discovering and deriving new category-equation structures, not ends in
+themselves. The recent IX–XII work substantially advanced geometric
+classification but most of those algorithms compute a filtration first
+and only afterward encode it as a graph. That is a useful supporting
+result, not yet evidence that category equations can derive the
+filtration or that higher-rank geometry improves the equation solver.
+
+Return to the two-way loop: actual category expression -> structural
+embedding -> mathematical discovery -> proposed category expression ->
+contextual verification -> human-readable derivation. Also investigate
+how starting from a category expression and its candidate decompositions
+can organize a mathematical proof before metric evaluation. Prioritize
+new expressive and deductive capabilities, not merely shorter output.
+Do not start another pure lattice classification unless it addresses a
+specific demonstrated obstruction in this loop.
 
 ## Subsequent research
 
@@ -18,22 +38,27 @@ The [unequal-component classification](unequal-family-classification.md)
 now covers all positive binary component Grams. The
 [larger A2 blocks](a2-larger-blocks.md) certify supplied flags with
 rank-two/four tensor quotients, including a collective rank-six family
-and equal-slope extensions. Open directions include exact discovery of
-adapted bases in larger component dimensions and certificates for
-semistable blocks beyond these tensor families. Recheck CI and dependencies before changes.
+and equal-slope extensions. These results are supporting tools for the category-equation research.
+Recheck CI and dependencies before changes.
 
 ## Objective
 
 Continue the research in `kummahiih/python-lattice-filtration-equations`
 (main), using `kummahiih/python-category-equations` (master). Inspired by
 canonical lattice filtration in Anthropic's lattice research, our goal is
-a classical symbolic calculus that helps humans understand, manipulate
-and derive complex lattice structures. Computational optimization is a
+a classical symbolic calculus centered on the original category equations
+that helps humans understand, manipulate and derive complex structures,
+including lattices. Computational optimization is a
 secondary, independently tested goal. Do not equate shorter expressions
 with mathematical insight or claim a speedup without measurements.
 The original category-equation algebra must remain intact.
 
 ## Verified baseline
+
+- PR #22 is merged into main at `b3c8664eb8a88e5a1a6aee3cf177ca9afa06a365`.
+  [Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46867345990)
+  succeeded for head `8a47c79048ee7a322487a8e3a1551859045a4fa5`.
+  Recheck current main and CI; the following older counts are historical.
 
 - Upstream 1.1.0, master `89b692af5b861c19be0add210ed5a9253811ea1e`;
   lattice dependency pinned to upstream PR #4 head
@@ -174,31 +199,84 @@ distinguish what is proved from what Python tests establish.
   and remaining limitations honestly. Do not publish packages unless
   explicitly requested.
 
-## Next research session
+## Next research session: derive category equations with collective geometry
 
-Recheck main and the CI state of [PR #22](https://github.com/kummahiih/python-lattice-filtration-equations/pull/22)
-before relying on the new implementation. The exact-head verification
-and merge are not implied by this checkpoint.
+Begin with [the graph-to-lattice design](structure-aware-symbolic-solver.md),
+[equality saturation](equality-saturation.md), [the certified bridge](certified-transformation.md),
+[collective relations](collective-relations.md), and [typed symbolic maps](symbolic-transformations.md).
+Read the actual upstream implementation, research candidates.py, saturation.py,
+egraph.py, semantics.py, collective.py and tests before writing code.
+The current graph lattice gate considers only rank-two row neighborhoods;
+its proposals are a subset of direct pairwise intersections. The newer
+collective and A2 examples do not yet change that candidate generator.
 
-- Read XII and the new a2_blocks.py before extending the certifier.
-  Its input is a supplied unimodular component row basis and component
-  ranks with increments one or two. Output ranks are doubled; the
-  unrestricted certify_flag API remains unchanged. The collective
-  family has a canonical (0,2,6) flag exactly when the binary tail B
-  is semistable and the first scale satisfies p^2 < det B; equality
-  merges by the extension theorem. A decreasing or unstable proposed
-  flag is inconclusive, not proof of semistability.
-- Investigate full rank-six tensor classification via common rotation
-  and duality: proper invariant canonical stages have rank two or four,
-  and a rank-four first stage corresponds to a rank-two annihilator in
-  the dual flag. Derive and check exact primal/dual minimum bounds,
-  including the scaling in the dual A2 Gram. This is a proposed
-  research direction, not a result established by XII.
-- Develop auditable exact rank-three component minimum certificates
-  and adapted-basis discovery (including nonunit coefficients), using
-  the supplied-flag certificate as an independent check where supported.
-  Record negative controls and keep all proof/implementation boundaries
-  explicit. Do not equate failed discovery with a semistability proof.
+### First experiment: higher-order relation to actual category rewrite
 
-Start by inspecting the current CI and repository rather than repeating
-completed examples or relying on historical test counts.
+Start from real category expressions constructed using from_operator,
+rather than choosing an arbitrary Gram and wrapping its answer in C.
+Build a small reproducible family of binary adjacency patterns with
+three or more interacting row neighborhoods, including shared motifs,
+collective signed dependencies, and adversarial false positives.
+Derive the exact Gram from those terms. Investigate whether a collective
+short relation or a certified higher-rank block can identify a useful
+factorization or decomposition that the current pairwise candidate
+generator cannot propose directly. For example, a short relation
+e1+e2-e3-e4 is a hypothesis about collective neighborhoods, not a
+graph identity. Work out the corresponding incidence patterns and
+prove the proposed rewrite separately. Do not assume arbitrary A2
+tensor metrics arise from binary adjacency embeddings.
+
+Construct candidates from actual upstream C, I, O, +, * and - terms.
+Keep explicit residual terms and restore both exposed interfaces.
+Check contextual equality of every complete proposal, including
+literal I/O behavior and connector identity. Reject false positives
+without changing semantics. If useful, add an opt-in collective
+candidate mode or rule, preserving existing defaults and controls.
+The lattice method need not outperform direct combinatorial discovery;
+a negative result or a simpler direct rule is valuable when documented.
+
+### Second experiment: category equations as a derivation language
+
+Use a concrete lattice decomposition or quotient tower to express
+alternative derivations as real category terms before the final
+metric calculation. Let graph reasoning expose candidate paths,
+intermediate stages or repeated structure. Carry typed map and metric
+certificates alongside the graph; explicitly distinguish path
+incidence from equality of composed maps and geometric isometry.
+Investigate a reusable bridge that maps a valid graph-derived candidate
+to independently checked typed pullback/quotient identities. Do not
+reinterpret original graph addition as linear addition, multiplication
+as matrix composition, or literal I/O as typed identity/zero.
+
+### Acceptance for the next increment
+
+- At least one executable worked example starts from a genuine
+  category equation and ends with a checked derivation or an explicit
+  counterexample explaining why the proposed geometric rule fails.
+  Merely encoding an already computed filtration is not sufficient.
+- Show the original expression, intermediate expressions, geometric
+  certificate, proposed rewrite, residual/boundary repair, and checked
+  result. Explain the structural insight for humans.
+- Compare upstream elementary and opt-in structural search, ordinary
+  saturation, direct intersection/combinatorial control, and the new
+  geometry-guided variant at matched budgets when applicable. Report
+  candidate counts, verified results, final costs, negative controls
+  and, if claiming efficiency, measured runtime/memory. Distinguish
+  candidate generation from full search and from global optimality.
+- Add executable Markdown, regression tests for literal I/O and
+  exposed endpoints, an example module, and a Lean bridge theorem
+  where feasible. State all premises and the boundary of each proof.
+  Preserve existing tests, dependency/security pins and toolchain.
+- Prefer changes in the research repo; change upstream only for a
+  demonstrated generic category-equation deficiency. No breaking
+  semantics, no new dependencies without review, no package releases.
+- Update this continuation prompt with the actual outcome and open
+  questions. Open a PR and merge only after exact-head CI succeeds.
+
+The rank-six classification via rotation/duality and exact rank-three
+minimum certificates remain legitimate future mathematical directions.
+Defer them until a specific category-equation experiment needs them;
+they are not the next standalone objective. The XII certifier remains
+available for supplied rank-two/four tensor quotients, with tied blocks
+merged only by the extension theorem. A failed search is never a
+semistability proof.
