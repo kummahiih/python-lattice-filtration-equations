@@ -1,0 +1,160 @@
+"""Bounded equality saturation with optional geometric proposal rules."""
+from dataclasses import dataclass
+from typing import Any
+
+from category_equations import Adder, CategoryOperations
+from .candidates import lattice_candidates, intersection_candidates
+from .egraph import EGraph, NodeBudgetExceeded, RewriteWitness, expression_cost
+
+
+@dataclass(frozen=True)
+class SaturationResult:
+    original: Any
+    expression: Any
+    original_cost: int
+    cost: int
+    rounds: int
+    enodes: int
+    eclasses: int
+    created_enodes: int
+    proposals: int
+    geometric_proposals: int
+    stop_reason: str
+    witnesses: tuple[RewriteWitness, ...]
+
+    @property
+    def savings(self):
+        return self.original_cost - self.cost
+
+    def verify(self):
+        """Check each local equivalence and the final full-expression equality.
+
+        These witnesses are an audit log of class merges, not a linear proof
+        path. The final extraction witness certifies the whole expression.
+        """
+        return (self.expression == self.original
+                and expression_cost(self.expression) == self.cost
+                and expression_cost(self.original) == self.original_cost
+                and all(w.verify() for w in self.witnesses))
+
+
+def _binary(term, op):
+    p = term.processed_term
+    if p is not None and p.operation == op:
+        return p.sink, p.source
+    return None
+
+
+def _ordinary(term, C):
+    """Algebraic rules on a concrete e-node instantiation."""
+    add, mul = CategoryOperations.ADD, CategoryOperations.ARROW
+    parts = _binary(term, add)
+    if parts is not None:
+        a, b = parts
+        yield "add-commute", b + a
+        if a == b:
+            yield "add-idempotent", a
+        if type(a) is Adder and type(b) is Adder:
+            yield "combine-adders", C(*(a._items | b._items))
+        left, right = _binary(a, mul), _binary(b, mul)
+        if left is not None and right is not None:
+            x, y = left
+            u, v = right
+            if x == u:
+                yield "factor-left", x * (y + v)
+            if y == v:
+                yield "factor-right", (x + u) * y
+    else:
+        parts = _binary(term, mul)
+        if parts is None:
+            return
+        a, b = parts
+    op = add if _binary(term, add) is not None else mul
+    combine = (lambda x, y: x + y) if op == add else (lambda x, y: x * y)
+    left, right = _binary(a, op), _binary(b, op)
+    if left is not None:
+        x, y = left
+        yield "associate-right", combine(x, combine(y, b))
+    if right is not None:
+        x, y = right
+        yield "associate-left", combine(combine(a, x), y)
+
+
+def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000):
+    """Optimize by adding verified equivalences, rebuilding and extracting.
+
+    Modes: plain (ordinary local rules), intersection (plus all pairwise
+    intersection proposals), lattice (plus canonical rank-two proposals).
+    Geometry is applied once per distinct full semantic signature represented
+    in the e-graph. Ordinary rules are evaluated on each node instantiated
+    using its cheapest known children, so this is a bounded concrete-matching
+    prototype, not complete e-matching or a global optimization guarantee.
+
+    A too-small budget for the input raises NodeBudgetExceeded. Exhaustion
+    during saturation returns a verified best-so-far result.
+    """
+    if mode not in ("plain", "intersection", "lattice"):
+        raise ValueError("Unknown saturation mode")
+    if type(max_rounds) is not int or max_rounds < 0:
+        raise ValueError("max_rounds must be a nonnegative integer")
+    if type(regularizer) is not int or regularizer <= 0:
+        raise ValueError("regularizer must be a positive integer")
+    graph = EGraph(term.operator, max_nodes)
+    root = graph.add(term)
+    proposals = geometric_proposals = rounds = 0
+    geometry_seen = set()
+    stop = "round_budget"
+
+    def propose(owner, before, rule, after):
+        nonlocal proposals, geometric_proposals
+        proposals += 1
+        if rule == "lattice-factor":
+            geometric_proposals += 1
+        if before != after:
+            raise AssertionError("Unsound rewrite: " + rule)
+        other = graph.add(after)
+        graph.union(owner, other, rule, before, after)
+
+    for _ in range(max_rounds):
+        rounds += 1
+        snapshot = graph.snapshot()
+        choices = graph.extract_all()
+        before_counts = (graph.created, len(graph.witnesses))
+        try:
+            # Snapshot concrete instantiations before any unions change the
+            # class IDs in the extraction map.
+            work = [(owner, graph.make_term(node, choices)) for node, owner in snapshot]
+            for owner, expression in work:
+                for rule, candidate in _ordinary(expression, graph.C):
+                    propose(owner, expression, rule, candidate)
+                if mode == "plain" or expression in geometry_seen:
+                    continue
+                geometry_seen.add(expression)
+                try:
+                    candidates = (lattice_candidates(expression, regularizer)
+                                  if mode == "lattice" else
+                                  intersection_candidates(expression, regularizer))
+                except ValueError as exc:
+                    if str(exc) != "Equation has endpoints not represented by row stars":
+                        raise
+                    continue
+                rule = "lattice-factor" if mode == "lattice" else "intersection-factor"
+                for candidate in candidates:
+                    propose(owner, expression, rule, candidate.expression)
+        except NodeBudgetExceeded:
+            stop = "node_budget"
+            graph.rebuild()
+            break
+        graph.rebuild()
+        if before_counts == (graph.created, len(graph.witnesses)):
+            stop = "fixed_point"
+            break
+
+    best = graph.extract(root)
+    witnesses = tuple(graph.witnesses) + (RewriteWitness("extraction", term, best.expression),)
+    result = SaturationResult(term, best.expression, expression_cost(term), best.cost,
+                              rounds, graph.node_count, graph.class_count, graph.created,
+                              proposals, geometric_proposals, stop, witnesses)
+    if not result.verify():
+        raise AssertionError("Saturation result failed semantic verification")
+    return result

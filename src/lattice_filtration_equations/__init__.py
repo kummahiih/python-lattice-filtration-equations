@@ -5,6 +5,10 @@ from .equations import filtration_equations
 from .embedding import GraphEmbedding, embed_equation
 from .candidates import FactorCandidate, lattice_candidates, intersection_candidates
 
+from .egraph import EGraph, NodeBudgetExceeded, RewriteWitness, expression_cost
+from .saturation import SaturationResult, saturate
+
 __all__ = ["Stage", "canonical_filtration", "filtration_equations",
            "GraphEmbedding", "embed_equation", "FactorCandidate",
-           "lattice_candidates", "intersection_candidates"]
+           "lattice_candidates", "intersection_candidates", "EGraph", "NodeBudgetExceeded",
+           "RewriteWitness", "expression_cost", "SaturationResult", "saturate"]

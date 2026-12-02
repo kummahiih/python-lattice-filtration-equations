@@ -96,8 +96,8 @@ whether the filter helps before adopting it.
 
 Compare: (A) upstream bounded best-first rewrite search, (B) direct graph
 factoring, (C) ordinary equality saturation, (D) geometry-guided equality
-saturation. The first experiment implements B and the candidate-generation
-part of D only. Compare wall time, peak memory, proposed/verified candidates,
+saturation. The first experiment implemented B and the candidate-generation
+part of D. The second adds bounded C and D modes. Compare wall time, peak memory, proposed/verified candidates,
 expanded states or e-nodes, final cost, and proof length. Use seeded synthetic
 graphs with known repeated motifs, unrelated random graphs, and adversarial
 cases where the filter misses useful factorizations; include permutations,
@@ -105,6 +105,13 @@ regularizer choices and matched search budgets. Start at 8–64 vertices.
 Measure geometry cost separately and report negative results. Printed
 character count is the current simple cost; a later extraction cost should
 include operator count, atom references and sharing.
+
+## Second experiment: equality saturation
+
+The initial e-graph is now implemented. See [equality saturation](equality-saturation.md)
+for executable examples, supported grammar, congruence invariants, witness
+semantics and the three saturation modes. The architecture below describes
+the broader research direction beyond the bounded concrete-matching prototype.
 
 ## Later architecture
 
