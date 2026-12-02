@@ -470,3 +470,30 @@ theorem composed_repaired_append {α : Type} (a b c : Term α) :
   exact congrArg ordinary hg
 
 end GraphAlgebra
+
+
+namespace GraphAlgebra
+
+/-- Recover the short carry-union premise from the raw full-adder basis.
+The division is justified in integer arithmetic, not category addition. -/
+theorem recover_carry_union (a b c s h p k m : Int)
+    (h₁ : a+b=s+2*h) (h₂ : s+c=p+2*k)
+    (h₃ : a+b+c=p+2*m) :
+    h+k=m := by
+  omega
+
+/-- Conversely the recovered premise and the two carry equations imply
+the raw total relation: rational spanning suffices for zero constraints. -/
+theorem recover_total_relation (a b c s h p k m : Int)
+    (h₁ : a+b=s+2*h) (h₂ : s+c=p+2*k)
+    (h₃ : h+k=m) :
+    a+b+c=p+2*m := by
+  omega
+
+/-- A primitive line obtained by dividing a nonzero integer multiple
+of a certified zero relation is also a zero relation. -/
+theorem divided_zero_relation (d x : Int) (hd : d ≠ 0)
+    (h : d*x=0) : x=0 := by
+  exact (Int.mul_eq_zero.mp h).resolve_left hd
+
+end GraphAlgebra

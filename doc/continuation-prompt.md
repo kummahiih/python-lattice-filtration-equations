@@ -424,3 +424,50 @@ including the last. Strengthened the provenance check and the residual
 elimination regression. Lean's graph equality transport was also
 corrected after a rewrite tactic failed. Keep these tests; verify the
 updated exact head, not the failed initial attempt.
+
+## XVI checkpoint: automatic premise discovery
+
+XV merged as PR #26 at ba42e36d8423c567dc906d8a5ea9b7757ec9eb56.
+Exact-head 519fb8c15f695aaea6b4f3dfdad059ad7f974df2 CI 46893431180
+passed 124 tests and 662 doctests per Python version, all examples,
+Lean and the dependency audit. Post-merge 46893667759 passed.
+Upstream remains 89b692af5b861c19be0add210ed5a9253811ea1e.
+
+[XVI](kernel-deduction.md) discovers premises from the exact rational
+kernel of an independently supplied regularized Gram, searches bounded
+integer combinations and primitive-normalizes them with signed divisor
+provenance. Each candidate checks Hc=0 and the exact norm; the greedy
+support/length basis is checked to span the rational kernel, not claimed
+an integral lattice basis. The original adder raw basis yields two
+carries and a signature step; the sparse basis should recover the
+carry union, yielding the human-readable three-step program. A row
+permutation makes the raw local-width-two basis stall; radius-two
+sparse selection recovers the carries, radius one may produce an
+alternative derivation. The cyclic example is a negative control:
+sparse support can remove the easily scheduled elimination relations.
+Eight executable examples compare raw/sparse, simultaneous decoding
+and raw+elimination on selected cases. Full Gram recomputation and typed
+pullback remain independent checks; nonverified graphs are withheld.
+Lean proves recovery of the carry-union premise and its converse.
+Check newest exact-head CI before merge and record actual results.
+
+Next: investigate adaptive choice from an overcomplete kernel pool,
+selecting relations by currently known neighborhoods, local width,
+unique binary decoding and compact actual category expressions rather
+than solely static support. Retain the raw spanning constraints and
+verify the entire target Gram; distinguish redundant premise sets from
+independent relation sublattices. Compare adaptive vs static selection
+on permuted adders, cycles, larger composed examples and genuinely
+stalled cases. No runtime/memory or shortest-vector claim without
+measurements/proof. Partial observation masks remain open. No upstream
+or dependency changes.
+
+First PR #27 head 2a276c748e9b3f08655b66b89dba0f3c57450a38
+(CI 46897788249) passed Lean, and 131 of 132 Python 3.12 unit tests.
+The cyclic test compared separate connector instances created by two
+calls to the example factory; contextual equality correctly rejected
+that comparison. Fixed the test to reuse the same term and connector.
+Added a fixed overcomplete pool control (all certified candidates,
+rescan after each step) to retain both sparse and raw premises. The
+pool's typed metric uses an independent basis, not the redundant
+constraint Gram. Verify the newest exact head, not the first run.

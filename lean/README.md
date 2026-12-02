@@ -93,3 +93,9 @@ and `composed_repaired_append`: finite binary deduction, integer linear
 combinations and composition of repaired category graph additions. The
 Python scheduling, row reduction and metric block verification are not
 formalized in Lean.
+
+XVI adds `recover_carry_union`, `recover_total_relation` and
+`divided_zero_relation`: the integer arithmetic behind replacing the
+raw full-adder relation system with its sparse alternative. Matrix
+kernel computation, rank selection and Python scheduling remain outside
+this Lean slice.
