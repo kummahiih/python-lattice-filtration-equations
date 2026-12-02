@@ -19,6 +19,10 @@ class GraphEmbedding:
     columns: tuple[Hashable, ...]
     neighborhoods: tuple[frozenset[Hashable], ...]
     regularizer: int
+    sinks: frozenset[Hashable] = frozenset()
+    sources: frozenset[Hashable] = frozenset()
+    is_identity: bool = False
+    is_zero: bool = False
 
     @property
     def adjacency(self):
@@ -54,4 +58,5 @@ def embed_equation(term, regularizer: int = 1) -> GraphEmbedding:
     rows = _order(outgoing)
     return GraphEmbedding(rows, _order(columns),
                           tuple(frozenset(outgoing[r]) for r in rows),
-                          regularizer)
+                          regularizer, frozenset(term.sinks),
+                          frozenset(term.sources), term.is_identity(), term.is_zero())

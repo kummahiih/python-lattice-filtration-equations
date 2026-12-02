@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "python-lattice-filtration-equations"
-version = "0.3.0"
+version = "0.4.0"
 description = "Exact small Euclidean lattice filtrations expressed as category equations"
 readme = "README.md"
 requires-python = ">=3.10"
