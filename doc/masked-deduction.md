@@ -204,3 +204,48 @@ Python correspondence are not formalized. No arbitrary full-Gram
 solver, partial-mask completeness theorem or performance gain is
 claimed. Pair-overlap constraints are still checked only at full
 completion; they may offer further genuinely geometric deductions.
+
+## 6. Verified experimental measurements
+
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46910920415)
+passed on Python 3.10/3.12 (151 unit tests, 780 doctests, executable
+collections and dependency audits) and all six Lean modules. PR #34
+merged only after that success. Two earlier heads had documentation
+failures (printed Fraction representation, then a positional example
+lookup after extending the batch); the corrected head passed.
+The parallel push workflow encountered a Lean bootstrap HTTP 403;
+the PR workflow succeeded on the identical source head.
+
+| Example | Local result | Kernel solutions | Full-Gram solutions | Local pattern tests | Diagonal checks | Formula cells | Final tree cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Unmasked split | Stalled | 4 | 2 | 8 | 3 | 0 | — |
+| Positive observation | Verified | 2 | 1 | 16 | 5 | 1 | 32 |
+| Negative observation | Verified | 2 | 1 | 16 | 5 | 2 | 41 |
+| Kernel-only positive | Stalled | 2 | 1 | 11 | 0 | 0 | — |
+| Extra zero column | Stalled | 4 | 2 | 21 | 3 | 0 | — |
+| Contradiction | Infeasible | 0 | 0 | 1 | 0 | 0 | — |
+| Wrong overlap | Inconsistent Gram | 1 | 0 | 0 | 2 | 0 | — |
+| Cardinality-only | Verified | 4 | 1 | 0 | 5 | 0 | 19 |
+| Width-limited | Stalled | 9 | 2 | 0 | 0 | 0 | — |
+| Weighted consensus | Stalled | 4 | 2 | 34 | 5 | 0 | — |
+| Weighted observed | Verified | 2 | 1 | 42 | 8 | 1 | 184 |
+
+The simultaneous kernel control used respectively 8, 6, 6, 6,
+12, 5, 2, 4, 16, 21 and 17 pattern tests. The independent small
+full-Gram oracle examined respectively 16, 8, 8, 8, 64, 4, 1, 4,
+64, 64 and 32 global assignments. These are different search
+spaces, not elapsed-time comparisons. The local width-limited
+case deliberately used cap one; its oracle did not use this cap.
+All positive results agree with the unique full-Gram oracle
+realization; all rejected full assignments have oracle count zero.
+
+The split example shows why observation masks and exact diagonal
+premises are genuinely different from columnwise kernel constraints.
+The weighted example goes further: the carry bit is forced in
+columns that still admit two different binary assignments. The
+remaining ambiguity is not hidden by synthesizing a graph. The next
+step is to investigate off-diagonal overlap bounds as active proof
+premises, including relational product-zero constraints that do not
+force either individual bit. The current scheduler uses no such
+off-diagonal inference and cannot claim completeness for full-Gram
+reconstruction or a computational speedup.

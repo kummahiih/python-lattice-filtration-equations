@@ -5,33 +5,94 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XIX proposed increment: partially observed category equations
+## Latest verified mathematical checkpoint XIX and next increment XX
 
-Live main rechecked at `890599f0bb1889107a47c90a81476bd9908a88d3`
-(PR #33), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46908392330)
-passed (144 unit tests, 749 doctests per Python version, Lean).
-Upstream master unchanged. [XIX](masked-deduction.md) adds explicit
-observation domains with three incidence states, exact columnwise
-kernel consensus, exact Gram diagonal saturation and restricted
-category constructions. One observed split bit reduces full-Gram
-solutions from two to one but kernel solutions from four to two;
-diagonal propagation is needed to finish the proof. Negative bits
-update the mask without changing the graph. Every step is replayed,
-full Gram and independent typed basis verified. Independent small
-global full-Gram and simultaneous kernel controls and exhaustive
-ternary split regression distinguish stall from ambiguity. Lean
-adds bit implications, two-column reconstruction and restricted
-difference. Initial CI passed 150 unit tests and Lean; the typed
-pullback doctest compared printed Fraction output to an integer
-rather than exact numeric equality. Corrected the assertion and added
-a weighted three-unknown consensus control that forces a carry bit
-while its column remains ambiguous. Second head passed 151 unit tests
-and Lean but the width-limited doctest selected the last batch entry
-rather than the named control after the batch was extended. Corrected
-the lookup by name. Recheck exact-head CI before merge
-and record actual measurements. Next investigate pair-overlap premises and masks
-that need genuinely collective column constraints, not just
-diagonal saturation. No upstream or dependency changes.
+XIX merged as [PR #34](https://github.com/kummahiih/python-lattice-filtration-equations/pull/34)
+at `e78e04cd898f75de4938dc46b05d4deb7d19a965`.
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46910920415)
+passed for `ac87b611349fb80501facd9d087951f7a2c9c613` on attempt 1:
+Python 3.10/3.12 each passed 151 unit tests, 780 doctests, all executable
+collections and dependency audits; Lean built all six modules. The
+first two heads passed the unit tests and Lean but failed a doctest
+due to Fraction printing and then a positional example lookup after
+extending the batch. Both were corrected. The parallel push workflow
+46910898891 had a Lean bootstrap HTTP 403 while both Python jobs passed;
+the PR workflow passed all jobs on the same head. [Post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46911221615)
+was started; recheck it and live main. XVIII final documentation CI
+46908392330 passed on 890599f0bb1889107a47c90a81476bd9908a88d3.
+Upstream master rechecked at 89b692af5b861c19be0add210ed5a9253811ea1e;
+no upstream or dependency changes.
+
+[Partially observed category equations](masked-deduction.md) adds an
+external finite observation domain, with known positive, known zero,
+and unknown incidences. Existing frozen graph edges are all observed
+positive inside the frame; no graph semantics are changed. Kernel
+consensus propagates individual bits even when some local assignments
+remain ambiguous. Exact Gram diagonal saturation couples columns and
+can force missing bits that the kernel alone cannot determine.
+Restricted differences, ternary signature cells and cardinality
+complements construct actual category terms from prior observed domains
+and positives; negative deductions change the mask without changing
+edges. Replay verifies each prefix, syntax and boundary repair, then
+the entire Gram and typed independent kernel basis. An independent
+simultaneous kernel count and small exhaustive full-Gram oracle
+distinguish genuine ambiguity from incomplete local inference.
+Exhaustive regression covers all 81 ternary observation assignments
+to the four split incidences. Lean proves observed split implications,
+two-position cardinality saturation, masked two-column reconstruction
+and restricted difference frozen-edge equivalence; the prior contextual
+repair theorem remains separate. No formalization of the full scheduler,
+general cardinality saturation or Python correspondence.
+
+Observed results: unmasked split has four kernel and two full-Gram
+solutions, stalls after eight local pattern tests. One observed positive
+or negative bit leaves two kernel but one full-Gram solutions;
+diagonal-enabled local deduction verifies the graph in each case
+(16 pattern tests, five diagonal checks, one/two formula cells,
+final tree cost 32/41). Positive observation without diagonal stalls
+after 11 tests. Weighted seven-column case a+b=d+e+2f forces both
+carry bits absent despite ambiguity in those columns (four kernel,
+two full-Gram solutions, 34 pattern tests); one observed bit
+resolves the full graph (two kernel, one full-Gram solution,
+42 pattern tests, eight diagonal checks, one signature cell,
+tree cost 184). Contradiction, incorrect overlap, rank-zero kernel
+cardinality-only and width-limited controls retain distinct outcomes.
+See executable documentation for all counts. No runtime/memory or
+general completeness claim.
+
+**Next mathematical task (XX):** use off-diagonal Gram entries as
+active deductive premises rather than only final checks. For rows
+i,j and each column, derive the feasible product set from the current
+ternary observations and any already certified local constraints.
+Its minimum/maximum contribute to exact lower/upper bounds on
+the target overlap Gij. If Gij equals one bound, every column must
+attain that extremum. A forced product one forces both bits one;
+a forced product zero and a known positive partner forces the other
+bit zero. When both bits remain unknown, a forced product zero
+is a relational constraint, not two forced zeros. Investigate
+retaining these column constraints as proof premises and feeding
+them into the local kernel decoder; compare a simpler bit-only
+baseline. Start with a kernel-free example where diagonals alone
+stall but an independently known overlap forces a nontrivial
+category intersection or difference. Include zero-overlap,
+maximal-overlap, intermediate non-saturating, inconsistent and
+budget-limited controls, plus a case where product constraints
+and a collective kernel relation cooperate. Derive human-readable
+category expressions restricted to observed domains, verify
+all observations and complete Gram independently, and test against
+the small exhaustive full-Gram oracle. Preserve the distinction
+between a contradiction certificate, stalled inference and true
+multiple realizations. Count pair probes, pattern tests, and formula
+work separately; no performance claim without measurements.
+Explore relevant Lean implications and preserve existing proof scope.
+Do not implement arbitrary Gram reconstruction as a replacement
+for category deductions.
+
+Maintain the continuous [research and worked examples](../README.md#research-and-worked-examples-for-human-reasoning)
+I–XIX list; append XX only for a mathematical increment.
+Preserve existing regression coverage, proof obligations and security
+pins. Work on a PR, merge only after exact-head CI, and verify
+default-branch CI.
 
 ## Prior verified mathematical checkpoint XVIII and original task XIX
 
