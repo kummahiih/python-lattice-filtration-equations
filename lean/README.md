@@ -82,3 +82,8 @@ XIV adds `missing_bit_necessary`, `missing_bit_sufficient`, `missing_bit_unique`
 and category-algebra completion with an explicit edge premise and repaired ports.
 The Python integer-pattern enumeration and Gram nullspace computation are not
 formalized in Lean.
+
+`carry_bits_necessary` and `carry_bits_sufficient` prove the finite
+weighted binary relation a+b=d+2e exactly determines the exclusive bit
+and intersection bit. The general known-span rank criterion is justified
+in XIV and checked in Python, not formalized here.

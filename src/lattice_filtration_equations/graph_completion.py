@@ -65,11 +65,11 @@ def framed_gram(term,rows,columns,regularizer=1):
 def _restore_boundary(raw,original):
     I,O,C = from_operator(original.operator)
     result = raw
-    for s,t in ((result.sinks-original.sinks,result.sources-original.sources),):
-        if s:
-            result = result-C(*_order(s))*O
-        if t:
-            result = result-O*C(*_order(t))
+    s,t = result.sinks-original.sinks,result.sources-original.sources
+    if s:
+        result = result-C(*_order(s))*O
+    if t:
+        result = result-O*C(*_order(t))
     s,t = original.sinks-result.sinks,original.sources-result.sources
     if s:
         result = result+C(*_order(s))*O
@@ -222,6 +222,11 @@ class GramDeduction:
     relations: tuple
     completion: Completion | None
     actual_gram: tuple | None = None
+    ranks: tuple = ()  # known Gram, full Gram, unknown-column kernel matrix
+
+    @property
+    def known_spans(self):
+        return bool(self.ranks) and self.ranks[0]==self.ranks[1]
 
     @property
     def result(self):
@@ -255,18 +260,28 @@ def complete_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,max_patter
     for v in h.nullspace():
         factor = lcm(*(int(x.q) for x in v))
         c = tuple(int(factor*x) for x in v)
-        if next(x for x in c if x)!=abs(next(x for x in c if x)):
+        if next(x for x in c if x)<0:
             c = tuple(-x for x in c)
         relations.append(c)
     relations = tuple(relations)
+    # Dimension of the projection of ker(H) to unknown coordinates.
+    # Its kernel consists precisely of relations on known rows.
+    known_rank = h.extract(known,known).rank()
+    full_rank = n-len(relations)
+    unknown_positions = tuple(rows.index(u) for u in unknown)
+    unknown_rank = (Matrix([[c[i] for i in unknown_positions] for c in relations]).rank()
+                    if relations else 0)
+    ranks = tuple(map(int,(known_rank,full_rank,unknown_rank)))
+    if unknown_rank != len(unknown)-(full_rank-known_rank):
+        raise AssertionError("Kernel projection rank identity failed")
     comp = complete_relations(term,rows,columns,unknown,relations,max_patterns=max_patterns)
     if comp.status=="infeasible":
-        return GramDeduction("infeasible",relations,comp)
+        return GramDeduction("infeasible",relations,comp,ranks=ranks)
     if comp.status=="ambiguous":
-        return GramDeduction("underdetermined_by_kernel",relations,comp)
+        return GramDeduction("underdetermined_by_kernel",relations,comp,ranks=ranks)
     actual = framed_gram(comp.result,rows,columns,regularizer)
     return GramDeduction("verified" if actual==target else "inconsistent_gram",
-                         relations,comp,actual)
+                         relations,comp,actual,ranks)
 
 
 def relation_pullback(completion,index=0,regularizer=1):
@@ -296,6 +311,56 @@ def example(m=3):
     return term,rows,columns,gram
 
 
+
+@dataclass(frozen=True)
+class CarryDeduction:
+    completion: Completion
+    exclusive_star: object
+    common_star: object
+    raw: object
+    result: object
+
+    def verify(self):
+        return self.completion.verify() and context_equal(self.result,self.completion.result)
+
+
+def carry_deduction(term,rows,columns):
+    """For a+b=d+2e, d is exclusive incidence and e shared incidence.
+
+    Binary arithmetic determines both rows even with one linear relation
+    and two unknown coefficients. Derive actual stars using + and -.
+    """
+    rows,columns = tuple(rows),tuple(columns)
+    if len(rows)!=4:
+        raise ValueError("Expected A,B,D,E row order")
+    comp = complete_relations(term,rows,columns,rows[2:],((1,1,-1,-2),))
+    if comp.status!="unique":
+        raise AssertionError("Every pair of known bits has a unique carry")
+    I,O,C = from_operator(term.operator)
+    edges = _edges(term)
+
+    def rooted(u):
+        return tuple(C(u)*C(*(v for v in columns if (a,v) in edges))
+                     for a in rows[:2])
+
+    a,b = rooted(rows[2])
+    exclusive = (a-b)+(b-a)
+    a,b = rooted(rows[3])
+    common = a-(a-b)
+    raw = term+exclusive+common
+    out = CarryDeduction(comp,exclusive,common,raw,_restore_boundary(raw,term))
+    if not out.verify():
+        raise AssertionError("Carry expression disagrees with integer solution")
+    return out
+
+
+def carry_example():
+    I,O,C = from_operator(lambda a,b: None)
+    term = C("a")*C("x","z")+C("b")*C("y","z")
+    return term,("a","b","d","e"),tuple("xyzw"),(
+        (3,1,1,1),(1,3,1,1),(1,1,3,0),(1,1,0,2))
+
+
 def main():
     term,rows,cols,g = example()
     solved = complete_from_gram(term,rows,cols,("d",),g)
@@ -311,6 +376,13 @@ def main():
     print("Column patterns:",d.completion.pattern_tests,"global binary assignments:",2**len(cols))
     print("Typed pullback:",relation_pullback(d.completion).pullback())
     print("Full Gram verified:",solved.actual_gram==g)
+    t,rows,cols,g = carry_example()
+    carry = carry_deduction(t,rows,cols)
+    gd = complete_from_gram(t,rows,cols,rows[2:],g)
+    assert gd.status=="verified" and context_equal(carry.result,gd.result)
+    print("Carry kernel:",gd.relations,"ranks:",gd.ranks)
+    print("Carry completion:",carry.completion.predicted)
+    print("Carry typed pullback:",relation_pullback(carry.completion).pullback())
 
 
 if __name__=="__main__":

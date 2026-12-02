@@ -357,3 +357,24 @@ relations, and partial observations with explicit masks rather than
 silently treating missing edges as absent. Keep geometric constraints
 independent of graph equality and do not claim a runtime speedup from
 combinatorial counts. Preserve prior XIII matched saturation controls.
+
+### XIV additional result: binary carries
+
+First PR #25 head 3e7c859760224fbf490939fe6bf78f16358b09c7 (CI 46879252145)
+passed 114 unit tests, 609 doctests and the executable example on Python
+3.12; Lean passed. The experiment recovered a row by 24 per-column
+patterns vs 4096 global assignments (not a runtime benchmark). The new
+head additionally proves the known-span rank identity mathematically
+and checks exact ranks in Python. If H=G-rI is PSD of rank R, the known
+principal block has rank S and u rows are unknown, the projected
+kernel-constraint rank is u-(R-S). Full column rank iff R=S, but this
+is not necessary for binary uniqueness: a+b=d+2e uniquely determines
+d=XOR(a,b), e=AND(a,b), with rank(H)=3, known rank=2, projected rank=1.
+The category expressions for the new stars use actual re-rooted C,+,-
+and boundary repair; Lean proves the binary carry identity. A changed
+Gram with the same kernel and known block gives a unique kernel candidate
+but fails full Gram verification. Verify the newest PR head before merge.
+Next investigate symbolic elimination using these weighted relations,
+known-span direct linear deduction vs constrained binary decoding,
+and how to compose multiple such deductions into a human-readable
+category proof. Do not equate kernel ambiguity with full-Gram ambiguity.

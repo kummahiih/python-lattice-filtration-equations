@@ -4,7 +4,7 @@ from itertools import product
 from category_equations import from_operator
 from lattice_filtration_equations.graph_completion import (
     example, balanced_deduction, complete_relations, complete_from_gram,
-    relation_pullback, framed_gram,
+    relation_pullback, framed_gram, carry_deduction, carry_example,
 )
 from lattice_filtration_equations.semantics import context_equal
 
@@ -16,6 +16,8 @@ class GraphCompletionTests(unittest.TestCase):
             d = balanced_deduction(term,rows,cols)
             solved = complete_from_gram(term,rows,cols,("d",),g)
             self.assertEqual(solved.status,"verified")
+            self.assertTrue(solved.known_spans)
+            self.assertEqual(solved.ranks,(3,3,1))
             self.assertEqual(solved.relations,((1,1,-1,-1),))
             self.assertTrue(d.verify())
             self.assertTrue(context_equal(d.result,solved.result))
@@ -111,6 +113,26 @@ class GraphCompletionTests(unittest.TestCase):
         t = C("a")*C("x","y","z","w")
         d = complete_from_gram(t,rows,tuple("xyzw"),("d",),((5,2),(2,2)))
         self.assertEqual(d.status,"infeasible")
+
+    def test_carry_binary_uniqueness_without_real_uniqueness(self):
+        t,rows,cols,g = carry_example()
+        carry = carry_deduction(t,rows,cols)
+        gd = complete_from_gram(t,rows,cols,rows[2:],g)
+        self.assertEqual(gd.status,"verified")
+        self.assertEqual(gd.ranks,(2,3,1))
+        self.assertFalse(gd.known_spans)
+        self.assertEqual(gd.relations,((1,1,-1,-2),))
+        self.assertEqual(carry.completion.predicted,(("d",("x","y")),("e",("z",))))
+        self.assertEqual(carry.completion.column_counts,(1,1,1,1))
+        self.assertTrue(carry.verify())
+        self.assertTrue(context_equal(carry.result,gd.result))
+        self.assertEqual(relation_pullback(carry.completion).pullback(),((7,),))
+        # Same kernel and known block, but a different full target Gram.
+        wrong = ((3,1,1,1),(1,3,1,1),(1,1,7,-2),(1,1,-2,3))
+        bad = complete_from_gram(t,rows,cols,rows[2:],wrong)
+        self.assertEqual(bad.status,"inconsistent_gram")
+        self.assertEqual(bad.completion.count,1)
+        self.assertIsNone(bad.result)
 
     def test_frame_validation_and_unrelated_edges(self):
         I,O,C = from_operator(lambda a,b: None)

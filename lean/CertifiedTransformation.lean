@@ -400,3 +400,20 @@ theorem inferred_completion_context {α : Type} (p : Ports α)
     (add rest (star p (fun w => d w = true))).graph.edges u v).trans (he u v)
 
 end GraphAlgebra
+
+
+namespace GraphAlgebra
+
+/-- Binary digit and carry are determined even though the equation
+alone would not determine two real-valued unknowns. -/
+theorem carry_bits_necessary (a b d e : Bool)
+    (h : a.toNat + b.toNat = d.toNat + 2 * e.toNat) :
+    d = ((a && !b) || (b && !a)) ∧ e = (a && b) := by
+  cases a <;> cases b <;> cases d <;> cases e <;> simp_all
+
+theorem carry_bits_sufficient (a b : Bool) :
+    a.toNat + b.toNat =
+      ((a && !b) || (b && !a)).toNat + 2 * (a && b).toNat := by
+  cases a <;> cases b <;> decide
+
+end GraphAlgebra

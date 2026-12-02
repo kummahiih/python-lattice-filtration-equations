@@ -148,3 +148,76 @@ XIII comparison is retained rather than assigning meaningless costs
 to different graph semantics. No general full-Gram realization,
 canonical filtration or symbolic inequality solver is claimed.
 Run python -m lattice_filtration_equations.graph_completion.
+
+
+## Binary deduction can be stronger than real linear deduction
+
+Write H=G-rI and suppose H is positive semidefinite. Let n be the
+number of rows, k the number of known rows, u=n-k the number of
+unknown rows, R=rank H and S the rank of the known principal block.
+For a realization H=AA^T, S is the dimension of the span of the
+known rows. The kernel of H has dimension n-R. Its subspace with
+zero unknown coordinates consists exactly of the relations on the
+known rows, of dimension k-S: for a vector supported on the known
+rows, zero quadratic form in a positive semidefinite H implies
+membership in its kernel. Thus the matrix of kernel constraints
+restricted to unknown coefficients has rank
+
+$$
+(n-R)-(k-S)=u-(R-S).
+$$
+
+It has full column rank exactly when S=R. In that case the kernel
+constraints uniquely determine the missing real row coordinates
+if consistent; the binary and full-Gram checks still apply.
+This is a sufficient criterion for binary uniqueness, not a
+necessary one.
+
+Take a+b=d+2e at each binary column. The binary digit of a+b is d,
+and its carry is e. There is exactly one binary pair for each
+right-hand side 0,1,2. Hence d is symmetric difference and e
+intersection. With the original category operations, re-root
+A and B at d as P,Q, and at e as U,V. The missing stars are
+
+    (P-Q)+(Q-P)
+    U-(U-V)
+
+Their union is added to the observed graph, then the original
+exposed interfaces are restored. The relation is linear over the
+coefficient lattice but its solution on binary incidence is
+nonlinear: intersection and exclusive membership.
+
+    >>> t,rows,cols,g = carry_example()
+    >>> gd = complete_from_gram(t,rows,cols,rows[2:],g)
+    >>> gd.status, gd.relations
+    ('verified', ((1, 1, -1, -2),))
+    >>> gd.ranks, gd.known_spans
+    ((2, 3, 1), False)
+    >>> carry = carry_deduction(t,rows,cols)
+    >>> carry.completion.predicted, carry.completion.column_counts
+    ((('d', ('x', 'y')), ('e', ('z',))), (1, 1, 1, 1))
+    >>> carry.verify(), context_equal(carry.result,gd.result)
+    (True, True)
+    >>> relation_pullback(carry.completion).pullback()==((7,),)
+    True
+
+The four named columns realize all four known bit signatures, including
+an explicitly absent column w. The known rows span only a
+two-dimensional part of the three-dimensional row space; one equation
+in two unknown real bits does not determine a real solution. Yet
+binary arithmetic uniquely determines both missing neighborhoods.
+
+There is also a negative control: adding the outer product of
+(0,0,2,-1) to H preserves its kernel and known principal block but
+changes the target Gram. The unique kernel solution then fails the
+full-Gram check. This demonstrates why rank-deficient kernel recovery
+must not silently stand in for full Gram verification.
+
+    >>> wrong = ((3,1,1,1),(1,3,1,1),(1,1,7,-2),(1,1,-2,3))
+    >>> bad = complete_from_gram(t,rows,cols,rows[2:],wrong)
+    >>> bad.status, bad.completion.count, bad.result is None
+    ('inconsistent_gram', 1, True)
+
+The rank identity is justified above and independently checked by
+exact matrix ranks in Python. Lean formalizes the finite binary carry
+identity, not this general rank theorem.
