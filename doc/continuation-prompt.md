@@ -471,3 +471,25 @@ Added a fixed overcomplete pool control (all certified candidates,
 rescan after each step) to retain both sparse and raw premises. The
 pool's typed metric uses an independent basis, not the redundant
 constraint Gram. Verify the newest exact head, not the first run.
+
+### XVI verified outcome and presentation convention
+
+PR #27 merged at 746c78a65e3e7a30ea5ea784a9fe1f4eb0e01149 after
+exact-head ceaea68ad189aedd36147597d63f3b80e4ba6864 CI 46898134918
+passed on attempt 2 (Lean bootstrap HTTP 403 retried without source
+changes). Both Python versions passed 133 unit tests, 697 doctests,
+all executable examples and the audit. Lean passed. Post-merge CI
+46898458151 passed all three jobs. Both Python jobs reported local
+raw/sparse/pool patterns 80/112/112 for the adder, stalled/112/112
+for the permuted adder, and 18/stalled/90 for the cyclic system.
+Raw+elimination solved the permuted adder in 80 patterns. Each sparse
+search examined 56 combinations and retained 49 distinct vectors.
+Simultaneous controls used 256/256/24 patterns. No runtime claim.
+
+Maintain one continuous README list of research and worked examples for
+human reasoning (I–XVI and future increments), rather than separating
+category-equations-first research from the earlier example collections.
+Each new increment should have one numbered entry with its human-readable
+executable documentation, scope and runnable example module. Keep the
+category algebra central and retain distinct mathematical verification
+obligations; a unified navigation list does not imply identical methods.

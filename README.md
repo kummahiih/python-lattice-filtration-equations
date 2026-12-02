@@ -68,69 +68,42 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 - Graph integration tests check the actual library's evaluated edges for a multi-step filtration and a semistable lattice.
 - The arithmetic suite was executed successfully when this project was assembled. The integration suite was not executable in that environment because the upstream package was not installed and network access was unavailable. GitHub Actions is configured to run both suites when published.
 
-## Worked examples for human reasoning
+## Research and worked examples for human reasoning
 
-[Executable lattice examples](doc/worked-lattice-examples.md) show how
-canonical stages, equal-slope refinements, optional paths, boundary
-termination, subtraction and changes of basis become readable symbolic
-equations. They retain exact lattice metadata and check the inclusions.
-Run `python -m lattice_filtration_equations.examples` to compare all
-three solver modes with hand-written forms. The [second collection](doc/advanced-lattice-examples.md)
-adds summand interleavings, slope merging, meet/join and exact projected
-quotient maps. Run `python -m lattice_filtration_equations.advanced_examples`
-for the corresponding solver comparisons. The [third collection](doc/dual-lattice-examples.md)
-adds oblique decompositions, rational quotient metrics, dual canonical flags
-and annihilator reversal of refinement diagrams. Run
-`python -m lattice_filtration_equations.dual_examples` for its comparisons. The [fourth collection](doc/coupled-lattice-examples.md)
-certifies supplied higher-rank flags in coupled semistable components and
-uses the symbolic algebra to select the canonical subdiagram. Run
-`python -m lattice_filtration_equations.coupled_examples`.
+One continuous collection (I–XVI) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
-The [fifth collection](doc/automatic-discovery.md) automatically discovers
-mixed rank-two blocks in coupled higher-rank metrics and certifies the
-resulting flag. It also compares the upstream opt-in structural rule
-with the original solver. Run `python -m lattice_filtration_equations.discovery`.
-The search is bounded and does not discover arbitrary higher-rank flags.
-
-The [sixth collection](doc/collective-relations.md) discovers collective
-signed relations across three components and rank-one/two flags without
-a prescribed coordinate pairing. It includes a reusable symbolic selection
-identity and exact metric expansion. Run
-`python -m lattice_filtration_equations.collective`.
-
-The [seventh collection](doc/transformation-calculus.md) adds typed lattice
-maps, changes of basis, quotient projections, duality and metric cancellation,
-with exact path equality and commuting-diagram checks alongside graph
-rewriting. Run `python -m lattice_filtration_equations.transformations`.
-
-The [eighth collection](doc/symbolic-transformations.md) adds typed symbolic
-map expressions, bounded semantic-class saturation, checked algebraic
-witnesses and explicit pullback metric expansions. Run
-`python -m lattice_filtration_equations.symbolic_examples`.
-
-The [ninth collection](doc/parametric-families.md) derives exact symbolic
-parameter regions for equal coupled A2 components and a three-component
-LDL family. It checks rational specializations with the existing flag
-certifier, merges equal-slope blocks by the extension theorem, and
-retains symbolic and typed metric identities separately. Run
-`python -m lattice_filtration_equations.parametric`.
-
-The [tenth collection](doc/equal-family-classification.md) completes the
-equal-component rank-four family by symmetry: the swap and common A2
-rotation exclude every other proper canonical stage. This proves
-semistability for the entire weak-coupling region, independently of
-bounded discovery. Run
-`python -m lattice_filtration_equations.equal_classification`.
-
-The [eleventh collection](doc/unequal-family-classification.md) classifies
-every positive binary K tensor A2, including unequal components, by
-rotation-invariant planes and exact rank-two reduction. Run
-`python -m lattice_filtration_equations.unequal_classification`.
-
-The [twelfth collection](doc/a2-larger-blocks.md) certifies supplied A2 tensor
-flags with genuine rank-four semistable quotient blocks, and derives exact
-rank-six parameter regions and equality walls. Run
-`python -m lattice_filtration_equations.a2_blocks`.
+1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
+    Run `python -m lattice_filtration_equations.examples`.
+2. [II — Advanced lattice examples](doc/advanced-lattice-examples.md): Summand interleavings, slope merging, meet/join and exact projected quotient maps, with solver comparisons.
+    Run `python -m lattice_filtration_equations.advanced_examples`.
+3. [III — Duality and oblique decompositions](doc/dual-lattice-examples.md): Rational quotient metrics, dual canonical flags and annihilator reversal of refinement diagrams.
+    Run `python -m lattice_filtration_equations.dual_examples`.
+4. [IV — Coupled lattice components](doc/coupled-lattice-examples.md): Certify supplied higher-rank flags in coupled semistable components and select the canonical subdiagram symbolically.
+    Run `python -m lattice_filtration_equations.coupled_examples`.
+5. [V — Automatic lattice-block discovery](doc/automatic-discovery.md): Bounded discovery of mixed rank-two blocks in coupled higher-rank metrics, flag certification and upstream solver comparisons.
+    Run `python -m lattice_filtration_equations.discovery`.
+6. [VI — Collective signed relations](doc/collective-relations.md): Discover relations across three components and rank-one/two flags without a prescribed pairing; symbolic selection and metric expansion.
+    Run `python -m lattice_filtration_equations.collective`.
+7. [VII — Typed transformation calculus](doc/transformation-calculus.md): Lattice maps, changes of basis, quotient projections, duality and metric cancellation; exact path equality and commuting-diagram checks alongside graph rewriting.
+    Run `python -m lattice_filtration_equations.transformations`.
+8. [VIII — Symbolic transformations and saturation](doc/symbolic-transformations.md): Typed map expressions, bounded semantic-class saturation, checked algebraic witnesses and pullback metric expansions.
+    Run `python -m lattice_filtration_equations.symbolic_examples`.
+9. [IX — Exact parametric families](doc/parametric-families.md): Symbolic parameter regions for equal coupled A2 components and a three-component LDL family, rational specializations and equal-slope merging by the extension theorem.
+    Run `python -m lattice_filtration_equations.parametric`.
+10. [X — Equal-component classification](doc/equal-family-classification.md): Classify the rank-four family by swap and A2 rotation symmetry, including a semistability proof for the entire weak-coupling region.
+    Run `python -m lattice_filtration_equations.equal_classification`.
+11. [XI — Unequal-component classification](doc/unequal-family-classification.md): Classify every positive binary K tensor A2 by rotation-invariant planes and exact rank-two reduction.
+    Run `python -m lattice_filtration_equations.unequal_classification`.
+12. [XII — Larger A2 quotient blocks](doc/a2-larger-blocks.md): Certify supplied A2 tensor flags with rank-four semistable quotient blocks; rank-six parameter regions and equality walls.
+    Run `python -m lattice_filtration_equations.a2_blocks`.
+13. [XIII — Collective incidence and quotient derivations](doc/graph-relations.md): Start from genuine category terms, discover exact collective relations, check boundary-preserving rewrites against direct column grouping and construct a typed quotient.
+    Run `python -m lattice_filtration_equations.graph_relations`.
+14. [XIV — Deduction of missing category equations](doc/graph-completion.md): Reconstruct binary neighborhoods from exact Gram kernels and integer relations, including weighted carries, ambiguity and infeasibility. Distinguish constrained completion from equality rewriting.
+    Run `python -m lattice_filtration_equations.graph_completion`.
+15. [XV — Compositional deduction](doc/compositional-deduction.md): Construct a full adder, balanced chains, cyclic and residual deductions with replayable proofs and simultaneous controls.
+    Run `python -m lattice_filtration_equations.deduction_examples`.
+16. [XVI — Automatic premise discovery](doc/kernel-deduction.md): Discover compositional category-equation deductions by bounded sparse search in a supplied Gram kernel, with raw-basis, redundant-pool and simultaneous-decoding controls.
+    Run `python -m lattice_filtration_equations.kernel_examples`.
 
 ## Dependency security
 
@@ -141,7 +114,7 @@ for contributors and coding agents.
 
 ## Research directions
 
-[Continuation prompt](doc/continuation-prompt.md): research checkpoint and next parametric lattice-family experiments.
+[Continuation prompt](doc/continuation-prompt.md): research checkpoint and next experiments for the unified collection above.
 
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
 Version 0.2.0 adds graph-to-lattice embedding, exact rank-two filtration-guided
@@ -171,25 +144,3 @@ mathematical models and do not certify the full Python implementation.
 - [python-category-equations upstream documentation](https://github.com/kummahiih/python-category-equations/blob/master/README.md).
 
 No license has been selected for this new project; the upstream library retains its own MIT license.
-
-## Category-equations-first research
-
-[XIII: collective incidence relations and checked quotient derivations](doc/graph-relations.md)
-starts from real category terms and compares geometry with direct column grouping.
-Run `python -m lattice_filtration_equations.graph_relations` for the experiment.
-
-[XIV: deduction of missing category equations](doc/graph-completion.md)
-uses exact Gram kernel constraints and integer relations to reconstruct unknown
-binary neighborhoods, distinguishing completion from equivalence rewriting.
-Run `python -m lattice_filtration_equations.graph_completion`.
-
-[XV: compositional deduction examples](doc/compositional-deduction.md)
-constructs a full adder, balanced chains, cyclic and residual deductions
-with replayable proofs and simultaneous controls. Run
-`python -m lattice_filtration_equations.deduction_examples`.
-
-[XVI: automatic premise discovery](doc/kernel-deduction.md)
-uses a bounded sparse search in a supplied Gram kernel to discover
-compositional category-equation deductions, with a redundant-pool
-scheduling control. Run
-`python -m lattice_filtration_equations.kernel_examples`.
