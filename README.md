@@ -70,7 +70,12 @@ Nonorthogonal lattices of rank three or greater are deliberately unsupported; di
 
 ## Research directions
 
-A natural next experiment is to add an exact low-rank general solver or bounded candidate enumeration (clearly labeled heuristic unless certified). Then compare the original equation term with simplified graph expressions using `EquationMap` and `simplify`. Graph compactness is a separate question from mathematical correctness or numerical running time.
+See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
+Version 0.2.0 adds graph-to-lattice embedding, exact rank-two filtration-guided
+factorization candidates, and a direct neighborhood-intersection control.
+All candidates preserve the original graph equation's semantics. The full
+e-graph, higher-order lattice search and performance comparison remain future
+work. This prototype does not claim a speedup.
 
 ## References
 
