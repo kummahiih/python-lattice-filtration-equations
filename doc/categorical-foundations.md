@@ -261,7 +261,11 @@ to other metric categories.
 ## 5. Relating the deductions to the new categories
 
 A verified masked completion on this fragment preserves both
-boundaries and only adds frozen edges. Therefore it is a
+boundaries and only adds frozen edges. The older XIX fixture has
+an intentionally asymmetric I sink, so it is outside this fragment.
+For this categorical example we add its missing I source (using
+O*C(I)) without changing any frozen edge or observation bit, then
+run the same Gram deduction on the balanced term. Therefore it is a
 refinement morphism, not an equality rewrite. The geometric
 certificate provides a sufficient mathematical premise for
 the extension, while the categorical order records its type.

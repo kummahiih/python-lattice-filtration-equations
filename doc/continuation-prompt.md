@@ -21,7 +21,11 @@ subcategory, and a covariant exact Gram functor on the label
 relabeling groupoid. Arbitrary refinement is not Loewner monotone.
 Verified completion becomes a strict refinement arrow, not equality.
 Lean proves key graph-model laws; no full Python correspondence or
-Mathlib category instance is claimed. Verify exact-head CI before
+Mathlib category instance is claimed. Initial push Lean passed; Python
+failed on the old deliberately asymmetric XIX fixture. The new
+categorical example balances its I source without changing its
+frozen edges or observations, leaving the old fixture unchanged.
+Verify exact-head CI before
 merge; record results and next categorical task. The previous
 joint-overlap task is deferred, not discarded.
 

@@ -89,6 +89,7 @@ class CategoricalFoundationsTests(unittest.TestCase):
 
     def test_deduction_as_arrow(self):
         a = completion_example()
+        self.assertTrue(a.source.passes and a.target.passes)
         self.assertEqual(a.source.sinks,a.target.sinks)
         self.assertEqual(a.source.sources,a.target.sources)
         self.assertEqual(a.target.edges-a.source.edges,{("e","y")})

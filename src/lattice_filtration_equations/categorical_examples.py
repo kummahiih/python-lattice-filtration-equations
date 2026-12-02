@@ -1,5 +1,6 @@
 """XXII: categorical laws, obstructions, and a geometric functor."""
 from itertools import product
+from category_equations import Category
 
 from .categorical_foundations import (
     Frame,State,finite_states,associativity_obstruction,check_completion_arrow,
@@ -7,7 +8,7 @@ from .categorical_foundations import (
 from .graph_completion import _edges
 from .semantics import context_equal
 from .masked_examples import split
-from .masked_deduction import solve_masked
+from .masked_deduction import observe, solve_masked
 
 
 def exhaustive():
@@ -80,11 +81,19 @@ def nonmonotone_gram():
 
 def completion_example():
     ex = split(1)
-    p = solve_masked(ex.observation,ex.gram)
-    labels = tuple("adexy")+("rest","outside")
-    # Include any explicit boundary labels from the existing example.
-    labels = tuple(dict.fromkeys(labels+tuple(ex.observation.term.sinks|ex.observation.term.sources)))
-    f = Frame(labels,ex.observation.term.operator)
+    o = ex.observation
+    labels = o.rows+o.columns+tuple(v for v in o.term.sinks|o.term.sources
+                                    if not isinstance(v,Category))
+    labels += tuple(v for e in _edges(o.term) for v in e)
+    f = Frame(tuple(dict.fromkeys(labels)),o.term.operator)
+    # The original XIX fixture deliberately has an asymmetric I sink.
+    # Preserve it as a negative control; add its missing exposed I
+    # source without changing any frozen edge or Gram observation.
+    balanced = o.term+f.O*f.C(f.I)
+    assert _edges(balanced)==_edges(o.term)
+    assert f.state(balanced).passes
+    obs = observe(balanced,o.rows,o.columns,o.known)
+    p = solve_masked(obs,ex.gram)
     return check_completion_arrow(f,p)
 
 
