@@ -27,7 +27,7 @@ def exhaustive():
     homs = {(a,b):(None,)+tuple(m for m in states if table[a,m]==m==table[m,b])
             for a,b in product(idem,repeat=2)}
     deps = {(a,b):dependencies(objs[a],objs[b]) for a,b in homs}
-    tops = {k:next(m for m in ms if all(n is None or n.leq(m) for n in ms))
+    tops = {k:next(m for m in ms[1:] if all(n.leq(m) for n in ms[1:]))
             for k,ms in homs.items()}
     bottoms = {k:next(m for m in ms[1:] if all(m.leq(n) for n in ms[1:]))
                for k,ms in homs.items()}
