@@ -108,3 +108,9 @@ XVIII adds signed binary difference necessity and sufficiency, its
 frozen-edge and repaired contextual graph theorems under explicit premises,
 and complement and residual-update bit lemmas. The bounded mask formula
 search and cost selection are not formalized in Lean.
+
+XIX adds observed split bit implications, two-bit cardinality saturation,
+the two-column masked split reconstruction and a region-restricted
+signed-difference frozen-edge identity. The previous repaired append
+and contextual recovery lemmas remain separate. General finite row
+cardinality reasoning and the Python scheduler are not formalized.
