@@ -248,6 +248,7 @@ class Deduction:
     max_local_unknown: int
     result: object = None
     conflict: Premise | None = None
+    formula_pairs: int = 0
 
     def verify_prefix(self):
         """Replay the ordered proof, including provenance and local uniqueness."""
@@ -292,7 +293,7 @@ class Deduction:
 
 
 def deduce(term,rows,columns,unknown,relations,*,residuals=None,
-           max_local_unknown=2,eliminate=True,adaptive=False):
+           max_local_unknown=2,eliminate=True,adaptive=False,compact=False):
     """Schedule local unique deductions, optionally reducing a stalled system.
 
     Local pattern count includes failed/ambiguous attempts; it excludes
@@ -301,20 +302,23 @@ def deduce(term,rows,columns,unknown,relations,*,residuals=None,
     Adaptive mode examines all eligible premises at each prefix, retaining
     the least incremental tree cost per inferred row among unique local
     completions. A certified contradiction takes priority. A stalled result
-    is inconclusive, never proof of ambiguity.
+    is inconclusive, never proof of ambiguity. Opt-in compact synthesis
+    searches a bounded grammar of known stars and residual classes, then
+    retains it only if the repaired actual tree is cheaper. Formula-pair
+    probes are counted separately from binary pattern tests.
     """
     rows,columns,unknown,_ = _frame(term,rows,columns,unknown)
     if type(max_local_unknown) is not int or not 1<=max_local_unknown<=12:
         raise ValueError("Expected local unknown width between 1 and 12")
-    if type(eliminate) is not bool or type(adaptive) is not bool:
-        raise ValueError("Expected Boolean scheduling options")
+    if any(type(x) is not bool for x in (eliminate,adaptive,compact)):
+        raise ValueError("Expected Boolean scheduling and synthesis options")
     originals = _premises(rows,columns,relations,residuals)
     known = set(rows)-set(unknown)
-    before,steps,tests = term,[],0
+    before,steps,tests,formula_pairs = term,[],0,0
 
     def done(status,result=None,conflict=None):
         d = Deduction(term,rows,columns,unknown,originals,tuple(steps),status,
-                      tests,max_local_unknown,result,conflict)
+                      tests,max_local_unknown,result,conflict,formula_pairs)
         if status=="unique" and not d.verify():
             raise AssertionError("Complete deduction failed replay")
         if status=="infeasible" and not d.verify_conflict():
@@ -322,7 +326,7 @@ def deduce(term,rows,columns,unknown,relations,*,residuals=None,
         return d
 
     def scan(premises):
-        nonlocal before,tests
+        nonlocal before,tests,formula_pairs
         # First reject contradictions among already resolved rows.
         for p in premises:
             if not _unknown_support(rows,known,p) and not _holds(before,rows,columns,p):
@@ -347,6 +351,18 @@ def deduce(term,rows,columns,unknown,relations,*,residuals=None,
             stars = tuple((u,by_label[u]) for u in active)
             raw = reduce(add,(star for _,star in stars),before)
             result = _restore_boundary(raw,before)
+            if compact:
+                # The candidate is synthesized from known stars and the
+                # premise, not from comp.predicted. Replay below is independent.
+                from .formula_synthesis import compact_stars
+                candidate,pairs = compact_stars(before,rows,columns,known,p,active)
+                formula_pairs += pairs
+                if candidate is not None:
+                    new_rule,new_stars = candidate
+                    new_raw = reduce(add,(star for _,star in new_stars),before)
+                    new_result = _restore_boundary(new_raw,before)
+                    if expression_cost(new_result)<expression_cost(result):
+                        rule,stars,raw,result = new_rule,new_stars,new_raw,new_result
             step = DeductionStep(tuple(u for u in rows if u in known),p,comp,
                                  rule,stars,raw,result)
             if not step.verify(before,rows,columns,known,originals,2**max_local_unknown):

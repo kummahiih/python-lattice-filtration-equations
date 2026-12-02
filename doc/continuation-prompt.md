@@ -5,7 +5,26 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## Latest verified mathematical checkpoint XVII and next increment XVIII
+## XVIII proposed increment: signed category formula synthesis
+
+Live main rechecked at `6e164dc2dec7b159b0fce8ab8bf898f092ec5e62`
+(PR #31), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46905907070) passed.
+Upstream master unchanged. [XVIII](formula-synthesis.md) adds opt-in
+compact category formulas under signed binary premises: nested difference,
+complement in a declared frame, named residual update and bounded
+union/difference grammar over observed stars. Mask equality is not
+contextual equality; the actual repaired append is scored and replayed
+against independent integer completion. Matched fixed-pool controls
+recompute full Gram and independent typed basis; a bounded eight-order
+cycle rollout explores proof-level lookahead. Lean additions prove
+difference necessity/sufficiency, edges and repaired contextual identity,
+complement and residual implications. CI must verify the exact head;
+record actual counts, negative results and limitations before merge.
+Next investigate relation-driven formula libraries and partial
+observation masks with explicit known/unknown bits, not an assumed
+capability. No upstream or dependency changes.
+
+## Prior verified mathematical checkpoint XVII and original task XVIII
 
 XVII was merged as [PR #30](https://github.com/kummahiih/python-lattice-filtration-equations/pull/30)
 at `fade7bdcdcdf31cb159d34defddc1ec24150fc27`.

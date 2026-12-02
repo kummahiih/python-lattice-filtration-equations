@@ -512,3 +512,66 @@ theorem weighted_pair_unique (p q : Int) (a b c d : Bool)
     simp [Bool.toNat] at h <;> simp <;> omega
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- A signed nested difference determines the remaining binary bit. -/
+theorem signed_difference_bits (a b d : Bool)
+    (h : a.toNat = b.toNat + d.toNat) :
+    d = (a && !b) ∧ (b = true → a = true) := by
+  cases a <;> cases b <;> cases d <;> simp_all
+
+theorem signed_difference_sufficient (a b : Bool)
+    (h : b = true → a = true) :
+    a.toNat = b.toNat + (a && !b).toNat := by
+  cases a <;> cases b <;> simp_all
+
+/-- The arithmetic difference determines the frozen edges of an actual
+re-rooted category subtraction. It need not preserve its exposed ports. -/
+theorem signed_difference_edges {α : Type} (p : Ports α)
+    (a b d : Port α → Bool)
+    (h : ∀ v, (a v).toNat = (b v).toNat + (d v).toNat)
+    (u v : Port α) :
+    (sub (star p (fun w => a w = true)) (star p (fun w => b w = true))).graph.edges u v ↔
+      (star p (fun w => d w = true)).graph.edges u v := by
+  have hd := (signed_difference_bits (a v) (b v) (d v) (h v)).1
+  simp only [sub, ordinary, Graph.sub, star_edges]
+  rw [hd]
+  by_cases hp : p u <;> by_cases hu : u = .identity <;>
+    by_cases hv : v = .identity <;> cases ha : a v <;> cases hb : b v <;>
+    simp [hp,hu,hv,ha,hb]
+
+/-- Under the independent complete-edge premise, repairing the boundary
+turns the signed difference construction into a contextual equality. -/
+theorem signed_difference_context {α : Type} (p : Ports α)
+    (a b d : Port α → Bool) (rest original : Term α)
+    (h : ∀ v, (a v).toNat = (b v).toNat + (d v).toNat)
+    (hk : original.kind = .ordinary)
+    (he : ∀ u v, (add rest (star p (fun w => d w = true))).graph.edges u v ↔
+      original.graph.edges u v) :
+    contextEq (repair (add rest
+      (sub (star p (fun w => a w = true)) (star p (fun w => b w = true))))
+      original.graph.sinks original.graph.sources) original := by
+  apply repair_recovers _ _ hk
+  intro u v
+  exact (by
+    simp only [add, ordinary, Graph.add]
+    rw [signed_difference_edges p a b d h u v] :
+    (add rest (sub (star p (fun w => a w = true))
+      (star p (fun w => b w = true)))).graph.edges u v ↔
+    (add rest (star p (fun w => d w = true))).graph.edges u v).trans (he u v)
+
+theorem complement_bits (a d : Bool) (h : a.toNat + d.toNat = 1) :
+    d = !a := by
+  cases a <;> cases d <;> simp_all
+
+/-- Integer signed residuals update a binary bit only on compatible
+columns. A positive residual forces a new bit; a negative one removes it. -/
+theorem residual_update_bits (a d : Bool) (r : Int)
+    (h : Int.ofNat d.toNat = Int.ofNat a.toNat + r) :
+    (r = 1 → a = false ∧ d = true) ∧
+    (r = -1 → a = true ∧ d = false) ∧
+    (r = 0 → d = a) := by
+  cases a <;> cases d <;> simp [Bool.toNat] at h <;> simp <;> omega
+
+end GraphAlgebra
