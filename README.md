@@ -86,6 +86,12 @@ certifies supplied higher-rank flags in coupled semistable components and
 uses the symbolic algebra to select the canonical subdiagram. Run
 `python -m lattice_filtration_equations.coupled_examples`.
 
+The [fifth collection](doc/automatic-discovery.md) automatically discovers
+mixed rank-two blocks in coupled higher-rank metrics and certifies the
+resulting flag. It also compares the upstream opt-in structural rule
+with the original solver. Run `python -m lattice_filtration_equations.discovery`.
+The search is bounded and does not discover arbitrary higher-rank flags.
+
 ## Research directions
 
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
