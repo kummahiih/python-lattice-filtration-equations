@@ -280,3 +280,26 @@ they are not the next standalone objective. The XII certifier remains
 available for supplied rank-two/four tensor quotients, with tied blocks
 merged only by the extension theorem. A failed search is never a
 semistability proof.
+
+## XIII checkpoint: collective graph incidence (proposed increment)
+
+PR #23 was merged at 8ca50518aff1adb72791825162315eb16eb3351e after
+exact-head CI 46871798869 passed Python 3.10/3.12 and Lean. The new
+[graph relations experiment](graph-relations.md) begins with a real four-row
+category equation. Balanced exact cancellation constrains column signatures
+to cross pairs or all four; the joint rewrite is checked with residual
+stars and repaired boundaries. Direct column grouping achieves the same
+result and handles nonzero residuals where the geometric gate fails.
+A typed primitive-line quotient uses independent pivot elimination and
+adapted-basis composition. This is not a canonical-filtration proof.
+
+The local environment could not clone GitHub or run Lean. The new branch
+requires exact-head CI before merge; check logs for actual counts and
+control costs rather than treating expected doctests as measured results.
+No dependency or upstream changes were made. Next: inspect actual CI,
+expand exhaustive Boolean incidence and boundary controls, explore
+nonunit coefficients and partial residual corrections, and consider
+root collective proposals in saturation only after matched comparisons.
+Try graph-derived multi-stage quotient towers and a full finite-graph Lean
+bridge; preserve separate typed and geometric semantics. Do not treat
+short expression length or the exact relation as proof of a speedup.

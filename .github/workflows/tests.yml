@@ -60,6 +60,7 @@ jobs:
       - run: python -m lattice_filtration_equations.equal_classification
       - run: python -m lattice_filtration_equations.unequal_classification
       - run: python -m lattice_filtration_equations.a2_blocks
+      - run: python -m lattice_filtration_equations.graph_relations
   lean:
     runs-on: ubuntu-latest
     steps:

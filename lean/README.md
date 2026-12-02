@@ -67,3 +67,8 @@ prove it is the shortest line selected by Gauss reduction. A full proof
 of the rank-two canonical filtration algorithm, correspondence with all
 Python control-flow choices, and e-graph extraction remain future work.
 There are no admitted theorems (sorry) in these files.
+
+The XIII `balanced_four_signatures` lemma exhausts the Boolean incidence
+patterns under the balanced-count premise. Existing `repair_recovers` supplies
+boundary recovery once edge equivalence is proved; no Python correspondence
+or general shortest-vector theorem is claimed.
