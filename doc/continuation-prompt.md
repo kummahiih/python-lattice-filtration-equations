@@ -14,9 +14,13 @@ and security hardening. Read the current
 and [vulnerability assessment](vulnerability-assessment.md). The
 weak-coupling rank-four region is now proved semistable by the
 swap/rotation symmetry argument, not by unsuccessful discovery.
-The next open research directions are larger semistable blocks,
-unequal-component families and symbolic discovery of invariant
-subspaces or adapted bases. Recheck CI and dependencies before changes.
+The [unequal-component classification](unequal-family-classification.md)
+now covers all positive binary component Grams. The
+[larger A2 blocks](a2-larger-blocks.md) certify supplied flags with
+rank-two/four tensor quotients, including a collective rank-six family
+and equal-slope extensions. Open directions include exact discovery of
+adapted bases in larger component dimensions and certificates for
+semistable blocks beyond these tensor families. Recheck CI and dependencies before changes.
 
 ## Objective
 
