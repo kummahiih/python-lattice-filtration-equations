@@ -5,6 +5,19 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
+## Subsequent research
+
+The historical baseline below predates the parametric implementation
+and security hardening. Read the current
+[parametric families](parametric-families.md),
+[complete equal-family classification](equal-family-classification.md)
+and [vulnerability assessment](vulnerability-assessment.md). The
+weak-coupling rank-four region is now proved semistable by the
+swap/rotation symmetry argument, not by unsuccessful discovery.
+The next open research directions are larger semistable blocks,
+unequal-component families and symbolic discovery of invariant
+subspaces or adapted bases. Recheck CI and dependencies before changes.
+
 ## Objective
 
 Continue the research in `kummahiih/python-lattice-filtration-equations`
