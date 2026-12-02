@@ -33,6 +33,13 @@ lake build
   It proves the relation-to-expression bridge, delta repair equivalence
   and an example with terminated sources. A contrasting pair is rejected.
 
+- **TransformationAlgebra.lean** proves function composition association,
+  inverse cancellation under the inverse premise, contravariant dual
+  composition, distributivity and dual sums under additivity premises,
+  bilinear three-component metric expansion and coordinate quotient
+  composition. It does not formalize integral matrices, Euclidean
+  quotient metrics or the Python transformation e-graph.
+
 ## Scope
 
 The predicate model generalizes finite sets, but does not formalize Python

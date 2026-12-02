@@ -226,3 +226,7 @@ use commutativity to remove edges or invent new maps, and it does not
 claim general canonical discovery, arbitrary rank-zero objects,
 or general categories with parallel morphisms. All objects here have
 positive rank. Exact geometric metadata remains alongside every label.
+
+## Continue
+
+[Symbolic transformation derivations](symbolic-transformations.md).

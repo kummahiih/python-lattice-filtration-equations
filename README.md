@@ -103,6 +103,11 @@ maps, changes of basis, quotient projections, duality and metric cancellation,
 with exact path equality and commuting-diagram checks alongside graph
 rewriting. Run `python -m lattice_filtration_equations.transformations`.
 
+The [eighth collection](doc/symbolic-transformations.md) adds typed symbolic
+map expressions, bounded semantic-class saturation, checked algebraic
+witnesses and explicit pullback metric expansions. Run
+`python -m lattice_filtration_equations.symbolic_examples`.
+
 ## Research directions
 
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
