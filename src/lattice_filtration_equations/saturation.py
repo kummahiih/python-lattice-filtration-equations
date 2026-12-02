@@ -123,7 +123,8 @@ def _ordinary(term, I, O, C):
         yield "associate-left", combine(combine(a, x), y)
 
 
-def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000):
+def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000,
+             structural=False):
     """Optimize by adding verified equivalences, rebuilding and extracting.
 
     Modes: plain (ordinary local rules), intersection (plus all pairwise
@@ -132,6 +133,9 @@ def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000):
     in the e-graph. Ordinary rules are evaluated on each node instantiated
     using its cheapest known children, so this is a bounded concrete-matching
     prototype, not complete e-matching or a global optimization guarantee.
+
+    structural=True additionally uses the upstream structural diagram rule.
+    It is opt-in to preserve the original comparison modes and traces.
 
     A too-small budget for the input raises NodeBudgetExceeded. Exhaustion
     during saturation returns a verified best-so-far result.
@@ -146,6 +150,7 @@ def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000):
     root = graph.add(term)
     proposals = geometric_proposals = rejected_proposals = rounds = 0
     geometry_seen = set()
+    structural_seen = set()
     stop = "round_budget"
 
     def propose(owner, before, rule, after):
@@ -168,7 +173,18 @@ def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000):
             # Snapshot concrete instantiations before any unions change the
             # class IDs in the extraction map.
             work = [(owner, graph.make_term(node, choices)) for node, owner in snapshot]
+            # Try the root first: a complete semantic reconstruction can
+            # succeed even if local saturation would exhaust the budget.
+            if structural:
+                work.sort(key=lambda item: graph.find(item[0]) != graph.find(root))
             for owner, expression in work:
+                if structural:
+                    key = context_key(expression)
+                    if key not in structural_seen:
+                        structural_seen.add(key)
+                        candidate = Equal.factor_diagram(expression, graph.I, graph.O, graph.C)
+                        if candidate is not None and expression_cost(candidate) <= expression_cost(expression):
+                            propose(owner, expression, "structural-diagram", candidate)
                 for rule, candidate in _ordinary(expression, graph.I, graph.O, graph.C):
                     propose(owner, expression, rule, candidate)
                 key = context_key(expression)

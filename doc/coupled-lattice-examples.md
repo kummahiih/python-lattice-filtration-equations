@@ -214,3 +214,7 @@ bases automatically from structure (for example coupling and mixed
 short directions) while preserving the explicit distinction between
 geometric selection, certified canonical flags and graph-equivalent
 rewrites. This collection does not implement such a search.
+
+## Continue
+
+[Automatic discovery and structural solver tuning](automatic-discovery.md).
