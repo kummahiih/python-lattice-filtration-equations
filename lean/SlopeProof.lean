@@ -1,0 +1,84 @@
+import Std.Tactic
+import GraphAlgebra
+
+/-! XXX: score-cut reconstruction, with integer scores (rational scores
+can be scaled by a positive common denominator). The geometric
+degree inequality, existence of a maximizer and metric quotient
+properties are premises, not consequences of graph syntax. -/
+namespace SlopeProof
+
+theorem vanishing_contradiction (t a b c d : Int)
+    (h1 : t ≤ a) (h2 : a ≤ b+c) (h3 : b ≤ d)
+    (h4 : d+c < t) : False := by omega
+
+theorem optimal_pair (a b m j h : Int)
+    (ha : a=h) (hb : b=h) (hm : m≤h) (hj : j≤h)
+    (hs : a+b≤m+j) : m=h ∧ j=h := by omega
+
+/-- All maximizers are below a maximal-rank optimizer, assuming
+join closure and strict rank growth on strict inclusions. -/
+theorem greatest_optimizer {X : Type} (le : X → X → Prop)
+    (join : X → X → X) (rank score : X → Int) (f : X)
+    (hmax : ∀ a, score a ≤ score f)
+    (hjoin : ∀ a b, score a + score b ≤ score (join a b) + score f)
+    (hrank : ∀ a, score a = score f → rank a ≤ rank f)
+    (hleft : ∀ a b, le a (join a b))
+    (hright : ∀ a b, le b (join a b))
+    (hstrict : ∀ a b, le a b → rank b ≤ rank a → a=b) :
+    ∀ a, score a=score f → le a f := by
+  intro a ha
+  have hj := hjoin a f
+  have h := hmax (join a f)
+  have he : score (join a f)=score f := by omega
+  have hr := hrank (join a f) he
+  have eq := hstrict f (join a f) (hright a f) hr
+  rw [eq]
+  exact hleft a f
+
+/-- Cross-threshold optimality rules out any positive rank gap. -/
+theorem nested_gap (a b m j t u k : Int)
+    (ht : u<t) (hk : 0≤k) (ha : m≤a) (hb : j≤b)
+    (hc : a+b+(t-u)*k≤m+j) : k=0 := by
+  by_cases hn : k=0
+  · exact hn
+  · have hp : 0<k := by omega
+    have hd : 0<t-u := by omega
+    have hprod := Int.mul_pos hd hp
+    omega
+
+theorem split_bound (w a m j : Int)
+    (hs : w+a≤m+j) : w≤m+(j-a) := by omega
+
+/-- The order cut itself: every high object below every low object.
+An object in both is uniquely determined under antisymmetry. -/
+theorem cut_unique {X : Type} (le : X → X → Prop)
+    (high low : X → Prop) (f g : X)
+    (cross : ∀ a b, high a → low b → le a b)
+    (anti : ∀ a b, le a b → le b a → a=b)
+    (hf : high f ∧ low f) (hg : high g ∧ low g) : f=g :=
+  anti f g (cross f g hf.1 hg.2) (cross g f hg.1 hf.2)
+
+/-- A graph rectangle has no forbidden connection precisely when
+all pairs satisfy the supplied relation. The edge model excludes I
+endpoints by restricting to ordinary atoms. -/
+theorem rectangle_edges {X : Type} (h l : X → Prop) (a b : X) :
+    (GraphAlgebra.mul
+       (GraphAlgebra.C (fun p => ∃ x, p = .atom x ∧ h x))
+       (GraphAlgebra.C (fun p => ∃ x, p = .atom x ∧ l x))).graph.edges
+       (.atom a) (.atom b) ↔ h a ∧ l b := by
+  simp [GraphAlgebra.mul, GraphAlgebra.C, GraphAlgebra.ordinary,
+    GraphAlgebra.Graph.mul, GraphAlgebra.emptyEdges]
+
+theorem rectangle_cap {X : Type} (h l : X → Prop) (e : X → X → Prop) :
+    (∀ a b, ¬ ((h a ∧ l b) ∧ ¬ e a b)) ↔
+    (∀ b, l b → ∀ a, h a → e a b) := by
+  classical
+  constructor
+  · intro hn b hb a ha
+    by_cases he : e a b
+    · exact he
+    · exact False.elim (hn a b ⟨⟨ha,hb⟩,he⟩)
+  · intro he a b hn
+    exact hn.2 (he b hn.1.2 a hn.1.1)
+
+end SlopeProof

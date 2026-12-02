@@ -183,3 +183,5 @@ XXIX adds the four-rectangle square-join edge law and a pointwise
 complement-rectangle nucleus criterion for balanced ordinary products.
 The greatest-domain theorem and quotient construction are proved in the
 chapter, not a fully mechanized quantale instance or Python correspondence.
+
+XXX adds SlopeProof.lean: integer score closure, greatest optimizer, threshold rank-gap contradiction, split bound, cut uniqueness and the original graph rectangle/residual law. The real degree inequality, existence of extrema, quotient geometry and complete Anthropic theorem are not formalized here.
