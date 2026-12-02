@@ -42,7 +42,8 @@ lake build
 
 - **ParametricFiltration.lean** proves the denominator-cleared mixed
   threshold, equality wall, positivity and three-component coordinate
-  cancellation, the A2 rotation relation and swap splitting over integers.
+  cancellation, the A2 rotation relation, swap splitting and the three-norm minimum
+  bound over integers.
   These are arithmetic identities, not a
   formal proof of the Euclidean extension theorem or the symbolic
   checker or the real invariant-subspace exclusion in the equal-family proof.

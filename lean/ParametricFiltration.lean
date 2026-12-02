@@ -50,4 +50,12 @@ theorem swap_split (u v : Int × Int) :
         (2*v.1,2*v.2) := by
   constructor <;> apply Prod.ext <;> omega
 
+/-- At least two of the three nonnegative quadratic values contribute
+at least m. The geometric norm identity is checked separately. -/
+theorem three_norm_lower_bound (m p q s : Int)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : 0 ≤ s)
+    (h : (m ≤ p ∧ m ≤ q) ∨ (m ≤ p ∧ m ≤ s) ∨
+      (m ≤ q ∧ m ≤ s)) : 2*m ≤ p+q+s := by
+  omega
+
 end ParametricFiltration
