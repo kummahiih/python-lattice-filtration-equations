@@ -157,3 +157,11 @@ with separate zero, identity, associativity, zero absorption and binary
 join-distribution laws. The full finite ideal representation, meet
 closure and universal properties are mathematical proofs in the docs;
 no full Sup category instance or Python correspondence is claimed.
+
+XXVI formalizes the two raw graph cap equivalences directly from Graph.mul,
+including the identity-port conditions, the typed inequality equivalences,
+and the conditional typed residual exactness criterion via monotonicity.
+The ordinary typed cap-closure proof, formal-zero residual extension,
+exact cover clauses and principal calculus are argued in the documentation
+and checked in Python; no full Lean quantaloid or Python correspondence
+is claimed.
