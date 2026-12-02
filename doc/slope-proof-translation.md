@@ -8,10 +8,11 @@ and module lattices* (November 2026), Section 10, especially Lemma 10.6,
 Theorem 10.7, Corollary 10.8 and the degree inequality of Lemma 10.10.
 [Paper and original Lean project](https://github.com/anthropics/formal-math/tree/main/lattices).
 This is a theorem-level reconstruction, not a transcription of the
-283-page paper or a cryptographic algorithm. The source mapping follows
-the preceding reading of the paper; the PDF could not be retrieved
-again during this increment. A fresh source audit and correspondence to
-the original Lean declarations remain open.
+283-page paper or a cryptographic algorithm. The source mapping was
+subsequently checked against the PDF and relevant upstream Lean bodies in
+[XXXI](slope-source-audit.md); see its audit table for the departures from
+the printed proof. In particular, Lemma 10.10(a) is an input to some
+alternative arguments below, not to the printed proof of Theorem 10.7.
 
 Goal: can an entire proof be reorganized around calculable
 relationships, rather than merely draw its diagrams? We distinguish
@@ -21,8 +22,11 @@ certificate layers, not implicit semantics of C.
 
 ## 1. Premises and notation
 
-Use saturated sublattices (intersection and saturated sum), rank r,
-degree d = minus log covolume, and orthogonally projected quotients.
+For this model use saturated sublattices (intersection and saturated
+sum), rank r, and orthogonally projected quotients. In the Euclidean
+case d = minus log covolume. For the source's Hermitian lattices d is
+the normalized Arakelov degree, with the fractional ideal norm and the
+weighted mean of the Archimedean log norms (Definition 10.4).
 This slope sign is opposite to the earlier repository examples.
 Assume the standard geometric facts: degree and rank add in short
 exact sequences; rank is modular, degree supermodular; strict
@@ -39,7 +43,7 @@ certificates are separate (VII). Never identify a zero map with O.
 
 ## 2. Lemma 10.6: vanishing by a slope gap
 
-Given f:A -> B with log operator norm bounded by c, if the minimum
+Given f:A -> B with mean of the Archimedean log operator norms bounded by c, if the minimum
 slope of A is at least t and the maximum slope of B is strictly less
 than t-c, a nonzero f would factor through A/ker(f) and im(f):
 
@@ -91,7 +95,9 @@ steps with the existence and rank premises explicit.
 
 ## 4. Theorem 10.7(c): nesting and maps
 
-Let t>u, A=F_t, B=F_u, m=A meet B, j=A join B.
+The source obtains nesting from the vanishing comparison applied to the
+identity; the following is an alternative score argument. Let t>u,
+A=F_t, B=F_u, m=A meet B, j=A join B.
 The degree and rank inequalities give
 
     H_t(A)+H_u(B)+(t-u)*(r(A)-r(m)) <= H_t(m)+H_u(j).
@@ -105,7 +111,7 @@ log norm <=c, apply the vanishing lemma to F_t(M)->N->N/F_(t-c)(N).
 It gives f(F_t(M))<=F_(t-c)(N). With an isometry and its inverse
 at c=0 the stages correspond exactly.
 
-## 5. Theorem 10.7(d): chain bounds
+## 5. Theorem 10.7(d): alternative proof of the chain bounds
 
 For W<=M and a fixed saturated A, supermodularity gives
 
