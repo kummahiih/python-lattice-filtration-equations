@@ -81,6 +81,7 @@ jobs:
       - run: python -m lattice_filtration_equations.slope_source_audit
       - run: python -m lattice_filtration_equations.degree_laws
       - run: python -m lattice_filtration_equations.slope_duality
+      - run: python -m lattice_filtration_equations.degree_products
   lean:
     runs-on: ubuntu-latest
     steps:
