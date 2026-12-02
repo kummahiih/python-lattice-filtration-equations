@@ -321,3 +321,60 @@ a deterministic heartbeat timeout on that head, so the final proof
 attempt uses the six already-proved Boolean signatures directly.
 Verify the newest head, not this historical Python-only result, before
 merging; no proof failure may be ignored.
+
+## XIV checkpoint: deduction, not merely rewriting
+
+XIII was merged as PR #24 at 348a30b3334172b398f7466731bbd8a6c212bb1f.
+Exact-head CI 46873642225 on 6dfa5e7767a8df8c674064b3c89e79e4a8bcbdd7
+passed 107 tests, 578 doctests per Python version, all examples and six
+Lean modules. Post-merge 46873852722 passed on retry after an HTTP 403
+in Lean bootstrap. Upstream master remains 89b692af5b861c19be0add210ed5a9253811ea1e.
+
+[XIV](graph-completion.md) asks for missing edges under independently
+specified constraints. For binary a+b=c+d, d is uniquely determined
+iff A intersection B is contained in C and C in A union B. Its actual
+category expression on re-rooted row stars P,Q,R is ((P+Q)-R)+(P-(P-Q)),
+with explicit interface repair. This is completion, not graph equality
+with the input. The direct exact integer solver supports multiple unknown
+rows, nonunit coefficients, named signed residuals and exact counts of
+constraint solutions by column independence. Ambiguous or infeasible
+instances return no result. A supplied Gram gives kernel constraints;
+known principal block and entire reconstructed Gram are checked. If
+kernel constraints are insufficient, full-Gram feasibility is inconclusive.
+Typed pullback checks use the residual squared norm independently.
+The explicit labeled frame handles zero rows and columns; it does not
+silently change the existing embedding or its semantics.
+
+Recheck exact-head CI before merge. Local network and Lean are unavailable;
+new Python/Lean checks must run in CI. No dependencies or upstream changes.
+Next: exploit systems of relations without enumerating every unknown bit
+pattern, use integer/Boolean elimination and expose the deduction proof
+as an ordered sequence of actual category terms. Investigate when a
+rank-deficient Gram determines missing row blocks uniquely, prove the
+known-span criterion, and compare with ambiguous full-Gram examples.
+Consider graph-derived quotient towers driven by multiple independent
+relations, and partial observations with explicit masks rather than
+silently treating missing edges as absent. Keep geometric constraints
+independent of graph equality and do not claim a runtime speedup from
+combinatorial counts. Preserve prior XIII matched saturation controls.
+
+### XIV additional result: binary carries
+
+First PR #25 head 3e7c859760224fbf490939fe6bf78f16358b09c7 (CI 46879252145)
+passed 114 unit tests, 609 doctests and the executable example on Python
+3.12; Lean passed. The experiment recovered a row by 24 per-column
+patterns vs 4096 global assignments (not a runtime benchmark). The new
+head additionally proves the known-span rank identity mathematically
+and checks exact ranks in Python. If H=G-rI is PSD of rank R, the known
+principal block has rank S and u rows are unknown, the projected
+kernel-constraint rank is u-(R-S). Full column rank iff R=S, but this
+is not necessary for binary uniqueness: a+b=d+2e uniquely determines
+d=XOR(a,b), e=AND(a,b), with rank(H)=3, known rank=2, projected rank=1.
+The category expressions for the new stars use actual re-rooted C,+,-
+and boundary repair; Lean proves the binary carry identity. A changed
+Gram with the same kernel and known block gives a unique kernel candidate
+but fails full Gram verification. Verify the newest PR head before merge.
+Next investigate symbolic elimination using these weighted relations,
+known-span direct linear deduction vs constrained binary decoding,
+and how to compose multiple such deductions into a human-readable
+category proof. Do not equate kernel ambiguity with full-Gram ambiguity.
