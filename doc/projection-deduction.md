@@ -188,3 +188,54 @@ scheduler and Python correspondence are not formalized.
 Run python -m lattice_filtration_equations.projection_examples
 to reproduce the derivations, evidence, raw and repaired terms,
 work counters and independent full-Gram counts.
+
+## 5. Verified measurements and limitations
+
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46918621301)
+passed both Python versions (161 unit tests, 825 doctests, all
+executable collections and dependency audits) and all six Lean
+modules on the first attempt for the revised source head.
+PR #38 merged only after that success. The initial head's positive
+suffix Lean proof failed on simp recursion; a direct proof from
+product-one and exact Boolean arithmetic corrected it. The parallel
+first-head push encountered HTTP 403 at toolchain installation.
+
+The positive example has three full-Gram realizations, verified by
+32768 independent assignments. Both Python jobs reproduced:
+
+| Mode | Known bits | Retained products | Kernel patterns | Projection patterns | Diagonal checks | Pair scans | Formula cells |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Off | 19 | 0 | 74 | 0 | 5 | 0 | 2 |
+| Bits | 19 | 0 | 74 | 0 | 5 | 10 | 2 |
+| Relational | 19 | 1 | 108 | 0 | 10 | 15 | 2 |
+| Projected | 21 | 6 | 236 | 796 | 25 | 25 | 4 |
+| Cap-one off | 15 | 0 | 0 | 0 | 5 | 0 | 0 |
+| Cap-one bits | 17 | 0 | 1 | 0 | 15 | 27 | 1 |
+| Cap-one relational | 17 | 4 | 1 | 0 | 20 | 32 | 1 |
+| Cap-one projected | 17 | 4 | 1 | 10 | 20 | 32 | 1 |
+
+All modes remain stalled; no completed tree cost is reported.
+The additional two positive bits are certified and hold in every
+full realization. The cap-one projection has no extra bit or
+product gain over relational mode.
+
+The previous XX controls remain valid. The disjoint and both-full
+completed expression costs remain 33 and 49. The maximal-overlap
+completed graph is unchanged but projected synthesis increases
+tree cost from 34 to 41: the generic region difference does not
+reuse the simpler known-partner formula. This is a genuine
+expression-cost regression, not a semantic failure. The projected
+mode is opt-in. The intermediate case remains ambiguous, the
+conflicting overlap is rejected, and the previous collective case
+still knows 15 bits with seven products despite 757 additional
+projection patterns. Its cap-one control knows 14 bits with eleven
+products and adds 19 projection patterns without an inference gain.
+Both-full adds two projection patterns without improvement.
+
+No timing, memory or general completeness claim follows. Per-pair
+projection repeats some local support enumeration; caching and
+joint overlap forms are possible research directions, not implemented
+optimizations. Joint linear forms of products may preserve
+correlations lost by separate pair projections. The next increment
+should test this on independently specified metrics and compare
+actual category expressions as well as deduction strength.

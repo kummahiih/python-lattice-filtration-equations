@@ -5,30 +5,96 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XXI proposed increment: projected overlap deductions
+## Latest verified mathematical checkpoint XXI and next increment XXII
 
-Live main rechecked at `7b629902364028fb61c337c3acc191a09a0fee13`
-(PR #37), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46915152903)
-passed (156 unit tests, 802 doctests per Python version, Lean).
-Upstream master unchanged. [XXI](projection-deduction.md) adds
-opt-in per-support certified product projection, safe cap fallback,
-singleton and saturated pair premises, replayable complete local
-choice evidence and projected-region category differences. A
-six-column weighted example establishes a strict positive prefix
-gain a(s)=e(s)=1 while three full-Gram realizations remain.
-Independent oracle checks every inferred bit and product on
-all full realizations, including stalled prefixes. Diagonal
-projection is redundant after the same-support kernel consensus
-scan; joint support projection remains open. Lean proves weighted
-exclusions, positive suffix and projected-region edges. Initial Lean
-build failed the positive suffix lemma on simp recursion; revised to
-a direct product-one proof and Boolean arithmetic. Parallel push
-workflow encountered HTTP 403 installing the pinned Lean toolchain.
-Recheck
-exact-head CI before merge and record measurements. Next explore
-joint local projections or a small certified sum of overlap
-entries that forces further positive structure. No dependency
-or upstream changes.
+XXI merged as [PR #38](https://github.com/kummahiih/python-lattice-filtration-equations/pull/38)
+at `afffd3b206c7c4e2d9a1e4de9b0c857d858704dd`.
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46918621301)
+passed for `a8c69a0244bbe36cbcf9be854f456e82118d67a6` on attempt 1:
+Python 3.10/3.12 each passed 161 unit tests, 825 doctests, all executable
+collections and dependency audits; Lean built all six modules.
+The first head's Lean proof failed on simp recursion in the positive
+suffix lemma; a direct product-one proof corrected it. The parallel
+first-head push also encountered an HTTP 403 at Lean toolchain install.
+[Post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46918977287)
+was started; recheck it and the live main head.
+XX final documentation CI 46915152903 passed on
+7b629902364028fb61c337c3acc191a09a0fee13.
+Upstream master rechecked at 89b692af5b861c19be0add210ed5a9253811ea1e;
+no upstream or dependency changes.
+
+[Projected overlap deductions](projection-deduction.md) adds an opt-in
+projected mode to XX. For each pair and column, enumerate each certified
+kernel support separately under observed bits and retained products.
+Intersect the prior product domain with its exact projected sets.
+Over-budget support enumeration preserves the prior domain, not an
+empty domain. Singleton projections can force products before saturation;
+exact overlap lower/upper sums then force remaining products at a bound.
+Every accepted step carries relation indices, support, observations,
+prior product facts, complete local choice sets or skipped markers,
+and prior/projected domains. Replay checks these, category syntax,
+actual frozen edges and original interfaces. Positive formulas use
+the projected exclusion or necessarily-one class, re-rooted as a
+category difference, not a hidden reference output. Kernel consensus
+already detects singleton bit projections at a stable prefix with
+the same support and budget, so a separate diagonal projection pass
+would be redundant; joint-support projection is not implemented.
+The independent oracle now checks every inferred bit and product
+against ALL small full-Gram realizations even for stalled prefixes.
+Lean proves two weighted product exclusions, positive suffix and
+projected-region edge equivalence. General projection soundness is
+argued mathematically, not a formal scheduler or Python proof.
+
+Both Python jobs reproduced the six-column weighted positive example:
+the old off/bits/relational modes all know 19/30 bits; projected knows
+21/30, with a(s)=e(s)=1 proved in all three full-Gram realizations.
+Ordinary kernel pattern tests 74/74/108/236; additional projection
+tests 0/0/0/796; diagonal checks 5/5/10/25; pair scans 0/10/15/25;
+formula cells 2/2/2/4; retained products 0/0/1/6.
+The independent oracle examined 32768 assignments. All modes
+still stall rather than exposing an unjustified complete graph.
+Cap-one relational/projected both know 17 bits and four products;
+projection adds ten tests without a gain. The previous collective
+example remains at 15 known bits and seven products in both modes,
+with 757 additional projection tests. The maximal-overlap control
+verifies the same graph with cost 41 instead of 34 because the
+generic projected region formula is less compact. Disjoint and
+both-full costs unchanged (33 and 49). Preserve these negative
+results; no performance or full-Gram completeness claim.
+
+**Next mathematical task (XXII):** derive certified joint overlap
+linear forms, e.g. a sum of two or more Gram entries, using the local
+category incidence constraints. A local product projection can lose
+correlation: if two products cannot both be one, the upper bound of
+their sum is smaller than the sum of their individual upper bounds.
+Find an explicit small signed weighted relation and partial category
+term with independently specified Gram where saturation of a joint
+overlap sum forces a new positive incidence or a product relation
+not derivable by XXI. Enumerate only a bounded local support, prove
+sound lower/upper bounds on integer linear forms of products, and
+retain a reproducible certificate of the coefficient vector, local
+assignments, per-column extrema and exact target sum. A saturated
+joint extremum filters local patterns; derive genuine category
+formulas from named observation/constraint classes, not hidden
+output labels. If this fails to improve inference on a tested family,
+record the negative result rather than claim success. Compare with
+XXI under matched per-support caps and explicit separate joint-form
+and pattern budgets. Investigate when a previously proved algebraic
+formula (e.g. restricted overlap-difference) can be reused instead
+of a more expensive generic projected formula; keep actual tree
+cost and deductive reach separate. Preserve the existing all-solution
+oracle check for incomplete prefixes, full Gram and independent
+typed metric checks on complete witnesses, actual graph semantics,
+both boundaries, and explicit budget fallbacks. Consider Lean
+finite arithmetic identities for joint extrema and relevant
+category-expression edges. Do not equate the approach with
+unrestricted global Gram reconstruction or claim speedup.
+
+Maintain the continuous [research and worked examples](../README.md#research-and-worked-examples-for-human-reasoning)
+I–XXI list; append XXII only for a mathematical increment.
+Preserve existing regression coverage, proof obligations and security
+pins. Work on a PR, merge only after exact-head CI, and verify
+default-branch CI.
 
 ## Prior verified mathematical checkpoint XX and original task XXI
 
