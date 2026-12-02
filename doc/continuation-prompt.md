@@ -25,7 +25,10 @@ difference. Initial CI passed 150 unit tests and Lean; the typed
 pullback doctest compared printed Fraction output to an integer
 rather than exact numeric equality. Corrected the assertion and added
 a weighted three-unknown consensus control that forces a carry bit
-while its column remains ambiguous. Recheck exact-head CI before merge
+while its column remains ambiguous. Second head passed 151 unit tests
+and Lean but the width-limited doctest selected the last batch entry
+rather than the named control after the batch was extended. Corrected
+the lookup by name. Recheck exact-head CI before merge
 and record actual measurements. Next investigate pair-overlap premises and masks
 that need genuinely collective column constraints, not just
 diagonal saturation. No upstream or dependency changes.

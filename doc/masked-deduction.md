@@ -182,7 +182,7 @@ explicit caps; a capped result is inconclusive.
     >>> [(e.name,check(e)[0].status) for e in batch()]
     [('unmasked', 'stalled'), ('positive', 'verified'), ('negative', 'verified'), ('kernel-only', 'stalled'), ('unmasked', 'stalled'), ('contradiction', 'infeasible'), ('wrong-overlap', 'inconsistent_gram'), ('cardinality-only', 'verified'), ('width-limited', 'stalled'), ('weighted-consensus', 'stalled'), ('weighted-observed', 'verified')]
 
-    >>> ex = batch()[-1]
+    >>> ex = next(e for e in batch() if e.name=='width-limited')
     >>> p,k,f = check(ex)
     >>> p.status, f.count, p.result is None
     ('stalled', 2, True)
