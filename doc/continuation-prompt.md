@@ -5,7 +5,30 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## Latest verified mathematical checkpoint XXIII and next increment XXIV
+## XXIV proposed increment: passing morphisms and adjunctions
+
+User reiterates intrinsic categorical development. Live main
+rechecked at `f82a2d157bb92db6b3af20a33c56191995f3e622`
+(PR #42); XXIII mathematical main CI 46932006446 passed,
+and #42 exact-head push CI 46932168986 passed. Upstream unchanged.
+[XXIV](passing-categories.md) gives solved hom regions and counts
+for all Karoubi objects; nonpassing arrows form the two-sided
+factorization ideal through the nonpassing category. Reflection
+exists exactly for nonpassing objects or passing objects with
+full left boundary, coreflection dually for full right boundary.
+Terminal/initial full-edge cospan hom counts prove necessity,
+explicit universal factors and naturality prove sufficiency.
+On the corresponding full subcategories, the adjoints preserve
+composition by edge union. The full category has a contravariant
+reversal; naive boundary-forgetting fails on a passing midpoint.
+Actual singleton terms refute idempotent closure under product
+and the monoidal-nucleus inequality for square closure. Lean
+defines typed KObj/KHom and proves identity, associativity,
+ideal flag laws and full-boundary composition edge union.
+No geometry or new dependencies. Verify exact-head CI before
+merge; record finite controls and a next intrinsic category task.
+
+## Prior verified mathematical checkpoint XXIII and original task XXIV
 
 XXIII merged as [PR #41](https://github.com/kummahiih/python-lattice-filtration-equations/pull/41)
 at `ba8f964c67406cde1dece8db96397e24c1af939d`.

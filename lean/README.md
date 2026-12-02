@@ -142,3 +142,11 @@ union splitting and product-mediator laws. The categorical equivalence,
 full isomorphism classification and cardinality obstruction are proved
 in the documentation and exercised by Python, not complete Lean category
 instances or a Python correspondence theorem.
+
+XXIV defines typed KObj/KHom structures for balanced graph idempotents
+and fixed-point morphisms, proving identity and associativity laws,
+composition-ideal flag laws and full-boundary edge-union laws from
+Graph.mul. These are intrinsic category laws in the existing model,
+not Mathlib instances. The reflection/coreflection hom bijections and
+factorization criterion are proved in the docs and checked in Python;
+full Python correspondence remains open.
