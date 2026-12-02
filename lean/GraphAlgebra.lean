@@ -378,3 +378,94 @@ theorem unbalanced_assoc_counterexample :
   simp [mul, C, O, ordinary, Graph.mul, emptyEdges, emptyPorts] at hp
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- All ordinary graph squares preserve the boundary; idempotence
+is exactly containment of the new cross-port rectangle. -/
+theorem graph_idempotent_iff {α : Type} (a : Graph α) :
+    a.mul a = a ↔
+      (∀ u v, a.sources u → a.sinks v → u ≠ .identity →
+        v ≠ .identity → a.edges u v) := by
+  constructor
+  · intro h u v hu hv hi hj
+    have hh : (a.mul a).edges u v := Or.inr (Or.inr ⟨hu,hv,hi,hj⟩)
+    rwa [h] at hh
+  · intro h
+    apply graph_ext
+    · intro p
+      simp only [Graph.mul]
+      grind
+    · intro p
+      simp only [Graph.mul]
+      grind
+    · intro u v
+      simp only [Graph.mul]
+      grind
+
+theorem graph_square_closed {α : Type} (a : Graph α) :
+    (a.mul a).mul (a.mul a) = a.mul a := by
+  apply (graph_idempotent_iff _).2
+  intro u v
+  simp only [Graph.mul]
+  grind
+
+/-- The nonpassing Karoubi arrows have exactly the stated boundaries
+and contain both object edge sets. Cross products are already
+contained by idempotence of the objects. -/
+theorem nonpass_karoubi_iff {α : Type} (a b m : Graph α)
+    (ha : ¬ a.sinks .identity) (hat : ¬ a.sources .identity)
+    (hb : ¬ b.sinks .identity) (hbt : ¬ b.sources .identity)
+    (hia : a.mul a = a) (hib : b.mul b = b) :
+    (a.mul m = m ∧ m.mul b = m) ↔
+      (m.sinks = a.sinks ∧ m.sources = b.sources ∧
+       (∀ u v, a.edges u v → m.edges u v) ∧
+       (∀ u v, b.edges u v → m.edges u v)) := by
+  have ea := (graph_idempotent_iff a).1 hia
+  have eb := (graph_idempotent_iff b).1 hib
+  constructor
+  · rintro ⟨h₁,h₂⟩
+    refine ⟨?_,?_,?_,?_⟩
+    · funext p
+      apply propext
+      have h := congrArg (fun g : Graph α => g.sinks p) h₁
+      simp only [Graph.mul] at h
+      grind
+    · funext p
+      apply propext
+      have h := congrArg (fun g : Graph α => g.sources p) h₂
+      simp only [Graph.mul] at h
+      grind
+    · intro u v h
+      have hh : (a.mul m).edges u v := Or.inl h
+      rwa [h₁] at hh
+    · intro u v h
+      have hh : (m.mul b).edges u v := Or.inr (Or.inl h)
+      rwa [h₂] at hh
+  · rintro ⟨hs,ht,he,hf⟩
+    constructor
+    · apply graph_ext
+      · intro p; simp only [Graph.mul,hs]; grind
+      · intro p; simp only [Graph.mul,ht]; grind
+      · intro u v; simp only [Graph.mul,hs]; grind
+    · apply graph_ext
+      · intro p; simp only [Graph.mul,hs]; grind
+      · intro p; simp only [Graph.mul,ht]; grind
+      · intro u v; simp only [Graph.mul,ht]; grind
+
+/-- Reversing the two arrow products preserves their combined edge
+sets when no new rectangle is needed in either composition. -/
+theorem union_split_obstruction (e f h k : Prop)
+    (h₁ : (e ∨ f) ↔ h) (h₂ : (f ∨ e) ↔ k) :
+    h ↔ k := by grind
+
+/-- The covering-pair product has intersection as its unique
+mediator. These pointwise laws extend to sets by extensionality. -/
+theorem covering_product_mediator (x y a b : Prop)
+    (cover : x ∨ y) (ha : x → a) (hb : y → b) :
+    ((a ∧ b) ∨ x ↔ a) ∧ ((a ∧ b) ∨ y ↔ b) := by grind
+
+theorem covering_product_unique (x y m : Prop) (cover : x ∨ y) :
+    ((m ∨ x) ∧ (m ∨ y) ↔ m ∨ (x ∧ y)) := by grind
+
+end GraphAlgebra

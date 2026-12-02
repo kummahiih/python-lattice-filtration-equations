@@ -5,7 +5,28 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XXII proposed increment: categorical foundations
+## XXIII proposed increment: intrinsic categorical completion
+
+XXII merged as [PR #40](https://github.com/kummahiih/python-lattice-filtration-equations/pull/40)
+at `b05842846511c9ed8cd373b62557aed716ed7a27`.
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46925482933)
+passed on `b91ec419e2d63cdfcb1de8551d26b70ca5fb02f4`;
+[main CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46930934265)
+passed: both Python versions 167 unit tests and 857 doctests,
+all examples, audits and six Lean modules.
+Upstream master and dependency pin unchanged.
+User requests intrinsic category theory, not merely geometric notation.
+[XXIII](categorical-completion.md) classifies balanced idempotents,
+their least refinement closure, all Karoubi homs and isomorphisms,
+boundary splitting and nonpassing equivalence to the cospan category
+of the Boolean edge-set lattice. The typed category embeds fully
+faithfully and its own Karoubi completion has the same equivalence.
+The completed cospan category has a union dagger compact tensor
+and a binary product iff endpoints cover the edge universe.
+Verify exact-head CI before merge, measure finite controls, then
+update this checkpoint. No geometry or dependencies needed.
+
+## Prior verified mathematical checkpoint XXII
 
 User-directed priority change: establish category-theoretic semantics
 before further joint Gram search. Live main rechecked at
