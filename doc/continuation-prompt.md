@@ -5,6 +5,20 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
+## XXX — canonical-filtration proof translation
+
+Base 421d5c6fa320581b9397a56c6520e80769479645, post-merge
+CI 46956628968 passed both Python versions (207 unit tests and
+1010 doctests each) and Lean. The user prioritized a full theorem-level
+translation over isolated diagram compression. See
+[slope-proof-translation.md](slope-proof-translation.md).
+The score-cut argument is conditional on geometric premises; the
+finite powerset model is not a general lattice solver. Check exact
+head CI, then extend the translation theorem by theorem, comparing
+ordinary order/optimization reasoning with category residuals.
+Prior variable-target compiler task remains open (below); no speedup
+or full paper formalization is claimed.
+
 ## XXIX proposed mathematical increment — square closure and safe substitution
 
 Live main at session start: a0c0861560f527dbc9b574747651f99f755ac84a.
