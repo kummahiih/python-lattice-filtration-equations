@@ -81,6 +81,14 @@ for worked examples, invariants, and limits. Higher-order lattice search,
 complete e-matching and performance comparisons remain future work.
 This prototype does not claim a speedup.
 
+## Lean formalization
+
+See [lean/README.md](lean/README.md) for the upstream Set/product identity,
+the graph-algebra model (including I/O dispatch and boundary repair), and
+exact rank-two lattice arithmetic. Run `lake build` from the root.
+The Lean proofs are mathematical models and do not certify the full Python
+implementation.
+
 ## References
 
 - [Anthropic, Galactic quasi-polynomial quantum algorithms for integral and module lattices (2026), formalization and paper collection](https://github.com/anthropics/formal-math/tree/main/lattices).
