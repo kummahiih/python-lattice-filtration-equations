@@ -5,7 +5,32 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## Latest verified mathematical checkpoint XX and next increment XXI
+## XXI proposed increment: projected overlap deductions
+
+Live main rechecked at `7b629902364028fb61c337c3acc191a09a0fee13`
+(PR #37), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46915152903)
+passed (156 unit tests, 802 doctests per Python version, Lean).
+Upstream master unchanged. [XXI](projection-deduction.md) adds
+opt-in per-support certified product projection, safe cap fallback,
+singleton and saturated pair premises, replayable complete local
+choice evidence and projected-region category differences. A
+six-column weighted example establishes a strict positive prefix
+gain a(s)=e(s)=1 while three full-Gram realizations remain.
+Independent oracle checks every inferred bit and product on
+all full realizations, including stalled prefixes. Diagonal
+projection is redundant after the same-support kernel consensus
+scan; joint support projection remains open. Lean proves weighted
+exclusions, positive suffix and projected-region edges. Initial Lean
+build failed the positive suffix lemma on simp recursion; revised to
+a direct product-one proof and Boolean arithmetic. Parallel push
+workflow encountered HTTP 403 installing the pinned Lean toolchain.
+Recheck
+exact-head CI before merge and record measurements. Next explore
+joint local projections or a small certified sum of overlap
+entries that forces further positive structure. No dependency
+or upstream changes.
+
+## Prior verified mathematical checkpoint XX and original task XXI
 
 XX merged as [PR #36](https://github.com/kummahiih/python-lattice-filtration-equations/pull/36)
 at `f27e88642b16ceb1155984d64e781da98c7250c9`.
