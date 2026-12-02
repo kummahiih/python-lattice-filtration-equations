@@ -917,3 +917,83 @@ theorem zPair_four_products {α : Type} {a b c : KObj α}
   simp only [zLe_join_iff]
 
 end GraphAlgebra
+
+
+namespace GraphAlgebra
+
+/-- Squaring leaves both boundaries unchanged. -/
+theorem graph_square_sinks {α : Type} (x : Graph α) (v : Port α) :
+    (x.mul x).sinks v ↔ x.sinks v := by
+  simp only [Graph.mul]
+  grind
+
+theorem graph_square_sources {α : Type} (x : Graph α) (v : Port α) :
+    (x.mul x).sources v ↔ x.sources v := by
+  simp only [Graph.mul]
+  grind
+
+/-- The extra constraint in a square inequality is exactly the
+off-diagonal cross-port rectangle, with identity ports excluded. -/
+theorem graph_square_le_iff {α : Type} (x h : Graph α) :
+    GraphLe (x.mul x) h ↔ GraphLe x h ∧
+      (∀ u v, x.sources u → x.sinks v → u ≠ .identity →
+        v ≠ .identity → h.edges u v) := by
+  constructor
+  · rintro ⟨hs,ht,he⟩
+    refine ⟨⟨?_,?_,?_⟩,?_⟩
+    · intro v hv
+      exact hs v ((graph_square_sinks x v).2 hv)
+    · intro v hv
+      exact ht v ((graph_square_sources x v).2 hv)
+    · intro u v huv
+      exact he u v (Or.inl huv)
+    · intro u v hu hv hi hj
+      exact he u v (Or.inr (Or.inr ⟨hu,hv,hi,hj⟩))
+  · rintro ⟨⟨hs,ht,he⟩,hc⟩
+    refine ⟨?_,?_,?_⟩
+    · intro v hv
+      exact hs v ((graph_square_sinks x v).1 hv)
+    · intro v hv
+      exact ht v ((graph_square_sources x v).1 hv)
+    · intro u v huv
+      rcases huv with ha | hb | ⟨hu,hv,hi,hj⟩
+      · exact he u v ha
+      · exact he u v hb
+      · exact hc u v hu hv hi hj
+
+theorem KHom.square_idempotent {α : Type} {a : KObj α} (x : KHom a a) :
+    (x.then x).then (x.then x) = x.then x := by
+  apply KHom.ext_graph
+  exact graph_square_closed _
+
+/-- If m is a square root of h, every typed arrow in [m,h] is
+also a square root, since the square is an idempotent closure. -/
+theorem KHom.square_root_interval {α : Type} {a : KObj α}
+    (m x h : KHom a a) (hm : m.then m = h)
+    (lo : GraphLe m.graph x.graph) (hi : GraphLe x.graph h.graph) :
+    x.then x = h := by
+  have hh : h.then h = h := by
+    rw [← hm]
+    exact KHom.square_idempotent m
+  have lower : GraphLe (m.then m).graph (x.then x).graph := graphLe_mul lo lo
+  have upper : GraphLe (x.then x).graph (h.then h).graph := graphLe_mul hi hi
+  rw [hm] at lower
+  rw [hh] at upper
+  rcases lower with ⟨ls,lt,le⟩
+  rcases upper with ⟨us,ut,ue⟩
+  apply KHom.ext_graph
+  apply graph_ext
+  · intro p; exact ⟨us p,ls p⟩
+  · intro p; exact ⟨ut p,lt p⟩
+  · intro u v; exact ⟨ue u v,le u v⟩
+
+/-- Diagonal AND cross terms matter when the same lifted unknown
+is a join of two principal generators. -/
+theorem zSquare_four_products {α : Type} {a : KObj α}
+    (x y h : ZHom a a) :
+    zLe (zComp (zJoin x y) (zJoin x y)) h ↔
+      (zLe (zComp x x) h ∧ zLe (zComp x y) h) ∧
+      (zLe (zComp y x) h ∧ zLe (zComp y y) h) :=
+  zPair_four_products x y x y h
+
+end GraphAlgebra

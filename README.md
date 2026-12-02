@@ -70,7 +70,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–XXVII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–XXVIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -129,6 +129,9 @@ One continuous collection (I–XXVII) develops both directions of the same appro
 
 27. [XXVII — Simultaneous category equations](doc/simultaneous-equations.md): Intersect fixed-factor residual caps, characterize greatest simultaneous solutions by their coordinate projections, derive maximal solutions by increasing sweeps, and compile coupled products to generator conflicts and exact covers.
     Run `python -m lattice_filtration_equations.simultaneous_equations_examples`.
+
+28. [XXVIII — Repeated variables and exact equations](doc/exact-equations.md): Derive square root intervals and repeated-variable conflicts, compile shared exact equations into dependency/cover constraints, and verify bounded complete search and incomparable minimal solutions.
+    Run `python -m lattice_filtration_equations.exact_equations_examples`.
 
 ## Dependency security
 

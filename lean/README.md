@@ -172,3 +172,9 @@ coordinate maximality and the four-generator-product conflict law.
 The arbitrary finite-system increasing-sweep theorem and general cover
 compiler are mathematical arguments in the documentation, not full Lean
 formalizations or Python correspondence results.
+
+XXVIII proves the graph square inequality equivalence, typed square
+idempotence and the interval implication for typed square roots, plus
+the repeated-variable four-product law in the lifted hom. The explicit
+least-root formula and finite Boolean reduction are proved in the
+chapter and checked in Python, not claimed as a Lean correspondence.
