@@ -695,7 +695,12 @@ theorem projected_positive_suffix (a b d e f : Bool)
     (hb : b=true) (hd : d=true) (hf : f=false)
     (hp : a.toNat*b.toNat=1) :
     a=true ∧ e=true := by
-  cases a <;> cases b <;> cases d <;> cases e <;> cases f <;> simp_all
+  have ha := (product_one_bits a b hp).1
+  subst a
+  subst b
+  subst d
+  subst f
+  cases e <;> simp [Bool.toNat] at h <;> simp <;> omega
 
 /-- A named projected region, after excluding the observed domain,
 has the frozen edges of the new positive incidence star. -/

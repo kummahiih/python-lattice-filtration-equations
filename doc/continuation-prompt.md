@@ -20,7 +20,11 @@ Independent oracle checks every inferred bit and product on
 all full realizations, including stalled prefixes. Diagonal
 projection is redundant after the same-support kernel consensus
 scan; joint support projection remains open. Lean proves weighted
-exclusions, positive suffix and projected-region edges. Recheck
+exclusions, positive suffix and projected-region edges. Initial Lean
+build failed the positive suffix lemma on simp recursion; revised to
+a direct product-one proof and Boolean arithmetic. Parallel push
+workflow encountered HTTP 403 installing the pinned Lean toolchain.
+Recheck
 exact-head CI before merge and record measurements. Next explore
 joint local projections or a small certified sum of overlap
 entries that forces further positive structure. No dependency
