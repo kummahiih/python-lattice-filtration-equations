@@ -16,7 +16,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install reviewed PyPI wheels
-        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt
       - run: python -m pip install --no-build-isolation .
       - name: Verify installed dependencies
         run: |
