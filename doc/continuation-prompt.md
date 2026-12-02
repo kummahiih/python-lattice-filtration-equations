@@ -5,6 +5,57 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
+## XXIX proposed mathematical increment — square closure and safe substitution
+
+Live main at session start: a0c0861560f527dbc9b574747651f99f755ac84a.
+Upstream master unchanged 89b692af5b861c19be0add210ed5a9253811ea1e;
+the pinned dependency is unchanged. XXVIII exact-head workflow 46940022136
+reported successful Python 3.10, 3.12 and Lean jobs; live main workflows
+46953393716 and 46953346991 reported success.
+
+[XXIX](square-closure.md) derives the exact two-cross-rectangle join
+defect and multiplicative defect of square closure. In each passing
+object endomorphism quantale the unique greatest nucleus subquantale
+containing all passing arrows includes formal zero and the nonpassing
+arrows whose complement rectangle (V minus T) times (V minus S)
+is contained in E. A typed passing witness exposes each excluded
+edge, in either product order. For nonpassing objects the closure
+is identity. The domain is join/product closed; square fibers give
+a canonical quotient with closed joins and products, not a graph
+equality rewrite. Membership is constant on root intervals.
+Raw join/product preservation fails even with small examples;
+C(x)*O and O*C(x) have the same framed Gram but the join square
+creates a loop. The Gram squared covolume changes from 1 to 2,
+so square-root equivalence is not isometry.
+
+Independent singleton Boolean enumeration predicts
+(70,69,1,570,4,8,8,537) arrows/domain/excluded/pairs/nucleus
+failures/raw join failures/raw product failures/domain pairs.
+Actual-term regressions and doctests are proposed, plus two-label
+typed exclusion and empty-frame controls. Lean adds the cross
+rectangle and complement nucleus graph laws. Local GitHub DNS
+and Lean unavailable, so no local integration or Lean build
+is claimed. Check actual exact-head CI before merge; verify
+main CI. No dependency or upstream changes, runtime claims or
+whole-category closure asserted.
+
+**Next mathematical task (XXX), after XXIX is verified:** develop
+the variable-target exact system a*b=c with signed generator
+constraints, including repeated variables and equality of all
+typed output bits. Output presence must be equivalent to at least
+one support pair; an ordinary forced output bit is guarded by
+PRESENT, not automatically true. Derive forward and backward
+propagation and both directions of the finite formula, check
+against exhaustive actual small hom assignments including formal
+zero and repeated targets. Explore whether observations can force
+a unique output/operand without enumeration, retaining provenance,
+and how nucleus-domain substitution can aid derivation without
+conflating graph equality with the quotient. Investigate other
+maximal nucleus domains only if they reveal new useful equations.
+Preserve existing tests, Lean and security pins, continuous
+I–XXIX collection and human-readable examples; no efficiency
+claim without measurements.
+
 ## XXVIII proposed mathematical increment — repeated and exact equations
 
 XXVII merged as [PR #47](https://github.com/kummahiih/python-lattice-filtration-equations/pull/47)
