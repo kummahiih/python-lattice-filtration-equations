@@ -1,0 +1,14 @@
+name = "lattice_filtration_equations"
+version = "0.1.0"
+srcDir = "lean"
+description = "Formal models of category equations and lattice-guided factorization"
+defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration"]
+
+[[lean_lib]]
+name = "CategoryEquations"
+
+[[lean_lib]]
+name = "GraphAlgebra"
+
+[[lean_lib]]
+name = "LatticeFiltration"
