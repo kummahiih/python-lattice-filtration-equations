@@ -112,7 +112,7 @@ alternatives, runnable slices and conditional local Lean results.
   Then prioritize the remaining non-algorithmic degree and polygon
   dependencies from the source index.
 
-## XXXIII checkpoint and next increment (XXXIV)
+## XXXIII checkpoint (historical for the next step)
 
 - [XXXIII](slope-duality-translation.md) translates Lemma 10.5
   Duality and its use in 10.8(c). The frozen triangle reverses,
@@ -120,13 +120,32 @@ alternatives, runnable slices and conditional local Lean results.
   In the worked skew example, using a principal block instead of the
   dual quotient Schur complement gives the wrong norm, and algebraic
   transpose is not the primal metric adjoint.
-- Next: translate Tensor products and Scaling in Lemma 10.5.
+- The next task from this checkpoint was Tensor products and Scaling in Lemma 10.5.
   Read the source and upstream determinant proofs. Give exact
   Kronecker, exterior-power and place-scaling checks, distinguishing
   abstract map equalities from real metric/degree formulas. Keep
   Finiteness separate and follow its actual cited/upstream proof.
 - Recheck exact XXXIII head and workflow records, and keep the original
   algebra dependency pin unchanged.
+
+## XXXIV checkpoint and next increment (XXXV)
+
+- [XXXIII](slope-duality-translation.md) merged in [PR #55](https://github.com/kummahiih/python-lattice-filtration-equations/pull/55) at cd8e34829248a00c450bcaa47140a257cfb92840; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46979508047) passed.
+- [XXXIV](degree-products-translation.md) translates Tensor products
+  and Scaling in Lemma 10.5. The frozen membership graph computes the
+  shared exterior multiplicity; Gram determinant and place weights
+  are checked independently. Local Lean is conditional integer
+  arithmetic. Recheck exact XXXIV workflow records.
+- Next: Lemma 10.5 Finiteness. Read the upstream proof
+  finite_le_deg and the Euclidean exterior/discreteness dependency.
+  Translate the reduction, including why the Euclidean realization
+  is injective on saturated submodules, the normalization factor in
+  the covolume bound, and why fixed-rank maximal degrees exist.
+  Distinguish the paper's cited Grayson proof from the proof actually
+  read. Supply a small exact height example and a missing-saturation
+  or wrong-height control. Once done, prioritize Lemma 10.11 and
+  the neighboring non-algorithmic polygon criteria, or revisit
+  faithful Theorem 10.7 details as the source index indicates.
 
 ## Method for each proof
 

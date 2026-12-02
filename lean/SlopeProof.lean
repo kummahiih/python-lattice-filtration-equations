@@ -126,4 +126,18 @@ theorem neg_min_is_max {X : Type} (score : X → Int) (m : Int)
   · obtain ⟨x, h⟩ := attains
     exact ⟨x, by rw [h]⟩
 
+/-- The exterior slope law with the denominators cleared, after
+supplying the incidence and determinant multiplicity equations. -/
+theorem exterior_slope_cross (r b g s d dw : Int)
+    (count : r*b = g*s) (degree : dw = b*d) :
+    r*dw = (g*s)*d := by
+  rw [degree, ← Int.mul_assoc, count]
+
+/-- Successive place scaling adds the degree losses once the log
+increments have been supplied in common units. -/
+theorem scaling_losses_compose (d r u v : Int) :
+    (d-r*u)-r*v = d-r*(u+v) := by
+  rw [Int.mul_add]
+  omega
+
 end SlopeProof

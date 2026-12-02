@@ -191,3 +191,5 @@ XXXI adds two conditional integer degree ledgers in SlopeProof.lean for Lemma 10
 XXXII adds conditional integer Lean ledgers for the rank-two Schur determinant equation and for Images followed by Index. The pseudo-basis, positive-semidefinite norm certificate, ideal norm and real-log arguments are mathematical proofs in the chapter with exact Euclidean checks in Python, not locally formalized number-field geometry.
 
 XXXIII adds pointwise antitonicity of annihilators and the sign reversal of attained integer extrema. The double annihilator identity, number-field metric duality and the canonical dual filtration are source-grounded arguments in the documentation, not full local Lean theorems. Exact Python tests compare the projected Gram matrices and dual typed paths.
+
+XXXIV adds cleared integer identities for the exterior slope coefficient and composition of supplied rank-scaled losses. These arithmetic lemmas assume the multiplicity or place log data; local Lean does not prove Kronecker or compound determinants, number-field scaling, or correspondence to the exact Python checker.
