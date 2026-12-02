@@ -153,4 +153,88 @@ necessity and sufficiency, re-rooted frozen-edge identity and repaired
 contextual equality with explicit complete-edge premise, complement
 and signed residual implications. The Python search and its cost
 heuristic are not formalized. Partial observation masks remain open.
-The new code and proofs require exact-head CI before merge.
+## Observed results and a human-readable cyclic proof
+
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46907531636)
+passed on both Python versions (144 unit tests, 739 doctests, all
+examples and audits) and all six Lean modules on attempt 1. PR #32
+merged only after that success. Both Python jobs reported these
+measurements for the explicit signed premises.
+
+| Example | Binary patterns old/new | Formula pairs new | Repaired tree cost old/new |
+| --- | --- | --- | --- |
+| Scaled nested difference | 8/8 | 32 | 54/40 |
+| Complement | 8/8 | 32 | 33/33 |
+| Signed residual update | 8/8 | 274 | 51/34 |
+| Invalid nesting | 4/4 | 0 | No graph |
+| Nonunit intersection | 8/8 | 169 | 66/40 |
+
+With identical fixed premise order, the Gram-kernel controls gave:
+
+| Example | Combinations | Binary patterns old/new | Formula pairs new | Repaired tree cost old/new |
+| --- | --- | --- | --- | --- |
+| Adder | 56 | 112/112 | 453 | 177/177 |
+| Permuted adder | 56 | 112/112 | 453 | 177/177 |
+| Cycle | 56 | 90/90 | 267 | 91/44 |
+| Four inputs | 56 | 192/192 | 582 | 343/343 |
+| Competing formulas | 8 | 8/8 | 32 | 62/48 |
+
+No-kernel and nonempty-kernel stalls, fractional infeasibility and
+inconsistent full/known-block Gram statuses remained unchanged.
+The full-Gram inconsistency still exposed no result, despite 194
+formula-pair probes. The extra synthesis work is real; unchanged
+binary pattern counts do not imply unchanged runtime.
+
+For the cycle take observed A=xy, B=yz, C=xz. The fixed pool's first
+premise is a-b-c+2f=0; the next two are c-d-f=0 and b-e-f=0.
+The first is not simply a linear subtraction in the category algebra.
+But the known incidence signatures make f=1 only at z. In this
+particular observation frame it is enough to re-root C and A at f
+and subtract. The next two deductions use nested differences C-F
+and B-F after re-rooting at d and e respectively. The three
+category constructions encode elimination, then two set differences.
+They are local formulas justified by the observed incidence
+relations, not global identities on arbitrary neighborhoods.
+
+    >>> ex = cycle()
+    >>> old,new = compare_gram(ex)
+    >>> [s.inferred for s in new.deduction.steps]
+    [(('f', ('z',)),), (('d', ('x',)),), (('e', ('y',)),)]
+    >>> from category_equations import from_operator
+    >>> I,O,C = from_operator(ex.term.operator)
+    >>> f = C('f')*C('x','z')-C('f')*C('x','y')
+    >>> d = C('d')*C('x','z')-C('d')*C('z')
+    >>> e = C('e')*C('y','z')-C('e')*C('z')
+    >>> all(context_equal(s.stars[0][1],t) for s,t in zip(new.deduction.steps,(f,d,e)))
+    True
+    >>> expression_cost(new.result), new.deduction.verify()
+    (44, True)
+
+The compact stars have total tree cost 25 instead of 72; the final
+boundary-repaired expression has cost 44 instead of 91. Recompute the
+whole target Gram and independent typed basis as before. No global
+minimality claim is made.
+
+More generally, on the finite destination frame identify two columns
+when their known-incidence signatures and named residual values agree.
+Every grammar expression formed from the permitted leaves by union
+and difference is constant on these classes, by induction. A unique
+arithmetic decoding is also constant on these classes because its
+weighted equations are identical there. An unbounded grammar is
+expressive enough to realize the decoded function: intersect each
+chosen class of matching literals using differences from the universe,
+then union the selected classes. This explains the generic signature
+construction and the possibility of much shorter formulas exploiting
+relations among the observed signatures. The bounded grammar does
+not guarantee the shortest such expression or retain every distinct
+boundary representation. This observation is a finite-frame argument,
+not a new unrestricted graph rewrite or a formal Lean theorem.
+
+The bounded cycle rollout (eight attempted orders, 600 pattern tests)
+did not improve on the single fixed-order proof in either synthesis
+mode. Without compact synthesis the fixed/adaptive/rollout final costs
+were 91/103/91; with compact synthesis 44/45/44. Compact rollout also
+examined 2091 formula pairs. It avoided the adaptive regression only
+by retaining the fixed proof as a control, so there is no evidence
+here for a better global scheduling policy. No runtime, memory or
+general shortest-expression claim is established.
