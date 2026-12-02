@@ -103,3 +103,8 @@ this Lean slice.
 XVII adds `weighted_pair_unique`: nonzero distinct signed weights that
 are not negatives of one another yield injective two-bit sums. It does
 not prove the greedy scheduler optimal or formalize Python costs.
+
+XVIII adds signed binary difference necessity and sufficiency, its
+frozen-edge and repaired contextual graph theorems under explicit premises,
+and complement and residual-update bit lemmas. The bounded mask formula
+search and cost selection are not formalized in Lean.

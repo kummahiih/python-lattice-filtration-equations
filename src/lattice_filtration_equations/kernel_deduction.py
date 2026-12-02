@@ -274,7 +274,7 @@ class GramProgram:
 
 def program_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,
                       mode="sparse",radius=2,max_combinations=128,
-                      max_local_unknown=2,eliminate=False):
+                      max_local_unknown=2,eliminate=False,compact=False):
     """Discover premises, schedule category deductions, check the full Gram.
 
     The default disables the existing elimination fallback to isolate the
@@ -285,7 +285,7 @@ def program_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,
     new relations. Adaptive mode uses the identical pool but compares
     actual uniquely decoded category expressions after each prefix.
     No successful graph is exposed on stalled/inconsistent
-    cases.
+    cases. Compact synthesis is independently opt-in for matched controls.
     """
     rows,columns,unknown,_ = _frame(term,rows,columns,unknown)
     if mode not in ("raw","sparse","pool","adaptive"):
@@ -306,7 +306,7 @@ def program_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,
                     discovery.sparse)
         d = deduce(term,rows,columns,unknown,tuple(v.coefficients for v in selected),
                    max_local_unknown=max_local_unknown,eliminate=eliminate,
-                   adaptive=mode=="adaptive")
+                   adaptive=mode=="adaptive",compact=compact)
         if d.status=="unique":
             actual = framed_gram(d.result,rows,columns,regularizer)
             out = GramProgram(*args,d,"verified" if actual==discovery.gram else "inconsistent_gram",actual)
