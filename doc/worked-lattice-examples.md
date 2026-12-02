@@ -57,7 +57,7 @@ write the optional refinement as one equation:
     C(A) * (C(P,Q) + I) * C(B)
 
     >>> print(e.expanded)
-    C(A) * C(P) * C(B) + C(A) * C(Q) * C(B) + C(A) * C(B)
+    (C(A) * C(P) * C(B) + C(A) * C(Q) * C(B)) + C(A) * C(B)
     >>> e.compact == e.C("A")*(e.C("P","Q")+e.I)*e.C("B")
     True
     >>> context_equal(e.expanded,e.compact)
