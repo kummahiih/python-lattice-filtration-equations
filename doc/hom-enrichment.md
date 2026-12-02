@@ -115,7 +115,7 @@ with zero returns the other arrow. A finite hom with a new bottom
 has arbitrary joins, and composition preserves them by the previous
 nonempty law and zero absorption. Thus this is a quantaloid, a
 category enriched in complete join semilattices (see the definition
-in [Diagonals between Q-distributors](https://doi.org/10.1016/j.fss.2020.08.004);
+in [Diagonals between Q-distributors](https://www.sciencedirect.com/science/article/abs/pii/S0165011420303997);
 also I. Stubbe, Categorical structures enriched in a quantaloid).
 
 Universal property: for any quantaloid Q and functor F:K -> Q
