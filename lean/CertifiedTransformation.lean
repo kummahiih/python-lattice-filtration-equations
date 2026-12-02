@@ -629,3 +629,44 @@ theorem masked_difference_edges {α : Type} (p R : Ports α)
   · simp [sub, ordinary, Graph.sub, star_edges,hr]
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- Two-column overlap saturation at the lower or upper bounds.
+The corresponding finite-sum argument is given in the documentation. -/
+theorem overlap_lower_two (l₁ l₂ p₁ p₂ : Nat)
+    (h₁ : l₁ ≤ p₁) (h₂ : l₂ ≤ p₂) (h : p₁+p₂=l₁+l₂) :
+    p₁=l₁ ∧ p₂=l₂ := by omega
+
+theorem overlap_upper_two (u₁ u₂ p₁ p₂ : Nat)
+    (h₁ : p₁ ≤ u₁) (h₂ : p₂ ≤ u₂) (h : p₁+p₂=u₁+u₂) :
+    p₁=u₁ ∧ p₂=u₂ := by omega
+
+theorem product_one_bits (a b : Bool)
+    (h : a.toNat*b.toNat=1) : a=true ∧ b=true := by
+  cases a <;> cases b <;> simp_all
+
+theorem product_zero_positive (a b : Bool)
+    (h : a.toNat*b.toNat=0) (ha : a=true) : b=false := by
+  cases a <;> cases b <;> simp_all
+
+/-- A retained zero product restricts the collective relation even
+when neither of the two product bits is individually observed. -/
+theorem weighted_overlap_carry (d e f : Bool)
+    (h : 2=d.toNat+e.toNat+2*f.toNat)
+    (hp : d.toNat*e.toNat=0) :
+    d=false ∧ e=false ∧ f=true := by
+  cases d <;> cases e <;> cases f <;> simp_all
+
+/-- Intersection in the actual graph operators, not category
+multiplication: X-(X-Y) on two re-rooted stars. -/
+theorem overlap_intersection_edges {α : Type} (p A B : Ports α) (u v : Port α) :
+    (sub (star p A) (sub (star p A) (star p B))).graph.edges u v ↔
+      (star p (fun w => A w ∧ B w)).graph.edges u v := by
+  classical
+  by_cases ha : A v <;> by_cases hb : B v <;>
+    by_cases hp : p u <;> by_cases hu : u = .identity <;>
+    by_cases hv : v = .identity <;>
+    simp [sub, ordinary, Graph.sub, star_edges,ha,hb,hp,hu,hv]
+
+end GraphAlgebra

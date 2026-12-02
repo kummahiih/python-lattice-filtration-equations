@@ -114,3 +114,10 @@ the two-column masked split reconstruction and a region-restricted
 signed-difference frozen-edge identity. The previous repaired append
 and contextual recovery lemmas remain separate. General finite row
 cardinality reasoning and the Python scheduler are not formalized.
+
+XX adds two-column overlap-bound saturation, Boolean product-one and
+known-positive product-zero implications, a weighted carry implication
+using a retained product fact, and frozen-edge equivalence for
+re-rooted category intersection. General finite-sum saturation is
+argued in the documentation, not formalized; neither the product
+scheduler nor its Python implementation is a Lean theorem.
