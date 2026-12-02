@@ -5,7 +5,73 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XXV proposed mathematical increment — awaiting exact-head verification
+## XXVI proposed mathematical increment — categorical residuation
+
+Live main at session start: 22687e5586443a70403bb336018777553f497e7c
+(PR #45). Upstream master unchanged at 89b692af5b861c19be0add210ed5a9253811ea1e.
+XXV exact-head CI [46934678022](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46934678022)
+passed on 6fbb641b4a4da3516ee63bba4cb11da179292d47 before merge.
+Post-merge [46934871715](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46934871715)
+passed all three jobs. Both Python logs confirm 185 unit tests,
+946 doctests and the actual singleton control
+(196, 471, 1911, 191282, 7808); Lean passed. No source or pin change
+upstream.
+
+[XXVI](residuation.md) derives both typed residuals by comparing the
+output bits of the original balanced multiplication. For a fixed left
+arrow (S,T,E,p) and bound (U,W,F,q), the constant tests are S contained
+in U and E contained in F. The unknown left bits must have their entire
+T-rectangle in F, and must lie in U if p; right bits lie in W, edges
+in F, and pass is allowed iff T contained in W and (not p or q).
+Dual formulas hold for a fixed right factor. For properly typed
+ordinary arrows the constants are the ONLY obstruction to ordinary
+feasibility: the fixed-point conditions imply that all forced bits fit
+and the allowed optional bits are already a dependency ideal, without
+iterative pruning. If constants fail, or an ordinary fixed arrow has
+formal-zero bound, the residual is formal zero. A formal-zero fixed
+arrow instead has top residual.
+
+Exact factorization is possible iff the greatest residual attains the
+bound. All ordinary exact factors inside the residual cap are precisely
+the ideals hitting each missing-output-bit clause. Two-label actual
+terms produce two independent binary clauses, hence 9 exact ordinary
+factors among 16 feasible ordinary factors, with 4 minimal choices.
+A separate typed diamond and reversal exercise different endpoints.
+Singleton counterexamples distinguish formal-zero infeasibility and
+strict residuals; principal ideal decomposition must retain cross
+pairs as well as ordinary least components. No new upstream operation,
+metric premise or efficiency claim.
+
+An independent Boolean-state calculation predicts 71598 residual
+queries, 319804 candidate adjunction checks, 48212 ordinary and 23386
+formal-zero residuals, 39284 exact and 32314 strict queries, 10198
+ordinary constant failures. Actual-term exhaustive regression asserts
+these counts and checks output-cover clauses; selected two-label and
+empty-frame controls use actual expressions. Lean proves the raw cap
+equivalences and typed versions, plus the conditional exactness
+criterion. The general typed cap closure is a mathematical proof,
+not a Lean/Python correspondence theorem. Local dependencies and
+Lean unavailable; do not claim new CI verification until exact-head
+jobs finish. Merge only after all three pass, and check main CI.
+
+**Next mathematical task (XXVII), after XXVI is verified:** investigate
+systems of compositional inequalities with shared unknown typed factors.
+Use residuals as constraint propagation and prove the exact greatest
+solution criterion for finite systems where each unknown occurs on only
+one side of each product and all other factors are fixed. Then study
+inequalities with two unknown factors: identify when alternating
+residual updates preserve feasibility, whether maximal pairs are
+unique, and explicit minimal counterexamples to greatest simultaneous
+solutions. Compare with exhaustive small typed homs; derive human-readable
+certificates of missing constant bits, forced exclusions and alternative
+minimal exact covers. Consider a finite dependency-ideal cover solver
+only if it exposes structural alternatives; distinguish maximal
+solutions, greatest solutions and least term-cost solutions. Preserve
+formal-zero vs ordinary-bottom distinctions, actual expression checks,
+existing tests and proofs, no metric or performance claim without
+evidence. Extend the continuous I–XXVI collection only for new mathematics.
+
+## Prior XXV mathematical increment (verified above)
 
 Live main at session start: 4d84b3e3ad81c7e762c9e3dbcad7b56326e12fef
 (PR #44); upstream master unchanged at 89b692af5b861c19be0add210ed5a9253811ea1e.

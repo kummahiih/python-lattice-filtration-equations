@@ -661,3 +661,151 @@ theorem zComp_join_right {α : Type} {a b c : KObj α}
   cases f <;> cases g <;> cases h <;> simp [zComp, zJoin, KHom.then_join]
 
 end GraphAlgebra
+
+
+namespace GraphAlgebra
+
+/-- Constant part and maximal raw cap for an unknown right operand.
+Identity-port conditions here retain the full graph dispatch formula. -/
+def rightConstant {α : Type} (a h : Graph α) : Prop :=
+  (∀ v, a.sinks v → v ≠ .identity → h.sinks v) ∧
+  (∀ u v, a.edges u v → h.edges u v)
+
+def rightCap {α : Type} (a h : Graph α) : Graph α where
+  sinks := fun v => (a.sinks .identity → h.sinks v) ∧
+    (∀ u, a.sources u → u ≠ .identity → v ≠ .identity → h.edges u v)
+  sources := fun v => (v ≠ .identity → h.sources v) ∧
+    (v = .identity → ∀ u, a.sources u → h.sources u)
+  edges := h.edges
+
+theorem graph_right_cap {α : Type} (a x h : Graph α) :
+    GraphLe (a.mul x) h ↔ rightConstant a h ∧ GraphLe x (rightCap a h) := by
+  constructor
+  · rintro ⟨hs, ht, he⟩
+    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
+    · intro v hv hn
+      exact hs v (Or.inl ⟨hv, hn⟩)
+    · intro u v huv
+      exact he u v (Or.inl huv)
+    · intro v hv
+      refine ⟨?_, ?_⟩
+      · intro ha
+        exact hs v (Or.inr ⟨ha, hv⟩)
+      · intro u hu hi hj
+        exact he u v (Or.inr (Or.inr ⟨hu, hv, hi, hj⟩))
+    · intro v hv
+      refine ⟨?_, ?_⟩
+      · intro hn
+        exact ht v (Or.inl ⟨hv, hn⟩)
+      · intro hi u hu
+        subst v
+        exact ht u (Or.inr ⟨hv, hu⟩)
+    · intro u v huv
+      exact he u v (Or.inr (Or.inl huv))
+  · rintro ⟨⟨cs, ce⟩, ⟨xs, xt, xe⟩⟩
+    refine ⟨?_, ?_, ?_⟩
+    · intro v hv
+      rcases hv with ⟨ha, hn⟩ | ⟨ha, hx⟩
+      · exact cs v ha hn
+      · exact (xs v hx).1 ha
+    · intro v hv
+      rcases hv with ⟨hx, hn⟩ | ⟨hx, ha⟩
+      · exact (xt v hx).1 hn
+      · exact (xt .identity hx).2 rfl v ha
+    · intro u v hv
+      rcases hv with ha | hx | ⟨ha, hx, hi, hj⟩
+      · exact ce u v ha
+      · exact xe u v hx
+      · exact (xs v hx).2 u ha hi hj
+
+/-- Dual raw cap for an unknown left operand. -/
+def leftConstant {α : Type} (a h : Graph α) : Prop :=
+  (∀ v, a.sources v → v ≠ .identity → h.sources v) ∧
+  (∀ u v, a.edges u v → h.edges u v)
+
+def leftCap {α : Type} (a h : Graph α) : Graph α where
+  sinks := fun v => (v ≠ .identity → h.sinks v) ∧
+    (v = .identity → ∀ u, a.sinks u → h.sinks u)
+  sources := fun u => (a.sources .identity → h.sources u) ∧
+    (∀ v, a.sinks v → u ≠ .identity → v ≠ .identity → h.edges u v)
+  edges := h.edges
+
+theorem graph_left_cap {α : Type} (a x h : Graph α) :
+    GraphLe (x.mul a) h ↔ leftConstant a h ∧ GraphLe x (leftCap a h) := by
+  constructor
+  · rintro ⟨hs, ht, he⟩
+    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
+    · intro v hv hn
+      exact ht v (Or.inl ⟨hv, hn⟩)
+    · intro u v huv
+      exact he u v (Or.inr (Or.inl huv))
+    · intro v hv
+      refine ⟨?_, ?_⟩
+      · intro hn
+        exact hs v (Or.inl ⟨hv, hn⟩)
+      · intro hi u hu
+        subst v
+        exact hs u (Or.inr ⟨hv, hu⟩)
+    · intro u hu
+      refine ⟨?_, ?_⟩
+      · intro ha
+        exact ht u (Or.inr ⟨ha, hu⟩)
+      · intro v hv hi hj
+        exact he u v (Or.inr (Or.inr ⟨hu, hv, hi, hj⟩))
+    · intro u v huv
+      exact he u v (Or.inl huv)
+  · rintro ⟨⟨ct, ce⟩, ⟨xs, xt, xe⟩⟩
+    refine ⟨?_, ?_, ?_⟩
+    · intro v hv
+      rcases hv with ⟨hx, hn⟩ | ⟨hx, ha⟩
+      · exact (xs v hx).1 hn
+      · exact (xs .identity hx).2 rfl v ha
+    · intro v hv
+      rcases hv with ⟨ha, hn⟩ | ⟨ha, hx⟩
+      · exact ct v ha hn
+      · exact (xt v hx).1 ha
+    · intro u v hv
+      rcases hv with hx | ha | ⟨hx, ha, hi, hj⟩
+      · exact xe u v hx
+      · exact ce u v ha
+      · exact (xt u hx).2 v ha hi hj
+
+theorem KHom.right_cap_iff {α : Type} {a b c : KObj α}
+    (f : KHom a b) (x : KHom b c) (h : KHom a c) :
+    GraphLe (f.then x).graph h.graph ↔
+      rightConstant f.graph h.graph ∧ GraphLe x.graph (rightCap f.graph h.graph) :=
+  graph_right_cap _ _ _
+
+theorem KHom.left_cap_iff {α : Type} {a b c : KObj α}
+    (f : KHom b c) (x : KHom a b) (h : KHom a c) :
+    GraphLe (x.then f).graph h.graph ↔
+      leftConstant f.graph h.graph ∧ GraphLe x.graph (leftCap f.graph h.graph) :=
+  graph_left_cap _ _ _
+
+/-- If a typed greatest inequality factor is available, equality is
+attainable precisely when its own composite attains the bound. -/
+theorem KHom.right_residual_exact {α : Type} {a b c : KObj α}
+    (f : KHom a b) (h : KHom a c) (r : KHom b c)
+    (feasible : GraphLe (f.then r).graph h.graph)
+    (greatest : ∀ x : KHom b c, GraphLe (f.then x).graph h.graph → GraphLe x.graph r.graph) :
+    (∃ x : KHom b c, f.then x = h) ↔ f.then r = h := by
+  constructor
+  · rintro ⟨x, hx⟩
+    have hh : GraphLe (f.then x).graph h.graph := by
+      rw [hx]
+      exact ⟨fun _ z => z, fun _ z => z, fun _ _ z => z⟩
+    have hr := greatest x hh
+    have hf : GraphLe f.graph f.graph := ⟨fun _ z => z, fun _ z => z, fun _ _ z => z⟩
+    have lower : GraphLe (f.then x).graph (f.then r).graph := graphLe_mul hf hr
+    rw [hx] at lower
+    rcases feasible with ⟨s₁,t₁,e₁⟩
+    rcases lower with ⟨s₂,t₂,e₂⟩
+    apply KHom.ext_graph
+    apply graph_ext
+    · intro p; exact ⟨s₁ p,s₂ p⟩
+    · intro p; exact ⟨t₁ p,t₂ p⟩
+    · intro u v; exact ⟨e₁ u v,e₂ u v⟩
+  · intro hx
+    exact ⟨r,hx⟩
+
+end GraphAlgebra
