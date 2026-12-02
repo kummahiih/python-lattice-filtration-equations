@@ -417,3 +417,58 @@ theorem carry_bits_sufficient (a b : Bool) :
   cases a <;> cases b <;> decide
 
 end GraphAlgebra
+
+
+namespace GraphAlgebra
+
+def xorBit (a b : Bool) : Bool := (a && !b) || (b && !a)
+def majorityBit (a b c : Bool) : Bool := (a && b) || (a && c) || (b && c)
+
+/-- Composing two binary carries and their disjoint union determines
+the parity and majority incidences of three observed bits. -/
+theorem composed_adder (a b c s h p k m : Bool)
+    (h₁ : a.toNat + b.toNat = s.toNat + 2 * h.toNat)
+    (h₂ : s.toNat + c.toNat = p.toNat + 2 * k.toNat)
+    (h₃ : h.toNat + k.toNat = m.toNat) :
+    p = xorBit (xorBit a b) c ∧ m = majorityBit a b c := by
+  obtain ⟨hs, hh⟩ := carry_bits_necessary a b s h h₁
+  obtain ⟨hp, hk⟩ := carry_bits_necessary s c p k h₂
+  subst s
+  subst h
+  subst p
+  subst k
+  cases a <;> cases b <;> cases c <;> cases m <;>
+    simp_all [xorBit, majorityBit]
+
+/-- Linear combinations eliminate the cyclic dependencies. -/
+theorem cycle_elimination (a b c d e f : Int)
+    (h₁ : d+e=a) (h₂ : e+f=b) (h₃ : d+f=c) :
+    2*d=a-b+c ∧ 2*e=a+b-c ∧ 2*f= -a+b+c := by
+  omega
+
+/-- A repaired append retains old edges and adds precisely new ones. -/
+theorem repaired_append_edges {α : Type} (a b : Term α) (u v : Port α) :
+    (repair (add a b) a.graph.sinks a.graph.sources).graph.edges u v ↔
+      a.graph.edges u v ∨ b.graph.edges u v := by
+  rw [repair_edges]
+  rfl
+
+/-- Two consecutive repaired additions have the same edges and exposed
+interfaces as one repaired addition of both discoveries. -/
+theorem composed_repaired_append {α : Type} (a b c : Term α) :
+    contextEq
+      (repair (add (repair (add a b) a.graph.sinks a.graph.sources) c)
+        a.graph.sinks a.graph.sources)
+      (repair (add (add a b) c) a.graph.sinks a.graph.sources) := by
+  have hg : (repair (add (repair (add a b) a.graph.sinks a.graph.sources) c)
+        a.graph.sinks a.graph.sources).graph =
+      (repair (add (add a b) c) a.graph.sinks a.graph.sources).graph := by
+    apply graph_ext
+    · intro u; simp only [repair_sinks]
+    · intro v; simp only [repair_sources]
+    · intro u v; simp only [repair_edges, add, ordinary, Graph.add]
+  unfold contextEq
+  change ordinary _ = ordinary _
+  rw [hg]
+
+end GraphAlgebra

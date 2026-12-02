@@ -378,3 +378,39 @@ Next investigate symbolic elimination using these weighted relations,
 known-span direct linear deduction vs constrained binary decoding,
 and how to compose multiple such deductions into a human-readable
 category proof. Do not equate kernel ambiguity with full-Gram ambiguity.
+
+## XV checkpoint: compositional deduction example batch
+
+XIV was merged as PR #25 at 46e1ea47546b01cb4f56e5049f277cb165b576d2.
+Exact-head CI 46879777635 on 9115bb14a876f84f39a61260402a12c140f20f5c
+passed 115 tests and 620 doctests per Python version, all examples,
+dependency audit and six Lean modules. Post-merge 46879966404 passed.
+Upstream remains unchanged at 89b692af5b861c19be0add210ed5a9253811ea1e.
+
+[XV](compositional-deduction.md) introduces ordered local deductions
+from actual partial category terms and supplied integral premises. Each
+step records a checked local completion, actual inferred stars, raw
+addition, boundary repair, and integral linear-combination provenance.
+Recognizes carry, balanced, copy and disjoint-union formulas; general
+local decoding constructs Boolean signature cells with C,+,- from
+known neighborhoods and residual classes. The full adder uses two
+carry deductions and a disjoint union, revealing parity and majority.
+The optional exact elimination fallback resolves a cyclic system,
+while local-only stalls; incomplete search is not proof of ambiguity.
+The independent simultaneous solver verifies the batch's expected
+counts and completed terms. A joint typed pullback uses T G T^T =
+E E^T + r T T^T, with independent relation rows. No filtration claim.
+The nine-example batch includes contradiction after a forced prefix,
+ambiguous and width-limited cases, empty inferred rows, named residuals,
+and a ten-step chain. Lean proves composed adder, cyclic elimination
+and repaired-addition composition. Check exact-head CI before merge.
+
+Next: investigate how to discover short, useful deduction premises
+from a specified Gram without assuming a human-friendly kernel basis;
+seek sparse integer combinations that expose carries and balanced
+relations. Compare kernel basis selection, elimination and direct
+simultaneous decoding under stated budgets. Extend to partially
+observed rows with explicit masks and independently check all full-Gram
+constraints. No runtime/memory improvement is established by pattern
+counts. Preserve completion vs equality rewriting, typed vs geometric
+semantics, existing tests and immutable dependencies.
