@@ -122,3 +122,28 @@ This demonstrates a graph-derived candidate organizing a quotient
 derivation. No canonical filtration, universal metric identity for
 arbitrary assigned edge maps, or isometry from graph equality is
 asserted. The typed path equality is independently checked.
+
+## Observed bounded-search comparison
+
+Both Python 3.10 and 3.12 jobs in PR #24 run 46873331173 produced
+identical results for head 42c9647cf7f48a7dad2d8e85776d92a7787e7217.
+Upstream elementary and structural searches both retained cost 35,
+with path length 1 and contextual equality. All saturation results
+were verified, with zero rejected proposals.
+
+| Saturation mode | Cost | Proposals | Created enodes |
+| --- | ---: | ---: | ---: |
+| plain | 35 | 59 | 32 |
+| intersection | 35 | 142 | 103 |
+| lattice | 35 | 59 | 32 |
+| grouping | 27 | 108 | 70 |
+| collective | 27 | 81 | 54 |
+
+All stopped at the two-round budget. Collective used fewer enodes
+and proposals than grouping here, but relation enumeration itself
+is not included in the proposal count. No runtime or memory advantage
+is established. The test family is deliberately small; the results
+are not global optimality or general performance guarantees.
+The Lean job in that run timed out during the graph bridge proof;
+the proof was subsequently reorganized around the six proved
+Boolean signatures to avoid unfolding graphs in impossible cases.

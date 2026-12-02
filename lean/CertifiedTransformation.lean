@@ -303,11 +303,13 @@ theorem four_grouped_edges {α : Type} (ra rb rc rd : Ports α)
     (u v : Port α) :
     (fourGrouped ra rb rc rd a b c d).graph.edges u v ↔
     (fourExpanded ra rb rc rd a b c d).graph.edges u v := by
-  have hv := h v
-  by_cases huI : u = .identity <;> by_cases hvI : v = .identity <;>
-    cases ha : a v <;> cases hb : b v <;> cases hc : c v <;> cases hd : d v <;>
-    simp_all [fourGrouped, fourExpanded, add, ordinary, Graph.add, star_edges,
-      or_assoc]
+  have hv := balanced_four_signatures (a v) (b v) (c v) (d v) (h v)
+  clear h
+  simp only [fourGrouped, fourExpanded, add, ordinary, Graph.add, star_edges]
+  rcases hv with ⟨ha,hb,hc,hd⟩ | ⟨ha,hb,hc,hd⟩ | ⟨ha,hb,hc,hd⟩ |
+    ⟨ha,hb,hc,hd⟩ | ⟨ha,hb,hc,hd⟩ | ⟨ha,hb,hc,hd⟩ <;>
+    by_cases huI : u = .identity <;> by_cases hvI : v = .identity <;>
+    simp [ha,hb,hc,hd,huI,hvI,or_assoc]
 
 /-- Balanced incidence plus an explicit unchanged residual edge term
 suffices for a contextual category rewrite after full boundary repair.

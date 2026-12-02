@@ -306,3 +306,18 @@ new saturation modes against direct grouping.
 Try graph-derived multi-stage quotient towers and a full finite-graph Lean
 bridge; preserve separate typed and geometric semantics. Do not treat
 short expression length or the exact relation as proof of a speedup.
+
+### Observed XIII controls and proof revision
+
+Both Python CI jobs on PR #24 head 42c9647cf7f48a7dad2d8e85776d92a7787e7217
+(run 46873331173) passed 107 unit tests, all doctests and the executable
+collections. Both upstream 20-expansion searches retained tree cost 35.
+Under two saturation rounds and 500 enodes, plain/intersection/lattice
+retained 35; grouping and collective reached 27. Proposals/enodes were
+59/32, 142/103, 59/32, 108/70, 81/54 respectively. All verified;
+no rejected rewrite proposals. Near-relation root gate rejected all
+three tested signs. No runtime claim. The Lean graph-bridge proof hit
+a deterministic heartbeat timeout on that head, so the final proof
+attempt uses the six already-proved Boolean signatures directly.
+Verify the newest head, not this historical Python-only result, before
+merging; no proof failure may be ignored.
