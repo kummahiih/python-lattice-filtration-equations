@@ -13,7 +13,7 @@ python -m lattice_filtration_equations --gram '[[5,6],[6,8]]'
 python -m unittest discover -s tests -v
 ```
 
-The first command-line example uses the Gram matrix diag(1,4,16), i.e. an orthogonal basis with lengths 1, 2 and 4. The predicted filtration is
+The first command-line example uses the Gram matrix $\operatorname{diag}(1,4,16)$, i.e. an orthogonal basis with lengths 1, 2 and 4. The predicted filtration is
 
 ```text
 L0 = 0
@@ -22,7 +22,7 @@ L2 = Z e1 + Z e2
 L3 = Z e1 + Z e2 + Z e3
 ```
 
-Here the e_i are coefficient vectors in the supplied basis, rather than ambient Euclidean unit vectors. The successive quotient covolumes are 1, 2 and 4. Squared cumulative covolumes are 1, 1, 4 and 64.
+Here the $e_i$ are coefficient vectors in the supplied basis, rather than ambient Euclidean unit vectors. The successive quotient covolumes are 1, 2 and 4. Squared cumulative covolumes are 1, 1, 4 and 64.
 
 ## Equations
 
@@ -51,16 +51,16 @@ The transitive term is constructed in expanded pairwise form in the code. The gr
 
 ## Mathematics and exactness
 
-For a Euclidean lattice L, define the slope of a nonzero lattice M as log(det(M))/rank(M), where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
+For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\operatorname{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
 
 The prototype implements two exact cases:
 
 1. **Orthogonal basis, arbitrary rank.** Sort the squared lengths and group ties. For any rank-r sublattice with integer coefficient basis, Cauchy–Binet expresses its squared covolume as a sum of products of r squared axis lengths times squared integer minors. At least one minor is nonzero, so the covolume is no smaller than that of the r shortest axes. At a strict gap, their span is the unique minimizing rank-r subspace; equal-length axes form a single semistable block. This gives exactly the canonical filtration.
-2. **Arbitrary rank-two positive definite integer Gram matrix.** Gauss reduction finds a primitive shortest vector u with squared norm a. Let D be the Gram determinant. The line Zu is destabilizing exactly when a² < D. If it is, the projected quotient has squared covolume D/a, which is strictly greater than a. Otherwise the full lattice is semistable, including equality, and no intermediate step is added. In the destabilizing case the line is unique: two independent vectors with squared lengths a would generate a sublattice of squared covolume at most a² < D, impossible. The returned rank-two basis is unimodular in the original coordinates.
+2. **Arbitrary rank-two positive definite integer Gram matrix.** Gauss reduction finds a primitive shortest vector u with squared norm a. Let D be the Gram determinant. The line Zu is destabilizing exactly when $a^2<D$. If it is, the projected quotient has squared covolume $D/a$, which is strictly greater than a. Otherwise the full lattice is semistable, including equality, and no intermediate step is added. In the destabilizing case the line is unique: two independent vectors with squared lengths a would generate a sublattice of squared covolume at most $a^2<D$, impossible. The returned rank-two basis is unimodular in the original coordinates.
 
-All determinant and threshold computations use Python integers and fractions, not floating-point logarithms. A rank-r quotient's squared covolume is stored as a rational number; its slope is log(quotient_det_squared)/(2*r). The graph uses the actual filtration stages as nodes. The library is not itself a numerical lattice solver: the arithmetic algorithm determines which stages are canonical, then the graph equations encode them.
+All determinant and threshold computations use Python integers and fractions, not floating-point logarithms. A rank-r quotient's squared covolume is stored as a rational number; its slope is $\log(d)/(2r)$, where $d$ is its squared covolume. The graph uses the actual filtration stages as nodes. The library is not itself a numerical lattice solver: the arithmetic algorithm determines which stages are canonical, then the graph equations encode them.
 
-General canonical flag discovery for nonorthogonal lattices of rank three or greater is deliberately unsupported; the worked examples can certify supplied flags with rank-one/two quotients. diagonal Gram matrices are supported at any positive rank. This is not a general Harder–Narasimhan algorithm, a speedup claim, or a recreation of the paper's quantum sampler. The orthogonal method takes O(n²) input inspection and O(n log n) sorting; the graph closure uses O(k²) explicit edges for k stages. Graph term construction may cost more due to upstream implementation details.
+General canonical flag discovery for nonorthogonal lattices of rank three or greater is deliberately unsupported; the worked examples can certify supplied flags with rank-one/two quotients. diagonal Gram matrices are supported at any positive rank. This is not a general Harder–Narasimhan algorithm, a speedup claim, or a recreation of the paper's quantum sampler. The orthogonal method takes $O(n^2)$ input inspection and $O(n\log n)$ sorting; the graph closure uses $O(k^2)$ explicit edges for k stages. Graph term construction may cost more due to upstream implementation details.
 
 ## Tests and verification
 

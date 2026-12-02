@@ -10,4 +10,10 @@ Preserve the distinction between graph equality, exact typed-map equality, geome
 
 Verify every new or updated dependency against its actual upstream metadata and advisory sources. Do not introduce untrusted symbolic parsing or execute user-provided strings. Keep the existing immutable upstream commit pin unless a reviewed change is necessary. Update the checked PyPI wheel hashes and the assessment when dependencies change; do not bypass the audit to make CI pass.
 
+## Markdown mathematics
+
+For math in Markdown: use `$...$` for inline and `$$...$$` for display so GitHub MathJax renders it.
+
+This applies to README, research documentation and GitHub Wiki pages. Put display delimiters on their own unindented lines with blank lines around the display. Keep executable doctests, Python snippets and literal category-equation output as code, not math. In Markdown tables use `\lvert` and `\rvert` rather than literal vertical bars inside formulas. Check the rendered GitHub view where available and run documentation doctests after formatting changes.
+
 Work on a branch and open a PR. Run the existing Python 3.10/3.12 unit tests, documentation doctests, example modules, dependency audit and Lean build. Merge only after all required checks for the exact PR head are successful. Do not publish packages unless explicitly requested.
