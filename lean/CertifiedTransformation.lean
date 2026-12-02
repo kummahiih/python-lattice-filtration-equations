@@ -575,3 +575,57 @@ theorem residual_update_bits (a d : Bool) (r : Int)
   cases a <;> cases d <;> simp [Bool.toNat] at h <;> simp <;> omega
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- A known positive summand forces the other incidence to zero,
+even if a full row is not observed. -/
+theorem observed_split_positive (a d e : Bool)
+    (h : a.toNat = d.toNat + e.toNat) (hd : d = true) :
+    a = true ∧ e = false := by
+  cases a <;> cases d <;> cases e <;> simp_all
+
+theorem observed_split_zero (a d e : Bool)
+    (h : a.toNat = d.toNat + e.toNat) (ha : a = false) :
+    d = false ∧ e = false := by
+  cases a <;> cases d <;> cases e <;> simp_all
+
+/-- Exact cardinality saturation for two remaining binary positions. -/
+theorem cardinality_two_zero (d e : Bool)
+    (h : d.toNat + e.toNat = 0) : d = false ∧ e = false := by
+  cases d <;> cases e <;> simp_all
+
+theorem cardinality_two_full (d e : Bool)
+    (h : d.toNat + e.toNat = 2) : d = true ∧ e = true := by
+  cases d <;> cases e <;> simp_all
+
+/-- One observed bit and exact row counts distinguish the two
+complementary singleton realizations of the same split Gram. -/
+theorem masked_split_two_columns (dx dy ex ey : Bool)
+    (hx : dx.toNat + ex.toNat = 1)
+    (hy : dy.toNat + ey.toNat = 1)
+    (hd : dx.toNat + dy.toNat = 1)
+    (observed : dx = true) :
+    dy = false ∧ ex = false ∧ ey = true := by
+  cases dx <;> cases dy <;> cases ex <;> cases ey <;> simp_all
+
+/-- Restricting the two known neighborhoods to a column region
+preserves the signed-difference formula on exactly that region. -/
+theorem masked_difference_edges {α : Type} (p R : Ports α)
+    (a b d : Port α → Bool)
+    (h : ∀ v, R v → (a v).toNat = (b v).toNat + (d v).toNat)
+    (u v : Port α) :
+    (sub (star p (fun w => R w ∧ a w = true))
+      (star p (fun w => R w ∧ b w = true))).graph.edges u v ↔
+      (star p (fun w => R w ∧ d w = true)).graph.edges u v := by
+  classical
+  by_cases hr : R v
+  · have hd := (signed_difference_bits (a v) (b v) (d v) (h v hr)).1
+    simp only [sub, ordinary, Graph.sub, star_edges]
+    rw [hd]
+    by_cases hp : p u <;> by_cases hu : u = .identity <;>
+      by_cases hv : v = .identity <;> cases ha : a v <;> cases hb : b v <;>
+      simp [hr,hp,hu,hv,ha,hb]
+  · simp [sub, ordinary, Graph.sub, star_edges,hr]
+
+end GraphAlgebra

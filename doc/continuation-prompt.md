@@ -5,7 +5,28 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## Latest verified mathematical checkpoint XVIII and next increment XIX
+## XIX proposed increment: partially observed category equations
+
+Live main rechecked at `890599f0bb1889107a47c90a81476bd9908a88d3`
+(PR #33), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46908392330)
+passed (144 unit tests, 749 doctests per Python version, Lean).
+Upstream master unchanged. [XIX](masked-deduction.md) adds explicit
+observation domains with three incidence states, exact columnwise
+kernel consensus, exact Gram diagonal saturation and restricted
+category constructions. One observed split bit reduces full-Gram
+solutions from two to one but kernel solutions from four to two;
+diagonal propagation is needed to finish the proof. Negative bits
+update the mask without changing the graph. Every step is replayed,
+full Gram and independent typed basis verified. Independent small
+global full-Gram and simultaneous kernel controls and exhaustive
+ternary split regression distinguish stall from ambiguity. Lean
+adds bit implications, two-column reconstruction and restricted
+difference. Recheck exact-head CI before merge and record actual
+measurements. Next investigate pair-overlap premises and masks
+that need genuinely collective column constraints, not just
+diagonal saturation. No upstream or dependency changes.
+
+## Prior verified mathematical checkpoint XVIII and original task XIX
 
 XVIII merged as [PR #32](https://github.com/kummahiih/python-lattice-filtration-equations/pull/32)
 at `34a05c73c6ce85da1422ebdeecd405965cfff290`.
