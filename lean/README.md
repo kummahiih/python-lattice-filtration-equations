@@ -165,3 +165,10 @@ The ordinary typed cap-closure proof, formal-zero residual extension,
 exact cover clauses and principal calculus are argued in the documentation
 and checked in Python; no full Lean quantaloid or Python correspondence
 is claimed.
+
+XXVII defines the lifted hom order, proves composition monotonicity and
+join comparison, the typed two-variable interval projection criterion,
+coordinate maximality and the four-generator-product conflict law.
+The arbitrary finite-system increasing-sweep theorem and general cover
+compiler are mathematical arguments in the documentation, not full Lean
+formalizations or Python correspondence results.

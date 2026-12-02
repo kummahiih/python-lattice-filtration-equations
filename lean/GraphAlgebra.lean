@@ -809,3 +809,111 @@ theorem KHom.right_residual_exact {α : Type} {a b c : KObj α}
     exact ⟨r,hx⟩
 
 end GraphAlgebra
+
+
+namespace GraphAlgebra
+
+/-- Order in the lifted hom, with the new bottom strictly below all
+ordinary arrows. -/
+def zLe {α : Type} {a b : KObj α} (x y : ZHom a b) : Prop :=
+  match x, y with
+  | none, _ => True
+  | some _, none => False
+  | some u, some v => GraphLe u.graph v.graph
+
+theorem graphLe_chain {α : Type} {a b c : Graph α}
+    (h : GraphLe a b) (k : GraphLe b c) : GraphLe a c := by
+  rcases h with ⟨hs,ht,he⟩
+  rcases k with ⟨ks,kt,ke⟩
+  exact ⟨fun p hp => ks p (hs p hp),
+    fun p hp => kt p (ht p hp),
+    fun u v huv => ke u v (he u v huv)⟩
+
+theorem zLe_refl {α : Type} {a b : KObj α} (x : ZHom a b) :
+    zLe x x := by
+  cases x <;> simp [zLe, GraphLe]
+
+theorem zLe_chain {α : Type} {a b : KObj α} {x y z : ZHom a b}
+    (h : zLe x y) (k : zLe y z) : zLe x z := by
+  cases x <;> cases y <;> cases z <;> simp [zLe] at *
+  exact graphLe_chain h k
+
+theorem zComp_mono {α : Type} {a b c : KObj α}
+    {x x' : ZHom a b} {y y' : ZHom b c}
+    (hx : zLe x x') (hy : zLe y y') :
+    zLe (zComp x y) (zComp x' y') := by
+  cases x <;> cases x' <;> cases y <;> cases y' <;> simp [zLe,zComp] at *
+  exact graphLe_mul hx hy
+
+theorem zLe_join_iff {α : Type} {a b : KObj α} (x y h : ZHom a b) :
+    zLe (zJoin x y) h ↔ zLe x h ∧ zLe y h := by
+  cases x <;> cases y <;> cases h <;> simp [zLe,zJoin,KHom.join,graph_join_universal]
+
+/-- An interval-constrained upper product inequality for two unknowns. -/
+def zPairOK {α : Type} {a b c : KObj α}
+    (lx ux : ZHom a b) (ly uy : ZHom b c) (h : ZHom a c)
+    (x : ZHom a b) (y : ZHom b c) : Prop :=
+  zLe lx x ∧ zLe ly y ∧ zLe x ux ∧ zLe y uy ∧ zLe (zComp x y) h
+
+/-- Every solution dominates a feasible lower tuple, and decreasing
+coordinates within the intervals preserves feasibility. -/
+theorem zPair_shrink {α : Type} {a b c : KObj α}
+    {lx ux : ZHom a b} {ly uy : ZHom b c} {h : ZHom a c}
+    {x x' : ZHom a b} {y y' : ZHom b c}
+    (ok : zPairOK lx ux ly uy h x y)
+    (hlx : zLe lx x') (hly : zLe ly y')
+    (hx : zLe x' x) (hy : zLe y' y) :
+    zPairOK lx ux ly uy h x' y' := by
+  rcases ok with ⟨_,_,xu,yu,xy⟩
+  exact ⟨hlx,hly,zLe_chain hx xu,zLe_chain hy yu,
+    zLe_chain (zComp_mono hx hy) xy⟩
+
+/-- Greatest simultaneous solution iff the greatest individual
+projections fit together. The projection premises are the residual
+adjunctions at the lower values, intersected with interval caps. -/
+theorem zPair_greatest_iff {α : Type} {a b c : KObj α}
+    (lx ux px : ZHom a b) (ly uy py : ZHom b c) (h : ZHom a c)
+    (hlx : zLe lx px) (hly : zLe ly py)
+    (leftProjection : ∀ x, zPairOK lx ux ly uy h x ly ↔ zLe lx x ∧ zLe x px)
+    (rightProjection : ∀ y, zPairOK lx ux ly uy h lx y ↔ zLe ly y ∧ zLe y py) :
+    (∃ x y, zPairOK lx ux ly uy h x y ∧
+      ∀ u v, zPairOK lx ux ly uy h u v → zLe u x ∧ zLe v y) ↔
+      zPairOK lx ux ly uy h px py := by
+  constructor
+  · rintro ⟨x,y,ok,greatest⟩
+    have leftOK := (leftProjection px).2 ⟨hlx,zLe_refl px⟩
+    have rightOK := (rightProjection py).2 ⟨hly,zLe_refl py⟩
+    exact zPair_shrink ok hlx hly (greatest px ly leftOK).1
+      (greatest lx py rightOK).2
+  · intro ok
+    refine ⟨px,py,ok,?_⟩
+    intro x y xy
+    have leftOK := zPair_shrink xy xy.1 (zLe_refl ly) (zLe_refl x) xy.2.1
+    have rightOK := zPair_shrink xy (zLe_refl lx) xy.2.1 xy.1 (zLe_refl y)
+    exact ⟨((leftProjection x).1 leftOK).2,((rightProjection y).1 rightOK).2⟩
+
+/-- If both coordinates already dominate every feasible change with
+the other held fixed, the pair is maximal. This is the final step of
+the increasing-sweep argument. -/
+theorem zPair_coordinate_maximal {α : Type} {a b c : KObj α}
+    (lx ux x : ZHom a b) (ly uy y : ZHom b c) (h : ZHom a c)
+    (ok : zPairOK lx ux ly uy h x y)
+    (leftMax : ∀ u, zPairOK lx ux ly uy h u y → zLe u x)
+    (rightMax : ∀ v, zPairOK lx ux ly uy h x v → zLe v y)
+    (u : ZHom a b) (v : ZHom b c)
+    (uv : zPairOK lx ux ly uy h u v)
+    (hu : zLe x u) (hv : zLe y v) : zLe u x ∧ zLe v y := by
+  exact ⟨leftMax u (zPair_shrink uv uv.1 ok.2.1 (zLe_refl u) hv),
+    rightMax v (zPair_shrink uv ok.1 uv.2.1 hu (zLe_refl v))⟩
+
+/-- The two-by-two generator conflict test. The general finite
+version follows by repeating this distributive decomposition. -/
+theorem zPair_four_products {α : Type} {a b c : KObj α}
+    (x u : ZHom a b) (y v : ZHom b c) (h : ZHom a c) :
+    zLe (zComp (zJoin x u) (zJoin y v)) h ↔
+      (zLe (zComp x y) h ∧ zLe (zComp x v) h) ∧
+      (zLe (zComp u y) h ∧ zLe (zComp u v) h) := by
+  rw [zComp_join_left,zComp_join_right,zComp_join_right]
+  simp only [zLe_join_iff]
+
+end GraphAlgebra
