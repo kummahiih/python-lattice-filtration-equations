@@ -87,3 +87,9 @@ formalized in Lean.
 weighted binary relation a+b=d+2e exactly determines the exclusive bit
 and intersection bit. The general known-span rank criterion is justified
 in XIV and checked in Python, not formalized here.
+
+XV adds `composed_adder`, `cycle_elimination`, `repaired_append_edges`
+and `composed_repaired_append`: finite binary deduction, integer linear
+combinations and composition of repaired category graph additions. The
+Python scheduling, row reduction and metric block verification are not
+formalized in Lean.

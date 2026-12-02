@@ -182,3 +182,8 @@ Run `python -m lattice_filtration_equations.graph_relations` for the experiment.
 uses exact Gram kernel constraints and integer relations to reconstruct unknown
 binary neighborhoods, distinguishing completion from equivalence rewriting.
 Run `python -m lattice_filtration_equations.graph_completion`.
+
+[XV: compositional deduction examples](doc/compositional-deduction.md)
+constructs a full adder, balanced chains, cyclic and residual deductions
+with replayable proofs and simultaneous controls. Run
+`python -m lattice_filtration_equations.deduction_examples`.
