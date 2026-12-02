@@ -36,6 +36,33 @@ def split(bit=None,*,zero_column=False):
                    "stalled" if bit is None else "verified",2 if bit is None else 1)
 
 
+def weighted_consensus(bit=None):
+    """Two columns still ambiguous, but their carry bits must vanish.
+
+    Target Gram is obtained from seven independently specified allowed
+    signatures of a+b=d+e+2f. Observe all inputs and all other output
+    columns. The two a=1,b=0 columns have interchangeable D,E labels.
+    """
+    rows,cols = tuple("abdef"),tuple("uvwxyzt")
+    signatures = (
+        (0,0,0,0,0), (0,1,1,0,0), (0,1,0,1,0),
+        (1,0,1,0,0), (1,0,0,1,0),
+        (1,1,1,1,0), (1,1,0,0,1),
+    )
+    gram = tuple(tuple(sum(bits[i]*bits[j] for bits in signatures)+int(i==j)
+                       for j in range(len(rows))) for i in range(len(rows)))
+    known = {(u,v) for u in rows for v in cols if u in "ab" or v not in "xy"}
+    if bit is not None:
+        known.add(("d","x"))
+    observed = [(u,v) for i,u in enumerate(rows) for j,v in enumerate(cols)
+                if (u,v) in known and
+                (bit if (u,v)==("d","x") and bit is not None else signatures[j][i])]
+    obs = observe(_start(observed,boundary=True),rows,cols,known)
+    return Example("weighted-consensus" if bit is None else "weighted-observed",
+                   obs,gram,"stalled" if bit is None else "verified",
+                   2 if bit is None else 1)
+
+
 def batch():
     positive = split(1)
     o,g = positive.observation,positive.gram
@@ -59,7 +86,8 @@ def batch():
             Example("contradiction",bad,g,"infeasible",0),
             Example("wrong-overlap",wrong,((2,0),(0,2)),"inconsistent_gram",0),
             Example("cardinality-only",card,((2,0),(0,2)),"verified",1),
-            Example("width-limited",wide,g,"stalled",2,False,1))
+            Example("width-limited",wide,g,"stalled",2,False,1),
+            weighted_consensus(),weighted_consensus(1))
 
 
 def check(ex,mode="raw"):

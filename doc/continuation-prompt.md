@@ -21,8 +21,12 @@ full Gram and independent typed basis verified. Independent small
 global full-Gram and simultaneous kernel controls and exhaustive
 ternary split regression distinguish stall from ambiguity. Lean
 adds bit implications, two-column reconstruction and restricted
-difference. Recheck exact-head CI before merge and record actual
-measurements. Next investigate pair-overlap premises and masks
+difference. Initial CI passed 150 unit tests and Lean; the typed
+pullback doctest compared printed Fraction output to an integer
+rather than exact numeric equality. Corrected the assertion and added
+a weighted three-unknown consensus control that forces a carry bit
+while its column remains ambiguous. Recheck exact-head CI before merge
+and record actual measurements. Next investigate pair-overlap premises and masks
 that need genuinely collective column constraints, not just
 diagonal saturation. No upstream or dependency changes.
 

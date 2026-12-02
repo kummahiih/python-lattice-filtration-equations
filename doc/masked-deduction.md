@@ -53,8 +53,8 @@ interfaces are checked independently.
 
     >>> p.steps[-1].labels
     ('masked-difference',)
-    >>> p.metric_certificate().pullback()
-    ((3,),)
+    >>> p.metric_certificate().pullback() == ((3,),)
+    True
     >>> p.result.sources == p.observation.term.sources and p.result.sinks == p.observation.term.sinks
     True
     >>> p.verify()
@@ -135,7 +135,38 @@ A cardinality saturation to ones uses U-K. For every candidate the
 actual frozen edges are checked, then addition and boundary repair
 restore the original exposed interfaces.
 
-## 4. Controls and scope
+## 4. A genuinely ambiguous column can force individual bits
+
+For the weighted relation a+b=d+e+2f, the input a=1,b=0 admits
+two choices: d=1,e=0,f=0 or d=0,e=1,f=0. Thus the carry f
+is forced absent even though the entire local assignment is
+not unique. A full seven-column target is specified by the
+seven admissible signatures, with two interchangeable columns
+x,y having the input a=1,b=0. All other output columns and all
+input incidences are observed. The exact kernel contains the
+weighted relation; it forces both carry bits to zero while
+the two remaining columns are still individually ambiguous.
+
+    >>> p,k,f = check(weighted_consensus())
+    >>> p.status, k.count, f.count
+    ('stalled', 4, 2)
+    >>> [p.known_after['f',v] for v in 'xy']
+    [0, 0]
+    >>> ('d','x') in p.known_after
+    False
+
+Observe d(x)=1 as well. The combined kernel and cardinality
+premises now force the other bits, and the general ternary
+signature formula constructs the positive e(y) without reading
+a hidden output edge.
+
+    >>> p,k,f = check(weighted_consensus(1))
+    >>> p.status, k.count, f.count
+    ('verified', 2, 1)
+    >>> any('masked-signature' in s.labels for s in p.steps)
+    True
+
+## 5. Controls and scope
 
 The executable batch includes masked and unmasked split, negative
 observation, kernel-only, zero-column consensus, contradictory
@@ -149,7 +180,7 @@ from underdetermination by the available premises. Both oracles have
 explicit caps; a capped result is inconclusive.
 
     >>> [(e.name,check(e)[0].status) for e in batch()]
-    [('unmasked', 'stalled'), ('positive', 'verified'), ('negative', 'verified'), ('kernel-only', 'stalled'), ('unmasked', 'stalled'), ('contradiction', 'infeasible'), ('wrong-overlap', 'inconsistent_gram'), ('cardinality-only', 'verified'), ('width-limited', 'stalled')]
+    [('unmasked', 'stalled'), ('positive', 'verified'), ('negative', 'verified'), ('kernel-only', 'stalled'), ('unmasked', 'stalled'), ('contradiction', 'infeasible'), ('wrong-overlap', 'inconsistent_gram'), ('cardinality-only', 'verified'), ('width-limited', 'stalled'), ('weighted-consensus', 'stalled'), ('weighted-observed', 'verified')]
 
     >>> ex = batch()[-1]
     >>> p,k,f = check(ex)

@@ -5,7 +5,7 @@ from itertools import product
 from lattice_filtration_equations.masked_deduction import (
     observe,solve_masked,kernel_control,full_gram_control,
 )
-from lattice_filtration_equations.masked_examples import split,batch,check
+from lattice_filtration_equations.masked_examples import split,batch,check,weighted_consensus
 from lattice_filtration_equations.deduction_examples import _start
 from lattice_filtration_equations.graph_completion import _edges
 from lattice_filtration_equations.semantics import context_equal
@@ -59,6 +59,20 @@ class MaskedDeductionTests(unittest.TestCase):
         self.assertNotIn(("d","x"),p.known_after)
         self.assertEqual(k.count,4)
         self.assertEqual(f.count,2)
+
+    def test_weighted_consensus_in_ambiguous_column(self):
+        p,k,f = check(weighted_consensus())
+        self.assertEqual(p.status,"stalled")
+        self.assertEqual(k.count,4)
+        self.assertEqual(f.count,2)
+        for v in "xy":
+            self.assertEqual(p.known_after["f",v],0)
+            self.assertNotIn(("d",v),p.known_after)
+            self.assertNotIn(("e",v),p.known_after)
+        p,k,f = check(weighted_consensus(1))
+        self.assertEqual(p.status,"verified")
+        self.assertTrue(any("masked-signature" in s.labels for s in p.steps))
+        self.assertTrue(p.metric_certificate().is_isometric_embedding)
 
     def test_all_partial_split_observations(self):
         # Exhaustive ternary observation states of D,E over two columns.
