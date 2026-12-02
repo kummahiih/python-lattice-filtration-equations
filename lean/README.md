@@ -135,3 +135,10 @@ used by the categorical interpretation. The category constructions
 and relabeling Gram functor are proved mathematically in the docs and
 checked in Python, not instantiated as Mathlib categories; full
 Python correspondence remains outside Lean scope.
+
+XXIII proves the ordinary graph idempotent criterion, idempotence of
+squares, the nonpassing Karoubi hom characterization, and pointwise
+union splitting and product-mediator laws. The categorical equivalence,
+full isomorphism classification and cardinality obstruction are proved
+in the documentation and exercised by Python, not complete Lean category
+instances or a Python correspondence theorem.

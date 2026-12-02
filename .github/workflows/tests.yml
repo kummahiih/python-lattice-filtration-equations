@@ -70,6 +70,7 @@ jobs:
       - run: python -m lattice_filtration_equations.overlap_examples
       - run: python -m lattice_filtration_equations.projection_examples
       - run: python -m lattice_filtration_equations.categorical_examples
+      - run: python -m lattice_filtration_equations.completion_categories_examples
   lean:
     runs-on: ubuntu-latest
     steps:
