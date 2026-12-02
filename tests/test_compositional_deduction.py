@@ -101,13 +101,17 @@ class CompositionalDeductionTests(unittest.TestCase):
     def test_elimination_preserves_residual_provenance(self):
         I,O,C = from_operator(lambda a,b: None)
         term = C("a")*C("x")
-        rows,cols = ("a","d","e"),("x",)
-        # Each local equation admits two choices or no progress; joint
-        # linear elimination gives d=1,e=0. Nonzero RHS is carried.
+        rows,cols = ("a","d","e"),("x","y")
+        # First equation is ambiguous at x, second at y; elimination
+        # gives d=x and e empty. The nonzero RHS is carried.
         rel = ((1,-1,-1),(0,1,-1))
-        residuals = ((0,),(1,))
+        residuals = ((0,0),(1,0))
+        local = deduce(term,rows,cols,("d","e"),rel,residuals=residuals,eliminate=False)
+        self.assertEqual(local.status,"stalled")
         d = deduce(term,rows,cols,("d","e"),rel,residuals=residuals)
         self.assertTrue(d.verify())
+        self.assertEqual(d.steps[0].premise.weights,(-1,1))
+        self.assertEqual(d.steps[0].premise.residual,(1,0))
         for p in eliminate_unknowns(d.premises,(1,2)):
             self.assertTrue(p.follows_from(d.premises))
         self.assertTrue(relation_block(d).is_isometric_embedding)

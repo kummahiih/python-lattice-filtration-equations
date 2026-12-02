@@ -414,3 +414,13 @@ observed rows with explicit masks and independently check all full-Gram
 constraints. No runtime/memory improvement is established by pattern
 counts. Preserve completion vs equality rewriting, typed vs geometric
 semantics, existing tests and immutable dependencies.
+
+First PR #26 head 321e9ce7ce83aab426bbcb50af5d0289e1581d79
+(CI 46893172921) exposed a scheduler bug: filling the last unknown
+row could bypass the final consistency scan. Three regression failures
+included the late contradiction and exhaustive single-column cycles.
+Fixed by restarting the original-premise scan after every progress step,
+including the last. Strengthened the provenance check and the residual
+elimination regression. Lean's graph equality transport was also
+corrected after a rewrite tactic failed. Keep these tests; verify the
+updated exact head, not the failed initial attempt.

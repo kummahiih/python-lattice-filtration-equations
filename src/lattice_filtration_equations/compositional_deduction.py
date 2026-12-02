@@ -26,7 +26,10 @@ class Premise:
 
     def follows_from(self, originals):
         """Check exact integer linear-combination provenance."""
-        if len(self.weights)!=len(originals) or not any(self.weights):
+        if (len(self.weights)!=len(originals) or not any(self.weights)
+                or any(type(v) is not int for v in self.weights+self.coefficients+self.residual)
+                or any(len(p.coefficients)!=len(self.coefficients)
+                       or len(p.residual)!=len(self.residual) for p in originals)):
             return False
         return (all(sum(w*p.coefficients[i] for w,p in zip(self.weights,originals))==v
                     for i,v in enumerate(self.coefficients))
@@ -329,10 +332,12 @@ def deduce(term,rows,columns,unknown,relations,*,residuals=None,
         action,p = scan(originals)
         if action=="conflict":
             return done("infeasible",conflict=p)
-        if len(known)==len(rows):
-            return done("unique",before)
+        # Re-enter the consistency scan even after the final row is
+        # inferred: other premises may contradict the forced prefix.
         if action=="progress":
             continue
+        if len(known)==len(rows):
+            return done("unique",before)
         if eliminate:
             derived = eliminate_unknowns(originals,tuple(i for i,u in enumerate(rows)
                                                         if u not in known))

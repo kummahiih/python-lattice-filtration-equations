@@ -467,8 +467,6 @@ theorem composed_repaired_append {α : Type} (a b c : Term α) :
     · intro u; simp only [repair_sinks]
     · intro v; simp only [repair_sources]
     · intro u v; simp only [repair_edges, add, ordinary, Graph.add]
-  unfold contextEq
-  change ordinary _ = ordinary _
-  rw [hg]
+  exact congrArg ordinary hg
 
 end GraphAlgebra
