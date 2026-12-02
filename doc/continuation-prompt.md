@@ -69,7 +69,7 @@ Lemma 10.10 and Theorem 10.1 follows the earlier reading; the PDF
 could not be retrieved again during XXX. The mapping and hypotheses
 need a fresh audit against the actual paper and original Lean proofs.
 
-## XXXI checkpoint and next increment (XXXII)
+## XXXI checkpoint (historical for the next step)
 
 - [Source audit and Lemma 10.10 translation](slope-source-audit.md).
 - [Proof index, pinned PDF and upstream Lean references](source-proof-index.md).
@@ -84,13 +84,31 @@ need a fresh audit against the actual paper and original Lean proofs.
   before relying on its verification state. The original algebra
   dependency was not advanced.
 
-Next: translate the Additivity, Index and Images clauses of Lemma 10.5
+The next task from this checkpoint was to translate the Additivity, Index and Images clauses of Lemma 10.5
 as one metric dependency block. Start from the pseudo-basis and exterior
 power proof and the upstream Lean bodies. Reuse typed quotient matrices
 and exact Gram calculations; exhibit a projection/additivity example,
 a nonsaturated image, and a negative control. Keep the remaining
 clauses and all other paper sections indexed; distinguish source proof,
 alternatives, runnable slices and conditional local Lean results.
+
+## XXXII checkpoint and next increment (XXXIII)
+
+- Chapter XXXI merged in [PR #53](https://github.com/kummahiih/python-lattice-filtration-equations/pull/53) at 86278f41ff3c50cc447111313173a69b941efc20 with [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46974457668) successful.
+- [XXXII](degree-laws-translation.md) translates Lemma 10.5 Additivity,
+  Index and Images with an exact quotient-metric and nonsaturated-image
+  example. The example separates volume from the operator bound: the
+  determinant test can pass even for a map that expands one direction.
+  Local Lean proves conditional integer ledgers. Recheck live main and
+  the exact XXXII head and workflow records for verification.
+- Next: Lemma 10.5 Duality, including the annihilator's quotient/subobject
+  isometries, the reversal and negation of the extrema, and the precise
+  connection to Corollary 10.8(c). Read the PDF and original Lean proofs.
+  Use a nonorthogonal rational Gram, show the quotient dual metric and
+  not just an abstract dual graph, and include a negative control for a
+  false identification of algebraic transpose with the metric adjoint.
+  Then prioritize the remaining non-algorithmic degree and polygon
+  dependencies from the source index.
 
 ## Method for each proof
 

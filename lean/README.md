@@ -187,3 +187,5 @@ chapter, not a fully mechanized quantale instance or Python correspondence.
 XXX adds SlopeProof.lean: integer score closure, greatest optimizer, threshold rank-gap contradiction, split bound, cut uniqueness and the original graph rectangle/residual law. The real degree inequality, existence of extrema, quotient geometry and complete Anthropic theorem are not formalized here.
 
 XXXI adds two conditional integer degree ledgers in SlopeProof.lean for Lemma 10.10(a,b). The quotient factorization, norm bound, real degree additivity, finite index and ideal norm are not Lean conclusions here. The exact Euclidean rank-two checks run in Python; the source's metric Lean proofs are referenced, not duplicated.
+
+XXXII adds conditional integer Lean ledgers for the rank-two Schur determinant equation and for Images followed by Index. The pseudo-basis, positive-semidefinite norm certificate, ideal norm and real-log arguments are mathematical proofs in the chapter with exact Euclidean checks in Python, not locally formalized number-field geometry.
