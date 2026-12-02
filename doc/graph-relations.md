@@ -78,7 +78,7 @@ not full saturation search counts. No speed improvement is claimed.
     True
 
 The extra column leaves residual 1: the proposed balanced decomposition
-would lose that edge. The exact gate rejects it. This is an important
+would lose that edge even if its exposed ports were restored. The exact gate rejects it. This is an important
 negative result: exact cancellation is not necessary for a useful
 direct factorization; the direct control can handle the perturbation.
 The Gram relation constrains counts but does not recover the named
@@ -90,7 +90,10 @@ Run the matched upstream and saturation controls (20 upstream expansions,
 two saturation rounds and 500 enodes for each saturation mode) with
 python -m lattice_filtration_equations.graph_relations. Budgets are
 matched within each algorithm, not claimed equivalent across algorithms.
-The new mode is root candidate generation, not integrated e-matching.
+The root comparison above isolates candidate generation. The opt-in grouping
+and collective saturation modes use the same e-graph budgets as the old
+modes; none is complete e-matching. The collective mode bounds sign patterns
+at 100 per semantic signature, not total work.
 
 ## From equation-derived line to a typed quotient
 

@@ -57,7 +57,7 @@ def _groups(e, indices):
         if signature:
             groups.setdefault(signature, []).append(col)
     return tuple((tuple(e.rows[i] for i in sig), tuple(cols))
-                 for sig,cols in groups.items())
+                 for sig,cols in sorted(groups.items()))
 
 
 @dataclass(frozen=True)
@@ -164,6 +164,8 @@ def quotient_bridge(term, derivation):
     """
     if not context_equal(term,derivation.original) or not derivation.verify():
         raise ValueError("Expected verified derivation of this graph")
+    if derivation.relation is None:
+        raise ValueError("Expected a geometric relation, not only grouping")
     e = embed_equation(term, derivation.relation.regularizer)
     rel = certificate(e,derivation.relation.coefficients)
     if rel != derivation.relation or not rel.exact:
@@ -216,9 +218,10 @@ def main():
         result,path = simplify(term,20,EquationMap(I,O,C,structural=structural))
         print("Upstream",structural,expression_cost(result),"path",len(path),
               "context",context_equal(result,term))
-    for mode in ("plain","intersection","lattice"):
+    for mode in ("plain","intersection","lattice","grouping","collective"):
         r = saturate(term,mode=mode,max_rounds=2,max_nodes=500)
-        print(mode,r.cost,"proposals",r.proposals,"rejected",r.rejected_proposals,
+        print(mode,r.cost,"proposals",r.proposals,"geometric",r.geometric_proposals,
+              "rejected",r.rejected_proposals,
               "nodes",r.created_enodes,r.stop_reason)
     print("Near relation:",collective_candidates(example(perturb=True))[0:1],
           "accepted",len(collective_candidates(example(perturb=True))[1]))

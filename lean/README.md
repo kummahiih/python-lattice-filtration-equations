@@ -72,3 +72,7 @@ The XIII `balanced_four_signatures` lemma exhausts the Boolean incidence
 patterns under the balanced-count premise. Existing `repair_recovers` supplies
 boundary recovery once edge equivalence is proved; no Python correspondence
 or general shortest-vector theorem is claimed.
+
+`four_grouped_context` in CertifiedTransformation states the graph rewrite
+with arbitrary residual edges and repaired interfaces under the explicit
+balanced-column premise. It does not formalize the Python norm search.

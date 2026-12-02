@@ -270,3 +270,62 @@ theorem weak_rejected :
   simp [guidedCandidate, h]
 
 end CertifiedTransformation
+
+
+namespace GraphAlgebra
+
+/-- The expanded four-row equation, with Boolean column membership. -/
+def fourExpanded {α : Type} (ra rb rc rd : Ports α)
+    (a b c d : Port α → Bool) : Term α :=
+  add (add (star ra (fun v => a v = true)) (star rb (fun v => b v = true)))
+      (add (star rc (fun v => c v = true)) (star rd (fun v => d v = true)))
+
+/-- The five possible occupied balanced signatures. Empty signatures
+do not contribute edges; arbitrary exposed boundaries are repaired later. -/
+def fourGrouped {α : Type} (ra rb rc rd : Ports α)
+    (a b c d : Port α → Bool) : Term α :=
+  add (add
+    (star (fun u => ra u ∨ rc u)
+      (fun v => a v = true ∧ b v = false ∧ c v = true ∧ d v = false))
+    (star (fun u => ra u ∨ rd u)
+      (fun v => a v = true ∧ b v = false ∧ c v = false ∧ d v = true)))
+    (add (add
+      (star (fun u => rb u ∨ rc u)
+        (fun v => a v = false ∧ b v = true ∧ c v = true ∧ d v = false))
+      (star (fun u => rb u ∨ rd u)
+        (fun v => a v = false ∧ b v = true ∧ c v = false ∧ d v = true)))
+      (star (fun u => ra u ∨ rb u ∨ rc u ∨ rd u)
+        (fun v => a v = true ∧ b v = true ∧ c v = true ∧ d v = true)))
+
+theorem four_grouped_edges {α : Type} (ra rb rc rd : Ports α)
+    (a b c d : Port α → Bool)
+    (h : ∀ v, (a v).toNat + (b v).toNat = (c v).toNat + (d v).toNat)
+    (u v : Port α) :
+    (fourGrouped ra rb rc rd a b c d).graph.edges u v ↔
+    (fourExpanded ra rb rc rd a b c d).graph.edges u v := by
+  have hv := h v
+  by_cases huI : u = .identity <;> by_cases hvI : v = .identity <;>
+    cases ha : a v <;> cases hb : b v <;> cases hc : c v <;> cases hd : d v <;>
+    simp_all [fourGrouped, fourExpanded, add, ordinary, Graph.add, star_edges,
+      or_assoc]
+
+/-- Balanced incidence plus an explicit unchanged residual edge term
+suffices for a contextual category rewrite after full boundary repair.
+The finite Gram norm calculation that discovers the premise is separate. -/
+theorem four_grouped_context {α : Type} (ra rb rc rd : Ports α)
+    (a b c d : Port α → Bool) (rest original : Term α)
+    (h : ∀ v, (a v).toNat + (b v).toNat = (c v).toNat + (d v).toNat)
+    (hk : original.kind = .ordinary)
+    (he : ∀ u v, (add (fourExpanded ra rb rc rd a b c d) rest).graph.edges u v ↔
+      original.graph.edges u v) :
+    contextEq (repair (add (fourGrouped ra rb rc rd a b c d) rest)
+      original.graph.sinks original.graph.sources) original := by
+  apply repair_recovers _ _ hk
+  intro u v
+  exact (by
+    simp only [add, ordinary, Graph.add]
+    rw [four_grouped_edges ra rb rc rd a b c d h u v] :
+    (add (fourGrouped ra rb rc rd a b c d) rest).graph.edges u v ↔
+    (add (fourExpanded ra rb rc rd a b c d) rest).graph.edges u v).trans (he u v)
+
+end GraphAlgebra

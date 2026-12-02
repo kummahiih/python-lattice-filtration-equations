@@ -53,6 +53,32 @@ class GraphRelationTests(unittest.TestCase):
         self.assertIsNone(direct_grouping(I+I))
         self.assertFalse(context_equal(I,I+I))
 
+    def test_common_column_and_near_rewrite(self):
+        term = example()
+        I,O,C = from_operator(term.operator)
+        common = C("a","b","c","d")*C("common")
+        augmented = term + common
+        d, = collective_candidates(augmented)[1]
+        self.assertIn((("a","b","c","d"),("common",)),d.groups)
+        self.assertEqual(d.relation.norm,4)
+        self.assertTrue(d.verify())
+        # Preserve the connector so failure really concerns a missing edge.
+        near = term + C("a")*C("extra")
+        wrong = collective_candidates(term)[1][0].result + O*C("extra")
+        self.assertEqual(wrong.sinks,near.sinks)
+        self.assertEqual(wrong.sources,near.sources)
+        self.assertFalse(context_equal(wrong,near))
+        self.assertEqual(collective_candidates(near),(3,()))
+
+    def test_matched_saturation(self):
+        from lattice_filtration_equations.saturation import saturate
+        term = example()
+        for mode in ("grouping","collective"):
+            r = saturate(term,mode=mode,max_rounds=2,max_nodes=500)
+            self.assertTrue(r.verify())
+            self.assertLessEqual(r.cost,27)
+            self.assertLessEqual(r.created_enodes,500)
+
     def test_quotient_bridge(self):
         term = example()
         d, = collective_candidates(term)[1]
