@@ -31,13 +31,25 @@ so square-root equivalence is not isometry.
 Independent singleton Boolean enumeration predicts
 (70,69,1,570,4,8,8,537) arrows/domain/excluded/pairs/nucleus
 failures/raw join failures/raw product failures/domain pairs.
-Actual-term regressions and doctests are proposed, plus two-label
-typed exclusion and empty-frame controls. Lean adds the cross
-rectangle and complement nucleus graph laws. Local GitHub DNS
-and Lean unavailable, so no local integration or Lean build
-is claimed. Check actual exact-head CI before merge; verify
-main CI. No dependency or upstream changes, runtime claims or
-whole-category closure asserted.
+Actual-term regressions and doctests reproduce those counts,
+with two-label typed exclusion and empty-frame controls.
+PR [#50](https://github.com/kummahiih/python-lattice-filtration-equations/pull/50)
+first complete head 7f1e97e62f3d1f32b7a632ce0e5b128b7e245475 passed
+[push CI 46955543420](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46955543420)
+and [PR CI 46955577192](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46955577192).
+Both Python versions ran 207 unit tests, 1010 doctests, all
+examples and dependency audits; Lean passed the new cross-rectangle
+and complement nucleus graph laws. The independent two-label
+unit-endomorphism Boolean model also checked 513 arrows, 418
+domain members, 263169 ordered pairs, 174724 domain pairs,
+15228 nucleus failures overall, 30328 raw join failures and
+29376 raw product failures overall; every excluded arrow had a
+passing counterwitness. These two-label totals are independent
+model calculations, not exhaustive actual-term regressions.
+Local GitHub DNS and Lean unavailable. This is a documentation-only
+checkpoint amendment; recheck the newest exact PR head before
+merge and verify main CI. No dependency or upstream changes,
+runtime claims or whole-category closure asserted.
 
 **Next mathematical task (XXX), after XXIX is verified:** develop
 the variable-target exact system a*b=c with signed generator
