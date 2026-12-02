@@ -210,3 +210,7 @@ against the hand-written grid, tied-block and meet/join expressions
 and checks the quotient tower with all three modes. Search costs
 and timings are observations; the human forms are mathematical
 explanations, not guaranteed optimality targets.
+
+## Continue
+
+[Worked examples III: duality and nonorthogonal decompositions](dual-lattice-examples.md).

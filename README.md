@@ -78,7 +78,10 @@ Run `python -m lattice_filtration_equations.examples` to compare all
 three solver modes with hand-written forms. The [second collection](doc/advanced-lattice-examples.md)
 adds summand interleavings, slope merging, meet/join and exact projected
 quotient maps. Run `python -m lattice_filtration_equations.advanced_examples`
-for the corresponding solver comparisons.
+for the corresponding solver comparisons. The [third collection](doc/dual-lattice-examples.md)
+adds oblique decompositions, rational quotient metrics, dual canonical flags
+and annihilator reversal of refinement diagrams. Run
+`python -m lattice_filtration_equations.dual_examples` for its comparisons.
 
 ## Research directions
 
