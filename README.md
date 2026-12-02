@@ -122,6 +122,11 @@ semistability for the entire weak-coupling region, independently of
 bounded discovery. Run
 `python -m lattice_filtration_equations.equal_classification`.
 
+The [eleventh collection](doc/unequal-family-classification.md) classifies
+every positive binary K tensor A2, including unequal components, by
+rotation-invariant planes and exact rank-two reduction. Run
+`python -m lattice_filtration_equations.unequal_classification`.
+
 ## Dependency security
 
 See the [dependency vulnerability assessment](doc/vulnerability-assessment.md)
