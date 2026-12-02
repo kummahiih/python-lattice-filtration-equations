@@ -137,6 +137,13 @@ def main():
         if ex.name in ("adder","permuted-adder","cycle"):
             alt = ex.solve("raw",eliminate=True)
             print("  raw+elimination",alt.status,"patterns",alt.deduction.pattern_tests)
+            pool = ex.solve("pool")
+            assert pool.status=="verified" and pool.verify()
+            assert context_equal(pool.result,control.result)
+            assert pool.metric_certificate().is_isometric_embedding
+            print("  pool",pool.status,"premises",len(pool.selected),
+                  "patterns",pool.deduction.pattern_tests,
+                  "rules",tuple(s.rule for s in pool.deduction.steps))
         print("  simultaneous patterns",control.completion.pattern_tests if control.completion else 0)
 
 

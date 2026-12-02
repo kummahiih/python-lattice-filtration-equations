@@ -461,3 +461,13 @@ on permuted adders, cycles, larger composed examples and genuinely
 stalled cases. No runtime/memory or shortest-vector claim without
 measurements/proof. Partial observation masks remain open. No upstream
 or dependency changes.
+
+First PR #27 head 2a276c748e9b3f08655b66b89dba0f3c57450a38
+(CI 46897788249) passed Lean, and 131 of 132 Python 3.12 unit tests.
+The cyclic test compared separate connector instances created by two
+calls to the example factory; contextual equality correctly rejected
+that comparison. Fixed the test to reuse the same term and connector.
+Added a fixed overcomplete pool control (all certified candidates,
+rescan after each step) to retain both sparse and raw premises. The
+pool's typed metric uses an independent basis, not the redundant
+constraint Gram. Verify the newest exact head, not the first run.

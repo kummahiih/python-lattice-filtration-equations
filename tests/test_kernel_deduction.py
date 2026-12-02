@@ -66,13 +66,31 @@ class KernelDeductionTests(unittest.TestCase):
         self.assertTrue(copies().solve().verify())
 
     def test_cycle_negative_control(self):
-        raw,sparse,control = cycle().check()
+        ex = cycle()
+        raw,sparse,control = ex.check()
         self.assertEqual(raw.status,"verified")
         self.assertEqual(sparse.status,"stalled")
         self.assertEqual(control.status,"verified")
-        fixed = cycle().solve(eliminate=True)
+        fixed = ex.solve(eliminate=True)
         self.assertEqual(fixed.status,"verified")
         self.assertTrue(context_equal(fixed.result,raw.result))
+
+    def test_overcomplete_pool_control(self):
+        for ex in (adder(),adder(permuted=True),cycle()):
+            raw,sparse,control = ex.check()
+            pool = ex.solve("pool")
+            self.assertEqual(pool.status,"verified")
+            self.assertTrue(pool.verify())
+            self.assertGreater(len(pool.selected),len(pool.metric_basis))
+            self.assertTrue(context_equal(pool.result,control.result))
+            self.assertEqual(pool.metric_certificate().pullback(),
+                             tuple(tuple(sum(x*y for x,y in zip(a.coefficients,b.coefficients))
+                                         for b in pool.metric_basis) for a in pool.metric_basis))
+            self.assertTrue(pool.metric_certificate().is_isometric_embedding)
+        ex = wrong_metric()
+        bad = ex.solve("pool")
+        self.assertEqual(bad.status,"inconsistent_gram")
+        self.assertIsNone(bad.result)
 
     def test_wrong_metric_and_no_kernel(self):
         _,bad,_ = wrong_metric().check()

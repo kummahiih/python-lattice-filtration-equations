@@ -190,5 +190,6 @@ with replayable proofs and simultaneous controls. Run
 
 [XVI: automatic premise discovery](doc/kernel-deduction.md)
 uses a bounded sparse search in a supplied Gram kernel to discover
-compositional category-equation deductions. Run
+compositional category-equation deductions, with a redundant-pool
+scheduling control. Run
 `python -m lattice_filtration_equations.kernel_examples`.

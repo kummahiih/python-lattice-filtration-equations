@@ -14,6 +14,7 @@ from sympy import Matrix, eye
 from .compositional_deduction import deduce, relation_block
 from .graph_completion import _frame, framed_gram
 from .semantics import context_equal
+from .transformations import Lattice, LatticeMap
 
 
 def _metric(gram,regularizer):
@@ -207,6 +208,16 @@ class GramProgram:
 
     @property
     def selected(self):
+        if self.mode=="raw":
+            return self.discovery.raw
+        if self.mode=="pool":
+            return tuple(sorted(self.discovery.candidates,key=_key))
+        return self.discovery.sparse
+
+    @property
+    def metric_basis(self):
+        # The pool contains redundant constraints. Only independent
+        # coefficient columns define the positive-rank metric inclusion.
         return self.discovery.raw if self.mode=="raw" else self.discovery.sparse
 
     @property
@@ -220,7 +231,7 @@ class GramProgram:
         kernel relation. A rational spanning basis preserves all kernel
         constraints, even if it is not an integral lattice basis.
         """
-        if self.mode not in ("raw","sparse") or not self.discovery.verify():
+        if self.mode not in ("raw","sparse","pool") or not self.discovery.verify():
             return False
         g,r = self.discovery.gram,self.discovery.regularizer
         if len(g)!=len(self.rows):
@@ -249,7 +260,16 @@ class GramProgram:
     def metric_certificate(self):
         if self.status!="verified" or not self.verify():
             raise ValueError("Expected a verified Gram program")
-        return relation_block(self.deduction,self.discovery.regularizer)
+        if self.mode!="pool":
+            return relation_block(self.deduction,self.discovery.regularizer)
+        c = tuple(v.coefficients for v in self.metric_basis)
+        r = self.discovery.regularizer
+        h = tuple(tuple(r*sum(x*y for x,y in zip(a,b)) for b in c) for a in c)
+        matrix = tuple(tuple(v[i] for v in c) for i in range(len(self.rows)))
+        mapping = LatticeMap(Lattice("kernel-basis",h),Lattice("frame",self.actual_gram),matrix)
+        if not mapping.is_isometric_embedding:
+            raise AssertionError("Independent kernel basis metric failed")
+        return mapping
 
 
 def program_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,
@@ -259,14 +279,18 @@ def program_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,
 
     The default disables the existing elimination fallback to isolate the
     effect of basis selection; callers can enable it independently.
-    No successful graph is exposed on stalled/inconsistent cases.
+    Pool mode retains all certified candidates, sorted by support and
+    length, and the scheduler reconsiders their availability after each
+    successful deduction. This is a fixed pool, not a dynamic search for
+    new relations. No successful graph is exposed on stalled/inconsistent
+    cases.
     """
     rows,columns,unknown,_ = _frame(term,rows,columns,unknown)
-    if mode not in ("raw","sparse"):
-        raise ValueError("Expected raw or sparse kernel mode")
+    if mode not in ("raw","sparse","pool"):
+        raise ValueError("Expected raw, sparse or pool kernel mode")
     # Raw control performs no combination search.
     discovery = discover_kernel(gram,regularizer,radius=radius,
-                                max_combinations=max_combinations if mode=="sparse" else 0)
+                                max_combinations=0 if mode=="raw" else max_combinations)
     if len(discovery.gram)!=len(rows):
         raise ValueError("Gram dimension must match row frame")
     known = tuple(i for i,u in enumerate(rows) if u not in unknown)
@@ -275,7 +299,9 @@ def program_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,
     if any(partial[i][j]!=discovery.gram[i][j] for i in known for j in known):
         out = GramProgram(*args,None,"inconsistent_known_block")
     else:
-        selected = discovery.raw if mode=="raw" else discovery.sparse
+        selected = (discovery.raw if mode=="raw" else
+                    tuple(sorted(discovery.candidates,key=_key)) if mode=="pool" else
+                    discovery.sparse)
         d = deduce(term,rows,columns,unknown,tuple(v.coefficients for v in selected),
                    max_local_unknown=max_local_unknown,eliminate=eliminate)
         if d.status=="unique":

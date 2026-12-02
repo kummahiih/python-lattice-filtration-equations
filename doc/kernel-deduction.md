@@ -188,3 +188,36 @@ It does not formalize the matrix nullspace search or its scheduling.
 The Python checks retain exact geometry, rational spanning, integer
 provenance, category graph interfaces, independent full-Gram checking
 and typed isometry as separate obligations.
+
+
+## 6. Overcomplete relation pool as a scheduling control
+
+Rather than discard all dependent vectors, retain every certified
+candidate in the finite pool, sorted by the same support/length key.
+The local scheduler reevaluates availability after each deduction.
+This retains the raw spanning basis and all discovered alternatives.
+In particular, the cyclic control can now use a single-row
+elimination relation that static sparse selection discarded, without
+invoking the separate elimination fallback.
+
+    >>> ex = cycle()
+    >>> raw,sparse,control = ex.check()
+    >>> pool = ex.solve("pool")
+    >>> sparse.status, pool.status, context_equal(pool.result,control.result)
+    ('stalled', 'verified', True)
+    >>> len(pool.selected)>len(pool.metric_basis)
+    True
+    >>> pool.metric_certificate().is_isometric_embedding
+    True
+
+The redundant pool is a set of valid constraints, not a basis of a
+positive-definite relation sublattice. Its joint Gram would be
+singular. For the typed certificate select the independent sparse
+basis separately, using the full verified frame metric. This keeps
+the geometric inclusion distinct from the proof's premise inventory.
+
+The executable batch prints a pool control on both adders and the
+cyclic example. It uses the same discovered finite pool, local width
+and no-elimination setting as static sparse selection. The pool may
+perform extra local tests, and its fixed ordering may choose different
+valid constructions. No assertion of optimal scheduling is made.
