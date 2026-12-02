@@ -175,3 +175,7 @@ already handles this larger selection diagram. No upstream change
 is needed for these examples. The next steps are more general
 basis reduction, certificates for larger semistable blocks, and
 a more systematic measure of human readability.
+
+## Continue
+
+[Typed lattice transformations and commuting diagrams](transformation-calculus.md).
