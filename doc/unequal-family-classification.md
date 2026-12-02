@@ -1,6 +1,6 @@
 # Worked examples XI: unequal A2 components and discovered adapted bases
 
-Let $K=\begin{pmatrix}a&b\\b&c\end{pmatrix}$, $a>0$, $D=ac-b^2>0$, and $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
+Let $`K=\begin{pmatrix}a&b\cr b&c\end{pmatrix}`$, $a>0$, $D=ac-b^2>0$, and $`H=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$.
 The rank-four lattice with Gram $G=K\otimes H$ has a complete canonical
 filtration for every such real K; the executable solver accepts exact
 rational entries. Unlike X, the swap need not be an isometry.
@@ -22,7 +22,7 @@ positive definiteness). The norm is at least $2m$, attained by taking
 p a shortest vector and $q=0$. Thus the exact shortest squared norm of G
 is $2m$, without searching a four-dimensional ball.
 
-The blockwise integral rotation $R=\operatorname{diag}(J,J)$, $J=\begin{pmatrix}0&-1\\1&1\end{pmatrix}$,
+The blockwise integral rotation $R=\mathrm{diag}(J,J)$, $`J=\begin{pmatrix}0&-1\cr 1&1\end{pmatrix}`$,
 preserves G and satisfies $R^2-R+I=0$. Every canonical stage is invariant
 under R by uniqueness. An invariant real subspace is even-dimensional:
 on it $(2R-I)/\sqrt3$ squares to -I, giving a complex vector-space
@@ -56,14 +56,14 @@ heuristic or a finite enumeration.
 
 If $m^2<D$, Gauss reduction of K supplies a primitive shortest vector
 u and unimodular complement v. Lift that row basis by tensoring with
-$I_2$. The projected Gram blocks are mH and $(D/m)H$ (scalar Schur
+$`I_2`$. The projected Gram blocks are mH and $(D/m)H$ (scalar Schur
 complement); each is semistable by the A2 argument in IX, and their
 slopes strictly increase because $m<D/m$. Saturation follows from
-unimodularity. Thus the strict flag is canonical. Equivalently:
+unimodularity. Thus the strict flag is canonical. Write $F$ for the
+canonical filtration (the sequence of stages). Equivalently:
 
 $$
-\operatorname{canonical\_filtration}(K\otimes H)
-=\operatorname{lift}\bigl(\operatorname{canonical\_filtration}(K)\bigr)
+F(K\otimes H)=\mathrm{lift}(F(K))
 $$
 
 where this statement concerns the stages, not an equality of graph
@@ -125,7 +125,7 @@ No timing claim is made.
 
 The proof also supplies a larger semistable-block building block:
 in an adapted rank-six component basis, take scalar Gram
-$T\operatorname{diag}(p,B)T^T$ for a unit lower triangular block matrix T with
+$T\mathrm{diag}(p,B)T^T$ for a unit lower triangular block matrix T with
 bottom-left arbitrary column and bottom-right identity, $p>0$ and
 positive binary B. After projecting the first A2 block the remaining
 Gram is $B\otimes H$. If B is semistable (minimum squared at least det B)

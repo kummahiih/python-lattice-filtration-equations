@@ -66,7 +66,7 @@ Read the README, source, tests and linked executable documentation:
   [VII: typed maps](transformation-calculus.md),
   [VIII: symbolic transformations](symbolic-transformations.md).
 - `filtration.py`: exact arbitrary diagonal and rank-two integer Gram
-  filtration. Slope convention $\log(\operatorname{covol})/\operatorname{rank}$, increasing. Rank-r
+  filtration. Slope convention $\log(\mathrm{covol})/\mathrm{rank}$, increasing. Rank-r
   squared quotient covolume d gives slope $\log(d)/(2r)$.
   `coupled_examples.certify_flag` verifies a supplied unimodular basis
   and rank-one/two semistable quotient blocks with strictly increasing
@@ -112,8 +112,8 @@ Use $f^TGf$ for pullback, not an ambiguous dual/adjoint notation.
 Build worked examples and reusable exact symbolic derivations of
 conditions on coupling parameters for a whole family to have a given
 canonical filtration, not just numerical samples. Start with a manageable
-family, for example $G=K\otimes H$ with $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and
-$K=\begin{pmatrix}a&b\\b&a\end{pmatrix}$, $a>0$, $|b|<a$. Coordinate component metric aH,
+family, for example $G=K\otimes H$ with $`H=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$ and
+$`K=\begin{pmatrix}a&b\cr b&a\end{pmatrix}`$, $a>0$, $|b|<a$. Coordinate component metric aH,
 difference/sum stage metric $2(a-|b|)H$ (choose sign according to b);
 projected complementary Gram is $((a+|b|)/2)H$.
 Derive the exact strict slope condition for the proposed mixed
@@ -125,8 +125,8 @@ Below that threshold, do not assert the mixed flag is canonical or
 the entire lattice semistable without a separate proof.
 
 Then explore the three-component example from VI/VIII:
-$K=\begin{pmatrix}16&-5&-11\\-5&5&1\\-11&1&10\end{pmatrix}$, $G=K\otimes H$.
-The mixed block $W=\operatorname{span}_{\mathbb Z}(e_1+e_3+e_5,e_2+e_4+e_6)$ has metric
+$`K=\begin{pmatrix}16&-5&-11\cr -5&5&1\cr -11&1&10\end{pmatrix}`$, $G=K\otimes H$.
+The mixed block $`W=\mathrm{span}_{\mathbb Z}(e_1+e_3+e_5,e_2+e_4+e_6)`$ has metric
 $31H-30H=H$. Pairwise candidate search fails (54 evaluations);
 collective search succeeds (18 evaluations). The certified quotient
 squared covolumes are 3,48,4563/16. Introduce symbolic parameters
@@ -135,8 +135,8 @@ positivity, semistability and strict slope inequalities. Preserve
 the actual symbolic cancellation and quotient derivation. Cross-check
 rational specializations, threshold equality, sign changes and
 invalid parameter regions using existing exact certifiers. The
-unpaired rank-three example $G=\begin{pmatrix}12&-6&-6\\-6&5&2\\-6&2&4\end{pmatrix}$
-discovers $\mathbb Z(e_1+e_2+e_3)$ with quotient squared covolumes 1,12.
+unpaired rank-three example $`G=\begin{pmatrix}12&-6&-6\cr -6&5&2\cr -6&2&4\end{pmatrix}`$
+discovers $`\mathbb Z(e_1+e_2+e_3)`$ with quotient squared covolumes 1,12.
 A natural further goal is larger semistable block certification.
 
 Use a small auditable rational polynomial/expression representation

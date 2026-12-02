@@ -11,14 +11,14 @@ finds every sublattice.
 
 ## 45. Two isometries restrict the possible canonical stages
 
-Let $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $K=\begin{pmatrix}a&b\\b&a\end{pmatrix}$, $G=K\otimes H$ with
+Let $`H=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$, $`K=\begin{pmatrix}a&b\cr b&a\end{pmatrix}`$, $G=K\otimes H$ with
 $a>0$ and $|b|<a$. Write an ambient coefficient vector as (u,v) with
 $u,v\in\mathbb R^2$. Two integral unimodular isometries are
 
 $$
 \begin{aligned}
 S(u,v)&=(v,u),\\
-R(u,v)&=(Ju,Jv),\qquad J=\begin{pmatrix}0&-1\\1&1\end{pmatrix}.
+R(u,v)&=(Ju,Jv),\qquad J=\begin{pmatrix}0&-1\cr 1&1\end{pmatrix}.
 \end{aligned}
 $$
 
@@ -44,15 +44,15 @@ $$
 $$
 
 Consequently E splits as the direct sum of its intersections with
-the S-eigenspaces $E_+=\{(x,x)\}$ and $E_-=\{(x,-x)\}$. Since S commutes with R,
+the S-eigenspaces $`E_+=\lbrace (x,x)\rbrace `$ and $`E_-=\lbrace (x,-x)\rbrace `$. Since S commutes with R,
 each intersection is invariant under R. On each eigenspace R acts
 as J, and no nonzero proper real subspace of a two-dimensional
 space is invariant under J. Each intersection is therefore either
 zero or the entire eigenspace. The only possible proper nonzero
 canonical stages have real span E+ or E-, both rank two.
 
-Saturation identifies the stage itself with $W_+=L\cap E_+$
-or $W_-=L\cap E_-$. Their indicated matching generator bases
+Saturation identifies the stage itself with $`W_+=L\cap E_+`$
+or $`W_-=L\cap E_-`$. Their indicated matching generator bases
 are integral and extend to unimodular bases of L. The two
 eigenspaces are complementary, not nested, so a canonical flag
 can have at most one proper nonzero stage.
@@ -60,12 +60,12 @@ can have at most one proper nonzero stage.
 ## 46. Exact slope comparison completes the proof
 
 The whole lattice has squared covolume $D=9(a^2-b^2)^2$.
-The two $W_s$ have Gram $2(a+sb)H$ and squared covolumes
-$d_s=12(a+sb)^2$, $s=\pm1$. They are semistable by the
+The two $`W_s`$ have Gram $2(a+sb)H$ and squared covolumes
+$`d_s=12(a+sb)^2`$, $s=\pm1$. They are semistable by the
 rank-two criterion explained in the preceding collection.
 
-The slope of a rank-two stage is $\log(d_s)/4$ and that of L is
-$\log(D)/8$, so a destabilizing stage has $d_s^2<D$. All quantities
+The slope of a rank-two stage is $`\log(d_s)/4`$ and that of L is
+$\log(D)/8$, so a destabilizing stage has $`d_s^2<D`$. All quantities
 being positive, this is equivalent to
 
 $$

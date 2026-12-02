@@ -126,7 +126,7 @@ graph addition with the sum of lattice subgroups.
 The quotient exchange is an equality of actual coordinate projection
 lattices in this special orthogonal case. It is not a general metric
 identity for arbitrary Euclidean sublattices: for two coordinate lines
-in Gram $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, the product of their squared lengths is 4, but
+in Gram $`\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$, the product of their squared lengths is 4, but
 the ambient squared covolume is 3. Angles matter.
 
     >>> 2*2, 2*2-1*1
@@ -137,13 +137,13 @@ the ambient squared covolume is 3. Angles matter.
 Consider a rank-three lattice with Gram
 
 $$
-\begin{pmatrix}4&1&1\\1&9&2\\1&2&16\end{pmatrix}
+\begin{pmatrix}4&1&1\cr 1&9&2\cr 1&2&16\end{pmatrix}
 $$
 
 Its leading principal determinants are 4,35,539, so it is positive
-definite. Choose the saturated flag $A=\operatorname{span}_{\mathbb Z}(e_1)$, $B=\operatorname{span}_{\mathbb Z}(e_1,e_2)$.
-We do not claim that this chosen flag is canonical. Write $Q_0=L$,
-$Q_1=L/A$, $Q_2=L/B$, with quotient metrics defined by orthogonal projection.
+definite. Choose the saturated flag $`A=\mathrm{span}_{\mathbb Z}(e_1)`$, $`B=\mathrm{span}_{\mathbb Z}(e_1,e_2)`$.
+We do not claim that this chosen flag is canonical. Write $`Q_0=L`$,
+$`Q_1=L/A`$, $`Q_2=L/B`$, with quotient metrics defined by orthogonal projection.
 
     >>> from lattice_filtration_equations.advanced_examples import quotient_tower, matmul, projected_gram
     >>> q = quotient_tower()

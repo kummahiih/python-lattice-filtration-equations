@@ -7,10 +7,10 @@ symbolic description makes that relationship visible.
 
 ## 27. A relation that cannot be found by the pairwise generator
 
-Let $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and $G=K\otimes H$, with
+Let $`H=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$ and $G=K\otimes H$, with
 
 $$
-K=\begin{pmatrix}16&-5&-11\\-5&5&1\\-11&1&10\end{pmatrix}
+K=\begin{pmatrix}16&-5&-11\cr -5&5&1\cr -11&1&10\end{pmatrix}
 $$
 
 The components individually have Gram 16H, 5H and 10H. For matching
@@ -47,7 +47,7 @@ the bounded search uses coefficients 0,+1,-1.
     >>> r.certificate.ranks
     (0, 2, 4, 6)
 
-The first stage is $W=\operatorname{span}_{\mathbb Z}(e_1+e_3+e_5,e_2+e_4+e_6)$.
+The first stage is $`W=\mathrm{span}_{\mathbb Z}(e_1+e_3+e_5,e_2+e_4+e_6)`$.
 The old pairwise generator cannot propose this first stage; a
 certified strictly increasing flag must be the canonical one, so
 it cannot replace W with a different stage. The wider generator
@@ -74,7 +74,7 @@ choice of candidate generator.
 The next example takes the rank-three Gram
 
 $$
-\begin{pmatrix}12&-6&-6\\-6&5&2\\-6&2&4\end{pmatrix}
+\begin{pmatrix}12&-6&-6\cr -6&5&2\cr -6&2&4\end{pmatrix}
 $$
 
 and does not divide the input into coordinate pairs. Candidate
@@ -100,7 +100,7 @@ moves available from another complement.
     True
 
 The short line is Z(e1+e2+e3), and its projected quotient has
-a rank-two semistable Gram isometric to $\begin{pmatrix}4&2\\2&4\end{pmatrix}$. The algorithm
+a rank-two semistable Gram isometric to $`\begin{pmatrix}4&2\cr 2&4\end{pmatrix}`$. The algorithm
 compares slopes across different ranks using integer powers of exact
 squared covolumes. A rank-one-only search cannot certify this flag:
 
