@@ -78,6 +78,7 @@ jobs:
       - run: python -m lattice_filtration_equations.exact_equations_examples
       - run: python -m lattice_filtration_equations.square_closure_examples
       - run: python -m lattice_filtration_equations.slope_proof
+      - run: python -m lattice_filtration_equations.slope_source_audit
   lean:
     runs-on: ubuntu-latest
     steps:

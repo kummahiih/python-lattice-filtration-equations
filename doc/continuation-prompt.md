@@ -69,37 +69,28 @@ Lemma 10.10 and Theorem 10.1 follows the earlier reading; the PDF
 could not be retrieved again during XXX. The mapping and hypotheses
 need a fresh audit against the actual paper and original Lean proofs.
 
-## Next increment (XXXI): source audit and translation roadmap
+## XXXI checkpoint and next increment (XXXII)
 
-1. Retrieve the actual paper and original Lean project. Record exact
-   paper version/date, source URL and original repository commit.
-   Read definitions, numbered results, full proof bodies, and relevant
-   dependencies, not just abstracts or theorem titles. If a source
-   cannot be accessed, mark it blocked; never invent theorem statements,
-   declaration names, page numbers or citations.
-2. Build a durable proof-translation index in doc/ with the paper's
-   section and theorem numbers, dependency links, exact Lean paths
-   and declaration names where verified, translation locations, and
-   progress status. Distinguish source-read, translated, executable
-   finite example, conditional Lean result, full formal result and
-   pending/blocked. Track the whole paper so gaps cannot be hidden.
-3. Audit XXX step by step: the exact definitions and sign convention,
-   vanishing argument, threshold characterization, degree inequality,
-   chain and quotient arguments, polygon, duality and module claims.
-   Check source attribution and logic, especially which results are
-   upstream premises and which are our alternative proof. Correct
-   any discrepancies, omissions or circular dependencies. Do not
-   silently upgrade a conditional Lean theorem to the full theorem.
-4. Choose the next complete proof or coherent dependency block
-   from the verified source roadmap. Translate it in full, including
-   the difficult steps and not merely its diagram. Prefer a block
-   whose repeated operations might admit a meaningful algebraic
-   calculation. If XXX depends on an untranslated lemma, prioritize
-   that dependency. Record why the next block was chosen.
-5. Keep expanding the roadmap across the paper in subsequent sessions.
-   Do not stop because one example is small or a translation yields
-   a negative result. Do not claim whole-paper completion until every
-   relevant proof is accounted for, with any unsupported parts explicit.
+- [Source audit and Lemma 10.10 translation](slope-source-audit.md).
+- [Proof index, pinned PDF and upstream Lean references](source-proof-index.md).
+- XXX was audited against the November 2026 PDF and relevant original
+  Lean bodies. In the paper 10.7 greatestness, nesting and both chain
+  bounds use vanishing, not the Chapter XXX score-supermodular arguments.
+  10.10 has been translated separately, with an exact rank-two check of
+  the quotient diamond, projection, finite index and line saturation.
+- Baseline main was 4e1a221e3be031577e77702f2e2152e80b277942 with
+  [successful push CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46972310666).
+  Recheck the live branch and the exact XXXI head and workflow records
+  before relying on its verification state. The original algebra
+  dependency was not advanced.
+
+Next: translate the Additivity, Index and Images clauses of Lemma 10.5
+as one metric dependency block. Start from the pseudo-basis and exterior
+power proof and the upstream Lean bodies. Reuse typed quotient matrices
+and exact Gram calculations; exhibit a projection/additivity example,
+a nonsaturated image, and a negative control. Keep the remaining
+clauses and all other paper sections indexed; distinguish source proof,
+alternatives, runnable slices and conditional local Lean results.
 
 ## Method for each proof
 

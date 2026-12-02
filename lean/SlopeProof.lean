@@ -81,4 +81,16 @@ theorem rectangle_cap {X : Type} (h l : X → Prop) (e : X → X → Prop) :
   · intro he a b hn
     exact hn.2 (he b hn.1.2 a hn.1.1)
 
+/-- Lemma 10.10(a), conditional integer degree ledger. The image
+bound, index bound and both additivity equations are explicit inputs. -/
+theorem degree_parallelogram (w v k y p image q : Int)
+    (source_add : w = k + p) (target_add : y = v + q)
+    (projection_bound : p ≤ image) (saturation_bound : image ≤ q) :
+    w + v ≤ k + y := by omega
+
+/-- Lemma 10.10(b), conditional degree ledger after the index step. -/
+theorem degree_line_lower_bound (line cyclic index_loss : Int)
+    (finite_index : line = cyclic + index_loss) (nonneg : 0 ≤ index_loss) :
+    cyclic ≤ line := by omega
+
 end SlopeProof
