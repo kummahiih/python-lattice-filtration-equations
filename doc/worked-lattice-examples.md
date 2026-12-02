@@ -96,6 +96,7 @@ exposed ports too. Restore the boundary with C(A)*O + O*C(B):
     = C(A)*C(P,Q)*C(B)
 
     >>> s = subtract_shortcut()
+
 The order of atoms inside C is not part of its semantics. The executable
 test checks the actual equation independently of display order.
 
