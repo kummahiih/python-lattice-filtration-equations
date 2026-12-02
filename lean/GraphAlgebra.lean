@@ -997,3 +997,60 @@ theorem zSquare_four_products {α : Type} {a : KObj α}
   zPair_four_products x y x y h
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- All four boundary rectangles occur in the square of a join,
+including the two cross terms omitted by individual closure. -/
+theorem graph_square_join_edges {α : Type} (a b : Graph α) (u v : Port α) :
+    ((a.add b).mul (a.add b)).edges u v ↔
+      (a.mul a).edges u v ∨ (b.mul b).edges u v ∨
+      (a.sources u ∧ b.sinks v ∧ u ≠ .identity ∧ v ≠ .identity) ∨
+      (b.sources u ∧ a.sinks v ∧ u ≠ .identity ∧ v ≠ .identity) := by
+  simp only [Graph.mul, Graph.add]
+  grind
+
+/-- A pointwise form of the complement-rectangle criterion. The
+identity-port cases are handled separately by the graph edge law. -/
+theorem square_nucleus_bit (sa ta ea pa sb tb eb pb : Prop)
+    (ha : pa ∨ (¬ ta → ¬ sa → ea))
+    (hb : pb ∨ (¬ tb → ¬ sb → eb)) :
+    (ea ∨ eb ∨ (ta ∧ sb) ∨ (ta ∧ sa) ∨ (tb ∧ sb)) →
+      (ea ∨ eb ∨ (ta ∧ sb) ∨
+       ((tb ∨ (pb ∧ ta)) ∧ (sa ∨ (pa ∧ sb)))) := by
+  grind
+
+/-- The criterion is sufficient for ordinary balanced graph products.
+No formal zero or whole-category nucleus is asserted by this theorem. -/
+theorem graph_square_nucleus {α : Type} (a b : Graph α)
+    (ha : Balanced a) (hb : Balanced b)
+    (ca : a.sinks .identity ∨ ∀ u v, u ≠ .identity → v ≠ .identity →
+      ¬ a.sources u → ¬ a.sinks v → a.edges u v)
+    (cb : b.sinks .identity ∨ ∀ u v, u ≠ .identity → v ≠ .identity →
+      ¬ b.sources u → ¬ b.sinks v → b.edges u v) :
+    GraphLe ((a.mul a).mul (b.mul b)) ((a.mul b).mul (a.mul b)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro p
+    simp only [graph_square_sinks, Graph.mul]
+    grind
+  · intro p
+    simp only [graph_square_sources, Graph.mul]
+    grind
+  · intro u v h
+    simp only [Graph.mul] at h ⊢
+    by_cases hu : u = .identity
+    · grind
+    by_cases hv : v = .identity
+    · grind
+    have ca' : a.sinks .identity ∨ (¬ a.sources u → ¬ a.sinks v → a.edges u v) := by
+      rcases ca with hca | hca
+      · exact Or.inl hca
+      · exact Or.inr (hca u v hu hv)
+    have cb' : b.sinks .identity ∨ (¬ b.sources u → ¬ b.sinks v → b.edges u v) := by
+      rcases cb with hcb | hcb
+      · exact Or.inl hcb
+      · exact Or.inr (hcb u v hu hv)
+    unfold Balanced at ha hb
+    grind
+
+end GraphAlgebra
