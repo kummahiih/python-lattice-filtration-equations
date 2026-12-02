@@ -93,4 +93,18 @@ theorem degree_line_lower_bound (line cyclic index_loss : Int)
     (finite_index : line = cyclic + index_loss) (nonneg : 0 ≤ index_loss) :
     cyclic ≤ line := by omega
 
+/-- Division-free degree Additivity ledger in rank two; the Schur
+complement equation is supplied in exact, cleared variables. -/
+theorem schur_rank_two_int (a b d q det : Int)
+    (hdet : det = a*d - b*b) (hschur : a*q = a*d - b*b) :
+    det = a*q ∧ a*d = b*b + a*q := by omega
+
+/-- Images followed by Index, after clearing denominators in the
+degree/mean-log bound and supplying the nonnegative index loss. -/
+theorem image_index_budget (source image saturation budget loss : Int)
+    (image_bound : source ≤ image + budget)
+    (index_formula : image = saturation - loss)
+    (index_nonneg : 0 ≤ loss) :
+    source + loss ≤ saturation + budget ∧ source ≤ saturation + budget := by omega
+
 end SlopeProof
