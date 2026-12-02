@@ -5,24 +5,79 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XVIII proposed increment: signed category formula synthesis
+## Latest verified mathematical checkpoint XVIII and next increment XIX
 
-Live main rechecked at `6e164dc2dec7b159b0fce8ab8bf898f092ec5e62`
-(PR #31), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46905907070) passed.
-Upstream master unchanged. [XVIII](formula-synthesis.md) adds opt-in
-compact category formulas under signed binary premises: nested difference,
-complement in a declared frame, named residual update and bounded
-union/difference grammar over observed stars. Mask equality is not
-contextual equality; the actual repaired append is scored and replayed
-against independent integer completion. Matched fixed-pool controls
-recompute full Gram and independent typed basis; a bounded eight-order
-cycle rollout explores proof-level lookahead. Lean additions prove
-difference necessity/sufficiency, edges and repaired contextual identity,
-complement and residual implications. CI must verify the exact head;
-record actual counts, negative results and limitations before merge.
-Next investigate relation-driven formula libraries and partial
-observation masks with explicit known/unknown bits, not an assumed
-capability. No upstream or dependency changes.
+XVIII merged as [PR #32](https://github.com/kummahiih/python-lattice-filtration-equations/pull/32)
+at `34a05c73c6ce85da1422ebdeecd405965cfff290`.
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46907531636)
+passed for `79a1e805437801428c99c710d932c72afe8dccf1` on attempt 1:
+Python 3.10/3.12 each passed 144 unit tests, 739 doctests, all executable
+collections and dependency audits; Lean built all six modules. The
+[post-merge workflow](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46907816757)
+was started; recheck it and the live main head. XVII documentation
+post-merge CI 46905907070 passed on main at 6e164dc2dec7b159b0fce8ab8bf898f092ec5e62.
+Upstream master rechecked at 89b692af5b861c19be0add210ed5a9253811ea1e;
+no upstream or dependency changes.
+
+[Signed category formula synthesis](formula-synthesis.md) adds opt-in
+`compact=True` construction from observed stars and signed binary
+premises, including scaled nested difference, complement relative to a
+finite frame, named signed residual update and bounded union/difference
+grammar. Target masks come from arithmetic decoding, not hidden output
+edges. Only re-rooted known stars, explicit universe, empty star and
+named residual classes are leaves. Mask equality is not contextual
+equality; only addition and subtraction are used in this grammar.
+The actual repaired append is scored and independently replayed.
+Full Gram and typed independent-basis certificate remain distinct.
+Lean proves binary difference necessity/sufficiency, frozen edges and
+repaired contextual identity with explicit complete-edge premise,
+complement and signed residual implications. The mask search, cost
+heuristics and general Python correspondence are not formalized.
+
+Both Python jobs reproduced the signed-example final costs (old/new):
+54/40 nested difference, 33/33 complement, 51/34 residual update,
+66/40 nonunit intersection. Invalid nesting returned a certified
+contradiction. With identical fixed kernel pool and local width,
+competing-formula cost 62/48 (eight pattern tests in both, 32 new
+formula pairs); cycle cost 91/44 (90 pattern tests in both, 267 formula
+pairs); adders 177/177, four-input chain 343/343. Stalled and inconsistent
+controls remained unchanged. This improves expression synthesis, not
+deductive reachability or measured runtime. Bounded eight-order cycle
+rollout cost 91 vs fixed 91 and adaptive 103 without compact synthesis,
+and 44 vs fixed 44 and adaptive 45 with it. Both rollouts used 600
+binary pattern tests, compact additionally 2091 formula pairs. No
+improvement over the single fixed-order proof; preserve this negative
+result. All counts exclude specified extra construction/verification
+work; do not infer a runtime or memory benefit.
+
+**Next mathematical task (XIX):** explore genuinely partial
+observation of category incidences, not just whole unknown rows.
+Distinguish observed positive edges, observed absence and unobserved
+bits by an explicit finite mask, without changing upstream graph
+semantics. Start with the nonempty-kernel ambiguity control a=d+e:
+one independently observed bit can distinguish two otherwise
+indistinguishable full-Gram realizations. Derive and verify the
+columnwise restricted binary choices using known incidences and
+certified premises. Consider whether partial observations can propagate
+forced individual bits before whole rows are known and produce
+human-readable category formulas restricted to known column classes.
+Only infer a complete graph when justified; do not confuse unobserved
+edges with zero. Preserve unrelated residual edges, literal I/O
+dispatch, connector and exposed interfaces. Independently check all
+observations, full target Gram, integer provenance and typed map.
+Compare masked and unmasked controls, include ambiguous/infeasible
+and inconsistent full-Gram examples, and count both arithmetic and
+formula work. Add executable tests/docs and relevant Lean identities.
+The bounded formula grammar forgets interface variants; do not claim
+global minimality or use its masks for arbitrary multiplication.
+Investigate fuller interface-aware formula extraction only where a
+concrete counterexample justifies it.
+
+Maintain the continuous [research and worked examples](../README.md#research-and-worked-examples-for-human-reasoning)
+I–XVIII list; append XIX only for a mathematical increment.
+Preserve existing regression coverage, proof obligations and security
+pins. Work on a PR, merge only after exact-head CI, and verify
+default-branch CI.
 
 ## Prior verified mathematical checkpoint XVII and original task XVIII
 
