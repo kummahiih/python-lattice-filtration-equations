@@ -5,7 +5,28 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## Latest verified mathematical checkpoint XIX and next increment XX
+## XX proposed increment: off-diagonal overlap deduction
+
+Live main rechecked at `2fc8aa3a682ae4d8aa3e6b9aec64fdbaef51a19e`
+(PR #35), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46911721891)
+passed (151 unit tests, 780 doctests per Python version, Lean).
+Upstream master unchanged. [XX](overlap-deduction.md) adds
+conservative per-column product bounds, exact sum saturation,
+retained product facts separate from observation bits and
+product-filtered collective kernel probes. Matched off/bits/
+relational controls include kernel-free differences, maximal
+overlap, intermediate stall, contradiction, width limit and a
+strict collective prefix gain despite four full-Gram solutions.
+Independent oracle, actual category stars, replay, full Gram,
+typed pair and kernel inclusions remain separate. Lean adds
+two-column saturation, product implications, weighted carry
+and re-rooted intersection. Verify exact-head CI before merge;
+record measurements and limitations. No dependency or upstream
+changes. Next explore projecting local kernel/product constraints
+into overlap bounds and collective saturation across several
+pairs without turning category deduction into global brute force.
+
+## Prior verified mathematical checkpoint XIX and original task XX
 
 XIX merged as [PR #34](https://github.com/kummahiih/python-lattice-filtration-equations/pull/34)
 at `e78e04cd898f75de4938dc46b05d4deb7d19a965`.
