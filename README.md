@@ -70,7 +70,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–XXIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–XXIV) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -118,6 +118,8 @@ One continuous collection (I–XXIII) develops both directions of the same appro
     Run `python -m lattice_filtration_equations.categorical_examples`.
 23. [XXIII — Idempotents and categorical completion](doc/categorical-completion.md): Classify all balanced idempotents and their isomorphisms, characterize splitting, identify the nonpassing Karoubi category with edge-set cospans up to equivalence, and establish a categorical product criterion.
     Run `python -m lattice_filtration_equations.completion_categories_examples`.
+24. [XXIV — Passing arrows and adjunctions](doc/passing-categories.md): Describe all Karoubi hom-sets, characterize the nonpassing factorization ideal and exact partial reflection/coreflection domains, and exhibit tensor and edge-functor obstructions.
+    Run `python -m lattice_filtration_equations.passing_categories_examples`.
 
 ## Dependency security
 

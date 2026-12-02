@@ -469,3 +469,94 @@ theorem covering_product_unique (x y m : Prop) (cover : x ∨ y) :
     ((m ∨ x) ∧ (m ∨ y) ↔ m ∨ (x ∧ y)) := by grind
 
 end GraphAlgebra
+
+namespace GraphAlgebra
+
+/-- A typed category model of the full Karoubi envelope of balanced
+ordinary graphs, with laws proved from the original graph product. -/
+structure KObj (α : Type) where
+  graph : Graph α
+  balanced : Balanced graph
+  idem : graph.mul graph = graph
+
+structure KHom {α : Type} (a b : KObj α) where
+  graph : Graph α
+  balanced : Balanced graph
+  left_fixed : a.graph.mul graph = graph
+  right_fixed : graph.mul b.graph = graph
+
+theorem KHom.ext_graph {α : Type} {a b : KObj α}
+    {f g : KHom a b} (h : f.graph = g.graph) : f = g := by
+  cases f
+  cases g
+  simp_all
+
+def KHom.identity {α : Type} (a : KObj α) : KHom a a :=
+  ⟨a.graph,a.balanced,a.idem,a.idem⟩
+
+def KHom.then {α : Type} {a b c : KObj α}
+    (f : KHom a b) (g : KHom b c) : KHom a c where
+  graph := f.graph.mul g.graph
+  balanced := balanced_closed _ _ f.balanced g.balanced
+  left_fixed := by
+    rw [← balanced_mul_assoc a.graph f.graph g.graph f.balanced, f.left_fixed]
+  right_fixed := by
+    rw [balanced_mul_assoc f.graph g.graph c.graph g.balanced, g.right_fixed]
+
+theorem KHom.identity_then {α : Type} {a b : KObj α} (f : KHom a b) :
+    (identity a).then f = f := by
+  apply ext_graph
+  exact f.left_fixed
+
+theorem KHom.then_identity {α : Type} {a b : KObj α} (f : KHom a b) :
+    f.then (identity b) = f := by
+  apply ext_graph
+  exact f.right_fixed
+
+theorem KHom.then_assoc {α : Type} {a b c d : KObj α}
+    (f : KHom a b) (g : KHom b c) (h : KHom c d) :
+    (f.then g).then h = f.then (g.then h) := by
+  apply ext_graph
+  exact balanced_mul_assoc _ _ _ g.balanced
+
+/-- Passing flags compose by conjunction, hence nonpassing arrows
+form a two-sided composition ideal in the typed category. -/
+theorem KHom.then_passes {α : Type} {a b c : KObj α}
+    (f : KHom a b) (g : KHom b c) :
+    (f.then g).graph.sinks .identity ↔
+      f.graph.sinks .identity ∧ g.graph.sinks .identity := by
+  simp [then, Graph.mul]
+
+theorem KHom.nonpass_ideal_left {α : Type} {a b c : KObj α}
+    (f : KHom a b) (g : KHom b c) (hf : ¬ f.graph.sinks .identity) :
+    ¬ (f.then g).graph.sinks .identity := by
+  rw [then_passes]
+  grind
+
+theorem KHom.nonpass_ideal_right {α : Type} {a b c : KObj α}
+    (f : KHom a b) (g : KHom b c) (hg : ¬ g.graph.sinks .identity) :
+    ¬ (f.then g).graph.sinks .identity := by
+  rw [then_passes]
+  grind
+
+/-- Full left boundary of the middle object absorbs any new
+rectangle in composition, by the right fixed-point equation. -/
+theorem KHom.full_left_edge_union {α : Type} {a b c : KObj α}
+    (f : KHom a b) (g : KHom b c)
+    (h : ∀ p : Port α, p ≠ .identity → b.graph.sinks p) (u v : Port α) :
+    (f.then g).graph.edges u v ↔ f.graph.edges u v ∨ g.graph.edges u v := by
+  have fixed := congrArg (fun z : Graph α => z.edges u v) f.right_fixed
+  simp only [Graph.mul] at fixed
+  simp only [then, Graph.mul]
+  grind
+
+theorem KHom.full_right_edge_union {α : Type} {a b c : KObj α}
+    (f : KHom a b) (g : KHom b c)
+    (h : ∀ p : Port α, p ≠ .identity → b.graph.sources p) (u v : Port α) :
+    (f.then g).graph.edges u v ↔ f.graph.edges u v ∨ g.graph.edges u v := by
+  have fixed := congrArg (fun z : Graph α => z.edges u v) g.left_fixed
+  simp only [Graph.mul] at fixed
+  simp only [then, Graph.mul]
+  grind
+
+end GraphAlgebra
