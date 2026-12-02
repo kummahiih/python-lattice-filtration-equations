@@ -5,7 +5,84 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XXVI proposed mathematical increment — categorical residuation
+## XXVII proposed mathematical increment — simultaneous category equations
+
+XXVI merged as [PR #46](https://github.com/kummahiih/python-lattice-filtration-equations/pull/46)
+at cc7b8f9ef1a84034c2f7091fa5be827368f1e153.
+All Python and Lean jobs passed on exact head
+c303f1a16acbd65465395fd0caf49b049f7c03bb
+in [46935493488](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46935493488)
+and [46936859196](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46936859196).
+Both latter Python logs confirm 191 unit tests, 960 doctests, all
+examples and audits, including actual singleton residual counts
+(71598,319804,48212,23386,39284,32314,10198).
+Post-merge verification: not yet confirmed complete; recheck exact main commit.
+Upstream master unchanged at 89b692af5b861c19be0add210ed5a9253811ea1e.
+
+[XXVII](simultaneous-equations.md) handles finite fixed-target upper
+product inequalities over typed unknown intervals in the free-zero
+quantaloid. Unary fixed-factor constraints reduce to intersection
+of explicit residual caps, retaining their missing/blocked-bit
+certificates. Feasibility of a system is equivalent to feasibility
+of its lower tuple by monotonicity. For distinct unknowns in a
+coupled product, each greatest attainable coordinate is the
+intersection of its unary cap and the residuals with other unknowns
+held at their lower bounds. A greatest simultaneous solution exists
+iff the tuple of these individually attainable projections fits.
+One increasing sweep from ANY feasible seed yields a maximal
+solution: later increases cannot enlarge an earlier residual cap,
+and the earlier choice remains feasible. This is not a greatest
+solution algorithm or enumeration of all maxima.
+
+The empty frame already has two incomparable ordinary maximal
+pairs for x*y <= C(), with at least one passing flag absent.
+A triangle has three maximal solutions. The actual two-label
+rectangle example has nine feasible ordinary pairs, four maxima,
+and no exact factorization of the diagonal target: two off-diagonal
+conflicts prevent simultaneously covering both required edges.
+Compile coupled products by the principal generator products of
+the two lifted hom ideals. A new PRESENT generator distinguishes
+ordinary least from formal zero. Record each forbidden pair with
+its missing output bits; exact solutions must also cover every
+target bit by a supporting generator pair. The compiler does not
+enumerate all maxima or solve general simultaneous equalities.
+
+Independent model predicts 9338 singleton typed bound queries,
+159902 candidate pairs, 103329 feasible pairs, 3087 greatest
+queries, 6251 multiple-maxima queries, 8082 queries with an exact
+factorization, 6251 differing opposite sweeps, 17080 maximal pairs;
+with ordinary lower bounds, 3240 infeasible queries, 4981 greatest
+queries and 7280 maximal pairs. Actual-table regressions check
+these counts; separate actual expression tests exercise shared
+unary constraints, triangle, rectangle and generator coverage.
+Lean adds lifted order/monotonicity, typed two-variable projection
+and coordinate maximality criteria, and a four-product conflict law.
+No full solver correspondence, geometry or efficiency claim.
+New exact-head CI must pass before merge; verify default-branch CI.
+
+**Next mathematical task (XXVIII), after XXVII is verified:** solve
+repeated-variable products and study exact coupled systems with
+fixed targets using the lifted dependency-generator representation.
+For x*x <= h, derive diagonal and off-diagonal generator conflicts;
+test whether arbitrary maximal solutions can be recovered by
+dependency-closed conflict search and whether the least positive
+observations decide feasibility. For x*x=h and shared exact
+constraints x_i*x_j=h, derive required supporting pairs and
+show how choosing a pair propagates prerequisites, forbids conflicts,
+or produces a contradiction. Seek explicit small equations with
+incomparable minimal exact solutions and distinguish greatest,
+maximal, minimal and least-expression-cost solutions. Compare
+against exhaustive actual small hom controls under stated budgets.
+If a useful finite reduction to Boolean implication/conflict/cover
+formulas exists, prove equivalence in both directions and retain
+human-readable witnesses; no general polynomial complexity or
+speedup claim. Consider typed Lean proofs for repeated-variable
+distributive products and exact-cover conditions. Preserve original
+algebra, formal zero distinction, existing proofs/tests/security
+pins and continuous I–XXVII list. Append XXVIII only for new
+mathematical insight.
+
+## Prior XXVI mathematical increment (verified above)
 
 Live main at session start: 22687e5586443a70403bb336018777553f497e7c
 (PR #45). Upstream master unchanged at 89b692af5b861c19be0add210ed5a9253811ea1e.
