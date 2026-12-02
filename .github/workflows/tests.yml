@@ -76,6 +76,7 @@ jobs:
       - run: python -m lattice_filtration_equations.residuation_examples
       - run: python -m lattice_filtration_equations.simultaneous_equations_examples
       - run: python -m lattice_filtration_equations.exact_equations_examples
+      - run: python -m lattice_filtration_equations.square_closure_examples
   lean:
     runs-on: ubuntu-latest
     steps:
