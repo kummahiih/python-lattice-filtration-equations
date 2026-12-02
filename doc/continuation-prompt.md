@@ -5,38 +5,70 @@ session. Re-read the current repository and CI before changing anything;
 the commit IDs and counts below describe the checkpoint, not a promise
 about future repository state.
 
-## XVII proposed increment: adaptive premise selection
+## Latest verified mathematical checkpoint XVII and next increment XVIII
 
-Live main was rechecked at `f510d2483ca16ba7bec28b9444eac76688c9b20e`
-(PR #29), [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46902878172) successful. Upstream master unchanged.
-The proposed [XVII](adaptive-deduction.md) retains the fixed certified pool,
-replays every step, scores locally unique actual category expressions by
-incremental tree cost per inferred row, and checks full Gram and an
-independent typed basis. Includes matched controls and a four-input carry
-chain, executable documentation, regressions and a signed binary-weight
-Lean lemma. Local cloning and Lean were unavailable; exact-head CI and
-actual output counts must be checked before merging. Do not infer a runtime
-improvement from pattern or expression counts. Next inspect CI results,
-compare actual proof choices and global costs, and investigate bounded
-lookahead or explicit partial observation masks if supported by a concrete
-category-equation obstruction. No upstream or dependency changes.
+XVII was merged as [PR #30](https://github.com/kummahiih/python-lattice-filtration-equations/pull/30)
+at `fade7bdcdcdf31cb159d34defddc1ec24150fc27`.
+[Exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46905039695)
+passed for `37962d5a220feb93214cd0d9337a86a5e78ec73c` on attempt 2:
+Python 3.10/3.12 each passed 138 unit tests, 720 doctests, all executable
+collections and the dependency audit; Lean built all six modules. The
+first head failed the new Lean lemma due to simplifier recursion; the
+revised head's PR workflow hit HTTP 403 at Lean bootstrap, then passed
+without further source changes. The independent
+[exact-head push workflow](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46905024664)
+also passed all three jobs. [Post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46905411810)
+was started; recheck it and the live main head. Upstream master was
+rechecked at `89b692af5b861c19be0add210ed5a9253811ea1e`; retain the
+immutable dependency pin. No upstream or dependency changes.
 
-### XVII initial observations and revision
+[Adaptive premise selection](adaptive-deduction.md) retains the fixed
+certified kernel pool and ranks locally unique category deductions by
+incremental actual tree cost (including boundary repair) per inferred
+row. Replay, integer provenance, full Gram and independent typed basis
+checks remain separate. The signed two-bit injectivity lemma is proved
+in Lean. A mathematical argument (not yet formalized in Lean) shows
+consistent fixed-pool local closure is order-independent under full
+rescanning and fixed width without elimination or a global probe budget.
+Adaptive ordering can improve the proof, not enlarge that closure.
 
-PR #30 first head ce6ac73c95544ff5faed0667c6bcf3b990479cac
-[CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46904461358)
-passed the Python 3.12 executable batch; Lean failed due to simp
-recursion. The revised tactic uses simplification only on the arithmetic
-equation before omega. The first four examples showed no improvement
-over the fixed pool and much more pattern work. The cycle had fewer
-steps (2 vs 3) but worse final tree cost (103 vs 91).
-A mathematical closure argument proves order independence for a
-consistent fixed pool under exhaustive local rescanning. The revision
-adds a positive control (union versus generic difference signature)
-and a nonempty-kernel ambiguity control. Recheck all exact-head jobs,
-record the new observations and do not merge on a Python-only success.
-The suggested next direction is a specialized category difference
-rule and proof-level cost/limited lookahead, not geometric optimization.
+The four original controls gave no final-expression improvement over
+the fixed pool. Pattern counts (fixed/adaptive/simultaneous):
+112/1392/256 for the adder, 112/1264/256 for its permutation,
+90/480/24 for the cycle, 192/3136/1024 for the four-input chain.
+Final costs fixed/adaptive: 177/177, 177/177, 91/103, 343/343.
+The cycle uses two steps instead of three but a worse final expression.
+The competing-formula control has equally short a-b=d and c+e=d
+premises; the adaptive solver chooses a disjoint union rather than
+a generic signature cell (star cost 7 vs 25, final cost 48 vs 62,
+pattern tests 56 vs 8). Raw basis also reaches cost 48. A nonempty
+kernel with a=d+e leaves two genuinely distinct full-Gram realizations.
+No runtime or memory gain established. Record these negative results
+and retain the fixed pool and simultaneous controls.
+
+**Next mathematical task (XVIII):** improve actual category-equation
+formula synthesis rather than indiscriminately probe more premises.
+Start from the competing-formula control, in which the generic
+signature construction for a=b+d should be replaceable by the
+re-rooted category expression X-Y under the verified binary premise.
+Derive necessity and sufficiency, retain the original graph and
+boundary semantics, check all inferred edges independently, and
+prove the Boolean and repaired graph lemma in Lean where feasible.
+Compare against generic signature and disjoint union, and investigate
+other compact formulas exposed by certified signed relations, including
+nonunit weights, complements or named residuals where justified.
+Do not treat arbitrary integer addition as category addition.
+Explore whether bounded proof-level lookahead avoids the cycle's
+greedy cost regression; use measured pattern counts and actual
+expression costs under explicit matched budgets. Partial observation
+masks remain open, not an assumed capability. If no further benefit
+is found, record the counterexamples. Keep category equations as the
+primary subject and lattice geometry as a source of premises.
+
+Maintain the continuous [research and worked examples](../README.md#research-and-worked-examples-for-human-reasoning)
+I–XVII list; append XVIII only for a mathematical increment.
+Preserve executable docs, tests, proof obligations and security pins.
+Use a PR, merge only after exact-head CI, and verify default-branch CI.
 
 ## Prior verified checkpoint and original task XVII
 
