@@ -115,7 +115,7 @@ cover edges versus explicit transitive inclusions.
 
 ## 4. A non-coordinate short direction
 
-Take $G=\begin{pmatrix}5&6\\6&8\end{pmatrix}$, a rank-two Euclidean lattice in its given integer
+Take $`G=\begin{pmatrix}5&6\cr 6&8\end{pmatrix}`$, a rank-two Euclidean lattice in its given integer
 basis. Neither supplied basis vector is shortest. Gauss reduction finds
 $u=(1,-1)$. The canonical rank-one stage is $\mathbb Z u$.
 
@@ -130,7 +130,7 @@ $u=(1,-1)$. The canonical rank-one stage is $\mathbb Z u$.
 The quotient is an orthogonal projection with squared covolume 4, not
 a quotient of the basis matrix by entrywise subtraction.
 
-Contrast $G=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, whose canonical filtration has no
+Contrast $`G=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$, whose canonical filtration has no
 intermediate stage:
 
     >>> [s.rank for s in canonical_filtration([[2,1],[1,2]])]
@@ -142,7 +142,7 @@ replace shortest-vector discovery.
 
 ## 5. A rank-four lattice with hidden orthogonal blocks
 
-Now consider two sheared blocks with Gram matrices $\begin{pmatrix}5&6\\6&8\end{pmatrix}$
+Now consider two sheared blocks with Gram matrices $`\begin{pmatrix}5&6\cr 6&8\end{pmatrix}`$
 and four times that matrix. In each block, columns (1,-1),(2,-1)
 give a unimodular change of basis. In the new basis the combined
 Gram is diagonal with squared lengths 1,4,4,16.
@@ -181,7 +181,7 @@ The diagram and geometric data must travel together.
 In an orthogonal rank-eight ambient lattice, take a and b to be the
 first and second coordinate lines. Six common superspaces are spanned
 by axes 1,2,k for k=3,...,8. There is also one private superspace per
-line: $u=\operatorname{span}(1,3)$, $v=\operatorname{span}(2,4)$. Every listed edge is an actual strict
+line: $u=\mathrm{span}(1,3)$, $v=\mathrm{span}(2,4)$. Every listed edge is an actual strict
 inclusion, though not necessarily a cover or a canonical-filtration edge.
 
     C(a)*C(3,4,5,6,7,8,u) + C(b)*C(3,4,5,6,7,8,v)

@@ -9,7 +9,7 @@ decides which are canonical, and rewriting reorganizes the resulting diagram.
 
 ## 18. Verify a higher-rank flag from small quotient pieces
 
-Let $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, the Gram of a rank-two hexagonal lattice. It is
+Let $`H=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$, the Gram of a rank-two hexagonal lattice. It is
 semistable: its squared minimum is 2 and its squared covolume is 3.
 Every positive scalar multiple is also semistable. For a block scalar
 matrix K, use the Gram $K\otimes H$ (replace each scalar k by kH).
@@ -22,8 +22,8 @@ and rank-two quotients we already have exact semistability checks.
 
 A flag with semistable successive quotients and strictly increasing
 slopes is the canonical filtration by its defining characterization.
-For squared covolumes $d_1,d_2$ and ranks $r_1,r_2$ the slope comparison is
-$d_1^{r_2}<d_2^{r_1}$. No logarithms or floating-point approximations are needed.
+For squared covolumes $`d_1,d_2`$ and ranks $`r_1,r_2`$ the slope comparison is
+$`d_1^{r_2}<d_2^{r_1}`$. No logarithms or floating-point approximations are needed.
 
     >>> from lattice_filtration_equations.coupled_examples import certify_flag, units
     >>> f = certify_flag(((1,0,0),(0,4,0),(0,0,25)),units(3),(0,2,3))
@@ -50,7 +50,7 @@ two volumes, each bounded below by the common slope times its rank
 Now introduce a coupling 3H, leaving both component metrics unchanged:
 
 $$
-G=\begin{pmatrix}8&4&6&3\\4&8&3&6\\6&3&8&4\\3&6&4&8\end{pmatrix}
+G=\begin{pmatrix}8&4&6&3\cr 4&8&3&6\cr 6&3&8&4\cr 3&6&4&8\end{pmatrix}
 $$
 
     >>> from lattice_filtration_equations.coupled_examples import coupled_rank_four, uncoupled_rank_four
@@ -140,7 +140,7 @@ what was removed and why the final boundaries are unchanged.
 
 ## 21. Three mutually coupled semistable blocks
 
-Let $K=\begin{pmatrix}2&1&1\\1&5&2\\1&2&10\end{pmatrix}$ and $G=K\otimes H$, of rank six.
+Let $`K=\begin{pmatrix}2&1&1\cr 1&5&2\cr 1&2&10\end{pmatrix}`$ and $G=K\otimes H$, of rank six.
 All three blocks interact. The coordinate prefix flag has rank
 increments 2,2,2. Its diagonal blocks have scales 2,5,10, but its
 projected quotient scales are 2,9/2,9, obtained by elimination.

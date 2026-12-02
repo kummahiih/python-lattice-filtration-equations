@@ -7,8 +7,8 @@ Euclidean lattice, not the auxiliary row-neighborhood lattice.
 
 ## 13. A direct sum of groups is not an orthogonal decomposition
 
-Take L with Gram $\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and the coordinate lines $U=\mathbb Z e_1$,
-$V=\mathbb Z e_2$. The group L is U direct-sum V, but the two directions have
+Take L with Gram $`\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$ and the coordinate lines $`U=\mathbb Z e_1`$,
+$`V=\mathbb Z e_2`$. The group L is U direct-sum V, but the two directions have
 nonzero inner product. The quotient L/U uses the orthogonal projection
 of e2, not e2 itself.
 
@@ -28,9 +28,9 @@ norm is 2 and the squared covolume is 3). The canonical diagram is
 just C(Z)*C(L). A group decomposition does not certify geometric
 semistability of the whole filtration.
 
-For an unstable example use $G=\begin{pmatrix}5&7\\7&12\end{pmatrix}$. The short line is
-$u=e_1-e_2$ and $v=2e_1-e_2$ is a complementary generator. Their basis
-change is unimodular; their Gram is $\begin{pmatrix}3&1\\1&4\end{pmatrix}$.
+For an unstable example use $`G=\begin{pmatrix}5&7\cr 7&12\end{pmatrix}`$. The short line is
+$`u=e_1-e_2`$ and $`v=2e_1-e_2`$ is a complementary generator. Their basis
+change is unimodular; their Gram is $`\begin{pmatrix}3&1\cr 1&4\end{pmatrix}`$.
 
     >>> basis,g,t=adapted_oblique_split()
     >>> basis
@@ -89,7 +89,7 @@ The quotient ranks reverse, and squared covolumes reciprocate.
 The program independently computes the dual flag, rather than merely
 reversing the primal output. To use the integer Gram solver, it clears
 rational denominators, computes the flag and divides each squared
-covolume by $\operatorname{scale}^{\operatorname{rank}}$. Uniform Gram scaling shifts every slope by
+covolume by $\mathrm{scale}^{\mathrm{rank}}$. Uniform Gram scaling shifts every slope by
 the same constant. The returned full bases are checked to be
 unimodular; complementary ranks and the integral pairing establish
 the annihilator relationship.

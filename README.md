@@ -13,7 +13,7 @@ python -m lattice_filtration_equations --gram '[[5,6],[6,8]]'
 python -m unittest discover -s tests -v
 ```
 
-The first command-line example uses the Gram matrix $\operatorname{diag}(1,4,16)$, i.e. an orthogonal basis with lengths 1, 2 and 4. The predicted filtration is
+The first command-line example uses the Gram matrix $\mathrm{diag}(1,4,16)$, i.e. an orthogonal basis with lengths 1, 2 and 4. The predicted filtration is
 
 ```text
 L0 = 0
@@ -22,7 +22,7 @@ L2 = Z e1 + Z e2
 L3 = Z e1 + Z e2 + Z e3
 ```
 
-Here the $e_i$ are coefficient vectors in the supplied basis, rather than ambient Euclidean unit vectors. The successive quotient covolumes are 1, 2 and 4. Squared cumulative covolumes are 1, 1, 4 and 64.
+Here the $`e_i`$ are coefficient vectors in the supplied basis, rather than ambient Euclidean unit vectors. The successive quotient covolumes are 1, 2 and 4. Squared cumulative covolumes are 1, 1, 4 and 64.
 
 ## Equations
 
@@ -51,7 +51,7 @@ The transitive term is constructed in expanded pairwise form in the code. The gr
 
 ## Mathematics and exactness
 
-For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\operatorname{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
+For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\mathrm{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
 
 The prototype implements two exact cases:
 

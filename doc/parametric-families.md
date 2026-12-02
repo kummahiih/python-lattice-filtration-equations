@@ -3,7 +3,7 @@
 We now derive a sufficient (and for the specified strict flag necessary)
 parameter region, before substituting numerical values. The slope
 convention is unchanged. The coefficient Gram is $K\otimes H$, with
-$H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. For integers m,n not both zero,
+$`H=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$. For integers m,n not both zero,
 $m^2+mn+n^2$ is a positive integer (complete the square), hence the
 shortest squared norm of H is 2. Its determinant is 3; $2^2\ge3$.
 Consequently every positive multiple dH is semistable by the
@@ -29,7 +29,7 @@ The pullback expansion is $aH+aH-2tH=2(a-t)H$.
 In the adapted component basis the scalar matrix is
 
 $$
-\begin{pmatrix}2(a-t)&-s(a-t)\\-s(a-t)&a\end{pmatrix}
+\begin{pmatrix}2(a-t)&-s(a-t)\cr -s(a-t)&a\end{pmatrix}
 $$
 
 and its scalar Schur complement is
@@ -42,7 +42,7 @@ For any scalar block matrix tensored with H, the Schur complement
 is the scalar Schur complement tensored with H, since
 $(dH)^{-1}=d^{-1}H^{-1}$. Both pivots are positive on the domain,
 which also proves positivity of the original Gram by congruence.
-Saturation follows from the unimodular basis tensored with $I_2$.
+Saturation follows from the unimodular basis tensored with $`I_2`$.
 
 The strict inequality $2(a-t)<(a+t)/2$ is equivalent to $3a<5t$.
 Thus the mixed rank-two stage is canonical exactly when $t>3a/5$
@@ -76,10 +76,10 @@ for any nonzero sublattice M, let $N=M\cap W$ and P be its
 image under orthogonal projection to $L/W$. The kernel N and image P
 are lattices, and ranks add. Orthogonal projection is contractive;
 using a basis of N and lifts of a basis of P, the volume formula
-gives $\operatorname{covol}(M)\ge\operatorname{covol}(N)\operatorname{covol}(P)$. The rank-zero factor is 1.
-Semistability bounds the two factors below by $\exp(\mu\operatorname{rank}N)$
-and $\exp(\mu\operatorname{rank}P)$. Thus $\operatorname{slope}(M)\ge\mu$. The volume formula for
-the full saturated extension gives $\operatorname{slope}(L)=\mu$. The same argument
+gives $\mathrm{covol}(M)\ge\mathrm{covol}(N)\mathrm{covol}(P)$. The rank-zero factor is 1.
+Semistability bounds the two factors below by $\exp(\mu\mathrm{rank}\quad N)$
+and $\exp(\mu\mathrm{rank}\quad P)$. Thus $\mathrm{slope}(M)\ge\mu$. The volume formula for
+the full saturated extension gives $\mathrm{slope}(L)=\mu$. The same argument
 applies inside any quotient, so consecutive tied blocks merge.
 
     >>> wall=family.specialize(5,3)
@@ -106,11 +106,11 @@ it rejects rather than extrapolating through a singular metric.
 
 ## 44. A collective rank-six family
 
-Use the unimodular component basis $B=(e_1+e_2+e_3,e_2,e_3)$.
+Use the unimodular component basis $`B=(e_1+e_2+e_3,e_2,e_3)`$.
 In that basis prescribe $A=TDT^T$, where
 
 $$
-T=\begin{pmatrix}1&0&0\\x&1&0\\y&z&1\end{pmatrix},\qquad D=\operatorname{diag}(p,q,r)
+T=\begin{pmatrix}1&0&0\cr x&1&0\cr y&z&1\end{pmatrix},\qquad D=\mathrm{diag}(p,q,r)
 $$
 
 and $p,q,r>0$ with x,y,z arbitrary real scalars (rational in
@@ -127,7 +127,7 @@ $$
 Subtracting the first projection leaves
 
 $$
-\begin{pmatrix}q&qz\\qz&qz^2+r\end{pmatrix},
+\begin{pmatrix}q&qz\cr qz&qz^2+r\end{pmatrix},
 $$
 
 and subtracting the second leaves r. These are exact symbolic
