@@ -91,7 +91,9 @@ The low-rank certifier rejects a strict flag at equality; it is
 the extension argument, not a failed search, that establishes
 semistability. Below the threshold the proposed mixed flag fails.
 This module intentionally makes no claim about the full canonical
-filtration there (even at zero coupling). At invalid parameters
+filtration there (even at zero coupling). The separate
+[complete symmetry classification](equal-family-classification.md)
+proves semistability throughout that region without changing this API. At invalid parameters
 it rejects rather than extrapolating through a singular metric.
 
     >>> family.specialize(1,1)
