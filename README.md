@@ -70,7 +70,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–XXXII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–XXXIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -142,6 +142,8 @@ One continuous collection (I–XXXII) develops both directions of the same appro
     Run `python -m lattice_filtration_equations.slope_source_audit`.
 32. [XXXII — Additivity, finite index, and images](doc/degree-laws-translation.md): Translate the common metric dependencies of slope vanishing and the parallelogram rule, with an exact quotient-factorization example and a norm-versus-volume control.
     Run `python -m lattice_filtration_equations.degree_laws`.
+33. [XXXIII — Dual lattices and slope reversal](doc/slope-duality-translation.md): Reverse the typed quotient triangle and verify the two annihilator isometries with a nonorthogonal Gram. Connect the result to the dual canonical filtration.
+    Run `python -m lattice_filtration_equations.slope_duality`.
 
 ## Dependency security
 

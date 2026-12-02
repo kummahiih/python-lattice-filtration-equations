@@ -92,7 +92,9 @@ a nonsaturated image, and a negative control. Keep the remaining
 clauses and all other paper sections indexed; distinguish source proof,
 alternatives, runnable slices and conditional local Lean results.
 
-## XXXII checkpoint and next increment (XXXIII)
+## XXXII checkpoint (historical for the next step)
+
+- Merged [PR #54](https://github.com/kummahiih/python-lattice-filtration-equations/pull/54) at d7a42c4e51568353b703674f376472c2816cbced after [exact-head push CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46978567700) and [PR CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46978588643) passed.
 
 - Chapter XXXI merged in [PR #53](https://github.com/kummahiih/python-lattice-filtration-equations/pull/53) at 86278f41ff3c50cc447111313173a69b941efc20 with [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46974457668) successful.
 - [XXXII](degree-laws-translation.md) translates Lemma 10.5 Additivity,
@@ -101,7 +103,7 @@ alternatives, runnable slices and conditional local Lean results.
   determinant test can pass even for a map that expands one direction.
   Local Lean proves conditional integer ledgers. Recheck live main and
   the exact XXXII head and workflow records for verification.
-- Next: Lemma 10.5 Duality, including the annihilator's quotient/subobject
+- The next task from this checkpoint was Lemma 10.5 Duality, including the annihilator's quotient/subobject
   isometries, the reversal and negation of the extrema, and the precise
   connection to Corollary 10.8(c). Read the PDF and original Lean proofs.
   Use a nonorthogonal rational Gram, show the quotient dual metric and
@@ -109,6 +111,22 @@ alternatives, runnable slices and conditional local Lean results.
   false identification of algebraic transpose with the metric adjoint.
   Then prioritize the remaining non-algorithmic degree and polygon
   dependencies from the source index.
+
+## XXXIII checkpoint and next increment (XXXIV)
+
+- [XXXIII](slope-duality-translation.md) translates Lemma 10.5
+  Duality and its use in 10.8(c). The frozen triangle reverses,
+  but exact typed maps and metric quotient identities are separate.
+  In the worked skew example, using a principal block instead of the
+  dual quotient Schur complement gives the wrong norm, and algebraic
+  transpose is not the primal metric adjoint.
+- Next: translate Tensor products and Scaling in Lemma 10.5.
+  Read the source and upstream determinant proofs. Give exact
+  Kronecker, exterior-power and place-scaling checks, distinguishing
+  abstract map equalities from real metric/degree formulas. Keep
+  Finiteness separate and follow its actual cited/upstream proof.
+- Recheck exact XXXIII head and workflow records, and keep the original
+  algebra dependency pin unchanged.
 
 ## Method for each proof
 
