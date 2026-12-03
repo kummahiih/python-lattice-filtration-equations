@@ -128,7 +128,7 @@ alternatives, runnable slices and conditional local Lean results.
 - Recheck exact XXXIII head and workflow records, and keep the original
   algebra dependency pin unchanged.
 
-## XXXIV checkpoint and next increment (XXXV)
+## XXXIV checkpoint (historical for the next step)
 
 - [XXXIII](slope-duality-translation.md) merged in [PR #55](https://github.com/kummahiih/python-lattice-filtration-equations/pull/55) at cd8e34829248a00c450bcaa47140a257cfb92840; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46979508047) passed.
 - [XXXIV](degree-products-translation.md) translates Tensor products
@@ -136,7 +136,7 @@ alternatives, runnable slices and conditional local Lean results.
   shared exterior multiplicity; Gram determinant and place weights
   are checked independently. Local Lean is conditional integer
   arithmetic. Recheck exact XXXIV workflow records.
-- Next: Lemma 10.5 Finiteness. Read the upstream proof
+- The next task from this checkpoint was Lemma 10.5 Finiteness. Read the upstream proof
   finite_le_deg and the Euclidean exterior/discreteness dependency.
   Translate the reduction, including why the Euclidean realization
   is injective on saturated submodules, the normalization factor in
@@ -146,6 +146,24 @@ alternatives, runnable slices and conditional local Lean results.
   or wrong-height control. Once done, prioritize Lemma 10.11 and
   the neighboring non-algorithmic polygon criteria, or revisit
   faithful Theorem 10.7 details as the source index indicates.
+
+## XXXV checkpoint and next increment (XXXVI)
+
+- [XXXIV](degree-products-translation.md) merged in [PR #56](https://github.com/kummahiih/python-lattice-filtration-equations/pull/56) at 61ac528f89dfe51b21e7a64ca7aedcebb561e328; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46990606952) passed.
+- [XXXV](slope-finiteness-translation.md) closes the Finiteness
+  translation for Lemma 10.5. Grayson's cited proof uses exterior
+  powers and finite fibers, whereas upstream Lean bounds a common
+  reduced-basis ball. Preserve that distinction. The exact rank-four
+  example separates 36 short sign-normalized exterior vectors from
+  30 planes and checks primitive, decomposable and skew-coordinate
+  controls. Local Lean is only a bounded-code slice.
+- Next: Lemma 10.11. Verify Definition 10.9 and the needed polygon
+  characterization from Corollary 10.8, then translate the strict
+  local concavity/degree certificate in full. Supply a worked exact
+  rank-profile example, a control illustrating why the strict
+  inequality and the concave majorant conditions cannot be dropped,
+  and a comparison with upstream Lean's criterion. Recheck exact
+  XXXV workflow records and keep the algebra dependency unchanged.
 
 ## Method for each proof
 
