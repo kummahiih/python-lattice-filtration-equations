@@ -2,8 +2,50 @@
 
 Checkpoint: 2026-12-02. This is the active research plan for
 python-lattice-filtration-equations. The user has explicitly redirected
-**all remaining research in this repository to the translation of
-Anthropic's paper**. This supersedes every earlier proposed next task.
+**remaining research toward the filtration-related mathematical
+proofs of Anthropic's paper and their MDL evaluation**. The scope change
+below supersedes all earlier whole-paper completion instructions.
+
+## Active scope redirection — 2026-12-03
+
+Follow [user-directed issue #89](https://github.com/kummahiih/python-lattice-filtration-equations/issues/89).
+MDL is the objective; translating the entire 283-page paper is no longer
+a prerequisite. Preserve prior work and the full source inventory.
+
+Define three nested subject-based corpora, before scoring:
+
+- A: Section 10, canonical filtration, including required definitions
+  and dependencies. Written coverage exists; audit proof completeness
+  and equivalence before the preliminary MDL experiment.
+- B: A plus the filtration-related structural mathematics of Section 11
+  and necessary dependencies in Sections 9, 15 and the appendices.
+- C: B plus structural tensor-product and Weyl filtrations, weighted
+  flags, maximal slopes and their supporting proofs, emphasizing
+  Sections 20, 21 and 25. Include needed Section 15 and intervening
+  dependencies. Check actual statements, not just theorem-index labels.
+
+At the next checkpoint, create a precise numbered-item manifest of A,
+B and C with dependency links, inclusion rationale, status and explicit
+exclusions. Freeze the subject-based selection before measuring
+compression; do not make B/C membership depend on A's score. Treat
+excluded necessary dependencies as declared common background or
+unresolved obligations. Count any new prerequisites required by one
+presentation. Do not label deferred material as translated.
+
+Finish the current coherent Section 15 proof block, then prioritize
+the structural dependencies of Sections 20 and 25, Section 21 and B
+as required. Do not mechanically translate intervening sections.
+Use only mathematical exposition and fixed illustrative examples;
+no operational cryptographic algorithms, quantum circuit construction
+or attack implementations. Continue the existing test, Lean and
+exact-head CI discipline.
+
+Once A is audited, conduct the four-presentation comparison specified
+below. Continue toward B and C regardless of A's outcome. Apply equal
+simplification effort and fixed code-length accounting; report absolute
+and marginal savings separately for A, B and C. Reject the compression
+hypothesis when the declared criterion fails; do not extrapolate a
+selected-corpus result to the whole paper.
 
 ## Translation quality review — 2026-12-03
 
@@ -26,7 +68,7 @@ They refine the existing mission rather than redirect it.
   comparisons. Keep a short accessible synthesis for the eventual
   preprint. Do not trade correctness or source coverage for novelty.
 
-Continue the current proof block, then the remaining paper. Do not
+Continue the current proof block, then the selected filtration corpus. Do not
 discard active work. Coordinate with open PRs and read live main before
 editing; preserve exact-head CI and merge discipline.
 
@@ -40,7 +82,7 @@ not an attempt to prove the notation superior by construction.
 
 ### Research sequence
 
-1. Complete the faithful whole-paper translation and source proof index,
+1. Complete the faithful selected-corpus translation and source proof index,
    including difficult cases and negative results. Do not select only
    proofs favorable to category equations.
 2. Clean and simplify the complete translations. Consolidate common
@@ -98,7 +140,7 @@ to support the compression hypothesis in the declared experiment.
 If this fails, reject that hypothesis for this corpus/protocol. Report
 the hybrid separately; if only it wins, conclude selective usefulness.
 If coverage or equivalence is incomplete, report the comparison as
-inconclusive rather than claiming success or failure for the whole paper.
+inconclusive rather than claiming success or failure for the selected corpus.
 Report uncertainty and sensitivity without changing the metric after
 seeing the result. A negative outcome is scientifically valuable.
 Compression does not settle distinct claims about discoverability,
@@ -116,9 +158,9 @@ without user approval.
 Develop a continuous, source-grounded translation of the mathematical
 proofs in *Galactic quasi-polynomial quantum algorithms for integral
 and module lattices* into the original category-equation notation.
-The long-term target is the whole paper's proof structure, not merely
-Theorem 10.1 or a few favorable examples. Work incrementally, theorem
-by theorem and dependency by dependency. Concentrate on mathematical
+The target is the subject-defined filtration proof corpora A, B and C,
+not unrelated parts of the paper or a few favorable examples. Work
+incrementally, theorem by theorem and dependency by dependency. Concentrate on mathematical
 understanding and proof explanation, not implementation of a
 cryptographic attack or the paper's quantum algorithm.
 
