@@ -544,6 +544,20 @@ alternatives, runnable slices and conditional local Lean results.
   not guarantee the projection membership condition. Keep any
   neighboring operational constructions separate.
 
+## LIV checkpoint and next increment (LV)
+
+- [LIII](gaussian-definition-concordance.md) merged in [PR #78](https://github.com/kummahiih/python-lattice-filtration-equations/pull/78); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47131395096) passed.
+- [LIV](isometry-congruence-translation.md) translates Proposition
+  2.1 and clarifies Definition 2.2. The strict norm argument
+  needs more than modulus two; identical coordinate support can
+  pass or fail dual integrality depending on the Gram matrix.
+- Next: translate the structural algebra of Proposition 2.3
+  (pp. 22–23), connecting the involution proof, commuting
+  projections, and the Boolean algebra to unimodular orthogonal
+  summands. In particular, distinguish its greatest projection
+  from the ambient identity. Do not develop or implement
+  operational uses of this structure.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your
