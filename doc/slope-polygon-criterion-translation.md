@@ -5,7 +5,7 @@ the two unit coordinate vectors is canonical. A rank-two plane formed
 by taking one coordinate from each pair is not. This is not a rank
 test: the two planes have squared covolumes $1$ and $4$, while the
 neighboring ranks have minima $1$ and $4$. Only the first plane
-passes the strict comparison $v(W)^2<1cdot4$. This chapter explains
+passes the strict comparison $v(W)^2<1\cdot4$. This chapter explains
 why the comparison certifies the actual sublattice, not just its rank.
 
 ```py
@@ -35,9 +35,7 @@ Write $d_M(j)$ for the maximum degree at rank $j$. If a concave
 degree bound $u$ dominates $d_M$ at every rank and
 
 $$
-
-2deg W>u(g-1)+u(g+1),
-
+2\deg W>u(g-1)+u(g+1),
 $$
 
 then $W$ itself is a proper term of the canonical filtration. No
@@ -45,33 +43,30 @@ assumption that $W$ attains the maximum at rank $g$ is required.
 
 1. By Definition 10.9 the polygon $p=p_M$ is the least concave
    majorant of $d_M$. A discretely concave bound on integer ranks
-   has a concave linear interpolant, so $ple u$ at the ranks.
-   Thus $2p(g)ge2deg W>u(g-1)+u(g+1)ge p(g-1)+p(g+1)$.
+   has a concave linear interpolant, so $p\le u$ at the ranks.
+   Thus $2p(g)\ge2\deg W>u(g-1)+u(g+1)\ge p(g-1)+p(g+1)$.
    This is a genuine corner rather than an intermediate point
    on a straight segment. Corollary 10.8 (Characterization)
-   gives the canonical term $X$ there, with $deg X=p(g)$.
-2. Suppose $W
-e X$. Saturated submodules of equal rank cannot
+   gives the canonical term $X$ there, with $\deg X=p(g)$.
+2. Suppose $W\ne X$. Saturated submodules of equal rank cannot
    be in proper containment: after extending scalars they would
    have the same span and saturation recovers each from its span.
-   Put $J=Wcap X$ and $K=mathrm{sat}_M(W+X)$. If $J$ has rank
-   $g-c$, then $cge1$ and $K$ has rank $g+c$ by the dimension
+   Put $J=W\cap X$ and $K=\mathrm{sat}_M(W+X)$. If $J$ has rank
+   $g-c$, then $c\ge1$ and $K$ has rank $g+c$ by the dimension
    formula over the fraction field. Both ranks are in range.
 3. By the [parallelogram rule](slope-source-audit.md), followed by
    the polygon bounds and concavity,
 
 $$
-
-2deg Wledeg W+deg X
-ledeg J+deg K
-le p(g-c)+p(g+c)
-le p(g-1)+p(g+1).
-
+2\deg W\le\deg W+\deg X
+\le\deg J+\deg K
+\le p(g-c)+p(g+c)
+\le p(g-1)+p(g+1).
 $$
 
-   For the last step let $s(j)=p(j)-p(j-1)$. For $1le k<c$,
+   For the last step let $s(j)=p(j)-p(j-1)$. For $1\le k<c$,
    the increase on shrinking the symmetric spread from $k+1$
-   to $k$ is $s(g-k)-s(g+k+1)ge0$. This also covers $c=1$,
+   to $k$ is $s(g-k)-s(g+k+1)\ge0$. This also covers $c=1$,
    when the outer and inner sums coincide. The final bound
    contradicts the strict inequality in step 1. Hence $W=X$.
 
@@ -90,12 +85,8 @@ $A$ all candidate labels, $B$ all cap slots, and $B_g$ the
 two slots $g-1,g+1$. The actual graph calculation is
 
 $$
-
-R(A,B)-sum_{g:A_g
-earnothing}R(A_g,Bsetminus B_g)
-=sum_{g:A_g
-earnothing}R(A_g,B_g).
-
+R(A,B)-\sum_{g:A_g\ne\varnothing}R(A_g,B\setminus B_g)
+=\sum_{g:A_g\ne\varnothing}R(A_g,B_g).
 $$
 
 The checker compares the residual contextually to a direct per-row
@@ -110,9 +101,9 @@ are geometric input, as are the true all-ranks minima. The
 parallelogram inequality has its own typed/metric proof (XXXI).
 Domination, concavity and strictness are ordered comparisons, not
 labels that assert geometry. In the runnable Euclidean slice we
-write degree as $-	frac12ln v$. Concavity of $u$ becomes
-$b_j^2le b_{j-1}b_{j+1}$ for its positive encoding $b_j$;
-majorization becomes $b_jle v_j$ for the true rank minima
+write degree as $-\tfrac12\ln v$. Concavity of $u$ becomes
+$b_j^2\le b_{j-1}b_{j+1}$ for its positive encoding $b_j$;
+majorization becomes $b_j\le v_j$ for the true rank minima
 $v_j$. The certificate is $v(W)^2<b_{g-1}b_{g+1}$, checked
 exactly without taking logs. Failure of the test does not disprove
 canonicity, since a loose upper bound can hide a corner.
@@ -143,7 +134,7 @@ canonicity, since a loose upper bound can hide a corner.
   $2/3$ times the positive integer form $x^2-xy+y^2$ in each block.
   Rank four has determinant $9$. The degree profile itself majorizes
   $d_M$ trivially, but is not concave. The raw comparison wrongly
-  suggests a rank-two stage because $3^2<2cdot6$. In fact, the
+  suggests a rank-two stage because $3^2<2\cdot6$. In fact, the
   endpoint chord majorizes all five degrees: its squared encoding is
   $3^{j/2}$ at rank $j$, no larger than each minimum. Any concave
   majorant must lie above the endpoint chord in degree units, so

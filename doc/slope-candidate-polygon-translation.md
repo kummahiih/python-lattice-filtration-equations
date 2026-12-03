@@ -1,7 +1,7 @@
 # XXXVII. Recovering a stage from a finite candidate polygon
 
 Consider the orthogonal Gram diagonal $(1,16,64)$. In units of
-$	frac12ln 2$, the canonical polygon has values $(0,0,-4,-10)$:
+$\tfrac12\ln 2$, the canonical polygon has values $(0,0,-4,-10)$:
 the coordinate rank minima follow from Cauchy–Binet as in
 [XXXVI](slope-polygon-criterion-translation.md). Keep only the zero
 lattice, the first coordinate line and the full lattice. Their
@@ -33,14 +33,14 @@ missing submodules.
 ## Definition 10.12: the smaller polygon
 
 In the [pinned paper, printed p. 60](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf),
-let $mathcal W$ be a finite family of saturated submodules of $M$
-containing $0,M$. Its polygon $q=p_{mathcal W}$ is the least
+let $\mathcal W$ be a finite family of saturated submodules of $M$
+containing $0,M$. Its polygon $q=p_{\mathcal W}$ is the least
 concave majorant, on integer ranks, of their rank-degree points.
 It is the upper boundary of the convex hull of those points.
 The endpoint ranks determine the endpoint heights because
 saturation leaves only one submodule at each endpoint rank.
 The true polygon $p=p_M$ bounds all the candidate points, so
-$qle p$ by minimality.
+$q\le p$ by minimality.
 
 If the candidates form a chain of canonical terms, each point is
 on $p$. Interpolating linearly between consecutive selected points
@@ -54,15 +54,13 @@ points can fail: some candidates may lie below the envelope.
 
 ## Lemma 10.13: from a sharp corner to the actual term
 
-Assume a global vertical bound $ple q+eta$ with $etage0$. For a
+Assume a global vertical bound $p\le q+\eta$ with $\eta\ge0$. For a
 proper canonical stage $Y$ of rank $g$, the successive-slope drop
-is $mu_g-mu_{g+1}=2p(g)-p(g-1)-p(g+1)$. Suppose it is strictly
-larger than $2eta$. Then
+is $\mu_g-\mu_{g+1}=2p(g)-p(g-1)-p(g+1)$. Suppose it is strictly
+larger than $2\eta$. Then
 
 $$
-
-2q(g)ge2p(g)-2eta>p(g-1)+p(g+1)ge q(g-1)+q(g+1).
-
+2q(g)\ge2p(g)-2\eta>p(g-1)+p(g+1)\ge q(g-1)+q(g+1).
 $$
 
 The last inequality gives a strict vertex of the candidate envelope.
@@ -77,7 +75,7 @@ only on the right, so the inequality becomes weaker; all other
 centers are unchanged. The updated function still dominates every
 candidate, contradicting leastness.
 
-Now $2deg X=2q(g)>p(g-1)+p(g+1)$, the stronger inequality in
+Now $2\deg X=2q(g)>p(g-1)+p(g+1)$, the stronger inequality in
 the display. Use Lemma 10.11 with the **true** polygon $p$ as its
 concave upper bound to conclude $X$ is a proper term. The candidate
 polygon $q$ cannot generally serve as that upper bound: it need
