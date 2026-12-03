@@ -50,11 +50,9 @@ A nonzero map stays nonzero after extending to each place.
 Set $v_f$ to the mean of the log norms. The whole contradiction is
 
 $$
-
 t\le\mu_{\min}(M)\le\mu(Q)\le\mu(J)+v_f
 \le\mu(S)+v_f\le\mu_{\max}(N)+v_f
 <t-c+v_f\le t.
-
 $$
 
 - The quotient is among those used to define the source minimum.

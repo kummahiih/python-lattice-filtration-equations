@@ -54,6 +54,16 @@ class MarkdownMathTests(unittest.TestCase):
             with self.subTest(path=path.name):
                 self.assertEqual(controls, [])
 
+    def test_display_delimiters_touch_formula(self):
+        for path in [ROOT / "README.md", *sorted((ROOT / "doc").glob("*.md")),
+                     ROOT / "lean" / "README.md"]:
+            lines = path.read_text().splitlines()
+            display = [i for i, line in enumerate(lines) if line == "$$"]
+            for start, end in zip(display[::2], display[1::2]):
+                with self.subTest(path=path.name, line=start + 1):
+                    self.assertGreater(end - start, 1)
+                    self.assertTrue(all(x.strip() for x in lines[start+1:end]))
+
     def test_repaired_polygon_formula_fragments(self):
         for path, expected in {
             "slope-polygon-criterion-translation.md": (

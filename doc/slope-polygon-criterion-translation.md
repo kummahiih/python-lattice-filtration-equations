@@ -35,9 +35,7 @@ Write $d_M(j)$ for the maximum degree at rank $j$. If a concave
 degree bound $u$ dominates $d_M$ at every rank and
 
 $$
-
 2\deg W>u(g-1)+u(g+1),
-
 $$
 
 then $W$ itself is a proper term of the canonical filtration. No
@@ -60,12 +58,10 @@ assumption that $W$ attains the maximum at rank $g$ is required.
    the polygon bounds and concavity,
 
 $$
-
 2\deg W\le\deg W+\deg X
 \le\deg J+\deg K
 \le p(g-c)+p(g+c)
 \le p(g-1)+p(g+1).
-
 $$
 
    For the last step let $s(j)=p(j)-p(j-1)$. For $1\le k<c$,
@@ -89,10 +85,8 @@ $A$ all candidate labels, $B$ all cap slots, and $B_g$ the
 two slots $g-1,g+1$. The actual graph calculation is
 
 $$
-
 R(A,B)-\sum_{g:A_g\ne\varnothing}R(A_g,B\setminus B_g)
 =\sum_{g:A_g\ne\varnothing}R(A_g,B_g).
-
 $$
 
 The checker compares the residual contextually to a direct per-row

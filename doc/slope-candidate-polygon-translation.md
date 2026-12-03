@@ -60,9 +60,7 @@ is $\mu_g-\mu_{g+1}=2p(g)-p(g-1)-p(g+1)$. Suppose it is strictly
 larger than $2\eta$. Then
 
 $$
-
 2q(g)\ge2p(g)-2\eta>p(g-1)+p(g+1)\ge q(g-1)+q(g+1).
-
 $$
 
 The last inequality gives a strict vertex of the candidate envelope.

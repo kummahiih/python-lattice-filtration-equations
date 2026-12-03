@@ -59,9 +59,7 @@ See the [pinned source, printed pp. 56–57](https://github.com/anthropics/forma
    Rank and degree additivity give the identity
 
 $$
-
 H_t(Y)-H_t(W)=\mathrm{rk}(Y/W)(\mu(Y/W)-t).
-
 $$
 
    Since its left side is nonnegative, every nonzero quotient
