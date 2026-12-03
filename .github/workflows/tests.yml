@@ -123,6 +123,7 @@ jobs:
       - run: python -m lattice_filtration_equations.tensor_square_norms
       - run: python -m lattice_filtration_equations.filtered_forms
       - run: python -m lattice_filtration_equations.tensor_power_filtration
+      - run: python -m lattice_filtration_equations.weighted_flag_certificate
   lean:
     runs-on: ubuntu-latest
     steps:

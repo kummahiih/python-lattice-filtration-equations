@@ -163,7 +163,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LXXIV) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LXXV) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -314,6 +314,8 @@ One continuous collection (I–LXXIV) develops both directions of the same appro
 73. [LXXIII — Joint orbit moments and filtered forms](doc/filtered-forms-translation.md): Use one finite quadrature for three simultaneous moment identities and distinguish the integral triangular lift from an isolated component. Run `python -m lattice_filtration_equations.filtered_forms`.
 
 74. [LXXIV — Tensor-power filtrations and minimal isotypic components](doc/tensor-power-filtration-translation.md): Compose the ordered filtration, distinguish minimality from a total order, and keep the first tensor factor fixed in the norm bound. Run `python -m lattice_filtration_equations.tensor_power_filtration`.
+
+75. [LXXV — Weighted flags and their optimum](doc/weighted-flags-translation.md): Use a common compatible basis, distinguish strict decay from a zero exponent, and prove rationality and global uniqueness of the optimum. Run `python -m lattice_filtration_equations.weighted_flag_certificate`.
 
 ## Dependency security
 

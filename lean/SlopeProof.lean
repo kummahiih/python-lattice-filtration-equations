@@ -772,4 +772,16 @@ theorem tensor_power_first_pair (a b c d : Int)
     a + b + c + d = a := by
   simp [hb, hc, hd]
 
+/-! LXXV: the last scalar implication of flag uniqueness. -/
+theorem weighted_flag_coordinate_unique (a b : Int)
+    (h : (a - b) * (a - b) ≤ 0) : a = b := by
+  have hn : 0 ≤ (a - b) * (a - b) := by
+    by_cases hz : 0 ≤ a - b
+    · exact Int.mul_nonneg hz hz
+    · have hp : 0 ≤ -(a - b) := by omega
+      have hh := Int.mul_nonneg hp hp
+      simpa only [Int.neg_mul, Int.mul_neg, Int.neg_neg] using hh
+  have h0 : (a - b) * (a - b) = 0 := by omega
+  rcases Int.mul_eq_zero.mp h0 with k | k <;> omega
+
 end SlopeProof
