@@ -189,4 +189,17 @@ theorem lower_unattained_corner (q neighbors bound : Int)
   · exact ⟨2*bound, h, by omega, by omega⟩
   · exact ⟨neighbors, by omega, by omega, corner⟩
 
+/-- The nonzero-map ledger at a weak target cutoff. All supplied
+metric/order inequalities must then be tight, including the index loss.
+Integer scores are an abstract arithmetic slice, not lattice slopes. -/
+theorem vanishing_boundary_tight
+    (t quotient image saturated maxTarget normCap c indexLoss : Int)
+    (source : t ≤ quotient) (images : quotient ≤ image + normCap)
+    (index : saturated = image + indexLoss) (loss : 0 ≤ indexLoss)
+    (target : saturated ≤ maxTarget) (bound : normCap ≤ c)
+    (weak : maxTarget ≤ t - c) :
+    quotient = t ∧ image = t - c ∧ saturated = image ∧
+      maxTarget = t - c ∧ normCap = c ∧ indexLoss = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
 end SlopeProof

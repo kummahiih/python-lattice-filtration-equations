@@ -180,7 +180,7 @@ alternatives, runnable slices and conditional local Lean results.
   and make the distinction between approximating the polygon and
   identifying actual submodules. Keep the algebra dependency unchanged.
 
-## XXXVII checkpoint and next increment (XXXVIII)
+## XXXVII checkpoint (historical for the next step)
 
 - [XXXVI](slope-polygon-criterion-translation.md) merged in [PR #58](https://github.com/kummahiih/python-lattice-filtration-equations/pull/58) at da99d810cc4ccec18369252a1240914a266970b4 after both exact-head workflows passed; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47017020421) passed.
 - [XXXVII](slope-candidate-polygon-translation.md) translates Definition
@@ -188,7 +188,7 @@ alternatives, runnable slices and conditional local Lean results.
   unattained strict corner, preserves candidate identity in a frozen
   witness graph, and gives a missing stage at gap exactly twice the
   approximation error.
-- Next: a faithful standalone translation of Lemma 10.6 (slope
+- The next task from this checkpoint was a faithful standalone translation of Lemma 10.6 (slope
   vanishing), read the exact statement and upstream body again.
   Trace the implications through the quotient by the kernel, image
   and saturation; distinguish metric inequalities from typed maps
@@ -196,6 +196,26 @@ alternatives, runnable slices and conditional local Lean results.
   and the source audit, and prepare the faithful follow-up for 10.7.
   Do not treat the alternate supermodular score proof as the source
   proof. Keep the algebra dependency unchanged.
+
+## XXXVIII checkpoint and next increment (XXXIX)
+
+- [XXXVII](slope-candidate-polygon-translation.md) merged in [PR #59](https://github.com/kummahiih/python-lattice-filtration-equations/pull/59) at 7eba58ca42b6fd3bc7f6a769e99896a091c52f36; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47017978227) passed.
+- [XXXVIII](slope-vanishing-translation.md) translates Lemma 10.6 and
+  separates the nonzero image argument from the zero case and the
+  strict cutoff from its equality boundary. A principal Gram block
+  incorrectly suggests vanishing of a nonzero map; the Schur
+  complement gives the true norm. Local Lean is arithmetic only.
+- Next: translate Theorem 10.7(a,b) following the paper and compare
+  the relevant original Lean proof bodies (including generic degree
+  lemmas, not only wrappers). Show why the score maximizer exists,
+  why it is saturated, how maximal rank forces strictness in the
+  quotient, and how 10.6 forces the two containment statements and
+  uniqueness. Retain the score-supermodular proof as an alternative
+  rather than silently substituting it. Use a small exact case
+  where a lower-rank score maximizer does not satisfy the strict
+  quotient cutoff, and make the typed zero map distinct from the
+  order consequence. Keep 10.7(c,d) as the natural next block
+  unless they can be given faithful treatment separately.
 
 ## Method for each proof
 

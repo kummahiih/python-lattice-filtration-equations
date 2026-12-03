@@ -199,3 +199,5 @@ XXXV adds an injective Fin encoding of integer coordinates in supplied bounded i
 XXXVI adds two conditional integer ledgers for a strict polygon corner and exclusion of a distinct same-rank candidate. The least concave majorant, rank modularity, degree bounds and existence of a canonical term remain mathematical hypotheses or upstream results, not local Lean facts.
 
 XXXVII proves only integer error-transfer and doubled midpoint ledgers. The existence and leastness of the finite candidate polygon, geometric attainment by a saturated candidate, and recovery of actual canonical stages are proved in the written argument or upstream Lean, not in this local abstraction.
+
+XXXVIII adds a weak-cutoff tightness ledger under supplied integer inequalities, complementing the existing strict vanishing contradiction. Neither proves the metric comparison for a map, existence of slopes, or a full Hermitian lattice vanishing theorem locally.
