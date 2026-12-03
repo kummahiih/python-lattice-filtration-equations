@@ -155,4 +155,18 @@ theorem boundedCoordinate_injective (b : Nat) (x y : Int)
   change (x + (b : Int)).toNat = (y + (b : Int)).toNat at offset
   omega
 
+/-- The arithmetic at a proper corner, given the upper bounds. -/
+theorem strict_corner_of_upper_bound (w p left right uLeft uRight : Int)
+    (degree_le : w ≤ p) (left_le : left ≤ uLeft) (right_le : right ≤ uRight)
+    (strict : uLeft + uRight < 2*w) : left + right < 2*p := by
+  omega
+
+/-- Exclude a distinct same-rank stage once the degree and concavity
+bounds are supplied. This is not a metric or canonical-polygon theorem. -/
+theorem strict_corner_excludes_competitor (w stage inner outer diamond cap : Int)
+    (maximizes : w ≤ stage) (parallelogram : w + stage ≤ diamond)
+    (bounds : diamond ≤ outer) (concavity : outer ≤ inner)
+    (majorizes : inner ≤ cap) (strict : cap < 2*w) : False := by
+  omega
+
 end SlopeProof
