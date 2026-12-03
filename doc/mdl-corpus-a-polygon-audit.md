@@ -106,17 +106,50 @@ different information. Do not repair a partial proof by silently treating
 a graph, a finite test or an upstream theorem name as a certificate.
 Freeze the four inputs and their interpretation before inspecting sizes.
 
-The Euclidean opening paragraph on printed p. 53 is a useful check on
-the scope. Its displayed inequality applies even to nonsaturated
-inputs and the actual sum: the exact sequence through
-$W/(W\cap W')\to (W+W')/W'$ works in the induced metrics. The
-quotient map is contracting, so Images and Additivity in degree
-give the displayed determinant inequality after translating the sign.
-Then the saturated/same-vertex consequence follows from 10.10(a)
-and the canonical upper boundary. Keep this identity as an
-unnumbered bridge in the source concordance; do not make a lane
-carry two independent geometric derivations if it derives the
-identity from the same ledger. A10 retains the saturated version,
-because the distinct equal-rank contradiction needs the rank of the
-intersection and the true canonical polygon bound on the saturated
-sum.
+The Euclidean opening paragraph on printed p. 53 applies to
+nonsaturated inputs and the **actual** sum. A quotient by an
+unsaturated intersection can have torsion, so the abstract
+group isomorphism $W/(W\cap W')\simeq(W+W')/W'$ need not compare
+metric lattice quotients. Put $J=W\cap W'$ and $K=W+W'$.
+Use $J_0=W\cap\mathrm{span}(W')$ and
+$X_0=K\cap\mathrm{span}(W')$, the saturations of $J$ in $W$ and
+of $W'$ in $K$, respectively. Here
+$\mathrm{span}(J)=\mathrm{span}(W)\cap\mathrm{span}(W')$
+because these are rational subspaces for the ambient lattice.
+Writing elements of $X_0$ as $w+w'$ gives
+$J_0/J\simeq X_0/W'$ and hence equal indices. The map
+$W/J_0\to K/X_0$ is now an algebraic bijection of genuine lattice
+quotients, contracting by the orthogonal lift and projection.
+Apply Images and Additivity, and use Index to subtract the same
+log index from $\deg J_0$ to $\deg J$ as from $\deg X_0$ to
+$\deg W'$. Thus $\deg W+\deg W'\le\deg J+\deg K$, proving
+the printed inequality by the degree sign convention. If the
+quotients are zero their degrees are identical without using Images.
+Keep this unnumbered bridge separate from the saturated
+parallelogram used in A10.
+
+For a concrete control in standard $\mathbb Z^3$, take
+$W=\mathbb Z e_1+\mathbb Z(e_2+e_3)$ and
+$W'=2\mathbb Z e_1+\mathbb Z e_2$. Their sum is $\mathbb Z^3$;
+their intersection is $2\mathbb Z e_1$, not primitive in $W$.
+Here $J_0=\mathbb Z e_1$ and $X_0=\mathbb Z e_1+\mathbb Z e_2$,
+and both indices are two. The quotient squared covolumes are
+two (before projection) and one (after projection):
+
+>>> from lattice_filtration_equations.transformations import Lattice
+>>> w = Lattice("W", ((1, 0), (0, 2)))
+>>> x = Lattice("W-prime", ((4, 0), (0, 1)))
+>>> j = Lattice("J", ((4,),))
+>>> k = Lattice("K", ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
+>>> j.det_squared * k.det_squared, w.det_squared * x.det_squared
+(Fraction(4, 1), Fraction(8, 1))
+>>> j0 = Lattice("J0", ((1,),))
+>>> x0 = Lattice("X0", ((1, 0), (0, 1)))
+>>> j.det_squared / j0.det_squared == x.det_squared / x0.det_squared == 4
+True
+
+This demonstrates the equal finite-index correction and strict
+product inequality on supplied Gram data. It does not derive
+the actual intersection or index from Gram matrices alone. The
+local Lean ledger checks the cancellation once the two indices,
+metric bound and additive identities are supplied.

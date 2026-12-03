@@ -294,3 +294,8 @@ LXIII combines the supplied Images, Index and Duality bounds in integer-scaled s
 LXIV checks a telescoping adjacent-difference sum for supplied row lengths. It does not formalize flag tensors or saturated Weyl submodules.
 
 Corpus A foundation audit composes the prior Images–Index theorem with source and target extrema in a common integer scale. Lattice metrics and logarithmic norm estimates are supplied hypotheses.
+
+The Euclidean determinant bridge records the matched finite-index
+cancellation when both genuine quotients have already been compared.
+It does not prove that the nonsaturated intersection is primitive or
+construct any quotient metric.

@@ -9,8 +9,9 @@
       "a01-euclidean-bridge",
       "a06-characterization-vertices",
       "a06-canonical-slopes",
-      "a02-index"
+      "a02-index",
+      "bg-linear"
     ],
-    "body": "For general Euclidean sublattices the induced map W/(W intersect X) to (W+X)/X is an algebraic bijection and has norm at most one by orthogonal lifting and projection. If the quotient rank is zero both original determinant products agree; otherwise Images and Additivity compare the degrees. The negative-log determinant convention changes the degree sum comparison into the claimed product inequality. The upper vertices and primitive chain agree with the general metric characterization specialized to O=Z. Nonsaturated sublattices cannot dominate the highest rank plot points since saturation strictly improves their degree."
+    "body": "Write J=W intersect X and K=W+X. Span(J) is the intersection of the real spans of W and X: they are rational for the ambient lattice, so this follows by clearing denominators in the common rational lattice. Let J0 be the saturation of J in W and X0 the saturation of X in K. Then J0=W intersect span(X) and X0=K intersect span(X). The map J0 to X0/X gives an isomorphism J0/J to X0/X: its kernel is J, and each point of X0 writes as w+x with x in X and w in J0. Thus the finite indices [J0:J] and [X0:X] agree. The map W/J0 to K/X0 is an algebraic bijection induced by W to K; on local Euclidean quotients it is the orthogonal lift in W followed by projection away from X, hence contracts. For positive quotient rank Images gives deg(W/J0)<=deg(K/X0); at zero rank both degrees are zero. Additivity gives deg W=deg J0+deg(W/J0) and deg K=deg X0+deg(K/X0). Index subtracts the same log index from deg J0 to deg J as from deg X0 to deg X. Combining gives deg W+deg X<=deg J+deg K, hence the claimed determinant inequality by the negative-log convention. The upper vertices and primitive chain agree with the general metric characterization at O=Z. Nonsaturated points cannot dominate rank maxima because saturation strictly improves degree."
   }
 ]
