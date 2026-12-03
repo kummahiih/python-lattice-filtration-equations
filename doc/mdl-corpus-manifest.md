@@ -67,6 +67,11 @@ the listed proofs, even if not given an index label.
   reuses across the blocks on both the conventional and category sides.
   Current written coverage is not yet a four-way equivalence audit.
 
+The [A01–A03 foundations audit](mdl-corpus-a-foundations-audit.md)
+and [paired image-lemma rewrite](mdl-image-lemma-comparison.md)
+record the first reviewed block. The reversible byte framing is
+a candidate only; the canonical input-token policy remains open.
+
 ## Corpus B: structural threshold and determinant theory
 
 B contains all of A. Prespecified additional targets are 11.1–11.6
