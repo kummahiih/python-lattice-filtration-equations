@@ -87,3 +87,11 @@ then the line degree and maximal-slope comparison.
 [LXXVI](isotypic-flag-translation.md) covers 25.12–25.14.
 Finish the structural line degrees and maximal Weyl slope
 comparison in 25.15–25.16 and the relevant parts of 25.1 and 25.4.
+
+[LXXVII](maximal-slopes-translation.md) closes the selected §25
+route. The first translation pass is not the scored corpus: next
+close the dependency and import ledger, pair all four presentations,
+perform a source-grounded pre-score review, and freeze before any length
+measurement. The rational hexagonal example validates the distinction
+between available flag lines and the polygon, but is not a new scored
+deduction.
