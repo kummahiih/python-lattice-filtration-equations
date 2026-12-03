@@ -431,4 +431,24 @@ theorem minimal_moved_contradiction
   have hp := fixedPairing fixedV
   omega
 
+/-- If two elements and their product are self-inverse, they commute.
+Nothing from the lattice geometry is asserted by this calculation. -/
+theorem commute_if_squares_eq_identity {M : Type} (mul : M → M → M)
+    (e a b : M)
+    (assoc : ∀ x y z, mul (mul x y) z = mul x (mul y z))
+    (left : ∀ x, mul e x = x) (right : ∀ x, mul x e = x)
+    (aa : mul a a = e) (bb : mul b b = e)
+    (ab : mul (mul a b) (mul a b) = e) :
+    mul a b = mul b a := by
+  have aab : mul a (mul a b) = b := by rw [← assoc, aa, left]
+  calc
+    mul a b = mul (mul a e) b := by rw [right]
+    _ = mul (mul a (mul (mul a b) (mul a b))) b := by rw [ab]
+    _ = mul (mul (mul a (mul a b)) (mul a b)) b := by
+      exact congrArg (fun x => mul x b) (assoc a (mul a b) (mul a b)).symm
+    _ = mul (mul b (mul a b)) b := by rw [aab]
+    _ = mul (mul b a) (mul b b) := by
+      rw [← assoc b a b, assoc (mul b a) b b]
+    _ = mul b a := by rw [bb, right]
+
 end SlopeProof

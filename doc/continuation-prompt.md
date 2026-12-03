@@ -558,6 +558,21 @@ alternatives, runnable slices and conditional local Lean results.
   from the ambient identity. Do not develop or implement
   operational uses of this structure.
 
+## LV checkpoint and next increment (LVI)
+
+- [LIV](isometry-congruence-translation.md) merged in [PR #79](https://github.com/kummahiih/python-lattice-filtration-equations/pull/79); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47137018936) passed.
+- [LV](boolean-projection-translation.md) translates Proposition
+  2.3(a–d). The commuting projections give a Boolean algebra
+  whose top can be strictly smaller than the ambient identity.
+  Its atoms give the indecomposable unimodular summands.
+- Next: translate the pure form and degree comparisons in
+  Lemma C.4(a,c), pp. 257–258: trace-form definiteness across
+  places and exact rational tests after exponentiating degree
+  inequalities. Separate C.4(b)'s quantitative eigenvalue bound,
+  which depends on C.1(b) and the metric normalization of 15.2(a).
+  The remaining operational uses of the Section 2 group are not
+  part of this next increment.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

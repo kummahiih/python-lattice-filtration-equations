@@ -250,3 +250,8 @@ centered and shifted Gaussian laws or a convergence proof.
 LIV combines minimality and a positive pairing contradiction
 in integer-scaled units. Neither the discrete real lattice
 ball nor the metric triangle inequality is formalized here.
+
+LV proves abstract commutation from three square identities
+using explicitly supplied associativity and unit laws. It
+does not formalize projection membership, the lattice
+isometry group, or the Boolean algebra construction.
