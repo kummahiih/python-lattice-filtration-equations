@@ -1,0 +1,46 @@
+{
+  "corpus": "B, canonical filtration plus structural determinant theory (pilot v1)",
+  "review_commit": "eeb4eda03fc0b871335ec006adbfabf4d5611360",
+  "source_blob": "7923d429bb02cff07f82cf4959090bba23b36d74",
+  "preregistration_commit": "202ab679db6506e5250adbe166319f7814db8df6",
+  "protocol": "proof-record-v2",
+  "unicode_version": "15.0.0",
+  "presentations": {
+    "original": {
+      "bits": 220432,
+      "framing_bits": 1112,
+      "dictionary_bits": 60664,
+      "reference_bits": 158656,
+      "tokens": 11538,
+      "body_tokens": 10943,
+      "payload_sha256": "c41239852b4cf7b24a20e66061fee83aabfb6a97656cb9377c784f0c4916ae40"
+    },
+    "conventional": {
+      "bits": 196560,
+      "framing_bits": 896,
+      "dictionary_bits": 70152,
+      "reference_bits": 125512,
+      "tokens": 9390,
+      "body_tokens": 8902,
+      "payload_sha256": "914210eaa0bf3e23e87f61cd8cc6ae03a93dfa818e81adb42279e325b7793d83"
+    },
+    "category": {
+      "bits": 215904,
+      "framing_bits": 944,
+      "dictionary_bits": 78000,
+      "reference_bits": 136960,
+      "tokens": 10225,
+      "body_tokens": 9715,
+      "payload_sha256": "a0dd9ba6592d65cf8784f2b768707c2e0cfdebc084ee71d6043e48b48bf1a1a9"
+    },
+    "hybrid": {
+      "bits": 196560,
+      "framing_bits": 896,
+      "dictionary_bits": 70152,
+      "reference_bits": 125512,
+      "tokens": 9390,
+      "body_tokens": 8902,
+      "payload_sha256": "914210eaa0bf3e23e87f61cd8cc6ae03a93dfa818e81adb42279e325b7793d83"
+    }
+  }
+}
