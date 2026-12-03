@@ -86,6 +86,7 @@ jobs:
       - run: python -m lattice_filtration_equations.slope_polygon_criterion
       - run: python -m lattice_filtration_equations.slope_candidate_polygon
       - run: python -m lattice_filtration_equations.slope_vanishing
+      - run: python -m lattice_filtration_equations.slope_threshold_projection
   lean:
     runs-on: ubuntu-latest
     steps:

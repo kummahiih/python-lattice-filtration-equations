@@ -197,7 +197,7 @@ alternatives, runnable slices and conditional local Lean results.
   Do not treat the alternate supermodular score proof as the source
   proof. Keep the algebra dependency unchanged.
 
-## XXXVIII checkpoint and next increment (XXXIX)
+## XXXVIII checkpoint (historical for the next step)
 
 - [XXXVII](slope-candidate-polygon-translation.md) merged in [PR #59](https://github.com/kummahiih/python-lattice-filtration-equations/pull/59) at 7eba58ca42b6fd3bc7f6a769e99896a091c52f36; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47017978227) passed.
 - [XXXVIII](slope-vanishing-translation.md) translates Lemma 10.6 and
@@ -205,7 +205,7 @@ alternatives, runnable slices and conditional local Lean results.
   strict cutoff from its equality boundary. A principal Gram block
   incorrectly suggests vanishing of a nonzero map; the Schur
   complement gives the true norm. Local Lean is arithmetic only.
-- Next: translate Theorem 10.7(a,b) following the paper and compare
+- The next task from this checkpoint was to translate Theorem 10.7(a,b) following the paper and compare
   the relevant original Lean proof bodies (including generic degree
   lemmas, not only wrappers). Show why the score maximizer exists,
   why it is saturated, how maximal rank forces strictness in the
@@ -216,6 +216,22 @@ alternatives, runnable slices and conditional local Lean results.
   quotient cutoff, and make the typed zero map distinct from the
   order consequence. Keep 10.7(c,d) as the natural next block
   unless they can be given faithful treatment separately.
+
+## XXXIX checkpoint and next increment (XL)
+
+- [XXXVIII](slope-vanishing-translation.md) merged in [PR #60](https://github.com/kummahiih/python-lattice-filtration-equations/pull/60) at 8f3ae539fdc9c00eb5bc6f204d583f84bf58668c; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47024555361) passed.
+- [XXXIX](slope-threshold-projection-translation.md) translates Theorem
+  10.7(a,b), separating score existence and the maximal-rank tie
+  rule from genuine projection vanishing. A lower-rank tie gives
+  a nonzero projection with the same graph as the zero control.
+- Next: Theorem 10.7(c,d). Trace the restricted map to a shifted
+  target quotient and justify its norm bound. Then translate both
+  two-step chain inequalities via the paper's vanishing maps,
+  including the descent to the quotient and its surjectivity.
+  Compare the upstream generic and Hermitian proofs. Keep
+  reconstruction XXX's alternative separate. Use exact examples
+  with a strict boundary and typed zero composition. Afterward
+  revisit Corollary 10.8 and Definition 10.9 faithfully.
 
 ## Method for each proof
 

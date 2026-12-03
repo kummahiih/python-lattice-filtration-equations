@@ -202,4 +202,23 @@ theorem vanishing_boundary_tight
       maxTarget = t - c ∧ normCap = c ∧ indexLoss = 0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
 
+/-- The order part of the maximal-rank tie rule, after score
+maximality and strict rank growth have been supplied. -/
+theorem maximal_rank_score_strict (scoreF scoreU rankF rankU : Int)
+    (maximizes : scoreU ≤ scoreF)
+    (ties : scoreU = scoreF → rankU ≤ rankF)
+    (grows : rankF < rankU) : scoreU < scoreF := by
+  by_cases same : scoreU = scoreF
+  · have := ties same
+    omega
+  · omega
+
+/-- Additivity of scores once the degree and rank identities
+for a typed quotient have been supplied. -/
+theorem threshold_score_difference (degreeU degreeF degreeQ rankU rankF rankQ t : Int)
+    (degrees : degreeU = degreeF + degreeQ) (ranks : rankU = rankF + rankQ) :
+    (degreeU-t*rankU)-(degreeF-t*rankF) = degreeQ-t*rankQ := by
+  rw [degrees, ranks, Int.mul_add]
+  omega
+
 end SlopeProof
