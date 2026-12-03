@@ -62,13 +62,15 @@ its audit and simplification, without waiting for B or C's
 translations. Earlier chapter checkpoints below are provenance,
 not alternative active next tasks.
 
-## Corpus A foundation audit checkpoint
+## Corpus A foundations and thresholds audit checkpoint
 
 The [A01–A03 audit](mdl-corpus-a-foundations-audit.md) checks
 the degree and image obligations and records a reusable
 [nonzero-map slope estimate](mdl-image-lemma-comparison.md).
-Next audit A04–A08 (threshold, functoriality and
-characterization), then A09–A11. Final equivalence and the
+The [A04–A08 audit](mdl-corpus-a-threshold-audit.md) compares typed
+quotient vanishing and descent, and checks characterization and the
+Euclidean/module bridge against the source. Next audit A09–A11.
+Final equivalence and the
 token-transcription policy are not yet frozen. Do not score
 while these gates are open. Keep both cleaned lanes on the
 same proof obligations, including common background charges.

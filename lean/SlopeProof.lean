@@ -242,6 +242,20 @@ theorem descent_unique {M Q T : Type} (q : M → Q) (f g : Q → T)
   rw [← hx]
   exact same x
 
+/-- An algebraic section proposes the same witness as ordinary composition.
+Fibre constancy verifies the factor equation; surjectivity of the original
+map transfers to the witness. No metric bound is asserted here. -/
+theorem descent_along_section {M Q T : Type} (q : M → Q) (h : M → T) (s : Q → M)
+    (sectionId : ∀ y, q (s y) = y)
+    (fibres : ∀ x x', q x = q x' → h x = h x') :
+    (∀ x, h (s (q x)) = h x) ∧
+      ((∀ z, ∃ x, h x = z) → ∀ z, ∃ y, h (s y) = z) := by
+  have factor : ∀ x, h (s (q x)) = h x := fun x => fibres _ _ (sectionId (q x))
+  refine ⟨factor, ?_⟩
+  intro onto z
+  obtain ⟨x, hx⟩ := onto z
+  exact ⟨q x, (factor x).trans hx⟩
+
 /-- Two-step lower chain bound, after the induced map is supplied.
 The existing slope contradiction proves that the induced map is
 zero; surjectivity makes the target a singleton. The existence,
