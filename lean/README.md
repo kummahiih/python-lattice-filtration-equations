@@ -304,3 +304,7 @@ The threshold residual cone theorem uses only transitivity and a
 common witness admitted to the high and low families. It does not
 identify the two metric families with their order residuals. The
 separate exact Euclidean controls exhibit both strict inclusions.
+
+LXV composes the prior Images–Index integer ledger with supplied
+degree Additivity. It does not derive the module rank correction,
+the metric contraction, or the image index in Lean.

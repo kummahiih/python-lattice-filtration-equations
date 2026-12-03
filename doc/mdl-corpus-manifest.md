@@ -82,7 +82,8 @@ The [A01–A03 working packets](../research/mdl/corpus-a/foundations/README.md)
 assemble the first block across all four presentations; their checks are
 structural only. The [threshold working packets](../research/mdl/corpus-a/thresholds/README.md)
 extend those drafts through A08, and the [A09–A11 packets](../research/mdl/corpus-a/polygons/README.md)
-close the draft inventory. Mathematical review and the input freeze still gate scoring.
+close the draft inventory. The [Corpus A pilot](../research/mdl/corpus-a/PILOT-RESULTS.md)
+was run after self-review and input freeze; preserve that snapshot as B extends A.
 
 ## Corpus B: structural threshold and determinant theory
 
@@ -95,7 +96,10 @@ mathematical proof obligations, including strict/weak endpoint
 behavior; do not build a solver. Include the standalone intersection
 determinant inequality of 11.8 for an abstract exact sequence of
 module lattices, not its attack application. The use of A02 here
-is an explicit shared deduction.
+is an explicit shared deduction. The [Corpus B obligation audit](mdl-corpus-b-audit.md)
+records all selected clauses without inspecting B lengths, and the
+[11.8 structural proof](module-intersection-determinant.md) gives the
+initial new block.
 
 Audit 9.3, 9.4 (only needed notation) and Appendix A.2(a) Poisson
 summation, its exact consequences actually used in 11.4, and the
