@@ -201,3 +201,5 @@ XXXVI adds two conditional integer ledgers for a strict polygon corner and exclu
 XXXVII proves only integer error-transfer and doubled midpoint ledgers. The existence and leastness of the finite candidate polygon, geometric attainment by a saturated candidate, and recovery of actual canonical stages are proved in the written argument or upstream Lean, not in this local abstraction.
 
 XXXVIII adds a weak-cutoff tightness ledger under supplied integer inequalities, complementing the existing strict vanishing contradiction. Neither proves the metric comparison for a map, existence of slopes, or a full Hermitian lattice vanishing theorem locally.
+
+XXXIX checks the maximal-rank score tie rule and the signed quotient score identity after rank and degree additivity have been supplied. It does not formalize score attainment, projection norms, or existence and uniqueness of a saturated threshold cut.

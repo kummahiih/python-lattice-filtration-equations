@@ -70,7 +70,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–XXXVIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–XXXIX) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -154,6 +154,8 @@ One continuous collection (I–XXXVIII) develops both directions of the same app
     Run `python -m lattice_filtration_equations.slope_candidate_polygon`.
 38. [XXXVIII — Slope vanishing through the image](doc/slope-vanishing-translation.md): Factor through the true kernel quotient and restricted image; check the strict cutoff, the saturation loss, and a false bound from a principal Gram block.
     Run `python -m lattice_filtration_equations.slope_vanishing`.
+39. [XXXIX — Threshold term via projection vanishing](doc/slope-threshold-projection-translation.md): Compare tied maximizers, explain strictness from maximal rank, and distinguish a typed zero projection from its unchanged graph.
+    Run `python -m lattice_filtration_equations.slope_threshold_projection`.
 
 ## Dependency security
 
