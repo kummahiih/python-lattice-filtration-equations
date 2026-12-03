@@ -91,6 +91,7 @@ jobs:
       - run: python -m lattice_filtration_equations.slope_canonical_polygon
       - run: python -m lattice_filtration_equations.slope_module_bridge
       - run: python -m lattice_filtration_equations.slope_place_concordance
+      - run: python -m lattice_filtration_equations.slope_euclidean_threshold
   lean:
     runs-on: ubuntu-latest
     steps:
