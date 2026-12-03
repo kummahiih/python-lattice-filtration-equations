@@ -12,7 +12,9 @@ KINDS = frozenset({"import", "definition", "notation", "rule", "statement",
                    "lemma", "proof", "certificate"})
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
 LAYOUT = frozenset(" \t\r\n")
-RECORD_VERSION = "proof-record-v1-draft"
+# Match longer mathematical operator spellings before their substrings.
+ASCII_OPERATORS = ("<->", "<=", ">=", "!=", "->", ":=")
+RECORD_VERSION = "proof-record-v2-draft"
 
 
 def tokenize(text):
@@ -20,7 +22,8 @@ def tokenize(text):
 
     Commands start with a backslash followed by ASCII letters. Decimal
     digits stay in the surrounding identifier after a leading letter.
-    Underscores and other punctuation remain independent operators.
+    The declared multi-character operators use longest match; underscores
+    and other punctuation remain independent symbols.
     Double-quoted strings preserve spaces and an explicit escaped glyph.
     """
     s = ud.normalize("NFC", text)
@@ -31,6 +34,11 @@ def tokenize(text):
         c = s[i]
         i += 1
         if c in LAYOUT:
+            continue
+        operator = next((op for op in ASCII_OPERATORS if s.startswith(op, start)), None)
+        if operator is not None:
+            tokens.append(operator)
+            i = start + len(operator)
             continue
         category = ud.category(c)
         if category.startswith("C"):

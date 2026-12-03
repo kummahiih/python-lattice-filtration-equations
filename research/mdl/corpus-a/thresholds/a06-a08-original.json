@@ -2,61 +2,108 @@
   {
     "kind": "statement",
     "name": "a06-canonical-slopes",
-    "refs": ["a04-threshold-exists-unique", "a01-degree-and-slope"],
+    "refs": [
+      "a04-threshold-exists-unique",
+      "a01-degree-and-slope"
+    ],
     "body": "Corollary 10.8 (The canonical filtration). Let M != 0 be a lattice of rank r over O. The submodules M^(>=t), t in R, form a chain 0=M_0<...<M_s=M. Let Q_i=M_i/M_(i-1) and mu(i)=mu(Q_i).\n(a) The Q_i are semistable, mu(1)>...>mu(s), and mu_max(M/M_(i-1))=mu(i)=mu_min(M_i)=-mu_max(M_i^dual) (1<=i<=s). (10.3)\n(b) M^(>=t)=M_i if and only if mu(i)>=t>mu(i+1), where mu(0)=infinity and mu(s+1)=-infinity."
   },
   {
     "kind": "statement",
     "name": "a06-transport",
-    "refs": ["a06-canonical-slopes", "a02-duality"],
+    "refs": [
+      "a06-canonical-slopes",
+      "a02-duality"
+    ],
     "body": "(c) The corresponding chain for M^dual consists of the M_i^perp, with the successive quotients Q_i^dual; for 0<=a<b<=s, that for M_b/M_a consists of the M_i/M_a, a<=i<=b."
   },
   {
     "kind": "statement",
     "name": "a06-characterization-unique",
-    "refs": ["a06-canonical-slopes"],
+    "refs": [
+      "a06-canonical-slopes"
+    ],
     "body": "(Characterization) The chain (M_i) is the only chain of saturated submodules from 0 to M whose successive quotients are semistable, with strictly decreasing slopes."
   },
   {
     "kind": "statement",
     "name": "a06-characterization-vertices",
-    "refs": ["a06-canonical-slopes", "bg-convex"],
+    "refs": [
+      "a06-canonical-slopes",
+      "bg-convex"
+    ],
     "body": "The points (rk M_i, deg M_i) are the vertices of the upper boundary of the convex hull of the points (rk W, deg W) corresponding to all saturated submodules W of M, and a saturated submodule W for which (rk W, deg W) is one of these vertices is the corresponding M_i."
   },
   {
     "kind": "proof",
     "name": "a06-canonical-slopes-proof",
-    "refs": ["a06-canonical-slopes", "a05-shift-proof", "a04-threshold-exists-unique-proof", "a02-duality-proof", "a02-attainment-and-semistability"],
+    "refs": [
+      "a06-canonical-slopes",
+      "a05-shift-proof",
+      "a04-threshold-exists-unique-proof",
+      "a02-duality-proof",
+      "a02-attainment-and-semistability"
+    ],
     "body": "(a), (b) By Theorem 10.7(c) the M^(>=t) form a chain, which is finite, as ranks are integers, and contains M, for t <= mu_min(M), and 0, for t > mu_max(M). By Theorem 10.7(a) the set of all t with M^(>=t)=M_i is the interval (mu_max(M/M_i),mu_min(M_i)]. These intervals form a partition of R; so mu_max(M/M_(i-1))=mu_min(M_i)=:mu'_i for 1<=i<=s, the mu'_i decrease strictly, and mu'_i=-mu_max(M_i^dual) by (Duality). As Q_i is a saturated submodule of M/M_(i-1) and a quotient of M_i, we have mu'_i>=mu_max(Q_i)>=mu(Q_i)>=mu_min(Q_i)>=mu'_i. Therefore Q_i is semistable, and mu(i)=mu'_i."
   },
   {
     "kind": "proof",
     "name": "a06-characterization-unique-proof",
-    "refs": ["a06-characterization-unique", "a04-threshold-exists-unique-proof", "a05-chain-bounds-proof"],
+    "refs": [
+      "a06-characterization-unique",
+      "a04-threshold-exists-unique-proof",
+      "a05-chain-bounds-proof"
+    ],
     "body": "(Characterization), uniqueness. Let 0=Y_0<...<Y_p=M be a chain of saturated submodules with semistable successive quotients, of strictly decreasing slopes c_i=mu(Y_i/Y_(i-1)), and let c_0=infinity and c_(p+1)=-infinity. By Theorem 10.7(d), mu_min(Y_i)>=c_i and mu_max(M/Y_i)<=c_(i+1) for all i. Hence Y_i=M^(>=t) for c_i>=t>c_(i+1), by Theorem 10.7(a), and every t in R satisfies these inequalities for some i."
   },
   {
     "kind": "proof",
     "name": "a06-characterization-vertices-proof",
-    "refs": ["a06-characterization-vertices", "a02-finiteness-proof", "a04-threshold-containment-proof", "bg-convex"],
+    "refs": [
+      "a06-characterization-vertices",
+      "a02-finiteness-proof",
+      "a04-threshold-containment-proof",
+      "bg-convex"
+    ],
     "body": "(Characterization), vertices. By (Finiteness) the boundary is that of the convex hull of finitely many points. Let t in R. The straight line of slope t through the point corresponding to a saturated submodule W meets the vertical axis at deg W - t rk W. Hence, by Theorem 10.7(b), the saturated submodules whose corresponding points lie on the supporting line of slope t are contained in M^(>=t), which is one of them; as the vertices correspond to saturated submodules, the point corresponding to M^(>=t) is the right endpoint of the intersection of the boundary with this supporting line, hence a vertex. Conversely, a vertex is the only point of the boundary on the supporting line of some slope t. A saturated submodule W that corresponds to this point is contained in M^(>=t), which corresponds to the same point and hence has the same rank; so W=M^(>=t)."
   },
   {
     "kind": "proof",
     "name": "a06-transport-proof",
-    "refs": ["a06-transport", "a06-canonical-slopes-proof", "a06-characterization-unique-proof", "a02-duality-proof"],
+    "refs": [
+      "a06-transport",
+      "a06-canonical-slopes-proof",
+      "a06-characterization-unique-proof",
+      "a02-duality-proof"
+    ],
     "body": "(c) The chains of the M_i^perp and of the M_i/M_a have the successive quotients Q_i^dual, of slopes -mu(i), and Q_i, respectively; by (Duality) they are semistable, with strictly decreasing slopes, and (c) follows from (Characterization)."
   },
   {
     "kind": "definition",
     "name": "a07-polygon-and-slopes",
-    "refs": ["a06-canonical-slopes-proof", "a06-characterization-vertices-proof", "a01-degree-and-slope", "bg-convex", "bg-mod"],
+    "refs": [
+      "a06-canonical-slopes-proof",
+      "a06-characterization-vertices-proof",
+      "a01-degree-and-slope",
+      "bg-convex",
+      "bg-mod"
+    ],
     "body": "Definition 10.9 (Canonical filtration, canonical polygon, successive slopes). Let M != 0 be a lattice of rank r over O, and (M_i)_(i<=s) the chain of Corollary 10.8. A function on {0,...,r} is called concave if its second differences are nonpositive.\nThe chain (M_i) is the canonical filtration of M; the M_i are its terms.\nThe canonical polygon of M is the concave function p_M : [0,r] -> R whose graph is the upper boundary of (Characterization), that is, the least concave function on [0,r] with p_M(g)>=d_M(g) for all integers 0<=g<=r (the least concave majorant of d_M).\nThe successive slopes of M are the numbers mu_j(M)=p_M(j)-p_M(j-1), 1<=j<=r.\nFor a Euclidean lattice X of rank r let nd_j(X)=exp(-mu_j(X)) for 1<=j<=r; thus nd_1(X)<=...<=nd_r(X).\nHence mu_j(M)=mu(i) for rk M_(i-1)<j<=rk M_i, mu_1(M)=mu_max(M) and mu_r(M)=mu_min(M), so that nd_1(X)=nd_min(X) and nd_r(X)=eta_det(X) for a Euclidean lattice X of rank r."
   },
   {
     "kind": "proof",
     "name": "a08-euclidean-module-proof",
-    "refs": ["a08-euclidean-module", "a01-euclidean-bridge", "a06-canonical-slopes-proof", "a06-characterization-unique-proof", "a06-transport-proof", "a05-shift-proof", "a04-threshold-containment-proof", "a07-polygon-and-slopes"],
+    "refs": [
+      "a08-euclidean-module",
+      "a01-euclidean-bridge",
+      "a06-canonical-slopes-proof",
+      "a06-characterization-unique-proof",
+      "a06-transport-proof",
+      "a05-shift-proof",
+      "a04-threshold-containment-proof",
+      "a07-polygon-and-slopes",
+      "bg-module-field"
+    ],
     "body": "Proof of Theorem 10.1. For X=0 the chain consists of X_0=0; let X != 0. The first assertion is Corollary 10.8(a) and (Characterization) for O=Z; the second one is Theorem 10.7(c). If X is a module lattice, the X_i are therefore invariant under zeta, and their ranks are multiples of n, as the spaces X_i tensor Q are vector spaces over K. Hence the X_i are saturated submodules, and s <= k.\nIt remains to prove that the chain is that of Definition 9.3. Let t=mu_max(X)=-ln nd_min(X); so X^(>=t)=X_1 (Corollary 10.8(a), (b)). Then deg W-t rk W<=0 for all sublattices W of X, with equality if and only if W=0 or nd(W)=nd_min(X); by Theorem 10.7(b), X_1 contains all these W, and is the destabilizing sublattice of X. By Corollary 10.8(c) the same argument applies to X_i/X_(i-1) in X/X_(i-1) for every i."
   }
 ]

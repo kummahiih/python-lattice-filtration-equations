@@ -39,7 +39,7 @@
       "a04-score",
       "a04-quotient-landing"
     ],
-    "body": "Taking F for B or Y in the same landing statement shows that F contains every admissible Y and is contained in every admissible saturated B. All maximizers satisfy mu_min(Y)>=t by the score-difference argument, so they lie in F. Since F was chosen among maximizers, it is the largest of them. Ties need not be unique."
+    "body": "Taking F for B or Y in the same landing statement shows that F contains every admissible Y and is contained in every admissible saturated B. All maximizers satisfy mu_min(Y)>=t by the score-difference argument, so they lie in F. Since F was chosen among maximizers, it is the largest of them."
   },
   {
     "kind": "lemma",

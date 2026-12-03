@@ -10,6 +10,12 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(tokenize('"a b" \\mu'), ('"a b"', "\\mu"))
         self.assertEqual(tokenize('  μ\n  <  2'), ('μ', '<', '2'))
 
+    def test_math_operator_spelling_and_spacing_are_not_conflated(self):
+        self.assertEqual(tokenize("a<->b -> c >= d"), ("a", "<->", "b", "->", "c", ">=", "d"))
+        self.assertEqual(tokenize("x <= y"), ("x", "<=", "y"))
+        self.assertEqual(tokenize("x < = y"), ("x", "<", "=", "y"))
+        self.assertEqual(tokenize('"a < = b"'), ('"a < = b"',))
+
     def test_only_canonical_closed_records_are_encoded(self):
         a = Record("import", "basic", (), "A result with hypotheses.")
         b = Record("statement", "test-target", ("basic",), "μ < 2")

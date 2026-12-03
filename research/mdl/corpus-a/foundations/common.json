@@ -32,8 +32,19 @@
   {
     "kind": "definition",
     "name": "bg-mod",
-    "refs": ["bg-euclid"],
+    "refs": [
+      "bg-euclid"
+    ],
     "body": "For n a power of two, R is Z[x]/(x^n+1). A module lattice of rank k over R is a Euclidean lattice of rank kn with rational inner products and a lattice isometry z acting as x, with z^n = -1. Its submodules are sublattices invariant under z; a primitive one is saturated. Their module rank is Euclidean rank divided by n. For a nonzero Euclidean lattice X the normalized determinant is det(X)^(1/rank(X)); the minimum normalized determinant is the minimum over nonzero sublattices, and the maximum quotient normalized determinant is the maximum over nonzero primitive quotients. Semistability is equality of the normalized determinant with the minimum. The destabilizer, when it exists, is the largest minimizing nonzero sublattice; the canonical chain is defined by recursively taking it in the remaining quotient."
+  },
+  {
+    "kind": "lemma",
+    "name": "bg-module-field",
+    "refs": [
+      "bg-mod",
+      "bg-ideals"
+    ],
+    "body": "For n=2^k, translate x^n+1 by one. Modulo two the translated polynomial is x^n, since raising to a power of two is Frobenius in characteristic two. Its constant coefficient is two. Eisenstein at two gives irreducibility over Q. Thus Q[x]/(x^n+1) is a field of degree n. An x-invariant rational subspace of a module lattice is a subspace over this field, and its rational rank is divisible by n."
   },
   {
     "kind": "import",

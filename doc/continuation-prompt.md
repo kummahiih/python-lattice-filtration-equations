@@ -80,8 +80,10 @@ The [A01–A03 working packets](../research/mdl/corpus-a/foundations/README.md)
 now give source, conventional, category and hybrid candidates for the
 foundation block. The [A04–A08 working packets](../research/mdl/corpus-a/thresholds/README.md)
 draft the threshold extension, and the [A09–A11 working packets](../research/mdl/corpus-a/polygons/README.md)
-complete the draft inventory. Review exact source transcription and all aligned obligations before
-freeze. Final equivalence and the token-transcription policy are not yet frozen. Do not score
+complete the draft inventory. The [first review pass](../research/mdl/corpus-a/REVIEW-PASS-01.md)
+records mathematical corrections, and the [draft protocol](../research/mdl/corpus-a/PROTOCOL-DRAFT.md)
+records candidate normalization and accounting. Review the exact
+source transcription and all aligned obligations before freeze. Final equivalence and the token-transcription policy are not yet frozen. Do not score
 while these gates are open. Keep both cleaned lanes on the
 same proof obligations, including common background charges.
 
