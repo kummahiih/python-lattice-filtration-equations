@@ -466,4 +466,23 @@ theorem reversed_trichotomy_of_weak (d t encodedD encodedT : Int)
   exact ⟨(show t < d ↔ -d < -t by omega).trans h.1,
     (show d = t ↔ -d = -t by omega).trans h.2⟩
 
+/-- Weights one and two turn squared-coordinate units into a
+finite ledger bounded by twice the coordinate total.
+Weights and nonnegative coordinate units are supplied, not
+inferred from a trace basis. -/
+theorem sum_trace_weight_cap (weights : List (Int × Int))
+    (units_nonneg : ∀ p ∈ weights, 0 ≤ p.2)
+    (weights_one_or_two : ∀ p ∈ weights, p.1 = 1 ∨ p.1 = 2) :
+    (weights.map (fun p => p.1 * p.2)).sum ≤
+      2 * (weights.map Prod.snd).sum := by
+  induction weights with
+  | nil => simp
+  | cons p ps ih =>
+    have hp := units_nonneg p (by simp)
+    have hw := weights_one_or_two p (by simp)
+    have tail := ih (fun q hq => units_nonneg q (by simp [hq]))
+      (fun q hq => weights_one_or_two q (by simp [hq]))
+    simp only [List.map_cons, List.sum_cons]
+    rcases hw with h | h <;> rw [h] <;> omega
+
 end SlopeProof

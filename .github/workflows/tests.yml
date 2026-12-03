@@ -104,6 +104,7 @@ jobs:
       - run: python -m lattice_filtration_equations.isometry_congruence
       - run: python -m lattice_filtration_equations.projection_boolean
       - run: python -m lattice_filtration_equations.trace_degree
+      - run: python -m lattice_filtration_equations.spectral_transport
   lean:
     runs-on: ubuntu-latest
     steps:

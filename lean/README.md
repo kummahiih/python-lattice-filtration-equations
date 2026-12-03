@@ -260,3 +260,7 @@ LVI composes sign reversal with weak order reflection to
 recover a strict comparison and equality in an integer
 ledger. It does not construct the trace form or formalize
 the degree expression and its exponential encoding.
+
+LVII bounds a finite integer ledger with given weights one
+or two by twice its unweighted total. It does not construct
+the normalized trace basis or bound eigenvalues formally.
