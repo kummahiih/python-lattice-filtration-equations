@@ -1,0 +1,14 @@
+[
+  {
+    "kind": "lemma",
+    "name": "a02-volume-bridge",
+    "refs": [
+      "bg-finite",
+      "a01-equation-10-2",
+      "bg-linear",
+      "bg-ideals",
+      "bg-log-order"
+    ],
+    "body": "For each fixed positive rank g, specialize the arithmetic volume to the local module unit balls at the finite places and to the metric balls at infinity. In a field pseudo-basis the finite measure product is the reciprocal of the product of the coefficient ideal norms. Relative to the standard ball, each archimedean volume factor is det(H_v)^(-N_v/2) by diagonalizing the Gram matrix and counting real dimensions. Thus inverse product measure equals C_(E,g) exp(-N deg W), where the positive constant contains only field, rank and reference normalization. This follows by the pseudo-basis identity; no constant compares different ranks."
+  }
+]
