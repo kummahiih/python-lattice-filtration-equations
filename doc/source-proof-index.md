@@ -10,6 +10,8 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 
 | Printed item | Dependencies used in this translation | Upstream Lean path and declaration | Local status |
 | --- | --- | --- | --- |
+| 1.2 (15): rational lattices, metric dual and orthogonal summands | Integral bases, determinant and pairing | proof/QL/LinAlg/Form/Lattice.lean: mem_dualLattice, IsIntegralOn.le_dualLattice, isBasis_dualFamily, isSummand_iff_exists; Form/Matrix.lean: bilin_inv_mulVec | Concordance [LII](lattice-conventions-concordance.md); exact dual and basis-index Example |
+| 9.4 (43–44): algebraic dual, relative trace/norm, Gaussian form notation | 1.2; inverse form; relative positive order; Appendix A.2 | proof/QL/LinAlg/Form/Matrix.lean: sesq_mulVec; Positive/Relative.lean: le_trace_smul, trace_inv_mul_le_card; proof/QL/P01/Part1/Tools/Masses.lean: rhoForm_smul | Concordance [LII](lattice-conventions-concordance.md); exact relative spectral Example; Local Lean capped sum |
 | 9.3 (42–43): Euclidean/module ranks, action, saturation and scalar restriction | 10.1 for term invariance; irreducibility of the power-of-two polynomial; orthogonal projection and dual pairing | proof/QLStatement/Base/Lattice/Modules.lean: IsModLat, IsSubmod, IsRational; proof/QL/Lattice/Module/Basic.lean: sq, dvd_rk, sub, along, dual; Module/Filtration.lean: semistable_iff | Concordance [LI](module-definition-concordance.md); exact typed metric quotient, support and sign Example; Local Lean rank equality |
 | 10.3, 10.4 (54–55): lattice, metrics, rank and degree | Number field places; fractional ideals; quotient metric; 10.5 for slope extrema | proof/QL/Lattice/Hermitian/Basic.lean and Degree/TopPower.lean: IsPseudoBasis.deg_eq, Metric.deg_idealLine; Degree/Covolume.lean: Metric.covol_eq | Concordance [XLIII](hermitian-definition-concordance.md); mixed-place Example; Local Lean integer cancellation and offset |
 | 10.5 (55–56): Additivity, Index and Images | 10.3–10.4; pseudo-bases, orthogonal projections, determinants, finite index | proof/QL/Lattice/Hermitian/Degree/Additivity.lean: QL.HermitianLattice.deg_eq_add_quotient, rk_eq_add_quotient, mu_quotient_le_mu_imageUnder_operatorNorm; Degree/Index.lean: QL.HermitianLattice.IsPair.exists_sub, QL.Metric.deg_eq_sub_log_relIndex; Degree/Scaling.lean: QL.Metric.deg_le_deg_imageUnder | Translated [XXXII](degree-laws-translation.md); upstream quotient, index, and image proofs read; exact Euclidean Example; Local Lean integer ledgers |
@@ -45,7 +47,7 @@ Sections 1–8 are Part 1, 9–13 Part 2, 14–25 Part 3, 26–30 Part 4, and 31
 
 | Section | Printed start | Indexed proof and definition items | Status |
 | --- | ---: | --- | --- |
-| §1 | 14 | T 1.1, D 1.2, D 1.3, T 1.4, C 1.5 | Pending |
+| §1 | 14 | T 1.1, D 1.2, D 1.3, T 1.4, C 1.5 | Definition 1.2 concordance above; others not translated |
 | §2 | 22 | P 2.1, D 2.2, P 2.3, D 2.4, L 2.5 | Pending |
 | §3 | 25 | D 3.1, D 3.2, L 3.3, D 3.4, T 3.5, P 3.8 | Pending |
 | §4 | 28 | D 4.1, L 4.2, P 4.4, C 4.6, D 4.7, L 4.8, L 4.9, T 4.11 | Pending |
@@ -53,7 +55,7 @@ Sections 1–8 are Part 1, 9–13 Part 2, 14–25 Part 3, 26–30 Part 4, and 31
 | §6 | 34 | L 6.1, P 6.3 | Pending |
 | §7 | 36 | L 7.1, L 7.2, P 7.3, P 7.4, P 7.5 | Pending |
 | §8 | 39 | See upstream index | Pending |
-| §9 | 41 | T 9.1, D 9.3, D 9.5, L 9.6, D 9.7, D 9.8, C 9.9, D 9.10, C 9.11 | Definition 9.3 structural concordance above; other items not translated |
+| §9 | 41 | T 9.1, D 9.3, D 9.5, L 9.6, D 9.7, D 9.8, C 9.9, D 9.10, C 9.11 | Definition 9.3 and Convention 9.4 structural concordances above; other items not translated |
 | §10 | 53 | T 10.1, D 10.3, D 10.4, L 10.5, L 10.6, T 10.7, C 10.8, D 10.9, L 10.10, L 10.11, D 10.12, L 10.13 | Written translation and concordance above; not a full local formalization |
 | §11 | 60 | D 11.1, C 11.2, D 11.3, C 11.4, L 11.5, L 11.6, D 11.7, P 11.8, D 11.9, L 11.10, P 11.11, L 11.12, T 11.14, C 11.15, C 11.17 | 11.1–11.6 translated above; operational decoding not being implemented; other mathematical coverage pending |
 | §12 | 69 | D 12.1, C 12.2, L 12.4, D 12.5, L 12.6, P 12.7, D 12.8, L 12.9, C 12.10, L 12.13 | Pending |

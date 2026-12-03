@@ -517,6 +517,19 @@ alternatives, runnable slices and conditional local Lean results.
   neighboring statements separately; do not turn definitions
   into sampling, decoding, or other operational procedures.
 
+## LII checkpoint and next increment (LIII)
+
+- [LI](module-definition-concordance.md) merged in [PR #76](https://github.com/kummahiih/python-lattice-filtration-equations/pull/76); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47119757385) passed.
+- [LII](lattice-conventions-concordance.md) covers Definition 1.2
+  and Convention 9.4, separating exact basis geometry, the
+  algebraic dual, and the relative trace/norm.
+- Next: concord Definition 1.3 with the form and scalar-width
+  Gaussian mass of Appendix A.2, including the inverse
+  covariance convention and a fixed exact normalization
+  example. Keep the distribution definition separate from
+  generating samples and from the neighboring operational
+  statements; do not implement those statements.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

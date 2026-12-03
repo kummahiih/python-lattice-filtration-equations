@@ -238,3 +238,7 @@ real Gaussian weights, the metric deformation or convergence.
 LI checks only the integral rank equality under halving an even ring
 degree and doubling the module rank. The cyclotomic field action,
 saturation and metric quotient are not formalized by that equality.
+
+LII reuses the finite paired majorant to bound a sum of supplied
+integer-scaled eigenvalues by one uniform cap per entry; it does not
+formalize the dual metric or find eigenvalues.
