@@ -241,7 +241,8 @@ theorem chain_vanishing_trivializes_target {Q T : Type} (g : Q → T) (zero : T)
     ∀ y, y = zero := by
   intro y
   obtain ⟨x, hx⟩ := onto y
-  by_contra hy
+  apply Classical.byContradiction
+  intro hy
   obtain ⟨t, a, b, c, d, h1, h2, h3, h4⟩ := nonzero ⟨x, fun hz => hy (hx.symm.trans hz)⟩
   exact vanishing_contradiction t a b c d h1 h2 h3 h4
 
