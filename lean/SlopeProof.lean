@@ -765,4 +765,11 @@ theorem filtered_forms_exchange (a b c : Int) :
 theorem filtered_forms_diagonal (a : Int) :
     (a + 0) + (a + 0) = 2 * a := by omega
 
+/-! LXXIV: the first pair is evaluated only after all three later
+scalar detections vanish. -/
+theorem tensor_power_first_pair (a b c d : Int)
+    (hb : b = 0) (hc : c = 0) (hd : d = 0) :
+    a + b + c + d = a := by
+  simp [hb, hc, hd]
+
 end SlopeProof

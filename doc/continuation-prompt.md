@@ -114,8 +114,8 @@ translate 21.1–21.4 with only the needed partition indexing from 16.3.
 The [chart coefficient spaces and norms](tensor-square-norms-translation.md)
 cover 21.5–21.7. The [joint orbit and filtered forms block](filtered-forms-translation.md)
 covers 21.8–21.9 and the needed structural conditions of 19.4.
-Continue with tensor-power composition and the minimum isotypic
-component (25.5–25.6). Keep the frozen A and B experiments
+[Tensor-power composition and minimal isotypic selection](tensor-power-filtration-translation.md)
+cover 25.5–25.6. Continue with weighted flags and their optimum (25.7–25.11). Keep the frozen A and B experiments
 unchanged and choose C dependency inclusions by the mathematical
 needs of the selected statements, not measured lengths.
 
