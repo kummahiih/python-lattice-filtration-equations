@@ -31,3 +31,10 @@ class CorpusADraftAssemblyTests(unittest.TestCase):
             self.assertEqual(tuple(row.name for row in shares), common)
             registers.append(shares)
         self.assertTrue(all(reg == registers[0] for reg in registers[1:]))
+
+    def test_source_keeps_candidate_family_distinct_from_a_member(self):
+        streams, _ = assemble_corpus_a(ROOT)
+        original = {row.name: row.body for row in streams["original"]}
+        self.assertIn("for all W in calW", original["a11-candidate-polygon"])
+        self.assertIn("p_calW(rk W)", original["a11-candidate-polygon"])
+        self.assertIn("some X in calW", original["a11-recover-terms-proof"])

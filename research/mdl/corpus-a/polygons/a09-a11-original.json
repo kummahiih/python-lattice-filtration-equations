@@ -2,55 +2,92 @@
   {
     "kind": "statement",
     "name": "a09-parallelogram",
-    "refs": ["a01-lattices", "a01-degree-and-slope"],
+    "refs": [
+      "a01-lattices",
+      "a01-degree-and-slope"
+    ],
     "body": "Lemma 10.10 (Parallelogram rule; the degree of a rank-one submodule). Let M be a lattice over O. (a) For saturated submodules W,W' of M and the saturation Y of W+W' we have deg W + deg W' <= deg(W intersect W') + deg Y."
   },
   {
     "kind": "statement",
     "name": "a09-rank-one",
-    "refs": ["a01-lattices", "a01-degree-and-slope"],
+    "refs": [
+      "a01-lattices",
+      "a01-degree-and-slope"
+    ],
     "body": "(b) For 0 != x in M the saturated rank-one submodule ell = M intersect Ex has deg ell >= -mean_v ln||x||_v."
   },
   {
     "kind": "proof",
     "name": "a09-parallelogram-proof",
-    "refs": ["a09-parallelogram", "a02-images-proof", "a02-index-proof", "a02-additivity-proof", "bg-linear"],
+    "refs": [
+      "a09-parallelogram",
+      "a02-images-proof",
+      "a02-index-proof",
+      "a02-additivity-proof",
+      "bg-linear"
+    ],
     "body": "(a) If W is contained in W', both sides are equal; let W not be contained in W'. The canonical map from W/(W intersect W') to Y/W', two lattices of the same rank, is injective, and at every place it is the restriction of an orthogonal projection, so that its operator norm is at most one. By (Images) and (Index), deg W/(W intersect W') <= deg(Y/W'), and the assertion follows by (Additivity)."
   },
   {
     "kind": "proof",
     "name": "a09-rank-one-proof",
-    "refs": ["a09-rank-one", "a01-degree-and-slope", "bg-ideals"],
+    "refs": [
+      "a09-rank-one",
+      "a01-degree-and-slope",
+      "bg-ideals"
+    ],
     "body": "(b) We have ell = a x with a fractional ideal a containing O; hence Nm(a) <= 1."
   },
   {
     "kind": "statement",
     "name": "a10-proper-term",
-    "refs": ["a01-lattices", "a01-degree-and-slope", "a07-polygon-and-slopes"],
+    "refs": [
+      "a01-lattices",
+      "a01-degree-and-slope",
+      "a07-polygon-and-slopes"
+    ],
     "body": "Lemma 10.11 (A criterion for terms of the canonical filtration). Let W be a saturated submodule of rank g of a lattice M over O, 0<g<rk M, and let u : {0,...,rk M} -> R be a concave function with u >= d_M. If 2 deg W > u(g-1)+u(g+1), then W is a nonzero proper term of the canonical filtration of M."
   },
   {
     "kind": "proof",
     "name": "a10-proper-term-proof",
-    "refs": ["a10-proper-term", "a06-characterization-vertices-proof", "a09-parallelogram-proof", "bg-linear", "bg-convex"],
+    "refs": [
+      "a10-proper-term",
+      "a06-characterization-vertices-proof",
+      "a09-parallelogram-proof",
+      "bg-linear",
+      "bg-convex"
+    ],
     "body": "Let p=p_M. As p is the least concave function with p>=d_M, we have u>=p on {0,...,rk M}. Hence 2p(g)>=2 deg W>u(g-1)+u(g+1)>=p(g-1)+p(g+1). Therefore (g,p(g)) is a vertex of the graph of p, and it corresponds to a nonzero proper term M' of the canonical filtration, by (Characterization).\nSuppose that W != M', and let g-c<g be the rank of W intersect M'; then the saturation of W+M' has rank g+c. By Lemma 10.10(a) and the concavity of p, 2 deg W <= deg W + deg M' <= p(g-c)+p(g+c) <= p(g-1)+p(g+1), a contradiction."
   },
   {
     "kind": "definition",
     "name": "a11-candidate-polygon",
-    "refs": ["a07-polygon-and-slopes", "bg-convex"],
-    "body": "Definition 10.12 (The polygon p_W). Let M be a lattice of rank r over O, and W a finite set of saturated submodules of M with 0,M in W. Let p_W be the least concave function on {0,...,r} with p_W(rk W) >= deg W for all W in W.\nThus p_W(0)=0, p_W(r)=deg M and p_W<=p_M on {0,...,r}. If W is a chain of terms of the canonical filtration, p_W interpolates linearly between the corresponding points."
+    "refs": [
+      "a07-polygon-and-slopes",
+      "bg-convex"
+    ],
+    "body": "Definition 10.12 (The polygon p_calW). Let M be a lattice of rank r over O, and calW a finite set of saturated submodules of M with 0,M in calW. Let p_calW be the least concave function on {0,...,r} with p_calW(rk W) >= deg W for all W in calW.\nThus p_calW(0)=0, p_calW(r)=deg M and p_calW<=p_M on {0,...,r}. If calW is a chain of terms of the canonical filtration, p_calW interpolates linearly between the corresponding points."
   },
   {
     "kind": "statement",
     "name": "a11-recover-terms",
-    "refs": ["a11-candidate-polygon", "a07-polygon-and-slopes"],
-    "body": "Lemma 10.13 (Terms determined by an upper bound for the canonical polygon). Let U be a lattice over O, W a finite set of saturated submodules of U that contains 0 and U, and eta' >= 0 with p_U <= p_W + eta' on {0,...,rk U}. Then W contains every nonzero proper term of the canonical filtration of U whose rank g satisfies mu_g(U)-mu_(g+1)(U)>2 eta'."
+    "refs": [
+      "a11-candidate-polygon",
+      "a07-polygon-and-slopes"
+    ],
+    "body": "Lemma 10.13 (Terms determined by an upper bound for the canonical polygon). Let U be a lattice over O, calW a finite set of saturated submodules of U that contains 0 and U, and eta' >= 0 with p_U <= p_calW + eta' on {0,...,rk U}. Then calW contains every nonzero proper term of the canonical filtration of U whose rank g satisfies mu_g(U)-mu_(g+1)(U)>2 eta'."
   },
   {
     "kind": "proof",
     "name": "a11-recover-terms-proof",
-    "refs": ["a11-recover-terms", "a10-proper-term-proof", "a06-canonical-slopes-proof", "a07-polygon-and-slopes"],
-    "body": "Let Y be a nonzero proper term of such a rank g, and let p=p_U; so 2p(g)-2 eta'>p(g-1)+p(g+1). As p-eta'<=p_W<=p, it follows that 2p_W(g)>=2p(g)-2 eta'>p(g-1)+p(g+1)>=p_W(g-1)+p_W(g+1). Hence some X in W of rank g has deg X=p_W(g), as otherwise a smaller value at g would define a smaller concave function with the property of p_W in Definition 10.12. As 2 deg X>p(g-1)+p(g+1), X is a nonzero proper term by Lemma 10.11, with u=p. Since X and Y are terms of the same rank, X=Y."
+    "refs": [
+      "a11-recover-terms",
+      "a10-proper-term-proof",
+      "a06-canonical-slopes-proof",
+      "a07-polygon-and-slopes"
+    ],
+    "body": "Let Y be a nonzero proper term of such a rank g, and let p=p_U; so 2p(g)-2 eta'>p(g-1)+p(g+1). As p-eta'<=p_calW<=p, it follows that 2p_calW(g)>=2p(g)-2 eta'>p(g-1)+p(g+1)>=p_calW(g-1)+p_calW(g+1). Hence some X in calW of rank g has deg X=p_calW(g), as otherwise a smaller value at g would define a smaller concave function with the property of p_calW in Definition 10.12. As 2 deg X>p(g-1)+p(g+1), X is a nonzero proper term by Lemma 10.11, with u=p. Since X and Y are terms of the same rank, X=Y."
   }
 ]

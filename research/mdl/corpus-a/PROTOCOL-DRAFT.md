@@ -20,7 +20,9 @@ accepting the packet merely because it parses.
    surrounding compound subscripts and exponents. Transcribe the
    corresponding paper glyphs without changing strictness, precedence,
    signs, significance or argument order. Do not equate ASCII Latin
-   symbols that happen to be visually similar to Greek symbols. Any
+   symbols that happen to be visually similar to Greek symbols; retain
+   calligraphic families distinct from ordinary member variables (e.g.
+   calW versus W). Any
    mapping of notation such as mu or wedge must be one-to-one and
    documented for the domain. No alpha-renaming by optimization.
    Keep record IDs syntax separate from mathematical variable names.

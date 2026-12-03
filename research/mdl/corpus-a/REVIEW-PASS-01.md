@@ -85,3 +85,11 @@ identically. The field-generation fact in A08 and rank-prefix
 simplification in A05 should have the same admitted elementary
 background in every lane, without charging an explanation to one
 editorial variant while making it invisible in another.
+
+The second visual check of printed p. 60 caught a glyph collision:
+the calligraphic candidate family and an ordinary member had both
+become W in ASCII. The original records now spell the family calW
+and its polygon p_calW, retaining the rank constraint “for all W in
+calW” and the recovery claim “some X in calW”. The signs in the
+vertical approximation and both strict proper-rank comparisons
+were checked against the rendered page. Other proof review remains.
