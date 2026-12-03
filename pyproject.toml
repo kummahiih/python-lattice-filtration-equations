@@ -7,6 +7,8 @@ name = "python-lattice-filtration-equations"
 version = "0.8.0"
 description = "Exact small Euclidean lattice filtrations expressed as category equations"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "lean/UPSTREAM-LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["sympy==1.14.0", "python-category-equations @ git+https://github.com/kummahiih/python-category-equations.git@77fe468c8b05159eb74de25540d649afc9f26395"]
 
