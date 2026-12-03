@@ -193,3 +193,5 @@ XXXII adds conditional integer Lean ledgers for the rank-two Schur determinant e
 XXXIII adds pointwise antitonicity of annihilators and the sign reversal of attained integer extrema. The double annihilator identity, number-field metric duality and the canonical dual filtration are source-grounded arguments in the documentation, not full local Lean theorems. Exact Python tests compare the projected Gram matrices and dual typed paths.
 
 XXXIV adds cleared integer identities for the exterior slope coefficient and composition of supplied rank-scaled losses. These arithmetic lemmas assume the multiplicity or place log data; local Lean does not prove Kronecker or compound determinants, number-field scaling, or correspondence to the exact Python checker.
+
+XXXV adds an injective Fin encoding of integer coordinates in supplied bounded intervals. The metric coordinate bound, exterior sublattice reconstruction, Grayson's finite-fiber argument, and the original Lean reduced-basis proof are not reproduced in local Lean. The chapter distinguishes the two Euclidean finiteness arguments and runs an exact rank-four graph and Gram example.

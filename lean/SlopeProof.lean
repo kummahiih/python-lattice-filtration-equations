@@ -140,4 +140,19 @@ theorem scaling_losses_compose (d r u v : Int) :
   rw [Int.mul_add]
   omega
 
+/-- Encode an integer in the interval [-b,b] by its nonnegative offset.
+No geometric assertion that such a bound exists is used here. -/
+def boundedCoordinate (b : Nat) (x : Int)
+    (lo : -(b : Int) ≤ x) (hi : x ≤ (b : Int)) : Fin (2*b+1) :=
+  ⟨(x + (b : Int)).toNat, by omega⟩
+
+theorem boundedCoordinate_injective (b : Nat) (x y : Int)
+    (xlo : -(b : Int) ≤ x) (xhi : x ≤ (b : Int))
+    (ylo : -(b : Int) ≤ y) (yhi : y ≤ (b : Int))
+    (h : boundedCoordinate b x xlo xhi = boundedCoordinate b y ylo yhi) :
+    x = y := by
+  have offset := congrArg Fin.val h
+  change (x + (b : Int)).toNat = (y + (b : Int)).toNat at offset
+  omega
+
 end SlopeProof

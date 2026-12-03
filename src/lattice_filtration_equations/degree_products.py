@@ -52,13 +52,19 @@ def wedge_incidence(rank, grade):
     return supports, counts
 
 
+def compound_gram(gram, supports):
+    """Compound matrix on an ordered list of equal-cardinality supports."""
+    supports = tuple(supports)
+    return tuple(tuple(determinant(tuple(tuple(gram[i][j] for j in t) for i in s))
+                       for t in supports) for s in supports)
+
+
 def exterior_certificate(gram, grade):
     """Return exterior rank, Gram determinant, and multiplicity per base index."""
     M = Lattice("M", gram)
     supports, counts = wedge_incidence(M.rank, grade)
     # This is the matrix of all grade-size minors, not just principal minors.
-    compound = tuple(tuple(determinant(tuple(tuple(M.gram[i][j] for j in t) for i in s))
-                           for t in supports) for s in supports)
+    compound = compound_gram(M.gram, supports)
     actual = determinant(compound)
     if actual != M.det_squared**counts[0]:
         raise ArithmeticError("Compound determinant identity failed")
