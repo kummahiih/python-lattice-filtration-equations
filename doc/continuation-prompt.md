@@ -478,6 +478,17 @@ alternatives, runnable slices and conditional local Lean results.
   separate proper-subspace block. Stop at mathematical estimates;
   do not implement operational use.
 
+## XLIX checkpoint and next increment (L)
+
+- [XLVIII](gaussian-tilt-translation.md) merged in [PR #73](https://github.com/kummahiih/python-lattice-filtration-equations/pull/73); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47104571938) passed.
+- [XLIX](gaussian-envelopes-translation.md) covers A.5 and A.6(a)
+  with (A.1), distinguishing the weighting metric from the ball
+  metric and a shifted conditional sum from a centered product.
+- Next: translate A.6(b) and A.7 on proper-subspace mass, using
+  the two metric deformations and A.5 where appropriate. Then
+  reassess the next pure-mathematical dependency in the source
+  index. Do not construct sampling or decoding procedures.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

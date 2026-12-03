@@ -366,4 +366,13 @@ theorem weaken_tail_bound (tail : Int → Int) (tight weak limit : Int)
     tail weak ≤ limit :=
   Int.le_trans (anti tight weak threshold) bound
 
+/-- XLIX: after scaling to common integer units, isolate the origin
+budget in a Gaussian mass self-bound. The hypothesis on the remainder
+encodes the tail fraction being at most one half. -/
+theorem mass_self_bound_at_half
+    (nonzeroMass originBudget remainder : Int)
+    (tailEstimate : nonzeroMass ≤ originBudget + remainder)
+    (half : remainder + remainder ≤ nonzeroMass) :
+    nonzeroMass ≤ originBudget + originBudget := by omega
+
 end SlopeProof

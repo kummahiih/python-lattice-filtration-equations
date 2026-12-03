@@ -225,3 +225,8 @@ Fourier identity or real monotonicity is asserted by local Lean.
 XLVIII composes an ordered threshold change with an antitone tail
 functional and an existing upper bound in integer units. No real
 probability law or Gaussian concentration theorem is proved locally.
+
+XLIX proves the linear mass self-bound in common integer units once
+the origin budget and a remainder at most half the nonzero mass
+have been separated. The analytic tail and geometric hypotheses
+are not asserted by local Lean.

@@ -125,7 +125,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–XLVIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–XLIX) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -231,6 +231,9 @@ One continuous collection (I–XLVIII) develops both directions of the same appr
 
 48. [XLVIII — Gaussian tail and moment bounds](doc/gaussian-tilt-translation.md): Follow quadratic and linear changes of weight; compare the analytic conditions with exact rational counterexamples.
     Run `python -m lattice_filtration_equations.gaussian_tilt`.
+
+49. [XLIX — Ball cutoffs and Gaussian row bounds](doc/gaussian-envelopes-translation.md): Transfer the quadratic tail to a different metric and use a shifted row envelope, not a centered product equality.
+    Run `python -m lattice_filtration_equations.gaussian_envelopes`.
 
 ## Dependency security
 
