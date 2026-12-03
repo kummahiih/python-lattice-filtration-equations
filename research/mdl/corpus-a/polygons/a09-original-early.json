@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "statement",
+    "name": "a09-intro-det",
+    "refs": ["bg-euclid", "bg-convex"],
+    "body": "10 Slopes and the canonical filtration. Let X be a Euclidean lattice. To every sublattice W of X we assign the point (rk W,-ln det W) of R^2, the point corresponding to W, and we consider the upper boundary of the convex hull of these points, which form, up to the sign of the second coordinate, the canonical plot of X. Every vertex of the boundary corresponds to exactly one primitive sublattice. Indeed, for sublattices W and W' we have det(W intersect W') det(W+W') <= det W det W'; if two primitive sublattices W != W' corresponded to the same vertex, the point corresponding to W intersect W' or that corresponding to W+W' would lie above the boundary. The primitive sublattices that correspond to the vertices form a chain."
+  }
+]

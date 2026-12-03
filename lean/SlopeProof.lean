@@ -167,6 +167,16 @@ theorem boundedCoordinate_injective (b : Nat) (x y : Int)
   change (x + (b : Int)).toNat = (y + (b : Int)).toNat at offset
   omega
 
+/-- Euclidean opening bridge: the two equal finite-index corrections
+cancel when the genuine metric quotients have been compared. This
+does not construct the two saturations, isomorphism or metrics. -/
+theorem equal_index_determinant_bridge
+    (w x j k j0 x0 source target indexLoss : Int)
+    (wAdd : w = j0 + source) (kAdd : k = x0 + target)
+    (jIndex : j = j0 - indexLoss) (xIndex : x = x0 - indexLoss)
+    (contracting : source ≤ target) : w + x ≤ j + k := by
+  omega
+
 /-- The arithmetic at a proper corner, given the upper bounds. -/
 theorem strict_corner_of_upper_bound (w p left right uLeft uRight : Int)
     (degree_le : w ≤ p) (left_le : left ≤ uLeft) (right_le : right ≤ uRight)

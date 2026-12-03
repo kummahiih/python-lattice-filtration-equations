@@ -79,8 +79,8 @@ A01–A03 and the [draft background register](mdl-corpus-a-common-background.md)
 The [A01–A03 working packets](../research/mdl/corpus-a/foundations/README.md)
 now give source, conventional, category and hybrid candidates for the
 foundation block. The [A04–A08 working packets](../research/mdl/corpus-a/thresholds/README.md)
-draft the threshold extension. Continue with A09–A11 records.
-Review exact source transcription and all aligned obligations before
+draft the threshold extension, and the [A09–A11 working packets](../research/mdl/corpus-a/polygons/README.md)
+complete the draft inventory. Review exact source transcription and all aligned obligations before
 freeze. Final equivalence and the token-transcription policy are not yet frozen. Do not score
 while these gates are open. Keep both cleaned lanes on the
 same proof obligations, including common background charges.
