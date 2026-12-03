@@ -91,7 +91,9 @@ and the [threshold residual counterexamples](doc/mdl-threshold-residual-review.m
 [Corpus A pilot results](research/mdl/corpus-a/PILOT-RESULTS.md):
 the category packet used 12.17% more bits than the equally cleaned
 conventional packet under the preregistered protocol. This is a
-negative result for A; B and C will test reuse on broader corpora.
+negative result for A. [Corpus B pilot results](research/mdl/corpus-b/PILOT-RESULTS.md):
+the category packet was 9.84% larger than conventional, and the
+absolute gap grew by 984 bits. Corpus C is the next test.
 
 ## Install and run
 

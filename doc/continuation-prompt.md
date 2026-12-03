@@ -94,7 +94,9 @@ targets; preserve A's fixed input and negative comparison.
 The [Corpus B draft obligation audit](mdl-corpus-b-audit.md) and
 [Proposition 11.8 translation](module-intersection-determinant.md) set
 out the structural extension. Next audit 11.1–11.6 dependencies and
-assemble the four matched B packets before scoring B. Keep both cleaned lanes on the
+assemble the four matched B packets before scoring B. The [Corpus B pilot](../research/mdl/corpus-b/PILOT-RESULTS.md)
+was measured after a separate accepted freeze and reproduced. Proceed
+with the prespecified structural Corpus C dependencies and proofs. Keep both cleaned lanes on the
 same proof obligations, including common background charges.
 
 ## Translation quality review — 2026-12-03
