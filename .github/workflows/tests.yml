@@ -110,6 +110,7 @@ jobs:
       - run: python -m lattice_filtration_equations.prime_two
       - run: python -m lattice_filtration_equations.normalized_covolume
       - run: python -m lattice_filtration_equations.real_subfield
+      - run: python -m lattice_filtration_equations.integral_form_bounds
   lean:
     runs-on: ubuntu-latest
     steps:

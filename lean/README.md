@@ -284,3 +284,5 @@ covolume and logarithmic inequalities remain external.
 LXII checks the mixed-pairing cancellation for distinct
 supplied integer eigenvalues. The real eigenspaces,
 field-valued metric and canonical filtration remain external.
+
+LXIII combines the supplied Images, Index and Duality bounds in integer-scaled slope units. The relative spectrum and the lattice map to the dual are external.

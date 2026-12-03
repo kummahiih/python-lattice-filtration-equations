@@ -665,6 +665,18 @@ alternatives, runnable slices and conditional local Lean results.
   integral forms. Keep this to the structural mathematics
   and fixed examples.
 
+## LXIII checkpoint and next increment (LXIV)
+
+- [LXII](real-subfield-translation.md) merged in [PR #87](https://github.com/kummahiih/python-lattice-filtration-equations/pull/87); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47174518905) passed.
+- [LXIII](integral-form-bounds-translation.md) covers 15.8 and
+  15.9(a,b), using the image, index and duality bounds to control
+  slope. The category residual finds distinct pairs for an
+  exterior product; typed weights evaluate the retained pair.
+- Next: concord Definition 15.10 and translate the structural
+  statements of Lemma 15.11(a,b), pp. 99–100, on Weyl modules
+  and flag lines. Distinguish shared-basis flag products from
+  arbitrary products, and rank-one degree from support.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

@@ -553,4 +553,12 @@ theorem distinct_eigenvalues_pair_zero (a b pairing : Int)
   have diff : a - b ≠ 0 := by omega
   exact (Int.mul_eq_zero.mp product).resolve_left diff
 
+/-- Combine the supplied image, index and duality bounds in
+a common integer-scaled slope ledger. -/
+theorem slope_bound_of_image_dual_ledger (mu image dual cap : Int)
+    (imageEstimate : mu ≤ image + cap)
+    (indexBound : image ≤ dual)
+    (duality : dual = -mu) : 2 * mu ≤ cap := by
+  omega
+
 end SlopeProof
