@@ -84,6 +84,7 @@ jobs:
       - run: python -m lattice_filtration_equations.degree_products
       - run: python -m lattice_filtration_equations.slope_finiteness
       - run: python -m lattice_filtration_equations.slope_polygon_criterion
+      - run: python -m lattice_filtration_equations.slope_candidate_polygon
   lean:
     runs-on: ubuntu-latest
     steps:

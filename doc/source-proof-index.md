@@ -23,7 +23,7 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 | 10.2 (53–54): orthogonal example | 10.1 | Fig. 10.1 indexed upstream; exact example declaration not asserted | Source-read; XXX has a related exact example with different exponents |
 | 10.10(a,b) (59): parallelogram and rank-one bound | 10.3–10.5 Additivity, Images, Index | proof/QL/P01/Lemmas/Degrees.lean: QL.HermitianLattice.supermodular, le_deg_cut; proof/QL/Lattice/Hermitian/Degree/Laws.lean: deg_add_deg_le, deg_subquotient_le, neg_mean_log_le_deg_line | Translated XXXI; upstream proof bodies read; exact Euclidean rank-two Example; Local Lean integer ledger |
 | 10.11 (60): strict proper-term criterion | 10.8 Characterization, 10.9 least majorant, 10.10(a) | proof/QL/P01/Lemmas/Degrees.lean: HermitianLattice.criterion; proof/QL/Lattice/Slope/Polygon.lean: Degree.isTerm_of_concave | Translated [XXXVI](slope-polygon-criterion-translation.md); upstream bodies read; exact Example; Local Lean integer inequality slice |
-| 10.12–10.13 (60): finite candidate polygon and stage recovery | 10.8–10.11 | See upstream numbered-item index | Source-read; proof translation pending |
+| 10.12–10.13 (60): finite candidate polygon and stage recovery | 10.8 uniqueness, 10.9 slopes, 10.11 proper-term criterion | proof/QL/P01/Lemmas/Degrees.lean: HermitianLattice.isLeast_polygonOf, determined; proof/QL/Lattice/Slope/PolygonOf.lean: Degree.mem_of_polygon_le; proof/QL/Analysis/Polygon/Majorant.lean: IsPlot.mem_of_isVertex | Translated [XXXVII](slope-candidate-polygon-translation.md); upstream bodies read; exact Example; Local Lean integer error and lowering slices |
 
 ## Whole-paper coverage map
 

@@ -165,7 +165,7 @@ alternatives, runnable slices and conditional local Lean results.
   and a comparison with upstream Lean's criterion. Recheck exact
   XXXV workflow records and keep the algebra dependency unchanged.
 
-## XXXVI checkpoint and next increment (XXXVII)
+## XXXVI checkpoint (historical for the next step)
 
 - [XXXV](slope-finiteness-translation.md) merged in [PR #57](https://github.com/kummahiih/python-lattice-filtration-equations/pull/57) at df7366d2c63e53ec0152bdb572e65f23658fd05c; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47008179746) passed.
 - [XXXVI](slope-polygon-criterion-translation.md) translates Lemma 10.11.
@@ -173,12 +173,29 @@ alternatives, runnable slices and conditional local Lean results.
   excludes a distinct equal-rank candidate using the saturated diamond.
   The equal-block example shows why true rank bounds are not enough
   without concavity. Local Lean is only the conditional integer ledger.
-- Next: Definition 10.12 and Lemma 10.13. Read the upstream finite
+- The next task from this checkpoint was Definition 10.12 and Lemma 10.13. Read the upstream finite
   polygon and stage recovery proofs; show why a strict vertex of the
   candidate envelope must be attained, then use 10.11 with the true
   polygon as upper bound. Test a missing stage at the equality boundary
   and make the distinction between approximating the polygon and
   identifying actual submodules. Keep the algebra dependency unchanged.
+
+## XXXVII checkpoint and next increment (XXXVIII)
+
+- [XXXVI](slope-polygon-criterion-translation.md) merged in [PR #58](https://github.com/kummahiih/python-lattice-filtration-equations/pull/58) at da99d810cc4ccec18369252a1240914a266970b4 after both exact-head workflows passed; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47017020421) passed.
+- [XXXVII](slope-candidate-polygon-translation.md) translates Definition
+  10.12 and Lemma 10.13. It derives attainment by lowering an
+  unattained strict corner, preserves candidate identity in a frozen
+  witness graph, and gives a missing stage at gap exactly twice the
+  approximation error.
+- Next: a faithful standalone translation of Lemma 10.6 (slope
+  vanishing), read the exact statement and upstream body again.
+  Trace the implications through the quotient by the kernel, image
+  and saturation; distinguish metric inequalities from typed maps
+  and prove the strict and equality cases carefully. Reuse 10.5
+  and the source audit, and prepare the faithful follow-up for 10.7.
+  Do not treat the alternate supermodular score proof as the source
+  proof. Keep the algebra dependency unchanged.
 
 ## Method for each proof
 
