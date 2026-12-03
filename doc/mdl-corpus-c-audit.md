@@ -58,3 +58,8 @@ The next block is the pseudo-basis and Pieri comparison,
 triangular coordinates within each weight, normalized Pieri maps,
 and the Pieri norm product and bound. Next verify the projection
 order and assembly of the weak Weyl filtration in 20.14–20.16.
+
+[LXX](weak-weyl-assembly-translation.md) covers 20.14–20.16 and
+finishes the selected §20 concordance. The next coherent block is
+21.1–21.4 because the theorem uses the affine chart lemma. Include
+only the necessary shape formula from 16.3.

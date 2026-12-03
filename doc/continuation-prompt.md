@@ -108,8 +108,9 @@ the later application chapters. The [20.1–20.3 concordance](weyl-weights-trans
 covers the weak Weyl vocabulary and metric transport. The [20.4–20.8 weak Weyl criterion](weak-weyl-criterion-translation.md)
 separates the ordered integral agreement from orthogonal decomposition.
 The [pseudo-basis and Pieri comparison](semistandard-pieri-translation.md)
-now covers 20.9–20.13. Continue with projection and assembly
-of the weak Weyl filtration (20.14–20.16). Keep the frozen A and B experiments
+now covers 20.9–20.13. The [assembly](weak-weyl-assembly-translation.md)
+finishes 20.14–20.16. Continue with 21.1–21.4, using only the
+needed partition indexing from 16.3. Keep the frozen A and B experiments
 unchanged and choose C dependency inclusions by the mathematical
 needs of the selected statements, not measured lengths.
 
