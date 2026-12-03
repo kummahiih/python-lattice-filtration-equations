@@ -280,3 +280,7 @@ formalize the polynomial, the norm, or the prime ideal.
 LXI checks that masking supplied zero contributions leaves
 a finite integer sum unchanged. Real place measures,
 covolume and logarithmic inequalities remain external.
+
+LXII checks the mixed-pairing cancellation for distinct
+supplied integer eigenvalues. The real eigenspaces,
+field-valued metric and canonical filtration remain external.
