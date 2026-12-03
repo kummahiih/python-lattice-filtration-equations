@@ -88,6 +88,11 @@ which it assumes. Keep the scores hidden while reviewing, and do
 not score while a material discrepancy is open. See the [review queue](research/mdl/corpus-a/REVIEW-QUEUE.md)
 and the [threshold residual counterexamples](doc/mdl-threshold-residual-review.md).
 
+[Corpus A pilot results](research/mdl/corpus-a/PILOT-RESULTS.md):
+the category packet used 12.17% more bits than the equally cleaned
+conventional packet under the preregistered protocol. This is a
+negative result for A; B and C will test reuse on broader corpora.
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit.
