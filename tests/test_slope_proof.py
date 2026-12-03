@@ -13,6 +13,10 @@ class SlopeProofTests(unittest.TestCase):
                                      for i,v in enumerate((1,16,16,256))])
         self.assertEqual(tuple(s.rank for s in stages),(0,1,3,4))
 
+    def test_orthogonal_model_accepts_one_shot_iterables(self):
+        exponents = (d for d in (3, -1))
+        self.assertEqual(orthogonal_model(exponents).degrees, (0, 3, -1, 2))
+
     def test_ties_and_residual_obstruction(self):
         m=ScoreModel((0,3,1,6))
         self.assertEqual(m.optimizers(3),(0,1,3))
