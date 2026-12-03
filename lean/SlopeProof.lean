@@ -119,6 +119,19 @@ theorem minimum_image_budget (minimum quotient image saturation maximum shift lo
   have tight := ledger.1
   omega
 
+/-- Structural intersection ledger from Proposition 11.8. The local
+contraction, same-rank index identity and additivity must already
+be supplied in the same integer degree scale. -/
+theorem intersection_degree_budget (f kernel quotient image target loss : Int)
+    (additivity : f = kernel + quotient)
+    (contracting : quotient ≤ image)
+    (index_formula : image = target - loss)
+    (index_nonneg : 0 ≤ loss) : f + loss ≤ kernel + target := by
+  have bound : quotient ≤ image + 0 := by omega
+  have step := (image_index_budget quotient image target 0 loss
+    bound index_formula index_nonneg).1
+  omega
+
 /-- Vanishing of a pairing on a larger set implies its vanishing
 on a smaller set. No bidual or metric assumption is encoded. -/
 theorem annihilator_antitone {X Y : Type}
