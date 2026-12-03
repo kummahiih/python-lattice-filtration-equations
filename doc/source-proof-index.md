@@ -25,6 +25,7 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 | 10.10(a,b) (59): parallelogram and rank-one bound | 10.3–10.5 Additivity, Images, Index | proof/QL/P01/Lemmas/Degrees.lean: QL.HermitianLattice.supermodular, le_deg_cut; proof/QL/Lattice/Hermitian/Degree/Laws.lean: deg_add_deg_le, deg_subquotient_le, neg_mean_log_le_deg_line | Translated XXXI; upstream proof bodies read; exact Euclidean rank-two Example; Local Lean integer ledger |
 | 10.11 (60): strict proper-term criterion | 10.8 Characterization, 10.9 least majorant, 10.10(a) | proof/QL/P01/Lemmas/Degrees.lean: HermitianLattice.criterion; proof/QL/Lattice/Slope/Polygon.lean: Degree.isTerm_of_concave | Translated [XXXVI](slope-polygon-criterion-translation.md); upstream bodies read; exact Example; Local Lean integer inequality slice |
 | 10.12–10.13 (60): finite candidate polygon and stage recovery | 10.8 uniqueness, 10.9 slopes, 10.11 proper-term criterion | proof/QL/P01/Lemmas/Degrees.lean: HermitianLattice.isLeast_polygonOf, determined; proof/QL/Lattice/Slope/PolygonOf.lean: Degree.mem_of_polygon_le; proof/QL/Analysis/Polygon/Majorant.lean: IsPlot.mem_of_isVertex | Translated [XXXVII](slope-candidate-polygon-translation.md); upstream bodies read; exact Example; Local Lean integer error and lowering slices |
+| 11.1–11.2 (61): Euclidean threshold and bounds | 9.3, 10.5 Duality, 10.7(a–d); (11.1) | proof/QL/Lattice/Filtration/Below.lean: eq_below_iff, mem_below, covol_below_le, linearImage_below; Extremes.lean: ndMax_along_le, iInf_le_ndMin, ndMax_le_iSup | Translated [XLIV](euclidean-threshold-translation.md); exact diagonal Example; Local Lean order slice |
 
 ## Whole-paper coverage map
 
@@ -42,7 +43,7 @@ Sections 1–8 are Part 1, 9–13 Part 2, 14–25 Part 3, 26–30 Part 4, and 31
 | §8 | 39 | See upstream index | Pending |
 | §9 | 41 | T 9.1, D 9.3, D 9.5, L 9.6, D 9.7, D 9.8, C 9.9, D 9.10, C 9.11 | Pending |
 | §10 | 53 | T 10.1, D 10.3, D 10.4, L 10.5, L 10.6, T 10.7, C 10.8, D 10.9, L 10.10, L 10.11, D 10.12, L 10.13 | Written translation and concordance above; not a full local formalization |
-| §11 | 60 | D 11.1, C 11.2, D 11.3, C 11.4, L 11.5, L 11.6, D 11.7, P 11.8, D 11.9, L 11.10, P 11.11, L 11.12, T 11.14, C 11.15, C 11.17 | Pending |
+| §11 | 60 | D 11.1, C 11.2, D 11.3, C 11.4, L 11.5, L 11.6, D 11.7, P 11.8, D 11.9, L 11.10, P 11.11, L 11.12, T 11.14, C 11.15, C 11.17 | 11.1–11.2 translated above; remaining items pending |
 | §12 | 69 | D 12.1, C 12.2, L 12.4, D 12.5, L 12.6, P 12.7, D 12.8, L 12.9, C 12.10, L 12.13 | Pending |
 | §13 | 80 | L 13.1, C 13.2, D 13.4, P 13.5, C 13.6, D 13.7, C 13.8 | Pending |
 | §14 | 91 | T 14.1 | Pending |

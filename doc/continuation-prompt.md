@@ -390,7 +390,7 @@ alternatives, runnable slices and conditional local Lean results.
   their proofs; record remaining scope and then choose the next
   foundational proof dependency in the live whole-paper roadmap.
 
-## XLIII checkpoint and next increment (XLIV)
+## XLIII checkpoint (historical for the next step)
 
 - [XLII](slope-module-bridge-translation.md) merged in [PR #67](https://github.com/kummahiih/python-lattice-filtration-equations/pull/67) at 0e090089aafe951076d9374bcec8919735451731; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47072852739) passed.
 - [XLIII](hermitian-definition-concordance.md) maps Definitions
@@ -399,12 +399,28 @@ alternatives, runnable slices and conditional local Lean results.
   Archimedean weights and the quotient Schur complement. The
   common covolume offset does not turn a Euclidean sublattice
   search into a submodule search. No MDL scoring yet.
-- Next: Definition 11.1 and Corollary 11.2, the non-algorithmic
+- The next task was Definition 11.1 and Corollary 11.2, the non-algorithmic
   Euclidean threshold and its immediate consequences. Use
   the established 10.5–10.7 slope facts, track the equality
   endpoint and dual/quotient directions, and avoid re-proving
   existing lemmas or implementing a decoding or attack workflow.
   Continue on remaining in-scope proof blocks in the live index.
+
+## XLIV checkpoint and next increment (XLV)
+
+- [XLIII](hermitian-definition-concordance.md) merged in [PR #68](https://github.com/kummahiih/python-lattice-filtration-equations/pull/68) at d899f2d498e9d3ebac06b0a84037084928b906cb; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47076568078) passed.
+- [XLIV](euclidean-threshold-translation.md) translates Definition
+  11.1 and Corollary 11.2, including both endpoint conventions,
+  the dual and quotient comparisons, and the proof via the zero
+  score. Exact controls separate short vectors, cut membership
+  and normalized determinant without semistability.
+- Next: source-grounded concordance for the mathematical
+  quantities in Definition 11.3 and the non-operational comparisons
+  in Corollary 11.4, as appropriate. Separate inequalities from
+  definitions and keep any required external dependencies explicit.
+  Keep the graph role honest, and do not implement decoding or
+  other attack workflows. Record scope boundaries in the index
+  without blocking safe foundational work.
 
 ## Method for each proof
 

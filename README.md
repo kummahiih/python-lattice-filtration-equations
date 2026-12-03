@@ -125,7 +125,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–XLIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–XLIV) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -219,6 +219,8 @@ One continuous collection (I–XLIII) develops both directions of the same appro
     Run `python -m lattice_filtration_equations.slope_module_bridge`.
 43. [XLIII — Hermitian definitions and normalization](doc/hermitian-definition-concordance.md): Track place weights, top ideals and quotient metrics, with a mixed-place exact control and an explicit Euclidean convention.
     Run `python -m lattice_filtration_equations.slope_place_concordance`.
+44. [XLIV — The Euclidean threshold sublattice](doc/euclidean-threshold-translation.md): Transport the closed/strict cut to determinant units and check how short-vector containment differs from membership.
+    Run `python -m lattice_filtration_equations.slope_euclidean_threshold`.
 
 ## Dependency security
 

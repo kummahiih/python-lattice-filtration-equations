@@ -211,3 +211,5 @@ XLI adds the integer closed/strict dual endpoint swap and a supporting-score inc
 XLII proves invariance from two-sided preservation by inverse maps and bounds the length of any strictly increasing chain of supplied module ranks. The field action, the rank conversion and the canonical Euclidean/module bridge are not locally formalized.
 
 XLIII checks cancellation in an integer top-line log ledger and order preservation under a common slope offset. It does not construct Hermitian lattices, Archimedean places, ideal norms, or the Euclidean covolume formula.
+
+XLIV derives a short-support exclusion in integer units from supplied component bounds. It does not derive the Euclidean metric bound, build the filtration or represent the extended determinant conventions locally.

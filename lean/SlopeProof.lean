@@ -293,4 +293,17 @@ theorem common_offset_preserves_order (x y offset : Int) :
     x-offset ≤ y-offset ↔ x ≤ y := by
   constructor <;> intro h <;> omega
 
+/-- The order payload of removing the coordinates above a threshold:
+any present outside coordinate contradicts a short total norm. -/
+theorem short_support_has_no_outside {I : Type} (present outside : I → Prop)
+    (component : I → Int) (total cutoff : Int)
+    (short : total ≤ cutoff)
+    (bounds : ∀ i, present i → component i ≤ total)
+    (strict : ∀ i, present i → outside i → cutoff < component i) :
+    ∀ i, present i → ¬ outside i := by
+  intro i hp ho
+  have hb := bounds i hp
+  have hs := strict i hp ho
+  omega
+
 end SlopeProof
