@@ -32,9 +32,9 @@ excluded necessary dependencies as declared common background or
 unresolved obligations. Count any new prerequisites required by one
 presentation. Do not label deferred material as translated.
 
-Finish the current coherent Section 15 proof block, then prioritize
-the structural dependencies of Sections 20 and 25, Section 21 and B
-as required. Do not mechanically translate intervening sections.
+Finish the current coherent Section 15 proof block, then audit and
+simplify Corpus A before prioritizing the additional mathematics
+of B and C. Do not mechanically translate intervening sections.
 Use only mathematical exposition and fixed illustrative examples;
 no operational cryptographic algorithms, quantum circuit construction
 or attack implementations. Continue the existing test, Lean and
@@ -46,6 +46,21 @@ simplification effort and fixed code-length accounting; report absolute
 and marginal savings separately for A, B and C. Reject the compression
 hypothesis when the declared criterion fails; do not extrapolate a
 selected-corpus result to the whole paper.
+
+## Latest active checkpoint: finish the block, then audit A
+
+The Section 15 block closes with [LXIV](flag-lines-translation.md),
+covering Definition 15.10 and Lemma 15.11. This is preserved for C.
+Do not start another Section 15 translation before the Corpus A
+audit. The [MDL corpus manifest](mdl-corpus-manifest.md) is the
+selection and obligation register. Start on A01–A03, then the
+threshold and characterization block A04–A08, and polygon recovery
+A09–A11. Simplify the conventional and category presentations in
+parallel at each stage. Freeze decoder, background and acceptance
+criteria before scoring; start the preliminary A comparison after
+its audit and simplification, without waiting for B or C's
+translations. Earlier chapter checkpoints below are provenance,
+not alternative active next tasks.
 
 ## Translation quality review — 2026-12-03
 

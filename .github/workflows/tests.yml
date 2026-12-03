@@ -111,6 +111,7 @@ jobs:
       - run: python -m lattice_filtration_equations.normalized_covolume
       - run: python -m lattice_filtration_equations.real_subfield
       - run: python -m lattice_filtration_equations.integral_form_bounds
+      - run: python -m lattice_filtration_equations.flag_lines
   lean:
     runs-on: ubuntu-latest
     steps:
