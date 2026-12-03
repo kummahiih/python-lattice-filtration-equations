@@ -140,9 +140,11 @@ quotient lattice or prove its norm bound.
 
 - A04: the Finiteness argument works on each rank separately, since
   the threshold subtracts a constant within that rank. For any one
-  attained score, only finitely many lattices are at or above it,
+  attained score, only finitely many saturated lattices are at or above it,
   taking the cutoff strictly below if needed. The zero lattice is a
-  candidate. Proper saturation strictly improves score by Index.
+  saturated candidate. A maximum among saturated lattices is global:
+  the score of any nonsaturated lattice strictly improves by Index
+  on passing to its saturation.
   In A05 the lower chain argument needs *both* kernel killing and
   surjectivity of the induced map. The upper direction takes an
   arbitrary threshold strictly above both maxima and so gives the
