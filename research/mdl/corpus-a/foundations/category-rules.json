@@ -1,0 +1,14 @@
+[
+  {
+    "kind": "rule",
+    "name": "ce-frozen-support",
+    "refs": [],
+    "body": "Give each vertex of a finite interface a distinct label, even when two associated types are isomorphic. C is a labeled operation, I is the empty passage and O is a closing boundary. Inside the enclosing O context, product builds series passages, addition unions support and subtraction removes the supplied operation support. Equality here means equality of directed operations in the fixed interface, not equality of unrestricted expressions or of maps. For sets A,B of distinct labels on disjoint sides, the frozen rectangle O*(C(A)*C(B))*O has directed edges A times B. To select a relation P contained in A times B, subtract the union of the excluded row rectangles, indexed by A and defined using the complement of P in each row. Surviving operations are exactly P by the edgewise set difference law."
+  },
+  {
+    "kind": "rule",
+    "name": "ce-typed-series",
+    "refs": ["ce-frozen-support", "bg-linear"],
+    "body": "Let X,Y,Z be distinct vertices of a fixed typed interface admitting composable arrows u:X to Y and v:Y to Z. Freezing C(X)*(C(Y)+I)*C(Z) between two boundaries O retains X to Y to Z and adds the skip edge X to Z; subtract the frozen support of the two known edges to obtain the proposed skip. The map assigned to the skip is v composed with u, by typed series composition. If an arrow with the same endpoints is already supplied, the skip equals that arrow only after an equality of the actual maps is proved. A typed copy of a domain or codomain may be used for a distinct vertex label. Repeated applications along an acyclic path compose associatively."
+  }
+]

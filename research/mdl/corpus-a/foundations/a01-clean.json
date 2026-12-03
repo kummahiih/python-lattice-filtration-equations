@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "definition",
+    "name": "a01-places",
+    "refs": ["bg-ideals"],
+    "body": "Fix a number field E of degree N over Q with ring of integers O. An archimedean place v has completion E_v and weight N_v = dim_R E_v, one or two according as the place is real or complex. The sum of the weights is N. The placewise weighted mean of real values b_v is the sum of N_v b_v divided by N. Write Nm for absolute ideal norm, and |Nm(x)| for absolute field norm of x."
+  },
+  {
+    "kind": "definition",
+    "name": "a01-lattices",
+    "refs": ["bg-linear", "bg-ideals", "a01-places"],
+    "body": "A Hermitian lattice M is a finite projective O-module of rank equal to the dimension of M tensor E, with a positive definite metric h_v on M tensor E_v for every v. The metric is real bilinear symmetric at a real place and Hermitian, linear in the first variable, at a complex one. The local norm squared of x is h_v(x,x). A submodule carries the restricted metrics; its saturation is the intersection of its E-span with M. The quotient by a saturated submodule has the local metric of the orthogonal complement of that submodule's span. The O-module dual consists of O-valued O-linear functionals. The dual, tensor and exterior metrics are induced; for a decomposable wedge the squared norm is the Gram determinant. Write the operator norm of a local map as ||f||_v and set its log to minus infinity when f is zero."
+  },
+  {
+    "kind": "lemma",
+    "name": "a01-equation-10-1",
+    "refs": ["a01-places", "bg-log-order"],
+    "body": "Let I be a fractional ideal and x be nonzero in I. The mean of ln|x|_v equals ln|Nm(x)|/N by the field norm product over all embeddings, with equal absolute values on conjugate embeddings. Since (x) is contained in I, Nm((x)) = |Nm(x)| is at least Nm(I), and dividing the logarithmic inequality by positive N gives the bound."
+  },
+  {
+    "kind": "definition",
+    "name": "a01-degree-and-slope",
+    "refs": ["a01-lattices", "a01-places"],
+    "body": "For a rank-one lattice presented as a e with fractional ideal a, define degree as -ln Nm(a)/N minus the weighted mean of ln||e||_v. At positive rank r the degree is that of the r-th exterior power, and slope equals degree divided by r. Degree at rank zero is zero. At each integer rank g between zero and r, d_M(g) is the supremum of the degrees of saturated submodules of rank g. At nonzero M the maximal slope is the supremum of slopes of nonzero saturated submodules, and the minimal slope the infimum of slopes of nonzero quotients by saturated submodules; their attainment is proved separately. At zero set maximal slope to minus infinity and minimal slope to plus infinity. A nonzero lattice is semistable when its maximal slope equals its own slope."
+  },
+  {
+    "kind": "lemma",
+    "name": "a01-invariance",
+    "refs": ["a01-equation-10-1", "a01-degree-and-slope", "bg-ideals", "bg-log-order"],
+    "body": "Changing a line generator e to z e multiplies the coefficient ideal by z^(-1); its absolute norm changes by the factor |Nm(z)|^(-1). The contribution from the place norms changes by the opposite additive amount by the norm product, so degree is basis independent. It is the usual Arakelov degree divided by N. On finite field extension of degree d, N, the ideal logarithms, and the weighted sum of local logarithms all multiply by d, giving the same degree. This uses the induced metrics at places above each old place. The free O-module with its standard metrics has unit Gram determinants and determinant ideal of norm one, so its degree is zero."
+  },
+  {
+    "kind": "lemma",
+    "name": "a01-equation-10-2",
+    "refs": ["a01-degree-and-slope", "a01-invariance", "bg-ideals", "bg-linear", "bg-log-order"],
+    "body": "For a pseudo-basis a_i e_i the top exterior line has generator e_1 wedge ... wedge e_r and coefficient ideal the product of the a_i. Its squared local norm is the determinant of h_v(e_i,e_j). Taking the rank-one degree gives -sum_i ln Nm(a_i)/N minus one half the weighted mean of the logarithms of these Gram determinants."
+  },
+  {
+    "kind": "lemma",
+    "name": "a01-euclidean-bridge",
+    "refs": ["a01-lattices", "a01-equation-10-2", "bg-euclid", "bg-mod"],
+    "body": "Over O=Z the induced real metric gives an ordinary Euclidean lattice, saturated means primitive, and the quotient is the orthogonal projection away from the kernel's real span. Pairing by the metric identifies the algebraic integral dual with the metric dual. Using an integral basis eliminates coefficient ideals from the degree formula, so degree is minus log determinant and slope is minus log normalized determinant. For a module lattice viewed this way, lattice ranks and saturation here are over Z; the module rank and its stable action separately retain the conventions in the module definition."
+  }
+]

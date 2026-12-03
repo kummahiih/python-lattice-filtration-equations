@@ -76,8 +76,11 @@ the four complete proof streams and finalize their dependencies.
 Use the [proof-record and review draft](mdl-proof-records-draft.md)
 to prepare comparable inputs without exposing counts, and start with
 A01–A03 and the [draft background register](mdl-corpus-a-common-background.md).
-Final equivalence and the
-token-transcription policy are not yet frozen. Do not score
+The [A01–A03 working packets](../research/mdl/corpus-a/foundations/README.md)
+now give source, conventional, category and hybrid candidates for the
+foundation block. Continue with matched A04–A08 and A09–A11 records.
+Review exact source transcription and all aligned obligations before
+freeze. Final equivalence and the token-transcription policy are not yet frozen. Do not score
 while these gates are open. Keep both cleaned lanes on the
 same proof obligations, including common background charges.
 

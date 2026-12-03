@@ -78,6 +78,9 @@ descent. The [A09–A11 polygon audit](mdl-corpus-a-polygon-audit.md)
 completes the first source-obligation pass. The reversible byte framing is
 a candidate only; the [proof-record and review draft](mdl-proof-records-draft.md)
 proposes a token policy without freezing or scoring it.
+The [A01–A03 working packets](../research/mdl/corpus-a/foundations/README.md)
+assemble the first block across all four presentations; their checks are
+structural only. Continue with A04–A11 before scoring.
 
 ## Corpus B: structural threshold and determinant theory
 

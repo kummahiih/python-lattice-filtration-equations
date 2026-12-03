@@ -1,0 +1,99 @@
+[
+  {
+    "kind": "lemma",
+    "name": "a02-adapted-pseudobasis",
+    "refs": [
+      "a01-lattices",
+      "a01-equation-10-2",
+      "bg-linear",
+      "bg-ideals"
+    ],
+    "body": "For a saturated inclusion W in M the quotient Q is torsion-free and projective. Splitting algebraically lets us concatenate a pseudo-basis of W with lifts of one of Q. At each place, subtract from the lifts their projections onto W by a block unitriangular basis change. Its determinant is one, and the resulting Gram is block diagonal, with the Gram of W and that of the orthogonal quotient. The quotient-algebra splitting need not be isometric."
+  },
+  {
+    "kind": "lemma",
+    "name": "a02-additivity",
+    "refs": [
+      "a02-adapted-pseudobasis",
+      "a01-equation-10-2"
+    ],
+    "body": "The degree of M equals the sum of those of saturated W and M/W: the Gram determinant factors by the adapted pseudo-basis lemma, and the product coefficient ideals split into the same two groups. Rank similarly adds in this exact sequence. The formula includes zero-rank summands with their degree convention."
+  },
+  {
+    "kind": "lemma",
+    "name": "a02-index",
+    "refs": [
+      "a01-equation-10-2",
+      "a01-degree-and-slope",
+      "bg-ideals"
+    ],
+    "body": "For finite-index X in M, use the same generator of the common determinant line. The determinant ideal of X is contained in the determinant ideal of M and its absolute norm is the norm of the ideal of M times [M:X]. The local metric on the common generator is unchanged. Substituting in the rank-one degree proves deg X = deg M - ln[M:X]/N. At positive rank an unsaturated X has strictly smaller degree than its saturation."
+  },
+  {
+    "kind": "lemma",
+    "name": "a02-images",
+    "refs": [
+      "a01-lattices",
+      "a01-degree-and-slope",
+      "bg-linear",
+      "bg-ideals",
+      "bg-log-order"
+    ],
+    "body": "For nonzero f:M to T the kernel Z is saturated since T has no O-torsion. The induced bijection M/Z to the actual image V has operator norm at most ||f||_v by orthogonal lifting at each place. If their common rank is r, its top exterior map carries the same coefficient ideal from one generator to its image. That image generator has norm at most ||f||_v^r times the original norm. Substituting in the degree formula gives deg V at least deg(M/Z) minus r times the mean log norm of f, hence the stated slope inequality on division by positive r."
+  },
+  {
+    "kind": "lemma",
+    "name": "a02-duality",
+    "refs": [
+      "a02-adapted-pseudobasis",
+      "a01-equation-10-2",
+      "a01-degree-and-slope",
+      "bg-linear",
+      "bg-ideals"
+    ],
+    "body": "In the metric dual pseudo-basis the coefficient ideals are inverse and Gram determinant is reciprocal, so degree and slope are negated. The annihilator of W consists of the dual basis summands outside W; it identifies with the dual of M/W with its induced metric by restriction to the orthogonal complement. Restriction to W induces the metric quotient M-dual/W-perp onto W-dual. Biduality makes the annihilator an inclusion-reversing bijection on saturated submodules. Nonzero quotient slopes on one side become negated nonzero saturated submodule slopes on the other, giving negation and exchange of extrema."
+  },
+  {
+    "kind": "lemma",
+    "name": "a02-tensor-exterior",
+    "refs": [
+      "a01-lattices",
+      "a01-equation-10-2",
+      "bg-linear",
+      "bg-ideals"
+    ],
+    "body": "For positive ranks r and s, tensor Gram eigenvalues are pairwise products. The tensor pseudo-basis repeats the coefficient ideal of each basis element by the rank of the other factor. Thus tensor degree is s deg M + r deg T, which divided by rs is the sum of slopes. In exterior rank g, each basis index occurs in b=binom(r-1,g-1) subsets of g indices. The compound Gram eigenvalues are products over these subsets, and the coefficient ideal product has the same multiplicities. Exterior degree equals b deg M, and exterior rank is binom(r,g)=rb/g, giving g times the original slope."
+  },
+  {
+    "kind": "lemma",
+    "name": "a02-scaling",
+    "refs": [
+      "a01-equation-10-2",
+      "a01-degree-and-slope",
+      "bg-log-order"
+    ],
+    "body": "Multiplying the local metric at v by a positive u_v multiplies its rank-r Gram determinant by u_v^r. Dividing the degree change by positive r proves the slope shift equal to minus one half the mean of ln u_v."
+  },
+  {
+    "kind": "lemma",
+    "name": "a02-finiteness",
+    "refs": [
+      "a02-volume-bridge",
+      "bg-finite",
+      "bg-log-order",
+      "a01-lattices"
+    ],
+    "body": "At each positive rank the degree bound deg W > b is precisely an upper volume bound C_(E,g) exp(-Nb) with strict inequality. By the arithmetic lattice finiteness import this gives finitely many saturated W. Rank zero has one submodule, and the ambient rank bounds the possible ranks. A weak cutoff follows by choosing a lower strict one. At any rank choose a saturation of the span of that many vectors from a field basis, then compare with a strict lower cutoff; the set at or above the chosen degree is nonempty and finite. The degree supremum is therefore attained."
+  },
+  {
+    "kind": "lemma",
+    "name": "a02-attainment-and-semistability",
+    "refs": [
+      "a02-finiteness",
+      "a02-additivity",
+      "a01-degree-and-slope",
+      "bg-log-order"
+    ],
+    "body": "For each positive subobject rank the attained maximum degree gives the maximal slope of that rank. For each positive quotient rank, degree additivity reduces minimal quotient degree to maximal degree at the complementary kernel rank. Finitely many ranks give attainment of both overall extrema. For any proper positive-rank saturated inclusion, the ambient slope is the rank-weighted average of the two slopes. If any subobject slope exceeds the ambient one, the corresponding quotient has strictly smaller slope, and conversely. This gives min <= mean <= max, and semistability can equally be tested by equality with the minimum."
+  }
+]
