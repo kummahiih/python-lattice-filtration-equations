@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "definition",
+    "name": "a04-source-domain",
+    "refs": ["a01-lattices", "a01-degree-and-slope"],
+    "body": "Theorem 10.7 (The slope filtration). Let M be a lattice over O and t in R."
+  },
+  {
+    "kind": "statement",
+    "name": "a04-threshold-exists-unique",
+    "refs": ["a04-source-domain"],
+    "body": "(a) There is exactly one saturated submodule M^(>=t) of M with mu_min(M^(>=t)) >= t and mu_max(M/M^(>=t)) < t."
+  },
+  {
+    "kind": "statement",
+    "name": "a04-threshold-containment",
+    "refs": ["a04-source-domain", "a04-threshold-exists-unique"],
+    "body": "(b) The submodule M^(>=t) contains every sublattice Y of M with mu_min(Y) >= t. It is contained in every saturated submodule B of M with mu_max(M/B) < t. It is the largest among the sublattices W of M at which deg W - t rk W is maximal."
+  },
+  {
+    "kind": "statement",
+    "name": "a05-shift",
+    "refs": ["a04-source-domain", "a04-threshold-exists-unique"],
+    "body": "(c) Let f : M -> M' be an O-linear map to a lattice over O, and c >= mean_v ln||f||_v. Then f(M^(>=t)) is contained in (M')^(>=t-c). In particular, M^(>=t) is contained in M^(>=t') for t >= t', and every O-linear isometry of M onto itself maps M^(>=t) onto itself."
+  },
+  {
+    "kind": "statement",
+    "name": "a05-chain-bounds",
+    "refs": ["a04-source-domain"],
+    "body": "(d) If 0=Y_0<...<Y_p=M are saturated submodules, with the successive quotients P_i=Y_i/Y_(i-1), then mu_max(M) <= max_i mu_max(P_i) and mu_min(M) >= min_i mu_min(P_i)."
+  },
+  {
+    "kind": "proof",
+    "name": "a04-threshold-exists-unique-proof",
+    "refs": ["a04-threshold-exists-unique", "a02-finiteness-proof", "a02-index-proof", "a02-additivity-proof", "a03-slope-vanishing-proof"],
+    "body": "(a), (b) For a sublattice W of M let H(W)=deg W - t rk W. By (Finiteness) and (Index) the function H attains a maximum, at saturated submodules only. If it is attained at Y, then mu_min(Y) >= t: for a saturated submodule W properly contained in Y the inequality H(W) <= H(Y) is equivalent to mu(Y/W) >= t, by (Additivity). Among the sublattices at which H is maximal let F be one of maximal rank. A nonzero saturated submodule of M/F is of the form Y/F with a saturated submodule Y of larger rank; so H(Y) < H(F), that is, mu(Y/F) < t. Hence F has the properties in (a).\nLet Y be a sublattice with mu_min(Y) >= t, and B a saturated submodule with mu_max(M/B) < t. The map Y -> M/B has operator norm at most 1 at every place; by Lemma 10.6, with c=0, it is zero, that is, Y is contained in B. This proves that F is unique, and the first two assertions of (b)."
+  },
+  {
+    "kind": "proof",
+    "name": "a04-threshold-containment-proof",
+    "refs": ["a04-threshold-containment", "a04-threshold-exists-unique-proof"],
+    "body": "The third follows from the first, as mu_min(Y) >= t for all Y at which H is maximal."
+  },
+  {
+    "kind": "proof",
+    "name": "a05-shift-proof",
+    "refs": ["a05-shift", "a03-slope-vanishing-proof", "a04-threshold-exists-unique-proof"],
+    "body": "(c) Apply Lemma 10.6 to the composition M^(>=t) -> M' -> M'/(M')^(>=t-c); then take for f the identity, with c=t-t', and an isometry and its inverse, with c=0."
+  },
+  {
+    "kind": "proof",
+    "name": "a05-chain-bounds-proof",
+    "refs": ["a05-chain-bounds", "a04-threshold-exists-unique-proof", "a03-slope-vanishing-proof"],
+    "body": "(d) By induction it suffices to consider a chain 0 < A < M. If t > mu_max(A) and t > mu_max(M/A), the map M^(>=t) -> M/A is zero by Lemma 10.6; so M^(>=t) is contained in A, and the inclusion map M^(>=t) -> A is zero by the same lemma. Hence M^(>=t)=0, that is, mu_max(M) < t. If t=min{mu_min(A),mu_min(M/A)}, the map A -> M/M^(>=t) is zero, and the induced map M/A -> M/M^(>=t), which is surjective, is zero as well. Hence M^(>=t)=M, that is, mu_min(M) >= t. The family (M^(>=t))_(t in R) is the slope filtration of M."
+  }
+]

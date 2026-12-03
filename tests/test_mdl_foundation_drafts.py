@@ -5,6 +5,13 @@ import unittest
 
 DRAFT = (Path(__file__).resolve().parents[1]
          / "research" / "mdl" / "corpus-a" / "foundations")
+THRESHOLDS = DRAFT.parent / "thresholds"
+THRESHOLD_TARGETS = {
+    "a04-threshold-exists-unique", "a04-threshold-containment",
+    "a05-shift", "a05-chain-bounds", "a06-canonical-slopes",
+    "a06-characterization-unique", "a06-characterization-vertices", "a06-transport",
+    "a07-polygon-and-slopes", "a08-euclidean-module",
+}
 TARGETS = {
     "a01-places", "a01-lattices", "a01-euclidean-bridge",
     "a01-equation-10-1", "a01-degree-and-slope", "a01-invariance",
@@ -14,27 +21,32 @@ TARGETS = {
 }
 
 
-def _load(stem):
-    return json.loads((DRAFT / f"{stem}.json").read_text(encoding="utf-8"))
+def _load(stem, directory=DRAFT):
+    return json.loads((directory / f"{stem}.json").read_text(encoding="utf-8"))
 
 
-def _assemble(suffix, *, rules=(), overrides=None):
+def _assemble(suffix, *, rules=(), overrides=None, thresholds=False):
     overrides = {} if overrides is None else overrides
     a1, a2, a3 = (_load(f"a{i:02}-{suffix}") for i in range(1, 4))
     shared = _load("common")
     bridge = _load("common-bridge")
-    known_ids = {row["name"] for row in a1 + a2 + a3}
+    early, tail = [], []
+    if thresholds:
+        tail = _load(f"a04-a05-{suffix}", THRESHOLDS) + _load(f"a06-a08-{suffix}", THRESHOLDS)
+        if suffix == "original":
+            early = _load("a08-original-early", THRESHOLDS)
+    known_ids = {row["name"] for row in early + a1 + a2 + a3 + tail}
     if not set(overrides) <= known_ids:
         raise ValueError("override alters the target register")
 
     def rewrite(rows):
         return [overrides.get(row["name"], row) for row in rows]
 
-    return shared + list(rules) + rewrite(a1) + bridge + rewrite(a2) + rewrite(a3)
+    return shared + list(rules) + early + rewrite(a1) + bridge + rewrite(a2 + a3 + tail)
 
 
 class FoundationDraftTests(unittest.TestCase):
-    def assert_closed(self, records):
+    def assert_closed(self, records, targets=TARGETS):
         by_id = {}
         for record in records:
             name = record["name"]
@@ -42,9 +54,9 @@ class FoundationDraftTests(unittest.TestCase):
             self.assertTrue(set(record["refs"]) <= by_id.keys(), name)
             self.assertTrue(record["body"].strip())
             by_id[name] = record
-        for target in TARGETS:
+        for target in targets:
             self.assertIn(by_id[target]["kind"], {"definition", "statement", "lemma"})
-        for target in TARGETS:
+        for target in targets:
             if by_id[target]["kind"] == "statement":
                 self.assertEqual(by_id[target + "-proof"]["kind"], "proof")
                 self.assertIn(target, by_id[target + "-proof"]["refs"])
@@ -69,6 +81,26 @@ class FoundationDraftTests(unittest.TestCase):
             users = [change for change in changes if row["name"] in change["refs"]]
             self.assertTrue(users)
         self.assertEqual(category["a03-slope-vanishing"], conventional["a03-slope-vanishing"])
+
+    def test_threshold_extension_and_early_original_statement(self):
+        targets = TARGETS | THRESHOLD_TARGETS
+        conventional = self.assert_closed(_assemble("clean", thresholds=True), targets)
+        original = self.assert_closed(_assemble("original", thresholds=True), targets)
+        overrides = {row["name"]: row for row in _load("category-overrides")}
+        changes = _load("category-overrides", THRESHOLDS)
+        self.assertTrue(all(row["name"] not in overrides for row in changes))
+        overrides.update({row["name"]: row for row in changes})
+        rules = _load("category-rules")
+        category = self.assert_closed(
+            _assemble("clean", rules=rules, overrides=overrides, thresholds=True), targets
+        )
+        self.assertLess(list(original).index("a08-euclidean-module"),
+                        list(original).index("a01-places"))
+        self.assertGreater(list(original).index("a08-euclidean-module-proof"),
+                           list(original).index("a07-polygon-and-slopes"))
+        self.assertEqual({name for name in conventional
+                          if conventional[name] != category[name]}, overrides.keys())
+        self.assertEqual(category["a05-chain-bounds"], conventional["a05-chain-bounds"])
 
     def test_override_cannot_silently_change_inventory(self):
         with self.assertRaisesRegex(ValueError, "target register"):
