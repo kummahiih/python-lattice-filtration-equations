@@ -14,7 +14,7 @@ NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
 LAYOUT = frozenset(" \t\r\n")
 # Match longer mathematical operator spellings before their substrings.
 ASCII_OPERATORS = ("<->", "<=", ">=", "!=", "->", ":=")
-RECORD_VERSION = "proof-record-v2-draft"
+RECORD_VERSION = "proof-record-v2"
 
 
 def tokenize(text):

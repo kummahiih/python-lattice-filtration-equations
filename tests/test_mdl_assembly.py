@@ -1,9 +1,10 @@
 from pathlib import Path
+import json
 import unittest
 from unittest.mock import patch
 
 from lattice_filtration_equations.mdl_assembly import assemble_corpus_a, CORPUS_A_TARGETS
-from lattice_filtration_equations.mdl_measure import LANES
+from lattice_filtration_equations.mdl_measure import LANES, proof_digest
 
 
 ROOT = Path(__file__).resolve().parents[1] / "research" / "mdl" / "corpus-a"
@@ -38,3 +39,18 @@ class CorpusADraftAssemblyTests(unittest.TestCase):
         self.assertIn("for all W in calW", original["a11-candidate-polygon"])
         self.assertIn("p_calW(rk W)", original["a11-candidate-polygon"])
         self.assertIn("some X in calW", original["a11-recover-terms-proof"])
+
+    def test_review_roster_and_optional_preregistration_without_encoding(self):
+        streams, common = assemble_corpus_a(ROOT)
+        evidence = json.loads((ROOT / "review-evidence.json").read_text(encoding="utf-8"))
+        self.assertEqual(tuple(row["target"] for row in evidence), CORPUS_A_TARGETS)
+        for row in evidence:
+            self.assertTrue(row["source_span"])
+            self.assertEqual(tuple(lane for lane, _ in row["lane_evidence"]), LANES)
+            self.assertTrue(all(note for _, note in row["lane_evidence"]))
+        preregistration = ROOT / "freeze.json"
+        if preregistration.exists():
+            frozen = json.loads(preregistration.read_text(encoding="utf-8"))
+            self.assertEqual(tuple(frozen["targets"]), CORPUS_A_TARGETS)
+            self.assertEqual(tuple(frozen["common"]), common)
+            self.assertEqual(frozen["digests"], [[lane, proof_digest(streams[lane])] for lane in LANES])

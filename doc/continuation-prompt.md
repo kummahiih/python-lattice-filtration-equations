@@ -84,8 +84,10 @@ complete the draft inventory. The [first review pass](../research/mdl/corpus-a/R
 records mathematical corrections, and the [draft protocol](../research/mdl/corpus-a/PROTOCOL-DRAFT.md)
 records candidate normalization and accounting. Review the exact
 source transcription and all aligned obligations before freeze, applying
-the project’s [`--paranoid` proof cross-check](../README.md#paranoid-proof-cross-check). Final equivalence and the token-transcription policy are not yet frozen. Do not score
-while these gates are open. Keep both cleaned lanes on the
+the project’s [`--paranoid` proof cross-check](../README.md#paranoid-proof-cross-check). The [final review candidate](../research/mdl/corpus-a/FINAL-REVIEW.md) and
+[protocol](../research/mdl/corpus-a/FROZEN-PROTOCOL.md) specify the evidence
+and encoding. Commit the exact preregistration and verify the snapshot
+before running the pilot. Do not score before this release gate. Keep both cleaned lanes on the
 same proof obligations, including common background charges.
 
 ## Translation quality review — 2026-12-03
