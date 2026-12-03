@@ -206,6 +206,10 @@ XXXIX checks the maximal-rank score tie rule and the signed quotient score ident
 
 XL proves uniqueness of descent across an assumed surjection and combines the earlier slope contradiction with surjectivity to conclude a target is trivial. The Corpus A audit also verifies the section-based factor equation from fibre constancy and transfers surjectivity to that factor. The existence of the lattice factor, norm and slope inputs, and the general chain inequalities are not formalized locally.
 
+The Corpus A polygon audit composes the strict vertical-error bound
+with the supplied competitor ledger. It does not derive existence of
+an attaining candidate or verify the lattice geometry.
+
 XLI adds the integer closed/strict dual endpoint swap and a supporting-score increment lemma. These do not build a Hermitian canonical chain, identify actual saturated submodules, or prove the polygon isometries.
 
 XLII proves invariance from two-sided preservation by inverse maps and bounds the length of any strictly increasing chain of supplied module ranks. The field action, the rank conversion and the canonical Euclidean/module bridge are not locally formalized.
