@@ -32,5 +32,6 @@ symmetrically. In particular use Poisson and the Gaussian Fourier
 transform only for the unshifted lattice identity. The positive-rank
 smoothing endpoint requires a convergent Gaussian majorant and
 continuity; rank zero has no least positive admissible width and is
-not used in that estimate. These packets are not yet equivalence-reviewed
-or frozen.
+not used in that estimate. See the [pre-score review candidate](../research/mdl/corpus-b/FINAL-REVIEW.md)
+and [fixed protocol](../research/mdl/corpus-b/FROZEN-PROTOCOL.md); do not
+score B before its separate accepted preregistration.
