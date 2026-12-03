@@ -186,7 +186,7 @@ theorem lower_unattained_corner (q neighbors bound : Int)
     ∃ loweredTwice : Int, neighbors ≤ loweredTwice ∧
       2*bound ≤ loweredTwice ∧ loweredTwice < 2*q := by
   by_cases h : neighbors ≤ 2*bound
-  · exact ⟨2*bound, h, le_rfl, by omega⟩
-  · exact ⟨neighbors, le_rfl, by omega, corner⟩
+  · exact ⟨2*bound, h, by omega, by omega⟩
+  · exact ⟨neighbors, by omega, by omega, corner⟩
 
 end SlopeProof
