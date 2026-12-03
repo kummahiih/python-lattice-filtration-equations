@@ -272,3 +272,7 @@ quotient are not formalized by this arithmetic lemma.
 LIX composes the LVIII finite signed interval lemma with
 a strict total budget. It does not construct cyclotomic
 coordinates or derive trace or place norms.
+
+LX proves that evaluation at two preserves the initial
+pair of consecutive integer recurrence values. It does not
+formalize the polynomial, the norm, or the prime ideal.
