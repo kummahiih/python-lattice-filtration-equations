@@ -22,7 +22,8 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 | 10.1 (53; proof 59): Euclidean canonical filtration | 10.7(c), 10.8, 9.3 for normalization and module conventions | PaperDefs/P01/PartTwo.lean: QL.P01.Theorem_10_1; proof/QL/Named/PartTwo.lean: QL.ModuleLattices.canonicalFiltration_holds | Reconstruction XXX, audited XXXI; wrapper read; no local full metric or module proof |
 | 10.2 (53–54): orthogonal example | 10.1 | Fig. 10.1 indexed upstream; exact example declaration not asserted | Source-read; XXX has a related exact example with different exponents |
 | 10.10(a,b) (59): parallelogram and rank-one bound | 10.3–10.5 Additivity, Images, Index | proof/QL/P01/Lemmas/Degrees.lean: QL.HermitianLattice.supermodular, le_deg_cut; proof/QL/Lattice/Hermitian/Degree/Laws.lean: deg_add_deg_le, deg_subquotient_le, neg_mean_log_le_deg_line | Translated XXXI; upstream proof bodies read; exact Euclidean rank-two Example; Local Lean integer ledger |
-| 10.11–10.13 (60): polygon criteria | 10.8–10.10 | See upstream numbered-item index | Pending full audit and translation |
+| 10.11 (60): strict proper-term criterion | 10.8 Characterization, 10.9 least majorant, 10.10(a) | proof/QL/P01/Lemmas/Degrees.lean: HermitianLattice.criterion; proof/QL/Lattice/Slope/Polygon.lean: Degree.isTerm_of_concave | Translated [XXXVI](slope-polygon-criterion-translation.md); upstream bodies read; exact Example; Local Lean integer inequality slice |
+| 10.12–10.13 (60): finite candidate polygon and stage recovery | 10.8–10.11 | See upstream numbered-item index | Source-read; proof translation pending |
 
 ## Whole-paper coverage map
 

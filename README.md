@@ -70,7 +70,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–XXXV) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–XXXVI) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -148,6 +148,8 @@ One continuous collection (I–XXXV) develops both directions of the same approa
     Run `python -m lattice_filtration_equations.degree_products`.
 35. [XXXV — Finiteness of bounded-degree submodules](doc/slope-finiteness-translation.md): Compare Grayson's exterior-power proof with the original Lean reduced-basis proof, then certify exact primitive planes in a bounded exterior box.
     Run `python -m lattice_filtration_equations.slope_finiteness`.
+36. [XXXVI — Strict canonical-polygon criterion](doc/slope-polygon-criterion-translation.md): Use a frozen rectangle residual to select the two cap neighbors; check exact examples that separate strictness, concavity and majorization.
+    Run `python -m lattice_filtration_equations.slope_polygon_criterion`.
 
 ## Dependency security
 

@@ -147,7 +147,7 @@ alternatives, runnable slices and conditional local Lean results.
   the neighboring non-algorithmic polygon criteria, or revisit
   faithful Theorem 10.7 details as the source index indicates.
 
-## XXXV checkpoint and next increment (XXXVI)
+## XXXV checkpoint (historical for the next step)
 
 - [XXXIV](degree-products-translation.md) merged in [PR #56](https://github.com/kummahiih/python-lattice-filtration-equations/pull/56) at 61ac528f89dfe51b21e7a64ca7aedcebb561e328; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/46990606952) passed.
 - [XXXV](slope-finiteness-translation.md) closes the Finiteness
@@ -157,13 +157,28 @@ alternatives, runnable slices and conditional local Lean results.
   example separates 36 short sign-normalized exterior vectors from
   30 planes and checks primitive, decomposable and skew-coordinate
   controls. Local Lean is only a bounded-code slice.
-- Next: Lemma 10.11. Verify Definition 10.9 and the needed polygon
+- The next task from this checkpoint was Lemma 10.11. Verify Definition 10.9 and the needed polygon
   characterization from Corollary 10.8, then translate the strict
   local concavity/degree certificate in full. Supply a worked exact
   rank-profile example, a control illustrating why the strict
   inequality and the concave majorant conditions cannot be dropped,
   and a comparison with upstream Lean's criterion. Recheck exact
   XXXV workflow records and keep the algebra dependency unchanged.
+
+## XXXVI checkpoint and next increment (XXXVII)
+
+- [XXXV](slope-finiteness-translation.md) merged in [PR #57](https://github.com/kummahiih/python-lattice-filtration-equations/pull/57) at df7366d2c63e53ec0152bdb572e65f23658fd05c; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47008179746) passed.
+- [XXXVI](slope-polygon-criterion-translation.md) translates Lemma 10.11.
+  The frozen rank stencil routes cap neighbors, while the written proof
+  excludes a distinct equal-rank candidate using the saturated diamond.
+  The equal-block example shows why true rank bounds are not enough
+  without concavity. Local Lean is only the conditional integer ledger.
+- Next: Definition 10.12 and Lemma 10.13. Read the upstream finite
+  polygon and stage recovery proofs; show why a strict vertex of the
+  candidate envelope must be attained, then use 10.11 with the true
+  polygon as upper bound. Test a missing stage at the equality boundary
+  and make the distinction between approximating the polygon and
+  identifying actual submodules. Keep the algebra dependency unchanged.
 
 ## Method for each proof
 
