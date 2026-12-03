@@ -276,3 +276,7 @@ coordinates or derive trace or place norms.
 LX proves that evaluation at two preserves the initial
 pair of consecutive integer recurrence values. It does not
 formalize the polynomial, the norm, or the prime ideal.
+
+LXI checks that masking supplied zero contributions leaves
+a finite integer sum unchanged. Real place measures,
+covolume and logarithmic inequalities remain external.
