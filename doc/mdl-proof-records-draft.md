@@ -63,5 +63,9 @@ scoring. Its tests use only synthetic text.
    inconclusive because equivalence was not established. Any substantive
    correction produces a new version and reruns the affected lanes.
 
+The [draft score gate](mdl-score-gate-draft.md) provides separate draft
+assembly and synthetic-only measurement tests. It does not create
+an accepted freeze for the working proofs.
+
 Do not expose real-lane bit counts until the data, code and equivalence
 review are frozen. Do not wait for B or C to conduct the A pilot.
