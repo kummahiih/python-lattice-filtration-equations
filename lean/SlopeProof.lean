@@ -735,4 +735,10 @@ theorem semistandard_common_ideal_step (d x y : Int) (hy : d ∣ y) :
     rw [Int.mul_add]
     omega
 
+/-! LXX: a scalar later-row correction drops out on its kernel. -/
+theorem weak_weyl_later_correction (raw residual scale later : Int)
+    (h : raw = residual + scale * later) (hk : later = 0) :
+    raw = residual := by
+  simpa [hk] using h
+
 end SlopeProof

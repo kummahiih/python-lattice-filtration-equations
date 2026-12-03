@@ -325,3 +325,6 @@ Weyl filtration or prove the imported representation theory.
 LXIX checks one triangular membership step for a shared principal
 integer ideal. It does not prove the Weyl basis, Pieri norm or
 general membership in a fractional ideal.
+
+LXX checks cancellation of a scalar correction on the kernel of a
+later row, not Gram–Schmidt or the representation-theory inputs.

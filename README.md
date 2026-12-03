@@ -163,7 +163,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LXIX) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LXX) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -304,6 +304,8 @@ One continuous collection (I–LXIX) develops both directions of the same approa
 68. [LXVIII — Ordered weak Weyl components and tableau tests](doc/weak-weyl-criterion-translation.md): Distinguish metric block decomposition from ordered integral agreement and test right-to-left tableau prefixes. Run `python -m lattice_filtration_equations.weak_weyl_criterion`.
 
 69. [LXIX — Semistandard pseudo-bases and the Pieri norm](doc/semistandard-pieri-translation.md): Distinguish signed row selectors from integral straightening, derive the Pieri squared scale and telescope its ordered products. Run `python -m lattice_filtration_equations.pieri_norms`.
+
+70. [LXX — Assembly of the weak Weyl filtration](doc/weak-weyl-assembly-translation.md): Use integral triangular tests, interleaved Pieri bounds and equal-target Gram–Schmidt in the correct order. Run `python -m lattice_filtration_equations.weak_weyl_assembly`.
 
 ## Dependency security
 
