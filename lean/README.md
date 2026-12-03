@@ -268,3 +268,7 @@ the normalized trace basis or bound eigenvalues formally.
 LVIII composes supplied symmetric intervals for signed
 summands. The Cramer determinant estimates and the lattice
 quotient are not formalized by this arithmetic lemma.
+
+LIX composes the LVIII finite signed interval lemma with
+a strict total budget. It does not construct cyclotomic
+coordinates or derive trace or place norms.

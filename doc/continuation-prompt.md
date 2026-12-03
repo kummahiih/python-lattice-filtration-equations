@@ -613,6 +613,18 @@ alternatives, runnable slices and conditional local Lean results.
   coordinates. Do not treat the latter as a recovery or
   closest-vector procedure.
 
+## LIX checkpoint and next increment (LX)
+
+- [LVIII](hermite-size-translation.md) merged in [PR #83](https://github.com/kummahiih/python-lattice-filtration-equations/pull/83); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47159580762) passed.
+- [LIX](trace-dual-coordinates-translation.md) translates
+  15.2(b,c), completing written coverage of 15.2. The trace
+  dual is not generally closed under products, and the
+  coordinate error bound is not a placewise minimization.
+- Next: translate 15.3 (p. 97), from the Chebyshev recurrence
+  to the norm-two element and its prime quotient. Restrict
+  the claim to the ideal named in the proposition, not an
+  additional uniqueness or ramification theorem.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

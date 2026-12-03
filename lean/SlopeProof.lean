@@ -502,4 +502,14 @@ theorem sum_symmetric_intervals (entries : List (Int × Int))
     simp only [List.map_cons, List.sum_cons]
     constructor <;> omega
 
+/-- A signed list of coordinate contributions already bounded by
+supplied capacities fits in any larger common radius. This composes
+the interval ledger with one strict total-capacity cutoff. -/
+theorem strict_radius_of_capacity (entries : List (Int × Int)) (radius : Int)
+    (bounds : ∀ p ∈ entries, -p.2 ≤ p.1 ∧ p.1 ≤ p.2)
+    (small : (entries.map Prod.snd).sum < radius) :
+    -radius < (entries.map Prod.fst).sum ∧ (entries.map Prod.fst).sum < radius := by
+  obtain ⟨hl, hu⟩ := sum_symmetric_intervals entries bounds
+  constructor <;> omega
+
 end SlopeProof

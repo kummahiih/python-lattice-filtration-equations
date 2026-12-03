@@ -125,7 +125,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LVIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LIX) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -250,6 +250,7 @@ One continuous collection (I–LVIII) develops both directions of the same appro
 56. [LVI — Exact trace-form and degree comparisons](doc/trace-degree-translation.md): Detect definiteness at all real places using one rational form, and compare degrees without evaluating logarithms. Run `python -m lattice_filtration_equations.trace_degree`.
 57. [LVII — Transport a spectral lower bound across real places](doc/spectral-transport-translation.md): Use the trace basis weights to obtain an exact dyadic bound, with a counterexample to using the rational bound unchanged. Run `python -m lattice_filtration_equations.spectral_transport`.
 58. [LVIII — Hermite basis size and quotient Gram forms](doc/hermite-size-translation.md): Bound the coordinate basis from metric volume and distinguish a surviving quotient connector from integral primitivity. Run `python -m lattice_filtration_equations.hermite_size`.
+59. [LIX — Trace-dual coordinates and a placewise error bound](doc/trace-dual-coordinates-translation.md): Read the dual basis off the trace weights, and distinguish an error guarantee from minimization. Run `python -m lattice_filtration_equations.trace_dual_coordinates`.
     Run `python -m lattice_filtration_equations.gaussian_conventions`.
 
 ## Dependency security
