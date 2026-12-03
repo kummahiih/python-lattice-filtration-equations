@@ -83,3 +83,7 @@ Proceed to the pairing, weight and optimum of weighted flags
 [LXXV](weighted-flags-translation.md) covers 25.7–25.11. Next
 prove the occurrence of a minimal isotypic component (25.12–25.14),
 then the line degree and maximal-slope comparison.
+
+[LXXVI](isotypic-flag-translation.md) covers 25.12–25.14.
+Finish the structural line degrees and maximal Weyl slope
+comparison in 25.15–25.16 and the relevant parts of 25.1 and 25.4.
