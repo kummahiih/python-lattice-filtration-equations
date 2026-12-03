@@ -163,7 +163,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LXXI) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LXXII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -308,6 +308,8 @@ One continuous collection (I–LXXI) develops both directions of the same approa
 70. [LXX — Assembly of the weak Weyl filtration](doc/weak-weyl-assembly-translation.md): Use integral triangular tests, interleaved Pieri bounds and equal-target Gram–Schmidt in the correct order. Run `python -m lattice_filtration_equations.weak_weyl_assembly`.
 
 71. [LXXI — Rectangular tensor squares and affine-chart minors](doc/tensor-square-chart-translation.md): Compare signed exterior transfer with a chart difference, and distinguish the highest-vector, parity and saturation deductions. Run `python -m lattice_filtration_equations.tensor_square_chart`.
+
+72. [LXXII — Chart coefficient spaces and tensor norm bounds](doc/tensor-square-norms-translation.md): Use the same polynomial at two admissible widths to prove rank and norm bounds with exact hook-content controls. Run `python -m lattice_filtration_equations.tensor_square_norms`.
 
 ## Dependency security
 

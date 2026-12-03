@@ -67,3 +67,7 @@ only the necessary shape formula from 16.3.
 [LXXI](tensor-square-chart-translation.md) covers 21.1–21.4.
 The next block is the dual Cauchy and hook-content input and
 chart tensor norm bounds (21.5–21.7).
+
+[LXXII](tensor-square-norms-translation.md) connects 21.5–21.7.
+Next cover the joint orbit bound and filtered spaces of forms,
+21.8–21.9, with only the structural conditions of 19.4.

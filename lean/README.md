@@ -331,3 +331,6 @@ later row, not Gram–Schmidt or the representation-theory inputs.
 
 LXXI checks the sign parity of a size-two determinant under exchange
 of the chart points, not the invariant-theory classification.
+
+LXXII checks one cross-multiplied hook-content inequality for integers,
+not the chart isometry, singular values or general dimension formula.
