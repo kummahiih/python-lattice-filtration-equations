@@ -396,4 +396,17 @@ theorem restrict_scalars_rank (z k half : Nat)
     (original : z = k * (half + half)) : z = (k + k) * half := by
   simpa [Nat.mul_add, Nat.add_mul] using original
 
+/-- LII: a uniform cap for each scaled eigenvalue caps the trace sum.
+The supplied sequence and cap are exact integer units only. -/
+theorem sum_uniform_cap (values : List Int) (cap : Int)
+    (bound : ∀ x ∈ values, x ≤ cap) :
+    values.sum ≤ (values.map (fun _ => cap)).sum := by
+  let paired := values.map (fun x => (x, cap))
+  have h : ∀ p ∈ paired, p.1 ≤ p.2 := by
+    intro p hp
+    change p ∈ values.map (fun x => (x, cap)) at hp
+    rcases List.mem_map.1 hp with ⟨x, hx, rfl⟩
+    exact bound x hx
+  simpa [paired, List.map_map, Function.comp_def] using sum_paired_majorant paired h
+
 end SlopeProof
