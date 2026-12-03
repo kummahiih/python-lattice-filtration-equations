@@ -6,6 +6,11 @@ import unittest
 DRAFT = (Path(__file__).resolve().parents[1]
          / "research" / "mdl" / "corpus-a" / "foundations")
 THRESHOLDS = DRAFT.parent / "thresholds"
+POLYGONS = DRAFT.parent / "polygons"
+POLYGON_TARGETS = {
+    "a09-intro-det", "a09-parallelogram", "a09-rank-one", "a10-proper-term",
+    "a11-candidate-polygon", "a11-recover-terms",
+}
 THRESHOLD_TARGETS = {
     "a04-threshold-exists-unique", "a04-threshold-containment",
     "a05-shift", "a05-chain-bounds", "a06-canonical-slopes",
@@ -25,16 +30,20 @@ def _load(stem, directory=DRAFT):
     return json.loads((directory / f"{stem}.json").read_text(encoding="utf-8"))
 
 
-def _assemble(suffix, *, rules=(), overrides=None, thresholds=False):
+def _assemble(suffix, *, rules=(), overrides=None, thresholds=False, polygons=False):
     overrides = {} if overrides is None else overrides
     a1, a2, a3 = (_load(f"a{i:02}-{suffix}") for i in range(1, 4))
     shared = _load("common")
     bridge = _load("common-bridge")
     early, tail = [], []
-    if thresholds:
+    if thresholds or polygons:
         tail = _load(f"a04-a05-{suffix}", THRESHOLDS) + _load(f"a06-a08-{suffix}", THRESHOLDS)
         if suffix == "original":
             early = _load("a08-original-early", THRESHOLDS)
+    if polygons:
+        tail += _load(f"a09-a11-{suffix}", POLYGONS) + _load("common-intro-proof", POLYGONS)
+        if suffix == "original":
+            early = _load("a09-original-early", POLYGONS) + early
     known_ids = {row["name"] for row in early + a1 + a2 + a3 + tail}
     if not set(overrides) <= known_ids:
         raise ValueError("override alters the target register")
@@ -101,6 +110,29 @@ class FoundationDraftTests(unittest.TestCase):
         self.assertEqual({name for name in conventional
                           if conventional[name] != category[name]}, overrides.keys())
         self.assertEqual(category["a05-chain-bounds"], conventional["a05-chain-bounds"])
+
+    def test_all_selected_units_have_targets_and_source_proofs(self):
+        targets = TARGETS | THRESHOLD_TARGETS | POLYGON_TARGETS
+        original = self.assert_closed(_assemble("original", polygons=True), targets)
+        conventional = self.assert_closed(_assemble("clean", polygons=True), targets)
+        hybrid = self.assert_closed(_assemble("clean", polygons=True), targets)
+        changes = (_load("category-overrides") + _load("category-overrides", THRESHOLDS)
+                   + _load("category-overrides", POLYGONS))
+        overrides = {row["name"]: row for row in changes}
+        self.assertEqual(len(overrides), len(changes))
+        rules = _load("category-rules") + _load("category-extra-rules", POLYGONS)
+        category = self.assert_closed(
+            _assemble("clean", rules=rules, overrides=overrides, polygons=True), targets
+        )
+        self.assertEqual(conventional, hybrid)
+        self.assertEqual({name for name in conventional
+                          if conventional[name] != category[name]}, overrides.keys())
+        self.assertEqual(original["a09-intro-det-proof"], conventional["a09-intro-det-proof"])
+        self.assertEqual(category["a09-intro-det-proof"], conventional["a09-intro-det-proof"])
+        self.assertLess(list(original).index("a09-intro-det"),
+                        list(original).index("a08-euclidean-module"))
+        self.assertIn("ce-rank-neighbors", category["a10-proper-term"]["refs"])
+        self.assertIn("ce-rank-neighbors", category["a11-recover-terms"]["refs"])
 
     def test_override_cannot_silently_change_inventory(self):
         with self.assertRaisesRegex(ValueError, "target register"):

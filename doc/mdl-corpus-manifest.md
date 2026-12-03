@@ -81,7 +81,8 @@ proposes a token policy without freezing or scoring it.
 The [A01–A03 working packets](../research/mdl/corpus-a/foundations/README.md)
 assemble the first block across all four presentations; their checks are
 structural only. The [threshold working packets](../research/mdl/corpus-a/thresholds/README.md)
-extend those drafts through A08. Continue with A09–A11 before scoring.
+extend those drafts through A08, and the [A09–A11 packets](../research/mdl/corpus-a/polygons/README.md)
+close the draft inventory. Mathematical review and the input freeze still gate scoring.
 
 ## Corpus B: structural threshold and determinant theory
 

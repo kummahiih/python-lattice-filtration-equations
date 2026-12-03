@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "proof",
+    "name": "a09-intro-det-proof",
+    "refs": [
+      "a09-intro-det",
+      "a02-additivity",
+      "a02-images",
+      "a01-euclidean-bridge",
+      "a06-characterization-vertices",
+      "a06-canonical-slopes",
+      "a02-index"
+    ],
+    "body": "For general Euclidean sublattices the induced map W/(W intersect X) to (W+X)/X is an algebraic bijection and has norm at most one by orthogonal lifting and projection. If the quotient rank is zero both original determinant products agree; otherwise Images and Additivity compare the degrees. The negative-log determinant convention changes the degree sum comparison into the claimed product inequality. The upper vertices and primitive chain agree with the general metric characterization specialized to O=Z. Nonsaturated sublattices cannot dominate the highest rank plot points since saturation strictly improves their degree."
+  }
+]
