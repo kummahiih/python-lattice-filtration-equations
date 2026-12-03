@@ -6,12 +6,28 @@ A small classical research prototype that computes exact canonical filtrations o
 
 The primary research question is whether category equations provide a
 more economical mathematical language, rather than merely another way
-to draw relationships. The test corpus is the mathematical proof
-structure of Anthropic's *Galactic quasi-polynomial quantum algorithms
-for integral and module lattices*. First complete the source-grounded
-translation; then clean, consolidate and simplify the proofs before
-evaluating the result. See the [proof index](doc/source-proof-index.md)
-and [continuation prompt](doc/continuation-prompt.md).
+to draw relationships. The test corpus is the filtration-related mathematical proof structure
+of Anthropic's *Galactic quasi-polynomial quantum algorithms for integral
+and module lattices*, rather than every argument in the paper. Complete
+the selected source-grounded translations; then clean, consolidate and
+simplify the proofs before evaluating the result. See the
+[proof index](doc/source-proof-index.md) and
+[continuation prompt](doc/continuation-prompt.md).
+
+Three nested corpora measure whether reuse amortizes the notation cost:
+
+| Corpus | Subject-defined scope |
+| --- | --- |
+| A | Section 10, canonical filtration theory and its necessary dependencies |
+| B | A plus structural determinant and filtration mathematics of Section 11 and relevant dependencies |
+| C | B plus the broader structural theory of tensor products, Weyl filtrations, weighted flags and maximal slopes, emphasizing Sections 20, 21 and 25 and their dependencies |
+
+Record a precise item manifest and dependency closure before measuring
+compression. Preserve the existing translations but defer unrelated
+material. Include all difficult proofs in the selected scope, not only
+proofs that compress well. Report each corpus separately and distinguish
+any preliminary results from conclusions about the expanded theory.
+Do not claim whole-paper coverage from this subject-defined selection.
 
 **Falsifiable hypothesis:** category equations reduce the total
 description length of the theory while preserving its deductive content.
