@@ -116,7 +116,8 @@ cover 21.5–21.7. The [joint orbit and filtered forms block](filtered-forms-tra
 covers 21.8–21.9 and the needed structural conditions of 19.4.
 [Tensor-power composition and minimal isotypic selection](tensor-power-filtration-translation.md)
 cover 25.5–25.6. [Weighted flags and their optimum](weighted-flags-translation.md) cover
-25.7–25.11. Continue with 25.12–25.14, the minimal isotypic component. Keep the frozen A and B experiments
+25.7–25.11. The [paired invariant argument](isotypic-flag-translation.md) closes
+25.12–25.14. Continue with 25.15–25.16 and the structural parts of 25.1 and 25.4. Keep the frozen A and B experiments
 unchanged and choose C dependency inclusions by the mathematical
 needs of the selected statements, not measured lengths.
 

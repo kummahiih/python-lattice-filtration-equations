@@ -343,3 +343,6 @@ control, not a general decomposition or equivariant isotypic selection.
 
 LXXV checks equality from a nonpositive integer coordinate square,
 not existence or global uniqueness of the optimum weighted flag.
+
+LXXVI checks one opposite-exponent sign implication. It does not
+produce invariants or prove isotypic occurrence.

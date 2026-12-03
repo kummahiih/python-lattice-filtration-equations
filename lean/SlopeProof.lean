@@ -784,4 +784,8 @@ theorem weighted_flag_coordinate_unique (a b : Int)
   have h0 : (a - b) * (a - b) = 0 := by omega
   rcases Int.mul_eq_zero.mp h0 with k | k <;> omega
 
+/-! LXXVI: both sides of an opposite exponent pairing cannot contract. -/
+theorem isotypic_opposite_exponent (x y : Int) (hp : x + y = 0)
+    (hy : 0 < y) : x < 0 := by omega
+
 end SlopeProof
