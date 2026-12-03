@@ -489,6 +489,21 @@ alternatives, runnable slices and conditional local Lean results.
   reassess the next pure-mathematical dependency in the source
   index. Do not construct sampling or decoding procedures.
 
+## L checkpoint and next increment (LI)
+
+- [XLIX](gaussian-envelopes-translation.md) merged in [PR #74](https://github.com/kummahiih/python-lattice-filtration-equations/pull/74); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47109282156) passed.
+- [L](gaussian-subspace-translation.md) covers A.6(b) and A.7 and
+  completes written coverage of the Gaussian-mass lemma block of
+  Appendix A.2. The two normal stretches agree on the subspace,
+  but their dual normal scales and determinant costs differ.
+- Next: write the structural concordance for Definition 9.3
+  (pp. 42–43), closing the dependency of the §10–11 chapters.
+  Reuse XLII–XLIV and XLVI rather than repeating their proofs.
+  Distinguish the integral rank, saturation, quotient geometry,
+  the action of the inverse on dual coordinates, and restriction
+  of scalars along the squared action. Keep algorithmic parts
+  separate and out of scope.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

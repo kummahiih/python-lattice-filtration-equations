@@ -230,3 +230,7 @@ XLIX proves the linear mass self-bound in common integer units once
 the origin budget and a remainder at most half the nonzero mass
 have been separated. The analytic tail and geometric hypotheses
 are not asserted by local Lean.
+
+L composes paired, pointwise ordered integer weights into a finite
+sum comparison. This models only the majorant step, not the
+real Gaussian weights, the metric deformation or convergence.

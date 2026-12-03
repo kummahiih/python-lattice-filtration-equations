@@ -34,7 +34,9 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 
 | A.5 (249): Gaussian mass outside a ball | A.2(b); original versus weighting metric; first minimum; isolating the zero term | proof/QL/P01/Part1/Tools/Masses.lean: conc; proof/QL/Gauss/Form/Ball.lean: formLaw_ball_tail, gaussMass_ball_le, formMass_sub_one_le | Translated [XLIX](gaussian-envelopes-translation.md); rational shell Example; Local Lean self-bound |
 | A.6(a), (A.1) (249): dual mass from bounded Gram–Schmidt lengths | A.2(a); Gram–Schmidt; positive iterated sums; geometric tail | proof/QL/Gauss/Schmidt/Mass.lean: formMass_succ_le, formMass_inv_le_of_gsSq; proof/QL/Gauss/Int/Mass.lean: intMass_mem; proof/QL/Lattice/Gauss/Mass/Basic.lean: rhoSet_dual_le_of_basis | Translated [XLIX](gaussian-envelopes-translation.md); exact skew row Example; analytic dependencies explicit |
-| A.6(b), A.7 (249–250): proper subspace mass | A.2(a); A.5; rank-one metric deformation | Pending proof concordance | Source items identified; mathematical statements pending |
+| A.6(b), A.7 (249–250): proper subspace mass | A.2(a); A.5; rank-one metric deformation | proof/QL/Lattice/Smoothing/Subspace.lean: latticeLaw_subspace_le, latticeGaussian_subspace_le_of_dual; proof/QL/Gauss/Form/Hyperplane.lean: formLaw_subspace_le, formLaw_subspace_le_of_dual; proof/QL/P01/Part1/Tools/Masses.lean: proper_space, subspace | Translated [L](gaussian-subspace-translation.md); rational mass and exact dual Gram Example; Local Lean finite majorant |
+
+The numbered Gaussian-mass lemma block of Appendix A.2 (A.2–A.7, including Remark A.3) has written coverage above. This does not cover Appendix A.3 or amount to a full local analytic formalization.
 
 ## Whole-paper coverage map
 
