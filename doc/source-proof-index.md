@@ -4,6 +4,15 @@
 
 **Status vocabulary:** Pending = not individually audited; Source-read = checked against the PDF; Reconstruction = a mathematical reconstruction including alternatives; Translated = faithful argument with obligations made explicit; Example = exact executable slice only; Local Lean = conditional theorem in this repo; Upstream proof read = inspected original statement/proof, not a local rerun. None of the local items is a full formalization of the original metric theorem.
 
+## Active filtration corpora
+
+The [MDL corpus manifest](mdl-corpus-manifest.md) controls research
+selection and scoring. Corpus A is Section 10 plus necessary
+definitions and dependencies; A's equivalence audit is the next
+priority. B and C extend the structural filtration theory. The
+whole-paper inventory below is an archive and source reference,
+not a whole-paper translation backlog.
+
 ## Current proof block
 
 In the Lean column, paths are relative to the upstream lattices directory. Local chapter links: [XXX](slope-proof-translation.md), [XXXI](slope-source-audit.md), [local Lean scope](../lean/README.md), [local Lean file](../lean/SlopeProof.lean).
@@ -49,6 +58,7 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 | 15.4, 15.5(a,b) (97–98): normalized Euclidean norm, covolume, and saturated line degree | 10.4, 10.10(b), 15.2(a), pseudo-basis volume factors and concavity of log | proof/QL/P01/Text/RealField.lean: norm_eq_sqrt_sum, isLeast_dual_norm, over_constructions; proof/QL/P01/Lemmas/LatticeOver.lean: Metric.covol_eq_exp, Metric.nd_euclid, Metric.mean_log_normAt_le; proof/QL/Lattice/Hermitian/Degree/Laws.lean: neg_mean_log_le_deg_line | Translated [LXI](normalized-covolume-translation.md); exact normalization and saturation controls; Local Lean preservation of masked sum |
 | 15.6, 15.7 (98): real-subfield module structure, metric, rank, canonical filtration | 9.3, 10.1, 10.8, 15.2(a), 15.5(a); trace pairing, quotient compatibility, strict slope order | proof/QL/P01/Lemmas/LatticeOver.lean: IsLatticeOver.exists_eigen, imageZ_mod, realizes, inner_smul, exists_over, rk_eq, term_eq | Structural translation [LXII](real-subfield-translation.md); exact signed-control Example and Local Lean pairing cancellation. The encoding assertion is separately referenced, not translated. |
 | 15.8, 15.9(a,b) (98–99): positive integral forms, relative norms, slope and product bounds | 10.5 Images/Index/Duality, relative eigenvalues, positivity and integrality on generators | proof/QL/P01/Form/Integral.lean: leAt_opNorm, two_mul_mu_le, deg_nonpos, muMax_le, opNorm_tensor_le, opNorm_wedge_le | Translated [LXIII](integral-form-bounds-translation.md); exact integrality and distinct-pair controls, Local Lean slope ledger |
+| 15.10, 15.11(a,b) (99–100): shapes, flag tensors and saturated Weyl lines | 10.5 Tensor products, exterior metric, saturated splitting and shared basis | proof/QL/P01/WeylLattice/Basic.lean: piVec_wedge; Products.lean: isSat_weylLattice_add, IsFlagFor.exists_line, deg_flagLine | Structural translation [LXIV](flag-lines-translation.md); exact column residual and nonsymmetric product control |
 | C.1(b), C.4(b) (256, 258): least eigenvalue bounds before and after scalar extension | 15.2(a), C.4(a), positive Gram spectrum, exact dyadic rounding | proof/QL/LinAlg/Positive/Spectral.lean: PosDef.det_div_trace_pow_smul_one_le; proof/QL/P01/Data/Input/Checks.lean: half_mul_trMat_le, tau0_mul_le, tau0_le; proof/QL/P01/Data/Poly/Form.lean: exists_tau0_bounds | Translated [LVII](spectral-transport-translation.md); exact counterexample to dropping the trace factor; Local Lean integer weight cap |
 | C.1(a,c) (256): Hermite basis size and sublattice, quotient, and dual Gram forms | Cauchy–Binet, pivot minor and Cramer's rule, C.1(b), primitive completion and orthogonal projection | proof/QL/LinAlg/Hermite/Entries.lean: IsHNF.abs_apply_le; proof/QL/Algo/Lattice/Given/Sizes.lean: pow_mul_covol_sq_le, abs_hnfOf_le_of_covol; proof/QL/P01/Data/Input/Euclid.lean: sizes_hnf, Realizes.quot, Poly.given_parts | Translated [LVIII](hermite-size-translation.md); exact covolume and torsion controls; Local Lean signed interval sums. C.1(b) is in LVII. |
 

@@ -286,3 +286,5 @@ supplied integer eigenvalues. The real eigenspaces,
 field-valued metric and canonical filtration remain external.
 
 LXIII combines the supplied Images, Index and Duality bounds in integer-scaled slope units. The relative spectrum and the lattice map to the dual are external.
+
+LXIV checks a telescoping adjacent-difference sum for supplied row lengths. It does not formalize flag tensors or saturated Weyl submodules.

@@ -561,4 +561,20 @@ theorem slope_bound_of_image_dual_ledger (mu image dual cap : Int)
     (duality : dual = -mu) : 2 * mu ≤ cap := by
   omega
 
+/-- Sum of adjacent row differences with a final zero row. -/
+def columnDifferenceTotal (first : Int) (rest : List Int) : Int :=
+  match rest with
+  | [] => first
+  | next :: more => first - next + columnDifferenceTotal next more
+
+/-- Adjacent differences telescope to the first row length.
+Nonnegativity of the differences is a separate shape premise. -/
+theorem columnDifferenceTotal_eq_first (first : Int) (rest : List Int) :
+    columnDifferenceTotal first rest = first := by
+  induction rest generalizing first with
+  | nil => rfl
+  | cons next more ih =>
+    simp only [columnDifferenceTotal, ih]
+    omega
+
 end SlopeProof

@@ -29,6 +29,8 @@ proofs that compress well. Report each corpus separately and distinguish
 any preliminary results from conclusions about the expanded theory.
 Do not claim whole-paper coverage from this subject-defined selection.
 
+Start with the [MDL corpus manifest and Corpus A audit](doc/mdl-corpus-manifest.md). The preliminary comparison follows the audited A corpus and does not wait for B or C.
+
 **Falsifiable hypothesis:** category equations reduce the total
 description length of the theory while preserving its deductive content.
 The cost of introducing the notation, its semantics, inference rules
@@ -141,7 +143,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LXIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LXIV) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -271,6 +273,7 @@ One continuous collection (I–LXIII) develops both directions of the same appro
 61. [LXI — Normalized covolume and line degree](doc/normalized-covolume-translation.md): Derive the trace-basis volume factor, compare a saturated line with one vector, and preserve the fixed denominator after masking a zero place. Run `python -m lattice_filtration_equations.normalized_covolume`.
 62. [LXII — The same Euclidean lattice over the real subfield](doc/real-subfield-translation.md): Recover the field-valued metric by trace pairing and transfer the canonical filtration through the same Euclidean quotients. Run `python -m lattice_filtration_equations.real_subfield`.
 63. [LXIII — Positive integral forms and slope bounds](doc/integral-form-bounds-translation.md): Compose the dual slope estimate and distinguish tensor from exterior eigenvalue products with an exact distinct-pair residual. Run `python -m lattice_filtration_equations.integral_form_bounds`.
+64. [LXIV — Shared-basis flags and Weyl lines](doc/flag-lines-translation.md): Derive column multiplicities and distinguish a shared-basis flag from an arbitrary tensor product.
     Run `python -m lattice_filtration_equations.gaussian_conventions`.
 
 ## Dependency security
