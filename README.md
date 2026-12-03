@@ -327,4 +327,4 @@ mathematical models and do not certify the full Python implementation.
 - [Subspace Flatness Conjecture, canonical filtration discussion](https://epubs.siam.org/doi/full/10.1137/25M1795546).
 - [python-category-equations upstream documentation](https://github.com/kummahiih/python-category-equations/blob/master/README.md).
 
-No license has been selected for this new project; the upstream library retains its own MIT license.
+This project is released under the [MIT License](LICENSE). Third-party material retains its original license and copyright notices; see [lean/UPSTREAM-LICENSE](lean/UPSTREAM-LICENSE) for the upstream Lean material. Dependencies retain their respective licenses.
