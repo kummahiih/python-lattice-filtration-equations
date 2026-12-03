@@ -62,6 +62,17 @@ its audit and simplification, without waiting for B or C's
 translations. Earlier chapter checkpoints below are provenance,
 not alternative active next tasks.
 
+## Corpus A foundation audit checkpoint
+
+The [A01–A03 audit](mdl-corpus-a-foundations-audit.md) checks
+the degree and image obligations and records a reusable
+[nonzero-map slope estimate](mdl-image-lemma-comparison.md).
+Next audit A04–A08 (threshold, functoriality and
+characterization), then A09–A11. Final equivalence and the
+token-transcription policy are not yet frozen. Do not score
+while these gates are open. Keep both cleaned lanes on the
+same proof obligations, including common background charges.
+
 ## Translation quality review — 2026-12-03
 
 Before starting or merging the next increment, read the user's

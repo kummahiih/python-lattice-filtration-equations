@@ -107,6 +107,18 @@ theorem image_index_budget (source image saturation budget loss : Int)
     (index_nonneg : 0 ≤ loss) :
     source + loss ≤ saturation + budget ∧ source ≤ saturation + budget := by omega
 
+/-- Corpus A: compose Images and Index with supplied extrema.
+All numbers share an exact integer scale; no metric premise
+is inferred by the ledger. -/
+theorem minimum_image_budget (minimum quotient image saturation maximum shift loss : Int)
+    (source : minimum ≤ quotient) (images : quotient ≤ image + shift)
+    (index_formula : image = saturation - loss) (index_nonneg : 0 ≤ loss)
+    (target : saturation ≤ maximum) : minimum + loss ≤ maximum + shift := by
+  have ledger := image_index_budget quotient image saturation shift loss
+    images index_formula index_nonneg
+  have tight := ledger.1
+  omega
+
 /-- Vanishing of a pairing on a larger set implies its vanishing
 on a smaller set. No bidual or metric assumption is encoded. -/
 theorem annihilator_antitone {X Y : Type}
