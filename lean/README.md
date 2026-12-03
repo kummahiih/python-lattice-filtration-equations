@@ -312,3 +312,7 @@ the metric contraction, or the image index in Lean.
 LXVI composes the prior integral-line image and dual degree comparison
 with the supplied flag-line degree identity. It does not construct
 metric flag lines or establish the uniform bound on real unit flags.
+
+LXVII checks that a sum of supplied nonnegative column deficits can
+vanish only when each deficit is zero. It does not prove the weight
+space description, irreducibility, or metric transport.

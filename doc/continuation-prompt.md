@@ -104,8 +104,9 @@ same proof obligations, including common background charges.
 The prespecified C route is in the [C source audit](mdl-corpus-c-audit.md).
 The [15.12 weak-duality translation](weak-duality-translation.md)
 concerns an already supplied comparison form and does not resume
-the later application chapters. Start the weak Weyl vocabulary and
-criterion (20.1–20.8) next. Keep the frozen A and B experiments
+the later application chapters. The [20.1–20.3 concordance](weyl-weights-translation.md) now
+covers the weak Weyl vocabulary and metric transport. Continue to
+the elementary maps, ordered criterion and tableau rule (20.4–20.8). Keep the frozen A and B experiments
 unchanged and choose C dependency inclusions by the mathematical
 needs of the selected statements, not measured lengths.
 
