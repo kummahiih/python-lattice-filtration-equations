@@ -24,8 +24,9 @@ unless used to discharge an obligation.
 Use the same lexical convention for all lanes: Unicode NFC, ASCII
 layout discarded outside quoted strings, runs of letters and marks
 with following digits, independent runs of decimal digits, and a
-backslash plus ASCII letters as a command token. Other operators,
-signs and punctuation are individual Unicode scalars. Double-quoted
+backslash plus ASCII letters as a command token. The proposed ASCII
+compound operators are matched longest-first; other signs and punctuation
+are individual Unicode scalars. Double-quoted
 spans have explicit delimiters and escape rules and preserve internal
 spacing. No variable renaming, semantic synonym substitution, or
 moving proof text into free metadata. Lock the Unicode database

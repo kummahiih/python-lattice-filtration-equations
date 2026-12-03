@@ -22,9 +22,9 @@ $\mathbb Q$: after replacing $x$ by $x+1$, reduction modulo two is
 $x^n$, while the constant coefficient is two. Apply Eisenstein.
 Thus a rational subspace stable under the distinguished action is
 stable under the field $\mathbb Q[x]/(x^n+1)$. The field degree is
-$n$. This elementary bridge can be proved once in the common
-register or written directly in each lane; do not assume rank
-divisibility appears from category labels.
+$n$. The working packets charge this proof once in the common
+module-field record used by all four lanes. Rank divisibility
+is not an inference from category labels.
 
 ## Grayson's volume and Definition 10.4
 
