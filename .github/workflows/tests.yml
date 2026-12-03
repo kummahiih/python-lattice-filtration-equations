@@ -89,6 +89,7 @@ jobs:
       - run: python -m lattice_filtration_equations.slope_threshold_projection
       - run: python -m lattice_filtration_equations.slope_shift_chain
       - run: python -m lattice_filtration_equations.slope_canonical_polygon
+      - run: python -m lattice_filtration_equations.slope_module_bridge
   lean:
     runs-on: ubuntu-latest
     steps:

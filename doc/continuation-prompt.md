@@ -355,7 +355,7 @@ alternatives, runnable slices and conditional local Lean results.
   interval endpoint convention matters in an exact example. Audit
   Theorem 10.1 afterward.
 
-## XLI checkpoint and next increment (XLII)
+## XLI checkpoint (historical for the next step)
 
 - [XL](slope-shift-chain-translation.md) merged in [PR #64](https://github.com/kummahiih/python-lattice-filtration-equations/pull/64) at a63d3e57e8448cfcdcf8950ecdf61cd24a50d5d9; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47050392850) passed.
 - [XLI](slope-canonical-polygon-translation.md) translates Corollary
@@ -364,7 +364,7 @@ alternatives, runnable slices and conditional local Lean results.
   face keeps the right endpoint, and the complementary dual cut
   swaps closed and strict thresholds. The example compares the
   residual with direct Boolean order on the same input.
-- Next: a faithful standalone translation of Theorem 10.1 and its
+- The next task was a faithful standalone translation of Theorem 10.1 and its
   connection to Definition 9.3. Audit the original proof and Lean
   bodies; inventory the notation and hypotheses from 10.2–10.4,
   distinguish Euclidean and module rank and the isometry/invariance
@@ -372,6 +372,23 @@ alternatives, runnable slices and conditional local Lean results.
   presenting repeated results as new. Do not claim Section 10
   finished before its remaining definition/example coverage is
   checked.
+
+## XLII checkpoint and next increment (XLIII)
+
+- [XLI](slope-canonical-polygon-translation.md) merged in [PR #66](https://github.com/kummahiih/python-lattice-filtration-equations/pull/66) at 57f06d2d75555a2d31e243661ca2111fc333b6af; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47069718046) passed.
+- [XLII](slope-module-bridge-translation.md) translates Theorem 10.1,
+  relates it to Definition 9.3, and reproduces Example 10.2. The
+  Gaussian tied-cut example distinguishes an arbitrary minimizer
+  from the greatest one; the action residual derives closure only
+  in coordinate spans. The merged MDL protocol remains unchanged;
+  the ordinary, graph and hybrid distinctions are provenance only.
+- Next: a source-grounded concordance for Definitions 10.3–10.4.
+  Pin down module rank, Archimedean place weighting, determinant
+  ideals, saturated quotients and dual metrics, the two extrema
+  and semistability, and compare the number-field and Euclidean
+  conventions precisely. Reuse 10.5–10.9 rather than repeating
+  their proofs; record remaining scope and then choose the next
+  foundational proof dependency in the live whole-paper roadmap.
 
 ## Method for each proof
 
