@@ -163,7 +163,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LXV) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LXVI) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -296,6 +296,8 @@ One continuous collection (I–LXV) develops both directions of the same approac
 64. [LXIV — Shared-basis flags and Weyl lines](doc/flag-lines-translation.md): Derive column multiplicities and distinguish a shared-basis flag from an arbitrary tensor product.
     Run `python -m lattice_filtration_equations.flag_lines`.
 65. [LXV — The determinant of a module-lattice intersection](doc/module-intersection-determinant.md): Reuse the image and index comparison with an exact nonprimitive image and a zero-kernel case. Run `python -m lattice_filtration_equations.module_intersection`.
+
+66. [LXVI — Weak duality on a saturated flag line](doc/weak-duality-translation.md): Use a supplied uniform unit-flag comparison to bound the line degree. Contrast a nonintegral form and a check of only one coordinate flag. Run `python -m lattice_filtration_equations.weak_duality`.
 
 ## Dependency security
 

@@ -113,6 +113,7 @@ jobs:
       - run: python -m lattice_filtration_equations.integral_form_bounds
       - run: python -m lattice_filtration_equations.flag_lines
       - run: python -m lattice_filtration_equations.module_intersection
+      - run: python -m lattice_filtration_equations.weak_duality
   lean:
     runs-on: ubuntu-latest
     steps:

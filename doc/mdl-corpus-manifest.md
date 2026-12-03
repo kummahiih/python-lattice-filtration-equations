@@ -132,6 +132,11 @@ allowed to depend on A's result. Freeze each expanded manifest and
 its dependency rows before evaluating that corpus. No assertion here
 claims existing translation completeness for B or C.
 
+The [Corpus C source routing audit](mdl-corpus-c-audit.md) records
+the mathematical dependencies. The [15.12 structural translation](weak-duality-translation.md)
+closes the first supporting weak-duality block; begin 20.1–20.8
+next. No measured A or B input has changed, and C is not frozen.
+
 ## Measurement preregistration gate
 
 After auditing and simplifying A, and before viewing any score,
