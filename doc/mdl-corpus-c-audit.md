@@ -42,3 +42,8 @@ Definition 20.5 pairs equivariant rational component maps giving a
 decomposition with integral elementary maps that must work in the
 specified order on filtration quotients. A shape-level direct sum is
 not enough for the ordered weak filtration.
+
+[LXVII](weyl-weights-translation.md) covers 20.1–20.3 and
+separates imported representation theory from the column weight
+and actual metric-transport calculations. Next close 20.4–20.8
+with the ordered integrality criterion and tableau choices.

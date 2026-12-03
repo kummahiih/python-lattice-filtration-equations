@@ -660,6 +660,35 @@ theorem weak_duality_flag_line_ledger (flagSum line image dual cap : Int)
     imageEstimate indexBound duality
   omega
 
+private theorem column_deficits_sum_nonnegative (xs : List Int)
+    (h : ∀ x ∈ xs, 0 ≤ x) : 0 ≤ xs.sum := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    have head := h a (by simp)
+    have tail := ih (fun x hx => h x (by simp [hx]))
+    simp only [List.sum_cons]
+    omega
+
+/-- At one dominance cutoff, a vanishing sum of nonnegative column
+deficits forces every supplied deficit to vanish. The tableaux and
+their dominance inequalities are not constructed here. -/
+theorem column_deficits_zero_of_total (xs : List Int)
+    (h : ∀ x ∈ xs, 0 ≤ x) (total : xs.sum = 0) : ∀ x ∈ xs, x = 0 := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    have head := h a (by simp)
+    have nonnegative : ∀ x ∈ xs, 0 ≤ x := fun x hx => h x (by simp [hx])
+    have tail := column_deficits_sum_nonnegative xs nonnegative
+    have combined : a + xs.sum = 0 := by simpa only [List.sum_cons] using total
+    have head_zero : a = 0 := by omega
+    have tail_zero : xs.sum = 0 := by omega
+    intro x hx
+    rcases List.mem_cons.mp hx with same | member
+    · exact same.trans head_zero
+    · exact ih nonnegative tail_zero x member
+
 /-- Sum of adjacent row differences with a final zero row. -/
 def columnDifferenceTotal (first : Int) (rest : List Int) : Int :=
   match rest with
