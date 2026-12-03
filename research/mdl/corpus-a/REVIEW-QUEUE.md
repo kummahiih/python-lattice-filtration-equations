@@ -1,4 +1,4 @@
-# Corpus A pre-score mathematical review queue
+# Corpus A pre-score mathematical review queue: `--paranoid`
 
 This file is an issue list for a pass across all candidate packets,
 not yet a signoff. Keep all criticisms even if they make a favored
@@ -28,3 +28,21 @@ If the final hybrid uses no category-only deduction in A after
 fair review, document why it coincides with cleaned conventional.
 Do not invent a useful category occurrence to force a distinct
 number. The hybrid may still distinguish larger corpora B/C.
+
+## Required records for the strict cross-check
+
+For each obligation, record its printed location, exact target and
+hypotheses, the matching proof IDs in all four lanes, and the weakest
+hypothesis that would make the argument fail. Separate positive proof
+evidence from boundary controls. Record checked local Lean theorem names
+alongside their assumptions. When two source symbols can look alike
+after transcription, check the rendered page, not just extracted text.
+When two support relations have the same edges, check the typed maps
+and their numerical claims independently. Review decisions must not
+use bit counts. A structural test, a healthy CI run or a diagram is
+not an equivalence signoff.
+
+For an example of a tempting but false shortcut, the
+[threshold residual review](../../../doc/mdl-threshold-residual-review.md)
+constructs actual strict failures in both directions. The residual
+determines the order cones, not their metric subfamilies.

@@ -75,6 +75,19 @@ to change the metric or selectively remove difficult proofs. Machine
 verification, proof discovery and pedagogical benefits are distinct
 hypotheses and must not be inferred from length alone.
 
+### Paranoid proof cross-check
+
+`--paranoid` is the review standard, not a command-line option.
+Before scoring, read each proof against the pinned paper and check
+that all four presentations prove the same claim under the same
+hypotheses. Verify every dependency, quotient metric, sign, strict
+endpoint and rank-zero convention. Try to break each shortcut with
+a boundary case or a counterexample, especially when two diagrams
+have the same shape. Record which steps Lean actually verifies and
+which it assumes. Keep the scores hidden while reviewing, and do
+not score while a material discrepancy is open. See the [review queue](research/mdl/corpus-a/REVIEW-QUEUE.md)
+and the [threshold residual counterexamples](doc/mdl-threshold-residual-review.md).
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit.

@@ -299,3 +299,8 @@ The Euclidean determinant bridge records the matched finite-index
 cancellation when both genuine quotients have already been compared.
 It does not prove that the nonsaturated intersection is primitive or
 construct any quotient metric.
+
+The threshold residual cone theorem uses only transitivity and a
+common witness admitted to the high and low families. It does not
+identify the two metric families with their order residuals. The
+separate exact Euclidean controls exhibit both strict inclusions.
