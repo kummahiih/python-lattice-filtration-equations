@@ -340,3 +340,6 @@ not the convex compact-group quadrature or a module splitting.
 
 LXXIV checks cancellation of all later scalar detections in a four-row
 control, not a general decomposition or equivariant isotypic selection.
+
+LXXV checks equality from a nonpositive integer coordinate square,
+not existence or global uniqueness of the optimum weighted flag.

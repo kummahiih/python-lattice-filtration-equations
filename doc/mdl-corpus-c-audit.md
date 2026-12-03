@@ -79,3 +79,7 @@ weighted flags and the maximal-slope statement and dependencies.
 [LXXIV](tensor-power-filtration-translation.md) covers 25.5–25.6.
 Proceed to the pairing, weight and optimum of weighted flags
 (25.7–25.11), then 25.12–25.14.
+
+[LXXV](weighted-flags-translation.md) covers 25.7–25.11. Next
+prove the occurrence of a minimal isotypic component (25.12–25.14),
+then the line degree and maximal-slope comparison.
