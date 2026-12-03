@@ -47,3 +47,9 @@ not enough for the ordered weak filtration.
 separates imported representation theory from the column weight
 and actual metric-transport calculations. Next close 20.4–20.8
 with the ordered integrality criterion and tableau choices.
+
+[LXVIII](weak-weyl-criterion-translation.md) explicitly connects
+20.4–20.8: a rational projection is integral only where the
+ordered criterion proves equality with the elementary map.
+The next block is the pseudo-basis and Pieri comparison,
+20.9–20.13, then composition and the theorem 20.14–20.16.

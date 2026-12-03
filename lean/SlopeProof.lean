@@ -689,6 +689,19 @@ theorem column_deficits_zero_of_total (xs : List Int)
     · exact same.trans head_zero
     · exact ih nonnegative tail_zero x member
 
+/-- Exact symmetric/alternating two-slot arithmetic: squared energies
+add with the same factor two, and vanishing of the later alternating
+coordinate makes halving the symmetric numerator integral. This is
+a local check, not a highest-weight or metric decomposition theorem. -/
+theorem weak_weyl_middle_slots (x y : Int) :
+    (x+y)*(x+y)+(x-y)*(x-y) = 2*(x*x+y*y) ∧
+      (x-y = 0 → x+y = 2*x) := by
+  constructor
+  · simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]
+    omega
+  · intro later_zero
+    omega
+
 /-- Sum of adjacent row differences with a final zero row. -/
 def columnDifferenceTotal (first : Int) (rest : List Int) : Int :=
   match rest with

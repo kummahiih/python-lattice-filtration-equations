@@ -163,7 +163,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LXVII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LXVIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -300,6 +300,8 @@ One continuous collection (I–LXVII) develops both directions of the same appro
 66. [LXVI — Weak duality on a saturated flag line](doc/weak-duality-translation.md): Use a supplied uniform unit-flag comparison to bound the line degree. Contrast a nonintegral form and a check of only one coordinate flag. Run `python -m lattice_filtration_equations.weak_duality`.
 
 67. [LXVII — Column weights and highest-weight transport](doc/weyl-weights-translation.md): Separate the ambient tensor basis from its Weyl dimension, retain repeated weight slots, and compare the actual metric transport. Run `python -m lattice_filtration_equations.weyl_weights`.
+
+68. [LXVIII — Ordered weak Weyl components and tableau tests](doc/weak-weyl-criterion-translation.md): Distinguish metric block decomposition from ordered integral agreement and test right-to-left tableau prefixes. Run `python -m lattice_filtration_equations.weak_weyl_criterion`.
 
 ## Dependency security
 

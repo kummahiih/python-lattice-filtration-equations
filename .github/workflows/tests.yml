@@ -115,6 +115,7 @@ jobs:
       - run: python -m lattice_filtration_equations.module_intersection
       - run: python -m lattice_filtration_equations.weak_duality
       - run: python -m lattice_filtration_equations.weyl_weights
+      - run: python -m lattice_filtration_equations.weak_weyl_criterion
   lean:
     runs-on: ubuntu-latest
     steps:
