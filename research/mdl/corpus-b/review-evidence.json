@@ -1,0 +1,338 @@
+[
+  {
+    "target": "b01-determinant-cut",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.61, Definition 11.1",
+    "lane_evidence": [
+      [
+        "original",
+        "b01-determinant-cut: Same weak eta_det threshold and strict quotient nd_min, via t=-ln lambda and the source zero conventions. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b01-determinant-cut: Same weak eta_det threshold and strict quotient nd_min, via t=-ln lambda and the source zero conventions. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b01-determinant-cut: Same weak eta_det threshold and strict quotient nd_min, via t=-ln lambda and the source zero conventions. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b01-determinant-cut: Same weak eta_det threshold and strict quotient nd_min, via t=-ln lambda and the source zero conventions. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b01-determinant-sandwich",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.61, unnumbered comparisons and (11.1)",
+    "lane_evidence": [
+      [
+        "original",
+        "b01-determinant-sandwich: Rank-one semistability, inclusion of candidate sets, transitive primitive quotient metrics and the reciprocal dual determinant all retained. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b01-determinant-sandwich: Rank-one semistability, inclusion of candidate sets, transitive primitive quotient metrics and the reciprocal dual determinant all retained. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b01-determinant-sandwich: Rank-one semistability, inclusion of candidate sets, transitive primitive quotient metrics and the reciprocal dual determinant all retained. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b01-determinant-sandwich: Rank-one semistability, inclusion of candidate sets, transitive primitive quotient metrics and the reciprocal dual determinant all retained. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b02-cut-containment",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.61, Corollary 11.2(a)",
+    "lane_evidence": [
+      [
+        "original",
+        "b02-cut-containment / b02-cut-containment-proof: High semistable sublattices include each nonzero short vector's cyclic line; zero is automatic. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b02-cut-containment: High semistable sublattices include each nonzero short vector's cyclic line; zero is automatic. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b02-cut-containment: High semistable sublattices include each nonzero short vector's cyclic line; zero is automatic. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b02-cut-containment: High semistable sublattices include each nonzero short vector's cyclic line; zero is automatic. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b02-cut-determinant",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.61, Corollary 11.2(b)",
+    "lane_evidence": [
+      [
+        "original",
+        "b02-cut-determinant / b02-cut-determinant-proof: Greatest score maximizer compares with the zero lattice of determinant one, giving the weak determinant bound. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b02-cut-determinant: Greatest score maximizer compares with the zero lattice of determinant one, giving the weak determinant bound. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b02-cut-determinant: Greatest score maximizer compares with the zero lattice of determinant one, giving the weak determinant bound. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b02-cut-determinant: Greatest score maximizer compares with the zero lattice of determinant one, giving the weak determinant bound. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b02-cut-order-and-chain",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.61, Corollary 11.2(c)",
+    "lane_evidence": [
+      [
+        "original",
+        "b02-cut-order-and-chain / b02-cut-order-and-chain-proof: Correct order after negated exponential, inverse for isometry, and both chain extrema bounds. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b02-cut-order-and-chain: Correct order after negated exponential, inverse for isometry, and both chain extrema bounds. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b02-cut-order-and-chain: Correct order after negated exponential, inverse for isometry, and both chain extrema bounds. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b02-cut-order-and-chain: Correct order after negated exponential, inverse for isometry, and both chain extrema bounds. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b03-mass-and-minima",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.61, Definition 11.3",
+    "lane_evidence": [
+      [
+        "original",
+        "b03-mass-and-minima: Mass width and reciprocal dual width, geometric successive minima and smoothing endpoint are distinct. The attained positive-rank threshold is supplied in common background. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b03-mass-and-minima: Mass width and reciprocal dual width, geometric successive minima and smoothing endpoint are distinct. The attained positive-rank threshold is supplied in common background. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b03-mass-and-minima: Mass width and reciprocal dual width, geometric successive minima and smoothing endpoint are distinct. The attained positive-rank threshold is supplied in common background. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b03-mass-and-minima: Mass width and reciprocal dual width, geometric successive minima and smoothing endpoint are distinct. The attained positive-rank threshold is supplied in common background. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b04-successive-thresholds",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.61–62, Corollary 11.4(a), first conditions",
+    "lane_evidence": [
+      [
+        "original",
+        "b04-successive-thresholds / b04-successive-thresholds-proof: Left-closed right-open determinant cut, min by rank, reciprocal reverse duality and exact determinant product with multiplicities. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b04-successive-thresholds: Left-closed right-open determinant cut, min by rank, reciprocal reverse duality and exact determinant product with multiplicities. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b04-successive-thresholds: Left-closed right-open determinant cut, min by rank, reciprocal reverse duality and exact determinant product with multiplicities. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b04-successive-thresholds: Left-closed right-open determinant cut, min by rank, reciprocal reverse duality and exact determinant product with multiplicities. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b04-variational-product",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.61–62, (11.2) and its proof",
+    "lane_evidence": [
+      [
+        "original",
+        "b04-variational-product / b04-variational-product-proof: Maximizer and factor product follow from threshold score plus Additivity. Poisson uses W's own span and distinguishes a zero-term bound from equality of masses. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b04-variational-product: Maximizer and factor product follow from threshold score plus Additivity. Poisson uses W's own span and distinguishes a zero-term bound from equality of masses. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b04-variational-product: Maximizer and factor product follow from threshold score plus Additivity. Poisson uses W's own span and distinguishes a zero-term bound from equality of masses. The reused incidence selector routes only supplied comparisons and slot values. The maximum, actual determinant and Poisson bound are proved numerically."
+      ],
+      [
+        "hybrid",
+        "b04-variational-product: Maximizer and factor product follow from threshold score plus Additivity. Poisson uses W's own span and distinguishes a zero-term bound from equality of masses. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b04-quotient-piece-bounds",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.61–62, Corollary 11.4(b)",
+    "lane_evidence": [
+      [
+        "original",
+        "b04-quotient-piece-bounds / b04-quotient-piece-bounds-proof: Prefix and suffix quotient bounds occur on the correct sides, the suffix uses each strictly lower cutoff, and basis pieces have Gram–Schmidt norms. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b04-quotient-piece-bounds: Prefix and suffix quotient bounds occur on the correct sides, the suffix uses each strictly lower cutoff, and basis pieces have Gram–Schmidt norms. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b04-quotient-piece-bounds: Prefix and suffix quotient bounds occur on the correct sides, the suffix uses each strictly lower cutoff, and basis pieces have Gram–Schmidt norms. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b04-quotient-piece-bounds: Prefix and suffix quotient bounds occur on the correct sides, the suffix uses each strictly lower cutoff, and basis pieces have Gram–Schmidt norms. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b04-minima-smoothing",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.62, Corollary 11.4(c)",
+    "lane_evidence": [
+      [
+        "original",
+        "b04-minima-smoothing / b04-minima-smoothing-proof: Containment by successive minima, positive-rank first-stage Minkowski, inverse width on the dual and 2/3 coefficient matched against the rendered PDF. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b04-minima-smoothing: Containment by successive minima, positive-rank first-stage Minkowski, inverse width on the dual and 2/3 coefficient matched against the rendered PDF. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b04-minima-smoothing: Containment by successive minima, positive-rank first-stage Minkowski, inverse width on the dual and 2/3 coefficient matched against the rendered PDF. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b04-minima-smoothing: Containment by successive minima, positive-rank first-stage Minkowski, inverse width on the dual and 2/3 coefficient matched against the rendered PDF. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b05-module-threshold",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.62, Lemma 11.5(a)",
+    "lane_evidence": [
+      [
+        "original",
+        "b05-module-threshold / b05-module-threshold-proof: Saturated module terms and rank differences divisible by n; exact extreme determinants are attained at first term and last quotient. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b05-module-threshold: Saturated module terms and rank differences divisible by n; exact extreme determinants are attained at first term and last quotient. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b05-module-threshold: Saturated module terms and rank differences divisible by n; exact extreme determinants are attained at first term and last quotient. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b05-module-threshold: Saturated module terms and rank differences divisible by n; exact extreme determinants are attained at first term and last quotient. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b05-module-lines",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.62, Lemma 11.5(b,c)",
+    "lane_evidence": [
+      [
+        "original",
+        "b05-module-lines / b05-module-lines-proof: No intermediate saturated line terms. Injective field-line generation and Hadamard bound the cyclic determinant; Index compares to saturation and includes containment. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b05-module-lines: No intermediate saturated line terms. Injective field-line generation and Hadamard bound the cyclic determinant; Index compares to saturation and includes containment. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b05-module-lines: No intermediate saturated line terms. Injective field-line generation and Hadamard bound the cyclic determinant; Index compares to saturation and includes containment. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b05-module-lines: No intermediate saturated line terms. Injective field-line generation and Hadamard bound the cyclic determinant; Index compares to saturation and includes containment. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b06-determinant-comparison",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.63, Lemma 11.6(a,b)",
+    "lane_evidence": [
+      [
+        "original",
+        "b06-determinant-comparison / b06-determinant-comparison-proof: Positive powering preserves strict comparisons and equality. Rational supplied metric and width powers only, polynomial in the integer a; stage selection is a structural consequence. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b06-determinant-comparison: Positive powering preserves strict comparisons and equality. Rational supplied metric and width powers only, polynomial in the integer a; stage selection is a structural consequence. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b06-determinant-comparison: Positive powering preserves strict comparisons and equality. Rational supplied metric and width powers only, polynomial in the integer a; stage selection is a structural consequence. Same mathematical argument as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "b06-determinant-comparison: Positive powering preserves strict comparisons and equality. Rational supplied metric and width powers only, polynomial in the integer a; stage selection is a structural consequence. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "b07-intersection-determinant",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.64–65, Proposition 11.8 and (11.3)",
+    "lane_evidence": [
+      [
+        "original",
+        "b07-intersection-determinant / b07-intersection-determinant-proof: Nonzero invariant image has full rank in the module-line quotient. Projection contraction, kernel rank and finite index imply the source determinant inequality with factor one at j=0. Pinned structural source span and argument order checked against the PDF."
+      ],
+      [
+        "conventional",
+        "b07-intersection-determinant: Nonzero invariant image has full rank in the module-line quotient. Projection contraction, kernel rank and finite index imply the source determinant inequality with factor one at j=0. Shared ordinary deduction and exact preconditions preserved."
+      ],
+      [
+        "category",
+        "b07-intersection-determinant: Nonzero invariant image has full rank in the module-line quotient. Projection contraction, kernel rank and finite index imply the source determinant inequality with factor one at j=0. The reused typed series rule composes the projected arrow; its equality is checked on actual maps. The independent index loss is preserved."
+      ],
+      [
+        "hybrid",
+        "b07-intersection-determinant: Nonzero invariant image has full rank in the module-line quotient. Projection contraction, kernel rank and finite index imply the source determinant inequality with factor one at j=0. Identical conventional proof record by pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  }
+]

@@ -2,19 +2,34 @@
   {
     "kind": "lemma",
     "name": "b05-module-threshold",
-    "refs": ["bg-mod", "a08-euclidean-module", "a06-canonical-slopes", "b04-successive-thresholds", "b01-determinant-cut"],
+    "refs": [
+      "bg-mod",
+      "a08-euclidean-module",
+      "a06-canonical-slopes",
+      "b04-successive-thresholds",
+      "b01-determinant-cut"
+    ],
     "body": "The Euclidean cuts of a module lattice are canonical terms, so they are saturated submodules. The multiplicity of each successive determinant equals the rank difference between consecutive terms, a multiple of the ring degree n. The least normalized determinant is attained at the first positive canonical term, and the largest quotient normalized determinant at the last nonzero successive quotient."
   },
   {
     "kind": "lemma",
     "name": "b05-module-lines",
-    "refs": ["b05-module-threshold", "bg-module-field", "bg-b-hadamard", "b02-cut-containment", "a02-index"],
-    "body": "A module line has no intermediate nonzero saturated submodule because its field dimension is one. The canonical chain has just one nonzero piece, so the Euclidean lattice of that module line is semistable. For x nonzero the field-line intersection Lambda intersect Kx is the saturation of Rx, so its normalized determinant is at most that of Rx by Index. The n images zeta^i x form a basis for Rx with equal norm ||x||; Hadamard gives nd(Rx)<=||x||. The determinant cut contains any saturated line of normalized determinant at most lambda by semistability and Euclidean containment. If nd(Rx)<=lambda, its saturation has the same upper threshold and contains x."
+    "refs": [
+      "b05-module-threshold",
+      "bg-module-field",
+      "bg-b-hadamard",
+      "b02-cut-containment",
+      "a02-index"
+    ],
+    "body": "A module line has no intermediate nonzero saturated submodule because its field dimension is one. The canonical chain has just one nonzero piece, so the Euclidean lattice of that module line is semistable. For x nonzero the field-line intersection Lambda intersect Kx is the saturation of Rx, so its normalized determinant is at most that of Rx by Index. Because multiplication by x identifies the field with Kx for x nonzero, the n images zeta^i x form an integral basis for Rx with equal norm ||x||; Hadamard gives nd(Rx)<=||x||. The determinant cut contains any saturated line of normalized determinant at most lambda by semistability and Euclidean containment. If nd(Rx)<=lambda, its saturation has the same upper threshold and contains x."
   },
   {
     "kind": "lemma",
     "name": "b06-determinant-comparison",
-    "refs": ["bg-euclid", "b04-successive-thresholds"],
+    "refs": [
+      "bg-euclid",
+      "b04-successive-thresholds"
+    ],
     "body": "For a rational Euclidean Gram form, let a>=1 be an integer with lambda^(2a) rational. For a nonzero supplied sublattice W, or a supplied quotient of primitive sublattices with positive rank g, the comparison nd(W) against lambda has the same outcome after raising both positive sides to 2ag, including equality. The compared values are (det W)^(2a) and (lambda^(2a))^g, both rational since squared determinant is the rational Gram determinant of the induced metric. Rational determinant and power comparison take polynomial time in a and the stated bit lengths. The threshold cut is the largest canonical term whose new quotient has normalized determinant at most lambda, or zero when none does. This statement supplies no method to find the canonical filtration."
   }
 ]
