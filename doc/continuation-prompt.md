@@ -87,7 +87,10 @@ source transcription and all aligned obligations before freeze, applying
 the project’s [`--paranoid` proof cross-check](../README.md#paranoid-proof-cross-check). The [final review candidate](../research/mdl/corpus-a/FINAL-REVIEW.md) and
 [protocol](../research/mdl/corpus-a/FROZEN-PROTOCOL.md) specify the evidence
 and encoding. Commit the exact preregistration and verify the snapshot
-before running the pilot. Do not score before this release gate. Keep both cleaned lanes on the
+before running the pilot. The [Corpus A pilot](../research/mdl/corpus-a/PILOT-RESULTS.md) was
+measured and reproduced after the release gate. Once its checked
+results are merged, continue with the prespecified structural Corpus B
+targets; preserve A's fixed input and negative comparison. Keep both cleaned lanes on the
 same proof obligations, including common background charges.
 
 ## Translation quality review — 2026-12-03
