@@ -62,14 +62,17 @@ its audit and simplification, without waiting for B or C's
 translations. Earlier chapter checkpoints below are provenance,
 not alternative active next tasks.
 
-## Corpus A foundations and thresholds audit checkpoint
+## Corpus A source-obligation audit checkpoint
 
 The [A01–A03 audit](mdl-corpus-a-foundations-audit.md) checks
 the degree and image obligations and records a reusable
 [nonzero-map slope estimate](mdl-image-lemma-comparison.md).
 The [A04–A08 audit](mdl-corpus-a-threshold-audit.md) compares typed
 quotient vanishing and descent, and checks characterization and the
-Euclidean/module bridge against the source. Next audit A09–A11.
+Euclidean/module bridge against the source. The [A09–A11 audit](mdl-corpus-a-polygon-audit.md)
+adds the parallelogram and polygon-recovery obligations, completing
+the first source-obligation pass. Next assemble and jointly check
+the four complete proof streams and finalize their dependencies.
 Final equivalence and the
 token-transcription policy are not yet frozen. Do not score
 while these gates are open. Keep both cleaned lanes on the

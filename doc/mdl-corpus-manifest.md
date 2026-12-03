@@ -71,7 +71,8 @@ The [A01–A03 foundations audit](mdl-corpus-a-foundations-audit.md)
 and [paired image-lemma rewrite](mdl-image-lemma-comparison.md)
 record the first reviewed block. The [A04–A08 thresholds audit](mdl-corpus-a-threshold-audit.md)
 checks the next block and compares conventional and graph-assisted
-descent. A09–A11 are next. The reversible byte framing is
+descent. The [A09–A11 polygon audit](mdl-corpus-a-polygon-audit.md)
+completes the first source-obligation pass. The reversible byte framing is
 a candidate only; the canonical input-token policy remains open.
 
 ## Corpus B: structural threshold and determinant theory

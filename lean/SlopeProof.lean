@@ -190,6 +190,21 @@ theorem corner_survives_error (p q left right qLeft qRight η : Int)
     left + right < 2*q ∧ qLeft + qRight < 2*q := by
   constructor <;> omega
 
+/-- At a recovered corner a supplied distinct-competitor ledger contradicts
+the strict gap. The attaining degree, polygon bounds and geometric
+competitor budget are premises, not verified by this theorem. -/
+theorem recovered_corner_excludes_competitor
+    (p q left right qLeft qRight η stage diamond outer : Int)
+    (error : p ≤ q + η) (left_le : qLeft ≤ left) (right_le : qRight ≤ right)
+    (gap : left + right + 2*η < 2*p)
+    (attaining_le_stage : q ≤ stage) (parallelogram : q + stage ≤ diamond)
+    (bounds : diamond ≤ outer) (concavity : outer ≤ left + right) : False := by
+  have strict := (corner_survives_error p q left right qLeft qRight η
+    error left_le right_le gap).1
+  exact strict_corner_excludes_competitor q stage (left + right) outer
+    diamond (left + right) attaining_le_stage parallelogram bounds concavity
+    (by omega) strict
+
 /-- Twice a lowered corner can be chosen as the maximum of the
 neighbor sum and twice an upper bound for the candidate values. The
 doubled units allow the midpoint without requiring integer division. -/

@@ -12,8 +12,9 @@ definitions and dependencies; A's equivalence audit is the next
 priority. B and C extend the structural filtration theory. The
 whole-paper inventory below is an archive and source reference,
 not a whole-paper translation backlog. The [foundation audit](mdl-corpus-a-foundations-audit.md)
-and the [threshold/characterization audit](mdl-corpus-a-threshold-audit.md)
-record clause-level obligations for A01–A08.
+the [threshold/characterization audit](mdl-corpus-a-threshold-audit.md),
+and the [polygon audit](mdl-corpus-a-polygon-audit.md) record
+clause-level obligations for A01–A11.
 
 ## Current proof block
 
