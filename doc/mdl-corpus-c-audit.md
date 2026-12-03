@@ -75,3 +75,7 @@ Next cover the joint orbit bound and filtered spaces of forms,
 [LXXIII](filtered-forms-translation.md) covers 21.8–21.9 and
 completes the selected §21 route. Proceed to 25.5–25.6, then
 weighted flags and the maximal-slope statement and dependencies.
+
+[LXXIV](tensor-power-filtration-translation.md) covers 25.5–25.6.
+Proceed to the pairing, weight and optimum of weighted flags
+(25.7–25.11), then 25.12–25.14.

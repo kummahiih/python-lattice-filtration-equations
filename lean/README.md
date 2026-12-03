@@ -337,3 +337,6 @@ not the chart isometry, singular values or general dimension formula.
 
 LXXIII checks exchange and doubling of an integer retraction slice,
 not the convex compact-group quadrature or a module splitting.
+
+LXXIV checks cancellation of all later scalar detections in a four-row
+control, not a general decomposition or equivariant isotypic selection.
