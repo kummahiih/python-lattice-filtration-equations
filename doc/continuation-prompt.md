@@ -637,6 +637,20 @@ alternatives, runnable slices and conditional local Lean results.
   Euclidean covolume and Arakelov degree. Include the
   rank-one comparison and a normalization control.
 
+## LXI checkpoint and next increment (LXII)
+
+- [LX](prime-two-translation.md) merged in [PR #85](https://github.com/kummahiih/python-lattice-filtration-equations/pull/85); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47166862417) passed.
+- [LXI](normalized-covolume-translation.md) covers 15.4 and
+  15.5(a,b): the normalized trace volume factor, the saturated
+  line inequality, and why deleting a zero contribution does
+  not change the ambient mean's denominator.
+- Next: concord Definition 15.6 and translate the structural
+  parts of Lemma 15.7 around the real-subfield action, preserved
+  Euclidean metric, rank, and canonical filtration. Keep any
+  representational complexity claims distinct from the proof
+  of the preserved geometry. Do not implement downstream
+  operational uses.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

@@ -525,4 +525,22 @@ theorem chebyshevPairAtTwo_constant (n : Nat) :
   | succ n ih =>
     rw [chebyshevPairAtTwo, ih] <;> decide
 
+/-- Masking a supplied zero contribution does not change the
+signed sum. The external place-count denominator has not
+changed and is not inferred from nonzero support. -/
+theorem sum_after_zero_place_mask (entries : List (Bool × Int))
+    (removed_zero : ∀ p ∈ entries, p.1 = false → p.2 = 0) :
+    (entries.map (fun p => if p.1 then p.2 else 0)).sum =
+      (entries.map Prod.snd).sum := by
+  induction entries with
+  | nil => rfl
+  | cons p ps ih =>
+    have tail := ih (fun q hq => removed_zero q (by simp [hq]))
+    have head := removed_zero p (by simp)
+    rcases p with ⟨keep, value⟩
+    cases keep
+    · have hvalue : value = 0 := head rfl
+      simp [tail, hvalue]
+    · simp [tail]
+
 end SlopeProof
