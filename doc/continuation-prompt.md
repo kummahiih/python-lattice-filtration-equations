@@ -573,6 +573,20 @@ alternatives, runnable slices and conditional local Lean results.
   The remaining operational uses of the Section 2 group are not
   part of this next increment.
 
+## LVI checkpoint and next increment (LVII)
+
+- [LV](boolean-projection-translation.md) merged in [PR #80](https://github.com/kummahiih/python-lattice-filtration-equations/pull/80); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47143079403) passed.
+- [LVI](trace-degree-translation.md) translates Lemma C.4(a,c).
+  It separates the trace of the bilinear form from the
+  entrywise coefficient trace, and checks strict versus weak
+  degree tests as exact rational comparisons.
+- Next: translate the spectral bound of C.1(b) and C.4(b),
+  pp. 256 and 258, with the normalized trace basis identity
+  from Lemma 15.2(a). Exhibit a failure of transporting the
+  rational bound unchanged to a real place, and explain the
+  halving and power-of-two rounding. Keep the treatment to
+  the structural estimate rather than its operational uses.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

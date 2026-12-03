@@ -103,6 +103,7 @@ jobs:
       - run: python -m lattice_filtration_equations.gaussian_conventions
       - run: python -m lattice_filtration_equations.isometry_congruence
       - run: python -m lattice_filtration_equations.projection_boolean
+      - run: python -m lattice_filtration_equations.trace_degree
   lean:
     runs-on: ubuntu-latest
     steps:
