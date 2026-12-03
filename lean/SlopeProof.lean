@@ -358,4 +358,12 @@ theorem mass_remainder_sandwich
     base - budget ≤ base + remainder ∧
     base + remainder ≤ base + budget ∧ base ≤ base + budget := by omega
 
+/-- XLVIII: increasing a cutoff preserves an upper bound on its
+tail. An antitone functional in integer cutoff units is a premise. -/
+theorem weaken_tail_bound (tail : Int → Int) (tight weak limit : Int)
+    (anti : ∀ a b, a ≤ b → tail b ≤ tail a)
+    (threshold : tight ≤ weak) (bound : tail tight ≤ limit) :
+    tail weak ≤ limit :=
+  Int.le_trans (anti tight weak threshold) bound
+
 end SlopeProof
