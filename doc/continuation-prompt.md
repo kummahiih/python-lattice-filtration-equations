@@ -5,6 +5,31 @@ python-lattice-filtration-equations. The user has explicitly redirected
 **all remaining research in this repository to the translation of
 Anthropic's paper**. This supersedes every earlier proposed next task.
 
+## Translation quality review — 2026-12-03
+
+Before starting or merging the next increment, read the user's
+[quality instructions in issue #62](https://github.com/kummahiih/python-lattice-filtration-equations/issues/62).
+They refine the existing mission rather than redirect it.
+
+- For each proof, state what mathematical deduction would be lost if
+  the category equations were removed. Distinguish representation,
+  certificate bookkeeping, active deduction and reusable theorems.
+- At coherent proof-block boundaries, synthesize recurring patterns
+  across proofs and compare competing derivations on identical premises.
+- Compose existing Lean lemmas into larger meaningful deduction
+  theorems when possible, without claiming full metric formalization.
+- Fix the broken math source in XXXVI and XXXVII; inspect other
+  translated formulas, add a lightweight control-character and targeted
+  math-source regression check, and inspect rendering where possible.
+  Use raw or correctly escaped strings for generated Markdown.
+- Retain small worked examples, negative controls and honest
+  comparisons. Keep a short accessible synthesis for the eventual
+  preprint. Do not trade correctness or source coverage for novelty.
+
+Continue the current proof block, then the remaining paper. Do not
+discard active work. Coordinate with open PRs and read live main before
+editing; preserve exact-head CI and merge discipline.
+
 ## Mission
 
 Develop a continuous, source-grounded translation of the mathematical
