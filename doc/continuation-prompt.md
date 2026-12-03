@@ -73,6 +73,8 @@ Euclidean/module bridge against the source. The [A09–A11 audit](mdl-corpus-a-p
 adds the parallelogram and polygon-recovery obligations, completing
 the first source-obligation pass. Next assemble and jointly check
 the four complete proof streams and finalize their dependencies.
+Use the [proof-record and review draft](mdl-proof-records-draft.md)
+to prepare comparable inputs without exposing counts.
 Final equivalence and the
 token-transcription policy are not yet frozen. Do not score
 while these gates are open. Keep both cleaned lanes on the

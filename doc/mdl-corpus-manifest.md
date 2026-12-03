@@ -21,7 +21,7 @@ with its source and mathematical reason before scoring.
 | A01 · 10.3, 10.4 | Number-field places and weights; saturation and quotients; induced, tensor, exterior and dual metrics; degree, slope, extrema and semistability; pseudo-basis identity (10.2), including normalization | [XLIII](hermitian-definition-concordance.md) |
 | A02 · 10.5, all seven clauses | Additivity, Index, Images, Duality, Tensor products (including exterior powers), Scaling, Finiteness and attained fixed-rank maxima; include the paragraph deriving the extrema and equivalent semistability criterion | [XXXII](degree-laws-translation.md), [XXXIII](slope-duality-translation.md), [XXXIV](degree-products-translation.md), [XXXV](slope-finiteness-translation.md) |
 | A03 · 10.6 | Strict slope gap forces the map to vanish; keep the nonzero image assumption and operator norm hypothesis | [XXXVIII](slope-vanishing-translation.md) |
-| A04 · 10.7(a,b) | Existence and uniqueness of the threshold term; left closed/right open thresholds; all maximizers lie in the greatest one, including ties | [XXXIX](slope-threshold-projection-translation.md) |
+| A04 · 10.7(a,b) | Existence and uniqueness of the threshold term; open lower and closed upper threshold endpoints; all maximizers lie in the greatest one, including ties | [XXXIX](slope-threshold-projection-translation.md) |
 | A05 · 10.7(c,d) | Norm-shift functoriality, isometric special cases and both chain bounds, with the original hypotheses | [XL](slope-shift-chain-translation.md) |
 | A06 · 10.8(a–c), Characterization | Strict slope descent, semistable quotient metrics and (10.3); endpoint conventions, reversed annihilator filtration, interval subquotients, uniqueness and vertex uniqueness | [XLI](slope-canonical-polygon-translation.md) |
 | A07 · 10.9 | Filtration, polygon and successive slopes; endpoint and supporting-line conventions | [XLI](slope-canonical-polygon-translation.md) |
@@ -73,7 +73,8 @@ record the first reviewed block. The [A04–A08 thresholds audit](mdl-corpus-a-t
 checks the next block and compares conventional and graph-assisted
 descent. The [A09–A11 polygon audit](mdl-corpus-a-polygon-audit.md)
 completes the first source-obligation pass. The reversible byte framing is
-a candidate only; the canonical input-token policy remains open.
+a candidate only; the [proof-record and review draft](mdl-proof-records-draft.md)
+proposes a token policy without freezing or scoring it.
 
 ## Corpus B: structural threshold and determinant theory
 
