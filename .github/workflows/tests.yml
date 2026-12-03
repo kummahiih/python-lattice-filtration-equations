@@ -105,6 +105,7 @@ jobs:
       - run: python -m lattice_filtration_equations.projection_boolean
       - run: python -m lattice_filtration_equations.trace_degree
       - run: python -m lattice_filtration_equations.spectral_transport
+      - run: python -m lattice_filtration_equations.hermite_size
   lean:
     runs-on: ubuntu-latest
     steps:

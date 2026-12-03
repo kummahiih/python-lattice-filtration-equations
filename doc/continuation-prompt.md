@@ -600,6 +600,19 @@ alternatives, runnable slices and conditional local Lean results.
   bound from LVII. Keep integer completion and metric volume
   distinct from support manipulation.
 
+## LVIII checkpoint and next increment (LIX)
+
+- [LVII](spectral-transport-translation.md) merged in [PR #82](https://github.com/kummahiih/python-lattice-filtration-equations/pull/82); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47155333409) passed.
+- [LVIII](hermite-size-translation.md) translates C.1(a,c).
+  It uses the spectral lower bound for basis size and
+  gives an exact quotient Gram example alongside a torsion
+  control. All parts of C.1 now have written coverage.
+- Next: translate the remaining structural assertions of
+  Lemma 15.2(b,c), p. 97, on the trace-dual basis and the
+  placewise geometric bound for the specified cyclotomic
+  coordinates. Do not treat the latter as a recovery or
+  closest-vector procedure.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your
