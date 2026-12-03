@@ -718,4 +718,21 @@ theorem columnDifferenceTotal_eq_first (first : Int) (rest : List Int) :
     simp only [columnDifferenceTotal, ih]
     omega
 
+/-! LXIX: one triangular step of the fixed-weight integral ledger.
+The shared scalar ideal is modeled by multiples of one integer only. -/
+theorem semistandard_common_ideal_step (d x y : Int) (hy : d ∣ y) :
+    d ∣ x + y ↔ d ∣ x := by
+  obtain ⟨v, hv⟩ := hy
+  constructor
+  · intro h
+    obtain ⟨u, hu⟩ := h
+    refine ⟨u - v, ?_⟩
+    rw [Int.mul_sub]
+    omega
+  · intro h
+    obtain ⟨u, hu⟩ := h
+    refine ⟨u + v, ?_⟩
+    rw [Int.mul_add]
+    omega
+
 end SlopeProof

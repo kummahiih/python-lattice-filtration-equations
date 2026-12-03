@@ -53,3 +53,8 @@ with the ordered integrality criterion and tableau choices.
 ordered criterion proves equality with the elementary map.
 The next block is the pseudo-basis and Pieri comparison,
 20.9–20.13, then composition and the theorem 20.14–20.16.
+
+[LXIX](semistandard-pieri-translation.md) connects 20.9–20.13:
+triangular coordinates within each weight, normalized Pieri maps,
+and the Pieri norm product and bound. Next verify the projection
+order and assembly of the weak Weyl filtration in 20.14–20.16.

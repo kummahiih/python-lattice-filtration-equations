@@ -321,3 +321,7 @@ LXVIII checks the symmetric/alternating energy identity in a
 two-slot integer model and the integral symmetric coefficient on
 the alternating kernel. It does not construct the general weak
 Weyl filtration or prove the imported representation theory.
+
+LXIX checks one triangular membership step for a shared principal
+integer ideal. It does not prove the Weyl basis, Pieri norm or
+general membership in a fractional ideal.
