@@ -125,7 +125,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LIII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -243,6 +243,9 @@ One continuous collection (I–LII) develops both directions of the same approac
 
 52. [LII — Lattice, dual, and relative form conventions](doc/lattice-conventions-concordance.md): Separate Gram determinant from covolume, integral pairing from unimodularity, and relative norm from trace.
     Run `python -m lattice_filtration_equations.lattice_conventions`.
+
+53. [LIII — Gaussian laws in primal and dual coordinates](doc/gaussian-definition-concordance.md): Transport the inverse operator as a Gram form and certify a shifted normalizer with exact intervals.
+    Run `python -m lattice_filtration_equations.gaussian_conventions`.
 
 ## Dependency security
 

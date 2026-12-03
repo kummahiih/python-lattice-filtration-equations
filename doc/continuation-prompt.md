@@ -530,6 +530,20 @@ alternatives, runnable slices and conditional local Lean results.
   generating samples and from the neighboring operational
   statements; do not implement those statements.
 
+## LIII checkpoint and next increment (LIV)
+
+- [LII](lattice-conventions-concordance.md) merged in [PR #77](https://github.com/kummahiih/python-lattice-filtration-equations/pull/77); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47125337604) passed.
+- [LIII](gaussian-definition-concordance.md) covers Definition 1.3
+  and the Appendix A.2 normalization. The exponent in dual
+  coordinate space is the inverse of the shape form, not the
+  covariance operator, and the shifted law has its own mass.
+- Next: translate Proposition 2.1, the congruence lemma for
+  lattice isometries, and Definition 2.2, the order on orthogonal
+  projections mapping the dual to the lattice. Test why the
+  modulus-two variant fails and why orthogonality alone does
+  not guarantee the projection membership condition. Keep any
+  neighboring operational constructions separate.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

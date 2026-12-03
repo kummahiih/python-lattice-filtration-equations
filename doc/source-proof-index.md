@@ -11,6 +11,7 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 | Printed item | Dependencies used in this translation | Upstream Lean path and declaration | Local status |
 | --- | --- | --- | --- |
 | 1.2 (15): rational lattices, metric dual and orthogonal summands | Integral bases, determinant and pairing | proof/QL/LinAlg/Form/Lattice.lean: mem_dualLattice, IsIntegralOn.le_dualLattice, isBasis_dualFamily, isSummand_iff_exists; Form/Matrix.lean: bilin_inv_mulVec | Concordance [LII](lattice-conventions-concordance.md); exact dual and basis-index Example |
+| 1.3 (15), Appendix A.2 notation (247): Gaussian law on the metric dual | 1.2 and 9.4; positive definite inverse form; shifted mass and scalar width | proof/QLStatement/P01/Data/Integral.lean: gaussProb; proof/QL/P01/Sampler/Width.lean: quad_inv_mul, summable_sharp, map_ints_sharpLaw; proof/QL/Lattice/Gauss/Mass/Basic.lean: latticeGaussian_real | Concordance [LIII](gaussian-definition-concordance.md); exact normalization and cross-term Example; Local Lean strict finite order; no sampling |
 | 9.4 (43–44): algebraic dual, relative trace/norm, Gaussian form notation | 1.2; inverse form; relative positive order; Appendix A.2 | proof/QL/LinAlg/Form/Matrix.lean: sesq_mulVec; Positive/Relative.lean: le_trace_smul, trace_inv_mul_le_card; proof/QL/P01/Part1/Tools/Masses.lean: rhoForm_smul | Concordance [LII](lattice-conventions-concordance.md); exact relative spectral Example; Local Lean capped sum |
 | 9.3 (42–43): Euclidean/module ranks, action, saturation and scalar restriction | 10.1 for term invariance; irreducibility of the power-of-two polynomial; orthogonal projection and dual pairing | proof/QLStatement/Base/Lattice/Modules.lean: IsModLat, IsSubmod, IsRational; proof/QL/Lattice/Module/Basic.lean: sq, dvd_rk, sub, along, dual; Module/Filtration.lean: semistable_iff | Concordance [LI](module-definition-concordance.md); exact typed metric quotient, support and sign Example; Local Lean rank equality |
 | 10.3, 10.4 (54–55): lattice, metrics, rank and degree | Number field places; fractional ideals; quotient metric; 10.5 for slope extrema | proof/QL/Lattice/Hermitian/Basic.lean and Degree/TopPower.lean: IsPseudoBasis.deg_eq, Metric.deg_idealLine; Degree/Covolume.lean: Metric.covol_eq | Concordance [XLIII](hermitian-definition-concordance.md); mixed-place Example; Local Lean integer cancellation and offset |
@@ -47,7 +48,7 @@ Sections 1–8 are Part 1, 9–13 Part 2, 14–25 Part 3, 26–30 Part 4, and 31
 
 | Section | Printed start | Indexed proof and definition items | Status |
 | --- | ---: | --- | --- |
-| §1 | 14 | T 1.1, D 1.2, D 1.3, T 1.4, C 1.5 | Definition 1.2 concordance above; others not translated |
+| §1 | 14 | T 1.1, D 1.2, D 1.3, T 1.4, C 1.5 | Definitions 1.2 and 1.3 concordances above; other items not translated |
 | §2 | 22 | P 2.1, D 2.2, P 2.3, D 2.4, L 2.5 | Pending |
 | §3 | 25 | D 3.1, D 3.2, L 3.3, D 3.4, T 3.5, P 3.8 | Pending |
 | §4 | 28 | D 4.1, L 4.2, P 4.4, C 4.6, D 4.7, L 4.8, L 4.9, T 4.11 | Pending |

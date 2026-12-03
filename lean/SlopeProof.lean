@@ -409,4 +409,12 @@ theorem sum_uniform_cap (values : List Int) (cap : Int)
     exact bound x hx
   simpa [paired, List.map_map, Function.comp_def] using sum_paired_majorant paired h
 
+/-- LIII: one strict tagged weight plus weak paired order on the
+other terms gives a strict finite sum comparison. -/
+theorem sum_paired_strict_with_base (weights : List (Int × Int)) (a b : Int)
+    (strict : a < b) (weak : ∀ p ∈ weights, p.1 ≤ p.2) :
+    a + (weights.map Prod.fst).sum < b + (weights.map Prod.snd).sum := by
+  have tail := sum_paired_majorant weights weak
+  omega
+
 end SlopeProof
