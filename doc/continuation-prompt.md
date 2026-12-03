@@ -651,6 +651,20 @@ alternatives, runnable slices and conditional local Lean results.
   of the preserved geometry. Do not implement downstream
   operational uses.
 
+## LXII checkpoint and next increment (LXIII)
+
+- [LXI](normalized-covolume-translation.md) merged in [PR #86](https://github.com/kummahiih/python-lattice-filtration-equations/pull/86); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47172627597) passed.
+- [LXII](real-subfield-translation.md) covers Definition 15.6
+  and Lemma 15.7's structural claims: the Euclidean metric,
+  underlying group, and canonical filtration survive the
+  real-subfield presentation. The computational encoding
+  assertion is distinguished, not translated.
+- Next: concord Definition 15.8 and translate the geometric
+  inequalities in Lemma 15.9(a,b), pp. 98–99, on relative
+  operator norms, degree bounds and products of positive
+  integral forms. Keep this to the structural mathematics
+  and fixed examples.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

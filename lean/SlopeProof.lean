@@ -543,4 +543,14 @@ theorem sum_after_zero_place_mask (entries : List (Bool × Int))
       simp [tail, hvalue]
     · simp [tail]
 
+/-- For distinct supplied integer eigenvalues, the common pairing
+identity forces the mixed pairing to vanish. -/
+theorem distinct_eigenvalues_pair_zero (a b pairing : Int)
+    (distinct : a ≠ b) (same : a * pairing = b * pairing) :
+    pairing = 0 := by
+  have product : (a - b) * pairing = 0 := by
+    rw [Int.sub_mul, same] <;> omega
+  have diff : a - b ≠ 0 := by omega
+  exact (Int.mul_eq_zero.mp product).resolve_left diff
+
 end SlopeProof
