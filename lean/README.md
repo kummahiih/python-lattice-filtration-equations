@@ -255,3 +255,8 @@ LV proves abstract commutation from three square identities
 using explicitly supplied associativity and unit laws. It
 does not formalize projection membership, the lattice
 isometry group, or the Boolean algebra construction.
+
+LVI composes sign reversal with weak order reflection to
+recover a strict comparison and equality in an integer
+ledger. It does not construct the trace form or formalize
+the degree expression and its exponential encoding.

@@ -451,4 +451,19 @@ theorem commute_if_squares_eq_identity {M : Type} (mul : M → M → M)
       rw [← assoc b a b, assoc (mul b a) b b]
     _ = mul b a := by rw [bb, right]
 
+/-- For an order-reversing encoding, the weak comparisons give
+the reversed strict test and the unchanged equality test.
+Integer inputs stand for an abstract ordered ledger. -/
+theorem reversed_trichotomy_of_weak (d t encodedD encodedT : Int)
+    (left : t ≤ d ↔ encodedD ≤ encodedT)
+    (right : d ≤ t ↔ encodedT ≤ encodedD) :
+    (t < d ↔ encodedD < encodedT) ∧ (d = t ↔ encodedD = encodedT) := by
+  have negLeft : -d ≤ -t ↔ encodedD ≤ encodedT := by
+    exact (show -d ≤ -t ↔ t ≤ d by omega).trans left
+  have negRight : -t ≤ -d ↔ encodedT ≤ encodedD := by
+    exact (show -t ≤ -d ↔ d ≤ t by omega).trans right
+  have h := exact_trichotomy_of_weak (-d) (-t) encodedD encodedT negLeft negRight
+  exact ⟨(show t < d ↔ -d < -t by omega).trans h.1,
+    (show d = t ↔ -d = -t by omega).trans h.2⟩
+
 end SlopeProof
