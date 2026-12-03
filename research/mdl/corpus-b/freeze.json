@@ -1,0 +1,91 @@
+{
+  "status": "accepted",
+  "corpus": "B, canonical filtration plus structural determinant theory (pilot v1)",
+  "source_blob": "7923d429bb02cff07f82cf4959090bba23b36d74",
+  "review_commit": "eeb4eda03fc0b871335ec006adbfabf4d5611360",
+  "protocol": "proof-record-v2",
+  "unicode_version": "15.0.0",
+  "targets": [
+    "a01-places",
+    "a01-lattices",
+    "a01-euclidean-bridge",
+    "a01-equation-10-1",
+    "a01-degree-and-slope",
+    "a01-invariance",
+    "a01-equation-10-2",
+    "a02-additivity",
+    "a02-index",
+    "a02-images",
+    "a02-duality",
+    "a02-tensor-exterior",
+    "a02-scaling",
+    "a02-finiteness",
+    "a02-attainment-and-semistability",
+    "a03-slope-vanishing",
+    "a04-threshold-exists-unique",
+    "a04-threshold-containment",
+    "a05-shift",
+    "a05-chain-bounds",
+    "a06-canonical-slopes",
+    "a06-characterization-unique",
+    "a06-characterization-vertices",
+    "a06-transport",
+    "a07-polygon-and-slopes",
+    "a08-euclidean-module",
+    "a09-intro-det",
+    "a09-parallelogram",
+    "a09-rank-one",
+    "a10-proper-term",
+    "a11-candidate-polygon",
+    "a11-recover-terms",
+    "b01-determinant-cut",
+    "b01-determinant-sandwich",
+    "b02-cut-containment",
+    "b02-cut-determinant",
+    "b02-cut-order-and-chain",
+    "b03-mass-and-minima",
+    "b04-successive-thresholds",
+    "b04-variational-product",
+    "b04-quotient-piece-bounds",
+    "b04-minima-smoothing",
+    "b05-module-threshold",
+    "b05-module-lines",
+    "b06-determinant-comparison",
+    "b07-intersection-determinant"
+  ],
+  "common": [
+    "bg-linear",
+    "bg-ideals",
+    "bg-log-order",
+    "bg-convex",
+    "bg-euclid",
+    "bg-mod",
+    "bg-module-field",
+    "bg-finite",
+    "a02-volume-bridge",
+    "a09-intro-det-proof",
+    "bg-b-poisson-fourier",
+    "bg-b-poisson-unshifted",
+    "bg-b-minkowski-one",
+    "bg-b-hadamard",
+    "bg-b-smoothing-endpoint"
+  ],
+  "digests": [
+    [
+      "original",
+      "07b11ac6fa3d9d13c915dda02d78c49a0495902ac90b83fad5d3bb6347d16d43"
+    ],
+    [
+      "conventional",
+      "f4c0c9d6017174c7a0ea3e1d3a54c4ab80f8705e90fd69dd2d0fb6f1ea1609b0"
+    ],
+    [
+      "category",
+      "500209dd6bb9deb147172456c3b248ba79e022bab7a2ccc373cce25e693ea0c2"
+    ],
+    [
+      "hybrid",
+      "f4c0c9d6017174c7a0ea3e1d3a54c4ab80f8705e90fd69dd2d0fb6f1ea1609b0"
+    ]
+  ]
+}
