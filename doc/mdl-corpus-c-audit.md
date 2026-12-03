@@ -63,3 +63,7 @@ order and assembly of the weak Weyl filtration in 20.14–20.16.
 finishes the selected §20 concordance. The next coherent block is
 21.1–21.4 because the theorem uses the affine chart lemma. Include
 only the necessary shape formula from 16.3.
+
+[LXXI](tensor-square-chart-translation.md) covers 21.1–21.4.
+The next block is the dual Cauchy and hook-content input and
+chart tensor norm bounds (21.5–21.7).
