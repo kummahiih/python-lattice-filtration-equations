@@ -406,7 +406,7 @@ alternatives, runnable slices and conditional local Lean results.
   existing lemmas or implementing a decoding or attack workflow.
   Continue on remaining in-scope proof blocks in the live index.
 
-## XLIV checkpoint and next increment (XLV)
+## XLIV checkpoint (historical for the next step)
 
 - [XLIII](hermitian-definition-concordance.md) merged in [PR #68](https://github.com/kummahiih/python-lattice-filtration-equations/pull/68) at d899f2d498e9d3ebac06b0a84037084928b906cb; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47076568078) passed.
 - [XLIV](euclidean-threshold-translation.md) translates Definition
@@ -414,13 +414,29 @@ alternatives, runnable slices and conditional local Lean results.
   the dual and quotient comparisons, and the proof via the zero
   score. Exact controls separate short vectors, cut membership
   and normalized determinant without semistability.
-- Next: source-grounded concordance for the mathematical
+- The next task was a source-grounded concordance for the mathematical
   quantities in Definition 11.3 and the non-operational comparisons
   in Corollary 11.4, as appropriate. Separate inequalities from
   definitions and keep any required external dependencies explicit.
   Keep the graph role honest, and do not implement decoding or
   other attack workflows. Record scope boundaries in the index
   without blocking safe foundational work.
+
+## XLV checkpoint and next increment (XLVI)
+
+- [XLIV](euclidean-threshold-translation.md) merged in [PR #69](https://github.com/kummahiih/python-lattice-filtration-equations/pull/69) at f622aeb7a02fe120452427f1a9b8ff114df6cb32; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47082689196) passed.
+- [XLV](successive-determinants-translation.md) covers Definition 11.3
+  and Corollary 11.4. The finite multiplicative support retains unit
+  factors for the rightmost rank; the analytic steps use Poisson
+  summation and Minkowski separately. A skew flag shows that
+  sorting Gram–Schmidt lengths does not give the canonical slots.
+- Next: Lemmas 11.5–11.6, the mathematical module-rank and
+  rank-one corollaries and the exact rational comparison of
+  determinants. Reuse 10.1 and 11.2–11.4; distinguish index,
+  Hadamard, and the signs of the rational comparison. Do not
+  present a procedure for abusive use or decoding. Afterward
+  record scope boundaries for operational sections and keep
+  advancing the remaining mathematical dependencies.
 
 ## Method for each proof
 
