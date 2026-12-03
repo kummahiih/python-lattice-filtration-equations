@@ -8,7 +8,10 @@
   {
     "kind": "rule",
     "name": "ce-typed-series",
-    "refs": ["ce-frozen-support", "bg-linear"],
-    "body": "Let X,Y,Z be distinct vertices of a fixed typed interface admitting composable arrows u:X to Y and v:Y to Z. Freezing C(X)*(C(Y)+I)*C(Z) between two boundaries O retains X to Y to Z and adds the skip edge X to Z; subtract the frozen support of the two known edges to obtain the proposed skip. The map assigned to the skip is v composed with u, by typed series composition. If an arrow with the same endpoints is already supplied, the skip equals that arrow only after an equality of the actual maps is proved. A typed copy of a domain or codomain may be used for a distinct vertex label. Repeated applications along an acyclic path compose associatively."
+    "refs": [
+      "ce-frozen-support",
+      "bg-linear"
+    ],
+    "body": "Let X,Y,Z be distinct vertices of a fixed typed interface admitting composable arrows u:X to Y and v:Y to Z. Freezing C(X)*(C(Y)+I)*C(Z) between two boundaries O retains X to Y to Z and adds the skip edge X to Z; subtract the frozen support of the two known edges to obtain the proposed skip. The map assigned to the skip is v composed with u, by typed series composition. If an arrow with the same endpoints is already supplied, the skip equals that arrow only after an equality of the actual maps is proved. A typed copy of a domain or codomain may be used for a distinct vertex label. The types may be lattice modules or local vector spaces as explicitly declared; a local orthogonal lift is not thereby an integral lattice map. Repeated applications along an acyclic path compose associatively."
   }
 ]

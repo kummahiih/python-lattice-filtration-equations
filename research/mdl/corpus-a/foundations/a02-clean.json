@@ -62,7 +62,7 @@
       "bg-linear",
       "bg-ideals"
     ],
-    "body": "For positive ranks r and s, tensor Gram eigenvalues are pairwise products. The tensor pseudo-basis repeats the coefficient ideal of each basis element by the rank of the other factor. Thus tensor degree is s deg M + r deg T, which divided by rs is the sum of slopes. In exterior rank g, each basis index occurs in b=binom(r-1,g-1) subsets of g indices. The compound Gram eigenvalues are products over these subsets, and the coefficient ideal product has the same multiplicities. Exterior degree equals b deg M, and exterior rank is binom(r,g)=rb/g, giving g times the original slope."
+    "body": "For positive ranks r and s, tensor Gram eigenvalues are pairwise products. The tensor pseudo-basis repeats the coefficient ideal of each basis element by the rank of the other factor. Thus tensor degree is s deg M + r deg T, which divided by rs is the sum of slopes. In exterior rank g, each basis index occurs in b=binom(r-1,g-1) subsets of g indices. The compound Gram eigenvalues are products over subsets of the spectral indices. The coefficient ideals are indexed independently by the pseudo-basis. The same subset count b applies to these two abstract index sets because both have size r, without identifying their basis vectors. Exterior degree equals b deg M, and exterior rank is binom(r,g)=rb/g, giving g times the original slope."
   },
   {
     "kind": "lemma",

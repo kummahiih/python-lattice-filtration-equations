@@ -1,0 +1,21 @@
+# --paranoid checklist applied to A01–A03
+
+Status: mathematical self-check for this block, not a full Corpus A
+signoff and not independent review. Printed pp. 54–56 read alongside
+each target and its four draft proof records; no scores consulted.
+
+| Target or cluster | Positive check | Failing condition tested or considered |
+| --- | --- | --- |
+| 10.3 places / metrics | Same Hermitian linearity convention, complex place counted twice, quotient metrics modeled by complement, extended log of zero. Category and hybrid share the same definitions. | Dropping a complex embedding changes the exact ledger; replacing a complement metric by a principal block fails on skew Gram input. |
+| (10.1) / 10.4 degree | Absolute field norm of element equals positive ideal norm for its principal ideal; inclusion (x) in I gives norm inequality in the correct direction. Degree zero is defined, zero slope is not. Min/max attained later. | Reversing ideal containment gives the wrong inequality. The source's max/min and the clean sup/inf agree only after Finiteness and Additivity. |
+| Invariance / (10.2) | A change of generator rescales the ideal and metric by inverse factors. Extension scales place weights, log ideal norm and N by the same degree. Wedge norms are squared Gram determinants and so give the half factor. The category place selector assigns positive values to the supplied distinct embedding slots; it does not prove weights. | Equal-weight real/complex degree is not a harmless alternate normalization; omitting the half changes the Euclidean covolume conversion. |
+| Euclidean bridge | At O=Z coefficient ideals with integral basis have norm one; dual identification is by the metric; ordinary sublattices are not automatically module sublattices. | Misusing Euclidean rank as module rank changes determinant normalization by a factor. |
+| Additivity/Index | Algebraic pseudo-basis splitting is not an orthogonal splitting. Gram elimination and ideal factors prove additivity; index changes the determinant ideal but not the metric generator. Rank zero handled separately. | Unsaturated intersection is not a genuine metric quotient; A09 separate review caught the invalid reduction and matched two indices. |
+| Images/strict vanishing | Nonzero map gives positive quotient and image rank. The image is the target of the algebraic isomorphism; saturation is used only for the target maximum. The norm is controlled on the orthogonal lift. Category's composed arrow equals f pointwise, not by support. | Equality target cutoff can leave a nonzero map; using a finite log for zero or silently swapping image with its saturation changes the deduction. |
+| Duality | Inverse-conjugate Gram convention matches the rendered source; determinant inverse suffices for degree. The quotient and annihilator identifications use the induced metric, not just dual module rank. Sup/inf comparison does not require the prior proof of attainment, which is supplied later. | A shape match need not prove metric duality; reversing the negation switches which extreme is compared. |
+| Tensor/exterior/scaling | The exterior subset count is used for both coefficient ideal and Gram determinant exponents. The ideal indices refer to a pseudo-basis and the Gram spectral indices may refer to a different orthonormal basis; they share the abstract index set size and subset counts, never corresponding vectors. Clarify that explicitly in the candidate packet. Scaling det by u^r gives the half mean log slope shift. | Repeated indices do not occur in exterior tuples. Treating a pseudo-basis as a Gram eigenbasis would be invalid. |
+| Finiteness / extrema | Common Grayson bridge specializes per rank and leaves the same reference normalization across all four presentations. Finite strict upper level sets give weak upper level sets by a strictly lower cutoff; fixed-rank maxima and quotient minima follow. | Neither attainment nor a maximum across all nonzero terms follows from factoring one Gram determinant, and fixed-rank Haar constants must not be used to compare different ranks. |
+
+Before freeze: align citation tags, finish reviewer evidence for every
+target, clarify the distinction between the two bases in the exterior
+record, and review the full A04–A11 blocks with the same discipline.

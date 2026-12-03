@@ -32,13 +32,20 @@
     "body": "If x is nonzero and in M, the saturated line ell=M intersect Ex can be written as a x for a fractional ideal a containing O. Then Nm(a)<=1 and the ideal term -ln Nm(a)/N contributes nonnegatively to its degree. Thus deg ell >= -mean_v ln||x||_v."
   },
   {
+    "kind": "notation",
+    "name": "a10-neighbor-sum",
+    "refs": [],
+    "body": "For a real-valued profile p on consecutive integer ranks and a proper rank g, write neigh(p,g) for p(g-1)+p(g+1)."
+  },
+  {
     "kind": "lemma",
     "name": "a10-symmetric-concavity",
     "refs": [
       "bg-convex",
-      "bg-log-order"
+      "bg-log-order",
+      "a10-neighbor-sum"
     ],
-    "body": "For a discretely concave p write s_i=p(i)-p(i-1); the s_i are nonincreasing. Given g and spread j>=1 with both sides in range, shrinking the spread from j+1 to j changes the sum by s_(g-j)-s_(g+j+1)>=0. Therefore p(g-c)+p(g+c)<=p(g-1)+p(g+1) for every integer c>=1 with g-c and g+c in range."
+    "body": "For a discretely concave p write s_i=p(i)-p(i-1); the s_i are nonincreasing. Given g and spread j>=1 with both sides in range, shrinking the spread from j+1 to j changes the sum by s_(g-j)-s_(g+j+1)>=0. Therefore p(g-c)+p(g+c)<=neigh(p,g) for every integer c>=1 with g-c and g+c in range."
   },
   {
     "kind": "lemma",
@@ -48,9 +55,10 @@
       "a10-symmetric-concavity",
       "a06-characterization-vertices",
       "a07-polygon-and-slopes",
-      "bg-linear"
+      "bg-linear",
+      "a10-neighbor-sum"
     ],
-    "body": "Let W be saturated of rank g with 0<g<rk M, and u a concave majorant of d_M at the ranks. Write p=p_M, so p<=u. If 2 deg W>u(g-1)+u(g+1), then 2p(g)>=2 deg W>p(g-1)+p(g+1) gives a strict upper corner at g with canonical term Y of degree p(g). If W differs from Y, their intersection and saturated sum have ranks g-c and g+c for some c>=1, by the dimension formula and saturation. Then 2 deg W<=deg W+deg Y<=p(g-c)+p(g+c)<=p(g-1)+p(g+1)<=u(g-1)+u(g+1), a contradiction. Thus W is the proper canonical term. No premise that W has maximum degree at rank g was used."
+    "body": "Let W be saturated of rank g with 0<g<rk M, and u a concave majorant of d_M at the ranks. Write p=p_M, so p<=u. If 2 deg W>neigh(u,g), then 2p(g)>=2 deg W>neigh(p,g) gives a strict upper corner at g with canonical term Y of degree p(g). If W differs from Y, their intersection and saturated sum have ranks g-c and g+c for some c>=1, by the dimension formula and saturation. Then 2 deg W<=deg W+deg Y<=p(g-c)+p(g+c)<=neigh(p,g)<=neigh(u,g), a contradiction. Thus W is the proper canonical term. No premise that W has maximum degree at rank g was used."
   },
   {
     "kind": "lemma",
@@ -79,8 +87,9 @@
       "a11-touching-constraint",
       "a10-proper-term",
       "a07-polygon-and-slopes",
-      "a06-characterization-vertices"
+      "a06-characterization-vertices",
+      "a10-neighbor-sum"
     ],
-    "body": "Let p=p_M and suppose p<=q+eta at all ranks, with eta>=0. Let Y be a proper canonical term of rank g with successive drop mu_g-mu_(g+1)>2eta. Write B=p(g-1)+p(g+1). The drop hypothesis and q<=p give 2q(g)>=2p(g)-2eta>B>=q(g-1)+q(g+1). Thus q has a strict corner at g; by the touching lemma it is attained by a listed W. Then 2deg W=2q(g)>B, so the proper-term criterion with u=p makes W canonical. Two terms of the same rank coincide, hence W=Y. The candidate polygon q is not substituted for p in the criterion."
+    "body": "Let p=p_M and suppose p<=q+eta at all ranks, with eta>=0. Let Y be a proper canonical term of rank g with successive drop mu_g-mu_(g+1)>2eta. Write B=neigh(p,g). The drop hypothesis and q<=p give 2q(g)>=2p(g)-2eta>B>=neigh(q,g). Thus q has a strict corner at g; by the touching lemma it is attained by a listed W. Then 2deg W=2q(g)>B, so the proper-term criterion with u=p makes W canonical. Two terms of the same rank coincide, hence W=Y. The candidate polygon q is not substituted for p in the criterion."
   }
 ]
