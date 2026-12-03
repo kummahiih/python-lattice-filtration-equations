@@ -257,4 +257,29 @@ theorem support_step_comparison (left right slope t : Int) (increment : right-le
     (left ≤ right-t ↔ t ≤ slope) ∧ (left = right-t ↔ t = slope) := by
   constructor <;> (constructor <;> intro h <;> omega)
 
+/-- The order payload of using an isometry and its inverse.
+The two preservation premises can come from the shifted-map theorem. -/
+theorem invariant_of_inverse_closed {X : Type} (P : X → Prop) (f g : X → X)
+    (inv : ∀ x, g (f x) = x)
+    (forward : ∀ x, P x → P (f x)) (reverse : ∀ x, P x → P (g x)) :
+    ∀ x, P x ↔ P (f x) := by
+  intro x
+  constructor
+  · exact forward x
+  · intro hx
+    have h := reverse (f x) hx
+    rw [inv] at h
+    exact h
+
+/-- Count strict stages once module ranks have been supplied.
+No construction of a vector-space structure over a number field. -/
+theorem stage_count_le_rank (s : Nat) (r : Nat → Nat) (h0 : r 0 = 0)
+    (steps : ∀ i, i < s → r i < r (i+1)) : s ≤ r s := by
+  induction s with
+  | zero => omega
+  | succ s ih =>
+    have prev := ih (fun i hi => steps i (by omega))
+    have top := steps s (by omega)
+    omega
+
 end SlopeProof
