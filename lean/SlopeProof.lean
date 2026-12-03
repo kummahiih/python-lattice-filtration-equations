@@ -349,4 +349,13 @@ theorem exact_trichotomy_of_weak (d t encodedD encodedT : Int)
       have hr := right.mpr (show encodedT ≤ encodedD by omega)
       omega
 
+/-- XLVII: additive order after a common positive Fourier prefactor
+has been accounted for, with scaled masses in integer units.
+The bound on the nonconstant-frequency remainder is a premise. -/
+theorem mass_remainder_sandwich
+    (base budget remainder : Int) (hb : 0 ≤ budget)
+    (lo : -budget ≤ remainder) (hi : remainder ≤ budget) :
+    base - budget ≤ base + remainder ∧
+    base + remainder ≤ base + budget ∧ base ≤ base + budget := by omega
+
 end SlopeProof
