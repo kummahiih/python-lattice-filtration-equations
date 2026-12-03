@@ -344,6 +344,30 @@ theorem common_offset_preserves_order (x y offset : Int) :
     x-offset ≤ y-offset ↔ x ≤ y := by
   constructor <;> intro h <;> omega
 
+/-- A common extreme witness identifies both order residuals as cones.
+The high/low membership and order directions are assumptions, not
+consequences of slope or graph data in this theorem. -/
+theorem threshold_residual_cones {X : Type} (le : X → X → Prop)
+    (high low : X → Prop) (f : X) (hf : high f) (lf : low f)
+    (high_le : ∀ a, high a → le a f)
+    (le_low : ∀ b, low b → le f b)
+    (step : ∀ {a b c}, le a b → le b c → le a c) :
+    (∀ b, (∀ a, high a → le a b) ↔ le f b) ∧
+      (∀ a, (∀ b, low b → le a b) ↔ le a f) := by
+  constructor
+  · intro b
+    constructor
+    · intro upper
+      exact upper f hf
+    · intro head a ha
+      exact step (high_le a ha) head
+  · intro a
+    constructor
+    · intro lower
+      exact lower f lf
+    · intro head b hb
+      exact step head (le_low b hb)
+
 /-- The order payload of removing the coordinates above a threshold:
 any present outside coordinate contradicts a short total norm. -/
 theorem short_support_has_no_outside {I : Type} (present outside : I → Prop)

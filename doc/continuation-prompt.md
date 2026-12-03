@@ -83,7 +83,8 @@ draft the threshold extension, and the [A09–A11 working packets](../research/m
 complete the draft inventory. The [first review pass](../research/mdl/corpus-a/REVIEW-PASS-01.md)
 records mathematical corrections, and the [draft protocol](../research/mdl/corpus-a/PROTOCOL-DRAFT.md)
 records candidate normalization and accounting. Review the exact
-source transcription and all aligned obligations before freeze. Final equivalence and the token-transcription policy are not yet frozen. Do not score
+source transcription and all aligned obligations before freeze, applying
+the project’s [`--paranoid` proof cross-check](../README.md#paranoid-proof-cross-check). Final equivalence and the token-transcription policy are not yet frozen. Do not score
 while these gates are open. Keep both cleaned lanes on the
 same proof obligations, including common background charges.
 
