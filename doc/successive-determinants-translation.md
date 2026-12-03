@@ -65,7 +65,7 @@ $$
 $$
 
 For the inequality, the lattice Poisson identity of the
-source's Lemma A.2 gives
+[source's Lemma A.2(a)](gaussian-mass-translation.md) gives
 $\rho_\lambda(W)=\lambda^{\mathrm{rk} W}\rho_{1/\lambda}(W^*)/\det W$,
 using the dual in its own real span. The zero dual vector
 alone contributes one; positivity and $W\subseteq X$ give the

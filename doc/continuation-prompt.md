@@ -454,6 +454,18 @@ alternatives, runnable slices and conditional local Lean results.
   details are out of scope, record the boundary and continue with
   the safe mathematical dependencies instead.
 
+## XLVII checkpoint and next increment (XLVIII)
+
+- [XLVI](module-lines-determinant-translation.md) merged in [PR #71](https://github.com/kummahiih/python-lattice-filtration-equations/pull/71); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47095306263) passed.
+- [XLVII](gaussian-mass-translation.md) translates the Poisson identity,
+  coset bounds and reciprocal-width monotonicity in A.2(a,c). It links
+  the general mathematical justification used in Corollary 11.4 and
+  checks exact rank-one shell counts and width comparisons.
+- Next: read A.2(b), Remark A.3 and Lemma A.4 with the upstream Lean
+  proof bodies; translate the generic quadratic estimate and linear
+  moment bound. Keep analytic estimates and finite exact examples
+  separate. Do not construct sampling or decoding procedures.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your
