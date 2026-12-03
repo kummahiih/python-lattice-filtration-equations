@@ -587,6 +587,19 @@ alternatives, runnable slices and conditional local Lean results.
   halving and power-of-two rounding. Keep the treatment to
   the structural estimate rather than its operational uses.
 
+## LVII checkpoint and next increment (LVIII)
+
+- [LVI](trace-degree-translation.md) merged in [PR #81](https://github.com/kummahiih/python-lattice-filtration-equations/pull/81); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47149822925) passed.
+- [LVII](spectral-transport-translation.md) translates C.1(b),
+  15.2(a) and C.4(b): rational eigenvalue lower bounds, the
+  normalized trace basis, and the factor of two in transporting
+  a bound to a real place.
+- Next: translate C.1(a,c) as structural statements about
+  the size of a supplied Hermite basis and the Gram forms of
+  a sublattice, quotient, and dual. Reuse the spectral lower
+  bound from LVII. Keep integer completion and metric volume
+  distinct from support manipulation.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

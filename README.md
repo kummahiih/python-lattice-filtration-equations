@@ -125,7 +125,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LVI) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LVII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -248,6 +248,7 @@ One continuous collection (I–LVI) develops both directions of the same approac
 54. [LIV — Isometry congruence and admitted projections](doc/isometry-congruence-translation.md): See why modulus two loses strict shortening and why orthogonal support does not decide dual integrality. Run `python -m lattice_filtration_equations.isometry_congruence`.
 55. [LV — Commuting projections and unimodular summands](doc/boolean-projection-translation.md): Derive the projection Boolean algebra and its relative greatest element, with executable support operations. Run `python -m lattice_filtration_equations.projection_boolean`.
 56. [LVI — Exact trace-form and degree comparisons](doc/trace-degree-translation.md): Detect definiteness at all real places using one rational form, and compare degrees without evaluating logarithms. Run `python -m lattice_filtration_equations.trace_degree`.
+57. [LVII — Transport a spectral lower bound across real places](doc/spectral-transport-translation.md): Use the trace basis weights to obtain an exact dyadic bound, with a counterexample to using the rational bound unchanged. Run `python -m lattice_filtration_equations.spectral_transport`.
     Run `python -m lattice_filtration_equations.gaussian_conventions`.
 
 ## Dependency security
