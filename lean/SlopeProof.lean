@@ -746,4 +746,15 @@ theorem tensor_square_chart_even (a b c d : Int) :
     (-a) * (-d) - (-b) * (-c) = a * d - b * c := by
   simp only [Int.neg_mul, Int.mul_neg, Int.neg_neg]
 
+/-! LXXII: one integer cross-multiplied hook factor decreases with offset.
+The geometric ratio and positivity of its denominator are separate. -/
+theorem hook_content_width_cross (a m x y : Int)
+    (ham : a ≤ m) (hxy : x ≤ y) :
+    (m + y) * (a + x) ≤ (m + x) * (a + y) := by
+  have hd : 0 ≤ (m - a) * (y - x) :=
+    Int.mul_nonneg (by omega) (by omega)
+  rw [Int.sub_mul, Int.mul_sub, Int.mul_sub] at hd
+  simp only [Int.add_mul, Int.mul_add, Int.mul_comm] at *
+  omega
+
 end SlopeProof

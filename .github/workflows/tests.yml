@@ -120,6 +120,7 @@ jobs:
       - run: python -m lattice_filtration_equations.pieri_norms
       - run: python -m lattice_filtration_equations.weak_weyl_assembly
       - run: python -m lattice_filtration_equations.tensor_square_chart
+      - run: python -m lattice_filtration_equations.tensor_square_norms
   lean:
     runs-on: ubuntu-latest
     steps:
