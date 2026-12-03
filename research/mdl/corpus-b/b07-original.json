@@ -1,0 +1,14 @@
+[
+  {
+    "kind": "statement",
+    "name": "b07-intersection-determinant",
+    "refs": ["bg-mod", "a01-euclidean-bridge"],
+    "body": "Proposition 11.8 (The determinant of an intersection). Let X be a module lattice of ring degree n, A a saturated submodule such that P=X/A has rank one, and lambda>0. Let F not be contained in A be a saturated submodule of X with det F<=lambda^(rk_Z F), and let j be the rank of the submodule D=F intersect A. Then nd(D)^j nd(P)<=lambda^(j+1) (nd(D)^j=1 for j=0). (11.3)"
+  },
+  {
+    "kind": "proof",
+    "name": "b07-intersection-determinant-proof",
+    "refs": ["b07-intersection-determinant", "a02-additivity-proof", "a02-images-proof", "a02-index-proof", "bg-module-field"],
+    "body": "The image of F in P is nonzero and invariant under zeta; so it has finite index, and F has rank j+1. The homomorphism F -> P has norm at most 1 and kernel D. By (Additivity), (Images) and (Index) of Lemma 10.5, lambda^((j+1)n) >= det F = det D det(F/D) >= det D det P = nd(D)^(jn) nd(P)^n."
+  }
+]

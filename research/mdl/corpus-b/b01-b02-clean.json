@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "definition",
+    "name": "b01-determinant-cut",
+    "refs": ["bg-mod", "a01-euclidean-bridge", "a04-threshold-exists-unique"],
+    "body": "Write nd=exp(-mu) in positive rank, nd_min=exp(-mu_max) and eta_det=exp(-mu_min). With nd_min(0)=+infinity and eta_det(0)=0, define X^(<=lambda)=X^(>=t) for lambda>0 and t=-ln lambda. Since negated exponential reverses order, the cut is the unique primitive sublattice W with eta_det(W)<=lambda and nd_min(X/W)>lambda."
+  },
+  {
+    "kind": "lemma",
+    "name": "b01-determinant-sandwich",
+    "refs": ["b01-determinant-cut", "a02-duality", "a02-attainment-and-semistability"],
+    "body": "A nonzero line Zx has rank one, so semistable slope and normalized determinant ||x||. For any primitive W different from X, quotients of X/W are also quotients of X with the same metrics; hence eta_det(X/W)<=eta_det(X). The determinant minimum over nonzero sublattices W is at least that of X by inclusion of the candidate sets. Degree duality exchanges the negated extrema, giving eta_det(X)=1/nd_min(X*) at positive rank; exponentiating the reversed slope sandwich gives nd_min(X)<=nd(X)<=eta_det(X)."
+  },
+  {
+    "kind": "lemma",
+    "name": "b02-cut-containment",
+    "refs": ["b01-determinant-cut", "b01-determinant-sandwich", "a04-threshold-containment"],
+    "body": "For semistable nonzero Y with nd(Y)<=lambda, the minimum slope equals its own slope and is at least -ln lambda. By threshold containment Y lies in X^(<=lambda). A nonzero x with ||x||<=lambda is in its semistable rank-one sublattice Zx of that bound; zero is in every cut."
+  },
+  {
+    "kind": "lemma",
+    "name": "b02-cut-determinant",
+    "refs": ["b01-determinant-cut", "a04-threshold-containment", "a01-equation-10-2"],
+    "body": "Threshold score exponentiates to lambda^(rk W)/det W using the Euclidean degree formula. The maximum over all W is attained by X^(<=lambda) and is at least the value one at zero. Thus det(X^(<=lambda))<=lambda^(rk X^(<=lambda)), also in rank zero. Reuse this exact maximization for the successive determinant product."
+  },
+  {
+    "kind": "lemma",
+    "name": "b02-cut-order-and-chain",
+    "refs": ["b01-determinant-cut", "a05-shift", "a05-chain-bounds"],
+    "body": "If lambda<=lambda', then -ln lambda>=-ln lambda', and slope monotonicity gives inclusion. An isometry and inverse preserve the cut. For a primitive chain with induced quotient pieces P_i, the upper bound on the maximal slope of X converts to nd_min(X)>=min_i nd_min(P_i), and the lower bound on its minimal slope converts to eta_det(X)<=max_i eta_det(P_i)."
+  }
+]

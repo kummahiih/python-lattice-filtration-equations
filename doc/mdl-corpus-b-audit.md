@@ -25,3 +25,12 @@ The smoothing estimate uses W in X* with lambda=1/eta and the
 last-to-first reversed reciprocal; the upper mass bound is 3/2 and
 thus produces 2/3 on the other side. Do not select unrelated tails
 or external decoding lemmas just because earlier chapters exist.
+
+The [working B packets](../research/mdl/corpus-b/README.md) keep A's
+accepted proofs as exact prefixes, and charge the B analytic inputs
+symmetrically. In particular use Poisson and the Gaussian Fourier
+transform only for the unshifted lattice identity. The positive-rank
+smoothing endpoint requires a convergent Gaussian majorant and
+continuity; rank zero has no least positive admissible width and is
+not used in that estimate. These packets are not yet equivalence-reviewed
+or frozen.
