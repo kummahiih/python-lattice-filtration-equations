@@ -209,3 +209,5 @@ XL proves uniqueness of descent across an assumed surjection and combines the ea
 XLI adds the integer closed/strict dual endpoint swap and a supporting-score increment lemma. These do not build a Hermitian canonical chain, identify actual saturated submodules, or prove the polygon isometries.
 
 XLII proves invariance from two-sided preservation by inverse maps and bounds the length of any strictly increasing chain of supplied module ranks. The field action, the rank conversion and the canonical Euclidean/module bridge are not locally formalized.
+
+XLIII checks cancellation in an integer top-line log ledger and order preservation under a common slope offset. It does not construct Hermitian lattices, Archimedean places, ideal norms, or the Euclidean covolume formula.

@@ -282,4 +282,15 @@ theorem stage_count_le_rank (s : Nat) (r : Nat → Nat) (h0 : r 0 = 0)
     have top := steps s (by omega)
     omega
 
+/-- The arithmetic cancellation for a new determinant-line generator:
+an ideal-norm log loss appears with coefficient two in a squared Gram ledger. -/
+theorem determinant_generator_cancellation (ideal gram scale : Int) :
+    2*(ideal-scale) + (gram+2*scale) = 2*ideal + gram := by
+  omega
+
+/-- All slopes receive the same ambient normalization offset. -/
+theorem common_offset_preserves_order (x y offset : Int) :
+    x-offset ≤ y-offset ↔ x ≤ y := by
+  constructor <;> intro h <;> omega
+
 end SlopeProof

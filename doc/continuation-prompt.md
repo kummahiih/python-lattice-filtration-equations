@@ -373,7 +373,7 @@ alternatives, runnable slices and conditional local Lean results.
   finished before its remaining definition/example coverage is
   checked.
 
-## XLII checkpoint and next increment (XLIII)
+## XLII checkpoint (historical for the next step)
 
 - [XLI](slope-canonical-polygon-translation.md) merged in [PR #66](https://github.com/kummahiih/python-lattice-filtration-equations/pull/66) at 57f06d2d75555a2d31e243661ca2111fc333b6af; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47069718046) passed.
 - [XLII](slope-module-bridge-translation.md) translates Theorem 10.1,
@@ -382,13 +382,29 @@ alternatives, runnable slices and conditional local Lean results.
   from the greatest one; the action residual derives closure only
   in coordinate spans. The merged MDL protocol remains unchanged;
   the ordinary, graph and hybrid distinctions are provenance only.
-- Next: a source-grounded concordance for Definitions 10.3–10.4.
+- The next task was a source-grounded concordance for Definitions 10.3–10.4.
   Pin down module rank, Archimedean place weighting, determinant
   ideals, saturated quotients and dual metrics, the two extrema
   and semistability, and compare the number-field and Euclidean
   conventions precisely. Reuse 10.5–10.9 rather than repeating
   their proofs; record remaining scope and then choose the next
   foundational proof dependency in the live whole-paper roadmap.
+
+## XLIII checkpoint and next increment (XLIV)
+
+- [XLII](slope-module-bridge-translation.md) merged in [PR #67](https://github.com/kummahiih/python-lattice-filtration-equations/pull/67) at 0e090089aafe951076d9374bcec8919735451731; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47072852739) passed.
+- [XLIII](hermitian-definition-concordance.md) maps Definitions
+  10.3–10.4 and completes the written Section 10 block in the
+  source index. The mixed-place example distinguishes the two
+  Archimedean weights and the quotient Schur complement. The
+  common covolume offset does not turn a Euclidean sublattice
+  search into a submodule search. No MDL scoring yet.
+- Next: Definition 11.1 and Corollary 11.2, the non-algorithmic
+  Euclidean threshold and its immediate consequences. Use
+  the established 10.5–10.7 slope facts, track the equality
+  endpoint and dual/quotient directions, and avoid re-proving
+  existing lemmas or implementing a decoding or attack workflow.
+  Continue on remaining in-scope proof blocks in the live index.
 
 ## Method for each proof
 
