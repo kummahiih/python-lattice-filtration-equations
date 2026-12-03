@@ -101,6 +101,7 @@ jobs:
       - run: python -m lattice_filtration_equations.module_definition
       - run: python -m lattice_filtration_equations.lattice_conventions
       - run: python -m lattice_filtration_equations.gaussian_conventions
+      - run: python -m lattice_filtration_equations.isometry_congruence
   lean:
     runs-on: ubuntu-latest
     steps:

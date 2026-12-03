@@ -246,3 +246,7 @@ formalize the dual metric or find eigenvalues.
 LIII makes the finite paired comparison strict when one supplied
 weight is strictly larger. This is not a termwise comparison of
 centered and shifted Gaussian laws or a convergence proof.
+
+LIV combines minimality and a positive pairing contradiction
+in integer-scaled units. Neither the discrete real lattice
+ball nor the metric triangle inequality is formalized here.

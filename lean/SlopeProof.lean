@@ -417,4 +417,18 @@ theorem sum_paired_strict_with_base (weights : List (Int × Int)) (a b : Int)
   have tail := sum_paired_majorant weights weak
   omega
 
+/-- LIV: strict shortening precludes motion of the witness, after
+which a positive self-pairing forbids the preserved pairing. -/
+theorem minimal_moved_contradiction
+    (ny nv q bv : Int) (movedV : Prop)
+    (nonzeroLength : 0 < nv) (lengthBound : 4 * nv ≤ 2 * ny)
+    (minimality : movedV → ny ≤ nv) (positivePairing : 0 < bv)
+    (fixedPairing : (¬ movedV) → q = q + 4 * bv) : False := by
+  have fixedV : ¬ movedV := by
+    intro hm
+    have hmin := minimality hm
+    omega
+  have hp := fixedPairing fixedV
+  omega
+
 end SlopeProof
