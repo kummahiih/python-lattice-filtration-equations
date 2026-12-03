@@ -375,4 +375,18 @@ theorem mass_self_bound_at_half
     (half : remainder + remainder ≤ nonzeroMass) :
     nonzeroMass ≤ originBudget + originBudget := by omega
 
+/-- L: summing pointwise ordered weights preserves the majorant.
+The finite lists of event weights and majorants have paired entries;
+no assertion about infinite lattice sums is made here. -/
+theorem sum_paired_majorant (weights : List (Int × Int))
+    (h : ∀ p ∈ weights, p.1 ≤ p.2) :
+    (weights.map Prod.fst).sum ≤ (weights.map Prod.snd).sum := by
+  induction weights with
+  | nil => simp
+  | cons p ps ih =>
+    have hp : p.1 ≤ p.2 := h p (by simp)
+    have ht := ih (fun q hq => h q (by simp [hq]))
+    simp only [List.map_cons, List.sum_cons]
+    omega
+
 end SlopeProof
