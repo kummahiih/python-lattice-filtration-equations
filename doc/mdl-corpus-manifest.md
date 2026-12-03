@@ -38,12 +38,15 @@ the listed proofs, even if not given an index label.
 
 ### A dependency and equivalence audit
 
-- Include the portions of 1.2 needed to define Euclidean lattices,
-  orthogonal quotient/dual and integral saturation, and of 9.3 needed
+- Include Definition 1.2 vocabulary and the Euclidean lattice and dual
+  conventions from Appendix A.2 (printed p. 247), orthogonal quotient
+  and integral saturation, and the portions of Definition 9.3 needed
   for module ring, rank, isometric action, saturated submodules and
   Euclidean restriction of scalars. No Gaussian sampling, level-two
   isometry group or operational work is required by A.
-- The common-background register must name standard linear algebra,
+- The [draft common-background register](mdl-corpus-a-common-background.md)
+  names the admitted background, including the normalization bridge for
+  Grayson’s Lemma 1.15. Before freeze it must name standard linear algebra,
   logarithm and convexity facts, finite-rank projective modules over
   Dedekind rings, basic ideal norm/trace/discriminant identities and
   the chosen boundary of standard lattice facts. A specific imported
