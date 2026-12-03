@@ -306,4 +306,17 @@ theorem short_support_has_no_outside {I : Type} (present outside : I → Prop)
   have hs := strict i hp ho
   omega
 
+/-- The order payload of the Gram–Schmidt comparison. Both
+containments have already been translated to rank implications. -/
+theorem rank_threshold_sandwich
+    (nd lower upper : Int)
+    (reaches : ∀ t, t < lower → t < nd)
+    (at_upper : nd ≤ upper) : lower ≤ nd ∧ nd ≤ upper := by
+  refine ⟨?_, at_upper⟩
+  apply Classical.byContradiction
+  intro hn
+  have h : nd < lower := by omega
+  have := reaches nd h
+  omega
+
 end SlopeProof
