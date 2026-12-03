@@ -169,4 +169,24 @@ theorem strict_corner_excludes_competitor (w stage inner outer diamond cap : Int
     (majorizes : inner ≤ cap) (strict : cap < 2*w) : False := by
   omega
 
+/-- The gap survives vertical one-sided error. Neither the finite
+envelope nor existence of a candidate attaining its corner is assumed
+to be formalized locally. -/
+theorem corner_survives_error (p q left right qLeft qRight η : Int)
+    (error : p ≤ q + η) (left_le : qLeft ≤ left) (right_le : qRight ≤ right)
+    (gap : left + right + 2*η < 2*p) :
+    left + right < 2*q ∧ qLeft + qRight < 2*q := by
+  constructor <;> omega
+
+/-- Twice a lowered corner can be chosen as the maximum of the
+neighbor sum and twice an upper bound for the candidate values. The
+doubled units allow the midpoint without requiring integer division. -/
+theorem lower_unattained_corner (q neighbors bound : Int)
+    (corner : neighbors < 2*q) (unattained : bound < q) :
+    ∃ loweredTwice : Int, neighbors ≤ loweredTwice ∧
+      2*bound ≤ loweredTwice ∧ loweredTwice < 2*q := by
+  by_cases h : neighbors ≤ 2*bound
+  · exact ⟨2*bound, h, le_rfl, by omega⟩
+  · exact ⟨neighbors, le_rfl, by omega, corner⟩
+
 end SlopeProof

@@ -197,3 +197,5 @@ XXXIV adds cleared integer identities for the exterior slope coefficient and com
 XXXV adds an injective Fin encoding of integer coordinates in supplied bounded intervals. The metric coordinate bound, exterior sublattice reconstruction, Grayson's finite-fiber argument, and the original Lean reduced-basis proof are not reproduced in local Lean. The chapter distinguishes the two Euclidean finiteness arguments and runs an exact rank-four graph and Gram example.
 
 XXXVI adds two conditional integer ledgers for a strict polygon corner and exclusion of a distinct same-rank candidate. The least concave majorant, rank modularity, degree bounds and existence of a canonical term remain mathematical hypotheses or upstream results, not local Lean facts.
+
+XXXVII proves only integer error-transfer and doubled midpoint ledgers. The existence and leastness of the finite candidate polygon, geometric attainment by a saturated candidate, and recovery of actual canonical stages are proved in the written argument or upstream Lean, not in this local abstraction.
