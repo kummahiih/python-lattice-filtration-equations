@@ -258,7 +258,7 @@ alternatives, runnable slices and conditional local Lean results.
   with a strict boundary and typed zero composition. Afterward
   revisit Corollary 10.8 and Definition 10.9 faithfully.
 
-## XL checkpoint and next increment (XLI)
+## XL checkpoint (historical for the next step)
 
 - [XXXIX](slope-threshold-projection-translation.md) merged in [PR #61](https://github.com/kummahiih/python-lattice-filtration-equations/pull/61) at a9fa620fc2c87bdc992155d7485be7ed19565481; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47039419510) passed.
 - [XL](slope-shift-chain-translation.md) translates Theorem 10.7(c,d).
@@ -266,13 +266,31 @@ alternatives, runnable slices and conditional local Lean results.
   gives a cross-proof synthesis of projection arguments. The formula
   repairs in XXXVI–XXXVII are guarded by source-level tests, not
   a complete rendering validator.
-- Next: Corollary 10.8 and Definition 10.9. Compare the threshold
+- The next task was Corollary 10.8 and Definition 10.9. Compare the threshold
   chain, semistable quotient characterization and unique polygon
   vertices with the actual PDF and upstream Lean. Reuse earlier
   quotient and duality lemmas; do not redo them as label identities.
   Separate faithful and alternative derivations, and show why the
   interval endpoint convention matters in an exact example. Audit
   Theorem 10.1 afterward.
+
+## XLI checkpoint and next increment (XLII)
+
+- [XL](slope-shift-chain-translation.md) merged in [PR #64](https://github.com/kummahiih/python-lattice-filtration-equations/pull/64) at a63d3e57e8448cfcdcf8950ecdf61cd24a50d5d9; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47050392850) passed.
+- [XLI](slope-canonical-polygon-translation.md) translates Corollary
+  10.8 and Definition 10.9. Only the upper boundary is determined
+  by finitely many rank maxima, not the whole plot. A tied support
+  face keeps the right endpoint, and the complementary dual cut
+  swaps closed and strict thresholds. The example compares the
+  residual with direct Boolean order on the same input.
+- Next: a faithful standalone translation of Theorem 10.1 and its
+  connection to Definition 9.3. Audit the original proof and Lean
+  bodies; inventory the notation and hypotheses from 10.2–10.4,
+  distinguish Euclidean and module rank and the isometry/invariance
+  step, and reuse the slope and dual arguments rather than
+  presenting repeated results as new. Do not claim Section 10
+  finished before its remaining definition/example coverage is
+  checked.
 
 ## Method for each proof
 

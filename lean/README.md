@@ -205,3 +205,5 @@ XXXVIII adds a weak-cutoff tightness ledger under supplied integer inequalities,
 XXXIX checks the maximal-rank score tie rule and the signed quotient score identity after rank and degree additivity have been supplied. It does not formalize score attainment, projection norms, or existence and uniqueness of a saturated threshold cut.
 
 XL proves uniqueness of descent across an assumed surjection and combines the earlier slope contradiction with surjectivity to conclude a target is trivial. The existence of the lattice factor, norm and slope inputs, and the general chain inequalities are not formalized locally.
+
+XLI adds the integer closed/strict dual endpoint swap and a supporting-score increment lemma. These do not build a Hermitian canonical chain, identify actual saturated submodules, or prove the polygon isometries.
