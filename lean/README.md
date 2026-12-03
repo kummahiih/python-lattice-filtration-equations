@@ -234,3 +234,7 @@ are not asserted by local Lean.
 L composes paired, pointwise ordered integer weights into a finite
 sum comparison. This models only the majorant step, not the
 real Gaussian weights, the metric deformation or convergence.
+
+LI checks only the integral rank equality under halving an even ring
+degree and doubling the module rank. The cyclotomic field action,
+saturation and metric quotient are not formalized by that equality.

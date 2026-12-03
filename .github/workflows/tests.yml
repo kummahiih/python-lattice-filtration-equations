@@ -98,6 +98,7 @@ jobs:
       - run: python -m lattice_filtration_equations.gaussian_tilt
       - run: python -m lattice_filtration_equations.gaussian_envelopes
       - run: python -m lattice_filtration_equations.gaussian_subspace
+      - run: python -m lattice_filtration_equations.module_definition
   lean:
     runs-on: ubuntu-latest
     steps:

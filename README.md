@@ -125,7 +125,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–L) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LI) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -237,6 +237,9 @@ One continuous collection (I–L) develops both directions of the same approach:
 
 50. [L — Proper-subspace mass](doc/gaussian-subspace-translation.md): Compare two normal stretches, track the inverse scale on the dual, and check a proper-subspace mass comparison exactly.
     Run `python -m lattice_filtration_equations.gaussian_subspace`.
+
+51. [LI — One lattice with two module structures](doc/module-definition-concordance.md): Square the signed action, identify a new primitive invariant sublattice, and verify its metric quotient.
+    Run `python -m lattice_filtration_equations.module_definition`.
 
 ## Dependency security
 
