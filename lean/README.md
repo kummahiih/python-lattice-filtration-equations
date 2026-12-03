@@ -308,3 +308,7 @@ separate exact Euclidean controls exhibit both strict inclusions.
 LXV composes the prior Images–Index integer ledger with supplied
 degree Additivity. It does not derive the module rank correction,
 the metric contraction, or the image index in Lean.
+
+LXVI composes the prior integral-line image and dual degree comparison
+with the supplied flag-line degree identity. It does not construct
+metric flag lines or establish the uniform bound on real unit flags.

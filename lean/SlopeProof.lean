@@ -649,6 +649,17 @@ theorem slope_bound_of_image_dual_ledger (mu image dual cap : Int)
     (duality : dual = -mu) : 2 * mu ≤ cap := by
   omega
 
+/-- Structural weak duality in a supplied flag-line degree ledger.
+The flag line, its integral form, metric comparison and archimedean
+mean are not constructed by this theorem. -/
+theorem weak_duality_flag_line_ledger (flagSum line image dual cap : Int)
+    (flag_degree : line = flagSum) (imageEstimate : line ≤ image + cap)
+    (indexBound : image ≤ dual) (duality : dual = -line) :
+    2 * flagSum ≤ cap := by
+  have bound := slope_bound_of_image_dual_ledger line image dual cap
+    imageEstimate indexBound duality
+  omega
+
 /-- Sum of adjacent row differences with a final zero row. -/
 def columnDifferenceTotal (first : Int) (rest : List Int) : Int :=
   match rest with
