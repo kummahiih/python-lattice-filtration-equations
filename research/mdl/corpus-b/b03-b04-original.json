@@ -1,0 +1,101 @@
+[
+  {
+    "kind": "definition",
+    "name": "b03-mass-and-minima",
+    "refs": [
+      "bg-euclid"
+    ],
+    "body": "Definition 11.3 (Gaussian mass; successive minima; smoothing parameter). The Gaussian mass of a countable subset Z of a Euclidean space is rho_s(Z)=sum_(z in Z) exp(-pi||z||^2/s^2), as in Appendix A.2. For a Euclidean lattice X let lambda_j(X) be its successive minima, and eta_epsilon(X) its smoothing parameter, that is, the least s>0 with rho_(1/s)(X* minus zero)<=epsilon."
+  },
+  {
+    "kind": "definition",
+    "name": "b04-domain",
+    "refs": [
+      "a07-polygon-and-slopes",
+      "b01-determinant-cut"
+    ],
+    "body": "Corollary 11.4 (The numbers nd_j). Let X be a Euclidean lattice of rank r>=1, with the canonical filtration (X_i)_(i<=s), and let alpha_0=0, alpha_i=nd(X_i/X_(i-1)) for 1<=i<=s, and alpha_(s+1)=infinity."
+  },
+  {
+    "kind": "statement",
+    "name": "b04-successive-thresholds",
+    "refs": [
+      "b04-domain"
+    ],
+    "body": "(a) We have X^(<=lambda)=X_i for 0<=i<=s and lambda>0 with alpha_i<=lambda<alpha_(i+1), and, for 1<=j<=r, nd_j(X)=min{lambda>0 : rk X^(<=lambda)>=j}, nd_j(X*)=1/nd_(r+1-j)(X), product_j nd_j(X)=det X."
+  },
+  {
+    "kind": "statement",
+    "name": "b04-variational-product",
+    "refs": [
+      "b04-domain",
+      "b03-mass-and-minima"
+    ],
+    "body": "With the maximum taken over all sublattices W of X, max_(W subset X) lambda^(rk W)/det W = product_(j<=r) max{1,lambda/nd_j(X)} <= rho_lambda(X) (lambda>0). (11.2)"
+  },
+  {
+    "kind": "statement",
+    "name": "b04-quotient-piece-bounds",
+    "refs": [
+      "b04-domain",
+      "b01-determinant-sandwich"
+    ],
+    "body": "(b) Let 0=Y_0<...<Y_p=X be primitive sublattices, with successive quotients P_i. For rk Y_(i-1)<j<=rk Y_i, min_(i'>=i) nd_min(P_i') <= nd_j(X) <= max_(i'<=i) eta_det(P_i'); for the Gram-Schmidt vectors btilde_i of a basis, min_(i>=j)||btilde_i|| <= nd_j(X) <= max_(i<=j)||btilde_i||."
+  },
+  {
+    "kind": "statement",
+    "name": "b04-minima-smoothing",
+    "refs": [
+      "b04-domain",
+      "b03-mass-and-minima"
+    ],
+    "body": "(c) nd_j(X)<=lambda_j(X) for 1<=j<=r, lambda_1(X)<=sqrt(r) nd_1(X), and (2/3) nd_r(X)<=eta_(1/2)(X)."
+  },
+  {
+    "kind": "proof",
+    "name": "b04-successive-thresholds-proof",
+    "refs": [
+      "b04-successive-thresholds",
+      "a06-canonical-slopes-proof",
+      "a06-transport-proof",
+      "a02-additivity-proof"
+    ],
+    "body": "(a) The first assertion is Corollary 10.8(b) for t=-ln lambda, and it implies the formula for nd_j(X). The formula for nd_j(X*) follows from Corollary 10.8(c), that for the product from (Additivity) of Lemma 10.5."
+  },
+  {
+    "kind": "proof",
+    "name": "b04-variational-product-proof",
+    "refs": [
+      "b04-variational-product",
+      "b04-successive-thresholds-proof",
+      "a04-threshold-containment-proof",
+      "bg-b-poisson-unshifted"
+    ],
+    "body": "The maximum in (11.2) is attained at W=X^(<=lambda) (Theorem 10.7(b)), and is the product of the lambda/nd_j(X) with nd_j(X)<=lambda; moreover rho_lambda(X)>=rho_lambda(W)>=lambda^(rk W)/det W, by (Poisson) of Lemma A.2 for W."
+  },
+  {
+    "kind": "proof",
+    "name": "b04-quotient-piece-bounds-proof",
+    "refs": [
+      "b04-quotient-piece-bounds",
+      "b04-successive-thresholds-proof",
+      "b02-cut-order-and-chain-proof",
+      "a04-threshold-containment-proof",
+      "bg-linear"
+    ],
+    "body": "(b) For lambda=max_(i'<=i) eta_det(P_i') we have eta_det(Y_i)<=lambda (Corollary 11.2(c)); so Y_i is contained in X^(<=lambda) (Theorem 10.7(b)), and nd_j(X)<=lambda. For 0<lambda<min_(i'>=i) nd_min(P_i') we have nd_min(X/Y_(i-1))>lambda; so X^(<=lambda) is contained in Y_(i-1) (Theorem 10.7(b)), and nd_j(X)>lambda. For a basis (b_i), the successive quotients of the chain of the lattices Y_i=Zb_1+...+Zb_i are isometric to the Zbtilde_i."
+  },
+  {
+    "kind": "proof",
+    "name": "b04-minima-smoothing-proof",
+    "refs": [
+      "b04-minima-smoothing",
+      "b04-successive-thresholds-proof",
+      "b04-variational-product-proof",
+      "b02-cut-containment-proof",
+      "bg-b-minkowski-one",
+      "bg-b-smoothing-endpoint"
+    ],
+    "body": "(c) The vectors of norm at most lambda_j(X) span a space of dimension at least j, and they lie in X^(<=lambda_j(X)); so nd_j(X)<=lambda_j(X). By Minkowski's first theorem, lambda_1(X)<=lambda_1(X_1)<=sqrt(r) nd(X_1)=sqrt(r) nd_1(X). For s=eta_(1/2)(X), (11.2) for X* and lambda=1/s gives 3/2>=rho_(1/s)(X*)>=nd_r(X)/s."
+  }
+]
