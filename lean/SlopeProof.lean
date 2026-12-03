@@ -246,4 +246,15 @@ theorem chain_vanishing_trivializes_target {Q T : Type} (g : Q → T) (zero : T)
   obtain ⟨t, a, b, c, d, h1, h2, h3, h4⟩ := nonzero ⟨x, fun hz => hy (hx.symm.trans hz)⟩
   exact vanishing_contradiction t a b c d h1 h2 h3 h4
 
+/-- The order complement swaps a closed primal cut and a strict dual cut. -/
+theorem dual_cut_endpoints (s t : Int) :
+    (¬ t ≤ s ↔ -t < -s) ∧ (¬ t < s ↔ -t ≤ -s) := by
+  constructor <;> (constructor <;> intro h <;> omega)
+
+/-- Read a supporting-face step from a supplied polygon increment.
+The rank cost is subtracted once per slot, not once per block. -/
+theorem support_step_comparison (left right slope t : Int) (increment : right-left = slope) :
+    (left ≤ right-t ↔ t ≤ slope) ∧ (left = right-t ↔ t = slope) := by
+  constructor <;> (constructor <;> intro h <;> omega)
+
 end SlopeProof

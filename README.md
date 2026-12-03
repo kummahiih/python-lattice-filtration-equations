@@ -70,7 +70,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–XL) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–XLI) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -158,6 +158,8 @@ One continuous collection (I–XL) develops both directions of the same approach
     Run `python -m lattice_filtration_equations.slope_threshold_projection`.
 40. [XL — Shifted maps and chain bounds](doc/slope-shift-chain-translation.md): Infer and test a missing quotient arrow, contrast zero and nonzero controls, and compare the recurring projection proofs.
     Run `python -m lattice_filtration_equations.slope_shift_chain`.
+41. [XLI — Threshold cuts and the canonical polygon](doc/slope-canonical-polygon-translation.md): Distinguish supporting faces from vertices and derive the opposite dual cut by complement and reversal.
+    Run `python -m lattice_filtration_equations.slope_canonical_polygon`.
 
 ## Dependency security
 
