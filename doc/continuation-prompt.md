@@ -30,6 +30,87 @@ Continue the current proof block, then the remaining paper. Do not
 discard active work. Coordinate with open PRs and read live main before
 editing; preserve exact-head CI and merge discipline.
 
+## Final research objective: Minimum Description Length (MDL)
+
+The user will use MDL to decide whether category-equation notation is
+useful as a more economical mathematical language. The hypothesis is
+that it reduces the total description length of the mathematical theory
+without loss of deductive content. This is a falsification experiment,
+not an attempt to prove the notation superior by construction.
+
+### Research sequence
+
+1. Complete the faithful whole-paper translation and source proof index,
+   including difficult cases and negative results. Do not select only
+   proofs favorable to category equations.
+2. Clean and simplify the complete translations. Consolidate common
+   lemmas, eliminate redundant definitions, and search for cross-proof
+   calculations. Allow conventional mathematics the same opportunity
+   and comparable effort to simplify and reuse results.
+3. Construct four complete, scope-matched presentations: the original
+   Anthropic proof, a cleaned conventional proof, a cleaned
+   category-equation proof, and a hybrid proof. Separate the mathematical
+   proof corpus from pedagogical examples, commentary and optional tests;
+   any certificates needed for deductive validity must still be counted.
+4. Before final scoring, record a reproducible evaluation protocol:
+   pinned source corpus, coverage map, equivalence of hypotheses and
+   conclusions, common background theory, encoding, allowed macros and
+   library costs, simplification budget and acceptance criterion.
+   Exploratory measurements during translation are allowed but are not
+   the final test.
+
+### Description-length accounting
+
+For any presentation P, use a common-background-relative two-part code:
+
+    L(P | B) = L(language, definitions, extra rules and shared lemmas | B)
+               + L(proofs and required certificates | B, those additions)
+
+B is identical for all competitors and fixed before scoring. Do not
+give category equations a free interpreter or a free pre-existing theorem
+library while charging conventional notation for comparable machinery.
+Count each reused definition or lemma once, plus its references; count
+its proof and any non-shared prerequisites. Include encoding/decoder
+overhead when not common. Do not double-count shared background, silently
+move essential reasoning into an oracle, or count a graph equality as
+a typed-map, metric or order proof. Fix common rules for name
+normalization, alpha-renaming, imports, macros, and proof automation.
+A supplied premise in one version must be supplied or proved on equal
+terms in the other.
+
+Use a deterministic reproducible code length in bits as the primary
+MDL-inspired metric; specify the tokenizer/serialization, compressor or
+prefix code, and dictionary/model costs before final evaluation. Report
+normalized mathematical token counts, counts of independent definitions
+and deduction rules, and formal proof sizes under comparable libraries
+and automation as diagnostic measures, not interchangeable MDL scores.
+Record absolute lengths, differences, relative savings, overhead and
+amortization as the corpus grows. Check sensitivity to reasonable
+alternative encodings and distinguish measured lengths from unknown
+global minima or exact Kolmogorov complexity.
+
+### Decision
+
+Compare the cleaned category-equation version against the cleaned
+conventional baseline, not just the unoptimized source. Require equal
+deductive coverage and a strictly smaller total primary code length
+to support the compression hypothesis in the declared experiment.
+If this fails, reject that hypothesis for this corpus/protocol. Report
+the hybrid separately; if only it wins, conclude selective usefulness.
+If coverage or equivalence is incomplete, report the comparison as
+inconclusive rather than claiming success or failure for the whole paper.
+Report uncertainty and sensitivity without changing the metric after
+seeing the result. A negative outcome is scientifically valuable.
+Compression does not settle distinct claims about discoverability,
+verification, speed or ease of learning.
+
+Do not interrupt the current proof translation to optimize the metric.
+Preserve intermediate proof variants and provenance so the later fair
+comparison is possible. The eventual Zenodo preprint should state the
+hypothesis, complete translation and simplification procedure, encoding
+and quantitative results, including negative findings. No publication
+without user approval.
+
 ## Mission
 
 Develop a continuous, source-grounded translation of the mathematical

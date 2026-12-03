@@ -2,6 +2,61 @@
 
 A small classical research prototype that computes exact canonical filtrations of selected Euclidean lattices and expresses the resulting inclusion graphs with [python-category-equations](https://github.com/kummahiih/python-category-equations). Inspired by the canonical filtration used in Anthropic's November 2026 [lattice research](https://github.com/anthropics/formal-math/tree/main/lattices), not an implementation of its quantum algorithm or a cryptographic attack.
 
+## Research objective: a Minimum Description Length test
+
+The primary research question is whether category equations provide a
+more economical mathematical language, rather than merely another way
+to draw relationships. The test corpus is the mathematical proof
+structure of Anthropic's *Galactic quasi-polynomial quantum algorithms
+for integral and module lattices*. First complete the source-grounded
+translation; then clean, consolidate and simplify the proofs before
+evaluating the result. See the [proof index](doc/source-proof-index.md)
+and [continuation prompt](doc/continuation-prompt.md).
+
+**Falsifiable hypothesis:** category equations reduce the total
+description length of the theory while preserving its deductive content.
+The cost of introducing the notation, its semantics, inference rules
+and any additional mathematical certificates must be earned back by
+reuse across the proofs. A short expression that omits an essential
+geometric premise or shifts its proof into a helper library is not a
+compression of the same theory.
+
+Compare four presentations of the same corpus:
+
+| Presentation | Role |
+| --- | --- |
+| Original Anthropic proof | Unmodified reference baseline |
+| Cleaned conventional proof | Strong baseline, with the same opportunity for simplification |
+| Cleaned category-equation proof | Test of the notation |
+| Hybrid proof | Identify where the notation helps and where ordinary mathematics is simpler |
+
+Use a fixed common background and a declared encoding. Count definitions,
+reusable lemmas, proof rules and proof bodies once per presentation, including
+any extra machinery needed to interpret or verify them. Compare equivalent
+statements and hypotheses, not just selected examples or diagrams.
+Use normalized mathematical tokens and counts of independent definitions
+and rules as diagnostic measures; use a fixed, reproducible code length in
+bits (including language-specific overhead and any dictionary/model costs)
+as the primary MDL-inspired comparison. Formal proof size under comparable
+libraries and automation is a separate corroborating measure.
+
+Freeze the corpus, encoding, shared background, evaluation rules and
+decision criterion before final scoring, and give the conventional and
+category-equation versions comparable simplification effort. Report both
+absolute and relative lengths, the amortization of notation costs and
+sensitivity to reasonable alternative encodings. These are practical
+MDL-inspired measurements, not exact Kolmogorov complexity or a proof of
+global shortestness.
+
+If the cleaned category-equation presentation does not beat the cleaned
+conventional baseline after all required costs are included, reject the
+compression hypothesis for this corpus and protocol. A hybrid improvement
+would support only selective usefulness, not superiority of the full
+notation. A negative result is an intended possible outcome, not a reason
+to change the metric or selectively remove difficult proofs. Machine
+verification, proof discovery and pedagogical benefits are distinct
+hypotheses and must not be inferred from length alone.
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit.
