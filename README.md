@@ -125,7 +125,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–XLV) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–XLVI) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -223,6 +223,8 @@ One continuous collection (I–XLV) develops both directions of the same approac
     Run `python -m lattice_filtration_equations.slope_euclidean_threshold`.
 45. [XLV — Successive determinants and minima](doc/successive-determinants-translation.md): Compare rank cutoffs, prefix products, reciprocal dual slots and the analytic bounds, with ties and skew controls.
     Run `python -m lattice_filtration_equations.slope_successive_determinants`.
+46. [XLVI — Module lines and rational comparisons](doc/module-lines-determinant-translation.md): Separate cyclic generation, saturation, strict Hadamard, and the positive-power comparison.
+    Run `python -m lattice_filtration_equations.slope_module_lines`.
 
 ## Dependency security
 
