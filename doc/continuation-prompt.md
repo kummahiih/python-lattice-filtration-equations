@@ -466,6 +466,18 @@ alternatives, runnable slices and conditional local Lean results.
   moment bound. Keep analytic estimates and finite exact examples
   separate. Do not construct sampling or decoding procedures.
 
+## XLVIII checkpoint and next increment (XLIX)
+
+- [XLVII](gaussian-mass-translation.md) merged in [PR #72](https://github.com/kummahiih/python-lattice-filtration-equations/pull/72); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47099917855) passed.
+- [XLVIII](gaussian-tilt-translation.md) covers A.2(b), A.3 and A.4.
+  The examples pinpoint the failure at the critical quadratic tilt
+  and at the wrong sign of the linear shift.
+- Next: translate A.5 and A.6(a), the general mass bound outside a
+  ball and the basis-dependent upper bound on dual mass, reusing
+  A.2 and the rank-one shell envelope. Audit A.6(b) and A.7 as a
+  separate proper-subspace block. Stop at mathematical estimates;
+  do not implement operational use.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

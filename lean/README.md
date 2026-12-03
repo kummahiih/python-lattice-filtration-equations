@@ -221,3 +221,7 @@ XLVI derives strict and equality comparisons from supplied weak order-reflection
 XLVII checks the additive coset mass bounds in common integer units once
 the nonconstant Fourier remainder has been bounded. No Gaussian sum,
 Fourier identity or real monotonicity is asserted by local Lean.
+
+XLVIII composes an ordered threshold change with an antitone tail
+functional and an existing upper bound in integer units. No real
+probability law or Gaussian concentration theorem is proved locally.

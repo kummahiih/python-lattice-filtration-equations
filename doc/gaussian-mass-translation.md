@@ -100,7 +100,7 @@ and positive covolume. Here the local
 Lean slice checks only the additive order consequence after
 bounding the nonconstant-frequency remainder. Part (b) is a
 separate quadratic-form estimate, not used by XLV's application;
-it is not claimed in this chapter.
+it is translated separately in [XLVIII](gaussian-tilt-translation.md).
 
 Compared with the ordinary proof, the graph residual gives a
 reusable finite check against duplicating or losing shell members.
