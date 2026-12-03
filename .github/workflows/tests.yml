@@ -121,6 +121,7 @@ jobs:
       - run: python -m lattice_filtration_equations.weak_weyl_assembly
       - run: python -m lattice_filtration_equations.tensor_square_chart
       - run: python -m lattice_filtration_equations.tensor_square_norms
+      - run: python -m lattice_filtration_equations.filtered_forms
   lean:
     runs-on: ubuntu-latest
     steps:
