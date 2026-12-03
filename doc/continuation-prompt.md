@@ -504,6 +504,19 @@ alternatives, runnable slices and conditional local Lean results.
   of scalars along the squared action. Keep algorithmic parts
   separate and out of scope.
 
+## LI checkpoint and next increment (LII)
+
+- [L](gaussian-subspace-translation.md) merged in [PR #75](https://github.com/kummahiih/python-lattice-filtration-equations/pull/75); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47114829299) passed.
+- [LI](module-definition-concordance.md) covers Definition 9.3
+  and its structural remarks with a signed action, an invariant
+  coordinate change after squaring, and a typed metric quotient.
+- Next: concordance for the pure geometric definitions and
+  normalizations in Definition 1.2 and Convention 9.4. Connect
+  integral inner products, dual Gram matrices and relative
+  trace/norm to the Appendix A.2 chapters. Audit remaining
+  neighboring statements separately; do not turn definitions
+  into sampling, decoding, or other operational procedures.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your

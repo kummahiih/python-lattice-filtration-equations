@@ -389,4 +389,11 @@ theorem sum_paired_majorant (weights : List (Int × Int))
     simp only [List.map_cons, List.sum_cons]
     omega
 
+/-- LI: squaring the action halves the supplied even ring degree
+and doubles module rank without changing the integral rank.
+Only the numerical rank identity is asserted here. -/
+theorem restrict_scalars_rank (z k half : Nat)
+    (original : z = k * (half + half)) : z = (k + k) * half := by
+  simpa [Nat.mul_add, Nat.add_mul] using original
+
 end SlopeProof
