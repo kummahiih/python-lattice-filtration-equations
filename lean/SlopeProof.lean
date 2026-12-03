@@ -512,4 +512,17 @@ theorem strict_radius_of_capacity (entries : List (Int × Int)) (radius : Int)
   obtain ⟨hl, hu⟩ := sum_symmetric_intervals entries bounds
   constructor <;> omega
 
+/-- Consecutive recurrence evaluations at the fixed point X = 2.
+This specialization is only about integer recurrence values. -/
+def chebyshevPairAtTwo : Nat → Int × Int
+  | 0 => (2, 2)
+  | n + 1 => let p := chebyshevPairAtTwo n; (p.2, 2 * p.2 - p.1)
+
+theorem chebyshevPairAtTwo_constant (n : Nat) :
+    chebyshevPairAtTwo n = (2, 2) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [chebyshevPairAtTwo, ih] <;> decide
+
 end SlopeProof

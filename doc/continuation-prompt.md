@@ -625,6 +625,18 @@ alternatives, runnable slices and conditional local Lean results.
   the claim to the ideal named in the proposition, not an
   additional uniqueness or ramification theorem.
 
+## LX checkpoint and next increment (LXI)
+
+- [LIX](trace-dual-coordinates-translation.md) merged in [PR #84](https://github.com/kummahiih/python-lattice-filtration-equations/pull/84); [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47160782417) passed.
+- [LX](prime-two-translation.md) translates 15.3: the Chebyshev
+  polynomial vanishes at the real field generator, the
+  norm is two, and the specified ideal has quotient
+  the two-element field.
+- Next: concord Definition 15.4 and translate Lemma 15.5(a,b),
+  pp. 97–98, separating normalized Euclidean metric,
+  Euclidean covolume and Arakelov degree. Include the
+  rank-one comparison and a normalization control.
+
 ## Method for each proof
 
 Present the original mathematical statement and hypotheses in your
