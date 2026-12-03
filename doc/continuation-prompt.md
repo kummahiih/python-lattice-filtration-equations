@@ -422,7 +422,7 @@ alternatives, runnable slices and conditional local Lean results.
   other attack workflows. Record scope boundaries in the index
   without blocking safe foundational work.
 
-## XLV checkpoint and next increment (XLVI)
+## XLV checkpoint (historical for the next step)
 
 - [XLIV](euclidean-threshold-translation.md) merged in [PR #69](https://github.com/kummahiih/python-lattice-filtration-equations/pull/69) at f622aeb7a02fe120452427f1a9b8ff114df6cb32; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47082689196) passed.
 - [XLV](successive-determinants-translation.md) covers Definition 11.3
@@ -430,13 +430,29 @@ alternatives, runnable slices and conditional local Lean results.
   factors for the rightmost rank; the analytic steps use Poisson
   summation and Minkowski separately. A skew flag shows that
   sorting Gram–Schmidt lengths does not give the canonical slots.
-- Next: Lemmas 11.5–11.6, the mathematical module-rank and
+- The next task was Lemmas 11.5–11.6, the mathematical module-rank and
   rank-one corollaries and the exact rational comparison of
   determinants. Reuse 10.1 and 11.2–11.4; distinguish index,
   Hadamard, and the signs of the rational comparison. Do not
   present a procedure for abusive use or decoding. Afterward
   record scope boundaries for operational sections and keep
   advancing the remaining mathematical dependencies.
+
+## XLVI checkpoint and next increment (XLVII)
+
+- [XLV](successive-determinants-translation.md) merged in [PR #70](https://github.com/kummahiih/python-lattice-filtration-equations/pull/70) at 5f261734552c8e6368fab50392c30ae7f8d929c1; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47090089449) passed.
+- [XLVI](module-lines-determinant-translation.md) translates
+  Lemmas 11.5–11.6, separating the equality of generator support
+  from finite index and strict Hadamard. It records both directions
+  of the positive-power comparison without constructing a decoding
+  procedure.
+- Next: discharge the general mathematical dependency for 11.4
+  by reading Appendix A.2 and translating the basic Gaussian mass
+  identity and the applicable monotonicity proof. Keep analytic
+  dependencies explicit; numerical checks on fixed toy lattices
+  are not sampling or decoding. For sections whose operational
+  details are out of scope, record the boundary and continue with
+  the safe mathematical dependencies instead.
 
 ## Method for each proof
 

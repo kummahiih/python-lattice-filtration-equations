@@ -319,4 +319,34 @@ theorem rank_threshold_sandwich
   have := reaches nd h
   omega
 
+/-- The order payload of using a positive power encoding: once
+both weak comparisons are reflected, equality and strictness follow. -/
+theorem exact_trichotomy_of_weak (d t encodedD encodedT : Int)
+    (left : d ≤ t ↔ encodedD ≤ encodedT)
+    (right : t ≤ d ↔ encodedT ≤ encodedD) :
+    (d < t ↔ encodedD < encodedT) ∧ (d = t ↔ encodedD = encodedT) := by
+  constructor
+  · constructor
+    · intro h
+      have hl := left.mp (show d ≤ t by omega)
+      apply Classical.byContradiction
+      intro hn
+      have hr := right.mpr (show encodedT ≤ encodedD by omega)
+      omega
+    · intro h
+      have hl := left.mpr (show encodedD ≤ encodedT by omega)
+      apply Classical.byContradiction
+      intro hn
+      have hr := right.mp (show t ≤ d by omega)
+      omega
+  · constructor
+    · intro h
+      have hl := left.mp (show d ≤ t by omega)
+      have hr := right.mp (show t ≤ d by omega)
+      omega
+    · intro h
+      have hl := left.mpr (show encodedD ≤ encodedT by omega)
+      have hr := right.mpr (show encodedT ≤ encodedD by omega)
+      omega
+
 end SlopeProof

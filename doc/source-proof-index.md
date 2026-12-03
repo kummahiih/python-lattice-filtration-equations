@@ -27,6 +27,7 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 | 10.12–10.13 (60): finite candidate polygon and stage recovery | 10.8 uniqueness, 10.9 slopes, 10.11 proper-term criterion | proof/QL/P01/Lemmas/Degrees.lean: HermitianLattice.isLeast_polygonOf, determined; proof/QL/Lattice/Slope/PolygonOf.lean: Degree.mem_of_polygon_le; proof/QL/Analysis/Polygon/Majorant.lean: IsPlot.mem_of_isVertex | Translated [XXXVII](slope-candidate-polygon-translation.md); upstream bodies read; exact Example; Local Lean integer error and lowering slices |
 | 11.1–11.2 (61): Euclidean threshold and bounds | 9.3, 10.5 Duality, 10.7(a–d); (11.1) | proof/QL/Lattice/Filtration/Below.lean: eq_below_iff, mem_below, covol_below_le, linearImage_below; Extremes.lean: ndMax_along_le, iInf_le_ndMin, ndMax_le_iSup | Translated [XLIV](euclidean-threshold-translation.md); exact diagonal Example; Local Lean order slice |
 | 11.3–11.4 (61–62): successive determinants and comparisons | 10.5, 10.7–10.9, 11.2, A.2 Poisson summation, Minkowski's first theorem | proof/QL/Lattice/Filtration/Profile.lean: isLeast_ndj, ndj_dual, prod_ndj, isGreatest_pow_div_covol, ndj_mem_Icc, ndj_le_lam; Smoothing/Slopes.lean: prod_max_le_rhoSet, ndj_last_le_smoothing | Translated [XLV](successive-determinants-translation.md); rational slot Example; analytic dependencies external |
+| 11.5–11.6 (62–63): saturated module lines and rational determinant comparison | 9.3, 10.1, 10.5 Index, 11.2–11.4, Hadamard | proof/QL/Lattice/Module/Filtration.lean, Lines.lean; proof/QL/Lattice/Euclid/Volume/Covolume.lean: nd_le_iff_pow; proof/QL/Lattice/Filtration/Profile.lean | Translated [XLVI](module-lines-determinant-translation.md); exact cyclotomic rank-one Example; comparison of supplied powers, no decoding procedure |
 
 ## Whole-paper coverage map
 
@@ -44,7 +45,7 @@ Sections 1–8 are Part 1, 9–13 Part 2, 14–25 Part 3, 26–30 Part 4, and 31
 | §8 | 39 | See upstream index | Pending |
 | §9 | 41 | T 9.1, D 9.3, D 9.5, L 9.6, D 9.7, D 9.8, C 9.9, D 9.10, C 9.11 | Pending |
 | §10 | 53 | T 10.1, D 10.3, D 10.4, L 10.5, L 10.6, T 10.7, C 10.8, D 10.9, L 10.10, L 10.11, D 10.12, L 10.13 | Written translation and concordance above; not a full local formalization |
-| §11 | 60 | D 11.1, C 11.2, D 11.3, C 11.4, L 11.5, L 11.6, D 11.7, P 11.8, D 11.9, L 11.10, P 11.11, L 11.12, T 11.14, C 11.15, C 11.17 | 11.1–11.4 translated above; remaining items pending |
+| §11 | 60 | D 11.1, C 11.2, D 11.3, C 11.4, L 11.5, L 11.6, D 11.7, P 11.8, D 11.9, L 11.10, P 11.11, L 11.12, T 11.14, C 11.15, C 11.17 | 11.1–11.6 translated above; operational decoding not being implemented; other mathematical coverage pending |
 | §12 | 69 | D 12.1, C 12.2, L 12.4, D 12.5, L 12.6, P 12.7, D 12.8, L 12.9, C 12.10, L 12.13 | Pending |
 | §13 | 80 | L 13.1, C 13.2, D 13.4, P 13.5, C 13.6, D 13.7, C 13.8 | Pending |
 | §14 | 91 | T 14.1 | Pending |

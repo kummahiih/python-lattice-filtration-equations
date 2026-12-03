@@ -215,3 +215,5 @@ XLIII checks cancellation in an integer top-line log ledger and order preservati
 XLIV derives a short-support exclusion in integer units from supplied component bounds. It does not derive the Euclidean metric bound, build the filtration or represent the extended determinant conventions locally.
 
 XLV checks a rank-threshold order squeeze from supplied cutoff implications. The infinite Gaussian mass, Poisson identity, Minkowski theorem and full geometric comparisons are not proved locally.
+
+XLVI derives strict and equality comparisons from supplied weak order-reflection equivalences. The real power, bit-complexity, module-field and metric arguments remain written or upstream results.

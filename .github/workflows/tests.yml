@@ -93,6 +93,7 @@ jobs:
       - run: python -m lattice_filtration_equations.slope_place_concordance
       - run: python -m lattice_filtration_equations.slope_euclidean_threshold
       - run: python -m lattice_filtration_equations.slope_successive_determinants
+      - run: python -m lattice_filtration_equations.slope_module_lines
   lean:
     runs-on: ubuntu-latest
     steps:
