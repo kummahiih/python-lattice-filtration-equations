@@ -346,3 +346,6 @@ not existence or global uniqueness of the optimum weighted flag.
 
 LXXVI checks one opposite-exponent sign implication. It does not
 produce invariants or prove isotypic occurrence.
+
+LXXVII checks positivity of a weighted sum of supplied integer squares
+in the hexagonal control; it does not prove the slope or transference theorem.

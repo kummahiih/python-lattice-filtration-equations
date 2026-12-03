@@ -788,4 +788,11 @@ theorem weighted_flag_coordinate_unique (a b : Int)
 theorem isotypic_opposite_exponent (x y : Int) (hp : x + y = 0)
     (hy : 0 < y) : x < 0 := by omega
 
+/-! LXXVII: positivity of the weighted sum of the two integer
+squares in the hexagonal fixture, assuming their nonnegativity. -/
+theorem hexagonal_positive_weighted_squares (a b : Int)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (h : 0 < a ∨ 0 < b) :
+    0 < a + 3 * b := by
+  rcases h with h | h <;> omega
+
 end SlopeProof

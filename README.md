@@ -163,7 +163,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LXXVI) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LXXVII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -318,6 +318,8 @@ One continuous collection (I–LXXVI) develops both directions of the same appro
 75. [LXXV — Weighted flags and their optimum](doc/weighted-flags-translation.md): Use a common compatible basis, distinguish strict decay from a zero exponent, and prove rationality and global uniqueness of the optimum. Run `python -m lattice_filtration_equations.weighted_flag_certificate`.
 
 76. [LXXVI — The optimal flag and a minimal isotypic component](doc/isotypic-flag-translation.md): Use strict dominance, opposite-weight pairing and the supplied invariant criterion to prove occurrence. Run `python -m lattice_filtration_equations.isotypic_flag`.
+
+77. [LXXVII — Flag-line degrees and maximal Weyl slopes](doc/maximal-slopes-translation.md): Use tensor-power amplification to bound maximal slope, and separate existential transference from the rational hexagonal check. Run `python -m lattice_filtration_equations.hexagonal_slope_control`.
 
 ## Dependency security
 

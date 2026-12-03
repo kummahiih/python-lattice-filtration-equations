@@ -125,6 +125,7 @@ jobs:
       - run: python -m lattice_filtration_equations.tensor_power_filtration
       - run: python -m lattice_filtration_equations.weighted_flag_certificate
       - run: python -m lattice_filtration_equations.isotypic_flag
+      - run: python -m lattice_filtration_equations.hexagonal_slope_control
   lean:
     runs-on: ubuntu-latest
     steps:
