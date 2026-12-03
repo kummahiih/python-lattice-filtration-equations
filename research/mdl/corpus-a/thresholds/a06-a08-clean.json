@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "lemma",
+    "name": "a06-canonical-slopes",
+    "refs": ["a04-threshold-exists-unique", "a05-shift", "a02-duality", "a02-attainment-and-semistability", "bg-linear", "bg-log-order"],
+    "body": "For M nonzero the cuts are nested by shift monotonicity and strict containment between saturated terms increases rank, so there are finitely many distinct cuts. These include M for t<=mu_min(M) and zero for t>mu_max(M) by threshold uniqueness. List them as 0=M_0<...<M_s=M, and set Q_i=M_i/M_(i-1). The thresholds for a fixed M_i are exactly (mu_max(M/M_i),mu_min(M_i)]. These nonempty intervals partition the real line. Thus b_i=mu_min(M_i)=mu_max(M/M_(i-1)) for 1<=i<=s and the b_i strictly decrease. Duality gives b_i=-mu_max(M_i^dual). The metric on Q_i agrees with that of the saturated sublattice of M/M_(i-1): the local orthogonal projection away from M_(i-1) preserves the span of M_i. As Q_i is also a quotient of M_i, b_i<=mu_min(Q_i)<=mu(Q_i)<=mu_max(Q_i)<=b_i. Hence Q_i is semistable of slope b_i. Setting b_0=+infinity and b_(s+1)=-infinity, the condition for M_i is b_(i+1)<t<=b_i."
+  },
+  {
+    "kind": "lemma",
+    "name": "a06-characterization-unique",
+    "refs": ["a06-canonical-slopes", "a05-chain-bounds", "a04-threshold-exists-unique", "a02-attainment-and-semistability"],
+    "body": "In any saturated chain Y_i with semistable quotient slopes c_i strictly decreasing, apply both chain bounds to its prefix and remaining quotient. This gives mu_min(Y_i)>=c_i and mu_max(M/Y_i)<=c_(i+1), with c_0=+infinity and c_(p+1)=-infinity at the endpoints. For c_(i+1)<t<=c_i both threshold conditions hold, so Y_i is the corresponding unique cut. The intervals cover R, yielding precisely the canonical chain."
+  },
+  {
+    "kind": "lemma",
+    "name": "a06-characterization-vertices",
+    "refs": ["a04-threshold-containment", "a06-canonical-slopes", "a02-finiteness", "bg-convex"],
+    "body": "At each rank keep its attained maximum degree; points with lower degree at that rank do not change the upper envelope. On a supporting line of slope t the intercept is the maximal score H_t. Its rank is largest at the rightmost point of the face; the largest maximizing sublattice M^(>=t) has that rank and is therefore a vertex. Conversely a slope exposing any given upper vertex alone makes its realizing terms all score maximizers and contained in M^(>=t). Equal rank and saturation force equality. Thus vertices are exactly the canonical terms and have unique saturated representatives."
+  },
+  {
+    "kind": "lemma",
+    "name": "a06-transport",
+    "refs": ["a06-canonical-slopes", "a06-characterization-unique", "a02-duality", "bg-linear"],
+    "body": "The reversed annihilator chain has successive quotients isometric to Q_i^dual by the quotient-dual metric identity. Their slopes are -b_i in reverse order, strictly decreasing and semistable, hence the chain is canonical by uniqueness. For 0<=a<b<=s, the sequence M_i/M_a in M_b/M_a for a<=i<=b has quotients isometric to Q_i. Orthogonal quotient metrics are transitive for nested subspaces, since projecting to the final orthogonal complement gives the same component from either lift. The original slopes and semistability persist and uniqueness identifies the interval chain."
+  },
+  {
+    "kind": "lemma",
+    "name": "a07-polygon-and-slopes",
+    "refs": ["a06-canonical-slopes", "a06-characterization-vertices", "a02-additivity", "a01-euclidean-bridge", "bg-convex", "bg-mod"],
+    "body": "The chain is the canonical filtration. A function on consecutive integer ranks is concave when its second differences are nonpositive. The canonical polygon p_M is the concave upper envelope on real ranks; it majorizes the attained rank degrees and is the least concave majorant, since every concave majorant must lie above the chords between upper vertices. The successive slopes are p_M(j)-p_M(j-1). Rank and degree additivity give each segment the slope b_i, repeated across its rank difference. In particular the first equals mu_max(M) and the last equals mu_min(M). For a Euclidean lattice define nd_j as the exponential of minus the corresponding slope; these values increase weakly, the first is nd_min and the last eta_det by the Euclidean degree conversion and extreme slope definitions."
+  },
+  {
+    "kind": "lemma",
+    "name": "a08-euclidean-module",
+    "refs": ["a06-canonical-slopes", "a06-characterization-unique", "a06-transport", "a05-shift", "a04-threshold-containment", "a01-euclidean-bridge", "bg-mod", "a07-polygon-and-slopes"],
+    "body": "For X=0 the chain has just its zero term. Otherwise specialize to O=Z. Strictly decreasing quotient slopes become strictly increasing normalized determinants of the semistable quotients. The chain is unique by characterization and every isometry preserves its terms by shift functoriality. For a module lattice the distinguished isometry preserves each term, so its rational span is invariant under the field generated by that action. The polynomial x^n+1 with n a power of two is irreducible by applying Eisenstein at two after translation by one, so the rational ranks are multiples of n. The primitive terms are therefore saturated submodules, and the number of strict steps is at most the module rank. To identify the recursion of Definition 9.3, take t=mu_max(X)=-ln nd_min(X). The maximal-score sublattices are zero and the nonzero normalized determinant minimizers, because their score is at most zero with exactly these equality cases. The largest of them is the first nonzero cut by slope order and threshold containment. The same proof in each quotient applies since canonical terms descend to the interval subquotient by transport. This is precisely the required recursion."
+  }
+]

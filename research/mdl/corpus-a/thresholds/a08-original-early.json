@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "statement",
+    "name": "a08-euclidean-module",
+    "refs": ["bg-euclid", "bg-mod"],
+    "body": "Theorem 10.1 (The canonical filtration; following Stuhler, Grayson and Chen). Every Euclidean lattice X has exactly one chain 0=X_0<...<X_s=X of primitive sublattices whose successive quotients X_i/X_(i-1) are semistable, with nd(X_1/X_0)<...<nd(X_s/X_(s-1)). Every isometry of X onto itself maps each X_i to itself. If X is a module lattice over R of rank k, the X_i are saturated submodules, and s <= k. This chain is the canonical filtration of Definition 9.3."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "lemma",
+    "name": "a04-score",
+    "refs": ["a02-additivity", "a02-index", "a02-finiteness", "a01-degree-and-slope"],
+    "body": "For a lattice M and real t set H_t(S)=deg S-t rk S. For a saturated inclusion D in S, the score difference H_t(S)-H_t(D) is H_t(S/D) by degree and rank additivity. At every rank the saturated terms with score at least zero form a finite set: reduce the score condition to a degree bound and compare with a lower strict bound. The zero lattice is a saturated candidate of score zero. By Index, replacing an unsaturated term by its saturation strictly improves score at the same rank. Accordingly H_t attains its maximum and all maximizers are saturated."
+  },
+  {
+    "kind": "lemma",
+    "name": "a04-quotient-landing",
+    "refs": ["a03-slope-vanishing-proof", "a01-lattices", "bg-linear", "bg-log-order"],
+    "body": "Let f:X to N be O-linear, i:X_0 to X the inclusion with induced metric and q:N to N/B the projection for a saturated B. Both i and q are contracting at each place. The composite q f i is zero or its mean log norm is at most that of f, by submultiplicativity. If mu_min(X_0)>=t, mu_max(N/B)<t-c and c bounds the mean log norm of f, apply slope vanishing to the nonzero case to eliminate it. The composite is zero exactly when f(X_0) is contained in B. This includes B=0 and does not take a finite log of a zero map."
+  },
+  {
+    "kind": "lemma",
+    "name": "a04-threshold-exists-unique",
+    "refs": ["a04-score", "a04-quotient-landing", "a02-attainment-and-semistability"],
+    "body": "Every score maximizer Y has mu_min(Y)>=t, because for each proper saturated W in Y, H_t(Y)-H_t(W) is nonnegative, giving mu(Y/W)>=t. The zero case uses the stated positive infinity convention. Choose a maximizer F of greatest rank. Every nonzero saturated submodule of M/F lifts to Y of larger rank, so H_t(Y)<H_t(F), and hence mu(Y/F)<t. Attainment of the target maximum makes mu_max(M/F)<t, also true if M/F=0. Thus F meets both thresholds. Any sublattice Y with mu_min(Y)>=t lies in every saturated B with mu_max(M/B)<t by quotient landing for the identity and c=0. Two terms both meeting the bounds therefore contain each other, proving uniqueness. Denote the unique term by M^(>=t)."
+  },
+  {
+    "kind": "lemma",
+    "name": "a04-threshold-containment",
+    "refs": ["a04-threshold-exists-unique", "a04-score", "a04-quotient-landing"],
+    "body": "Taking F for B or Y in the same landing statement shows that F contains every admissible Y and is contained in every admissible saturated B. All maximizers satisfy mu_min(Y)>=t by the score-difference argument, so they lie in F. Since F was chosen among maximizers, it is the largest of them. Ties need not be unique."
+  },
+  {
+    "kind": "lemma",
+    "name": "a05-shift",
+    "refs": ["a04-threshold-exists-unique", "a04-quotient-landing"],
+    "body": "For f:M to M' and c>=mean_v ln||f||_v, take X_0=M^(>=t) and B=M'^(>=t-c) in quotient landing. The two threshold inequalities give f(X_0) contained in B. For t>=t' the identity with c=t-t' gives monotonicity. An isometry and its inverse with c=0 show equality of its image of the term with the term itself."
+  },
+  {
+    "kind": "lemma",
+    "name": "a05-descent",
+    "refs": ["a01-lattices", "bg-linear"],
+    "body": "If h:M to T kills a saturated A, it factors uniquely through the surjective quotient q:M to M/A: any two lifts differ by an element of A. The factor and h have identical images, so surjectivity of h transfers to the factor. At each place the factor acts as h on the isometric orthogonal lift, and therefore has operator norm at most that of h. No integral section or metric splitting is required."
+  },
+  {
+    "kind": "lemma",
+    "name": "a05-chain-bounds",
+    "refs": ["a04-threshold-exists-unique", "a04-quotient-landing", "a05-descent", "a03-slope-vanishing-proof"],
+    "body": "Let 0=Y_0<...<Y_p=M be a saturated chain with quotient pieces P_i. Induct on the number of pieces: for one piece the bounds are equalities, and for more apply the two-step proof to A=Y_(p-1) and use induction on the prefix, whose piece metrics agree. In the two-step case take t strictly above the maximal slopes of A and M/A. Quotient landing forces M^(>=t) into A; its inclusion into A then vanishes by slope vanishing with shift zero. Thus M^(>=t)=0 and mu_max(M)<t by the definition of the threshold. This for all such t gives mu_max(M) <= max(mu_max(A),mu_max(M/A)). For the lower bound take t=min(mu_min(A),mu_min(M/A)). The projection A to T=M/M^(>=t) vanishes by slope vanishing. The ambient quotient M to T descends to an onto contraction M/A to T by the descent lemma. Its domain minimum is at least t and target maximum strictly below t, so it too vanishes. Surjectivity forces T=0, whence M^(>=t)=M and mu_min(M)>=t. Induction gives both bounds for all P_i."
+  }
+]
