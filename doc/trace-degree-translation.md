@@ -116,7 +116,7 @@ $$
 Multiplication by the negative constant $-2N$ reverses the
 inequality, while exponentiation preserves its new direction.
 Replace $>$ and $<$ by $\ge$ and $\le$ to handle equality.
-For the slope score, let $r=\mathrm{rk}\,U>0$. Multiplying
+For the slope score, let $r=\mathrm{rk} U>0$. Multiplying
 by $r$ first turns $\deg W>\mu(U)+x$ into
 $r\deg W-\deg U>rx$; the same argument compares
 $D(W)^r/D(U)$ with $q^{-Nr}$. This is an exact decision on
