@@ -124,9 +124,12 @@ class ScoreModel:
 
 
 def orthogonal_model(exponents):
-    """Squared axis lengths 2**(-2*d); degree in log base 2."""
-    return ScoreModel(tuple(sum(d for i,d in enumerate(exponents) if a & (1<<i))
-                            for a in range(1<<len(exponents))))
+    """Build from an iterable of base-2 degrees; squared lengths are 2**(-2*d)."""
+    exponents = tuple(exponents)
+    return ScoreModel(tuple(
+        sum(d for i, d in enumerate(exponents) if a & (1 << i))
+        for a in range(1 << len(exponents))
+    ))
 
 
 def exhaustive():
