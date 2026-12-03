@@ -757,4 +757,12 @@ theorem hook_content_width_cross (a m x y : Int)
   simp only [Int.add_mul, Int.mul_add, Int.mul_comm] at *
   omega
 
+/-! LXXIII: a one-sided retraction need not respect exchange, but
+adding its exchange gives symmetry and doubles the first-axis value. -/
+theorem filtered_forms_exchange (a b c : Int) :
+    (a + b) + (a + c) = (a + c) + (a + b) := by omega
+
+theorem filtered_forms_diagonal (a : Int) :
+    (a + 0) + (a + 0) = 2 * a := by omega
+
 end SlopeProof

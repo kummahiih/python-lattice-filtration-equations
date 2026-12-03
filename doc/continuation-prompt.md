@@ -112,8 +112,10 @@ now covers 20.9–20.13. The [assembly](weak-weyl-assembly-translation.md)
 finishes 20.14–20.16. The [rectangular square and chart](tensor-square-chart-translation.md)
 translate 21.1–21.4 with only the needed partition indexing from 16.3.
 The [chart coefficient spaces and norms](tensor-square-norms-translation.md)
-cover 21.5–21.7. Continue with 21.8–21.9, importing only the structural
-conditions of 19.4. Keep the frozen A and B experiments
+cover 21.5–21.7. The [joint orbit and filtered forms block](filtered-forms-translation.md)
+covers 21.8–21.9 and the needed structural conditions of 19.4.
+Continue with tensor-power composition and the minimum isotypic
+component (25.5–25.6). Keep the frozen A and B experiments
 unchanged and choose C dependency inclusions by the mathematical
 needs of the selected statements, not measured lengths.
 

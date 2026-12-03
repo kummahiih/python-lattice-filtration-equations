@@ -71,3 +71,7 @@ chart tensor norm bounds (21.5–21.7).
 [LXXII](tensor-square-norms-translation.md) connects 21.5–21.7.
 Next cover the joint orbit bound and filtered spaces of forms,
 21.8–21.9, with only the structural conditions of 19.4.
+
+[LXXIII](filtered-forms-translation.md) covers 21.8–21.9 and
+completes the selected §21 route. Proceed to 25.5–25.6, then
+weighted flags and the maximal-slope statement and dependencies.

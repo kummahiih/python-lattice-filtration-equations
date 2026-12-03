@@ -334,3 +334,6 @@ of the chart points, not the invariant-theory classification.
 
 LXXII checks one cross-multiplied hook-content inequality for integers,
 not the chart isometry, singular values or general dimension formula.
+
+LXXIII checks exchange and doubling of an integer retraction slice,
+not the convex compact-group quadrature or a module splitting.
