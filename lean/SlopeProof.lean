@@ -485,4 +485,21 @@ theorem sum_trace_weight_cap (weights : List (Int × Int))
     simp only [List.map_cons, List.sum_cons]
     rcases hw with h | h <;> rw [h] <;> omega
 
+/-- If each signed contribution lies in a supplied symmetric
+interval, their sum lies in the sum of those intervals.
+No claim about which determinants supply the per-term bounds. -/
+theorem sum_symmetric_intervals (entries : List (Int × Int))
+    (bounds : ∀ p ∈ entries, -p.2 ≤ p.1 ∧ p.1 ≤ p.2) :
+    -(entries.map Prod.snd).sum ≤ (entries.map Prod.fst).sum ∧
+      (entries.map Prod.fst).sum ≤ (entries.map Prod.snd).sum := by
+  induction entries with
+  | nil => simp
+  | cons p ps ih =>
+    have hp := bounds p (by simp)
+    have ht := ih (fun q hq => bounds q (by simp [hq]))
+    rcases hp with ⟨hpl, hpu⟩
+    rcases ht with ⟨htl, htu⟩
+    simp only [List.map_cons, List.sum_cons]
+    constructor <;> omega
+
 end SlopeProof
