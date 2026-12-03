@@ -221,4 +221,28 @@ theorem threshold_score_difference (degreeU degreeF degreeQ rankU rankF rankQ t 
   rw [degrees, ranks, Int.mul_add]
   omega
 
+/-- Uniqueness of a descent along a surjective quotient map. -/
+theorem descent_unique {M Q T : Type} (q : M → Q) (f g : Q → T)
+    (onto : ∀ y, ∃ x, q x = y) (same : ∀ x, f (q x) = g (q x)) :
+    f = g := by
+  funext y
+  obtain ⟨x, hx⟩ := onto y
+  rw [← hx]
+  exact same x
+
+/-- Two-step lower chain bound, after the induced map is supplied.
+The existing slope contradiction proves that the induced map is
+zero; surjectivity makes the target a singleton. The existence,
+metric bound and slope premises of this map are not inferred here. -/
+theorem chain_vanishing_trivializes_target {Q T : Type} (g : Q → T) (zero : T)
+    (onto : ∀ y, ∃ x, g x = y)
+    (nonzero : (∃ x, g x ≠ zero) →
+      ∃ (t a b c d : Int), t ≤ a ∧ a ≤ b+c ∧ b ≤ d ∧ d+c < t) :
+    ∀ y, y = zero := by
+  intro y
+  obtain ⟨x, hx⟩ := onto y
+  by_contra hy
+  obtain ⟨t, a, b, c, d, h1, h2, h3, h4⟩ := nonzero ⟨x, fun hz => hy (hx.symm.trans hz)⟩
+  exact vanishing_contradiction t a b c d h1 h2 h3 h4
+
 end SlopeProof

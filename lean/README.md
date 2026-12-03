@@ -203,3 +203,5 @@ XXXVII proves only integer error-transfer and doubled midpoint ledgers. The exis
 XXXVIII adds a weak-cutoff tightness ledger under supplied integer inequalities, complementing the existing strict vanishing contradiction. Neither proves the metric comparison for a map, existence of slopes, or a full Hermitian lattice vanishing theorem locally.
 
 XXXIX checks the maximal-rank score tie rule and the signed quotient score identity after rank and degree additivity have been supplied. It does not formalize score attainment, projection norms, or existence and uniqueness of a saturated threshold cut.
+
+XL proves uniqueness of descent across an assumed surjection and combines the earlier slope contradiction with surjectivity to conclude a target is trivial. The existence of the lattice factor, norm and slope inputs, and the general chain inequalities are not formalized locally.

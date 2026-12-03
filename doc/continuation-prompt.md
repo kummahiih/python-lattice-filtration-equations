@@ -242,14 +242,14 @@ alternatives, runnable slices and conditional local Lean results.
   order consequence. Keep 10.7(c,d) as the natural next block
   unless they can be given faithful treatment separately.
 
-## XXXIX checkpoint and next increment (XL)
+## XXXIX checkpoint (historical for the next step)
 
 - [XXXVIII](slope-vanishing-translation.md) merged in [PR #60](https://github.com/kummahiih/python-lattice-filtration-equations/pull/60) at 8f3ae539fdc9c00eb5bc6f204d583f84bf58668c; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47024555361) passed.
 - [XXXIX](slope-threshold-projection-translation.md) translates Theorem
   10.7(a,b), separating score existence and the maximal-rank tie
   rule from genuine projection vanishing. A lower-rank tie gives
   a nonzero projection with the same graph as the zero control.
-- Next: Theorem 10.7(c,d). Trace the restricted map to a shifted
+- The next task was Theorem 10.7(c,d). Trace the restricted map to a shifted
   target quotient and justify its norm bound. Then translate both
   two-step chain inequalities via the paper's vanishing maps,
   including the descent to the quotient and its surjectivity.
@@ -257,6 +257,22 @@ alternatives, runnable slices and conditional local Lean results.
   reconstruction XXX's alternative separate. Use exact examples
   with a strict boundary and typed zero composition. Afterward
   revisit Corollary 10.8 and Definition 10.9 faithfully.
+
+## XL checkpoint and next increment (XLI)
+
+- [XXXIX](slope-threshold-projection-translation.md) merged in [PR #61](https://github.com/kummahiih/python-lattice-filtration-equations/pull/61) at a9fa620fc2c87bdc992155d7485be7ed19565481; [post-merge CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47039419510) passed.
+- [XL](slope-shift-chain-translation.md) translates Theorem 10.7(c,d).
+  It compares graph edge inference with direct typed descent and
+  gives a cross-proof synthesis of projection arguments. The formula
+  repairs in XXXVI–XXXVII are guarded by source-level tests, not
+  a complete rendering validator.
+- Next: Corollary 10.8 and Definition 10.9. Compare the threshold
+  chain, semistable quotient characterization and unique polygon
+  vertices with the actual PDF and upstream Lean. Reuse earlier
+  quotient and duality lemmas; do not redo them as label identities.
+  Separate faithful and alternative derivations, and show why the
+  interval endpoint convention matters in an exact example. Audit
+  Theorem 10.1 afterward.
 
 ## Method for each proof
 
