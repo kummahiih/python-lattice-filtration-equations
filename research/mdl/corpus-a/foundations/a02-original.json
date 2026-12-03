@@ -125,7 +125,9 @@
       "a02-adapted-pseudobasis",
       "a01-equation-10-2",
       "bg-linear",
-      "bg-ideals"
+      "bg-ideals",
+      "a02-finiteness-proof",
+      "a02-additivity-proof"
     ],
     "body": "(Duality) We have M^dual = direct_sum_i a_i^(-1) e_i^dual, where the Gram matrices of the dual basis are the inverses of (the conjugates of) those of (e_i); this gives mu(M^dual) = -mu(M). The functionals that vanish on W form the submodule W^perp = direct_sum_(i>g) a_i^(-1) e_i^dual; the metrics of W^perp and M^dual/W^perp are those of (M/W)^dual and W^dual, and W is the set of elements at which W^perp vanishes. As M^(dual dual) = M, every saturated submodule of M^dual is of the form W^perp; so mu_max(M^dual) is the maximum of the numbers -mu(M/W) over W != M."
   },

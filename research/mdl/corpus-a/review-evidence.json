@@ -1,0 +1,770 @@
+[
+  {
+    "target": "a01-places",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.54, 10.3 opening",
+    "lane_evidence": [
+      [
+        "original",
+        "a01-places: The mean divides by N and conjugate places have weight two. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a01-places: The mean divides by N and conjugate places have weight two. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a01-places: The mean divides by N and conjugate places have weight two. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a01-places: The mean divides by N and conjugate places have weight two. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a01-lattices",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.54, 10.3(a-d)",
+    "lane_evidence": [
+      [
+        "original",
+        "a01-lattices: Positive metric, first-variable linearity, induced wedge norm, saturated quotient metric and extended log of zero all agree. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a01-lattices: Positive metric, first-variable linearity, induced wedge norm, saturated quotient metric and extended log of zero all agree. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a01-lattices: Positive metric, first-variable linearity, induced wedge norm, saturated quotient metric and extended log of zero all agree. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a01-lattices: Positive metric, first-variable linearity, induced wedge norm, saturated quotient metric and extended log of zero all agree. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a01-euclidean-bridge",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.54-55, Euclidean specialization following 10.3 and (10.2)",
+    "lane_evidence": [
+      [
+        "original",
+        "a01-euclidean-bridge: Primitive means saturated over Z; orthogonal quotient and metric dual agree. The source places the negative log determinant in its (10.2) record. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a01-euclidean-bridge: Primitive means saturated over Z; orthogonal quotient and metric dual agree. The source places the negative log determinant in its (10.2) record. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a01-euclidean-bridge: Primitive means saturated over Z; orthogonal quotient and metric dual agree. The source places the negative log determinant in its (10.2) record. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a01-euclidean-bridge: Primitive means saturated over Z; orthogonal quotient and metric dual agree. The source places the negative log determinant in its (10.2) record. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a01-equation-10-1",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.54, (10.1)",
+    "lane_evidence": [
+      [
+        "original",
+        "a01-equation-10-1: Principal ideal containment goes in the same direction as greater norm; the archimedean norm product yields the stated mean. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a01-equation-10-1: Principal ideal containment goes in the same direction as greater norm; the archimedean norm product yields the stated mean. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a01-equation-10-1: Principal ideal containment goes in the same direction as greater norm; the archimedean norm product yields the stated mean. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a01-equation-10-1: Principal ideal containment goes in the same direction as greater norm; the archimedean norm product yields the stated mean. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a01-degree-and-slope",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.55, Definition 10.4",
+    "lane_evidence": [
+      [
+        "original",
+        "a01-degree-and-slope: Positive-rank degree and slope, normalized rank-one formula, and zero extrema agree. Sup/inf notation in cleaned lanes is discharged by A02 attainment. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a01-degree-and-slope: Positive-rank degree and slope, normalized rank-one formula, and zero extrema agree. Sup/inf notation in cleaned lanes is discharged by A02 attainment. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a01-degree-and-slope: Positive-rank degree and slope, normalized rank-one formula, and zero extrema agree. Sup/inf notation in cleaned lanes is discharged by A02 attainment. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a01-degree-and-slope: Positive-rank degree and slope, normalized rank-one formula, and zero extrema agree. Sup/inf notation in cleaned lanes is discharged by A02 attainment. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a01-invariance",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.55, paragraph after Definition 10.4",
+    "lane_evidence": [
+      [
+        "original",
+        "a01-invariance: Product formula cancels generator choice, finite extension multiplies both normalization sums and N, and the standard free metric has degree zero. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a01-invariance: Product formula cancels generator choice, finite extension multiplies both normalization sums and N, and the standard free metric has degree zero. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a01-invariance: Product formula cancels generator choice, finite extension multiplies both normalization sums and N, and the standard free metric has degree zero. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a01-invariance: Product formula cancels generator choice, finite extension multiplies both normalization sums and N, and the standard free metric has degree zero. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a01-equation-10-2",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.55, pseudo-basis identity (10.2)",
+    "lane_evidence": [
+      [
+        "original",
+        "a01-equation-10-2: Product coefficient ideal and half-weighted log Gram both retained; category incidence reads known weighted place multiplicities. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a01-equation-10-2: Product coefficient ideal and half-weighted log Gram both retained; category incidence reads known weighted place multiplicities. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a01-equation-10-2: Product coefficient ideal and half-weighted log Gram both retained; category incidence reads known weighted place multiplicities. Frozen support selects known place slots; the field weights and determinant arithmetic remain proved separately."
+      ],
+      [
+        "hybrid",
+        "a01-equation-10-2: Product coefficient ideal and half-weighted log Gram both retained; category incidence reads known weighted place multiplicities. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a02-additivity",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.55-56, 10.5 Additivity",
+    "lane_evidence": [
+      [
+        "original",
+        "a02-additivity / a02-additivity-proof: Algebraic splitting supplies an adapted pseudo-basis; orthogonal Gram factorization and product ideals give the same degree identity. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a02-additivity: Algebraic splitting supplies an adapted pseudo-basis; orthogonal Gram factorization and product ideals give the same degree identity. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a02-additivity: Algebraic splitting supplies an adapted pseudo-basis; orthogonal Gram factorization and product ideals give the same degree identity. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a02-additivity: Algebraic splitting supplies an adapted pseudo-basis; orthogonal Gram factorization and product ideals give the same degree identity. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a02-index",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.55-56, 10.5 Index",
+    "lane_evidence": [
+      [
+        "original",
+        "a02-index / a02-index-proof: Same top-line generator for full-rank inclusion, ideal norm ratio equals index with negative logarithmic degree change. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a02-index: Same top-line generator for full-rank inclusion, ideal norm ratio equals index with negative logarithmic degree change. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a02-index: Same top-line generator for full-rank inclusion, ideal norm ratio equals index with negative logarithmic degree change. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a02-index: Same top-line generator for full-rank inclusion, ideal norm ratio equals index with negative logarithmic degree change. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a02-images",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.55-56, 10.5 Images",
+    "lane_evidence": [
+      [
+        "original",
+        "a02-images / a02-images-proof: Nonzero map uses a saturated kernel and the actual image; its orthogonal lift bounds the induced norm, and equal rank permits division. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a02-images: Nonzero map uses a saturated kernel and the actual image; its orthogonal lift bounds the induced norm, and equal rank permits division. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a02-images: Nonzero map uses a saturated kernel and the actual image; its orthogonal lift bounds the induced norm, and equal rank permits division. Typed series supplies the composition and pointwise equality supplies agreement with f; contraction is not taken from shape."
+      ],
+      [
+        "hybrid",
+        "a02-images: Nonzero map uses a saturated kernel and the actual image; its orthogonal lift bounds the induced norm, and equal rank permits division. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a02-duality",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.55-56, 10.5 Duality",
+    "lane_evidence": [
+      [
+        "original",
+        "a02-duality / a02-duality-proof: Dual ideals and inverse-conjugate Gram yield degree negation. Annihilator and quotient metrics identify the exchanged extrema, not merely ranks. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a02-duality: Dual ideals and inverse-conjugate Gram yield degree negation. Annihilator and quotient metrics identify the exchanged extrema, not merely ranks. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a02-duality: Dual ideals and inverse-conjugate Gram yield degree negation. Annihilator and quotient metrics identify the exchanged extrema, not merely ranks. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a02-duality: Dual ideals and inverse-conjugate Gram yield degree negation. Annihilator and quotient metrics identify the exchanged extrema, not merely ranks. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a02-tensor-exterior",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.55-56, 10.5 Tensor products",
+    "lane_evidence": [
+      [
+        "original",
+        "a02-tensor-exterior / a02-tensor-exterior-proof: Kronecker determinant and subset count precede division by ranks. Metric spectral indices and ideal pseudo-basis indices are not identified. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a02-tensor-exterior: Kronecker determinant and subset count precede division by ranks. Metric spectral indices and ideal pseudo-basis indices are not identified. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a02-tensor-exterior: Kronecker determinant and subset count precede division by ranks. Metric spectral indices and ideal pseudo-basis indices are not identified. The two labeled copies use the same subset count, without treating a pseudo-basis as an eigenbasis."
+      ],
+      [
+        "hybrid",
+        "a02-tensor-exterior: Kronecker determinant and subset count precede division by ranks. Metric spectral indices and ideal pseudo-basis indices are not identified. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a02-scaling",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.55-56, 10.5 Scaling",
+    "lane_evidence": [
+      [
+        "original",
+        "a02-scaling / a02-scaling-proof: Positive scaling multiplies Gram determinant by the r-th power and the slope shift by minus one half the mean log scale. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a02-scaling: Positive scaling multiplies Gram determinant by the r-th power and the slope shift by minus one half the mean log scale. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a02-scaling: Positive scaling multiplies Gram determinant by the r-th power and the slope shift by minus one half the mean log scale. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a02-scaling: Positive scaling multiplies Gram determinant by the r-th power and the slope shift by minus one half the mean log scale. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a02-finiteness",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.55-56, 10.5 Finiteness, Grayson Lemma 1.15",
+    "lane_evidence": [
+      [
+        "original",
+        "a02-finiteness / a02-finiteness-proof: The identical fixed-rank arithmetic volume bridge converts strict degree bounds. Underlying lattice and rank constants are explicit. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a02-finiteness: The identical fixed-rank arithmetic volume bridge converts strict degree bounds. Underlying lattice and rank constants are explicit. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a02-finiteness: The identical fixed-rank arithmetic volume bridge converts strict degree bounds. Underlying lattice and rank constants are explicit. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a02-finiteness: The identical fixed-rank arithmetic volume bridge converts strict degree bounds. Underlying lattice and rank constants are explicit. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a02-attainment-and-semistability",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.55-56, 10.4 attainment pointer and final paragraph of 10.5",
+    "lane_evidence": [
+      [
+        "original",
+        "a02-attainment-and-semistability: Fixed-rank maxima, quotient minima and slope sandwich follow from Finiteness and Additivity, including equivalent minimum-slope semistability. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a02-attainment-and-semistability: Fixed-rank maxima, quotient minima and slope sandwich follow from Finiteness and Additivity, including equivalent minimum-slope semistability. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a02-attainment-and-semistability: Fixed-rank maxima, quotient minima and slope sandwich follow from Finiteness and Additivity, including equivalent minimum-slope semistability. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a02-attainment-and-semistability: Fixed-rank maxima, quotient minima and slope sandwich follow from Finiteness and Additivity, including equivalent minimum-slope semistability. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a03-slope-vanishing",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.56, Lemma 10.6",
+    "lane_evidence": [
+      [
+        "original",
+        "a03-slope-vanishing / a03-slope-vanishing-proof: Actual image then saturation and strict target cutoff are unchanged. The stronger paid nonnegative index budget in the cleaned lanes implies the same vanishing. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a03-slope-vanishing / a03-slope-vanishing-proof: Actual image then saturation and strict target cutoff are unchanged. The stronger paid nonnegative index budget in the cleaned lanes implies the same vanishing. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a03-slope-vanishing / a03-slope-vanishing-proof: Actual image then saturation and strict target cutoff are unchanged. The stronger paid nonnegative index budget in the cleaned lanes implies the same vanishing. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a03-slope-vanishing / a03-slope-vanishing-proof: Actual image then saturation and strict target cutoff are unchanged. The stronger paid nonnegative index budget in the cleaned lanes implies the same vanishing. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a04-threshold-exists-unique",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.56-57, Theorem 10.7(a), shared proof of (a,b)",
+    "lane_evidence": [
+      [
+        "original",
+        "a04-threshold-exists-unique / a04-threshold-exists-unique-proof: Finiteness on saturated candidates and Index justify attaining a maximum; maximal rank enforces strict quotient inequality. Mutual containment proves uniqueness. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a04-threshold-exists-unique: Finiteness on saturated candidates and Index justify attaining a maximum; maximal rank enforces strict quotient inequality. Mutual containment proves uniqueness. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a04-threshold-exists-unique: Finiteness on saturated candidates and Index justify attaining a maximum; maximal rank enforces strict quotient inequality. Mutual containment proves uniqueness. The shared typed landing record routes the actual map; the nonzero-map inequality proves vanishing, not mere support."
+      ],
+      [
+        "hybrid",
+        "a04-threshold-exists-unique: Finiteness on saturated candidates and Index justify attaining a maximum; maximal rank enforces strict quotient inequality. Mutual containment proves uniqueness. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a04-threshold-containment",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.56-57, Theorem 10.7(b)",
+    "lane_evidence": [
+      [
+        "original",
+        "a04-threshold-containment / a04-threshold-containment-proof: Every high sublattice and every saturated low comparison are quantified. Greatest maximizer includes ties; no claim that the metric families exhaust their order cones. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a04-threshold-containment: Every high sublattice and every saturated low comparison are quantified. Greatest maximizer includes ties; no claim that the metric families exhaust their order cones. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a04-threshold-containment: Every high sublattice and every saturated low comparison are quantified. Greatest maximizer includes ties; no claim that the metric families exhaust their order cones. The largest saturated cut is a mathematical premise for the two containment directions, not an identification of the order cones with the metric families."
+      ],
+      [
+        "hybrid",
+        "a04-threshold-containment: Every high sublattice and every saturated low comparison are quantified. Greatest maximizer includes ties; no claim that the metric families exhaust their order cones. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a05-shift",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.57, Theorem 10.7(c)",
+    "lane_evidence": [
+      [
+        "original",
+        "a05-shift / a05-shift-proof: Restriction and projection contract without changing the shift sign. Identity gives order and isometry plus inverse gives invariance. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a05-shift: Restriction and projection contract without changing the shift sign. Identity gives order and isometry plus inverse gives invariance. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a05-shift: Restriction and projection contract without changing the shift sign. Identity gives order and isometry plus inverse gives invariance. Reuses the charged landing rule with the shift and both inverse maps."
+      ],
+      [
+        "hybrid",
+        "a05-shift: Restriction and projection contract without changing the shift sign. Identity gives order and isometry plus inverse gives invariance. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a05-chain-bounds",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.57, Theorem 10.7(d)",
+    "lane_evidence": [
+      [
+        "original",
+        "a05-chain-bounds / a05-chain-bounds-proof: Both inequalities are retained. The lower proof uses a surjective metric quotient factor; the upper proof tests all strictly larger cutoffs. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a05-chain-bounds: Both inequalities are retained. The lower proof uses a surjective metric quotient factor; the upper proof tests all strictly larger cutoffs. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a05-chain-bounds: Both inequalities are retained. The lower proof uses a surjective metric quotient factor; the upper proof tests all strictly larger cutoffs. Typed quotient descent preserves pointwise equality and actual surjectivity; no section is asserted on the general module."
+      ],
+      [
+        "hybrid",
+        "a05-chain-bounds: Both inequalities are retained. The lower proof uses a surjective metric quotient factor; the upper proof tests all strictly larger cutoffs. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a06-canonical-slopes",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.57-58, 10.8(a,b) and (10.3)",
+    "lane_evidence": [
+      [
+        "original",
+        "a06-canonical-slopes / a06-canonical-slopes-proof: Cuts cover an ordered set of nonempty intervals open below, closed above. The quotient metric makes both extreme inequalities meet. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a06-canonical-slopes: Cuts cover an ordered set of nonempty intervals open below, closed above. The quotient metric makes both extreme inequalities meet. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a06-canonical-slopes: Cuts cover an ordered set of nonempty intervals open below, closed above. The quotient metric makes both extreme inequalities meet. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a06-canonical-slopes: Cuts cover an ordered set of nonempty intervals open below, closed above. The quotient metric makes both extreme inequalities meet. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a06-characterization-unique",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.57-58, 10.8 Characterization, uniqueness",
+    "lane_evidence": [
+      [
+        "original",
+        "a06-characterization-unique / a06-characterization-unique-proof: Semistable quotient slopes supply both prefix and remaining-quotient bounds; each term is its unique cut. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a06-characterization-unique: Semistable quotient slopes supply both prefix and remaining-quotient bounds; each term is its unique cut. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a06-characterization-unique: Semistable quotient slopes supply both prefix and remaining-quotient bounds; each term is its unique cut. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a06-characterization-unique: Semistable quotient slopes supply both prefix and remaining-quotient bounds; each term is its unique cut. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a06-characterization-vertices",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.57-58, 10.8 Characterization, vertices",
+    "lane_evidence": [
+      [
+        "original",
+        "a06-characterization-vertices / a06-characterization-vertices-proof: At each rank the maximum suffices; on a supporting face its greatest maximizer gives the exposed right endpoint. Containment plus saturation identifies the representative. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a06-characterization-vertices: At each rank the maximum suffices; on a supporting face its greatest maximizer gives the exposed right endpoint. Containment plus saturation identifies the representative. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a06-characterization-vertices: At each rank the maximum suffices; on a supporting face its greatest maximizer gives the exposed right endpoint. Containment plus saturation identifies the representative. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a06-characterization-vertices: At each rank the maximum suffices; on a supporting face its greatest maximizer gives the exposed right endpoint. Containment plus saturation identifies the representative. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a06-transport",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.57-58, 10.8(c)",
+    "lane_evidence": [
+      [
+        "original",
+        "a06-transport / a06-transport-proof: Reverse annihilators with negated slopes and isometric dual quotients; orthogonal quotient transitivity identifies the interval chain. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a06-transport: Reverse annihilators with negated slopes and isometric dual quotients; orthogonal quotient transitivity identifies the interval chain. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a06-transport: Reverse annihilators with negated slopes and isometric dual quotients; orthogonal quotient transitivity identifies the interval chain. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a06-transport: Reverse annihilators with negated slopes and isometric dual quotients; orthogonal quotient transitivity identifies the interval chain. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a07-polygon-and-slopes",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.58-59, Definition 10.9 and following consequence",
+    "lane_evidence": [
+      [
+        "original",
+        "a07-polygon-and-slopes: Least majorant, integer successive differences with rank multiplicities, and both endpoint identities retain the negative-log Euclidean convention. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a07-polygon-and-slopes: Least majorant, integer successive differences with rank multiplicities, and both endpoint identities retain the negative-log Euclidean convention. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a07-polygon-and-slopes: Least majorant, integer successive differences with rank multiplicities, and both endpoint identities retain the negative-log Euclidean convention. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a07-polygon-and-slopes: Least majorant, integer successive differences with rank multiplicities, and both endpoint identities retain the negative-log Euclidean convention. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a08-euclidean-module",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "pp.53 and 59, Theorem 10.1",
+    "lane_evidence": [
+      [
+        "original",
+        "a08-euclidean-module / a08-euclidean-module-proof: Zero rank, isometric invariance, field rank divisibility and successive largest-minimizer recursion all present; shared field lemma applies to the isometry of Definition 9.3. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a08-euclidean-module: Zero rank, isometric invariance, field rank divisibility and successive largest-minimizer recursion all present; shared field lemma applies to the isometry of Definition 9.3. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a08-euclidean-module: Zero rank, isometric invariance, field rank divisibility and successive largest-minimizer recursion all present; shared field lemma applies to the isometry of Definition 9.3. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a08-euclidean-module: Zero rank, isometric invariance, field rank divisibility and successive largest-minimizer recursion all present; shared field lemma applies to the isometry of Definition 9.3. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a09-intro-det",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.53, opening determinant inequality; shared auxiliary proof",
+    "lane_evidence": [
+      [
+        "original",
+        "a09-intro-det / a09-intro-det-proof: Actual sum, not its saturation; paired finite indices cancel through genuine saturated quotients. The source assertion is supplemented by the same charged bridge in all lanes. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a09-intro-det / a09-intro-det-proof: Actual sum, not its saturation; paired finite indices cancel through genuine saturated quotients. The source assertion is supplemented by the same charged bridge in all lanes. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a09-intro-det / a09-intro-det-proof: Actual sum, not its saturation; paired finite indices cancel through genuine saturated quotients. The source assertion is supplemented by the same charged bridge in all lanes. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a09-intro-det / a09-intro-det-proof: Actual sum, not its saturation; paired finite indices cancel through genuine saturated quotients. The source assertion is supplemented by the same charged bridge in all lanes. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a09-parallelogram",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.59, Lemma 10.10(a)",
+    "lane_evidence": [
+      [
+        "original",
+        "a09-parallelogram / a09-parallelogram-proof: Equal-rank contracting injection uses the saturated sum. Images, Index and Additivity yield the comparison in the stated sign direction. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a09-parallelogram: Equal-rank contracting injection uses the saturated sum. Images, Index and Additivity yield the comparison in the stated sign direction. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a09-parallelogram: Equal-rank contracting injection uses the saturated sum. Images, Index and Additivity yield the comparison in the stated sign direction. Typed local vector-space composition leaves the contraction proof and index comparison explicit."
+      ],
+      [
+        "hybrid",
+        "a09-parallelogram: Equal-rank contracting injection uses the saturated sum. Images, Index and Additivity yield the comparison in the stated sign direction. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a09-rank-one",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.59, Lemma 10.10(b)",
+    "lane_evidence": [
+      [
+        "original",
+        "a09-rank-one / a09-rank-one-proof: The saturated line ideal contains O and has absolute norm at most one, so its contribution may only increase degree. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a09-rank-one: The saturated line ideal contains O and has absolute norm at most one, so its contribution may only increase degree. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a09-rank-one: The saturated line ideal contains O and has absolute norm at most one, so its contribution may only increase degree. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a09-rank-one: The saturated line ideal contains O and has absolute norm at most one, so its contribution may only increase degree. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a10-proper-term",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.60, Lemma 10.11",
+    "lane_evidence": [
+      [
+        "original",
+        "a10-proper-term / a10-proper-term-proof: Use a true majorant and a proper interior rank. Strictness gives a corner; symmetric concavity and the parallelogram exclude a distinct representative. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a10-proper-term: Use a true majorant and a proper interior rank. Strictness gives a corner; symmetric concavity and the parallelogram exclude a distinct representative. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a10-proper-term: Use a true majorant and a proper interior rank. Strictness gives a corner; symmetric concavity and the parallelogram exclude a distinct representative. Neighbor selector only routes supplied values; the shared concavity and parallelogram proof establishes the inequality."
+      ],
+      [
+        "hybrid",
+        "a10-proper-term: Use a true majorant and a proper interior rank. Strictness gives a corner; symmetric concavity and the parallelogram exclude a distinct representative. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a11-candidate-polygon",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.60, Definition 10.12",
+    "lane_evidence": [
+      [
+        "original",
+        "a11-candidate-polygon: Finite candidate family contains both endpoints, with family distinct from member. The smaller polygon is a least concave majorant, not automatically a true upper bound. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a11-candidate-polygon: Finite candidate family contains both endpoints, with family distinct from member. The smaller polygon is a least concave majorant, not automatically a true upper bound. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a11-candidate-polygon: Finite candidate family contains both endpoints, with family distinct from member. The smaller polygon is a least concave majorant, not automatically a true upper bound. Same obligation and mathematical premises as the conventional packet."
+      ],
+      [
+        "hybrid",
+        "a11-candidate-polygon: Finite candidate family contains both endpoints, with family distinct from member. The smaller polygon is a least concave majorant, not automatically a true upper bound. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "a11-recover-terms",
+    "reviewer": "dot, pre-score mathematical self-review",
+    "source_span": "p.60, Lemma 10.13",
+    "lane_evidence": [
+      [
+        "original",
+        "a11-recover-terms / a11-recover-terms-proof: Weak vertical error plus strict gap forces an attained corner. The final proper-term test uses the true polygon, and equal rank is used only for two canonical terms. Pinned source order retained apart from the separately charged common inputs."
+      ],
+      [
+        "conventional",
+        "a11-recover-terms: Weak vertical error plus strict gap forces an attained corner. The final proper-term test uses the true polygon, and equal rank is used only for two canonical terms. Typed assumptions and required numerical or geometric deduction retained."
+      ],
+      [
+        "category",
+        "a11-recover-terms: Weak vertical error plus strict gap forces an attained corner. The final proper-term test uses the true polygon, and equal rank is used only for two canonical terms. Reuses the explicit neighbor selector; finite touching and strict slope drop are genuine mathematical premises or deductions."
+      ],
+      [
+        "hybrid",
+        "a11-recover-terms: Weak vertical error plus strict gap forces an attained corner. The final proper-term test uses the true polygon, and equal rank is used only for two canonical terms. Identical conventional proof record and hypotheses by the pre-score selection."
+      ]
+    ],
+    "decision": "pass"
+  }
+]
