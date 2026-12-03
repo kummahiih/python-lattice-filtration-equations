@@ -1,0 +1,54 @@
+[
+  {
+    "kind": "statement",
+    "name": "c03-semistandard-basis",
+    "refs": [
+      "bg-c-ambient-weyl",
+      "c02-tableau-multiplicities"
+    ],
+    "body": "Definition 20.9. Let nu be a shape. For a tableau T of shape nu with entries in [delta] let e_T be the tensor product, over the columns from right to left, of the exterior products of e_a for the entries a of the column, from top to bottom. For a semistandard tableau Q of shape nu let b_Q=sum_T e_T, over the distinct tableaux T that arise from Q by permutations of the entries within the rows. For x in V_nu(E) and a semistandard tableau Q let x_Q be the coordinate of x at e_Q. Lemma 20.10. (a) For a semistandard tableau Q of shape nu the vector b_Q lies in V_nu, has weight sigma(Q), and is the sum of e_Q and of an integral linear combination of tensors e_A with A≻Q. (b) The b_Q form a basis of V_nu, the semistandard basis, and L_nu(U)=direct_sum_Q a^sigma(Q)b_Q for U=direct_sum_a a_a e_a, where a^sigma=product_a a_a^sigma_a. A vector x in V_nu(E) is determined by its coordinates x_Q at the e_Q with Q semistandard; it lies in L_nu(U) if and only if x_Q is in a^sigma(Q) for all Q."
+  },
+  {
+    "kind": "proof",
+    "name": "c03-semistandard-basis-proof",
+    "refs": [
+      "c03-semistandard-basis"
+    ],
+    "body": "(a) Let gamma=(z_ak) be a matrix of indeterminates. By expansion, gamma p_nu is the sum over tableaux T of (product z_ak)e_T, where the product is over the boxes, a the entry and k the row. The monomials of two tableaux are equal if and only if for all a,k the entry a occurs the same number of times in row k of the one and of the other. Hence b_Q is a coefficient of the polynomial gamma p_nu, and it lies in V_nu, as the values at rational matrices do; it has weight sigma(Q). In Q the entries of a row increase weakly from left to right, and the boxes of the row that belong to columns Q_1,...,Q_i are its rightmost boxes. Thus among all arrangements of the row, the arrangement in Q has the largest entries in these boxes; that is, the sum of epsilon_a over their entries a is least with respect to the dominance order. Summation over the rows shows A≽Q for every tableau T in the sum b_Q with e_T=±e_A≠0. If A=Q, equality holds in every row and for every i, and T=Q. (b) By (a) the coordinate of b_Q at e_Q′, for semistandard tableaux of the same weight, is 1 for Q′=Q and 0 unless Q′⊒Q. Hence the b_Q form a basis of V_nu by Characters. For x=sum_Q z_Q b_Q the coordinate x_Q is the sum of z_Q and integral multiples of z_Q′ with Q′⊏Q of the same weight. Hence the x_Q determine x, and as a^sigma(Q) depends on the weight only, all x_Q lie in these ideals if and only if all z_Q do. The first condition is necessary for x in L_nu(U), as T_nu(U)=direct_sum_A a^sigma(A)e_A; the second is sufficient, as the b_Q are weight vectors with integral coordinates."
+  },
+  {
+    "kind": "statement",
+    "name": "c03-pieri-norm",
+    "refs": [
+      "bg-c-weak-weyl",
+      "c02-tableau-multiplicities"
+    ],
+    "body": "Definition 20.11. Let mu be a shape, and S⊆[delta] a set of c elements such that mu′=mu+epsilon_S is a shape. For 1≤i≤mu_1+1 let h_i be the number of a with mu_a≥i, let s_i be the number of elements a in S with mu_a=i−1, and let h_0=delta. As mu′ is a shape, these a are the first s_i of the indices h_i+1,...,h_(i−1); in particular mu′ has column lengths h_i+s_i. Let pi_(mu,S):T_mu⊗exterior^c→T_mu′ be the comultiplication exterior^c→tensor_i exterior^s_i, followed by exterior products w_i⊗xi_i↦w_i wedge xi_i with the factors exterior^h_i of T_mu, where exterior^h_i=Q for i=mu_1+1; the sign is chosen such that pi_(mu,S) (p_mu⊗e_S)=p_mu′. Let W_(mu,S) be the restriction of pr_mu′ pi_(mu,S) to V_mu⊗exterior^c, the Pieri map normalized by W_(mu,S)(p_mu⊗e_S)=p_mu′. Lemma 20.12. (a) pi_(mu,S)(p_mu⊗e_S)=p_mu′ for a suitable sign. (b) W_(mu,S) W_(mu,S)* is the scalar Pi_S(mu)= product_(a<b,a not in S,b in S) d_ab(mu)/(d_ab(mu)−1). For pairs a<b in the product mu_a>mu_b as mu′ is a shape, so d_ab(mu)≥b−a+1."
+  },
+  {
+    "kind": "proof",
+    "name": "c03-pieri-norm-proof",
+    "refs": [
+      "c03-pieri-norm",
+      "c02-weyl-weight-bound-proof",
+      "bg-c-representation-facts"
+    ],
+    "body": "(a) The vector pi_(mu,S)(p_mu⊗e_S) is the sum of the tensors ±tensor_i(e_[h_i] wedge e_S_i) over decompositions S=disjoint_union_i S_i with #S_i=s_i. A term that is not zero is up to sign a tensor e_A of weight mu′. By (20.1) it is ±p_mu′, which holds only for S_i={h_i+1,...,h_i+s_i}. (b) We work over R. By Pieri's formula there is an isometric equivariant map Phi:V_mu′→V_mu⊗exterior^c, and W_(mu,S)=x Phi* for a number x. Let w_hat=Phi(p_mu′); up to sign it is the only highest weight vector of norm one and weight mu′ in V_mu⊗exterior^c. By (a), 1=<W_(mu,S)(p_mu⊗e_S),p_mu′>=x<p_mu⊗e_S,w_hat>. As W W*=x² the assertion is that kappa(mu,S)=<p_mu⊗e_S,w_hat>² is 1/Pi_S(mu). The proof is by induction on i0=max S simultaneously for all delta and mu; for S empty both kappa and Pi are one. Step 1: reduction to delta=max S. Let GL_i0 act on the span R^i0 of e_1,...,e_i0 and trivially on the other e_a; let V^- be the span of the orbit of p_mu under GL_i0 and mu^-=(mu_1,...,mu_i0). Exterior multiplication of factors with h_i>i0 by e_(i0+1) wedge ... wedge e_h_i is isometric, commutes with GL_i0 and maps p_mu^- to p_mu; hence it maps V_mu^-(R^i0) onto V^-. By Pieri's formula there is a highest weight vector w_hat^- for GL_i0 of norm one and weight mu′ in V^-⊗exterior^c R^i0. It is also highest for GL_delta. Indeed for a<b with b>i0, epsilon_ab annihilates exterior^c R^i0. For a weight sigma of V^- and g≥i0 the first g coordinates have the same sum as in mu; with g=max(a,i0)<b this shows sigma+epsilon_a−epsilon_b is not at most mu, so epsilon_ab annihilates V^- by (20.1). Therefore w_hat^-=±w_hat and kappa(mu,S) equals the truncated overlap. The same holds for Pi_S(mu), whose factors have a<b≤i0. Hence assume delta=i0 is in S. Step 2: passage to the complement. Let N_mu=dim V_mu, and write Phi(y)=sum_A Phi_A(y)⊗e_A. Let Psi:V_mu′⊗exterior^(delta−c)→ V_mu⊗exterior^delta=V_(mu+omega_delta) be the composition of Phi⊗1 and the exterior product on the last factors, so Psi(y⊗e_B)=±Phi_(B^c)(y) ⊗e_[delta]. The map Psi Psi* is scalar by Isotypic components, of trace sum_A Tr Phi_A Phi_A*=Tr Phi* Phi=N_mu′; hence the scalar is N_mu′/N_mu. Thus Psi*(p_mu⊗e_[delta]) is a highest vector of weight mu+omega_delta=mu′+epsilon_(S^c), has squared norm N_mu′/N_mu and inner product with p_mu′⊗e_(S^c) equal to ±<p_mu⊗e_S,w_hat>. Hence kappa(mu,S)=kappa(mu′,S^c) N_mu′/N_mu. Step 3: induction. Write d_ab=d_ab(mu). Since delta is not in S^c, induction applies to the complement. For a in S,b outside S we have d_ab(mu′)=d_ab+1. The complement overlap is the product over a<b,a in S,b outside S of d_ab/(d_ab+1). The dimension ratio is the product of (d_ab+1)/d_ab on those pairs and of (d_ab−1)/d_ab on a<b,a outside S,b in S. The product is 1/Pi_S(mu)."
+  },
+  {
+    "kind": "statement",
+    "name": "c03-pieri-product",
+    "refs": [
+      "c03-pieri-norm"
+    ],
+    "body": "Lemma 20.13. Let P be a nu-dominant tableau of a shape nu′ with column lengths c_1≤...≤c_l and Pi(P)=product_i Pi_(P_i)(nu^(i−1)). Then Pi(P)≤d(nu) and ln Pi(P)≤(1+ln delta) sum_i min(c_i,delta−c_i)."
+  },
+  {
+    "kind": "proof",
+    "name": "c03-pieri-product-proof",
+    "refs": [
+      "c03-pieri-product"
+    ],
+    "body": "For a shape mu and S⊆[delta] let Psi_S(mu)=product_(a outside S)d_a(mu), where d_a(mu)=product_(b>a)d_ab(mu)≥1. If mu+epsilon_S is a shape, then Pi_S(mu)=Psi_S(mu)/Psi_S(mu+epsilon_S), because for a outside S the d_ab decreases by one if b is in S and otherwise is unchanged. If S′≤S in the sense of Definition 20.7, then Psi_S′(mu)≤Psi_S(mu). Indeed #(S′∩[g])≥#(S∩[g]) for all g, so the complement of S′ has at most as many elements as that of S and its j-th element is at least the j-th element of the complement of S. Moreover d_1(mu)≥...≥d_delta(mu)=1, as d_ab(mu)≥d_(a+1)b(mu) for b>a+1, and d_a(a+1)(mu)≥1. As P_(i+1)≤P_i and Psi≥1, the product of successive Psi ratios equals Psi_P1(nu)/Psi_Pl(nu^(l)) times the product of Psi_P_(i+1)(nu^(i))/Psi_P_i(nu^(i)) for i<l; this is at most Psi_P1(nu) and hence d(nu). The natural logarithm of a factor of Pi_S(mu) is at most 1/(d_ab(mu)−1)≤1/(b−a). The sum of these numbers over a for a fixed b and over b for a fixed a is at most 1+ln delta. Hence ln Pi_S(mu) ≤min(#S,delta−#S)(1+ln delta); the second bound follows as #P_i=c_i."
+  }
+]

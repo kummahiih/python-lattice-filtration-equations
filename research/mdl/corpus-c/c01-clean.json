@@ -1,0 +1,21 @@
+[
+  {
+    "kind": "statement",
+    "name": "c01-weak-duality",
+    "refs": [
+      "bg-c-flag-line",
+      "bg-c-integral-form-image"
+    ],
+    "body": "Theorem 15.12 (Weak duality). Let phi be a totally positive definite integral form on L_nu(U), nu=sum_g a_g omega_g, and Omega_v real numbers with phi_v(p,p)≤exp(Omega_v) for every place v and every real unit flag vector p at v. Then 2 sum_g a_g deg W_g≤mean_v Omega_v for every chain (W_g) of saturated submodules of U, one of rank g for every g with a_g>0. In particular 2 sum_g a_g deg W_g≤ln||phi||_T."
+  },
+  {
+    "kind": "proof",
+    "name": "c01-weak-duality-proof",
+    "refs": [
+      "c01-weak-duality",
+      "bg-c-flag-line",
+      "bg-c-integral-form-image"
+    ],
+    "body": "Normalize a generator of the saturated flag line at each place. The uniform flag hypothesis is then exactly the rank-one relative form bound there. The integral image–dual comparison bounds twice the degree of the line, which is the indicated flag-degree sum. The full operator norm supplies the uniform bounds for the special case."
+  }
+]

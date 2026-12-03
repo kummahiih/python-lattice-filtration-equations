@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "definition",
+    "name": "bg-c-rectangular-labels",
+    "refs": [
+      "bg-c-ambient-weyl"
+    ],
+    "body": "For rectangle m omega_g in dimension delta, the label alpha is a partition of width at most m and at most min(g,delta−g) rows. Its padded column lengths c_i give target columns of heights g−c_i and g+c_i in each pair. In row coordinates the target consists of 2m minus the reversed first g padded alpha rows, then the remaining block of padded alpha rows. Targets are distinct and the first g entries sum to 2gm−size(alpha). From the first wedge of each pair split off c_i factors by comultiplication and wedge to the left of the second, with sign (−1)^(c_i(g−c_i)). Tensor these and set R_alpha equal to the Weyl projection of the restriction."
+  },
+  {
+    "kind": "statement",
+    "name": "c05-affine-chart",
+    "refs": [
+      "bg-c-rectangular-labels"
+    ],
+    "body": "For lower off-diagonal chart blocks u,u′, the evaluation of sigma_alpha=R_alpha* p_target on the two chart powers is the product of the upper-right c_i square minors of u′−u. Every highest vector in the tensor square is a scalar multiple of one of these sigma_alpha."
+  },
+  {
+    "kind": "proof",
+    "name": "c05-affine-chart-proof",
+    "refs": [
+      "c05-affine-chart",
+      "bg-c-representation-facts"
+    ],
+    "body": "The chart powers span by the dense flag chart. Shifts add, and their transposes fix the top flag, so the evaluation reduces by equivariance to the difference chart and the standard first wedge. Only the term with first factor its top degree-(g−c) flag pairs with the target; its exterior sign cancels the normalizing sign, leaving the stated minor. For completeness, a highest vector's polynomial is invariant under simultaneous shifts and depends only on the difference. Lower block-unipotent operations add earlier rows to later rows or later columns to earlier columns, preserving the minors. Where all named minors are nonzero these operations give anti-diagonal pivots. Diagonal action is transitive on those pivot matrices and the weight character forces a Laurent monomial there. Write pivots as ratios of successive minors. Distinct generic determinant factors are irreducible; polynomiality forces nonnegative exponents. The degree in the top-right entry equals the largest partition part, and each chart power has degree at most m in that entry. This yields an admissible label; the spanning evaluations identify the vector."
+  },
+  {
+    "kind": "statement",
+    "name": "c05-rectangular-filtration",
+    "refs": [
+      "c05-affine-chart",
+      "c02-weak-weyl-criterion",
+      "bg-c-flag-line"
+    ],
+    "body": "The tensor-square triples for the rectangle give a weak Weyl filtration in increasing partition size then decreasing target lex order. Each form has unique component F R_alpha*/Pi_alpha. Input swap acts by (−1)^size(alpha) on that component; the empty label gives the Cartan projection. If y≠0 and y⊗y is Cartan, y lies in the tensor power of the determinant line of a rank-g subspace, and its saturated lattice line is the tensor power of the determinant of the saturated intersection."
+  },
+  {
+    "kind": "proof",
+    "name": "c05-rectangular-filtration-proof",
+    "refs": [
+      "c05-rectangular-filtration",
+      "c05-affine-chart-proof"
+    ],
+    "body": "Injected adjoint highest vectors are detected since their squared norms are nonzero. Any nonzero common kernel would contain a highest vector, and the chart classification would make it one of these; thus the kernel is zero. Cross terms vanish for the distinct targets, and strict dominance gives the claimed order by the first g prefix and then lex order. Apply the criterion, using projected elementary maps by definition. Scaled adjoints give form components. Parity is the sign of the difference minors under exchange, and multiplicity one transfers it to the whole map. The empty pair regrouping fixes the Cartan pure powers. For the last claim, expand y using independent coordinates on all but its first wedge. A transfer of one entry between first wedges kills pure Cartan powers, hence all pairs of those first wedges in y⊗y. Contractions of each by (g−1)-forms span the least supporting subspace and wedge-annihilate all the wedges. In a basis of that span any nonzero wedge must contain every basis direction, so the span has dimension exactly g. Symmetry gives y in the tensor power of this determinant line. Apply the saturated flag-line identification."
+  }
+]

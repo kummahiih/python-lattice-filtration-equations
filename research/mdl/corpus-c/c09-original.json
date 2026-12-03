@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "import",
+    "name": "bg-c-number-field-minkowski",
+    "refs": [],
+    "body": "Fact 25.16 (A variant of Minkowski's first theorem). Let E be a number field of degree N and discriminant Delta_E. Every lattice M of rank r≥1 over its ring of integers has a saturated rank-one submodule of degree at least mu_max(M)−(1/2)ln r−(1/(2N))ln|Delta_E|."
+  },
+  {
+    "kind": "import",
+    "name": "bg-c-transference-input",
+    "refs": [],
+    "body": "Banaszczyk's transference theorem gives lambda_1(X) lambda_s(X*)≤s for a Euclidean lattice of rank s. In the O_N conventions, if d_M(1) is the largest degree of a saturated rank-one submodule, Lemma 15.5(b) gives ||x||≥exp(−d_M(1)) for every nonzero x in M. Every y in Hom(M,Z) is tr composed with a unique E-linear map chi:M_E→E with chi(M)⊆O^sharp. By Lemma 15.2(b), 2chi is in M^dual. As y(x)=mean_v chi_v(x_v) and ||x||²=mean_v ||x_v||_v², the norm of y is (mean_v ||chi_v||_v²)^(1/2)."
+  },
+  {
+    "kind": "statement",
+    "name": "c09-transference",
+    "refs": [
+      "bg-c-transference-input"
+    ],
+    "body": "Proposition 25.4. Let (M,h) be a lattice of rank r≥1 over O_N, and let d_M(1) be the largest degree of a saturated rank-one submodule of M. Then M has a totally positive definite integral form phi with ln||phi||_h≤2d_M(1)+ln(4r³N³)."
+  },
+  {
+    "kind": "proof",
+    "name": "c09-transference-proof",
+    "refs": [
+      "c09-transference"
+    ],
+    "body": "Let O=O_N, E=E_N and s=rN, the rank over Z. Step 1: short dual vectors. By Lemma 15.5(b) all nonzero x in M have ||x||≥exp(−d_M(1)). By Banaszczyk's theorem Hom(M,Z) contains linearly independent y_1,...,y_s of norm at most s exp(d_M(1)) with respect to the dual Euclidean norm. Step 2: functionals over O. For y_i=tr composed with chi_i we have chi_i(M)⊆O^sharp and 2chi_i in M^dual. The norm of y_i is the root mean square of the local dual norms, so ||chi_i,v||_v²≤Ns² exp(2d_M(1)) for all v. Step 3: the form. The chi_i span Hom_E(M_E,E); after renumbering let chi_1,...,chi_r be a basis. At every place the chi_i,v form a basis of the dual of M_v. Hence phi=sum_(i≤r)(2chi_i)² is integral and positive definite, with phi_v≤4 sum_(i≤r)||chi_i,v||_v² h_v≤4rNs² exp(2d_M(1))h_v =4r³N³ exp(2d_M(1))h_v."
+  },
+  {
+    "kind": "lemma",
+    "name": "bg-c-dominance-linear-evaluation",
+    "refs": [
+      "c02-weyl-weight-bound"
+    ],
+    "body": "Definition 16.1(c). For a function u on {0,...,delta} with u(0)=0 and x in R^delta let u(x)=sum_(g≤delta)(x_g−x_(g+1))u(g), where x_(delta+1)=0. Lemma 16.2(a): If u is concave and x≤x′ then u(x)≤u(x′). Let d_g be the sum of the first g coordinates of x′−x, so d_g≥0 and d_delta=0. Summation by parts twice gives u(x′)−u(x)=sum_(g<delta)(2u(g)−u(g−1)−u(g+1))d_g, which proves (a)."
+  },
+  {
+    "kind": "statement",
+    "name": "c09-flag-line-degree",
+    "refs": [
+      "bg-c-flag-line",
+      "c07-tensor-power-filtration",
+      "c08-isotypic-occurrence",
+      "bg-c-dominance-linear-evaluation"
+    ],
+    "body": "Proposition 25.15. Let U be a lattice of rank delta≥1 over the ring of integers of a number field E, let nu≠0 and b=sum_a nu_a. Let Y be a saturated rank-one submodule of L_nu(U), let y≠0 in Y, and (X_k,x_k) the weighted flag optimal for y. The spaces X_k are defined over E and, with x_(l+1)=0, deg Y≤sum_(k≤l)(x_k−x_(k+1))deg(U intersect X_k)+(1/2)ln d(nu) ≤p_U(nu)+(1/2)ln d(nu). (25.1) If y is SL-semistable then l=1 and the first bound is b mu(U)+(1/2)ln d(nu)."
+  },
+  {
+    "kind": "proof",
+    "name": "c09-flag-line-degree-proof",
+    "refs": [
+      "c09-flag-line-degree",
+      "c07-minimal-isotypic-detection",
+      "c08-weight-properties-proof",
+      "a02-index",
+      "a02-images"
+    ],
+    "body": "Let Y=c y with fractional ideal c and xi=(X_k,x_k). Take j from 25.14(b), lambda=j xi+, and g_k=dim X_k. Step 1: a flag vector. By 25.14 the shape lambda satisfies the hypotheses of Lemma 25.5(b) for y^⊗j and the weak Weyl filtration of 25.6. There is alpha of shape lambda with z=pi_alpha(y^⊗j) =R_alpha(y^⊗j)≠0. In particular lambda≤j nu and xi+≤nu, and z is in V_lambda(E). By 25.9(a), w(z,xi)≥j w(y,xi)=j||xi||² =<lambda,xi+>. Equality follows by 25.9(b). The column lengths are g_k with k<l and, if x_l>0, also g_l=delta. Thus z is a multiple of p_lambda(xi)=tensor_i w_i. Step 2: field of definition. For k<l choose a column i of length g_k. Contract z with field-defined functionals f_i′ on the other factors, with f_i′(w_i′)≠0. This gives a nonzero multiple w′ of w_i in exterior^g_k U_E. Hence X_k={u in U_C: u wedge w′=0} is defined over E. Step 3: degree of the flag vector. The saturated W_k=U intersect X_k of rank g_k form a chain. Let Z=L_lambda(U) intersect Ez. By Lemma 15.11(b), Z=tensor_i exterior^c_i W_k(i), where c_i=g_k(i). With lambda_(delta+1)=0, deg Z=sum_k (lambda_g_k−lambda_(g_k+1))deg W_k =j sum_k(x_k−x_(k+1))deg W_k. Since deg W_k≤p_U(g_k) and xi+≤nu, deg Z≤j p_U(xi+)≤j p_U(nu) by Lemma 16.2. Step 4: comparison. We have c^j y^⊗j⊆T_nu(U)^⊗j, hence c^j z=pi_alpha(c^j y^⊗j)⊆Z. By Index, degree, and Corollary 25.6, deg Z≥deg(c^j z)=j deg Y−mean_v ln(||z||_v/||y||_v^j) ≥j deg Y−(1/2)(j−1)ln d(nu). Divide by j to get (25.1). Step 5: SL-semistable vectors. If l>1 choose compatible B. Nonconstant xi+ gives delta||xi||²>b² by Cauchy–Schwarz. Thus each present sigma has <sigma,delta x_B(xi)−b(1,...,1)> ≥delta||xi||²−b²>0. These rational coordinates sum to zero. A positive integer clearing denominators yields a one-parameter subgroup of SL contracting y by 25.9(d). For l=1, x_1=b/delta and the sum in (25.1) is x_1 deg U=b mu(U)."
+  },
+  {
+    "kind": "statement",
+    "name": "c09-maximal-weyl-slopes",
+    "refs": [
+      "c09-flag-line-degree",
+      "c09-transference",
+      "bg-c-number-field-minkowski",
+      "bg-c-integral-form-image"
+    ],
+    "body": "Theorem 25.1 (structural clauses). Let U have rank delta≥1 over the ring of integers of E, let nu=sum_g a_g omega_g≠0, and let (W_g) be a chain of saturated submodules, one of rank g for every a_g>0. (a) sum_g a_g deg W_g≤mu_max(L_nu(U))≤p_U(nu)+(1/2)ln d(nu). (b) For E=E_N, r=rk L_nu(U) and T its metric, with the minimum over totally positive definite integral forms phi, 2 sum_g a_g deg W_g≤2 mu_max(L_nu(U))≤min_phi ln||phi||_T ≤2p_U(nu)+ln(4N³r³d(nu)). Here p_U(nu)=sum_g a_g p_U(g) and d(nu)=rk L_nu(U) product_(i<delta)i!."
+  },
+  {
+    "kind": "proof",
+    "name": "c09-maximal-weyl-slopes-proof",
+    "refs": [
+      "c09-maximal-weyl-slopes",
+      "c09-flag-line-degree-proof",
+      "c09-transference-proof",
+      "c07-tensor-power-filtration-proof",
+      "a02-additivity",
+      "a02-index",
+      "a02-images"
+    ],
+    "body": "Proof of (a). Step 1: saturated submodules of tensor powers. The first inequality is Lemma 15.11(b). Let Y≠0 be a saturated submodule of L_nu(U), j≥1 and the triples of Corollary 25.6. The lattice Y^⊗j, of slope j mu(Y) by Tensor products of Lemma 10.5, is a saturated submodule of B=L_nu(U)^⊗j. Here B=T_nu(U)^⊗j intersect V_nu(E)^⊗j as in (20.3), because L_nu(U) is a direct summand of T_nu(U). Let Y_alpha=Y^⊗j intersect B_≤alpha. By (20.3) R_alpha maps Y_alpha to L_lambda(alpha)(U), with kernel Y_alpha′=Y^⊗j intersect B_<alpha, its preceding module. By Additivity some nonzero quotient Y_alpha/Y_alpha′ has slope at least j mu(Y). Step 2: the bound. Let lambda=lambda(alpha) for this alpha, N=[E:Q]. By Images and Index of Lemma 10.5 and 25.6 for the first inequality, and by 25.16, 25.15 and rk L_lambda≤d(lambda) for the second, j mu(Y)−(j−1)(1/2)ln d(nu)≤mu_max(L_lambda(U)) ≤p_U(lambda)+ln d(lambda)+(1/(2N))ln|Delta_E|. As lambda≤j nu, p_U(lambda)≤j p_U(nu) by Lemma 16.2 and ln d(lambda)≤delta² ln(j nu_1+delta) by (20.2). Divide by j and let j tend to infinity to obtain mu(Y)≤p_U(nu)+(1/2)ln d(nu). Proof of (b). The first two inequalities are (a) and Lemma 15.9(a). Only finitely many integral forms on L_nu(U) have bounded operator norm: their values at pairs of a Z-basis are elements of O bounded at all places. Thus the minimum is attained. By 25.4 and 25.15 there exists an integral form phi with ln||phi||_T≤2p_U(nu)+ln d(nu)+ln(4N³r³)."
+  }
+]

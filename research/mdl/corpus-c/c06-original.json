@@ -1,0 +1,79 @@
+[
+  {
+    "kind": "import",
+    "name": "bg-c-cauchy-hook",
+    "refs": [],
+    "body": "Fact 21.5 (Dual Cauchy identity; hook-content formula). For a square matrix A and m≥1, det(1+A)^m=sum_lambda dim V_lambda′(C^m) Tr V_lambda(A), where lambda′ is the conjugate partition, V_lambda(C^d) for A of order d is zero when lambda has more than d parts, and V_lambda(A) is the map induced by A. The number dim V_lambda′(C^m) is the product of (m+r−j)/hook(r,j) over the boxes (r,j) of lambda. For partitions of at most r0 parts let X_lambda=Hom(V_lambda(C^g),V_lambda(C^(delta−g))), with inner product <Z,Z′>=Tr(Z′* Z). Let N_lambda(m)=dim V_lambda′(C^m), zero exactly when lambda_1>m. The map u:C^g→C^(delta−g) induces V_lambda(u) in X_lambda."
+  },
+  {
+    "kind": "statement",
+    "name": "c06-chart-coefficient-spaces",
+    "refs": [
+      "c05-affine-chart",
+      "bg-c-cauchy-hook"
+    ],
+    "body": "Lemma 21.6. (a) There is a linear isometry Psi=(Psi_lambda) of V_m into the direct sum of X_lambda with lambda_1≤m such that <xi(u)^m,y>=sum_lambda N_lambda(m)^(1/2)<V_lambda(u),Psi_lambda y>. (b) A polynomial in the entries of u is a sum sum_lambda <V_lambda(u),Z_lambda> for at most one family Z_lambda. (c) For alpha in A_m with e=|alpha|, dim V_nu(alpha)≤2^t dim X_alpha dim V_m and dim X_alpha≤b_e."
+  },
+  {
+    "kind": "proof",
+    "name": "c06-chart-coefficient-spaces-proof",
+    "refs": [
+      "c06-chart-coefficient-spaces",
+      "bg-c-representation-facts"
+    ],
+    "body": "(a) We have <xi(u),xi(w)>=det(1+w* u) and Tr V_lambda(w* u)=<V_lambda(u),V_lambda(w)>. For partitions with more than r0 parts the trace is zero since w* u factors through C^(delta−g). Fact 21.5 gives <xi(u)^m,xi(w)^m>=sum_lambda N_lambda(m)<V_lambda(u),V_lambda(w)>. Hence a linear isometry maps xi(w)^m to (N_lambda(m)^(1/2)V_lambda(w))_lambda. (b) The X_lambda are irreducible pairwise non-isomorphic representations of U(g)×U(delta−g), and Z↦<V_lambda(·),Z> is conjugate linear, equivariant and nonzero; hence their sum is injective on the direct sum. (c) By (b), dim X_alpha is at most the number of degree-e monomials in t variables, binom(t+e−1,e)≤b_e. In (20.2) for the weight (16.1), pairs within either block contribute dim V_alpha(C^g)dim V_alpha(C^(delta−g)) =dim X_alpha. Each of the t crossing pairs contributes (2m−alpha_i−alpha_i′+i+i′−1)/(i+i′−1) ≤2(m+i+i′−1)/(i+i′−1), twice the factor of (20.2) for V_m."
+  },
+  {
+    "kind": "statement",
+    "name": "c06-tensor-norm-bounds",
+    "refs": [
+      "c06-chart-coefficient-spaces",
+      "c05-affine-chart"
+    ],
+    "body": "Let b_e=binom(t+e,t) for e≥0 and delta0=floor(delta/2) as in §14.1. Write a tensor in complex Hermitian spaces as sum_i s_i a_i⊗b_i, singular values s_i>0 and orthonormal families. The trace norm is sum_i s_i, operator norm max_i s_i, and Frobenius norm sqrt(sum_i s_i²), the tensor's vector norm. Thus ||sigma||_1²≤rk(sigma)||sigma||_F² and ||sigma||_F²≤rk(sigma)||sigma||_infty². (21.1) Proposition 21.7. For alpha in A_m with e=|alpha| the tensor sigma_alpha has rank at most b_e, with 0^0=1, ||sigma_alpha||_F²≤b_e min(1,(delta0 e/m)^e) and ||sigma_alpha||_1≤b_e min(1,(delta0 e/m)^(e/2))."
+  },
+  {
+    "kind": "proof",
+    "name": "c06-tensor-norm-bounds-proof",
+    "refs": [
+      "c06-tensor-norm-bounds",
+      "c06-chart-coefficient-spaces-proof"
+    ],
+    "body": "By (21.1) the second bound follows from the first and the rank bound. Step 1: the rank. Let Y^(i) be all y in V_m for which the chart pairing is homogeneous of degree i in the entries of u. Its dimension is at most binom(t+i−1,i). These are the common eigenspaces for matrices diag(1_g,z 1_(delta−g)) with |z|=1 mapping xi(u) to xi(zu), so V_m is their sum. Since D_alpha(u′−u) is homogeneous of total degree e, sigma_alpha is in Y⊗Y for Y the sum of Y^(i) with i≤e, by 21.4(a). Then dim Y≤sum_(i≤e) binom(t+i−1,i)=b_e. Step 2: ||sigma_alpha||_F²≤b_e. Expand the determinant of a sum to express D_c(u′−u) as the sum of ±D(u)D′(u′) over minors D of the selected submatrix, with complementary minors D′. Distinct minors of u are up to sign distinct coordinates of xi(u). Thus D_c(u′−u)=<xi(u)⊗xi(u′),tau_c> with tau_c=sum ±e_S⊗e_S′ on two orthonormal families, and ||tau_c||_infty=1. By 21.4(a) the tensor product of tau_c_i and sigma_alpha have the same pairings with all chart powers spanning V_m⊗V_m. Thus sigma_alpha is the orthogonal projection of that tensor product. Operator norm multiplies under tensor products and projection on V_m⊗V_m does not increase it, since it is a tensor of two orthogonal projections. Hence ||sigma_alpha||_infty≤1 and the Frobenius bound follows from Step 1 and (21.1). Step 3: dependence on m. Let e≥1, a=alpha_1≤m and q=(a+r0−1)/(m+r0−1); as r0≤delta0 and a≤e, q≤r0 a/m≤delta0 e/m. The analogous sigma′ at width a has the same chart polynomial D_alpha(u′−u). By 21.6(a),(b) in both factors it is a sum of <V_lambda(u)⊗V_mu(u′),Z_lambda,mu> for a unique family, zero unless |lambda|+|mu|=e and widths at most a. Then ||sigma_alpha||_F²=sum ||Z_lambda,mu||_F²/(N_lambda(m)N_mu(m)) and ||sigma′||_F² is the same sum with m replaced by a. For lambda of at most r0 parts and width at most a, the ratio N_lambda(m)/N_lambda(a) is the product of (m+r−j)/(a+r−j) over boxes, at least q^(-|lambda|), as (m+x)/(a+x) does not increase with x and 1−a≤r−j≤r0−1. Hence ||sigma_alpha||_F²≤q^e ||sigma′||_F²≤(delta0 e/m)^e b_e by Step 2."
+  },
+  {
+    "kind": "statement",
+    "name": "c06-finite-orbit",
+    "refs": [
+      "bg-c-representation-facts"
+    ],
+    "body": "Lemma 21.8. Let G be compact, X,X′ irreducible unitary representations, A:X⊗X→X′ equivariant, p a unit vector of X′ and sigma=A* p. There is a set N⊆G of at most (dim X′)^2+2(dim X)^2+1 elements such that for all functionals u on X′ and all y,y′ in X, |u(A(y⊗y′))|≤(dim X′/dim X)||sigma||_1 max_(gamma in N)|u(gamma p)| ||y||||y′||."
+  },
+  {
+    "kind": "proof",
+    "name": "c06-finite-orbit-proof",
+    "refs": [
+      "c06-finite-orbit"
+    ],
+    "body": "Let sigma=sum_i s_i a_i⊗b_i be a singular value decomposition. By Schur's lemma the Haar probability means of the Hermitian operators <·,gamma p>gamma p, sum_i s_i <·,gamma a_i>gamma a_i, and sum_i s_i <·,gamma b_i>gamma b_i are scalars; traces give 1/dim X′ for the first and ||sigma||_1/dim X for the other two. The triples form a real vector space of dimension (dim X′)^2+2(dim X)^2. By Carathéodory the triple of means is a convex combination with coefficients x_gamma of triples for gamma in a set N of the stated size. Apply the first mean to A(y⊗y′) to get u(A(y⊗y′))=dim X′ sum_gamma x_gamma u(gamma p)<A(y⊗y′),gamma p>. Since A* is equivariant, the pairing is sum_i s_i <y,gamma a_i><y′,gamma b_i>. The other means give for instance sum_(gamma,i) x_gamma s_i |<y,gamma a_i>|²=||y||²||sigma||_1/dim X, and the same for y′ and b_i. Cauchy–Schwarz bounds the sum of x_gamma times the absolute pairing by ||y||||y′||||sigma||_1/dim X. This proves the assertion."
+  },
+  {
+    "kind": "statement",
+    "name": "c06-filtered-forms",
+    "refs": [
+      "c06-finite-orbit",
+      "c02-weak-weyl-criterion"
+    ],
+    "body": "Lemma 21.9. Let nu≠0 and let triples (lambda(alpha),R_alpha,pi_alpha) satisfy Proposition 20.6 for V_nu⊗V_nu. With sigma_alpha=R_alpha* p_lambda(alpha), Pi_alpha=||sigma_alpha||_F². Let epsilon_alpha≥ ||sigma_alpha||_1 dim V_lambda(alpha)/dim V_nu, iota_alpha(u)=u R_alpha, and let varpi_alpha be an O-linear projection of B=L_nu⊗L_nu onto B_≤alpha of (20.3). (a) All bilinear forms with the ordered lattices L_lambda(alpha), iota_alpha, theta_alpha(u)=2u R_alpha varpi_alpha and epsilon_alpha constitute a filtered space of forms. (b) If exchange acts on each R_alpha by a sign, take the plus indices, and for symmetric forms define theta_alpha(u)(x,y)=(u R_alpha varpi_alpha)(x⊗y+y⊗x). These are a filtered space of forms on L_nu. The finite norming sets of 19.4 can have at most 4 max(dim V_nu,dim V_lambda(alpha))² elements. The needed conditions of Definition 19.4 are the direct decomposition into iota_alpha of the field duals, integrality of theta_alpha on the algebraic dual and theta_alpha−2iota_alpha strictly later, and the local norm estimate by epsilon_alpha times a maximum on a finite set of norming vectors at each place."
+  },
+  {
+    "kind": "proof",
+    "name": "c06-filtered-forms-proof",
+    "refs": [
+      "c06-filtered-forms",
+      "c06-finite-orbit-proof",
+      "bg-c-place-transport"
+    ],
+    "body": "Let X=V_nu⊗V_nu with the spaces I_alpha and X_≤alpha the sum of I_alpha′ for alpha′≤alpha. As L_nu is a direct summand of T_nu(U), B agrees with (20.3). Projections exist since B_≤alpha is saturated in B and they are identity on X_≤alpha(E). (i) By 20.6 the map R_alpha sends I_alpha bijectively to V_lambda(alpha) and vanishes on the other I_alpha′. Hence iota_alpha is injective and every bilinear form is uniquely a sum of u_alpha R_alpha. The sum vanishes on X_≤alpha exactly when u_alpha′=0 for all alpha′≤alpha. In (b), exchange multiplies u R_alpha by the sign, so symmetric forms are sums over plus indices. (ii) By (20.3), chi R_alpha varpi_alpha is O-valued on B for chi in the algebraic dual of L_lambda(alpha), so is theta_alpha(chi). In (a) theta_alpha(u)−2iota_alpha(u) vanishes on X_≤alpha. The same holds in (b), as exchange preserves each I_alpha′ and iota_alpha(u) is symmetric. Thus theta_alpha(u) has component 2u at alpha and theta_alpha is injective. (iii) At a place apply Lemma 21.8 to U(delta), the two Weyl modules, R_alpha and its target highest flag. The selected gamma p are unit flags by Remark 20.3, and their number is at most 4 max(dim V_nu,dim V_lambda(alpha))²."
+  }
+]
