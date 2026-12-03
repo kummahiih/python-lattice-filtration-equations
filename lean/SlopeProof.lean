@@ -744,6 +744,6 @@ theorem weak_weyl_later_correction (raw residual scale later : Int)
 /-! LXXI: an exact size-two chart determinant is even under negation. -/
 theorem tensor_square_chart_even (a b c d : Int) :
     (-a) * (-d) - (-b) * (-c) = a * d - b * c := by
-  simp
+  simp only [Int.neg_mul, Int.mul_neg, Int.neg_neg]
 
 end SlopeProof
