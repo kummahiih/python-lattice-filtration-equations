@@ -66,6 +66,7 @@ def accepted():
     if git("rev-parse","HEAD^1").strip()!=frozen["review_commit"]:
         raise ValueError("use exact accepted E main merge")
     watched=(PATH,f"{PACKAGE}/factored_lattice.py",f"{PACKAGE}/optimized_lattice.py",
+             f"{PACKAGE}/factored_metric.py",
              f"{PACKAGE}/mdl_codec.py",f"{PACKAGE}/mdl_records.py",f"{PACKAGE}/mdl_measure.py",
              "research/mdl/corpus-c/verify_encoding.py")
     subprocess.run(("git","-C",str(ROOT),"diff","--quiet",frozen["review_commit"],"HEAD",

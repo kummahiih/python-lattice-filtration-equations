@@ -1,27 +1,9 @@
 """Small exact factored determinant and quotient controls for Corpus E."""
 from fractions import Fraction
-from functools import lru_cache
-
 from .factored_lattice import (
     LocalOracle, WeightedGraph, conventional_entry, quotient_restriction,
 )
-
-
-def determinant(a):
-    """Exact elimination for a symmetric positive definite principal block."""
-    a = [list(map(Fraction, row)) for row in a]
-    if any(len(row) != len(a) for row in a):
-        raise ValueError("matrix must be square")
-    result = Fraction(1)
-    for k in range(len(a)):
-        pivot = a[k][k]
-        if pivot <= 0:
-            raise ValueError("expected positive successive pivots")
-        result *= pivot
-        for i in range(k + 1, len(a)):
-            for j in range(k + 1, len(a)):
-                a[i][j] -= a[i][k] * a[k][j] / pivot
-    return result
+from .factored_metric import ProjectedMetric, orthogonal_block_invariants, spd_determinant
 
 
 def two_row_data(f):
@@ -44,12 +26,15 @@ def determinant_conventional(f):
 def determinant_graph(f):
     """Read only graph blocks with distinct certificates and multiply."""
     entry = WeightedGraph.from_family(f).entry
-    def det_on(rows):
-        return determinant(tuple(tuple(entry(i,j) for j in rows) for i in rows))
+    def block(rows):
+        return tuple(tuple(entry(i,j) for j in rows) for i in rows)
     if f.kind == "B":
-        touched = det_on((0, 1, 2, 3))
-        return touched * (det_on((4, 5)) ** (f.n-2) if f.n>2 else 1)
-    return det_on((0, 1)) ** f.n
+        pieces = [(block((0,1,2,3)),1)]
+        if f.n>2:
+            pieces.append((block((4,5)),f.n-2))
+    else:
+        pieces = [(block((0,1)),f.n)]
+    return orthogonal_block_invariants(pieces).gram_determinant
 
 
 def quotient_in_stages(entry, eliminated, rows):
@@ -57,17 +42,12 @@ def quotient_in_stages(entry, eliminated, rows):
     eliminated, rows = tuple(eliminated), tuple(rows)
     if len(set(eliminated+rows)) != len(eliminated)+len(rows):
         raise ValueError("must name distinct eliminated and surviving rows")
-    get = lru_cache(maxsize=None)(entry)
+    metric = ProjectedMetric(entry)
     pivots = []
-    for e in eliminated:
-        pivot = Fraction(get(e,e))
-        if pivot <= 0:
-            raise ValueError("eliminated coordinates must have positive norm")
+    for row in eliminated:
+        metric,pivot = metric.project_away(row)
         pivots.append(pivot)
-        def after(i,j, previous=get, eliminated_row=e, d=pivot):
-            return previous(i,j)-Fraction(previous(i,eliminated_row))*previous(eliminated_row,j)/d
-        get = lru_cache(maxsize=None)(after)
-    return (tuple(tuple(Fraction(get(i,j)) for j in rows) for i in rows), tuple(pivots))
+    return metric.restrict(rows),tuple(pivots)
 
 
 def joint_two(entry, e, f, rows):
@@ -96,6 +76,6 @@ def elimination_summary(f, graph=False):
         raise ArithmeticError("local certificates disagree")
     return dict(rank=2*f.n, determinant=delta, covolume_squared=delta,
                 dual_determinant=1/delta, quotient_rank=2*f.n-1,
-                local_one=local1, local_one_det=determinant(local1), full_one_det=delta/p,
-                local_two=local2, local_two_det=determinant(local2), full_two_det=delta/(p*p1),
+                local_one=local1, local_one_det=spd_determinant(local1), full_one_det=delta/p,
+                local_two=local2, local_two_det=spd_determinant(local2), full_two_det=delta/(p*p1),
                 pivots=(p,p1))
