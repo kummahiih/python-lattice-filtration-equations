@@ -17,7 +17,10 @@ difference and different-plane rotation order have negative controls.
 The coordinate-span interpretation accepts a certified independent
 finite basis and supplies exact Gram and finite projection samples.
 It is not the LXXXII pair-feature metric or a general discreteness test.
-No dependencies or archived experiments change.
+The [illustrated examples](geometric-examples.md) show finite lattice point
+samples; the reproducible SVG uses only the existing dependencies.
+No dependencies or archived experiments change. The implementation at
+`5445b4e845bd1ac1ca418f9d7cbf0251dd1055f7` passed [CI 47409522491](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47409522491).
 
 ## LXXXII research increment
 

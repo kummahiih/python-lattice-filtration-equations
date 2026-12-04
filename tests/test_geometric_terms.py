@@ -109,6 +109,19 @@ class GeometryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             geometric_lattice(a*t(a,symbols("x", real=True)))
 
+    def test_illustration(self):
+        from pathlib import Path
+        from xml.etree import ElementTree
+        from lattice_filtration_equations.geometric_examples import render_svg
+        actual = render_svg()
+        root = Path(__file__).resolve().parents[1]
+        stored = (root / "doc/images/geometric-lattices.svg").read_text(encoding="utf-8")
+        self.assertEqual(actual, stored)
+        tree = ElementTree.fromstring(actual)
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        # Four samples (49,49,25,27) plus one origin marker per panel.
+        self.assertEqual(len(tree.findall(".//s:circle", ns)), 154)
+
 
 if __name__ == "__main__":
     unittest.main()

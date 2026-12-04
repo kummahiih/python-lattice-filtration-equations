@@ -84,6 +84,9 @@ category graph and its literal identity/zero status.
 
 ## Geometric interpretation and plotting
 
+See the [illustrated examples](geometric-examples.md) for square, triangular,
+rectangular and cubic lattices and a reproducible SVG.
+
 This is a separate Euclidean coordinate interpretation from the
 regularized pair-feature metric of LXXXII. The endpoints generate their
 integral span; the directed edges describe relationships, not additional
