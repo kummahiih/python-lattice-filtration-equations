@@ -45,8 +45,13 @@ $$
 E(x)=r\sum_i x_i^2+\sum_{i\lt j}w_{ij}(x_i+x_j)^2.
 $$
 
-For integral $x$, take the signed levels $z_i^{(k)}=\mathrm{sgn}(x_i)
-\mathbf{1}_{\lvert x_i\rvert\ge k}$ for positive integers $k$.
+For integral $x$, take the signed levels
+
+$
+z_i^{(k)}=\mathrm{sgn}(x_i)\mathbf{1}_{\lvert x_i\rvert\ge k}.
+$
+
+Here $k$ ranges over the positive integers.
 Their sum is $x$. For one coordinate the sum of the level squares is
 $\lvert x_i\rvert\le x_i^2$. For a pair put
 $m=\min(\lvert x_i\rvert,\lvert x_j\rvert)$ and let
@@ -125,7 +130,7 @@ If $S$ denotes the nonzero groups, this same identity can be written
 
 $$
 E(\epsilon)=F_L(S)+
-4\sum_{\substack{i\lt j,\ i,j\in S\cr \epsilon_i=\epsilon_j}}
+4\sum_{i\lt j,\epsilon_i=\epsilon_j\ne0}
 n_i n_jw_{ij},
 $$
 
@@ -182,7 +187,8 @@ $$
 Now no anchor is present; only nonempty proper group subsets occur.
 Complementary supports have equal capacity. Their signed indicators
 sum to the kernel relation and hence represent negatives of the same
-quotient class. Singleton generators have costs $d_i$ and $d_i-r/n$
+quotient class. Use whichever side requires fewer group constants;
+this reduces witness size without changing its norm. Singleton generators have costs $d_i$ and $d_i-r/n$
 in the original and quotient metrics. Complementary singleton
 generators give the same quotient energy. A connected component
 with an edge has at least two groups and two generators. Isolated
@@ -370,7 +376,11 @@ has determinant 1, all classes zero, and no nonzero shortest
 vector (the API raises rather than reporting norm zero).
 The original and quotient shortest norms are the minimum of the
 positive-dimensional component minima. No combination across
-orthogonal components can improve that value.
+orthogonal components can improve that value. In the original lattice
+a single isolated generator already attains the universal lower bound
+$r$: every nonzero integral vector has ordinary coordinate square
+sum at least one. The solver returns it before searching other
+components, even when their signed-search budgets would be exceeded.
 
 The previous `quotient()` method retains its connected bipartite
 contract for compatibility, including its single pivot attribute.
@@ -521,7 +531,8 @@ join the regions in the connected case. In the disconnected case
 those bridges are absent; a weakly frustrated odd triangle and a
 hundred-million-generator isolated group are included instead.
 The benchmark reports the logical rank, directed pair-feature
-count, retained group descriptors, exact capacity and norm bit
+count (the private regularizers add one logical feature per generator),
+retained group descriptors, exact capacity and norm bit
 lengths, group-cut additions and comparisons, branch visits and
 settled edge terms, and compressed witness size. It measures
 elapsed wall time and peak Python allocation under tracemalloc
