@@ -354,3 +354,8 @@ in the hexagonal control; it does not prove the slope or transference theorem.
 for disjoint features, the signed-cancellation control, and the cleared
 local quotient correction in Corpus D. It does not formalize the
 geometric quotient metric or a general lattice decomposition.
+
+[OptimizedLattice.lean](OptimizedLattice.lean) checks cleared
+correction signs, cancellation and bridge pivot positivity for
+Corpus E. No claim is made that it proves the geometric quotient
+argument or measures the size of equivalent Lean proofs.
