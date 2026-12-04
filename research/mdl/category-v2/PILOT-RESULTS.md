@@ -1,6 +1,6 @@
-# MDL comparison: revised A–C and factored D
+# MDL comparison: revised A–C, factored D, and optimized E
 
-The revised category presentation does not beat cleaned conventional on any measured corpus.
+The revised category presentation does not beat cleaned conventional within A–C. D and E are separate matched comparisons.
 
 | Corpus | Source-normalized bits | Cleaned conventional bits | Category equations | Hybrid bits | Category gap vs. conventional |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -8,10 +8,12 @@ The revised category presentation does not beat cleaned conventional on any meas
 | B | 220,432 | 196,560 | 202,792 | 196,560 | +6,232 (+3.17%) |
 | C | 554,624 | 362,592 | 370,552 | 362,592 | +7,960 (+2.20%) |
 | [D (separate)](../corpus-d/PILOT-RESULTS.md) | N/A | 27,928 | 32,040 | 33,008 | +4,112 (+14.72%) |
+| [E (optimized pair)](../corpus-e/PILOT-RESULTS.md) | N/A | 51,088 | 54,752 | N/A | +3,664 (+7.17%) |
 
 D is a separate factored-input workload, not an extension of C. The
-source-paper lane has no counterpart in D. The incremental comparison
-below applies only to A–C.
+source-paper lane has no counterpart in D. E is a new pair on an expanded, matched workload derived from D;
+it has no separate hybrid lane. The incremental comparison below
+applies only to A–C.
 
 ## Incremental comparison
 

@@ -101,7 +101,7 @@ separate workload for equally factored inputs and local quotient queries.
 
 The [optimization operation map](research/mdl/corpus-e/OPERATION-MAP.md)
 traces the D operations and related A–C proof sites before a matched
-optimized comparison. It is a design document, not another score.
+optimized comparison. See the [complete paired results](research/mdl/corpus-e/PILOT-RESULTS.md).
 
 ## Install and run
 
