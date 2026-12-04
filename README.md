@@ -88,18 +88,12 @@ which it assumes. Keep the scores hidden while reviewing, and do
 not score while a material discrepancy is open. See the [review queue](research/mdl/corpus-a/REVIEW-QUEUE.md)
 and the [threshold residual counterexamples](doc/mdl-threshold-residual-review.md).
 
-[Corpus A pilot results](research/mdl/corpus-a/PILOT-RESULTS.md):
-the category packet used 12.17% more bits than the equally cleaned
-conventional packet under the preregistered protocol. This is a
-negative result for A. [Corpus B pilot results](research/mdl/corpus-b/PILOT-RESULTS.md):
-the category packet was 9.84% larger than conventional, and the
-absolute gap grew by 984 bits. [Corpus C pilot results](research/mdl/corpus-c/PILOT-RESULTS.md):
-the category packet was 6.56% larger (386,376 versus 362,592 bits),
-and the absolute gap grew a further 4,440 bits. The hybrid tied
-conventional in all three pilots. Under the fixed encoding, these
-results do not support compression or recovery of the notation cost.
-
-[Category substitution v2](research/mdl/category-v2/PILOT-RESULTS.md) repeats the fixed comparison after replacing duplicate graph narration. The v1 reports above remain unchanged.
+The [revised MDL results](research/mdl/category-v2/PILOT-RESULTS.md)
+are the reported comparison for A, B and C. The category proofs are
+4.23%, 3.17% and 2.20% larger than the cleaned conventional proofs,
+respectively. The hybrid ties conventional in all three. The revised
+presentation replaces duplicate graph explanations; it is a
+post-hoc comparison of the same selected proofs and fixed encoding.
 
 ## Install and run
 

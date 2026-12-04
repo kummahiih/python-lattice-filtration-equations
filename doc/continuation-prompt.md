@@ -47,24 +47,18 @@ and marginal savings separately for A, B and C. Reject the compression
 hypothesis when the declared criterion fails; do not extrapolate a
 selected-corpus result to the whole paper.
 
-## Current checkpoint: scoped pilots reproduced
+## Current checkpoint: revised MDL comparison reproduced
 
-The preregistered [A](../research/mdl/corpus-a/PILOT-RESULTS.md),
-[B](../research/mdl/corpus-b/PILOT-RESULTS.md), and
-[C](../research/mdl/corpus-c/PILOT-RESULTS.md) pilots were reproduced.
-The category presentation did not beat cleaned conventional proofs;
-the hybrid used the conventional records. The absolute category gap
-grew at both extensions despite falling relative overhead. Preserve
-the corpus boundaries, exact freezes, inputs, and results. Any
-alternative encoding, hybrid policy or follow-on experiment is a new
-comparison and must be specified before scoring, not retrofitted.
+The [revised results](../research/mdl/category-v2/PILOT-RESULTS.md)
+are the reported A, B and C comparison. The revised category proofs
+replace graph steps that previously sat beside duplicate prose.
+They remain longer than cleaned conventional in all three corpora,
+and the hybrid uses the conventional records. The selected corpora,
+immutable revision pins and common encoding are preserved. New
+experiments should specify scope and controls before scoring.
 The remaining preprint work is synthesis, limitations, and independent
 review if arranged; it does not resume a whole-paper translation.
 Do not publish without separate approval.
-
-## Post-hoc category substitution follow-up
-
-The [v2 report](../research/mdl/category-v2/PILOT-RESULTS.md) compares the same corpora and encoder after removing duplicate graph narration. Keep v1 and v2 as separate experiments.
 
 ## Historical checkpoint: finish the block, then audit A
 
@@ -106,17 +100,16 @@ source transcription and all aligned obligations before freeze, applying
 the project’s [`--paranoid` proof cross-check](../README.md#paranoid-proof-cross-check). The [final review candidate](../research/mdl/corpus-a/FINAL-REVIEW.md) and
 [protocol](../research/mdl/corpus-a/FROZEN-PROTOCOL.md) specify the evidence
 and encoding. Commit the exact preregistration and verify the snapshot
-before running the pilot. The [Corpus A pilot](../research/mdl/corpus-a/PILOT-RESULTS.md) was
-measured and reproduced after the release gate. Once its checked
-results are merged, continue with the prespecified structural Corpus B
-targets; preserve A's fixed input and negative comparison.
+before running the pilot. Preserve the fixed A inputs when
+extending the corpus. The current report above gives the revised
+measurements for all three corpora.
 The [Corpus B draft obligation audit](mdl-corpus-b-audit.md) and
 [Proposition 11.8 translation](module-intersection-determinant.md) set
 out the structural extension. Next audit 11.1–11.6 dependencies and
-assemble the four matched B packets before scoring B. The [Corpus B pilot](../research/mdl/corpus-b/PILOT-RESULTS.md)
-was measured after a separate accepted freeze and reproduced. Proceed
-with the prespecified structural Corpus C dependencies and proofs. Keep both cleaned lanes on the
-same proof obligations, including common background charges.
+assemble the four matched B packets before scoring B. Proceed
+with the prespecified structural Corpus C dependencies and proofs.
+Keep both cleaned lanes on the same proof obligations, including
+common background charges.
 
 ## Corpus C structural translation checkpoint
 

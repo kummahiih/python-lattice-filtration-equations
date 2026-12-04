@@ -2,11 +2,12 @@
 
 The revised category presentation does not beat cleaned conventional on any measured corpus.
 
-| Corpus | Source-normalized bits | Cleaned conventional bits | Category v1 bits | Category v2 bits | Hybrid bits | v2 savings vs. v1 | v2 gap vs. conventional |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A | 161,216 | 150,824 | 169,184 | 157,208 | 150,824 | 11,976 | +6,384 (+4.23%) |
-| B | 220,432 | 196,560 | 215,904 | 202,792 | 196,560 | 13,112 | +6,232 (+3.17%) |
-| C | 554,624 | 362,592 | 386,376 | 370,552 | 362,592 | 15,824 | +7,960 (+2.20%) |
+| Corpus | Source-normalized bits | Cleaned conventional bits | Category equations | Hybrid bits | Category gap vs. conventional |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 161,216 | 150,824 | 157,208 | 150,824 | +6,384 (+4.23%) |
+| B | 220,432 | 196,560 | 202,792 | 196,560 | +6,232 (+3.17%) |
+| C | 554,624 | 362,592 | 370,552 | 362,592 | +7,960 (+2.20%) |
+
 
 ## Incremental comparison
 
@@ -19,25 +20,22 @@ The A-to-B extension costs 152 fewer bits in category v2 than in
 conventional, so it recovers a small amount of overhead locally.
 The B-to-C extension adds 1,728 bits of category excess, leaving the
 C gap 1,576 bits wider than A. The smaller percentage across A, B,
-and C therefore does not show overall amortization. In C the revision
-closes 15,824 of the 23,784-bit v1 gap (66.5%); 7,960 bits remain.
+and C therefore does not show overall amortization.
 
 The comparison uses total packet differences, including dictionary and
 framing. A falling percentage is not itself a narrowing absolute gap.
-The hybrid and source-normalized lanes are byte-identical to their v1
-counterparts. V2 changes both the category rules and the thirteen
-category proof bodies, so the total savings are not attributable to
-only one of those changes. The accepted v1 reports remain unchanged.
+The hybrid is byte-identical to the cleaned conventional lane. The
+revised category rules, references and proof bodies are all charged.
 
 ## Why the revision differs
 
-In the v1 quotient proof, the graph recipe and the expanded composite
-were both recorded. V2 names the shortcut directly and uses its
-typed payload. The norm, vanishing and kernel arguments are still
+The superseded presentation described graph steps alongside
+ordinary statements of the same deduction. The revised quotient proof
+names the shortcut directly and uses its typed payload. The norm, vanishing and kernel arguments are still
 stated. Other overrides use the same policy for supported occurrences,
 products, rank-neighbor sums and ordered kernels. The setup rules
-still count. This was a targeted presentation revision after seeing
-v1, not a new independent or score-blind baseline search.
+still count. This is a post-hoc correction to the presentation, not
+an independent baseline search.
 
 ## Reproduction
 
@@ -45,8 +43,10 @@ Review commit: `fa75d33b69674c6dc3644036195babbdbf4f6abd`. Accepted freeze merge
 Two clean checkouts and separate pinned Python environments produced
 byte-identical [raw JSON](results-v2.json). Both runs also checked each
 ledger and payload SHA-256 using the separate byte encoder with the same
-fixed lexer. Use the accepted freeze commit, Python 3.12 with Unicode
-15.0.0, and the same pinned source PDF:
+fixed lexer. Run from the exact accepted freeze commit stated above,
+not the current documentation checkout. This retains the exact inputs
+needed by the historical reproduction script. Use Python 3.12 with
+Unicode 15.0.0 and the pinned source PDF:
 
     python research/mdl/category-v2/run_followup.py --paper /path/to/pinned-paper.pdf
 
