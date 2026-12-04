@@ -9,10 +9,10 @@ jobs:
       matrix:
         python-version: ['3.10', '3.12']
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (previous CI revision)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install reviewed PyPI wheels
@@ -135,20 +135,26 @@ jobs:
   lean:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (previous CI revision)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Install pinned Lean toolchain
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           release=v4.3.0
           asset=elan-x86_64-unknown-linux-gnu.tar.gz
           archive="$RUNNER_TEMP/elan.tar.gz"
-          digest=$(curl --fail --silent --show-error --location \
+          # Authenticate metadata reads to avoid anonymous API rate limits.
+          # Retry transient HTTP/network failures, but fail closed on bad metadata.
+          curl_args=(--fail --silent --show-error --retry 4 --retry-all-errors --retry-max-time 60 --connect-timeout 15 --max-time 90)
+          digest=$(curl "${curl_args[@]}" \
+            --header "Authorization: Bearer $GH_TOKEN" \
             "https://api.github.com/repos/leanprover/elan/releases/tags/$release" \
             | jq -er --arg asset "$asset" '.assets[] | select(.name == $asset) | .digest')
           [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
-          curl --fail --silent --show-error --location \
+          curl "${curl_args[@]}" --location \
             "https://github.com/leanprover/elan/releases/download/$release/$asset" -o "$archive"
           printf '%s  %s\n' "${digest#sha256:}" "$archive" | sha256sum --check
           tar -xzf "$archive" -C "$RUNNER_TEMP"

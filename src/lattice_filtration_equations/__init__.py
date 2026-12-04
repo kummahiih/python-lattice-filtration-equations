@@ -31,11 +31,29 @@ from .geometric_analysis import CRYSTAL_RULES
 __all__ += ["Site", "generator_labels", "d", "f", "l", "PeriodicCrystal", "p",
             "CRYSTAL_RULES"]
 
-from .crystal_filtration import (GramFiltration, PeriodFiltration, canonical_small_filtration,
-                                 canonical_period_filtration, canonical_crystal_filtration, crystal_stage)
+# Loading the filtration implementation also imports several runnable example
+# modules. Defer these exports until requested, so python -m examples does
+# not execute a module that was already imported by package initialization.
+_CRYSTAL_FILTRATION_EXPORTS = (
+    "GramFiltration", "PeriodFiltration", "canonical_small_filtration",
+    "canonical_period_filtration", "canonical_crystal_filtration", "crystal_stage",
+)
+__all__ += list(_CRYSTAL_FILTRATION_EXPORTS)
 
-__all__ += ["GramFiltration", "PeriodFiltration", "canonical_small_filtration",
-            "canonical_period_filtration", "canonical_crystal_filtration", "crystal_stage"]
+
+def __getattr__(name):
+    if name in _CRYSTAL_FILTRATION_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".crystal_filtration", __name__)
+        for export in _CRYSTAL_FILTRATION_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__():
+    return sorted(set(globals()) | set(__all__))
 
 from .quasicrystal import CutProject, quasicrystal
 

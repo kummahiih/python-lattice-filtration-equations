@@ -378,7 +378,7 @@ theorem inferred_star_edges {α : Type} (p : Ports α)
   by_cases hp : p u <;> by_cases hu : u = .identity <;>
     by_cases hv : v = .identity <;> cases ha : a v <;>
     cases hb : b v <;> cases hc : c v <;>
-    simp [hp,hu,hv,ha,hb,hc,missingBit]
+    simp [hp,hu,hv,missingBit]
 
 /-- Adding the inferred star and repairing the boundary recovers a
 complete ordinary term, provided its remaining edges are the known rest.
@@ -539,7 +539,7 @@ theorem signed_difference_edges {α : Type} (p : Ports α)
   rw [hd]
   by_cases hp : p u <;> by_cases hu : u = .identity <;>
     by_cases hv : v = .identity <;> cases ha : a v <;> cases hb : b v <;>
-    simp [hp,hu,hv,ha,hb]
+    simp [hp,hu,hv]
 
 /-- Under the independent complete-edge premise, repairing the boundary
 turns the signed difference construction into a contextual equality. -/
@@ -625,7 +625,7 @@ theorem masked_difference_edges {α : Type} (p R : Ports α)
     rw [hd]
     by_cases hp : p u <;> by_cases hu : u = .identity <;>
       by_cases hv : v = .identity <;> cases ha : a v <;> cases hb : b v <;>
-      simp [hr,hp,hu,hv,ha,hb]
+      simp [hr,hp,hu,hv]
   · simp [sub, ordinary, Graph.sub, star_edges,hr]
 
 end GraphAlgebra

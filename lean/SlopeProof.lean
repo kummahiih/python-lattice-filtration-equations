@@ -441,7 +441,7 @@ theorem exact_trichotomy_of_weak (d t encodedD encodedT : Int)
 has been accounted for, with scaled masses in integer units.
 The bound on the nonconstant-frequency remainder is a premise. -/
 theorem mass_remainder_sandwich
-    (base budget remainder : Int) (hb : 0 ≤ budget)
+    (base budget remainder : Int) (_hb : 0 ≤ budget)
     (lo : -budget ≤ remainder) (hi : remainder ≤ budget) :
     base - budget ≤ base + remainder ∧
     base + remainder ≤ base + budget ∧ base ≤ base + budget := by omega
@@ -754,7 +754,7 @@ theorem hook_content_width_cross (a m x y : Int)
   have hd : 0 ≤ (m - a) * (y - x) :=
     Int.mul_nonneg (by omega) (by omega)
   rw [Int.sub_mul, Int.mul_sub, Int.mul_sub] at hd
-  simp only [Int.add_mul, Int.mul_add, Int.mul_comm] at *
+  simp only [Int.mul_add, Int.mul_comm] at *
   omega
 
 /-! LXXIII: a one-sided retraction need not respect exchange, but

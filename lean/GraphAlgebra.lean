@@ -414,8 +414,8 @@ theorem graph_square_closed {α : Type} (a : Graph α) :
 and contain both object edge sets. Cross products are already
 contained by idempotence of the objects. -/
 theorem nonpass_karoubi_iff {α : Type} (a b m : Graph α)
-    (ha : ¬ a.sinks .identity) (hat : ¬ a.sources .identity)
-    (hb : ¬ b.sinks .identity) (hbt : ¬ b.sources .identity)
+    (ha : ¬ a.sinks .identity) (_hat : ¬ a.sources .identity)
+    (_hb : ¬ b.sinks .identity) (hbt : ¬ b.sources .identity)
     (hia : a.mul a = a) (hib : b.mul b = b) :
     (a.mul m = m ∧ m.mul b = m) ↔
       (m.sinks = a.sinks ∧ m.sources = b.sources ∧
@@ -1031,10 +1031,10 @@ theorem graph_square_nucleus {α : Type} (a b : Graph α)
     GraphLe ((a.mul a).mul (b.mul b)) ((a.mul b).mul (a.mul b)) := by
   refine ⟨?_, ?_, ?_⟩
   · intro p
-    simp only [graph_square_sinks, Graph.mul]
+    simp only [Graph.mul]
     grind
   · intro p
-    simp only [graph_square_sources, Graph.mul]
+    simp only [Graph.mul]
     grind
   · intro u v h
     simp only [Graph.mul] at h ⊢
