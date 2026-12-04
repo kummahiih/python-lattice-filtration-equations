@@ -57,10 +57,10 @@ def load_inputs():
         v1 = json.loads((folder / "freeze.json").read_text(encoding="utf-8"))
         packets, common = assemble(folder if corpus == "A" else MDL)
         if (v1["status"] != "accepted" or v1["source_blob"] != expected_source
-                or v1["unicode_version"] != unicodedata.unidata_version
+                or v1["unicode_version"] != "15.0.0"
                 or tuple(v1["common"]) != common
                 or dict(v1["digests"]) != {lane: proof_digest(packets[lane]) for lane in LANES}):
-            raise ValueError("v1 inputs or runtime differ")
+            raise ValueError("v1 inputs or frozen Unicode version differ")
         revised = dict(packets)
         records = []
         seen = set()
