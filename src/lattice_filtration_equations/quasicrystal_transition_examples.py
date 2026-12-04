@@ -5,6 +5,7 @@ from pathlib import Path
 from math import sqrt
 from sympy import Matrix
 from .quasicrystal import quasicrystal, _oct_coords
+from .dual_examples import rational_filtration
 from .quasicrystal_transitions import paired_parent_filtration, ScaledWindow, RationalParentDeformation
 
 
@@ -38,8 +39,8 @@ def render_svg():
 
 def render_deformation_svg():
     Q = quasicrystal("octagonal")
-    panels = [(Matrix.eye(4),"Undeformed parent","Ranks: 0 → 4"),
-              (Matrix.diag(F(1,2),F(1,2),2,2),"Determinant-one deformation","Ranks: 0 → 2 → 4")]
+    panels = [(Matrix.eye(4),"Undeformed parent"),
+              (Matrix.diag(F(1,2),F(1,2),2,2),"Determinant-one deformation")]
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340">',
            '<title>Actual rational parent deformation at fixed density</title>',
            '<desc>Finite coefficient boxes in the original and deformed bases with a fixed internal window and unchanged infinite density.</desc>',
@@ -47,10 +48,12 @@ def render_deformation_svg():
            '<g font-family="Arial, Helvetica, sans-serif" fill="#193049">',
            '<text x="15" y="26" font-size="21" font-weight="bold">Same density, different projected pattern</text>',
            '<text x="15" y="48" font-size="13">Fixed window · determinant one · coefficient radius 3 · common display scale</text>']
-    for i,(A,title,ranks) in enumerate(panels):
+    for i,(A,title) in enumerate(panels):
         x = i*320+5
         D = RationalParentDeformation(Q,A.tolist())
         indices = tuple(D.indices(3))
+        g = tuple(tuple(F(int(v.p),int(v.q)) for v in row) for row in D.parent_gram().tolist())
+        ranks = "Ranks: " + " → ".join(str(stage.rank) for stage in rational_filtration(g))
         out += [f'<rect x="{x}" y="62" width="310" height="265" rx="8" fill="white" stroke="#dbe3eb"/>',
                 f'<text x="{x+10}" y="83" font-size="15">{title}</text>',
                 f'<text x="{x+10}" y="101" font-size="13">{ranks} · relative density {D.relative_density()}</text>']
