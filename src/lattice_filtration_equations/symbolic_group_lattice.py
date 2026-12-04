@@ -218,19 +218,10 @@ class SymbolicGroupLattice:
         return prod(g.size for g in self.groups)
 
     def determinant(self):
-        """Squared covolume, as a factored exact expression."""
-        try:
-            complete = self._complete_parameters(self.bipartite_relation().constants)
-        except ValueError:
-            complete = None
-        r = self.regularizer
-        if complete is not None:
-            p, q, m = complete
-            return FactoredDeterminant(((r, 1), (r+q*m, p-1),
-                                        (r+p*m, q-1), (r+(p+q)*m, 1)))
-        reduced = _det(self.constant_gram()) / self.split_index
-        return FactoredDeterminant(tuple((self.diagonal[g], g.size-1)
-                                         for g in self.groups) + ((reduced, 1),))
+        """Squared covolume, factoring independent coordinate components."""
+        from .symbolic_cuts import component_determinant, components
+        return FactoredDeterminant(tuple(factor for comp in components(self)
+            for factor in component_determinant(self, comp).factors))
 
     def quotient(self):
         """Project the connected bipartite incidence kernel line lazily."""
@@ -346,6 +337,9 @@ class SignedGroupQuotient:
         from .symbolic_cuts import primitive
         primitive(self.parent, x)
         return primitive(self.parent, self.coordinates(x))
+
+    def same_class(self, x, y):
+        return self.norm_squared(x)+self.norm_squared(y)-2*self.pairing(x, y) == 0
 
 
 class RestrictedGroupMetric:
