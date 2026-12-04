@@ -1,0 +1,578 @@
+[
+  {
+    "target": "c01-weak-duality",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 100, 15.12 and 15.9(a), 15.11(b)",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Over O_N use all real unit flags, homogeneity on the saturated flag line, then the rank-one integral-image bound. The operator bound is only the corollary."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Over O_N use all real unit flags, homogeneity on the saturated flag line, then the rank-one integral-image bound. The operator bound is only the corollary."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c02-weyl-weight-bound",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 121, (20.1)",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Each column's indicator is dominated by the first interval of the same size; all prefix deficits vanish only for the unique top tensor."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Each column's indicator is dominated by the first interval of the same size; all prefix deficits vanish only for the unique top tensor."
+      ],
+      [
+        "category",
+        "charged rectangular selection counts actual repeated occurrences and the prefix-deficit inference is still stated"
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c02-weak-weyl-criterion",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 122–123, 20.4–20.6",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. R maps its own adjoint block with positive square scale, zero elsewhere. Strict lower shapes occur later; an earlier elementary image is in the sole highest target copy. Exact lattice agreement is only on the common later kernel."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. R maps its own adjoint block with positive square scale, zero elsewhere. Strict lower shapes occur later; an earlier elementary image is in the sole highest target copy. Exact lattice agreement is only on the common later kernel."
+      ],
+      [
+        "category",
+        "charged later-selector selects labels but the typed maps and exact adjoints prove the common-kernel condition"
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c02-tableau-multiplicities",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 123–124, 20.7–20.8",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Compare unequal column lengths componentwise and compare prefixes in right-to-left order. Character and Schur-product inputs yield multiplicities, not final shape alone."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Compare unequal column lengths componentwise and compare prefixes in right-to-left order. Character and Schur-product inputs yield multiplicities, not final shape alone."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c03-semistandard-basis",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 124–125, 20.9–20.10",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Row-multiset monomials select distinct permutations. Signs and vanishing wedges give unitriangularity, and the same weight ideal is stable under the integer inverse."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Row-multiset monomials select distinct permutations. Signs and vanishing wedges give unitriangularity, and the same weight ideal is stable under the integer inverse."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c03-pieri-norm",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 125–126, 20.11–20.12",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. The unique surviving highest split normalizes sign. The trace/complement induction uses a outside S and b in S for d/(d−1), confirmed visually on p. 125."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. The unique surviving highest split normalizes sign. The trace/complement induction uses a outside S and b in S for d/(d−1), confirmed visually on p. 125."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c03-pieri-product",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 126, 20.13",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Complement Psi telescopes in the prescribed prefix order; harmonic sums bound the logarithm by the smaller of selected and unselected counts."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Complement Psi telescopes in the prescribed prefix order; harmonic sums bound the logarithm by the smaller of selected and unselected counts."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c04-tensor-product-weak-filtration",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 126–128, 20.14–20.16",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Right shape is nonzero. Increasing equal-target Gram–Schmidt direction is the reverse of the filtration ordering. Interleaved Pieri maps bound, but do not globally equal, the raw final projection."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Right shape is nonzero. Increasing equal-target Gram–Schmidt direction is the reverse of the filtration ordering. Interleaved Pieri maps bound, but do not globally equal, the raw final projection."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c05-rectangular-filtration",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 128–131, (16.1), 21.1–21.2",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. The admissible rectangular labels give distinct targets; parity comes from chart exchange. Cartan purity uses simultaneous wedge annihilation and the saturated flag line."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. The admissible rectangular labels give distinct targets; parity comes from chart exchange. Cartan purity uses simultaneous wedge annihilation and the saturated flag line."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c05-affine-chart",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 129–130, 21.3–21.4",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Simultaneous shifts reduce signed transfer to difference minors. The highest polynomial converse uses invariant elimination and irreducibility of the minors, and the degree bounds the width."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Simultaneous shifts reduce signed transfer to difference minors. The highest polynomial converse uses invariant elimination and irreducibility of the minors, and the degree bounds the width."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c06-chart-coefficient-spaces",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 131–132, 21.5–21.6",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Dual Cauchy yields equality of whole Gram kernels; coefficient uniqueness uses inequivalent irreducibles. Only crossing dimension factors incur the factor two."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Dual Cauchy yields equality of whole Gram kernels; coefficient uniqueness uses inequivalent irreducibles. Only crossing dimension factors incur the factor two."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c06-tensor-norm-bounds",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 132, 21.7",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Rank by per-factor degree, operator norm by signed matching, Frobenius by rank. Compare reciprocal width denominators at fixed common coefficients; the empty shape is separate."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Rank by per-factor degree, operator norm by signed matching, Frobenius by rank. Compare reciprocal width denominators at fixed common coefficients; the empty shape is separate."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c06-finite-orbit",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 133, 21.8",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. One joint quadrature balances three Haar moments; Cauchy–Schwarz uses exactly those same weights. The trace and dimension ratio are retained."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. One joint quadrature balances three Haar moments; Cauchy–Schwarz uses exactly those same weights. The trace and dimension ratio are retained."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c06-filtered-forms",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 133–134, 21.9; 19.4 conditions only",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. At a metric defined over E the retraction onto a saturated term is integral, with no exchange equivariance needed. The diagonal is twice iota; place-wise bound uses the standard complex unitary model and positive epsilon."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. At a metric defined over E the retraction onto a saturated term is integral, with no exchange equivariance needed. The diagonal is twice iota; place-wise bound uses the standard complex unitary model and positive epsilon."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c07-compose-weak-filtration",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 161–162, 25.5(a)",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. The whole later outer block vanishes by all its inner detections. Apply outer and then inner integral agreement only on their respective common kernels."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. The whole later outer block vanishes by all its inner detections. Apply outer and then inner integral agreement only on their respective common kernels."
+      ],
+      [
+        "category",
+        "reuses the paid later-selector and typed series: all later inner payloads vanish before outer agreement"
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c07-minimal-isotypic-detection",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 162, 25.5(b)",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Pick the last map detecting the lambda-isotypic part, not the last map on the whole vector. Incomparables are allowed and killed by the target ambient weight bound."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Pick the last map detecting the lambda-isotypic part, not the last map on the whole vector. Incomparables are allowed and killed by the target ambient weight bound."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c07-tensor-power-filtration",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 162, 25.6",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. The fixed first factor gives the uniform multiplicative squared bound, and additive dominance gives the shapes. The identity triple is the base case."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. The fixed first factor gives the uniform multiplicative squared bound, and additive dominance gives the shapes. The identity triple is the base case."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c08-weighted-flag-pairing",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 162–163, 25.7–25.8",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Intersection quotients give a common adapted basis. The threshold span of wedges proves basis independence; independently sorted vectors do not give the mixed pairing."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Intersection quotients give a common adapted basis. The threshold span of wedges proves basis independence; independently sorted vectors do not give the mixed pairing."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c08-weight-properties",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 163, 25.9",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Nonzero lowest graded tensors do not cancel. Equality of the maximal allowed weight selects the flag tensor line only at named breaks. Decay is strictly positive."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Nonzero lowest graded tensors do not cancel. Equality of the maximal allowed weight selects the flag tensor line only at named breaks. Decay is strictly positive."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c08-optimal-flag",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 163–164, 25.10–25.11",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. The fixed-basis point is rational from its minimal face. Maximize its attainable norm over bases; the common-basis perturbation yields the stronger inequality and uniqueness."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. The fixed-basis point is rational from its minimal face. Maximize its attainable norm over bases; the common-basis perturbation yields the stronger inequality and uniqueness."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c08-isotypic-occurrence",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 164–165, 25.12–25.14",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Strict dominance is a one-way strict norm comparison. The vector/dual pairing contradicts simultaneous contraction, then the charged invariant and central degrees give existential occurrence."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Strict dominance is a one-way strict norm comparison. The vector/dual pairing contradicts simultaneous contraction, then the charged invariant and central degrees give existential occurrence."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c09-transference",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 161, 25.4 and 15.2(b), 15.5(b)",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Apply the external paired minimum inequality in underlying rank s=rN; normalized trace, doubling, and the place factor N give 4r³N³. Existence only."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Apply the external paired minimum inequality in underlying rank s=rN; normalized trace, doubling, and the place factor N give 4r³N³. Existence only."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c09-flag-line-degree",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "p. 166, 25.15 and 16.1(c), 16.2(a)",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Contract a flag tensor defined over the field to recover rational proper flag terms. The elementary image ideal is included in the saturated line; norm/index give the correct half-log loss. A nonconstant centered flag contradicts SL-semistability."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Contract a flag tensor defined over the field to recover rational proper flag terms. The elementary image ideal is included in the saturated line; norm/index give the correct half-log loss. A nonconstant centered flag contradicts SL-semistability."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  },
+  {
+    "target": "c09-maximal-weyl-slopes",
+    "reviewer": "Source-grounded mathematical self-review (not independent)",
+    "source_span": "pp. 159, 167, 25.1 and 25.16",
+    "lane_evidence": [
+      [
+        "original",
+        "Checked selected printed obligation; notation and layout normalized. Take a quotient above the average per degree additivity, account for its injection norm and saturated index, then divide fixed-field log rank and discriminant errors by j. Integral forms use the specified E_N and finiteness of bounded coefficients."
+      ],
+      [
+        "conventional",
+        "Equivalent mathematical conditions and conclusion retained. Take a quotient above the average per degree additivity, account for its injection norm and saturated index, then divide fixed-field log rank and discriminant errors by j. Integral forms use the specified E_N and finiteness of bounded coefficients."
+      ],
+      [
+        "category",
+        "Same C deduction as conventional; no additional graph inference is used at this target."
+      ],
+      [
+        "hybrid",
+        "Retains the C conventional deduction; unchanged B hybrid prefix. No new graph rule discharged a required logical step here."
+      ]
+    ],
+    "decision": "pass"
+  }
+]

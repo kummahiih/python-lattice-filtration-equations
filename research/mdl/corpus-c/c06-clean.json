@@ -64,7 +64,7 @@
       "c06-finite-orbit",
       "c02-weak-weyl-criterion"
     ],
-    "body": "In the weak Weyl decomposition of a Weyl tensor square satisfying 20.6, forms split into iota_alpha=u R_alpha. Let epsilon bound the trace norm of the adjoint highest tensor times the target-to-source dimension ratio. Filtered spaces in the sense of conditions (i)–(iii) of 19.4 result: direct components, a lattice-valued lift with diagonal twice iota and differences strictly later, and a place norm bounded by epsilon times a maximum on at most 4 max(dim V_source,dim V_target)^2 unit flags. For a signed exchange decomposition use only even components and symmetrize the lift."
+    "body": "In the weak Weyl decomposition of a Weyl tensor square satisfying 20.6, write sigma_alpha=R_alpha* p_lambda(alpha) for the unit highest flag and Pi_alpha=||sigma_alpha||_F² by the scalar adjoint identity. Forms split into iota_alpha=u R_alpha over the field of the lattice, with the supplied metric defined over that field as in 19.4. Let epsilon bound the trace norm of the adjoint highest tensor times the target-to-source dimension ratio. Filtered spaces in the sense of conditions (i)–(iii) of 19.4 result: direct components, a lattice-valued lift with diagonal twice iota and differences strictly later, and a place norm bounded by epsilon times a maximum on at most 4 max(dim V_source,dim V_target)^2 unit flags. For a signed exchange decomposition use only even components and symmetrize the lift."
   },
   {
     "kind": "proof",

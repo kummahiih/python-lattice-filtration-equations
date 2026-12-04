@@ -62,7 +62,7 @@
       "c08-optimal-flag",
       "bg-c-hilbert-mumford"
     ],
-    "body": "For y in the nonzero Weyl module of shape nu and its optimum xi, every nonzero isotypic label lambda′ of y^⊗j satisfies ||lambda′||≥j||xi|| and is not strictly below j xi+ in dominance. Some positive j makes j xi+ integral and gives a nonzero isotypic component of exactly that shape."
+    "body": "For nonzero y in the Weyl module of nonzero shape nu and its optimum xi, every nonzero isotypic label lambda′ of y^⊗j satisfies ||lambda′||≥j||xi|| and is not strictly below j xi+ in dominance. Some positive j makes j xi+ integral and gives a nonzero isotypic component of exactly that shape."
   },
   {
     "kind": "proof",

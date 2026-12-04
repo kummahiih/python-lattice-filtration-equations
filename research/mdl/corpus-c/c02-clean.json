@@ -29,7 +29,7 @@
     "refs": [
       "bg-c-ambient-weyl"
     ],
-    "body": "The required characteristic-zero highest-weight classification and Weyl specializations of Fact 20.2: tensor representations split into the Weyl modules, each irreducible with its highest-weight line and scalar equivariant endomorphisms; the lower-unipotent orbit of the top vector spans it, and over the metric place one has the orthogonal isotypic splitting and equivariance of adjoints. The Weyl dimension is the product of d_ab(nu)/(b−a) with d_ab=nu_a−nu_b+b−a over a<b; d(nu) is the numerator product, not the dimension. The unitary action preserves the standard metric. Invoke the assertions only for the prescribed characteristic-zero fields and norm transport."
+    "body": "For Q⊆F⊆C, the required characteristic-zero highest-weight classification and Weyl specializations of Fact 20.2: tensor representations split into the Weyl modules, each irreducible with its highest-weight line and scalar equivariant endomorphisms; the lower-unipotent orbit of the top vector spans it, and over the metric place one has the orthogonal isotypic splitting and equivariance of adjoints. The Weyl dimension is the product of d_ab(nu)/(b−a) with d_ab=nu_a−nu_b+b−a over a<b; d(nu) is the numerator product, not the dimension. The unitary action preserves the standard metric. Invoke the assertions only for the prescribed characteristic-zero fields and norm transport."
   },
   {
     "kind": "lemma",
@@ -54,7 +54,7 @@
       "bg-c-weak-weyl",
       "bg-c-representation-facts"
     ],
-    "body": "If the nonzero equivariant maps R_a have zero cross adjoint composites and zero common kernel, strictly lower shapes occur later, and proj_lambda(a) pi_a−R_a is a combination of later maps of the same shape, then the triples form a weak Weyl filtration. Its metric blocks are images of R_a*, orthogonal, with operator squared scales the positive scalars R_a R_a* at all places."
+    "body": "For the tensor product of two Weyl modules inside their ambient tensor product, if the nonzero equivariant maps R_a have zero cross adjoint composites and zero common kernel, strictly lower shapes occur later, and proj_lambda(a) pi_a−R_a is a combination of later maps of the same shape, then the triples form a weak Weyl filtration. Its orthogonal blocks are images of R_a*, with the earlier term the sum of indices at most a. Each R_a vanishes on all other blocks and has squared scale R_a R_a* on its own block at every place."
   },
   {
     "kind": "proof",
@@ -73,7 +73,7 @@
       "bg-c-representation-facts",
       "bg-c-ambient-weyl"
     ],
-    "body": "Read the columns of a semistandard tableau from right to left. A nu-dominant tableau means every prefix added to nu is a shape. For equal weight, dominance at every prefix implies the lexicographic refinement from the first differing column, not merely a comparison of final weights. The weight dimension of V_mu counts its semistandard tableaux. The multiplicity of V_lambda in V_nu⊗V_mu counts nu-dominant tableaux of shape mu of weight lambda−nu; one column is the Pieri rule."
+    "body": "Read columns right to left. For increasing columns A and B, write B≤A if B has at least as many entries and its first |A| entries are componentwise at most those of A. A tableau is semistandard if each next column is at most the preceding column. For equal shape and weight compare tableaux by dominance of every column-prefix indicator sum, or by lex order of the indicator at the first differing column; the latter refines strict prefix dominance. A nu-dominant tableau is semistandard and every prefix added to nu is a shape. The weight dimension of V_mu counts its semistandard tableaux. The multiplicity of V_lambda in V_nu⊗V_mu counts nu-dominant tableaux of shape mu of weight lambda−nu; one column is the Pieri rule."
   },
   {
     "kind": "proof",

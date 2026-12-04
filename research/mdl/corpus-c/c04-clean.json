@@ -6,7 +6,7 @@
       "c02-weak-weyl-criterion",
       "c03-pieri-product"
     ],
-    "body": "For each nu-dominant tableau P of the second shape nu′, compose elementary Pieri maps to shape lambda(P)=nu+weight(P), then project to the target Weyl module to obtain a raw map. For each fixed target orthogonalize raw maps in increasing tableau order, obtaining R_P. Use descending shape lexicographic order and descending equal-target tableau order for the filtration. These triples give a weak Weyl filtration; lambda≤nu+nu′, their count is at most dim V_nu′ and ||R_P||²≤Pi(P)≤d(nu)."
+    "body": "Let nu and nu′≠0 be shapes. For each nu-dominant tableau P of the second shape, compose elementary Pieri maps to shape lambda(P)=nu+weight(P), then project to the target Weyl module to obtain a raw map. For each fixed target orthogonalize raw maps in increasing tableau order, obtaining R_P. Use descending shape lexicographic order and descending equal-target tableau order for the filtration. These triples give a weak Weyl filtration; lambda≤nu+nu′ and in particular lambda_1≤nu_1+nu′_1; their count is at most dim V_nu′ and ||R_P||²≤Pi(P)≤d(nu)."
   },
   {
     "kind": "proof",

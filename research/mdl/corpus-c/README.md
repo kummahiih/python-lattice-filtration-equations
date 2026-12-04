@@ -41,9 +41,9 @@ additional shared deductions before making this a freeze decision.
 No preference in this draft derives from any measured C numbers.
 
 The loader verifies the B digest, record inventories, and forward
-dependency closure, without scoring the C records. Passing these
-checks does not establish semantic equivalence. Before acceptance,
-review each block's hypotheses, conclusions, source-normalization
-choices, and charged dependencies across all four presentations.
-Pin the accepted review/code snapshot and exact input digests before
-running an encoder. The research status remains **unscored**.
+dependency closure, without scoring the C records. See the
+[source-grounded review](FINAL-REVIEW.md) and its target-specific
+evidence for the mathematical checks and limitations. The C
+comparison remains **unscored**. Bind the exact reviewed snapshot
+and input digests in a separate accepted preregistration before
+running either encoder.
