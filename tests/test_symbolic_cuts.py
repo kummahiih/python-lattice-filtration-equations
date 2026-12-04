@@ -133,6 +133,11 @@ class SignedCutsTests(unittest.TestCase):
         Q = L.kernel_quotient()
         self.assertEqual((Q.kernel_rank,Q.rank),(4,3))
         self.assertEqual(Q.kernel_gram_factors, ((3*r,1),(2*r,1),(r,2)))
+        self.assertEqual(len(Q.kernel_basis), 3)
+        self.assertTrue(L.cancels(Q.kernel_basis[0]))
+        self.assertTrue(L.cancels(Q.kernel_basis[1]))
+        self.assertEqual(Q.kernel_basis[2].rank,2)
+        self.assertTrue(L.cancels(Q.kernel_basis[2].at(1)))
         self.assertEqual(Q.determinant().evaluate(), P.extract([1,2,4],[1,2,4]).det())
         for i,k in enumerate(keys):
             for j,h in enumerate(keys):
@@ -146,12 +151,16 @@ class SignedCutsTests(unittest.TestCase):
         self.assertFalse(Q.is_primitive(GroupVector({a:1,b:-1,f:7})))
         x = GroupVector({a:2,b:-2,d:3,f:5}, {a.at(1):1,e.at(0):2})
         self.assertEqual(Q.norm_squared(x), Q.norm_squared(Q.coordinates(x)))
+        self.assertTrue(Q.same_class(x,Q.coordinates(x)))
+        self.assertFalse(Q.same_class({}, {a.at(1):1}))
+        self.assertFalse(Q.is_primitive({a.at(1):2}))
         self.assertTrue(L.is_primitive(x))
         self.assertFalse(L.is_primitive(GroupVector({a:2,b:-2})))
         isolated = lattice(C(f), groups=(f,), regularizer=r)
         Q0 = isolated.kernel_quotient()
         self.assertEqual(Q0.rank, 0)
         self.assertEqual(Q0.determinant().evaluate(), 1)
+        self.assertEqual(Q0.determinant().factors, ())
         self.assertEqual(Q0.norm_squared({f.at(1):9}), 0)
         with self.assertRaises(ValueError):
             Q0.shortest_squared()
@@ -173,6 +182,75 @@ class SignedCutsTests(unittest.TestCase):
         self.assertEqual(L.shortest_squared_reference(), w.squared)
         Q = L.kernel_quotient()
         self.assertEqual(Q.norm_squared(Q.shortest_witness().vector), Q.shortest_squared())
+        huge = G("isolated",10**12)
+        H = lattice(C(huge),groups=(huge,),regularizer=F(3,7)).kernel_quotient()
+        self.assertEqual(H.kernel_rank,10**12)
+        self.assertEqual(len(H.kernel_basis),1)
+        self.assertEqual(H.determinant().evaluate(),1)
+
+    def test_bridge_determinant_and_merge_split(self):
+        C = self.C
+        a,b,d,e = G("A",2),G("B",1),G("D",2),G("E",3)
+        r, delta = F(3,7), F(2,5)
+        term = C(a)*C(b)+C(d)*C(e)
+        L = lattice(term, regularizer=r)
+        added = C(b)*C(d)
+        M = lattice(term+added, weights={(b,d):delta}, regularizer=r)
+        self.assertEqual((L.kernel_quotient().kernel_rank,M.kernel_quotient().kernel_rank),(2,1))
+        H = Matrix(L.constant_gram())
+        u = Matrix([int(g in (b,d)) for g in L.groups])
+        ratio = (1+delta*b.size*d.size*(u.T*H.inv()*u)[0])
+        for g in (b,d):
+            ratio *= (M.diagonal[g]/L.diagonal[g])**(g.size-1)
+        self.assertEqual(M.determinant().evaluate(),L.determinant().evaluate()*ratio)
+        self.assertEqual(lattice(term+added-added,regularizer=r).determinant().evaluate(),
+                         L.determinant().evaluate())
+        self.assertEqual(lattice(term+added+added,weights={(b,d):delta},regularizer=r).pairs,M.pairs)
+        self.assertEqual(lattice(term+added+C(d)*C(b),weights={(b,d):delta},regularizer=r)
+                         .pairs[b,d],1+delta)
+        odd = lattice(term+added+C(a)*C(d),regularizer=r)
+        self.assertEqual(odd.kernel_quotient().kernel_rank,0)
+        twins = lattice(C(a,d)*C(b),regularizer=r)
+        merged = G("merged",a.size+d.size)
+        flat = lattice(C(merged)*C(b),regularizer=r)
+        for g in (a,b,d):
+            for h in (a,b,d):
+                for i in range(g.size):
+                    for j in range(h.size):
+                        def rename(g,i):
+                            return g.at(i) if g == b else merged.at(i+(a.size if g == d else 0))
+                        self.assertEqual(twins.entry(g.at(i),h.at(j)),flat.entry(rename(g,i),rename(h,j)))
+        self.assertEqual(twins.determinant().evaluate(),flat.determinant().evaluate())
+        self.assertEqual(twins.shortest_squared(),flat.shortest_squared())
+        changed = lattice(C(a,d)*C(b),weights={(d,b):F(7,5)},regularizer=r)
+        self.assertNotEqual(twins.determinant().evaluate(),changed.determinant().evaluate())
+
+    def test_large_signed_group_reference_and_budget(self):
+        C = self.C
+        groups = [G(s,10**8+i) for i,s in enumerate("ABCDE")]
+        edges = [(groups[i],groups[(i+1)%5]) for i in range(5)]
+        term = C(edges[0][0])*C(edges[0][1])
+        for a,b in edges[1:]:
+            term += C(a)*C(b)
+        weights = {edge:F(3,2) for edge in edges}
+        weights[edges[-1]] = F(1,10**18)
+        r = F(1,10**9)
+        L = lattice(term,weights=weights,regularizer=r)
+        expected = min(min(L.diagonal.values()),
+            min(r*sum(g.size*v*v for g,v in zip(groups,vals))+
+                sum(a.size*b.size*weights[a,b]*(vals[i]+vals[(i+1)%5])**2
+                    for i,(a,b) in enumerate(edges))
+                for vals in product((-1,0,1),repeat=5) if any(vals)))
+        w = L.shortest_witness()
+        self.assertEqual(w.squared,expected)
+        self.assertEqual(L.norm_squared(w.vector),expected)
+        self.assertGreater(w.search_nodes,0)
+        with self.assertRaises(ValueError):
+            L.shortest_witness(max_groups=4)
+        easy = lattice(term,weights=weights,regularizer=10**10)
+        w = easy.shortest_witness(max_groups=1)
+        self.assertEqual(w.squared,min(easy.diagonal.values()))
+        self.assertEqual(w.method,"support cut bound")
 
 
 if __name__ == "__main__":
