@@ -153,7 +153,7 @@ modulo constants is
 
 ```math
 Q(y)=\sum_{ij\in H}w_{ij}(y_i-y_j)^2+
-\frac{r}{n}\sum_{i<j}(y_i-y_j)^2.
+\frac{r}{n}\sum_{i\lt j}(y_i-y_j)^2.
 ```
 
 Parallel feature weights add. For any nonempty proper subset $S$
