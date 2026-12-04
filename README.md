@@ -99,6 +99,10 @@ The same [comparison chart](research/mdl/category-v2/PILOT-RESULTS.md)
 also reports [Corpus D](research/mdl/corpus-d/PILOT-RESULTS.md), a
 separate workload for equally factored inputs and local quotient queries.
 
+The [optimization operation map](research/mdl/corpus-e/OPERATION-MAP.md)
+traces the D operations and related A–C proof sites before a matched
+optimized comparison. It is a design document, not another score.
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit.
