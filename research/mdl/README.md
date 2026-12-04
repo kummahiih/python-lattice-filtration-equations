@@ -6,6 +6,36 @@ experiment or a remeasurement. Files are retained in place so frozen
 packet hashes, runners, links and historical reproduction procedures
 remain valid. Unit tests, doctests and Lean checks stay active.
 
+## Original research objective and closure policy
+
+The research question is whether category equations reduce the total
+description length of a mathematical theory while preserving its
+deductive content. The completed experimental phase studied the
+filtration-related mathematics of Anthropic's paper and two separate
+factored-lattice workloads.
+
+**Status: archived preliminary experiments, not a final verdict.**
+The measured category presentations were longer than their conventional
+counterparts. However, repeated user interventions identified redundant
+definitions, duplicate deductions and missed shortcuts. Reproducing the
+bit counts does not establish that the competing descriptions were
+adequately optimized. The experiments do not establish that the notation
+cannot achieve compression.
+
+See the [experimental records below](#experimental-records) for the frozen
+results, methodology, revisions, known limitations and reproduction
+instructions. All proof packets, translations, executable examples,
+regression tests and Lean checks remain available at their original
+paths. The [source proof index](../../doc/source-proof-index.md) records
+mathematical coverage; the [continuation prompt](../../doc/continuation-prompt.md)
+is the current research checkpoint.
+
+The previous experiments are closed. Do not resume translation or
+run more MDL comparisons automatically. Any future comparison must
+first validate a simplification procedure that can replace rather than
+duplicate deductions, eliminate unused definitions, and choose graph
+notation selectively under the same optimization rules for all methods.
+
 ## Experimental records
 
 - [Corpus manifest and scope](../../doc/mdl-corpus-manifest.md)
