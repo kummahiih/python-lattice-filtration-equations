@@ -23,7 +23,7 @@
       "bg-c-weak-weyl",
       "c02-tableau-multiplicities"
     ],
-    "body": "When adding a vertical strip S to shape mu gives shape mu′, split its wedge by comultiplication into the required column sizes and wedge onto the old columns. Normalize the elementary map by sending p_mu⊗e_S to p_mu′. Its Weyl restriction and projection W have W W*=Pi_S(mu) times identity, where the factors are d_ab/(d_ab−1) over a<b with a outside S and b in S."
+    "body": "When adding a vertical strip S to shape mu gives shape mu′, let h_i count the old rows of length at least i, and s_i count selected rows of old length i−1. Split the strip by comultiplication into slots of sizes s_i and wedge onto the old columns of sizes h_i, including the final slot with h_i=0. Normalize the elementary map by sending p_mu⊗e_S to p_mu′. Its Weyl restriction and projection W have W W*=Pi_S(mu) times identity, where the factors are d_ab/(d_ab−1) over a<b with a outside S and b in S."
   },
   {
     "kind": "proof",

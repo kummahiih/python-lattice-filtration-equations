@@ -44,7 +44,7 @@
       "c08-isotypic-occurrence",
       "bg-c-dominance-linear-evaluation"
     ],
-    "body": "Let Y be a saturated line of the Weyl lattice L_nu(U), and let (X_k,x_k) be the optimum for a nonzero y in Y, with x_(last+1)=0. The X_k are defined over E. Its degree is at most the sum of (x_k−x_(k+1))deg(U∩X_k) plus log d(nu)/2, hence at most p_U(nu)+log d(nu)/2. If y is SL-semistable the sum is total shape degree times mu(U)."
+    "body": "Let Y be a saturated line of the Weyl lattice L_nu(U), and let (X_k,x_k) be the optimum for a nonzero y in Y, with x_(last+1)=0. The X_k are defined over E. Its degree is at most the sum of (x_k−x_(k+1))deg(U∩X_k) plus log d(nu)/2, hence at most p_U(nu)+log d(nu)/2. If y is SL-semistable the flag has one block and the sum is total shape degree times mu(U)."
   },
   {
     "kind": "proof",

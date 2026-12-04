@@ -9,11 +9,13 @@
     "body": "For the supplied totally positive definite integral form phi on a Hermitian module M, on a sublattice Y define f:Y->Y^dual by y↦phi(y,·)|Y. It is integral by hypothesis and injective by positivity. Its image has full field rank and finite index in the dual. At place v the relative bound phi_v≤exp(Omega_v) h_v on Y bounds the operator norm of f at that place by exp(Omega_v), since the comparison self-adjoint operator is positive. The image norm and index laws bound mu(Y) by mu(Y^dual)+mean_v Omega_v, and duality negates the slope. Thus 2 mu(Y)≤mean_v Omega_v. This is the needed part of §15.9(a)."
   },
   {
-    "kind": "import",
+    "kind": "lemma",
     "name": "bg-c-flag-line",
     "refs": [
-      "bg-mod"
+      "bg-mod",
+      "a02-adapted-pseudobasis",
+      "a02-tensor-exterior"
     ],
-    "body": "For shape nu=sum_g a_g omega_g and a nested saturated chain W_g at the used column ranks, the exterior determinant lines of the W_g, repeated by the a_g, tensor to a saturated rank-one lattice inside L_nu(U). Its field span is the flag line and its degree is sum_g a_g deg W_g. The underlying lattice identification is checked locally in a basis adapted to the saturated chain; determinant lines and their metrics commute with base change. These assertions are the needed §15.10 and §15.11(b) input; their full closure must be audited before acceptance."
+    "body": "For shape nu=sum_g a_g omega_g and a nested saturated chain W_g at the used column ranks, the exterior determinant lines of the W_g, repeated by the a_g, tensor to a saturated rank-one lattice inside L_nu(U). Its field span is the flag line and its degree is sum_g a_g deg W_g. Successive quotients of the saturated chain are projective, so an adapted pseudo-basis of U restricts to each W_g. Their top-wedge product is one direct summand in the ambient exterior tensor pseudo-basis, has flag span in V_nu, and is therefore saturated in the intersection Weyl lattice. Tensor degree adds on lines and deg exterior^g W_g=deg W_g. This is the needed §15.10 and §15.11(b) slice."
   }
 ]
