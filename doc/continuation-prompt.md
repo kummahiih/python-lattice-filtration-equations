@@ -7,6 +7,16 @@ The user subsequently requested a library application of lazy category
 metrics. See [LXXX](lazy-lattice.md) and its use in
 [XXXII](degree-laws-translation.md); this does not reopen the archive.
 
+## LXXXVI quasicrystals
+
+[Quasicrystals](quasicrystals.md) adds two exact rank-four cut-and-project
+models with an octagonal or circular window, finite labeled category
+patches and a reproducible illustration. The physical/internal splitting
+is not an integral lattice flag: irreducible rational rotation symmetry
+certifies semistability of both weighted parent metrics for all positive
+plane weights. This is not a general rank-four solver or experimental
+atomic structure. No dependencies or archived work change.
+
 ## LXXXV crystal canonical filtrations
 
 [Canonical crystal filtrations](crystal-filtration.md) applies the earlier

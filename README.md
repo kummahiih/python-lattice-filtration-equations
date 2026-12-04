@@ -190,6 +190,8 @@ Neither collection implements ML-KEM or a cryptographic attack.
 
 85. [LXXXV — Canonical filtrations of crystal translation lattices](doc/crystal-filtration.md): Exact rational rank-three period filtrations using primal/dual minima and canonical polygon vertices, reported rutile and graphite cells, reciprocal stages and the hexagonal aspect-ratio threshold. Run `python -m lattice_filtration_equations.crystal_filtration_examples`.
 
+86. [LXXXVI — Quasicrystals: cut, project and filter](doc/quasicrystals.md): Exact octagonal and pentagonal model sets, illustrated finite patches and an irreducible-symmetry certificate for the semistability of weighted rank-four parents. Run `python -m lattice_filtration_equations.quasicrystal_examples`.
+
 ### ML-KEM paper examples
 
 30. [XXX — Translation of the canonical-filtration proof](doc/slope-proof-translation.md): Reconstruct Theorem 10.1 via score cuts, derive the high-to-low rectangle and its residual, and test exact finite models and Lean lemmas.

@@ -36,3 +36,7 @@ from .crystal_filtration import (GramFiltration, PeriodFiltration, canonical_sma
 
 __all__ += ["GramFiltration", "PeriodFiltration", "canonical_small_filtration",
             "canonical_period_filtration", "canonical_crystal_filtration", "crystal_stage"]
+
+from .quasicrystal import CutProject, quasicrystal
+
+__all__ += ["CutProject", "quasicrystal"]
