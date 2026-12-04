@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490">
 <title>Crystal motifs built with labeled category terms</title>
-<desc>Finite patches of caesium chloride and a honeycomb carbon sheet. The dots are exact motif translations projected onto the page.</desc>
+<desc>One closed conventional cell of caesium chloride and a finite honeycomb carbon sheet. The dots are exact motif translations projected onto the page.</desc>
 <rect width="1080" height="490" fill="#f3f6fa"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="24" y="37" font-size="26" font-weight="700" fill="#193049">Crystals from labeled periodic category terms</text>
@@ -9,24 +9,29 @@
 <rect x="550" y="86" width="506" height="380" rx="14" fill="white" stroke="#dbe3eb"/>
 <text x="44" y="118" font-size="20" font-weight="700" fill="#193049">Caesium chloride · cubic motif</text>
 <text x="570" y="118" font-size="20" font-weight="700" fill="#193049">Graphene · honeycomb motif</text>
-<text x="44" y="142" font-size="14" fill="#466078">Two species · 8 cells · oblique projection</text>
+<text x="44" y="142" font-size="14" fill="#466078">Two species · one closed cell · oblique projection</text>
 <text x="570" y="142" font-size="14" fill="#466078">Two carbon sites · 9 cells · planar view</text>
-<circle cx="155" cy="198" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
-<circle cx="155" cy="310" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
-<circle cx="215" cy="228" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
-<circle cx="215" cy="340" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
-<circle cx="239" cy="142" r="8" fill="#087f8c" stroke="white" stroke-width="1.5"/>
-<circle cx="239" cy="254" r="8" fill="#087f8c" stroke="white" stroke-width="1.5"/>
-<circle cx="263" cy="168" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
-<circle cx="263" cy="280" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
-<circle cx="299" cy="172" r="8" fill="#087f8c" stroke="white" stroke-width="1.5"/>
-<circle cx="299" cy="284" r="8" fill="#087f8c" stroke="white" stroke-width="1.5"/>
-<circle cx="323" cy="198" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
-<circle cx="323" cy="310" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
-<circle cx="347" cy="112" r="8" fill="#087f8c" stroke="white" stroke-width="1.5"/>
-<circle cx="347" cy="224" r="8" fill="#087f8c" stroke="white" stroke-width="1.5"/>
-<circle cx="407" cy="142" r="8" fill="#087f8c" stroke="white" stroke-width="1.5"/>
-<circle cx="407" cy="254" r="8" fill="#087f8c" stroke="white" stroke-width="1.5"/>
+<line x1="130" y1="205" x2="130" y2="340" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="130" y1="205" x2="235" y2="240" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="130" y1="205" x2="285" y2="160" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="130" y1="340" x2="235" y2="375" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="130" y1="340" x2="285" y2="295" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="235" y1="240" x2="235" y2="375" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="235" y1="240" x2="390" y2="195" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="235" y1="375" x2="390" y2="330" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="285" y1="160" x2="285" y2="295" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="285" y1="160" x2="390" y2="195" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="285" y1="295" x2="390" y2="330" stroke="#c1d0dd" stroke-width="2"/>
+<line x1="390" y1="195" x2="390" y2="330" stroke="#c1d0dd" stroke-width="2"/>
+<circle cx="130" cy="205" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
+<circle cx="130" cy="340" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
+<circle cx="235" cy="240" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
+<circle cx="235" cy="375" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
+<circle cx="260" cy="268" r="8" fill="#087f8c" stroke="white" stroke-width="1.5"/>
+<circle cx="285" cy="160" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
+<circle cx="285" cy="295" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
+<circle cx="390" cy="195" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
+<circle cx="390" cy="330" r="8" fill="#6950a1" stroke="white" stroke-width="1.5"/>
 <line x1="598" y1="321" x2="598" y2="370" stroke="#c1d0dd" stroke-width="2"/>
 <line x1="598" y1="321" x2="640" y2="297" stroke="#c1d0dd" stroke-width="2"/>
 <line x1="640" y1="248" x2="640" y2="297" stroke="#c1d0dd" stroke-width="2"/>
@@ -66,7 +71,7 @@
 <circle cx="853" cy="223" r="8" fill="#254b66" stroke="white" stroke-width="1.5"/>
 <circle cx="49" cy="438" r="6" fill="#6950a1"/><text x="61" y="443" font-size="14" fill="#466078">Cs</text>
 <circle cx="114" cy="438" r="6" fill="#087f8c"/><text x="126" y="443" font-size="14" fill="#466078">Cl</text>
-<text x="200" y="443" font-size="14" fill="#466078">16 sites</text>
+<text x="200" y="443" font-size="14" fill="#466078">9 sites · cell guides</text>
 <circle cx="575" cy="438" r="6" fill="#254b66"/><text x="587" y="443" font-size="14" fill="#466078">C · 18 sites · pale lines are distance guides</text>
 </g>
 </svg>

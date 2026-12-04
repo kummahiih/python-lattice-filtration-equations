@@ -3,8 +3,10 @@
 ![Caesium chloride and honeycomb carbon motifs](images/crystal-motifs.svg)
 
 These are finite samples from symbolic infinite periodic objects. The
-3D CsCl patch is shown obliquely; the graphene patch is planar.
-The pale honeycomb lines are distance guides, not automatically
+3D CsCl illustration selects the nine sites in a closed conventional
+unit cell from a larger patch and shows them obliquely; the graphene
+patch is planar. The pale cubic cell edges and honeycomb distance
+guides are not automatically
 generated category edges or chemical bonds.
 
 ## CsCl: labeled cubic motif
