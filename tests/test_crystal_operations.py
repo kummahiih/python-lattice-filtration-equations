@@ -116,6 +116,18 @@ class CrystalTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             d(a,(1.0,0,0,0,0))
 
+    def test_crystal_illustration(self):
+        from pathlib import Path
+        from xml.etree import ElementTree
+        from lattice_filtration_equations.crystal_examples import examples, render_svg
+        cscl, graphene = examples()
+        self.assertEqual(len(generator_labels(cscl.patch(1))),54)
+        self.assertEqual(len(generator_labels(graphene.patch(1))),18)
+        actual = render_svg()
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual(actual, (root / "doc/images/crystal-motifs.svg").read_text(encoding="utf-8"))
+        self.assertEqual(len(ElementTree.fromstring(actual).findall(".//{http://www.w3.org/2000/svg}circle")),37)
+
 
 if __name__ == "__main__":
     unittest.main()
