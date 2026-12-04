@@ -7,7 +7,6 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from functools import cmp_to_key
 from itertools import product
-from math import prod
 
 from .crystal_filtration import GramFiltration, _rational, _units, _vertices
 from .dual_examples import RationalStage
