@@ -181,6 +181,9 @@ Neither collection implements ML-KEM or a cryptographic attack.
 81. [LXXXI — Lazy category products and implicitly constructed lattices](doc/symbolic-group-lattice.md): Symbolic generator groups, exact factored determinants, signed quotient metrics and shortest norms for complete bipartite and small group graphs.
     Run `python -m lattice_filtration_equations.symbolic_group_examples`.
 
+82. [LXXXII — Exact lattice geometry through symbolic cuts and signed category equations](doc/symbolic-cuts.md): Exact group minimum cuts, signed-level and whole-group shortest-vector reductions beyond bipartiteness, compressed witnesses and full componentwise incidence-kernel quotients. Includes measured billion-rank constructions, independent reference searches and scoped Lean identities.
+    Run `python -m lattice_filtration_equations.symbolic_group_examples`.
+
 ### ML-KEM paper examples
 
 30. [XXX — Translation of the canonical-filtration proof](doc/slope-proof-translation.md): Reconstruct Theorem 10.1 via score cuts, derive the high-to-low rectangle and its residual, and test exact finite models and Lean lemmas.
