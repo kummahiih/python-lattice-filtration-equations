@@ -186,6 +186,8 @@ Neither collection implements ML-KEM or a cryptographic attack.
 
 83. [LXXXIII — Turning and scaling geometric category terms](doc/geometric-terms.md): Exact plane rotations and uniform scaling in arbitrary dimensions, a separate simplifier, and a coordinate-span lattice interpretation. [Illustrated examples](doc/geometric-examples.md). Run `python -m lattice_filtration_equations.geometric_examples`.
 
+84. [LXXXIV — Crystal operations and labeled periodic motifs](doc/crystal-operations.md): Displacement, reflection, labeling, symbolic repetition, affine simplification and [illustrated crystal examples](doc/crystal-examples.md). Run `python -m lattice_filtration_equations.crystal_examples`.
+
 ### ML-KEM paper examples
 
 30. [XXX — Translation of the canonical-filtration proof](doc/slope-proof-translation.md): Reconstruct Theorem 10.1 via score cuts, derive the high-to-low rectangle and its residual, and test exact finite models and Lean lemmas.

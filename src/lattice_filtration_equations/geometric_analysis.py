@@ -4,7 +4,8 @@ The normalizer retains the original connection semantics. Every accepted
 rewrite preserves the actual category graph and literal I/O status.
 """
 from category_equations import CategoryOperations
-from .geometry import TransformedTerm, s, t, _normal
+from .geometry import TransformedTerm, s, t, d, f, l, Vector, _normal, _map_vector
+from .crystal import PeriodicCrystal
 
 
 def _rebuild(term, left, right):
@@ -19,8 +20,9 @@ def _rebuild(term, left, right):
 
 
 def _apply(term, operand):
-    return (t(operand, term.parameter, plane=term.plane)
-            if term.kind == "t" else s(operand, term.parameter))
+    if term.kind == "t":
+        return t(operand, term.parameter, plane=term.plane)
+    return {"s": s, "d": d, "f": f, "l": l}[term.kind](operand, term.parameter)
 
 
 def _same(a, b):
@@ -31,7 +33,8 @@ def _same(a, b):
 def remove_identity(term):
     if isinstance(term, TransformedTerm):
         if (term.kind == "t" and term.parameter == 0 or
-                term.kind == "s" and term.parameter == 1):
+                term.kind == "s" and term.parameter == 1 or
+                term.kind == "d" and all(x == 0 for x in term.parameter)):
             return term.operand
 
 
@@ -43,6 +46,12 @@ def combine_nested(term):
         return s(inner.operand, _normal(term.parameter*inner.parameter))
     if term.kind == inner.kind == "t" and term.plane == inner.plane:
         return t(inner.operand, _normal(inner.parameter+term.parameter), plane=term.plane)
+    if term.kind == inner.kind == "d":
+        return d(inner.operand, Vector(x+y for x, y in zip(inner.parameter, term.parameter)))
+    if term.kind == inner.kind == "f" and term.parameter == inner.parameter:
+        return inner.operand
+    if term.kind == inner.kind == "l":
+        return l(inner.operand, term.parameter)
 
 
 def commute_scale(term):
@@ -61,18 +70,39 @@ def factor_common(term):
         return None
     if (left.kind, left.parameter, left.plane) != (right.kind, right.parameter, right.plane):
         return None
-    # Difference commutes with injective maps only. Zero scale is not injective.
-    if (term.processed_term.operation == CategoryOperations.DISCARD and left.kind == "s"
-            and left.parameter.is_zero is not False):
-        return None
+    # Difference requires injectivity: zero scaling and overwriting labels may collapse endpoints.
+    if term.processed_term.operation == CategoryOperations.DISCARD:
+        if left.kind == "l" or (left.kind == "s" and left.parameter.is_zero is not False):
+            return None
     return _apply(left, _rebuild(term, left.operand, right.operand))
 
 
-GEOMETRIC_RULES = (remove_identity, combine_nested, commute_scale, factor_common)
+def move_displacement(term):
+    # Put the displacement outside linear maps, transforming its vector too.
+    if (isinstance(term, TransformedTerm) and term.kind in ("t", "s", "f")
+            and isinstance(term.operand, TransformedTerm) and term.operand.kind == "d"):
+        inner = term.operand
+        return d(_apply(term, inner.operand),
+                 _map_vector(inner.parameter, term.kind, term.parameter, term.plane))
+
+
+def move_label(term):
+    # Labels commute with geometry, but not with other label overwrites.
+    if (isinstance(term, TransformedTerm) and term.kind != "l"
+            and isinstance(term.operand, TransformedTerm) and term.operand.kind == "l"):
+        inner = term.operand
+        return l(_apply(term, inner.operand), inner.parameter)
+
+
+CRYSTAL_RULES = (move_displacement, move_label)
+GEOMETRIC_RULES = (remove_identity, combine_nested, commute_scale,
+                   *CRYSTAL_RULES, factor_common)
 
 
 def simplify_geometry(term):
     """Bottom-up, deterministic simplification; no ordinary search is invoked."""
+    if isinstance(term, PeriodicCrystal):
+        return PeriodicCrystal(simplify_geometry(term.motif), term.periods)
     if isinstance(term, TransformedTerm):
         rebuilt = _apply(term, simplify_geometry(term.operand))
     elif term.processed_term is not None:

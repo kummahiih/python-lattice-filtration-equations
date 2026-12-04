@@ -7,6 +7,17 @@ The user subsequently requested a library application of lazy category
 metrics. See [LXXX](lazy-lattice.md) and its use in
 [XXXII](degree-laws-translation.md); this does not reopen the archive.
 
+## LXXXIV crystal operations
+
+[Crystal operations](crystal-operations.md) add displacement, reflection,
+site labeling and symbolic independent-period repetition to the lattice
+package. Finite patches retain ordinary category operations and exact
+coordinates; whole-crystal linear transforms also act on periods.
+The separate geometric normalizer handles affine composition and label
+overwrite, with negative controls for noninjective difference rewrites.
+This is geometric construction only, not a physical simulation or a
+general infinite periodic equivalence algorithm. No dependencies change.
+
 ## LXXXIII geometric extension
 
 [Turning and scaling](geometric-terms.md) adds exact geometric operations

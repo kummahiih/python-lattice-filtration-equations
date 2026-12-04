@@ -4,6 +4,7 @@ Coordinates are immutable tuples of exact real SymPy expressions.
 No strings are parsed, no connector is executed by a transformation,
 and the upstream directed connection product is not redefined.
 """
+from dataclasses import dataclass
 from fractions import Fraction
 from itertools import product
 
@@ -40,14 +41,59 @@ class Vector(tuple):
         return tuple.__new__(cls, values)
 
     def __lt__(self, other):
+        if isinstance(other, Site):
+            return True
         if isinstance(other, tuple):
             return tuple(map(default_sort_key, self)) < tuple(map(default_sort_key, other))
         return NotImplemented
 
     def __gt__(self, other):
+        if isinstance(other, Site):
+            return False
         if isinstance(other, tuple):
             return tuple(map(default_sort_key, self)) > tuple(map(default_sort_key, other))
         return NotImplemented
+
+
+@dataclass(frozen=True)
+class Site:
+    """An immutable species/role label attached to an exact coordinate vector.
+
+    Different labels at one position remain different category endpoints.
+    """
+    label: str
+    coordinates: Vector
+
+    def __post_init__(self):
+        if not isinstance(self.label, str) or not self.label:
+            raise ValueError("site label must be a nonempty string")
+        object.__setattr__(self, "coordinates", Vector(self.coordinates))
+
+    def __lt__(self, other):
+        if isinstance(other, Site):
+            return (self.label, self.coordinates) < (other.label, other.coordinates)
+        if isinstance(other, tuple):
+            return False
+        return NotImplemented
+
+    def __gt__(self, other):
+        if isinstance(other, Site):
+            return (self.label, self.coordinates) > (other.label, other.coordinates)
+        if isinstance(other, tuple):
+            return True
+        return NotImplemented
+
+
+def _coordinate(label):
+    return label.coordinates if isinstance(label, Site) else Vector(label)
+
+
+def _canonical_label(label):
+    if isinstance(label, Site):
+        return label
+    if isinstance(label, tuple):
+        return Vector(label)
+    raise TypeError("geometric terms require coordinate tuples or labeled sites")
 
 
 def _noop(source, sink):
@@ -68,8 +114,8 @@ def geometric_from_operator(dimension, operation=_noop):
                     raise ValueError("incompatible identity connector")
                 labels.append(v)
             else:
-                point = Vector(v)
-                if len(point) != dimension:
+                point = v if isinstance(v, Site) else Vector(v)
+                if len(_coordinate(point)) != dimension:
                     raise ValueError("vector dimension does not match the factory")
                 labels.append(point)
         return ordinary_C(*labels)
@@ -77,23 +123,22 @@ def geometric_from_operator(dimension, operation=_noop):
     return I, O, C
 
 
-def generator_vectors(term):
-    """All geometric labels in the interfaces and frozen connections."""
+def generator_labels(term):
+    """Distinct coordinate labels, including sites, in interfaces and edges."""
     if not isinstance(term, EquationTerm):
         raise TypeError("expected a category equation term")
     labels = set(term.sources) | set(term.sinks)
     for edge in term.operations:
         labels.update((edge.source, edge.sink))
-    vectors = set()
-    for label in labels:
-        if isinstance(label, Identity):
-            continue
-        if not isinstance(label, tuple):
-            raise TypeError("geometric terms require coordinate tuple labels")
-        vectors.add(Vector(label))
-    if len({len(v) for v in vectors}) > 1:
+    labels = {_canonical_label(v) for v in labels if not isinstance(v, Identity)}
+    if len({len(_coordinate(v)) for v in labels}) > 1:
         raise ValueError("mixed ambient dimensions")
-    return tuple(sorted(vectors))
+    return tuple(sorted(labels))
+
+
+def generator_vectors(term):
+    """Distinct coordinates, ignoring any species/role labels."""
+    return tuple(sorted({_coordinate(v) for v in generator_labels(term)}))
 
 
 def _plane_angle(angle, plane):
@@ -112,6 +157,30 @@ def _plane_angle(angle, plane):
     return angle, (i, j)
 
 
+def _map_vector(v, kind, parameter, plane=None):
+    if kind == "s":
+        return Vector(parameter*x for x in v)
+    if kind == "l":
+        return v
+    if kind in ("d", "f"):
+        if len(v) != len(parameter):
+            raise ValueError("transformation vector dimension does not match term")
+        if kind == "d":
+            return Vector(x+y for x, y in zip(v, parameter))
+        # Reflection in the hyperplane orthogonal to the given normal.
+        q = 2*sum(x*y for x, y in zip(v, parameter))/sum(x*x for x in parameter)
+        return Vector(x-q*y for x, y in zip(v, parameter))
+    if kind != "t":
+        raise ValueError("unknown geometric transformation")
+    if max(plane) > len(v):
+        raise ValueError("rotation plane exceeds ambient dimension")
+    i, j = (k-1 for k in plane)
+    c, d = cos(parameter), sin(parameter)
+    out = list(v)
+    out[i], out[j] = c*v[i]-d*v[j], d*v[i]+c*v[j]
+    return Vector(out)
+
+
 class TransformedTerm(EquationTerm):
     """An ordinary category term with a separately retained unary expression."""
 
@@ -120,24 +189,20 @@ class TransformedTerm(EquationTerm):
         self.kind = kind
         self.parameter = parameter
         self.plane = plane
-        vectors = generator_vectors(operand)
-        if kind == "t" and vectors and max(plane) > len(vectors[0]):
-            raise ValueError("rotation plane exceeds ambient dimension")
         mapped = {}
-        for v in vectors:
-            if kind == "s":
-                mapped[v] = Vector(parameter*x for x in v)
+        for label in generator_labels(operand):
+            v = _map_vector(_coordinate(label), kind, parameter, plane)
+            if kind == "l":
+                mapped[label] = Site(parameter, v)
+            elif isinstance(label, Site):
+                mapped[label] = Site(label.label, v)
             else:
-                i, j = (k-1 for k in plane)
-                c, d = cos(parameter), sin(parameter)
-                out = list(v)
-                out[i], out[j] = c*v[i]-d*v[j], d*v[i]+c*v[j]
-                mapped[v] = Vector(out)
+                mapped[label] = v
 
         def image(label):
             if isinstance(label, Identity):
                 return label
-            return mapped[Vector(label)]
+            return mapped[_canonical_label(label)]
 
         operations = OperationsSet([], operator=operand.operator)
         for edge in operand.operations:
@@ -159,23 +224,50 @@ class TransformedTerm(EquationTerm):
     def __str__(self):
         if self.kind == "t":
             return f"t({self.operand}, {self.parameter}, plane={self.plane})"
-        return f"s({self.operand}, {self.parameter})"
+        if self.kind == "l":
+            return f"l({self.operand}, {self.parameter!r})"
+        return f"{self.kind}({self.operand}, {self.parameter})"
+
+
+def _transform(term, kind, parameter, plane=None):
+    # Local import keeps the finite category operations independent of p().
+    from .crystal import PeriodicCrystal
+    if isinstance(term, PeriodicCrystal):
+        return term._transformed(kind, parameter, plane)
+    if isinstance(term, (Identity, Zero)):
+        return term
+    return TransformedTerm(term, kind, parameter, plane)
 
 
 def t(term, angle, *, plane=(1, 2)):
     """Turn a term in the oriented one-based coordinate plane, in radians."""
     angle, plane = _plane_angle(angle, plane)
-    if isinstance(term, (Identity, Zero)):
-        return term
-    return TransformedTerm(term, "t", angle, plane)
+    return _transform(term, "t", angle, plane)
 
 
 def s(term, factor):
     """Uniformly scale a term about the origin (zero and negative allowed)."""
-    factor = _normal(_scalar(factor))
-    if isinstance(term, (Identity, Zero)):
-        return term
-    return TransformedTerm(term, "s", factor)
+    return _transform(term, "s", _normal(_scalar(factor)))
+
+
+def d(term, displacement):
+    """Translate a term by an exact vector, preserving labels and edges."""
+    return _transform(term, "d", Vector(displacement))
+
+
+def f(term, normal):
+    """Reflect across the origin hyperplane with a provably nonzero normal."""
+    normal = Vector(normal)
+    if _normal(sum(x*x for x in normal)).is_zero is not False:
+        raise ValueError("reflection normal must be provably nonzero")
+    return _transform(term, "f", normal)
+
+
+def l(term, label):
+    """Set or overwrite the label on every geometric endpoint in a term."""
+    if not isinstance(label, str) or not label:
+        raise ValueError("site label must be a nonempty string")
+    return _transform(term, "l", label)
 
 
 def generator_gram(term):
@@ -194,6 +286,8 @@ class GeometricLattice:
 
     def __init__(self, term):
         self.term = term
+        if any(isinstance(v, Site) for v in generator_labels(term)):
+            raise ValueError("labeled motifs are not lattice bases; use p(motif, periods)")
         self.basis = generator_vectors(term)
         if not self.basis:
             raise ValueError("a nonempty geometric basis is required")

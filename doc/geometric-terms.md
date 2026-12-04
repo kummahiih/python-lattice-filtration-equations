@@ -87,6 +87,9 @@ category graph and its literal identity/zero status.
 
 ## Geometric interpretation and plotting
 
+For displacement, reflection, labels and periodic repetition, see
+[crystal operations](crystal-operations.md).
+
 See the [illustrated examples](geometric-examples.md) for square, triangular,
 rectangular and cubic lattices and a reproducible SVG.
 

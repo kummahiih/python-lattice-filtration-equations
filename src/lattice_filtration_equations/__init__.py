@@ -23,3 +23,10 @@ from .geometric_analysis import GEOMETRIC_RULES, simplify_geometry
 __all__ += ["Vector", "geometric_from_operator", "t", "s", "generator_vectors",
             "generator_gram", "geometric_lattice", "GeometricLattice",
             "GEOMETRIC_RULES", "simplify_geometry"]
+
+from .geometry import Site, generator_labels, d, f, l
+from .crystal import PeriodicCrystal, p
+from .geometric_analysis import CRYSTAL_RULES
+
+__all__ += ["Site", "generator_labels", "d", "f", "l", "PeriodicCrystal", "p",
+            "CRYSTAL_RULES"]
