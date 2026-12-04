@@ -1,7 +1,6 @@
 """Exact group-level cuts, signed witnesses and full incidence quotients."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction as F
-from itertools import product
 from math import gcd, lcm
 from types import MappingProxyType
 
@@ -16,6 +15,8 @@ class Cut:
     comparisons: int
     capacity_bits: int
     scale_bits: int
+    vertices: int
+    edges: int
 
 
 def minimum_cut(matrix):
@@ -36,6 +37,7 @@ def minimum_cut(matrix):
         a[i][j] < 0 or a[i][j] != a[j][i]
         for i in range(n) for j in range(i)):
         raise ValueError("expected symmetric nonnegative capacities and zero diagonal")
+    edges = sum(a[i][j] > 0 for i in range(n) for j in range(i))
     scale = lcm(*(x.denominator for row in a for x in row))
     a = [[x.numerator*(scale//x.denominator) for x in row] for row in a]
     active = list(range(n))
@@ -66,6 +68,7 @@ def minimum_cut(matrix):
                         adds += 1
                         bits = max(bits, a[prev][u].bit_length())
                 parts[prev].update(parts[v])
+                parts[v].clear()
                 active.remove(v)
                 break
             for u in remaining:
@@ -73,7 +76,7 @@ def minimum_cut(matrix):
                 adds += 1
                 bits = max(bits, weights[u].bit_length())
             prev = v
-    return Cut(F(best, scale), side, adds, comps, bits, scale.bit_length())
+    return Cut(F(best, scale), side, adds, comps, bits, scale.bit_length(), n, edges)
 
 
 @dataclass(frozen=True)
@@ -128,6 +131,10 @@ class ShortestWitness:
     vector: GroupVector
     method: str
     cut: Cut = None
+    cuts: tuple = ()
+    search_nodes: int = 0
+    search_pruned: int = 0
+    search_edge_terms: int = 0
 
 
 def _constant(values):
@@ -197,9 +204,12 @@ def _component_shortest(parent, comp, projected, max_groups):
         i, j = index[a], index[b]
         earlier[j].append((i, w*a.size*b.size))
     values = []
+    nodes = pruned = edge_terms = 0
     def visit(cost, nonzero):
-        nonlocal best
+        nonlocal best, nodes, pruned, edge_terms
+        nodes += 1
         if cost >= best.squared:
+            pruned += 1
             return
         i = len(values)
         if i == len(groups):
@@ -208,13 +218,15 @@ def _component_shortest(parent, comp, projected, max_groups):
                                                         if v), "signed branch and bound", cut)
             return
         for v in ((0, 1, -1) if nonzero else (0, 1)):
+            edge_terms += len(earlier[i])
             extra = r*groups[i].size*v*v + sum(
                 w*(values[j]+v)**2 for j, w in earlier[i])
             values.append(v)
             visit(cost+extra, nonzero or v != 0)
             values.pop()
     visit(F(0), False)
-    return best
+    return replace(best, cut=cut, search_nodes=nodes, search_pruned=pruned,
+                   search_edge_terms=edge_terms)
 
 
 def shortest_witness(parent, *, projected=False, max_groups=16):
@@ -222,13 +234,23 @@ def shortest_witness(parent, *, projected=False, max_groups=16):
     if type(max_groups) is not int or max_groups < 1:
         raise ValueError("max_groups must be a positive integer")
     best = None
+    cuts = []
+    nodes = pruned = terms = 0
     for comp in components(parent):
         candidate = _component_shortest(parent, comp, projected, max_groups)
-        if candidate is not None and (best is None or candidate.squared < best.squared):
+        if candidate is None:
+            continue
+        if candidate.cut is not None:
+            cuts.append(candidate.cut)
+        nodes += candidate.search_nodes
+        pruned += candidate.search_pruned
+        terms += candidate.search_edge_terms
+        if best is None or candidate.squared < best.squared:
             best = candidate
     if best is None:
         raise ValueError("zero-dimensional quotient has no nonzero vector")
-    return best
+    return replace(best, cuts=tuple(cuts), search_nodes=nodes,
+                   search_pruned=pruned, search_edge_terms=terms)
 
 
 def primitive(parent, x):
@@ -251,6 +273,42 @@ def primitive(parent, x):
     return divisor == 1
 
 
+@dataclass(frozen=True)
+class CoordinateKernelBlock:
+    """Identity basis of an isolated group, represented by one descriptor."""
+    group: object
+
+    @property
+    def rank(self):
+        return self.group.size
+
+    def at(self, index):
+        return GroupVector(corrections={self.group.at(index): 1})
+
+
+def component_determinant(parent, comp):
+    """Factor the Gram on one integral coordinate component."""
+    from .symbolic_group_lattice import FactoredDeterminant, _det
+    r = parent.regularizer
+    groups = comp.groups
+    if not comp.edges:
+        return FactoredDeterminant(((r, comp.size),))
+    if comp.signs is not None:
+        left = [g for g in groups if comp.signs[g] == 1]
+        right = [g for g in groups if comp.signs[g] == -1]
+        weights = {w for _, _, w in comp.edges}
+        if len(comp.edges) == len(left)*len(right) and len(weights) == 1:
+            p, q, m = sum(g.size for g in left), sum(g.size for g in right), next(iter(weights))
+            return FactoredDeterminant(((r, 1), (r+q*m, p-1),
+                                        (r+p*m, q-1), (r+(p+q)*m, 1)))
+    from math import prod
+    h = tuple(tuple(a.size*parent.diagonal[a] if a == b else
+                    a.size*b.size*parent.pairs.get(tuple(sorted((a, b))), F(0))
+                    for b in groups) for a in groups)
+    return FactoredDeterminant(tuple((parent.diagonal[g], g.size-1) for g in groups)
+                               + ((_det(h)/prod(g.size for g in groups), 1),))
+
+
 class FullKernelQuotient:
     """Projection by all incidence relations; no expanded basis is stored.
 
@@ -263,6 +321,8 @@ class FullKernelQuotient:
         self.components = components(parent)
         self.kernel_rank = sum(c.kernel_rank for c in self.components)
         self.rank = parent.rank-self.kernel_rank
+        self.kernel_basis = tuple(CoordinateKernelBlock(c.groups[0]) if not c.edges else
+                                  _constant(c.signs) for c in self.components if c.kernel_rank)
         self.kernel_gram_factors = tuple(
             (parent.regularizer, c.size) if not c.edges else
             (parent.regularizer*c.size, 1)
@@ -305,10 +365,20 @@ class FullKernelQuotient:
         primitive(self.parent, x)
         return primitive(self.parent, self.coordinates(x))
 
+    def same_class(self, x, y):
+        return self.norm_squared(x)+self.norm_squared(y)-2*self.pairing(x, y) == 0
+
     def determinant(self):
         from .symbolic_group_lattice import FactoredDeterminant
-        return FactoredDeterminant(self.parent.determinant().factors + tuple(
-            (base, -power) for base, power in self.kernel_gram_factors))
+        factors = []
+        for comp in self.components:
+            if not comp.edges:
+                continue  # Entire isolated component disappears, even in the factor list.
+            det = component_determinant(self.parent, comp)
+            if comp.signs is not None:
+                det = det.divided_by(self.parent.regularizer*comp.size)
+            factors.extend(det.factors)
+        return FactoredDeterminant(tuple(factors))
 
     def shortest_witness(self, *, max_groups=16):
         return shortest_witness(self.parent, projected=True, max_groups=max_groups)
