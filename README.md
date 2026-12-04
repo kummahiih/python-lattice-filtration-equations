@@ -99,6 +99,8 @@ and the absolute gap grew a further 4,440 bits. The hybrid tied
 conventional in all three pilots. Under the fixed encoding, these
 results do not support compression or recovery of the notation cost.
 
+[Category substitution v2](research/mdl/category-v2/PILOT-RESULTS.md) repeats the fixed comparison after replacing duplicate graph narration. The v1 reports above remain unchanged.
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit.
