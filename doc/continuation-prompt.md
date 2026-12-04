@@ -7,9 +7,27 @@ The user subsequently requested a library application of lazy category
 metrics. See [LXXX](lazy-lattice.md) and its use in
 [XXXII](degree-laws-translation.md); this does not reopen the archive.
 
+## LXXXI research increment
+
+[Lazy category products](symbolic-group-lattice.md) adds an explicit symbolic
+namespace for generator groups, interprets upstream directed block connections
+without expansion, and proves the complete bipartite Gram determinant,
+primitive signed quotient determinant, and both shortest squared norms.
+The real zero-sum/constant split has an integral gluing index; a separate
+concavity argument reduces general connected bipartite block cuts to
+singletons and whole-group unions. The general enumeration is exponential
+in group count, not in expanded rank. Conventional symbolic block and
+Laplacian formulations are equally strong; no description-length victory
+is established. The upstream pin and archived work remain untouched.
+
+Verification checkpoint: the branch commit and exact-head CI results must
+be obtained from GitHub Actions before any direct integration. No successful
+run is asserted here. No PR is authorized for this increment. A later
+checkpoint must record actual results and resulting main SHA.
+
 ## Established work
 
-The repository contains chapters I–LXXX, mathematical translations,
+The repository contains chapters I–LXXXI, mathematical translations,
 exact Python examples, graph and typed-map certificates, and scoped
 Lean proofs. The original paper's canonical filtration section and
 selected related structural proofs are documented in the
