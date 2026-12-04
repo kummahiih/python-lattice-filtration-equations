@@ -2,6 +2,7 @@
 import unittest
 from fractions import Fraction as F
 from itertools import product, combinations
+from pathlib import Path
 
 from sympy import Matrix
 from lattice_filtration_equations.crystal_filtration import canonical_small_filtration
@@ -106,6 +107,8 @@ class WindowTransitions(unittest.TestCase):
 
     def test_reproducible_illustration(self):
         self.assertEqual(render_svg(),render_svg())
+        image = Path(__file__).resolve().parents[1] / "doc/images/quasicrystal-transitions.svg"
+        self.assertEqual(render_svg(),image.read_text(encoding="utf-8"))
         self.assertIn("0 → 2 → 4",render_svg())
 
 
