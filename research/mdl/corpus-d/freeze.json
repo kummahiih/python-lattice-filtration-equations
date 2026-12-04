@@ -1,0 +1,21 @@
+{
+  "status": "accepted",
+  "corpus": "D",
+  "protocol": "proof-record-v2",
+  "scope_sha256": "cd72e00d7d85717cc6860325e330f86639804e8c451292056df445c732ccc7db",
+  "review_commit": "8ab6be498c9e4afab8c094385ce5ec22f4324a22",
+  "unicode_version": "15.0.0",
+  "targets": [
+    "d01-entry",
+    "d02-block",
+    "d03-bridge",
+    "d04-signed",
+    "d05-quotient",
+    "d06-query"
+  ],
+  "digests": {
+    "conventional": "becc800c5f1e33a2297d6c472229296f86b7b06979a85381356debb144fbdc28",
+    "category": "3ada9ce11f7ec096c7bd3f79ab6ef4767e3176da0554e90f8e5289def4c330e3",
+    "hybrid": "3ba1577ad19d342b9c668a1647e8d6945dc61182f54660d5d3267c6dfccacc13"
+  }
+}
