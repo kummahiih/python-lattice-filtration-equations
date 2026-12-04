@@ -321,6 +321,17 @@ Consequently it suffices to inspect singleton indicators and unions
 of entire groups; complementary singletons have the same quotient
 energy. This is exact even with nonuniform positive block weights.
 
+A strong conventional alternative follows from the same reduction:
+for whole-group unions the quotient objective is an ordinary weighted
+cut on the group nodes with capacities $n_i n_j(w_{ij}+r/n)$,
+including the regularizer on previously absent connections. For the
+original objective, add a distinguished anchor node with an edge
+of capacity $rn_i$ to each group, and take the nonempty side not
+containing the anchor. Standard exact weighted global minimum-cut
+algorithms on these small graphs would therefore avoid exponential
+subset enumeration. The singleton candidates still have to be checked.
+This observation is not an implemented solver or a measured speedup.
+
 The general implementation enumerates at most $2^g$ group unions
 and $g$ singleton types; the default group budget is 16. The
 uniform complete case bypasses this enumeration. This is not a
@@ -414,7 +425,12 @@ Run:
 The example reports retained descriptors, an operation count, literal
 spelling length and measured tracemalloc peak bytes for construction
 and selected queries; the last is not total process RSS or a bound on
-all inputs. Tests expand only small independent reference Grams,
+all inputs. In the verified implementation run 47375692247, the
+million-size demonstration reported 49854 traced peak bytes on Python
+3.10 and 16770 on Python 3.12, with the same retained descriptor counts
+and 32 explicit pairing arithmetic operations. These are measurements
+of the example, not a comparison with another implementation.
+Tests expand only small independent reference Grams,
 use an explicit Schur projection, check all small indicator cuts and
 bounded integer vectors, and distinguish restriction, directed
 duplicates, signed cancellation, nonuniform weights, broken

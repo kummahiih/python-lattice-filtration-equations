@@ -21,7 +21,31 @@ Laplacian formulations are equally strong; no description-length victory
 is established. The upstream pin and archived work remain untouched.
 
 Verification checkpoint: initial candidate fd08213a6d26bc01c07b6f6949768ce1822623c7,
-[push run 47375338977](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47375338977): Lean build passed (21 jobs, including the Cartesian aggregation proof), Python dependency audits passed; Python 3.12 unit suite failed due to a keyword-only math.prod argument and a forbidden Markdown spacing command. Both issues are corrected without changing tests or pins. Independent local exact controls passed on 48 complete bipartite parameter cases and 1000 weighted cut objectives. The corrected head requires its own full CI before direct integration. No PR is authorized.
+[push run 47375338977](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47375338977): Lean build passed (21 jobs, including the Cartesian aggregation proof), Python dependency audits passed; Python 3.12 unit suite failed due to a keyword-only math.prod argument and a forbidden Markdown spacing command. Both issues are corrected without changing tests or pins. Independent local exact controls passed on 48 complete bipartite parameter cases and 1000 weighted cut objectives. The corrected implementation commit is
+`1d2aa92a0767d5a61d1dfcb59cafd7d1057a8aa7`;
+[exact-head push run 47375692247](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47375692247)
+completed successfully: Python 3.10 and 3.12 each ran 400 unit tests
+(including all five Markdown checks and five new symbolic-group methods),
+1464 doctests across 98 documents, and 80 executable example modules.
+Both pip checks, pinned-source checks and both audit commands succeeded;
+no known vulnerabilities were reported for audited packages. The two
+non-PyPI project packages could not be audited by the advisory service,
+so the upstream source pin and existing coverage limitations remain.
+Lean built 21 jobs, including the Cartesian aggregation proof (finite
+integer lists, not Euclidean determinant or quotient geometry). The
+million-group example reported two stored groups, one directed block,
+one weighted block, two diagonal scalars, no expanded generators,
+features or full Gram entries, four determinant factors and 32
+explicit arithmetic operations for the two-singleton cross query.
+Traced peak Python allocation was 49854 bytes (3.10) and 16770 bytes
+(3.12); this is not process RSS or a universal bound. GitHub-rendered
+math was unavailable for browser inspection; source checks passed.
+The final documentation checkpoint requires its own exact-head run
+before integration; record the final ref and post-push checks in the
+integration report. No PR is authorized. The temporary branch named
+research/lxxxi-symbolic-generator-groups was concurrently advanced by
+another actor; it was not overwritten. The implementation is on
+research/lxxxi-group-cut-factorization.
 
 ## Established work
 
