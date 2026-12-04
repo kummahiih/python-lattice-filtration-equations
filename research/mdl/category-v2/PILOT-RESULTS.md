@@ -15,6 +15,14 @@ source-paper lane has no counterpart in D. E is a new pair on an expanded, match
 it has no separate hybrid lane. The incremental comparison below
 applies only to A–C.
 
+## Corpus D follow-up
+
+The [shortcut-only D variant](../corpus-d/SHORTCUT-ONLY.md) keeps the same
+six judgments and restores the conventional signed-cancellation proof.
+It scores 32,368 bits, 328 more than the frozen graph packet and 4,440
+more than factored conventional. This post-hoc measurement does not
+replace the frozen row above.
+
 ## Incremental comparison
 
 | Extension | Conventional added bits | Category v2 added bits | Change in category gap |
