@@ -32,7 +32,7 @@ pair constructor still rejects it. Ordinary labels are not accepted here.
 The original C, +, *, and - still act on ordinary category objects
 whose labels happen to be GeneratorGroup instances. Each frozen
 directed block edge expands mathematically to one pair feature of
-weight $m>0$ per ordered member pair. Addition is set union, not
+weight $m\gt0$ per ordered member pair. Addition is set union, not
 addition of weights; opposite directed edges are distinct and their
 weights add in the metric. Subtraction discards block edges according
 to upstream semantics. Explicit groups can retain isolated generators.
@@ -41,7 +41,7 @@ interpretation of [LXXX](lazy-lattice.md), not a change to the algebra.
 Contextual graph equality, typed-map equality, integral isometry, and
 equality of numerical invariants are separate claims.
 
-For two groups of sizes $p,q$, put $n=p+q$ and regularizer $r>0$.
+For two groups of sizes $p,q$, put $n=p+q$ and regularizer $r\gt0$.
 Let $s_A(x)$ and $s_B(x)$ be the coefficient sums in each group.
 Expansion of each pair feature once gives
 
@@ -125,7 +125,7 @@ a(q-b)+(p-a)b.
 $$
 
 Assume $p\le q$ by symmetry. If $a=0$ or $a=p$, a nontrivial
-cut has at least $p$ edges. If $0<a<p$, the expression is affine
+cut has at least $p$ edges. If $0\lt a\lt p$, the expression is affine
 in $b$ and its minimum on $0\le b\le q$ is at least $q$.
 The bound $p$ is attained by a singleton on the second side.
 This includes $p=1$ and $p=q=1$. Integer differences across a
@@ -243,7 +243,7 @@ Let $a_g$ count selected vertices in group $g$, and $t=\sum_g a_g$.
 The cut weight is
 
 $
-\sum_{g<h}w_{gh}\bigl(a_g(n_h-a_h)+(n_g-a_g)a_h\bigr).
+\sum_{g\lt h}w_{gh}\bigl(a_g(n_h-a_h)+(n_g-a_g)a_h\bigr).
 $
 
 For fixed other counts this expression is affine in $a_g$.

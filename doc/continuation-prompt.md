@@ -106,6 +106,13 @@ completed successfully on 2026-12-04.
 The mathematical implementation is verified at the commit above.
 The evidence-recording and unused-simp cleanup commit must itself
 pass exact-head push CI before direct fast-forward integration.
+While it was running, main advanced to
+[865e7371fc7fe3e049563801b99428449200470d](https://github.com/kummahiih/python-lattice-filtration-equations/commit/865e7371fc7fe3e049563801b99428449200470d)
+with three non-overlapping Chapter LXXX rendering and contributor
+instruction fixes. The integration candidate preserves those files
+exactly and includes both histories; it needs its own exact-head CI.
+LXXXI uses the user's requested display dollar delimiters consistently,
+and follows the updated raw-angle-bracket restriction.
 No pull request is requested. For the resulting main verification,
 inspect [main push CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/workflows/tests.yml?query=branch%3Amain)
 and compare its head SHA to live main. This checkpoint does not
