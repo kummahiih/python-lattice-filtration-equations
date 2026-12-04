@@ -160,7 +160,9 @@ class SymbolicGroupLattice:
         return dots, sx, sy
 
     def pairing(self, x, y):
-        dots, sx, sy = self._pair_data(x, y)
+        return self._pairing_data(*self._pair_data(x, y))
+
+    def _pairing_data(self, dots, sx, sy):
         return sum((self.diagonal[g]*dots[g] for g in self.groups), Fraction(0)) + sum(
             (w*(sx[a]*sy[b]+sx[b]*sy[a])
              for (a, b), w in self.pairs.items()), Fraction(0))
@@ -300,14 +302,14 @@ class SignedGroupQuotient:
         self.line_squared = parent.rank*parent.regularizer
         self.pivot = parent.groups[0].at(0)
 
-    def _signed_sum(self, x):
-        totals = self.parent._moments(x)[3]
+    def _signed_sum(self, totals):
         return sum((self.line.constants[g]*totals[g] for g in self.parent.groups),
                    Fraction(0))
 
     def pairing(self, x, y):
-        return self.parent.pairing(x, y) - (
-            self.parent.regularizer*self._signed_sum(x)*self._signed_sum(y)
+        dots, sx, sy = self.parent._pair_data(x, y)
+        return self.parent._pairing_data(dots, sx, sy) - (
+            self.parent.regularizer*self._signed_sum(sx)*self._signed_sum(sy)
             / self.parent.rank)
 
     def norm_squared(self, x):
