@@ -2,6 +2,8 @@
 
 Before changing this repository, read:
 
+- [Research neighbors](neighbors.md) — collected primary references, how they relate to this project, and the limits of novelty claims.
+
 - [Research continuation prompt](doc/continuation-prompt.md) — mathematical context, established results, open research problems and verification workflow. Its checkpoint is historical; inspect the current main branch and subsequent PRs before relying on counts or proposed next tasks.
 - [Dependency vulnerability assessment](doc/vulnerability-assessment.md) — dependency inventory, known advisories, integrity controls, residual risks and security review procedure.
 - [Parametric families](doc/parametric-families.md) and [Lean proof scope](lean/README.md) for current mathematical results and limits.

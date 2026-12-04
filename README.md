@@ -334,6 +334,9 @@ for contributors and coding agents.
 
 [Continuation prompt](doc/continuation-prompt.md): research checkpoint and next experiments for the unified collection above.
 
+[Research neighbors](neighbors.md): collected references on description length,
+lattice filtration, graph expressions and related methods.
+
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
 Version 0.2.0 adds graph-to-lattice embedding, exact rank-two filtration-guided
 factorization candidates, and a direct neighborhood-intersection control.
