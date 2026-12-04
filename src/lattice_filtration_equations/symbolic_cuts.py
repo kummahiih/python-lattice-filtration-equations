@@ -95,6 +95,16 @@ class Component:
             return self.size
         return int(self.signs is not None)
 
+    def complete_parameters(self):
+        if not self.edges or self.signs is None:
+            return None
+        left = [g for g in self.groups if self.signs[g] == 1]
+        right = [g for g in self.groups if self.signs[g] == -1]
+        weights = {w for _, _, w in self.edges}
+        if len(self.edges) != len(left)*len(right) or len(weights) != 1:
+            return None
+        return sum(g.size for g in left), sum(g.size for g in right), next(iter(weights))
+
 
 def components(parent):
     neighbors = {g: {} for g in parent.groups}
@@ -166,6 +176,9 @@ def _cut(comp, r, projected):
     selected = cut.side
     if not projected and k in selected:
         selected = frozenset(range(k+1))-selected
+    elif projected and len(selected) > k-len(selected):
+        # Complement changes only the sign of the class. Store fewer constants.
+        selected = frozenset(range(k))-selected
     return cut, tuple(groups[i] for i in sorted(selected))
 
 
@@ -178,9 +191,7 @@ def _component_shortest(parent, comp, projected, max_groups):
     best = ShortestWitness(parent.diagonal[g]-penalty, _singleton(g), "singleton")
     if comp.signs is not None:
         # Keep the existing uniform complete bipartite closed form.
-        left = [g for g in comp.groups if comp.signs[g] == 1]
-        right = [g for g in comp.groups if comp.signs[g] == -1]
-        if len(comp.edges) == len(left)*len(right) and len({w for _, _, w in comp.edges}) == 1:
+        if comp.complete_parameters() is not None:
             if not projected and r*n < best.squared:
                 return ShortestWitness(r*n, _constant(comp.signs), "complete kernel")
             return best
@@ -233,6 +244,12 @@ def shortest_witness(parent, *, projected=False, max_groups=16):
     """Exact minimum, componentwise; projected means the entire kernel."""
     if type(max_groups) is not int or max_groups < 1:
         raise ValueError("max_groups must be a positive integer")
+    if not projected:
+        # Every nonzero integral vector costs at least r. An isolated
+        # coordinate attains it, regardless of other component complexity.
+        for g in parent.groups:
+            if parent.diagonal[g] == parent.regularizer:
+                return ShortestWitness(parent.regularizer, _singleton(g), "isolated")
     best = None
     cuts = []
     nodes = pruned = terms = 0
@@ -293,14 +310,11 @@ def component_determinant(parent, comp):
     groups = comp.groups
     if not comp.edges:
         return FactoredDeterminant(((r, comp.size),))
-    if comp.signs is not None:
-        left = [g for g in groups if comp.signs[g] == 1]
-        right = [g for g in groups if comp.signs[g] == -1]
-        weights = {w for _, _, w in comp.edges}
-        if len(comp.edges) == len(left)*len(right) and len(weights) == 1:
-            p, q, m = sum(g.size for g in left), sum(g.size for g in right), next(iter(weights))
-            return FactoredDeterminant(((r, 1), (r+q*m, p-1),
-                                        (r+p*m, q-1), (r+(p+q)*m, 1)))
+    complete = comp.complete_parameters()
+    if complete is not None:
+        p, q, m = complete
+        return FactoredDeterminant(((r, 1), (r+q*m, p-1),
+                                    (r+p*m, q-1), (r+(p+q)*m, 1)))
     from math import prod
     h = tuple(tuple(a.size*parent.diagonal[a] if a == b else
                     a.size*b.size*parent.pairs.get(tuple(sorted((a, b))), F(0))
@@ -344,7 +358,7 @@ class FullKernelQuotient:
     def pairing(self, x, y):
         dots, sx, sy = self.parent._pair_data(x, y)
         r = self.parent.regularizer
-        value = self.parent.pairing(x, y)
+        value = self.parent._pairing_data(dots, sx, sy)
         for comp in self.components:
             if not comp.edges:
                 value -= r*dots[comp.groups[0]]
