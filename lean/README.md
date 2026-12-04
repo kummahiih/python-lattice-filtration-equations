@@ -359,3 +359,9 @@ geometric quotient metric or a general lattice decomposition.
 correction signs, cancellation and bridge pivot positivity for
 Corpus E. No claim is made that it proves the geometric quotient
 argument or measures the size of equivalent Lean proofs.
+
+[SymbolicGroupLattice.lean](SymbolicGroupLattice.lean) is the LXXXI
+finite integer-list proof of Cartesian pair-feature bilinear aggregation.
+It does not prove spectral determinants, real orthogonal projections,
+integral saturation or the cut-minimum theorem; those are mathematical
+arguments in the chapter, not Lean claims.
