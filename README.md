@@ -2,106 +2,35 @@
 
 A small classical research prototype that computes exact canonical filtrations of selected Euclidean lattices and expresses the resulting inclusion graphs with [python-category-equations](https://github.com/kummahiih/python-category-equations). Inspired by the canonical filtration used in Anthropic's November 2026 [lattice research](https://github.com/anthropics/formal-math/tree/main/lattices), not an implementation of its quantum algorithm or a cryptographic attack.
 
-## Research objective: a Minimum Description Length test
+## Research objective and archived MDL experiments
 
-The primary research question is whether category equations provide a
-more economical mathematical language, rather than merely another way
-to draw relationships. The test corpus is the filtration-related mathematical proof structure
-of Anthropic's *Galactic quasi-polynomial quantum algorithms for integral
-and module lattices*, rather than every argument in the paper. Complete
-the selected source-grounded translations; then clean, consolidate and
-simplify the proofs before evaluating the result. See the
-[proof index](doc/source-proof-index.md) and
-[continuation prompt](doc/continuation-prompt.md).
+The research question is whether category equations reduce the total
+description length of a mathematical theory while preserving its
+deductive content. The completed experimental phase studied the
+filtration-related mathematics of Anthropic's paper and two separate
+factored-lattice workloads.
 
-Three nested corpora measure whether reuse amortizes the notation cost:
+**Status: archived preliminary experiments, not a final verdict.**
+The measured category presentations were longer than their conventional
+counterparts. However, repeated user interventions identified redundant
+definitions, duplicate deductions and missed shortcuts. Reproducing the
+bit counts does not establish that the competing descriptions were
+adequately optimized. The experiments do not establish that the notation
+cannot achieve compression.
 
-| Corpus | Subject-defined scope |
-| --- | --- |
-| A | Section 10, canonical filtration theory and its necessary dependencies |
-| B | A plus structural determinant and filtration mathematics of Section 11 and relevant dependencies |
-| C | B plus the broader structural theory of tensor products, Weyl filtrations, weighted flags and maximal slopes, emphasizing Sections 20, 21 and 25 and their dependencies |
+See the [MDL experiment archive](research/mdl/README.md) for the frozen
+results, methodology, revisions, known limitations and reproduction
+instructions. All proof packets, translations, executable examples,
+regression tests and Lean checks remain available at their original
+paths. The [source proof index](doc/source-proof-index.md) records
+mathematical coverage; the [continuation prompt](doc/continuation-prompt.md)
+is the current research checkpoint.
 
-Record a precise item manifest and dependency closure before measuring
-compression. Preserve the existing translations but defer unrelated
-material. Include all difficult proofs in the selected scope, not only
-proofs that compress well. Report each corpus separately and distinguish
-any preliminary results from conclusions about the expanded theory.
-Do not claim whole-paper coverage from this subject-defined selection.
-
-Start with the [MDL corpus manifest and Corpus A audit](doc/mdl-corpus-manifest.md). The preliminary comparison follows the audited A corpus and does not wait for B or C.
-
-**Falsifiable hypothesis:** category equations reduce the total
-description length of the theory while preserving its deductive content.
-The cost of introducing the notation, its semantics, inference rules
-and any additional mathematical certificates must be earned back by
-reuse across the proofs. A short expression that omits an essential
-geometric premise or shifts its proof into a helper library is not a
-compression of the same theory.
-
-Compare four presentations of the same corpus:
-
-| Presentation | Role |
-| --- | --- |
-| Original Anthropic proof | Unmodified reference baseline |
-| Cleaned conventional proof | Strong baseline, with the same opportunity for simplification |
-| Cleaned category-equation proof | Test of the notation |
-| Hybrid proof | Identify where the notation helps and where ordinary mathematics is simpler |
-
-Use a fixed common background and a declared encoding. Count definitions,
-reusable lemmas, proof rules and proof bodies once per presentation, including
-any extra machinery needed to interpret or verify them. Compare equivalent
-statements and hypotheses, not just selected examples or diagrams.
-Use normalized mathematical tokens and counts of independent definitions
-and rules as diagnostic measures; use a fixed, reproducible code length in
-bits (including language-specific overhead and any dictionary/model costs)
-as the primary MDL-inspired comparison. Formal proof size under comparable
-libraries and automation is a separate corroborating measure.
-
-Freeze the corpus, encoding, shared background, evaluation rules and
-decision criterion before final scoring, and give the conventional and
-category-equation versions comparable simplification effort. Report both
-absolute and relative lengths, the amortization of notation costs and
-sensitivity to reasonable alternative encodings. These are practical
-MDL-inspired measurements, not exact Kolmogorov complexity or a proof of
-global shortestness.
-
-If the cleaned category-equation presentation does not beat the cleaned
-conventional baseline after all required costs are included, reject the
-compression hypothesis for this corpus and protocol. A hybrid improvement
-would support only selective usefulness, not superiority of the full
-notation. A negative result is an intended possible outcome, not a reason
-to change the metric or selectively remove difficult proofs. Machine
-verification, proof discovery and pedagogical benefits are distinct
-hypotheses and must not be inferred from length alone.
-
-### Paranoid proof cross-check
-
-`--paranoid` is the review standard, not a command-line option.
-Before scoring, read each proof against the pinned paper and check
-that all four presentations prove the same claim under the same
-hypotheses. Verify every dependency, quotient metric, sign, strict
-endpoint and rank-zero convention. Try to break each shortcut with
-a boundary case or a counterexample, especially when two diagrams
-have the same shape. Record which steps Lean actually verifies and
-which it assumes. Keep the scores hidden while reviewing, and do
-not score while a material discrepancy is open. See the [review queue](research/mdl/corpus-a/REVIEW-QUEUE.md)
-and the [threshold residual counterexamples](doc/mdl-threshold-residual-review.md).
-
-The [revised MDL results](research/mdl/category-v2/PILOT-RESULTS.md)
-are the reported comparison for A, B and C. The category proofs are
-4.23%, 3.17% and 2.20% larger than the cleaned conventional proofs,
-respectively. The hybrid ties conventional in all three. The revised
-presentation replaces duplicate graph explanations; it is a
-post-hoc comparison of the same selected proofs and fixed encoding.
-
-The same [comparison chart](research/mdl/category-v2/PILOT-RESULTS.md)
-also reports [Corpus D](research/mdl/corpus-d/PILOT-RESULTS.md), a
-separate workload for equally factored inputs and local quotient queries.
-
-The [optimization operation map](research/mdl/corpus-e/OPERATION-MAP.md)
-traces the D operations and related A–C proof sites before a matched
-optimized comparison. See the [complete paired results](research/mdl/corpus-e/PILOT-RESULTS.md).
+The previous experiments are closed. Do not resume translation or
+run more MDL comparisons automatically. Any future comparison must
+first validate a simplification procedure that can replace rather than
+duplicate deductions, eliminate unused definitions, and choose graph
+notation selectively under the same optimization rules for all methods.
 
 ## Install and run
 
@@ -171,7 +100,7 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LXXVII) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+One continuous collection (I–LXXIX) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
