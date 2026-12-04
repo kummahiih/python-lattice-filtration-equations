@@ -169,11 +169,89 @@ window or point pattern. Ordinary category terms encode the finite
 selected sites with optional labels; no chemical edges are invented
 and no simplification rules or upstream category operations are changed.
 
-## 4. Mathematical results versus material hypotheses
+## 4. Actual rational deformation of the projection lattice
+
+Sections 1–3 deliberately vary an auxiliary metric and the window
+independently. A stronger control changes the actual higher-dimensional
+parent. Let A be any invertible rational matrix in an integral basis
+of a cut-and-project lattice L. The new parent is obtained by applying
+A in coefficient coordinates before either projection. It is
+commensurate with L: for suitable positive integer h,
+
+```math
+h\mathbb Z^d\subset A\mathbb Z^d\subset h^{-1}\mathbb Z^d .
+```
+
+The original physical projection is injective on the rational span,
+because a rational kernel vector can be cleared to an integer one.
+Thus it is injective on the deformed lattice. The internal projection
+remains dense since the new parent contains a scaled copy of the
+original. Combined projection remains invertible. This argument works
+in arbitrary finite parent rank d for a Euclidean cut-and-project scheme
+with these hypotheses. The executable class specializes to the two
+rank-four schemes of LXXXVI.
+
+Clear a common denominator of A, apply the resulting integer matrix
+to the coefficient index, test the original window dilated and shifted
+by that denominator, then divide the physical coordinates by it.
+Every acceptance decision and returned coordinate is exact. The finite
+sample is a box in the new basis (for A4 the fifth sum-zero coordinate
+need not be in the box). The induced Gram and the density ratio relative
+to the undeformed parent with unit window are
+
+```math
+G_A=A^{\mathsf T}GA,\qquad
+\frac{\mathrm{dens}(\Lambda_A(sW))}{\mathrm{dens}(\Lambda(W))}
+=\frac{s^k}{\lvert\det A\rvert}.
+```
+
+In the octagonal case, take two identical triangular coefficient
+blocks with first row (1,t), second row (0,b), where $t^2+b^2=1$
+and b is positive rational. The induced Gram is precisely the paired
+metric from Section 1. Rational triples provide actual cut-and-project
+examples below, at and above the same canonical wall.
+
+    >>> from sympy import Matrix
+    >>> from lattice_filtration_equations.quasicrystal_transitions import RationalParentDeformation
+    >>> t,b = F(4,5),F(3,5)
+    >>> B = Matrix([[1,t],[0,b]])
+    >>> D = RationalParentDeformation(Q,Matrix.diag(B,B).tolist())
+    >>> D.parent_gram() == Matrix(paired_parent_filtration((t,t)).gram)
+    True
+    >>> paired_parent_filtration((t,t)).vertices
+    (0, 2, 4)
+    >>> D.relative_density()
+    Fraction(25, 9)
+
+A second deformation has determinant one: compress the first two
+coefficient axes by one half and expand the last two by two. The
+density is unchanged, and the Gram determinant is unchanged, but
+the parent has a strict rank-two first stage rather than the original
+semistable flag. The physical point (1/2,0) is selected in the new
+model; it is not in the original physical projection at all (injectivity
+on rational coefficients proves this, without finite enumeration).
+
+    >>> D = RationalParentDeformation(Q,Matrix.diag(F(1,2),F(1,2),2,2).tolist())
+    >>> D.parent_gram().det(), D.relative_density()
+    (1, Fraction(1, 1))
+    >>> D.accepts((1,0,0,0)), D.projection((1,0,0,0))
+    (True, (1/2, 0))
+
+![Actual determinant-preserving rational projection deformation](images/quasicrystal-parent-deformation.svg)
+
+Thus equal density and equal total parent covolume do not imply
+equal canonical stages or equal point patterns, even for compatible
+cut-and-project deformations. This is a geometric counterexample,
+not a measured material transformation. Arbitrary rational parent
+matrices can be projected and tested by this class, but their dense
+Gram matrices are not all covered by the canonical filtration solver.
+
+## 5. Mathematical results versus material hypotheses
 
 - **Proved within this family:** exact semistability and strict
   wall, all-rank minima and actual adapted stages; independence
-  of the auxiliary parent metric from the selected point set.
+  of the auxiliary parent metric from the selected point set; and
+  commensurate rational projection deformations with exact density ratios.
 - **Standard model-set theory applied here:** window dilation
   density formula, and the dependence of diffraction amplitudes
   on the Fourier transform of the window. See Baake and Grimm,
@@ -197,15 +275,15 @@ and no simplification rules or upstream category operations are changed.
   boundary or elastic constant is predicted by the rational wall.
 
 The previous semistability proof for weighted pentagonal A4 is unchanged.
-General broken-symmetry A4 metrics and general nonorthogonal high-rank
-filtration discovery remain unsupported. The paired Gram family is a
+General canonical filtration discovery for broken-symmetry A4 metrics
+and nonorthogonal high-rank matrices remains unsupported. The paired Gram family is a
 special exact construction; no mathematical priority or new Lean
 formalization is claimed.
 
-## 5. Reproduction and security
+## 6. Reproduction and security
 
 ```bash
-python -m lattice_filtration_equations.quasicrystal_transition_examples --svg doc/images/quasicrystal-transitions.svg
+python -m lattice_filtration_equations.quasicrystal_transition_examples --svg doc/images/quasicrystal-transitions.svg --deformed-svg doc/images/quasicrystal-parent-deformation.svg
 python -m doctest -v doc/quasicrystal-transitions.md
 python -m unittest discover -s tests -p test_quasicrystal_transitions.py -v
 ```
