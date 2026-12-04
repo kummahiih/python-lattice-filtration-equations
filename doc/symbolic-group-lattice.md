@@ -316,9 +316,9 @@ is concave in $k_i$. Indeed, after clearing the denominator $n$,
 the latter has the form $f(a)=c+ba-ra^2$ in a single group count.
 For an interval from zero to $h$, the exact chord identity is
 
-$
+$$
 hf(a)-(h-a)f(0)-af(h)=rha(h-a)\ge0
-$
+$$
 
 for $0\le a\le h$; translating the interval handles any lower
 endpoint. Lean checks the denominator-cleared integer identity
