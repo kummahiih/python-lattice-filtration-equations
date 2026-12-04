@@ -47,6 +47,27 @@ research/lxxxi-symbolic-generator-groups was concurrently advanced by
 another actor; it was not overwritten. The implementation is on
 research/lxxxi-group-cut-factorization.
 
+### Concurrent implementation reconciliation
+
+A second independently implemented LXXXI candidate,
+[3f28ae6490353314d1e89076e671d403176b963e](https://github.com/kummahiih/python-lattice-filtration-equations/commit/3f28ae6490353314d1e89076e671d403176b963e),
+passed [exact-head CI 47376841860](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47376841860).
+Main concurrently advanced to
+[6b5b7589ac1fb292bd4fabf265ce9f712575d19d](https://github.com/kummahiih/python-lattice-filtration-equations/commit/6b5b7589ac1fb292bd4fabf265ce9f712575d19d),
+whose single symbolic-group implementation had already passed its own
+[exact-head branch CI 47376828856](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47376828856).
+Both independently obtained the same complete bipartite identities and
+whole-group cut theorem. Keep the integrated GroupVector/range-restriction
+implementation, not a second API or chapter. Reconcile only the additional
+proved integer constant-value determinant and cut-chord identities in
+SymbolicGroupLattice.lean, together with their proof scope. The complementary
+identities passed the independent candidate's Lean build. The new
+reconciliation head requires its own Python, documentation, example,
+audit and Lean verification before a lease-checked fast-forward to main.
+No dependency pins, existing assertions or archived experiments change.
+Use the [main push runs](https://github.com/kummahiih/python-lattice-filtration-equations/actions/workflows/tests.yml?query=branch%3Amain)
+to verify the final head rather than assuming these historical runs cover it.
+
 ## Established work
 
 The repository contains chapters I–LXXXI, mathematical translations,

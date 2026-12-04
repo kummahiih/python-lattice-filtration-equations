@@ -312,7 +312,17 @@ $$
 
 For fixed other counts this is affine in $k_i$. The original
 penalty $rk$ is affine too; the quotient penalty $rk(n-k)/n$
-is concave in $k_i$. Minimizing a concave function on the feasible
+is concave in $k_i$. Indeed, after clearing the denominator $n$,
+the latter has the form $f(a)=c+ba-ra^2$ in a single group count.
+For an interval from zero to $h$, the exact chord identity is
+
+$
+hf(a)-(h-a)f(0)-af(h)=rha(h-a)\ge0
+$
+
+for $0\le a\le h$; translating the interval handles any lower
+endpoint. Lean checks the denominator-cleared integer identity
+and its nonnegativity. Minimizing a concave function on the feasible
 integer interval can always move to one endpoint without increasing
 the value. Each endpoint either fills or empties that group or
 makes the entire cut a singleton (or its complement for the
@@ -436,7 +446,9 @@ bounded integer vectors, and distinguish restriction, directed
 duplicates, signed cancellation, nonuniform weights, broken
 bipartiteness, disconnection, rational data and integral gluing.
 The Lean slice proves the Cartesian bilinear aggregation for
-arbitrary finite lists of integer coefficient pairs, not the
-spectral, integral-quotient or shortest-vector theorems, nor the
-Python evaluator. No archived MDL experiment or paper translation
+arbitrary finite lists of integer coefficient pairs, the constant-value
+operator determinant factorization, and the denominator-cleared chord
+identity and nonnegativity. It does not formalize the spectral splitting,
+integral-quotient or shortest-vector theorems, the rational specialization,
+or the Python evaluator. No archived MDL experiment or paper translation
 is resumed.

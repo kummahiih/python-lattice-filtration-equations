@@ -365,3 +365,10 @@ finite integer-list proof of Cartesian pair-feature bilinear aggregation.
 It does not prove spectral determinants, real orthogonal projections,
 integral saturation or the cut-minimum theorem; those are mathematical
 arguments in the chapter, not Lean claims.
+
+The complementary LXXXI Lean identities `constant_det`, `cut_chord` and
+`cut_chord_nonnegative` establish the integer constant-value determinant
+factorization and the denominator-cleared quadratic chord identity and
+nonnegativity. The real spectral decomposition, primitive quotient,
+level-set and endpoint reduction, rational specialization and Python
+execution are still outside this formalization.
