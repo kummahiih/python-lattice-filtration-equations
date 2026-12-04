@@ -8,7 +8,7 @@ from sympy import Matrix
 from lattice_filtration_equations.crystal_filtration import canonical_small_filtration
 from lattice_filtration_equations.quasicrystal import quasicrystal
 from lattice_filtration_equations.quasicrystal_transitions import (
-    paired_parent_filtration, ScaledWindow, density_ratio,
+    paired_parent_filtration, ScaledWindow, density_ratio, RationalParentDeformation,
 )
 from lattice_filtration_equations import generator_labels
 from lattice_filtration_equations.quasicrystal_transition_examples import render_svg
@@ -110,6 +110,67 @@ class WindowTransitions(unittest.TestCase):
         image = Path(__file__).resolve().parents[1] / "doc/images/quasicrystal-transitions.svg"
         self.assertEqual(render_svg(),image.read_text(encoding="utf-8"))
         self.assertIn("0 → 2 → 4",render_svg())
+
+
+class ActualProjectionDeformations(unittest.TestCase):
+    def test_identity_and_rational_lift(self):
+        for kind in ("octagonal","pentagonal"):
+            Q = quasicrystal(kind)
+            I = RationalParentDeformation(Q,Matrix.eye(4).tolist())
+            for n in product((-1,0,1),repeat=4):
+                raw = n if kind == "octagonal" else (*n,-sum(n))
+                self.assertEqual(I.accepts(n),Q.accepts(raw))
+            n = (1,0,0,0)
+            raw = n if kind == "octagonal" else (*n,-sum(n))
+            self.assertEqual(I.projection(n),Q.projection(raw))
+            self.assertEqual(I.projection(n,internal=True),Q.projection(raw,internal=True))
+            self.assertEqual(I.parent_gram(),Q.parent_gram())
+            self.assertEqual(I.relative_density(),1)
+
+    def test_actual_metric_wall(self):
+        Q = quasicrystal("octagonal")
+        for t,b,ranks in [(F(5,13),F(12,13),(0,4)),
+                          (F(3,5),F(4,5),(0,4)),
+                          (F(4,5),F(3,5),(0,2,4))]:
+            block = Matrix([[1,t],[0,b]])
+            D = RationalParentDeformation(Q,Matrix.diag(block,block).tolist())
+            f = paired_parent_filtration((t,t))
+            self.assertEqual(D.parent_gram(),Matrix(f.gram))
+            self.assertEqual(f.vertices,ranks)
+            self.assertEqual(D.relative_density(),1/b**2)
+
+    def test_same_density_different_pattern_and_flag(self):
+        from lattice_filtration_equations.dual_examples import rational_filtration
+        Q = quasicrystal("octagonal")
+        D = RationalParentDeformation(Q,Matrix.diag(F(1,2),F(1,2),2,2).tolist())
+        self.assertEqual(D.relative_density(),1)
+        self.assertEqual(D.parent_gram().det(),1)
+        self.assertEqual(tuple(s.rank for s in rational_filtration(D.parent_gram().tolist())),(0,2,4))
+        n = (1,0,0,0)
+        self.assertTrue(D.accepts(n))
+        self.assertEqual(D.projection(n),(F(1,2),0))
+        self.assertNotIn(D.projection(n),tuple(Q.points(2)))
+        self.assertEqual(len(generator_labels(D.as_term(1,label="site"))),len(tuple(D.indices(1))))
+        W = ScaledWindow(Q,F(1,2),(F(1,4),0))
+        S = RationalParentDeformation(Q,D.matrix,W)
+        self.assertEqual(S.relative_density(),F(1,4))
+        self.assertEqual(S.parent_gram(),D.parent_gram())
+        self.assertEqual(S.accepts(n),True)
+        with self.assertRaises(ValueError):
+            tuple(D.indices(2,max_candidates=10))
+
+    def test_deformation_domain(self):
+        Q = quasicrystal("octagonal")
+        with self.assertRaises(ValueError):
+            RationalParentDeformation(Q,Matrix.zeros(4).tolist())
+        with self.assertRaises(ValueError):
+            RationalParentDeformation(Q,((1,),))
+        bad = Matrix.eye(4).tolist()
+        bad[0][0] = 0.5
+        with self.assertRaises(TypeError):
+            RationalParentDeformation(Q,bad)
+        with self.assertRaises(ValueError):
+            RationalParentDeformation(Q,Matrix.eye(4).tolist(),ScaledWindow(quasicrystal("pentagonal")))
 
 
 if __name__ == "__main__":
