@@ -1,7 +1,7 @@
 """Turning and scaling preserve the upstream connection semantics."""
 import unittest
 from fractions import Fraction
-from sympy import Matrix, pi, sqrt, symbols, sin, cos, simplify
+from sympy import Matrix, Rational, pi, sqrt, symbols, cos, simplify
 from lattice_filtration_equations.geometry import (
     Vector, geometric_from_operator, t, s, generator_vectors, generator_gram,
     geometric_lattice, TransformedTerm)
@@ -17,7 +17,7 @@ class GeometryTests(unittest.TestCase):
         a, b = C((1, 0)), C((0, 1))
         term = t(a, pi/3)*b
         edges = {(e.source, e.sink) for e in term.operations}
-        self.assertEqual(edges, {((Fraction(1,2), sqrt(3)/2), (0, 1))})
+        self.assertEqual(edges, {((Rational(1,2), sqrt(3)/2), (0, 1))})
         self.assertNotEqual(term, t(a*b, pi/3))
         self.assertEqual(t(a*b, pi/3), t(a, pi/3)*t(b, pi/3))
         self.assertNotEqual(a*b, b*a)
