@@ -349,3 +349,8 @@ produce invariants or prove isotypic occurrence.
 
 LXXVII checks positivity of a weighted sum of supplied integer squares
 in the hexagonal control; it does not prove the slope or transference theorem.
+
+[FactoredLattice.lean](FactoredLattice.lean) checks dot-product vanishing
+for disjoint features, the signed-cancellation control, and the cleared
+local quotient correction in Corpus D. It does not formalize the
+geometric quotient metric or a general lattice decomposition.

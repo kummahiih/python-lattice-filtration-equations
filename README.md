@@ -321,6 +321,8 @@ One continuous collection (I–LXXVII) develops both directions of the same appr
 
 77. [LXXVII — Flag-line degrees and maximal Weyl slopes](doc/maximal-slopes-translation.md): Use tensor-power amplification to bound maximal slope, and separate existential transference from the rational hexagonal check. Run `python -m lattice_filtration_equations.hexagonal_slope_control`.
 
+78. [LXXVIII — Local quotients of factored lattices](doc/factored-lattice-d.md): Read a quotient from a factored block or graph without expanding unrelated rows. Run `python -m lattice_filtration_equations.factored_lattice`.
+
 ## Dependency security
 
 See the [dependency vulnerability assessment](doc/vulnerability-assessment.md)

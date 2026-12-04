@@ -1,0 +1,55 @@
+[
+  {
+    "kind": "proof",
+    "name": "entry-proof",
+    "refs": [
+      "d01-entry",
+      "graph-meet"
+    ],
+    "body": "Demand the weighted meet of the two row restrictions only. Distinct rows with no joined feature have no payload sum and no diagonal term."
+  },
+  {
+    "kind": "proof",
+    "name": "block-proof",
+    "refs": [
+      "d02-block",
+      "graph-meet",
+      "coordinate-split"
+    ],
+    "body": "F repeats the private rectangle from its two basis rows to its own feature. Cross-copy row meets are empty. Within one copy every ordered pair meets in one unit payload, giving diagonal rho+1 and off-diagonal 1. Restrict to that rectangle; the other copies need not be generated. The internal nonzero entry prevents a finer split."
+  },
+  {
+    "kind": "proof",
+    "name": "bridge-proof",
+    "refs": [
+      "d03-bridge",
+      "graph-meet",
+      "block-proof",
+      "coordinate-split"
+    ],
+    "body": "The extra rectangle is O*C(b_0,a_1)*C(z)*O with unit payloads. Its joins affect only these two diagonals and their symmetric cross entry, adding 1 to each. Private-copy meets remain unchanged. The nonzero joins place blocks 0 and 1 in one class, and all later private blocks stay separate."
+  },
+  {
+    "kind": "proof",
+    "name": "signed-proof",
+    "refs": [
+      "d04-signed",
+      "graph-meet",
+      "coordinate-split"
+    ],
+    "body": "Besides the x_i rectangle, add the two single-row arrows to y_i weighted 1 and t. The cross meet has payload products 1,t; diagonal products sum to 2 on either row. The local Gram thus has diagonal rho+2 and off-diagonal 1+t. At t=-1 all rows split; at t=1 each private pair stays joined. Edge support is unchanged between signs."
+  },
+  {
+    "kind": "proof",
+    "name": "quotient-proof",
+    "refs": [
+      "d05-quotient",
+      "subtraction-kernel",
+      "graph-meet",
+      "block-proof",
+      "bridge-proof",
+      "signed-proof"
+    ],
+    "body": "In the b_0 row meet, the pivot including rho is rho+1 in F and rho+2 in B and S. The only possible off-row meets are with a_0 (weight 1 in F and B, 1+t in S) and a_1 (weight 1 in B only). Apply the projection formula to these weights. The correction is supported only there and vanishes at t=-1. No unused copy is inspected."
+  }
+]

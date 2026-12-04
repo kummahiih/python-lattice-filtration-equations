@@ -1,0 +1,13 @@
+[
+  {
+    "kind": "proof",
+    "name": "bridge-proof",
+    "refs": [
+      "d03-bridge",
+      "graph-meet",
+      "block-proof",
+      "coordinate-split"
+    ],
+    "body": "The extra rectangle is O*C(b_0,a_1)*C(z)*O with unit payloads. Its joins affect only these two diagonals and their symmetric cross entry, adding 1 to each. Private-copy meets remain unchanged. The nonzero joins place blocks 0 and 1 in one class, and all later private blocks stay separate."
+  }
+]
