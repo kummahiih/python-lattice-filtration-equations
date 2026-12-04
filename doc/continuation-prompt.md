@@ -64,8 +64,10 @@ compressed graph representation has been established.
 - [LXXXVII — Parent filtration walls and acceptance windows](quasicrystal-transitions.md):
   exact correlated-pair metrics in arbitrary rank, all-rank minima by
   orthogonal-sum convolution, a broken-rotation semistability interval,
-  and independent exact window dilation/translation controls.
-  The auxiliary metric is not a physical strain model.
+  independent exact window dilation/translation controls, and rational
+  commensurate deformations of the actual projection lattice.
+  Neither the auxiliary metric nor the rational deformation is a
+  calibrated physical strain model.
 
 Possible next investigations, if requested: calibrated superspace strain,
 non-block parent deformations (including A4), window covariograms,
