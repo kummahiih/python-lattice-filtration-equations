@@ -7,7 +7,7 @@ without a user request.
 
 The active library explores exact lattice geometry, symbolic category
 equations and their applications. See the [categorized examples](../README.md#research-and-worked-examples-for-human-reasoning)
-for the full chapter index (I–LXXXVII).
+for the full chapter index (I–LXXXVIII).
 
 ## Current research directions
 
@@ -79,6 +79,10 @@ chemical stability, forces or material properties without independent
 physical evidence. The two quasicrystal models are ideal point sets,
 not measured atomic structures; their symmetry certificate is not a
 general rank-four solver.
+
+### Music and composition
+
+- [LXXXVIII — Geometric equations as music](geometric-music.md): exact beat/pitch/duration endpoints, labeled voices, affine motif transformations and an irrational mechanical-word rhythm. MIDI quantization is explicit; WAV retains microtonal frequencies. Connection edges are not additional notes. No new dependencies. Future work: graph-aware music, canonical metric filtrations and voice leading.
 
 ## Mathematical foundations and scope
 

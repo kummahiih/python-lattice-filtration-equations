@@ -58,3 +58,7 @@ def __dir__():
 from .quasicrystal import CutProject, quasicrystal
 
 __all__ += ["CutProject", "quasicrystal"]
+
+from .music import Note, music_notes, fibonacci_rhythm, midi_bytes, wav_bytes, write_music
+
+__all__ += ["Note", "music_notes", "fibonacci_rhythm", "midi_bytes", "wav_bytes", "write_music"]

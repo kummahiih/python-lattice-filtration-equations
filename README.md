@@ -1,6 +1,6 @@
 # Canonical lattice filtration equations
 
-A Python research library for exact lattice geometry and symbolic category equations, built on [python-category-equations](https://github.com/kummahiih/python-category-equations). It provides canonical lattice filtrations, typed lattice maps, symbolic incidence metrics, compressed shortest-vector and quotient computations, and geometric models of crystals and quasicrystals.
+A Python research library for exact lattice geometry and symbolic category equations, built on [python-category-equations](https://github.com/kummahiih/python-category-equations). It provides canonical lattice filtrations, typed lattice maps, symbolic incidence metrics, compressed shortest-vector and quotient computations, and geometric models of crystals, quasicrystals and music.
 
 The filtration work is inspired by Anthropic's November 2026 [lattice research](https://github.com/anthropics/formal-math/tree/main/lattices). This is classical mathematical software, not an implementation of its quantum algorithm or a cryptographic attack.
 
@@ -72,7 +72,7 @@ The separate `canonical_small_filtration` and `canonical_period_filtration` APIs
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 87 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 88 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library application examples
 
@@ -82,6 +82,10 @@ Browse the topic indexes below for all 87 historical chapters, executable exampl
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
 - [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII
+
+#### Music and composition
+
+- [Geometric music and composition](doc/examples/music.md) — LXXXVIII (MIDI and WAV examples)
 
 ### ML-KEM paper examples
 
