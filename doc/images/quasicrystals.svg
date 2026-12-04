@@ -8,6 +8,7 @@
 <rect x="14" y="82" width="528" height="492" rx="14" fill="white" stroke="#dbe3eb"/>
 <text x="30" y="113" font-size="20" font-weight="700" fill="#193049">Eightfold · Ammann–Beenker model</text>
 <text x="30" y="136" font-size="14" fill="#466078">Z⁴ parent · octagonal window</text>
+<g transform="translate(278 313) scale(0.78) translate(-278 -313)">
 <g stroke="#c1d0dd" stroke-width="1" fill="none">
 <line x1="76" y1="248" x2="76" y2="267"/>
 <line x1="76" y1="248" x2="89" y2="235"/>
@@ -1411,10 +1412,12 @@
 <circle cx="480" cy="332" r="2.5" fill="#087f8c"/>
 <circle cx="480" cy="359" r="2.5" fill="#087f8c"/>
 <circle cx="480" cy="378" r="2.5" fill="#087f8c"/>
+</g>
 <text x="30" y="554" font-size="14" fill="#466078">481 points · parent canonical ranks 0 → 4</text>
 <rect x="558" y="82" width="528" height="492" rx="14" fill="white" stroke="#dbe3eb"/>
 <text x="574" y="113" font-size="20" font-weight="700" fill="#193049">Fivefold · circular-window model</text>
 <text x="574" y="136" font-size="14" fill="#466078">A₄ parent · circular window</text>
+<g transform="translate(822 313) scale(0.72) translate(-822 -313)">
 <g stroke="#c1d0dd" stroke-width="1" fill="none">
 <line x1="676" y1="302" x2="676" y2="324"/>
 <line x1="698" y1="236" x2="711" y2="218"/>
@@ -1558,6 +1561,7 @@
 <circle cx="1058" cy="295" r="2.5" fill="#6950a1"/>
 <circle cx="1058" cy="331" r="2.5" fill="#6950a1"/>
 <circle cx="1058" cy="390" r="2.5" fill="#6950a1"/>
+</g>
 <text x="574" y="554" font-size="14" fill="#466078">131 points · parent canonical ranks 0 → 4</text>
 </g>
 </svg>

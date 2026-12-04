@@ -39,6 +39,7 @@ def render_svg(radius=5):
             f'<rect x="{x}" y="82" width="528" height="492" rx="14" fill="white" stroke="#dbe3eb"/>',
             f'<text x="{x+16}" y="113" font-size="20" font-weight="700" fill="#193049">{title}</text>',
             f'<text x="{x+16}" y="136" font-size="14" fill="#466078">{subtitle}</text>',
+            f'<g transform="translate({278+544*j} 313) scale({0.78 if j==0 else 0.72}) translate({-278-544*j} -313)">',
             '<g stroke="#c1d0dd" stroke-width="1" fill="none">',
         ])
         if j==0:
@@ -54,6 +55,7 @@ def render_svg(radius=5):
         out.extend(f'<line x1="{a}" y1="{b}" x2="{c}" y2="{d}"/>' for a,b,c,d in sorted(edges))
         out.append('</g>')
         out.extend(f'<circle cx="{a}" cy="{b}" r="2.5" fill="{color}"/>' for a,b in sorted(screen.values()))
+        out.append('</g>')
         out.append(f'<text x="{x+16}" y="554" font-size="14" fill="#466078">{len(indices)} points · parent canonical ranks 0 → 4</text>')
     out.extend(['</g>','</svg>'])
     return "\n".join(out)+"\n"
