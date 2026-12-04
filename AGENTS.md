@@ -20,8 +20,28 @@ and the runnable example module.
 
 ## Markdown mathematics
 
-For math in Markdown: use `$...$` for inline and `$$...$$` for display so GitHub MathJax renders it.
+Use GitHub-compatible Markdown mathematics in README files, research documentation and GitHub Wiki pages.
 
-This applies to README, research documentation and GitHub Wiki pages. Put display delimiters on their own unindented lines with blank lines around the display. Keep executable doctests, Python snippets and literal category-equation output as code, not math. In Markdown tables use `\lvert` and `\rvert` rather than literal vertical bars inside formulas. GitHub restricts LaTeX macros: never use `\operatorname`; use `\mathrm{...}` instead (add explicit spacing before a variable if needed). Avoid `\tag`, `\hbox` and plain-TeX font switches. For matrix rows on one source line use `\cr` rather than doubled backslashes, which Markdown can consume. Use `\lbrace` and `\rbrace` for literal set braces. When inline math overlaps Markdown syntax, use GitHub's protected inline form ``$`...`$``. See [GitHub mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) and [the documented macro restriction](https://github.com/github/markup/issues/1688). Run the Markdown compatibility test and documentation doctests; inspect the rendered GitHub view where available. Passing source checks is not proof of browser rendering.
+- Use $...$ for ordinary inline math. When inline math overlaps Markdown syntax, use GitHub's protected inline form ``$`...`$``.
+- Prefer fenced display math blocks (three backticks followed by `math`); existing $$...$$ display blocks are also supported. Put fences or display delimiters on their own unindented lines with blank lines outside the block. Do not mix the two display syntaxes.
+- Never put a literal less-than sign inside a math expression: use `\lt` (and use `\gt` for greater-than signs). Raw angle brackets can interact with GitHub's HTML/Markdown processing even inside fenced math blocks, producing misleading brace errors. For example, write `\sum_{i\lt j}`, not `\sum_{i<j}`. Use `\le`, `\ge`, `\subsetneq` and other appropriate commands for the corresponding relations.
+- In Markdown tables use `\lvert` and `\rvert` rather than literal vertical bars inside formulas. GitHub restricts LaTeX macros: never use `\operatorname`; use `\mathrm{...}` instead (add explicit spacing before a variable if needed). Avoid `\tag`, `\hbox` and plain-TeX font switches. For matrix rows on one source line use `\cr` rather than doubled backslashes, which Markdown can consume. Use `\lbrace` and `\rbrace` for literal set braces.
+- Keep executable doctests, Python snippets and literal category-equation output as code, not math. Prefer fenced `pycon` for interactive Python examples, `python` for Python source and `bash` for shell commands. Leave a blank line after the final expected doctest output and before the closing fence so Python's doctest parser does not treat the fence as expected output. Preserve prompts, expected outputs and mathematical semantics when reformatting.
+
+Regression example from [LXXX, Section 4](doc/lazy-lattice.md):
+
+```math
+Q(y)=\sum_{ij\in H}w_{ij}(y_i-y_j)^2+
+\frac{r}{n}\sum_{i\lt j}(y_i-y_j)^2.
+```
+
+See [GitHub mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) and [the documented macro restriction](https://github.com/github/markup/issues/1688).
+
+Before submitting Markdown changes:
+
+1. Check all changed math expressions (including existing expressions in edited sections) for raw angle brackets, balanced braces and matching delimiters, unsupported macros and Markdown-sensitive characters. Exclude ordinary code blocks from math-only checks.
+2. Run the existing Markdown compatibility test and documentation doctests, including `python -m doctest -v doc/lazy-lattice.md` when changing that chapter.
+3. Inspect the actual GitHub-rendered view of the changed file or PR where available. Confirm that each changed equation renders without errors and the code examples remain readable. Changing display delimiters alone is not a fix for unsafe LaTeX tokens.
+4. Passing source checks is not proof of browser rendering. If the rendered GitHub view or any required tests are unavailable, explicitly report what was not verified rather than claiming success.
 
 Work on a branch and open a PR. Run the existing Python 3.10/3.12 unit tests, documentation doctests, example modules, dependency audit and Lean build. Merge only after all required checks for the exact PR head are successful. Do not publish packages unless explicitly requested.
