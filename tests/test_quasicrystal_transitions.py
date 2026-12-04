@@ -1,0 +1,112 @@
+"""Regression and independent small-rank controls for chapter LXXXVII."""
+import unittest
+from fractions import Fraction as F
+from itertools import product, combinations
+
+from sympy import Matrix
+from lattice_filtration_equations.crystal_filtration import canonical_small_filtration
+from lattice_filtration_equations.quasicrystal import quasicrystal
+from lattice_filtration_equations.quasicrystal_transitions import (
+    paired_parent_filtration, ScaledWindow, density_ratio,
+)
+from lattice_filtration_equations import generator_labels
+from lattice_filtration_equations.quasicrystal_transition_examples import render_svg
+
+
+class ParentTransitions(unittest.TestCase):
+    def test_exact_walls_and_symmetry(self):
+        Q = quasicrystal("octagonal")
+        U = Q.rotation_matrix()
+        for t,ranks in [(0,(0,4)),(F(1,2),(0,4)),(F(3,5),(0,4)),
+                        (F(3,4),(0,2,4)),(-F(3,4),(0,2,4))]:
+            result = paired_parent_filtration((t,t))
+            self.assertEqual(result.vertices,ranks)
+            G = Matrix(result.gram)
+            self.assertEqual(U.T*G*U == G,t == 0)
+            B = Matrix(result.stages[-1].basis)
+            self.assertEqual(abs(B.det()),1)
+            for stage in result.stages[1:]:
+                A = Matrix(stage.basis)
+                self.assertEqual((A*G*A.T).det(),result.rank_minima[stage.rank])
+        self.assertEqual(paired_parent_filtration((F(1,2),),unpaired=2).vertices,(0,2,4))
+        self.assertEqual(paired_parent_filtration((F(3,4),),unpaired=2).vertices,(0,1,2,4))
+        self.assertEqual(paired_parent_filtration((F(3,4),)*4,unpaired=3).vertices,(0,4,8,11))
+
+    def test_small_solver_independent(self):
+        for t in (F(0),F(1,2),F(3,5),F(3,4),-F(4,5)):
+            for extra in (0,1):
+                a = paired_parent_filtration((t,),unpaired=extra)
+                b = canonical_small_filtration(a.gram)
+                self.assertEqual(a.vertices,b.vertices)
+                self.assertEqual(a.rank_minima,b.rank_minima)
+                dual = canonical_small_filtration(Matrix(a.gram).inv().tolist())
+                n = len(a.gram)
+                self.assertEqual(dual.vertices,tuple(n-r for r in reversed(a.vertices)))
+
+    def test_rank_four_plane_control(self):
+        # Independent bounded integer-pair enumeration: exact fixture control,
+        # not the proof that the box exhausts every primitive plane.
+        vectors = [v for v in product((-1,0,1),repeat=4) if any(v)]
+        for t in (F(1,2),F(3,4)):
+            f = paired_parent_filtration((t,t))
+            g = f.gram
+            def dot(v,w):
+                return sum(v[i]*g[i][j]*w[j] for i in range(4) for j in range(4))
+            norms = {v:dot(v,v) for v in vectors}
+            values = [norms[v]*norms[w]-dot(v,w)**2 for v,w in combinations(vectors,2)]
+            self.assertEqual(min(x for x in values if x>0),f.rank_minima[2])
+
+    def test_domain(self):
+        for t in (1,-1):
+            with self.assertRaises(ValueError):
+                paired_parent_filtration((t,))
+        for t in (0.5,"1/2"):
+            with self.assertRaises(TypeError):
+                paired_parent_filtration((t,))
+        with self.assertRaises(ValueError):
+            paired_parent_filtration(())
+        with self.assertRaises(ValueError):
+            paired_parent_filtration((),unpaired=True)
+
+
+class WindowTransitions(unittest.TestCase):
+    def test_nested_and_original(self):
+        for kind in ("octagonal","pentagonal"):
+            Q = quasicrystal(kind)
+            small = ScaledWindow(Q,F(1,2))
+            base = ScaledWindow(Q)
+            large = ScaledWindow(Q,2)
+            a,b,c = (set(w.indices(2)) for w in (small,base,large))
+            self.assertEqual(b,set(Q.indices(2)))
+            self.assertTrue(a < b < c)
+            self.assertTrue(all(Q.rotate_index(v) in b for v in b))
+            self.assertEqual(len(generator_labels(small.as_term(2,label="site"))),len(a))
+            self.assertEqual(density_ratio(F(1,2),2),F(1,4))
+            self.assertEqual(density_ratio(F(2,3),5),F(32,243))
+
+    def test_translated_and_boundary(self):
+        Q = quasicrystal("octagonal")
+        W = ScaledWindow(Q,1,(F(1,2),0))
+        a = set(W.indices(2))
+        self.assertNotEqual(a,set(Q.indices(2)))
+        self.assertTrue(any(Q.rotate_index(v) not in a for v in a))
+        # n=(1,0,0,0) projects internally to (1,0).
+        # Shift the centre to make the axis support exact using a rational
+        # scale with sqrt(2) support cannot be done on this axis; instead
+        # test the exact disk boundary at radius one via zero at tiny scale.
+        self.assertTrue(W.accepts((1,0,0,0)))
+        self.assertTrue(ScaledWindow(Q,F(1,100)).accepts((0,0,0,0)))
+        with self.assertRaises(ValueError):
+            tuple(W.indices(2,max_candidates=10))
+        with self.assertRaises(NotImplementedError):
+            ScaledWindow(quasicrystal("pentagonal"),1,(1,0))
+        with self.assertRaises(TypeError):
+            ScaledWindow(Q,0.5)
+
+    def test_reproducible_illustration(self):
+        self.assertEqual(render_svg(),render_svg())
+        self.assertIn("0 → 2 → 4",render_svg())
+
+
+if __name__ == "__main__":
+    unittest.main()
