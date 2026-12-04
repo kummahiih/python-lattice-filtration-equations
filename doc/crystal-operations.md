@@ -127,3 +127,6 @@ calculation, or physical stability result is asserted.
 See [illustrated crystal examples](crystal-examples.md) for pictures
 and runnable examples. All operations use the existing exact scalar
 backend, with no additional dependencies.
+
+For exact canonical stages of the supplied periods, see
+[canonical crystal filtrations](crystal-filtration.md).

@@ -7,6 +7,18 @@ The user subsequently requested a library application of lazy category
 metrics. See [LXXX](lazy-lattice.md) and its use in
 [XXXII](degree-laws-translation.md); this does not reopen the archive.
 
+## LXXXV crystal canonical filtrations
+
+[Canonical crystal filtrations](crystal-filtration.md) applies the earlier
+Euclidean canonical polygon and primitive covector identities to rational
+period lattices of rank at most three. Exact finite primal/dual SVP boxes
+produce rank minima; strict hull vertices give saturated stage prefixes.
+Rutile and graphite nominal measured cells separate an axial line and
+basal plane respectively; reciprocal stages reverse. The hexagonal
+transition occurs at (c/a)^4 = 3/4. The motif is not the translation basis;
+no physical stability or diffraction-intensity inference is made. No
+new dependencies or proof translations are introduced.
+
 ## LXXXIV crystal operations
 
 [Crystal operations](crystal-operations.md) add displacement, reflection,

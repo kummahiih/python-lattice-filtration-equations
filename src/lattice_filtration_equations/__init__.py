@@ -30,3 +30,9 @@ from .geometric_analysis import CRYSTAL_RULES
 
 __all__ += ["Site", "generator_labels", "d", "f", "l", "PeriodicCrystal", "p",
             "CRYSTAL_RULES"]
+
+from .crystal_filtration import (GramFiltration, PeriodFiltration, canonical_small_filtration,
+                                 canonical_period_filtration, canonical_crystal_filtration, crystal_stage)
+
+__all__ += ["GramFiltration", "PeriodFiltration", "canonical_small_filtration",
+            "canonical_period_filtration", "canonical_crystal_filtration", "crystal_stage"]

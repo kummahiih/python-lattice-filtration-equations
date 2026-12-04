@@ -188,6 +188,8 @@ Neither collection implements ML-KEM or a cryptographic attack.
 
 84. [LXXXIV — Crystal operations and labeled periodic motifs](doc/crystal-operations.md): Displacement, reflection, labeling, symbolic repetition, affine simplification and [illustrated crystal examples](doc/crystal-examples.md). Run `python -m lattice_filtration_equations.crystal_examples`.
 
+85. [LXXXV — Canonical filtrations of crystal translation lattices](doc/crystal-filtration.md): Exact rational rank-three period filtrations using primal/dual minima and canonical polygon vertices, reported rutile and graphite cells, reciprocal stages and the hexagonal aspect-ratio threshold. Run `python -m lattice_filtration_equations.crystal_filtration_examples`.
+
 ### ML-KEM paper examples
 
 30. [XXX — Translation of the canonical-filtration proof](doc/slope-proof-translation.md): Reconstruct Theorem 10.1 via score cuts, derive the high-to-low rectangle and its residual, and test exact finite models and Lean lemmas.
