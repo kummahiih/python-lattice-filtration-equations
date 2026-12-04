@@ -147,3 +147,10 @@ are not global optimality or general performance guarantees.
 The Lean job in that run timed out during the graph bridge proof;
 the proof was subsequently reorganized around the six proved
 Boolean signatures to avoid unfolding graphs in impossible cases.
+
+## Lazy construction
+
+[LXXX](lazy-lattice.md) makes the grouped expression an executable library
+input with symbolic destination cardinalities. It obtains the cancelling line
+and its projected metric without constructing the incidence or Gram matrices.
+The original contextual and typed quotient checks above remain unchanged.

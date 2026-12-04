@@ -12,10 +12,11 @@ Preserve the distinction between graph equality, exact typed-map equality, geome
 
 Verify every new or updated dependency against its actual upstream metadata and advisory sources. Do not introduce untrusted symbolic parsing or execute user-provided strings. Keep the existing immutable upstream commit pin unless a reviewed change is necessary. Update the checked PyPI wheel hashes and the assessment when dependencies change; do not bypass the audit to make CI pass.
 
-Keep the README research and worked examples for human reasoning in one
-continuous numbered collection. Append new increments to that list, with
-links to human-readable executable documentation and the runnable example
-module; do not create a separate category-equations-first example section.
+Keep the README research and worked examples for human reasoning in two
+subsections: library application examples and ML-KEM paper examples.
+Preserve the historical chapter numbers and append new increments to the
+appropriate subsection, with links to human-readable executable documentation
+and the runnable example module.
 
 ## Markdown mathematics
 

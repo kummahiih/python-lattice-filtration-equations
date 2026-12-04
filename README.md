@@ -88,7 +88,7 @@ The prototype implements two exact cases:
 1. **Orthogonal basis, arbitrary rank.** Sort the squared lengths and group ties. For any rank-r sublattice with integer coefficient basis, Cauchy–Binet expresses its squared covolume as a sum of products of r squared axis lengths times squared integer minors. At least one minor is nonzero, so the covolume is no smaller than that of the r shortest axes. At a strict gap, their span is the unique minimizing rank-r subspace; equal-length axes form a single semistable block. This gives exactly the canonical filtration.
 2. **Arbitrary rank-two positive definite integer Gram matrix.** Gauss reduction finds a primitive shortest vector u with squared norm a. Let D be the Gram determinant. The line Zu is destabilizing exactly when $a^2<D$. If it is, the projected quotient has squared covolume $D/a$, which is strictly greater than a. Otherwise the full lattice is semistable, including equality, and no intermediate step is added. In the destabilizing case the line is unique: two independent vectors with squared lengths a would generate a sublattice of squared covolume at most $a^2<D$, impossible. The returned rank-two basis is unimodular in the original coordinates.
 
-All determinant and threshold computations use Python integers and fractions, not floating-point logarithms. A rank-r quotient's squared covolume is stored as a rational number; its slope is $\log(d)/(2r)$, where $d$ is its squared covolume. The graph uses the actual filtration stages as nodes. The library is not itself a numerical lattice solver: the arithmetic algorithm determines which stages are canonical, then the graph equations encode them.
+All determinant and threshold computations use Python integers and fractions, not floating-point logarithms. A rank-r quotient's squared covolume is stored as a rational number; its slope is $\log(d)/(2r)$, where $d$ is its squared covolume. The graph uses the actual filtration stages as nodes. The library is not a general numerical lattice solver: the filtration arithmetic determines canonical stages, then the graph equations encode them. The separate [lazy incidence constructor](doc/lazy-lattice.md) takes a category equation as input and evaluates its metric directly.
 
 General canonical flag discovery for nonorthogonal lattices of rank three or greater is deliberately unsupported; the worked examples can certify supplied flags with rank-one/two quotients. diagonal Gram matrices are supported at any positive rank. This is not a general Harder–Narasimhan algorithm, a speedup claim, or a recreation of the paper's quantum sampler. The orthogonal method takes $O(n^2)$ input inspection and $O(n\log n)$ sorting; the graph closure uses $O(k^2)$ explicit edges for k stages. Graph term construction may cost more due to upstream implementation details.
 
@@ -100,7 +100,12 @@ General canonical flag discovery for nonorthogonal lattices of rank three or gre
 
 ## Research and worked examples for human reasoning
 
-One continuous collection (I–LXXIX) develops both directions of the same approach: exact lattice geometry expressed in category equations, and category equations used to discover, simplify and deduce mathematical structures with geometric certificates. Each collection explains its mathematical premises, examples, verification and limits; the runnable modules reproduce the corresponding experiments.
+The chapters retain their historical Roman numerals and runnable examples.
+The application examples develop library methods; the paper examples
+study the mathematics behind the lattice paper relevant to ML-KEM.
+Neither collection implements ML-KEM or a cryptographic attack.
+
+### Library application examples
 
 1. [I — Canonical filtration and symbolic equations](doc/worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -165,6 +170,15 @@ One continuous collection (I–LXXIX) develops both directions of the same appro
 
 29. [XXIX — Square closure and safe substitution](doc/square-closure.md): Derive cross-term defects, the greatest nucleus domain containing passing endomorphisms, and a canonical root quotient; exhibit a metric and contextual obstruction.
     Run `python -m lattice_filtration_equations.square_closure_examples`.
+
+78. [LXXVIII — Local quotients of factored lattices](doc/factored-lattice-d.md): Read a quotient from a factored block or graph without expanding unrelated rows. Run `python -m lattice_filtration_equations.factored_lattice`.
+
+79. [LXXIX — Reusing a lattice factorization](doc/optimized-lattice-e.md): Keep unaffected blocks through determinant, repeated quotient and dual queries, and compare the ordinary rank-one and graph-local shortcuts.
+
+80. [LXXX — Category equations as lazy lattice constructors](doc/lazy-lattice.md): Specify incidence lattices with symbolic destination cardinalities; query signed combinations, restrictions, and primitive line quotients without full matrices. The pair-feature shorthand and a minimum-cut proof give exact geometric consequences.
+    Run `python -m lattice_filtration_equations.lazy_lattice_examples`.
+
+### ML-KEM paper examples
 
 30. [XXX — Translation of the canonical-filtration proof](doc/slope-proof-translation.md): Reconstruct Theorem 10.1 via score cuts, derive the high-to-low rectangle and its residual, and test exact finite models and Lean lemmas.
     Run `python -m lattice_filtration_equations.slope_proof`.
@@ -257,10 +271,6 @@ One continuous collection (I–LXXIX) develops both directions of the same appro
 76. [LXXVI — The optimal flag and a minimal isotypic component](doc/isotypic-flag-translation.md): Use strict dominance, opposite-weight pairing and the supplied invariant criterion to prove occurrence. Run `python -m lattice_filtration_equations.isotypic_flag`.
 
 77. [LXXVII — Flag-line degrees and maximal Weyl slopes](doc/maximal-slopes-translation.md): Use tensor-power amplification to bound maximal slope, and separate existential transference from the rational hexagonal check. Run `python -m lattice_filtration_equations.hexagonal_slope_control`.
-
-78. [LXXVIII — Local quotients of factored lattices](doc/factored-lattice-d.md): Read a quotient from a factored block or graph without expanding unrelated rows. Run `python -m lattice_filtration_equations.factored_lattice`.
-
-79. [LXXIX — Reusing a lattice factorization](doc/optimized-lattice-e.md): Keep unaffected blocks through determinant, repeated quotient and dual queries, and compare the ordinary rank-one and graph-local shortcuts.
 
 ## Dependency security
 

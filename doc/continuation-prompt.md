@@ -1,12 +1,15 @@
 # Research continuation prompt
 
 Checkpoint: 2026-12-04. The MDL experimental phase is archived at
-user request. No further experiment, proof translation, or preprint
+user request. No further MDL experiment, proof translation, or preprint
 publication is currently authorized by this prompt.
+The user subsequently requested a library application of lazy category
+metrics. See [LXXX](lazy-lattice.md) and its use in
+[XXXII](degree-laws-translation.md); this does not reopen the archive.
 
 ## Established work
 
-The repository contains chapters I–LXXIX, mathematical translations,
+The repository contains chapters I–LXXX, mathematical translations,
 exact Python examples, graph and typed-map certificates, and scoped
 Lean proofs. The original paper's canonical filtration section and
 selected related structural proofs are documented in the

@@ -69,3 +69,29 @@ The exact checker uses all principal minors, not only the determinant, and is fo
 The local Lean additions check only integer algebra: the cross-multiplied rank-two Schur identity and the combined image/index inequality once the logarithmic degree losses have been supplied. They do not prove positive definiteness, logarithms, or the original number-field statement. Run `python -m lattice_filtration_equations.degree_laws` and `python -m doctest -v doc/degree-laws-translation.md`.
 
 **Next:** translate Duality of Lemma 10.5. It supplies the annihilator bijection and the quotient/subobject isometries used by Corollary 10.8(c), which a formal reversal of graph arrows alone cannot establish.
+
+## Lazy metric construction of the same example
+
+The library application in [LXXX](lazy-lattice.md) supplies a category
+expression instead of the ambient Gram for the opening example:
+
+    >>> from category_equations import from_operator
+    >>> from lattice_filtration_equations import lazy_lattice
+    >>> I, O, C = from_operator(lambda a, b: None)
+    >>> M = lazy_lattice(C("a", "b")*C("shared") + C("a")*C("private"), cardinalities={"shared": 2})
+    >>> v = {"a": 1, "b": -1}
+    >>> M.cancels(v), M.norm_squared(v)
+    (False, Fraction(3, 1))
+    >>> Q = M.quotient(v)
+    >>> Q.entry("b", "b"), Q.line_squared*Q.entry("b", "b")
+    (Fraction(8, 3), Fraction(8, 1))
+
+The shared group contributes twice the square of the sum of coefficients,
+the private group contributes the square of the first coefficient,
+and the regularizer is 1. The category expression replaces the supplied
+ambient Gram in this alternative calculation. The map kills the line,
+but the incidence features do not all vanish on it. The general projected
+metric rule is therefore needed. The determinant product uses the same
+additivity theorem as above; the typed image map, index and norm bound
+still require their own premises. This exact Euclidean illustration is
+not a claim about ML-KEM parameters, security or the paper's quantum algorithm.
