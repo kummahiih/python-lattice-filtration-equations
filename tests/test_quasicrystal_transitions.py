@@ -11,7 +11,7 @@ from lattice_filtration_equations.quasicrystal_transitions import (
     paired_parent_filtration, ScaledWindow, density_ratio, RationalParentDeformation,
 )
 from lattice_filtration_equations import generator_labels
-from lattice_filtration_equations.quasicrystal_transition_examples import render_svg
+from lattice_filtration_equations.quasicrystal_transition_examples import render_svg, render_deformation_svg
 
 
 class ParentTransitions(unittest.TestCase):
@@ -110,6 +110,8 @@ class WindowTransitions(unittest.TestCase):
         image = Path(__file__).resolve().parents[1] / "doc/images/quasicrystal-transitions.svg"
         self.assertEqual(render_svg(),image.read_text(encoding="utf-8"))
         self.assertIn("0 → 2 → 4",render_svg())
+        actual = image.with_name("quasicrystal-parent-deformation.svg")
+        self.assertEqual(render_deformation_svg(),actual.read_text(encoding="utf-8"))
 
 
 class ActualProjectionDeformations(unittest.TestCase):
