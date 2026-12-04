@@ -60,6 +60,16 @@ The remaining preprint work is synthesis, limitations, and independent
 review if arranged; it does not resume a whole-paper translation.
 Do not publish without separate approval.
 
+## Matched optimized comparison after Corpus D
+
+Use the [operation map](../research/mdl/corpus-e/OPERATION-MAP.md)
+to compare the same local factored-lattice obligations in optimized
+conventional and optimized graph-from-D forms. Map the exact operations
+before extracting new reusable lemmas. Determinants, quotients in
+stages, and blockwise duality are distinct tests, not an excuse to
+force either side to expand. Preserve A–D and match the optimization
+budget before freezing and scoring the new comparison.
+
 ## Historical checkpoint: finish the block, then audit A
 
 The Section 15 block closes with [LXIV](flag-lines-translation.md),
