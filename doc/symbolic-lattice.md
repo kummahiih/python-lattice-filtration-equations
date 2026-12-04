@@ -26,7 +26,8 @@ from zero up to size minus one. Distinct namespaces are disjoint by
 definition. Repeated occurrences of the same namespace and size name
 the same group; conflicting sizes and products within one namespace
 are rejected. Partially overlapping intended groups require partition
-into disjoint atoms first. Ordinary labels are not accepted here.
+into disjoint atoms first; if that leaves a within-atom edge, this
+pair constructor still rejects it. Ordinary labels are not accepted here.
 
 The original C, +, *, and - still act on ordinary category objects
 whose labels happen to be GeneratorGroup instances. Each frozen
@@ -166,8 +167,17 @@ weights and regularizers, without a bounded shortest-vector search.
 The first expression describes the same metric up to permutation
 as a complete bipartite graph with sides $A\cup D$ and $B$;
 the second directly constructs all four block connections. The
-first is not a contextual category equality with a reversed edge.
-Recognition checks all group-level neighbors and combined weights.
+first is not a contextual category equality with a reversed edge:
+
+    >>> C(A)*C(B)+C(B)*C(D) == C(A,D)*C(B)
+    False
+    >>> P.determinant().expand() == SymbolicLattice(C(A,D)*C(B)).determinant().expand()
+    True
+
+The second check alone would establish only determinant equality;
+the full coordinate pair formula establishes the stronger integral
+isometry (the identity on the same formal basis). No typed-map
+equality follows. Recognition checks all group-level neighbors and combined weights.
 It replaces the separate tasks of building pairs, discovering the
 kernel signs, and choosing a family-specific determinant and minima
 formula. A weighted bipartite blow-up graph provides the same shortcut.
@@ -203,6 +213,17 @@ A coordinate restriction retains the old diagonal, including
 features incident to omitted generators. Removing graph connections
 instead changes the diagonal. These are different operations.
 
+    >>> i = L.groups[0].at(0)
+    >>> L.restrict([i]).entry(i,i)
+    Fraction(7, 1)
+    >>> X = SymbolicLattice(C(A,B)*C(D,E)-C(A)*C(E))
+    >>> X.entry(A.at(0), E.at(0))
+    Fraction(0, 1)
+
+Restriction stores just the selected finite chart, not the original
+rank. Arbitrary huge non-prefix subsets are not compressed by this
+method; use the underlying sparse pairing for a few queried coordinates.
+
 ## 5. A group-cut rule beyond complete bipartite geometry
 
 The same category construction gives an exact reduction for every
@@ -227,7 +248,18 @@ $
 
 For fixed other counts this expression is affine in $a_g$.
 Adding either regularizer penalty makes it separately concave
-(the original penalty is affine). On the allowed integer interval
+(the original penalty is affine). For the projected penalty, after
+multiplication by $n$, the dependence on one group count is a
+quadratic $f(a)=c+ba-ra^2$. For any interval with endpoints
+zero and $h$,
+
+$
+hf(a)-(h-a)f(0)-af(h)=rha(h-a)\ge0
+$
+
+for $0\le a\le h$. Translation gives the same statement on
+an interval with nonzero lower endpoint. This is the exact
+denominator-cleared chord identity checked in Lean. On the allowed integer interval
 the minimum occurs at an endpoint. If two groups are partially
 selected, one can be pushed to zero or its full size while leaving
 the subset nonempty and proper. Repeat until at most one group
@@ -340,6 +372,7 @@ Run:
     python -m doctest -v doc/symbolic-lattice.md
 
 The Lean slice proves the integer constant-operator determinant
-identity. The spectral decomposition, integral saturation,
-rational specialization, cut bounds and Python correspondence
+identity and the denominator-cleared chord identity and nonnegativity.
+The spectral decomposition, integral saturation, rational specialization,
+level-set decomposition, endpoint reduction and Python correspondence
 are mathematical arguments here, not claimed Lean theorems.

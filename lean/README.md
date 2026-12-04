@@ -361,5 +361,7 @@ Corpus E. No claim is made that it proves the geometric quotient
 argument or measures the size of equivalent Lean proofs.
 
 LXXXI adds `SymbolicLattice.constant_det`, the integer two-group constant-value
-operator determinant factorization. It does not formalize the spectral splitting,
-primitive quotient, cut minima, rational specialization or Python runtime.
+operator determinant factorization, and the denominator-cleared quadratic
+chord identity and nonnegativity in `cut_chord` / `cut_chord_nonnegative`.
+It does not formalize the spectral splitting, primitive quotient, integral
+level-set and endpoint arguments, rational specialization or Python runtime.

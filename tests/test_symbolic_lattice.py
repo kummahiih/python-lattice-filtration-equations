@@ -59,11 +59,24 @@ class SymbolicTests(unittest.TestCase):
         L = SymbolicLattice(term)
         self.check_explicit(L)
         self.assertEqual(L.complete_bipartite(),(3,3,1))
+        merged = C(a,d)*C(b)
+        self.assertNotEqual(term,merged)
+        M = SymbolicLattice(merged)
+        rows = [g.at(i) for g in L.groups for i in range(g.size)]
+        for i,j in product(rows,repeat=2):
+            self.assertEqual(L.entry(i,j),M.entry(i,j))
         self.assertEqual(L.logical_features,9)
         self.assertEqual(SymbolicLattice(term+term).edges,L.edges)
         R = SymbolicLattice(C(a,b)*C(d,e))
         self.check_explicit(R)
         self.assertEqual(R.complete_bipartite(),(5,3,1))
+        removed = SymbolicLattice(C(a,b)*C(d,e)-C(a)*C(e))
+        self.check_explicit(removed)
+        self.assertEqual(removed.entry(a.at(0),e.at(0)),0)
+        self.assertEqual(removed.entry(a.at(0),a.at(0)),2)
+        with self.assertRaises(ValueError):
+            removed.shortest_squared()
+        self.assertGreater(removed.cut_shortest_squared(),0)
         self.assertEqual(L.pairing({a.at(0):1,a.at(1):-1},{b.at(0):1}),0)
         self.assertEqual(L.restrict([a.at(0)]).entry(a.at(0),a.at(0)),4)
         self.assertEqual(L.quotient().entry(a.at(0),a.at(1)),F(-1,6))
@@ -82,6 +95,7 @@ class SymbolicTests(unittest.TestCase):
         self.check_explicit(disconnected)
         with self.assertRaises(ValueError):
             disconnected.quotient()
+        self.assertNotEqual(C(a)*C(b),C(b)*C(a))
         reverse = SymbolicLattice(C(a)*C(b)+C(b)*C(a))
         self.assertEqual(reverse.entry(a.at(0),b.at(0)),2)
         # Z^2 is not its zero-sum + constant sublattice: index two.
