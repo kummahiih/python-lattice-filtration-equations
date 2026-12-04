@@ -2,7 +2,7 @@ name = "lattice_filtration_equations"
 version = "0.1.0"
 srcDir = "lean"
 description = "Formal models of category equations and lattice-guided factorization"
-defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof"]
+defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice"]
 
 [[lean_lib]]
 name = "CategoryEquations"
@@ -24,3 +24,6 @@ name = "ParametricFiltration"
 
 [[lean_lib]]
 name = "SlopeProof"
+
+[[lean_lib]]
+name = "FactoredLattice"

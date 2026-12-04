@@ -1,0 +1,23 @@
+[
+  {
+    "kind": "lemma",
+    "name": "subtraction-kernel",
+    "refs": [
+      "domain",
+      "coordinate-split"
+    ],
+    "body": "For eliminated row e, write d=G(e,e)>0 and w(i)=G(i,e). The projection of surviving basis vector x_i is x_i-w(i)x_e/d. Its pairing with x_e is zero. Taking the pairing of two such projections gives H(i,j)=G(i,j)-w(i)w(j)/d. These projections represent the freely generated quotient; entries with w(i)w(j)=0 are unchanged."
+  },
+  {
+    "kind": "proof",
+    "name": "query-proof",
+    "refs": [
+      "d06-query",
+      "quotient-proof",
+      "bridge-proof",
+      "signed-proof",
+      "subtraction-kernel"
+    ],
+    "body": "Put h=rho+1 and k=rho+2. The two query diagonals and their off-diagonal are: F (h-1/h,h,0); B (h-1/k,k-1/k,-1/k); S(t) (k-(1+t)^2/k,k,0). In all cases a_0,a_1 were uncoupled before projection: the B bridge is b_0 to a_1. Substitute the corresponding pivot and query weights in the projection formula. This uses only the pivot, the two weights and three entries for the chosen rows."
+  }
+]
