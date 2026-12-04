@@ -82,8 +82,9 @@ The [A01–A03 working packets](../research/mdl/corpus-a/foundations/README.md)
 assemble the first block across all four presentations; their checks are
 structural only. The [threshold working packets](../research/mdl/corpus-a/thresholds/README.md)
 extend those drafts through A08, and the [A09–A11 packets](../research/mdl/corpus-a/polygons/README.md)
-close the draft inventory. The [Corpus A pilot](../research/mdl/corpus-a/PILOT-RESULTS.md)
-was run after self-review and input freeze; preserve that snapshot as B extends A.
+close the draft inventory. The [revised results](../research/mdl/category-v2/PILOT-RESULTS.md)
+report all three corpora. Preserve the frozen scope and proof obligations
+as B extends A.
 
 ## Corpus B: structural threshold and determinant theory
 

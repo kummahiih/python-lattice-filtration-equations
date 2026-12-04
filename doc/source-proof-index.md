@@ -10,10 +10,8 @@ The [MDL corpus manifest](mdl-corpus-manifest.md) controls research
 selection and scoring. Corpus A is Section 10 plus necessary
 definitions and dependencies. B adds selected structural Section 11
 results, and C adds structural §§20, 21 and 25 plus needed support.
-The reproduced pilots are linked for
-[A](../research/mdl/corpus-a/PILOT-RESULTS.md),
-[B](../research/mdl/corpus-b/PILOT-RESULTS.md), and
-[C](../research/mdl/corpus-c/PILOT-RESULTS.md). The
+The [revised MDL report](../research/mdl/category-v2/PILOT-RESULTS.md)
+gives the reproduced results for A, B and C. The
 whole-paper inventory below is an archive and source reference,
 not a whole-paper translation backlog. The [foundation audit](mdl-corpus-a-foundations-audit.md)
 the [threshold/characterization audit](mdl-corpus-a-threshold-audit.md),
