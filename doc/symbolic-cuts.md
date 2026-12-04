@@ -549,6 +549,74 @@ boundary tests separately from cut additions/comparisons, rather
 than conflating these counts with CPU time. The uniform complete
 family bypasses both search procedures.
 
+### Recorded measurements
+
+The following values come from the Python 3.12 job of
+[push run 47382626326](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47382626326/job/145214482748),
+code checkpoint `562057b003222445c59d9b0fcdbeb6a35f029ed1`.
+This is one CI observation, not a hardware-independent performance bound.
+
+| Construction | Connected | Disconnected |
+|---|---:|---:|
+| Logical rank | 1000019900 | 1400019903 |
+| Logical pair features | 62577490157200000 | 92502488132172502 |
+| Groups / diagonal scalars | 201 / 201 | 205 / 205 |
+| Directed / combined blocks | 2528 / 2528 | 2528 / 2528 |
+| Incidence kernel rank | 1 | 100000004 |
+| Quotient rank | 1000019899 | 1300019899 |
+| Expanded generators / pair features / full Gram entries | 0 / 0 / 0 | 0 / 0 / 0 |
+| Equation / metadata characters | 1307 / 2736 | 1307 / 2745 |
+| Construction seconds with tracing | 0.070243 | 0.068099 |
+| Peak construction Python bytes | 1866131 | 1582499 |
+
+| Query | Exact squared norm | Seconds with tracing | Peak query Python bytes | Constants / corrections | Numerator / denominator bits |
+|---|---|---:|---:|---:|---:|
+| Connected original | `2020010100001/800000000000` | 4.482716 | 3725140 | 51 / 0 | 41 / 40 |
+| Connected quotient | `15200453981899850199/8000159200000000000` | 5.267962 | 6964768 | 51 / 0 | 64 / 63 |
+| Disconnected original | `1/100000000` | 0.000176 | 696 | 0 / 1 | 1 / 27 |
+| Disconnected quotient | `7600000077/2500000000` | 0.136023 | 521348 | 3 / 0 | 33 / 32 |
+
+The complementary quotient representative reduces the connected
+witness from 150 group constants in the first implementation to 51.
+The isolated-generator lower bound avoids all original-query cut
+and signed-search allocations in the disconnected example.
+
+| Query / cut | Vertices | Positive edges | Phase and contraction additions | Comparisons | Maximum capacity / scale bits |
+|---|---:|---:|---:|---:|---:|
+| Connected original | 202 | 2729 | 1393801 | 1373901 | 93 / 40 |
+| Connected quotient | 201 | 20100 | 1373300 | 1353599 | 117 / 63 |
+| Disconnected original | 0 | 0 | 0 | 0 | none |
+| Disconnected quotient, perturbed region | 51 | 1275 | 23325 | 22149 | 108 / 55 |
+| Disconnected quotient, odd support bound | 4 | 6 | 13 | 12 | 86 / 33 |
+
+In the last query the exact odd-component search visited 13 nodes,
+pruned six, and evaluated 15 settled edge terms. Other bipartite
+regions used the uniform complete formula. Counts omit matrix
+initialization, capacity scaling/LCM, group traversal and bit-operation
+costs; the time and memory measurements include those operations
+inside the timed query. The norm and primitivity checks follow the
+timed interval.
+
+The untraced overlapping path queries used the same exact input
+and agreed with the independent reference in all six cases:
+
+| Groups | Rank | Pair features | Projected | Cut seconds | Enumeration seconds | Enumerated subsets | Boundary tests | Cut additions / comparisons |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| 6 | 6000015 | 5000025000040 | no | 0.000167 | 0.000626 | 63 | 315 | 71 / 61 |
+| 6 | 6000015 | 5000025000040 | yes | 0.000163 | 0.000615 | 62 | 310 | 45 / 39 |
+| 10 | 10000045 | 9000081000240 | no | 0.000273 | 0.014157 | 1023 | 9207 | 265 / 229 |
+| 10 | 10000045 | 9000081000240 | yes | 0.000352 | 0.014368 | 1022 | 9198 | 201 / 173 |
+| 14 | 14000091 | 13000169000728 | no | 0.000454 | 0.301042 | 16383 | 212979 | 651 / 573 |
+| 14 | 14000091 | 13000169000728 | yes | 0.000658 | 0.303766 | 16382 | 212966 | 533 / 467 |
+
+The timings show an improvement on these specific paths; the
+reference's exponential subset count versus the cut solver's cubic
+group-level operation bound explains the scaling difference. These
+are not measurements of optimal description length or a comparison
+against dense expanded Gram methods. In particular we do not claim
+that every instance is faster or that nonbipartite optimization
+has the same complexity.
+
 ## 10. Verification and limits
 
 Independent small tests explicitly construct the pair-feature Gram,
