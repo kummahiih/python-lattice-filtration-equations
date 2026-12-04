@@ -7,7 +7,7 @@ without a user request.
 
 The active library explores exact lattice geometry, symbolic category
 equations and their applications. See the [categorized examples](../README.md#research-and-worked-examples-for-human-reasoning)
-for the full chapter index (I–LXXXVI).
+for the full chapter index (I–LXXXVII).
 
 ## Current research directions
 
@@ -61,9 +61,16 @@ compressed graph representation has been established.
   positive physical/internal plane weights. The real-plane split
   is not an integral lattice flag.
 
-Possible next investigations, if requested: symmetry-breaking parent
-deformations, window-aware invariants, reciprocal geometry, coincidence
-lattices, and comparisons with measured crystal structures. Distinguish
+- [LXXXVII — Parent filtration walls and acceptance windows](quasicrystal-transitions.md):
+  exact correlated-pair metrics in arbitrary rank, all-rank minima by
+  orthogonal-sum convolution, a broken-rotation semistability interval,
+  and independent exact window dilation/translation controls.
+  The auxiliary metric is not a physical strain model.
+
+Possible next investigations, if requested: calibrated superspace strain,
+non-block parent deformations (including A4), window covariograms,
+reciprocal geometry, coincidence lattices, and comparisons with measured
+crystal structures. Distinguish
 the supplied translation lattice from the atomic motif and from the
 maximal translation symmetry. A geometric descriptor does not predict
 chemical stability, forces or material properties without independent
