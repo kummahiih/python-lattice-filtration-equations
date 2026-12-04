@@ -331,6 +331,8 @@ One continuous collection (I–LXXVII) develops both directions of the same appr
 
 78. [LXXVIII — Local quotients of factored lattices](doc/factored-lattice-d.md): Read a quotient from a factored block or graph without expanding unrelated rows. Run `python -m lattice_filtration_equations.factored_lattice`.
 
+79. [LXXIX — Reusing a lattice factorization](doc/optimized-lattice-e.md): Keep unaffected blocks through determinant, repeated quotient and dual queries, and compare the ordinary rank-one and graph-local shortcuts.
+
 ## Dependency security
 
 See the [dependency vulnerability assessment](doc/vulnerability-assessment.md)
