@@ -7,6 +7,18 @@ The user subsequently requested a library application of lazy category
 metrics. See [LXXX](lazy-lattice.md) and its use in
 [XXXII](degree-laws-translation.md); this does not reopen the archive.
 
+## LXXXIII geometric extension
+
+[Turning and scaling](geometric-terms.md) adds exact geometric operations
+`t` and `s` to the lattice package, not the upstream category algebra.
+The directed connection product remains unchanged. The geometric
+simplifier is separate from ordinary category simplification; zero-scale
+difference and different-plane rotation order have negative controls.
+The coordinate-span interpretation accepts a certified independent
+finite basis and supplies exact Gram and finite projection samples.
+It is not the LXXXII pair-feature metric or a general discreteness test.
+No dependencies or archived experiments change.
+
 ## LXXXII research increment
 
 [Exact lattice geometry through symbolic cuts and signed category

@@ -16,3 +16,10 @@ __all__ = ["Stage", "canonical_filtration", "filtration_equations",
            "lattice_candidates", "intersection_candidates", "EGraph", "NodeBudgetExceeded",
            "RewriteWitness", "expression_cost", "SaturationResult", "saturate",
            "context_key", "context_equal"]
+
+from .geometry import Vector, geometric_from_operator, t, s, generator_vectors, generator_gram, geometric_lattice, GeometricLattice
+from .geometric_analysis import GEOMETRIC_RULES, simplify_geometry
+
+__all__ += ["Vector", "geometric_from_operator", "t", "s", "generator_vectors",
+            "generator_gram", "geometric_lattice", "GeometricLattice",
+            "GEOMETRIC_RULES", "simplify_geometry"]
