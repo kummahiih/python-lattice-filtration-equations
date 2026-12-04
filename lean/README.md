@@ -372,3 +372,18 @@ factorization and the denominator-cleared quadratic chord identity and
 nonnegativity. The real spectral decomposition, primitive quotient,
 level-set and endpoint reduction, rational specialization and Python
 execution are still outside this formalization.
+
+## LXXXII: signed levels and symbolic cuts
+
+`SymbolicGroupLattice.lean` now proves `square_ge_self`,
+`equal_sign_levels`, `opposite_sign_levels`, `signed_block_energy`,
+`rowProducts_factor`, `crossProducts_factor`, `quotient_capacity` and
+`projection_shift`. These are integer magnitude-level inequalities,
+Cartesian block aggregation, the anchor sum specialization and
+size-product identity, and denominator-cleared cut capacity and
+kernel-line shift identities. The proofs use no admitted theorems.
+The sign-case count interpretation, full finite-level theorem,
+triangle rounding, global cut algorithm, multiple-component integral
+projection geometry and Python execution are not Lean formalizations.
+See [LXXXII](../doc/symbolic-cuts.md) for those mathematical arguments
+and independent Python regression checks.
