@@ -23,6 +23,14 @@ It scores 32,368 bits, 328 more than the frozen graph packet and 4,440
 more than factored conventional. This post-hoc measurement does not
 replace the frozen row above.
 
+## Corpus E follow-up
+
+The [shortcut-only E variant](../corpus-e/SHORTCUT-ONLY.md) keeps all
+eleven judgments and reuses the already computed quotient for the
+determinant without graph notation. It scores 50,408 bits, 4,344 less
+than frozen graph-from-D and 680 less than frozen optimized conventional.
+This post-hoc measurement does not replace the frozen row above.
+
 ## Incremental comparison
 
 | Extension | Conventional added bits | Category v2 added bits | Change in category gap |

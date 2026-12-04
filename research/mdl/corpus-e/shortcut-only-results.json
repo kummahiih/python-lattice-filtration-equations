@@ -1,0 +1,64 @@
+{
+  "corpus": "E",
+  "comparison": "post-hoc E shortcut-only variant",
+  "protocol": "proof-record-v2",
+  "unicode_version": "15.0.0",
+  "acceptance_commit": "3be7d1fbe1647ca25eb0dfff184aaeb43e294965",
+  "targets": [
+    "d01-entry",
+    "d02-block",
+    "d03-bridge",
+    "d04-signed",
+    "d05-quotient",
+    "d06-query",
+    "e01-rank",
+    "e02-determinants",
+    "e03-quotient-determinants",
+    "e04-in-stages",
+    "e05-dual"
+  ],
+  "restored_conventional_records": [
+    "locality",
+    "entry-proof",
+    "block-proof",
+    "bridge-proof",
+    "signed-proof",
+    "quotient-proof"
+  ],
+  "removed_unused_rules": [
+    "graph-rectangles",
+    "graph-meet"
+  ],
+  "presentations": {
+    "conventional": {
+      "proof_digest": "ca0262f093bbc7364a103ae8c5f8c578151aa0d5f483cb016b9c8cb907967084",
+      "bits": 51088,
+      "framing_bits": 368,
+      "dictionary_bits": 26072,
+      "reference_bits": 24648,
+      "tokens": 2209,
+      "body_tokens": 2008,
+      "payload_sha256": "d21bdacac67c965a8ec45a46eda738a41b757f0f670b139866b0ea32a4b8b901"
+    },
+    "category": {
+      "proof_digest": "f4549ddfd428c560f16b63b87dca38c86321b4fa3ecd650c1cfb26a41a5d6214",
+      "bits": 54752,
+      "framing_bits": 384,
+      "dictionary_bits": 27736,
+      "reference_bits": 26632,
+      "tokens": 2367,
+      "body_tokens": 2152,
+      "payload_sha256": "7489a7d5343d344b0cb815a2f7a7fd8d964ade00774caa618c578078ba37d98d"
+    },
+    "shortcut-only": {
+      "proof_digest": "225c8a3c5eabec23184e9db0ac12548fa0fb4063d4d4ff34f4ac135711e449f7",
+      "bits": 50408,
+      "framing_bits": 368,
+      "dictionary_bits": 25792,
+      "reference_bits": 24248,
+      "tokens": 2177,
+      "body_tokens": 1974,
+      "payload_sha256": "42dbe94b33667ebb866013d5f09d2b0ed8c682d59fc35fe049a9b693df6839a8"
+    }
+  }
+}
