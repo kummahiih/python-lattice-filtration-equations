@@ -328,6 +328,10 @@ zero filtering. For two singleton inputs and one block this is ten.
 The executable example separately reports traced Python allocation
 bytes (current and peak) for construction and queries, starting after
 imports; this is not total process RSS or a universal memory bound.
+The [verified implementation CI run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47375999867)
+reported 53730 current / 54494 peak bytes on Python 3.10 and
+12653 current / 16775 peak bytes on Python 3.12. This measures the
+specified construction and queries on those runners only.
 Exact integer bit costs depend on the input. No measured general
 speedup is asserted.
 

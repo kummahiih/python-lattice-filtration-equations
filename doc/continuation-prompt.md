@@ -67,7 +67,7 @@ is preserved at the immutable pre-archive checkpoint. All earlier
 instructions and research checkpoints in that history are historical,
 not active next tasks.
 
-## LXXXI checkpoint (temporary branch)
+## LXXXI checkpoint (verified implementation)
 
 [Symbolic generator groups](symbolic-lattice.md) extend the pair-feature
 interpretation without expanding generators or pairs. Uniform complete
@@ -80,5 +80,34 @@ reduces the exact shortest norms to singleton and whole-group cuts,
 with bounded exponential enumeration in the number of groups.
 No universal compression advantage, general fast cut solver, or general reduction
 algorithm is claimed. Partial overlaps require disjoint partitioning.
-The verification status is pending exact-head CI; do not integrate before
-Python 3.10/3.12, docs, examples, audits and Lean checks all succeed.
+Verified implementation commit: [b1d569b51e994069a48ef403f8ba5cb23b8d9642](https://github.com/kummahiih/python-lattice-filtration-equations/commit/b1d569b51e994069a48ef403f8ba5cb23b8d9642).
+[Exact-head push CI run 47375999867](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47375999867)
+completed successfully on 2026-12-04.
+
+- Python 3.10 and 3.12: 399 unit tests each, including the Markdown
+  math checks and independent explicit Gram/quotient controls.
+- Documentation: 1462 doctest examples passed, zero failures, on
+  each Python version (98 Markdown file reports).
+- All 80 executable example modules passed on each version.
+- Pinned dependency and pip check steps passed; both audits per
+  version reported no known vulnerabilities in audited packages.
+  The installed-environment audit could not audit the non-PyPI
+  local project and pinned VCS package; see the security assessment.
+- Lean build: 21 jobs, success; determinant and cut-chord algebra
+  and nonnegativity proved. The group endpoint and level-set
+  arguments, primitivity, spectral decomposition and Python
+  correspondence are not formalized. One unused simp argument
+  reported by Lean is removed in the checkpoint-recording commit.
+- Million-by-million example: two groups, one directed block,
+  no generator or pair expansion. Traced Python bytes current/peak:
+  53730/54494 on 3.10; 12653/16775 on 3.12, excluding imports.
+  These are not process RSS or general memory benchmarks.
+
+The mathematical implementation is verified at the commit above.
+The evidence-recording and unused-simp cleanup commit must itself
+pass exact-head push CI before direct fast-forward integration.
+No pull request is requested. For the resulting main verification,
+inspect [main push CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/workflows/tests.yml?query=branch%3Amain)
+and compare its head SHA to live main. This checkpoint does not
+assert future CI results. Preserve the MDL archive and existing
+translation work; do not reopen either without explicit direction.

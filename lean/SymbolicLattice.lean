@@ -21,7 +21,7 @@ theorem constant_det (p q r m : Int) :
 theorem cut_chord (h a b c r : Int) :
     h*(c+b*a-r*a*a) - ((h-a)*c+a*(c+b*h-r*h*h)) =
       r*h*a*(h-a) := by
-  simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul]
+  simp only [Int.mul_add, Int.mul_sub, Int.sub_mul]
   have h1 : h*(b*a) = a*(b*h) := by ac_rfl
   have h2 : h*(r*a*a) = r*h*a*a := by ac_rfl
   have h3 : a*(r*h*h) = r*h*a*h := by ac_rfl
