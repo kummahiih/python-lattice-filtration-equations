@@ -236,7 +236,25 @@ class SymbolicGroupLattice:
         """Project the connected bipartite incidence kernel line lazily."""
         return SignedGroupQuotient(self, self.bipartite_relation())
 
+    def kernel_quotient(self):
+        """Project all incidence relations, including isolated coordinate blocks."""
+        from .symbolic_cuts import FullKernelQuotient
+        return FullKernelQuotient(self)
+
+    def is_primitive(self, x):
+        """Check integral coordinate gcd without expanding constant groups."""
+        from .symbolic_cuts import primitive
+        return primitive(self, x)
+
+    def shortest_witness(self, *, projected=False, max_groups=16):
+        """Exact symbolic witness; projected means the entire incidence kernel."""
+        from .symbolic_cuts import shortest_witness
+        return shortest_witness(self, projected=projected, max_groups=max_groups)
+
     def shortest_squared(self, *, projected=False, max_groups=16):
+        return self.shortest_witness(projected=projected, max_groups=max_groups).squared
+
+    def shortest_squared_reference(self, *, projected=False, max_groups=16):
         """Exact connected bipartite minimum; exponential in group count
         outside the uniform complete bipartite family. No vertex enumeration.
         """
@@ -318,8 +336,16 @@ class SignedGroupQuotient:
     def determinant(self):
         return self.parent.determinant().divided_by(self.line_squared)
 
+    def shortest_witness(self, *, max_groups=16):
+        return self.parent.shortest_witness(projected=True, max_groups=max_groups)
+
     def shortest_squared(self, *, max_groups=16):
-        return self.parent.shortest_squared(projected=True, max_groups=max_groups)
+        return self.shortest_witness(max_groups=max_groups).squared
+
+    def is_primitive(self, x):
+        from .symbolic_cuts import primitive
+        primitive(self.parent, x)
+        return primitive(self.parent, self.coordinates(x))
 
 
 class RestrictedGroupMetric:
