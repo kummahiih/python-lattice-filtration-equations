@@ -69,6 +69,8 @@ class SignedCutsTests(unittest.TestCase):
                 self.assertEqual(w.squared, L.shortest_squared_reference(projected=projected))
                 self.assertEqual(metric.norm_squared(w.vector), w.squared)
                 self.assertTrue(metric.is_primitive(w.vector))
+                if projected and w.method == "minimum cut":
+                    self.assertLessEqual(len(w.vector.constants),len(groups)//2)
 
     def expanded(self, groups, edges, r):
         keys = [g.at(i) for g in groups for i in range(g.size)]
@@ -251,6 +253,12 @@ class SignedCutsTests(unittest.TestCase):
         w = easy.shortest_witness(max_groups=1)
         self.assertEqual(w.squared,min(easy.diagonal.values()))
         self.assertEqual(w.method,"support cut bound")
+        isolate = G("isolated",10**9)
+        mixed = lattice(term,weights=weights,regularizer=r,groups=(*groups,isolate))
+        w = mixed.shortest_witness(max_groups=1)
+        self.assertEqual(w.squared,r)
+        self.assertEqual(w.vector.corrections,{isolate.at(0):1})
+        self.assertEqual(w.cuts,())
 
 
 if __name__ == "__main__":
