@@ -1,0 +1,11 @@
+# Geometric operations, crystals and quasicrystals
+
+[Back to example categories](../../README.md#library-application-examples) · Chapters LXXXIII–LXXXVI.
+
+83. [LXXXIII — Turning and scaling geometric category terms](../geometric-terms.md): Exact plane rotations and uniform scaling in arbitrary dimensions, a separate simplifier, and a coordinate-span lattice interpretation. [Illustrated examples](../geometric-examples.md). Run `python -m lattice_filtration_equations.geometric_examples`.
+
+84. [LXXXIV — Crystal operations and labeled periodic motifs](../crystal-operations.md): Displacement, reflection, labeling, symbolic repetition, affine simplification and [illustrated crystal examples](../crystal-examples.md). Run `python -m lattice_filtration_equations.crystal_examples`.
+
+85. [LXXXV — Canonical filtrations of crystal translation lattices](../crystal-filtration.md): Exact rational rank-three period filtrations using primal/dual minima and canonical polygon vertices, reported rutile and graphite cells, reciprocal stages and the hexagonal aspect-ratio threshold. Run `python -m lattice_filtration_equations.crystal_filtration_examples`.
+
+86. [LXXXVI — Quasicrystals: cut, project and filter](../quasicrystals.md): Exact octagonal and pentagonal model sets, illustrated finite patches and an irreducible-symmetry certificate for the semistability of weighted rank-four parents. Run `python -m lattice_filtration_equations.quasicrystal_examples`.

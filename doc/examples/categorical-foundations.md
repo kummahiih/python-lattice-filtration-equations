@@ -1,0 +1,25 @@
+# Categorical foundations and equation solving
+
+[Back to example categories](../../README.md#library-application-examples) · Chapters XXII–XXIX.
+
+22. [XXII — Categorical foundations](../categorical-foundations.md): Prove a balanced ordinary fragment is an ordered monoid, realize a strict monoidal refinement category and a typed Karoubi subcategory, and identify an exact Gram functor on relabelings and its limits.
+    Run `python -m lattice_filtration_equations.categorical_examples`.
+23. [XXIII — Idempotents and categorical completion](../categorical-completion.md): Classify all balanced idempotents and their isomorphisms, characterize splitting, identify the nonpassing Karoubi category with edge-set cospans up to equivalence, and establish a categorical product criterion.
+    Run `python -m lattice_filtration_equations.completion_categories_examples`.
+24. [XXIV — Passing arrows and adjunctions](../passing-categories.md): Describe all Karoubi hom-sets, characterize the nonpassing factorization ideal and exact partial reflection/coreflection domains, and exhibit tensor and edge-functor obstructions.
+    Run `python -m lattice_filtration_equations.passing_categories_examples`.
+
+25. [XXV — Hom lattices and zero completions](../hom-enrichment.md): Derive canonical dependency posets, finite distributive hom lattices, join enrichment, explicit meet and absorption obstructions, free quantaloid completion and the separate ideal quotients.
+    Run `python -m lattice_filtration_equations.hom_enrichment_examples`.
+
+26. [XXVI — Categorical residuation](../residuation.md): Solve typed compositional inequalities directly by allowed boundary and edge bits; characterize exact factors by output-cover clauses, and derive products of principal ideals with actual category terms.
+    Run `python -m lattice_filtration_equations.residuation_examples`.
+
+27. [XXVII — Simultaneous category equations](../simultaneous-equations.md): Intersect fixed-factor residual caps, characterize greatest simultaneous solutions by their coordinate projections, derive maximal solutions by increasing sweeps, and compile coupled products to generator conflicts and exact covers.
+    Run `python -m lattice_filtration_equations.simultaneous_equations_examples`.
+
+28. [XXVIII — Repeated variables and exact equations](../exact-equations.md): Derive square root intervals and repeated-variable conflicts, compile shared exact equations into dependency/cover constraints, and verify bounded complete search and incomparable minimal solutions.
+    Run `python -m lattice_filtration_equations.exact_equations_examples`.
+
+29. [XXIX — Square closure and safe substitution](../square-closure.md): Derive cross-term defects, the greatest nucleus domain containing passing endomorphisms, and a canonical root quotient; exhibit a metric and contextual obstruction.
+    Run `python -m lattice_filtration_equations.square_closure_examples`.

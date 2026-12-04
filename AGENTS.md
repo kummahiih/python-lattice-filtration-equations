@@ -14,10 +14,10 @@ Verify every new or updated dependency against its actual upstream metadata and 
 
 Keep the README research and worked examples for human reasoning in two
 subsections: library application examples and ML-KEM paper examples.
-Within each of these subsections, use topical fourth-level headings.
-Preserve the historical chapter numbers and append new increments to the
-appropriate topic, with links to human-readable executable documentation
-and the runnable example module. Keep archived MDL material behind the
+Keep the main README short by linking to topical index pages under
+`doc/examples/`. Preserve the historical chapter numbers and append
+new increments to the appropriate topic index, with links to human-readable
+executable documentation and the runnable example module. Keep archived MDL material behind the
 link to research/mdl/README.md rather than restoring it to the main README.
 
 ## Markdown mathematics

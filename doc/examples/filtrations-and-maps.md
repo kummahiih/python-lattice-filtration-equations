@@ -1,0 +1,20 @@
+# Canonical filtrations and exact lattice maps
+
+[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII.
+
+1. [I — Canonical filtration and symbolic equations](../worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
+    Run `python -m lattice_filtration_equations.examples`.
+2. [II — Advanced lattice examples](../advanced-lattice-examples.md): Summand interleavings, slope merging, meet/join and exact projected quotient maps, with solver comparisons.
+    Run `python -m lattice_filtration_equations.advanced_examples`.
+3. [III — Duality and oblique decompositions](../dual-lattice-examples.md): Rational quotient metrics, dual canonical flags and annihilator reversal of refinement diagrams.
+    Run `python -m lattice_filtration_equations.dual_examples`.
+4. [IV — Coupled lattice components](../coupled-lattice-examples.md): Certify supplied higher-rank flags in coupled semistable components and select the canonical subdiagram symbolically.
+    Run `python -m lattice_filtration_equations.coupled_examples`.
+5. [V — Automatic lattice-block discovery](../automatic-discovery.md): Bounded discovery of mixed rank-two blocks in coupled higher-rank metrics, flag certification and upstream solver comparisons.
+    Run `python -m lattice_filtration_equations.discovery`.
+6. [VI — Collective signed relations](../collective-relations.md): Discover relations across three components and rank-one/two flags without a prescribed pairing; symbolic selection and metric expansion.
+    Run `python -m lattice_filtration_equations.collective`.
+7. [VII — Typed transformation calculus](../transformation-calculus.md): Lattice maps, changes of basis, quotient projections, duality and metric cancellation; exact path equality and commuting-diagram checks alongside graph rewriting.
+    Run `python -m lattice_filtration_equations.transformations`.
+8. [VIII — Symbolic transformations and saturation](../symbolic-transformations.md): Typed map expressions, bounded semantic-class saturation, checked algebraic witnesses and pullback metric expansions.
+    Run `python -m lattice_filtration_equations.symbolic_examples`.
