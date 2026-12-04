@@ -90,10 +90,11 @@ class WindowTransitions(unittest.TestCase):
         a = set(W.indices(2))
         self.assertNotEqual(a,set(Q.indices(2)))
         self.assertTrue(any(Q.rotate_index(v) not in a for v in a))
-        # n=(1,0,0,0) projects internally to (1,0).
-        # Shift the centre to make the axis support exact using a rational
-        # scale with sqrt(2) support cannot be done on this axis; instead
-        # test the exact disk boundary at radius one via zero at tiny scale.
+        # The doubled octagon has an exact closed axis boundary:
+        # internal coordinate (1+sqrt(2),0).
+        edge = (1,-1,0,1)
+        self.assertTrue(ScaledWindow(Q,2).accepts(edge))
+        self.assertFalse(ScaledWindow(Q,F(199,100)).accepts(edge))
         self.assertTrue(W.accepts((1,0,0,0)))
         self.assertTrue(ScaledWindow(Q,F(1,100)).accepts((0,0,0,0)))
         with self.assertRaises(ValueError):
