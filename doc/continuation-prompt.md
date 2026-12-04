@@ -62,6 +62,10 @@ The remaining preprint work is synthesis, limitations, and independent
 review if arranged; it does not resume a whole-paper translation.
 Do not publish without separate approval.
 
+## Post-hoc category substitution follow-up
+
+The [v2 report](../research/mdl/category-v2/PILOT-RESULTS.md) compares the same corpora and encoder after removing duplicate graph narration. Keep v1 and v2 as separate experiments.
+
 ## Historical checkpoint: finish the block, then audit A
 
 The Section 15 block closes with [LXIV](flag-lines-translation.md),
