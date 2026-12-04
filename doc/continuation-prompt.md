@@ -7,6 +7,108 @@ The user subsequently requested a library application of lazy category
 metrics. See [LXXX](lazy-lattice.md) and its use in
 [XXXII](degree-laws-translation.md); this does not reopen the archive.
 
+## LXXXII research increment
+
+[Exact lattice geometry through symbolic cuts and signed category
+equations](symbolic-cuts.md) starts from the live main checkpoint
+`4bde3cb83b92c87fc6d49099b2097d196898317b` (successful
+[main CI 47378127872](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47378127872)).
+The upstream category algebra main was inspected at
+`f9fd84e2018e4a9354a45dd47d2aa92a836422d1`; the existing reviewed
+dependency pin `77fe468c8b05159eb74de25540d649afc9f26395` is unchanged.
+
+The signed-level theorem holds for positive regularization and
+nonnegative pair weights, even on odd cycles. Each signed pair has
+common levels and excess levels: equal signs give squares 4 and 1,
+opposite signs cancel common levels. The nonnegative differences
+give the sum-of-levels inequality; every shortest integral
+coefficient vector is ternary. Group positive/negative counts give
+an affine triangle objective, so singleton generators or signed
+whole groups suffice. An anchored exact group minimum cut solves
+the original bipartite problem; complete-graph regularizer capacities
+solve the projected proper-group cut. Singleton types are compared
+separately. Stoer-Wagner uses scaled integers and keeps symbolic
+attaining witnesses; the previous subset method is retained as
+`shortest_squared_reference`. Uniform complete bipartite formulas
+remain. The original signed objective equals its support cut plus
+four times internal same-sign block weight. The support bound can
+certify singleton optimality even on odd components; otherwise
+the signed search is exact branch and bound with a configurable
+group budget. No general polynomial-time signed SVP is claimed.
+A triangle of weights 10,10,1 and regularizer 1/10 has exact minimum
+43/10, while a binary double-cover relaxed candidate costs 23/10;
+the latter loses same-sign energy. A different form
+`(2*x-y)**2+(x*x+y*y)/10` disproves general ternary SVP beyond the
+equal-magnitude pair-feature hypothesis.
+
+`kernel_quotient()` retains one primitive signed line per
+nontrivial bipartite component, no line for an odd component, and
+an entire coordinate kernel block for an isolated group. Its rank,
+diagonal kernel Gram, projected pairings, pivot representatives,
+class tests, primitivity and factored determinant are symbolic.
+Zero-dimensional quotients have determinant one and no shortest
+nonzero class. The old connected-only `quotient()` contract is
+preserved. Component determinants reuse the small constant Gram
+and scalar powers; isolated factors disappear directly from the
+quotient. The original universal lower bound r is attained
+immediately by an isolated generator. Quotient complementary
+cuts use the smaller group witness. The bridge determinant update
+is proved and independently tested but no cached dynamic solver
+is implemented. Nonadjacent equal weighted-neighborhood groups
+can merge by coordinate permutation, not by an assertion of
+typed-map equality. Symbolic signless Laplacians/equitable blocks
+are equally strong; no general compression advantage is claimed.
+
+Implementation verification: initial Python implementation and
+tests `f6e296cd6c22ccc608a4bcb399b528676419bda7` passed
+[CI 47380466227](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47380466227).
+The initial Lean addition `ade3a36f83336b5a3184d5cb611d4f8b72bf6ef0`
+failed at signed block aggregation in
+[CI 47380810703](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47380810703)
+because commuted products were not normalized for omega. The proof
+was corrected without changing the statement in
+`c654f6b71766ec3f316a8651620fc5a7cb63144f`, which passed
+[CI 47381132899](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47381132899).
+Lean proves equal/opposite-sign integer magnitude inequalities,
+signed block count aggregation, Cartesian size products,
+denominator-cleared projected capacities and representative shifts.
+The full finite signed-level interpretation, rounding, cut algorithm
+and real/integral projection arguments are mathematical proofs in
+the chapter, not fully formalized Lean geometry.
+
+The complete implementation/measurement checkpoint
+`562057b003222445c59d9b0fcdbeb6a35f029ed1` passed
+[exact-head CI 47382626326](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47382626326):
+408 unit tests, including five Markdown tests and eight new
+signed-cut test methods, 1491 doctests over 99 documents, 80
+executable modules on both Python 3.10 and 3.12, dependency
+integrity, both security audits, and Lean build. The audits found
+no known vulnerabilities in audited packages; the two non-PyPI
+project packages could not be audited, so the existing immutable
+pin and coverage limitation remain. No audit bypass or pin change.
+The chapter records the measured 3.12 job: connected rank
+1000019900, 62577490157200000 logical pair features, 201 groups,
+2528 weighted blocks, no expanded generators/features/Gram,
+51-constant original and quotient witnesses. The disconnected
+rank is 1400019903, kernel rank 100000004, quotient rank 1300019899,
+with a singleton original witness and three-constant quotient
+witness. Both runtimes agree on exact norms; all six overlapping
+reference-enumeration comparisons agree. Recorded memory is
+tracemalloc peak Python allocation, not RSS. GitHub-rendered math
+could not be inspected with the available browser access; source
+delimiter/brace/macro checks and Markdown CI are the available
+controls.
+
+The documentation-inclusive head must pass its own exact-head
+push checks before lease-checked fast-forward integration, and
+the main push must be verified separately. See the immutable
+implementation checkpoint above and
+[main push runs](https://github.com/kummahiih/python-lattice-filtration-equations/actions/workflows/tests.yml?query=branch%3Amain)
+for the final integration status. Temporary branch:
+`research/lxxxii-signed-cuts-20261204-1646-a7c9`. No PR is authorized.
+Preserve concurrent work if main changes. The MDL archive and paper
+translation remain untouched; further research is only by user request.
+
 ## LXXXI research increment
 
 [Lazy category products](symbolic-group-lattice.md) adds an explicit symbolic
@@ -70,7 +172,7 @@ to verify the final head rather than assuming these historical runs cover it.
 
 ## Established work
 
-The repository contains chapters I–LXXXI, mathematical translations,
+The repository contains chapters I–LXXXII, mathematical translations,
 exact Python examples, graph and typed-map certificates, and scoped
 Lean proofs. The original paper's canonical filtration section and
 selected related structural proofs are documented in the
