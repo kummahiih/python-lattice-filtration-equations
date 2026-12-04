@@ -3,15 +3,18 @@
 The metric on the parent and the projection/window data are separate.
 No general nonorthogonal high-rank solver or physical energy is assumed.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from fractions import Fraction as F
 from functools import cmp_to_key
 from itertools import product
+from math import lcm
+
+from sympy import Matrix
 
 from .crystal_filtration import GramFiltration, _rational, _units, _vertices
 from .dual_examples import RationalStage
 from .quasicrystal import CutProject, _oct_coords, _pent_norm, _add, _neg, _abs, _le
-from .geometry import geometric_from_operator, l
+from .geometry import Vector, geometric_from_operator, l
 
 
 def paired_parent_filtration(correlations, *, unpaired=0):
@@ -150,6 +153,91 @@ class ScaledWindow:
         """Ordinary finite category term, with unchanged connector semantics."""
         _,O,C = geometric_from_operator(2)
         points = tuple(self.model.projection(n) for n in
+                       self.indices(radius,max_candidates=max_candidates))
+        if not points:
+            return O
+        term = C(*points)
+        return term if label is None else l(term,label)
+
+
+@dataclass(frozen=True)
+class RationalParentDeformation:
+    """Deform the actual parent in projection coordinates by an invertible Q-map.
+
+    The matrix acts on columns of integer coordinates in the model's ordered
+    rank-four basis. Clearing a common denominator recovers the original
+    quadratic-field window test exactly. The new lattice is commensurate
+    with the original; no claim about arbitrary irrational maps is made.
+    """
+    model: CutProject
+    matrix: tuple
+    window: ScaledWindow | None = None
+    _denominator: int = field(init=False, repr=False, compare=False)
+    _numerator: tuple = field(init=False, repr=False, compare=False)
+    _determinant: F = field(init=False, repr=False, compare=False)
+    _scaled_window: ScaledWindow = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self):
+        if not isinstance(self.model,CutProject):
+            raise TypeError("expected a CutProject model")
+        rows = tuple(tuple(_rational(x) for x in row) for row in self.matrix)
+        if len(rows) != 4 or any(len(row) != 4 for row in rows):
+            raise ValueError("expected a four-by-four coefficient matrix")
+        det = _rational(Matrix(rows).det())
+        if det == 0:
+            raise ValueError("deformation must be invertible")
+        window = ScaledWindow(self.model) if self.window is None else self.window
+        if not isinstance(window,ScaledWindow) or window.model != self.model:
+            raise ValueError("window must belong to this cut-and-project model")
+        D = lcm(*(x.denominator for row in rows for x in row))
+        N = tuple(tuple(int(D*x) for x in row) for row in rows)
+        object.__setattr__(self,"matrix",rows)
+        object.__setattr__(self,"window",window)
+        object.__setattr__(self,"_denominator",D)
+        object.__setattr__(self,"_numerator",N)
+        object.__setattr__(self,"_determinant",det)
+        object.__setattr__(self,"_scaled_window",ScaledWindow(
+            self.model,D*window.scale,tuple(D*x for x in window.shift)))
+
+    def lifted_index(self,n):
+        """Integral parent index equal to D times the deformed coordinate."""
+        n = tuple(n)
+        if len(n) != 4 or any(type(x) is not int for x in n):
+            raise ValueError("expected four integer basis coefficients")
+        u = tuple(sum(a*b for a,b in zip(row,n)) for row in self._numerator)
+        return u if self.model.kind == "octagonal" else (*u,-sum(u))
+
+    def projection(self,n,*,internal=False):
+        return Vector(v/self._denominator for v in
+                      self.model.projection(self.lifted_index(n),internal=internal))
+
+    def accepts(self,n):
+        return self._scaled_window.accepts(self.lifted_index(n))
+
+    def indices(self,radius,*,max_candidates=1_000_000):
+        """Finite box in the deformed basis, not an exhaustive physical ball."""
+        if type(radius) is not int or radius < 0:
+            raise ValueError("radius must be a nonnegative integer")
+        if type(max_candidates) is not int or max_candidates < 1:
+            raise ValueError("max_candidates must be a positive integer")
+        if (2*radius+1)**4 > max_candidates:
+            raise ValueError("coefficient box exceeds candidate budget")
+        for n in product(range(-radius,radius+1),repeat=4):
+            if self.accepts(n):
+                yield n
+
+    def parent_gram(self):
+        """Metric induced by the actual deformation, in its new basis."""
+        A = Matrix(self.matrix)
+        return (A.T*self.model.parent_gram()*A).as_immutable()
+
+    def relative_density(self):
+        """Density relative to the original parent and original window."""
+        return density_ratio(self.window.scale,2)/abs(self._determinant)
+
+    def as_term(self,radius,*,label=None,max_candidates=1_000_000):
+        _,O,C = geometric_from_operator(2)
+        points = tuple(self.projection(n) for n in
                        self.indices(radius,max_candidates=max_candidates))
         if not points:
             return O
