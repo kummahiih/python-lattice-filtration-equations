@@ -10,4 +10,4 @@
 
 86. [LXXXVI — Quasicrystals: cut, project and filter](../quasicrystals.md): Exact octagonal and pentagonal model sets, illustrated finite patches and an irreducible-symmetry certificate for the semistability of weighted rank-four parents. Run `python -m lattice_filtration_equations.quasicrystal_examples`.
 
-87. [LXXXVII — Symmetry breaking, parent filtration walls and acceptance windows](../quasicrystal-transitions.md): Exact arbitrary-rank paired Gram families, strict filtration walls, orthogonal-sum covolume convolution and independent window controls. Run `python -m lattice_filtration_equations.quasicrystal_transition_examples`.
+87. [LXXXVII — Symmetry breaking, parent filtration walls and acceptance windows](../quasicrystal-transitions.md): Exact arbitrary-rank paired Gram families, strict filtration walls, orthogonal-sum covolume convolution independent window controls, and rational commensurate deformations of actual projection lattices. Run `python -m lattice_filtration_equations.quasicrystal_transition_examples`.
