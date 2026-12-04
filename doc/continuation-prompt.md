@@ -99,12 +99,29 @@ could not be inspected with the available browser access; source
 delimiter/brace/macro checks and Markdown CI are the available
 controls.
 
-The documentation-inclusive head must pass its own exact-head
-push checks before lease-checked fast-forward integration, and
-the main push must be verified separately. See the immutable
-implementation checkpoint above and
+The documentation-inclusive head
+`235f7175d3251a6df4c97ea5a83bb2a2c4db79da` was independently
+confirmed on main. Its two successful push runs are
+[47383520628](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47383520628)
+and [47384032850](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47384032850).
+The latter run's checkout logs explicitly identify `origin/main` at
+that SHA for both Python jobs and Lean. Each Python job ran 408
+unit tests, including the eight signed-cut methods and five Markdown
+checks; dependency integrity and both audits passed. Lean built
+21 jobs. All workflow jobs, including documentation doctests and
+executable examples, succeeded. The immutable implementation
+checkpoint above remains the source of the recorded benchmark values.
+The comparison from the starting checkpoint to this main head is
+21 commits ahead and zero behind, with no archived experiment changes.
+An independent exact arithmetic reference check (not a rerun of the
+repository suite) passed 3721 signed pair cases, 120 small expanded
+ternary versus group comparisons, 90 bounded integer searches and
+956 group support cut identities. No duplicate implementation was
+introduced during this verification. This record refers to the
+verified research head, not to the subsequent documentation-only
+commit that records it. See
 [main push runs](https://github.com/kummahiih/python-lattice-filtration-equations/actions/workflows/tests.yml?query=branch%3Amain)
-for the final integration status. Temporary branch:
+for later integration status. Original temporary branch:
 `research/lxxxii-signed-cuts-20261204-1646-a7c9`. No PR is authorized.
 Preserve concurrent work if main changes. The MDL archive and paper
 translation remain untouched; further research is only by user request.
