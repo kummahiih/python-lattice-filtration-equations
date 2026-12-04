@@ -62,6 +62,7 @@ jobs:
       - run: python -m lattice_filtration_equations.a2_blocks
       - run: python -m lattice_filtration_equations.graph_relations
       - run: python -m lattice_filtration_equations.lazy_lattice_examples
+      - run: python -m lattice_filtration_equations.symbolic_lattice_examples
       - run: python -m lattice_filtration_equations.graph_completion
       - run: python -m lattice_filtration_equations.deduction_examples
       - run: python -m lattice_filtration_equations.kernel_examples

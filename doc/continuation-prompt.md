@@ -9,7 +9,7 @@ metrics. See [LXXX](lazy-lattice.md) and its use in
 
 ## Established work
 
-The repository contains chapters I–LXXX, mathematical translations,
+The repository contains chapters I–LXXXI, mathematical translations,
 exact Python examples, graph and typed-map certificates, and scoped
 Lean proofs. The original paper's canonical filtration section and
 selected related structural proofs are documented in the
@@ -66,3 +66,16 @@ The [complete previous continuation prompt](https://github.com/kummahiih/python-
 is preserved at the immutable pre-archive checkpoint. All earlier
 instructions and research checkpoints in that history are historical,
 not active next tasks.
+
+## LXXXI checkpoint (temporary branch)
+
+[Symbolic generator groups](symbolic-lattice.md) extend the pair-feature
+interpretation without expanding generators or pairs. Uniform complete
+bipartite blow-ups admit factored Gram/quotient determinants and exact
+shortest squared norms, including singleton groups. Constant-value operators
+give general block determinants; the integral decomposition has a product
+of group sizes as its index. Directed edge union remains upstream semantics.
+No universal compression advantage, general cut solver, or general reduction
+algorithm is claimed. Partial overlaps require disjoint partitioning.
+The verification status is pending exact-head CI; do not integrate before
+Python 3.10/3.12, docs, examples, audits and Lean checks all succeed.

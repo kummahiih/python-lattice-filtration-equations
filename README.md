@@ -178,6 +178,9 @@ Neither collection implements ML-KEM or a cryptographic attack.
 80. [LXXX — Category equations as lazy lattice constructors](doc/lazy-lattice.md): Specify incidence lattices with symbolic destination cardinalities; query signed combinations, restrictions, and primitive line quotients without full matrices. The pair-feature shorthand and a minimum-cut proof give exact geometric consequences.
     Run `python -m lattice_filtration_equations.lazy_lattice_examples`.
 
+81. [LXXXI — Lazy category products and implicitly constructed high-rank lattices](doc/symbolic-lattice.md): Construct symbolic generator blocks, recognize merged complete bipartite geometry, and obtain factored determinants and exact shortest norms without expanding pair features.
+    Run `python -m lattice_filtration_equations.symbolic_lattice_examples`.
+
 ### ML-KEM paper examples
 
 30. [XXX — Translation of the canonical-filtration proof](doc/slope-proof-translation.md): Reconstruct Theorem 10.1 via score cuts, derive the high-to-low rectangle and its residual, and test exact finite models and Lean lemmas.

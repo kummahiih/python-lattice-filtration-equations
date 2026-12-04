@@ -359,3 +359,7 @@ geometric quotient metric or a general lattice decomposition.
 correction signs, cancellation and bridge pivot positivity for
 Corpus E. No claim is made that it proves the geometric quotient
 argument or measures the size of equivalent Lean proofs.
+
+LXXXI adds `SymbolicLattice.constant_det`, the integer two-group constant-value
+operator determinant factorization. It does not formalize the spectral splitting,
+primitive quotient, cut minima, rational specialization or Python runtime.
