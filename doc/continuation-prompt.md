@@ -20,10 +20,8 @@ in group count, not in expanded rank. Conventional symbolic block and
 Laplacian formulations are equally strong; no description-length victory
 is established. The upstream pin and archived work remain untouched.
 
-Verification checkpoint: the branch commit and exact-head CI results must
-be obtained from GitHub Actions before any direct integration. No successful
-run is asserted here. No PR is authorized for this increment. A later
-checkpoint must record actual results and resulting main SHA.
+Verification checkpoint: initial candidate fd08213a6d26bc01c07b6f6949768ce1822623c7,
+[push run 47375338977](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47375338977): Lean build passed (21 jobs, including the Cartesian aggregation proof), Python dependency audits passed; Python 3.12 unit suite failed due to a keyword-only math.prod argument and a forbidden Markdown spacing command. Both issues are corrected without changing tests or pins. Independent local exact controls passed on 48 complete bipartite parameter cases and 1000 weighted cut objectives. The corrected head requires its own full CI before direct integration. No PR is authorized.
 
 ## Established work
 

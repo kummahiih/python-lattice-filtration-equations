@@ -57,7 +57,7 @@ class FactoredDeterminant:
 
     def evaluate(self):
         return prod((base ** exponent for base, exponent in self.factors),
-                    Fraction(1))
+                    start=Fraction(1))
 
     def divided_by(self, value):
         return FactoredDeterminant(self.factors + ((_exact(value), -1),))

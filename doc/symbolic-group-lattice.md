@@ -165,7 +165,7 @@ edge difference squares and the complete-graph penalty of LXXX.
 For any nonempty proper cut $S$, the indicator has energy
 
 $$
-m\,\mathrm{cut}(S)+\frac{r}{n}|S|(n-|S|).
+m \mathrm{cut}(S)+\frac{r}{n}|S|(n-|S|).
 $$
 
 For a nonconstant integral vector, subtract its minimum and
