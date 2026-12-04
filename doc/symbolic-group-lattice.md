@@ -340,7 +340,9 @@ of capacity $rn_i$ to each group, and take the nonempty side not
 containing the anchor. Standard exact weighted global minimum-cut
 algorithms on these small graphs would therefore avoid exponential
 subset enumeration. The singleton candidates still have to be checked.
-This observation is not an implemented solver or a measured speedup.
+This observation was not an implemented solver or a measured speedup
+in LXXXI. [LXXXII](symbolic-cuts.md) implements exact group cuts and
+retains this enumeration as the small independent reference.
 
 The general implementation enumerates at most $2^g$ group unions
 and $g$ singleton types; the default group budget is 16. The
@@ -349,7 +351,9 @@ general graph minimum-cut implementation or a polynomial-time
 algorithm in the number of groups. For disconnected and odd-cycle
 graphs the code still supports metric and determinant queries;
 it rejects the single signed-kernel quotient and shortest-vector
-shortcut rather than silently choosing a line.
+shortcut rather than silently choosing a line at the LXXXI checkpoint.
+LXXXII adds exact signed optimization and a separate full-kernel
+quotient method; the original single-line quotient contract remains.
 
 ## 7. How much does the category expression replace?
 
