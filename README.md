@@ -93,7 +93,11 @@ the category packet used 12.17% more bits than the equally cleaned
 conventional packet under the preregistered protocol. This is a
 negative result for A. [Corpus B pilot results](research/mdl/corpus-b/PILOT-RESULTS.md):
 the category packet was 9.84% larger than conventional, and the
-absolute gap grew by 984 bits. Corpus C is the next test.
+absolute gap grew by 984 bits. [Corpus C pilot results](research/mdl/corpus-c/PILOT-RESULTS.md):
+the category packet was 6.56% larger (386,376 versus 362,592 bits),
+and the absolute gap grew a further 4,440 bits. The hybrid tied
+conventional in all three pilots. Under the fixed encoding, these
+results do not support compression or recovery of the notation cost.
 
 ## Install and run
 

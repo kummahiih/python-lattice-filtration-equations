@@ -47,7 +47,22 @@ and marginal savings separately for A, B and C. Reject the compression
 hypothesis when the declared criterion fails; do not extrapolate a
 selected-corpus result to the whole paper.
 
-## Latest active checkpoint: finish the block, then audit A
+## Current checkpoint: scoped pilots reproduced
+
+The preregistered [A](../research/mdl/corpus-a/PILOT-RESULTS.md),
+[B](../research/mdl/corpus-b/PILOT-RESULTS.md), and
+[C](../research/mdl/corpus-c/PILOT-RESULTS.md) pilots were reproduced.
+The category presentation did not beat cleaned conventional proofs;
+the hybrid used the conventional records. The absolute category gap
+grew at both extensions despite falling relative overhead. Preserve
+the corpus boundaries, exact freezes, inputs, and results. Any
+alternative encoding, hybrid policy or follow-on experiment is a new
+comparison and must be specified before scoring, not retrofitted.
+The remaining preprint work is synthesis, limitations, and independent
+review if arranged; it does not resume a whole-paper translation.
+Do not publish without separate approval.
+
+## Historical checkpoint: finish the block, then audit A
 
 The Section 15 block closes with [LXIV](flag-lines-translation.md),
 covering Definition 15.10 and Lemma 15.11. This is preserved for C.
