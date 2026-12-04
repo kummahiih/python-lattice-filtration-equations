@@ -142,7 +142,30 @@ class SymbolicLattice:
             sums[g] = sums.get(g,F(0))+v
         return sums
 
+    def _line_values(self, line):
+        values = dict(line.signs)
+        if (len(values) != len(line.signs) or values.keys() != self._group_set
+                or any(type(s) is not int or abs(s) != 1 for s in values.values())):
+            raise ValueError("invalid symbolic signed line")
+        return values
+
+    def _sums_for(self, x):
+        if isinstance(x, SignedLine):
+            return {g:g.size*s for g,s in self._line_values(x).items()}
+        return self._sums(self._vector(x))
+
     def pairing(self, x, y):
+        if isinstance(y, SignedLine) and not isinstance(x, SignedLine):
+            x,y = y,x
+        if isinstance(x, SignedLine):
+            signs = self._line_values(x)
+            sx = {g:g.size*s for g,s in signs.items()}
+            sy = self._sums_for(y)
+            result = sum((self.diagonal[g]*s*sy.get(g,0)
+                          for g,s in signs.items()), F(0))
+            for a,b,w in self.edges:
+                result += w*(sx[a]*sy.get(b,0)+sx[b]*sy.get(a,0))
+            return result
         x,y = self._vector(x),self._vector(y)
         sx,sy = self._sums(x),self._sums(y)
         result = sum((self.diagonal[g]*v*y.get((g,i),0)
@@ -158,6 +181,9 @@ class SymbolicLattice:
         return self.pairing({i:1},{j:1})
 
     def cancels(self, x):
+        if isinstance(x, SignedLine):
+            signs = self._line_values(x)
+            return all(signs[a]+signs[b] == 0 for a,b,_ in self.edges)
         x = self._vector(x)
         norm = self.norm_squared(x)
         return norm == self.regularizer*sum(v*v for v in x.values())
@@ -190,6 +216,8 @@ class SymbolicLattice:
 
     def signed_line(self):
         """Connected bipartite incidence kernel; reject other cases."""
+        if not self.edges:
+            raise ValueError("expected a connected pair graph")
         first = self.groups[0]
         signs = {first:1}
         todo = [first]
@@ -226,6 +254,33 @@ class SymbolicLattice:
         p,q,m = self.complete_bipartite()
         return min((p+q)*self.regularizer,self.regularizer+m*min(p,q))
 
+    def cut_shortest_squared(self, *, projected=False, max_groups=16):
+        """Exact connected bipartite blow-up minimum via group cuts.
+
+        The exponential bound is in the number of blocks, not generators.
+        Use shortest_squared() for the fast uniform complete bipartite case.
+        """
+        self.signed_line()
+        k = len(self.groups)
+        if type(max_groups) is not int or max_groups < k:
+            raise ValueError("group-cut enumeration exceeds max_groups")
+        r,n = self.regularizer,self.rank
+
+        def penalty(t):
+            return r*F(t*(n-t),n) if projected else r*t
+
+        # A singleton of minimum weighted degree is always a candidate.
+        best = min(self.diagonal.values())-r+penalty(1)
+        # Union of entire groups. In the original lattice include the
+        # full set (the signed line); in the quotient it is zero.
+        for mask in range(1,(1<<k)-int(projected)):
+            selected = {g for i,g in enumerate(self.groups) if mask & (1<<i)}
+            t = sum(g.size for g in selected)
+            cut = sum((w*a.size*b.size for a,b,w in self.edges
+                       if (a in selected) != (b in selected)), F(0))
+            best = min(best,cut+penalty(t))
+        return best
+
     def bipartite_determinant(self):
         p,q,m = self.complete_bipartite()
         r = self.regularizer
@@ -243,6 +298,8 @@ class SymbolicQuotient:
     Dropping the pivot gives a primitive integral chart without listing it.
     """
     def __init__(self,parent,line):
+        if not parent.cancels(line) or line != parent.signed_line():
+            raise ValueError("expected the connected bipartite signed line")
         self.parent,self.line = parent,line
         self.pivot = line.signs[0][0].at(0)
         self._signs = dict(line.signs)
@@ -253,8 +310,8 @@ class SymbolicQuotient:
         return self.parent.rank-1
 
     def signed_sum(self,x):
-        return sum((self._signs[g]*v for (g,_),v in
-                    self.parent._vector(x).items()),F(0))
+        return sum((self._signs[g]*s for g,s in
+                    self.parent._sums_for(x).items()),F(0))
 
     def pairing(self,x,y):
         return (self.parent.pairing(x,y) -
@@ -270,6 +327,10 @@ class SymbolicQuotient:
     def determinant(self):
         return FactoredDeterminant(self.parent.determinant().factors+
                                    ((self.line_squared,-1),))
+
+    def cut_shortest_squared(self, *, max_groups=16):
+        return self.parent.cut_shortest_squared(projected=True,
+                                                max_groups=max_groups)
 
     def shortest_squared(self):
         p,q,m = self.parent.complete_bipartite()

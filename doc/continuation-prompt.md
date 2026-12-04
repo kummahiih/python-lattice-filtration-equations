@@ -75,7 +75,10 @@ bipartite blow-ups admit factored Gram/quotient determinants and exact
 shortest squared norms, including singleton groups. Constant-value operators
 give general block determinants; the integral decomposition has a product
 of group sizes as its index. Directed edge union remains upstream semantics.
-No universal compression advantage, general cut solver, or general reduction
+For connected bipartite blow-ups, separate concavity of cut energy
+reduces the exact shortest norms to singleton and whole-group cuts,
+with bounded exponential enumeration in the number of groups.
+No universal compression advantage, general fast cut solver, or general reduction
 algorithm is claimed. Partial overlaps require disjoint partitioning.
 The verification status is pending exact-head CI; do not integrate before
 Python 3.10/3.12, docs, examples, audits and Lean checks all succeed.

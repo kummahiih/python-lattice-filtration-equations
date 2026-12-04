@@ -186,9 +186,9 @@ $$
 Only the group-level matrix is needed for determinant evaluation.
 For a connected bipartite block graph the signed kernel and
 projected quotient rules above remain valid. Uniform complete
-bipartite recognition is required for the implemented exact minima;
-a missing block, unequal combined weights, odd cycle or disconnected
-graph is not silently treated as that family.
+bipartite recognition is required for the fast minima formula;
+a missing block or unequal combined weights is not silently treated
+as that family. The next section supplies a different exact rule.
 
 The real orthogonal decomposition is not an integral direct sum.
 In each group, the integral zero-sum lattice plus the integer
@@ -203,7 +203,63 @@ A coordinate restriction retains the old diagonal, including
 features incident to omitted generators. Removing graph connections
 instead changes the diagonal. These are different operations.
 
-## 5. Competing descriptions and actual costs
+## 5. A group-cut rule beyond complete bipartite geometry
+
+The same category construction gives an exact reduction for every
+connected bipartite blow-up, including unequal positive rational weights.
+After the sign change, consider any nonempty subset of vertices.
+The original indicator energy is cut weight plus $r|S|$, and for
+the quotient it is cut weight plus $r|S|(n-|S|)/n$ (exclude the full set).
+For the original norm, positive and negative integral level sets
+decompose absolute differences across edges and absolute values at
+vertices. Since $d^2\ge |d|$ for integral $d$, every nonzero vector
+has energy at least the sum of its nonempty level-set indicator
+energies. For the quotient the same argument applies after subtracting
+the minimum coordinate, using the all-pairs regularizer of LXXX.
+Thus each minimum is attained by an indicator.
+
+Let $a_g$ count selected vertices in group $g$, and $t=\sum_g a_g$.
+The cut weight is
+
+$
+\sum_{g<h}w_{gh}\bigl(a_g(n_h-a_h)+(n_g-a_g)a_h\bigr).
+$
+
+For fixed other counts this expression is affine in $a_g$.
+Adding either regularizer penalty makes it separately concave
+(the original penalty is affine). On the allowed integer interval
+the minimum occurs at an endpoint. If two groups are partially
+selected, one can be pushed to zero or its full size while leaving
+the subset nonempty and proper. Repeat until at most one group
+is partial. If the other groups include both full and empty groups,
+push the last partial group to an endpoint too. Otherwise the only
+additional endpoint is a singleton or its complement, imposed by
+nonemptiness or properness. The complement has the same quotient
+energy and no smaller original energy than the singleton.
+The original full set is also allowed.
+
+**Group-cut theorem:** it suffices to compare singletons (use
+minimum weighted degree), unions of entire groups, and the original
+full set. This reduces the exact minimum to a calculation with
+the group-level weights $n_g n_h w_{gh}$; no vertex pairs are
+materialized. The implementation uses bounded enumeration of group
+subsets, exponential only in the number of groups. It is not a
+general fast minimum-cut algorithm. A conventional weighted cut
+solver on this reduced graph could replace that enumeration.
+
+    >>> from fractions import Fraction as F
+    >>> A,B,D,E = (GeneratorGroup(name,2) for name in "ABDE")
+    >>> W = SymbolicLattice(C(A)*C(B)+C(B)*C(D)+C(D)*C(E), weights={(A,B):10,(B,D):F(1,10),(D,E):10})
+    >>> W.cut_shortest_squared(), W.quotient().cut_shortest_squared()
+    (Fraction(22, 5), Fraction(12, 5))
+
+Here the union of two groups across a weak bridge beats any singleton.
+The API refuses this example in the uniform complete bipartite
+shortcut, but accepts it under the group-cut theorem. Odd cycles
+and disconnected graphs are outside the implemented signed-line
+and group-cut scope.
+
+## 6. Competing descriptions and actual costs
 
 The million-by-million example stores two group records, one
 directed edge record, two diagonal entries and two neighbor entries.
@@ -216,6 +272,10 @@ directed edge record, two diagonal entries and two neighbor entries.
     (0, 0)
     >>> H.quotient().line.support_size
     2000000
+    >>> H.norm_squared(H.signed_line())
+    Fraction(2000000, 1)
+    >>> H.quotient().norm_squared(H.signed_line())
+    Fraction(0, 1)
     >>> len(H.bipartite_determinant().factors)
     4
 
@@ -228,12 +288,20 @@ $s,t$; a two-singleton query above processes two coefficients and
 one block, not a trillion features. The constant determinant
 requires $O(k^2)$ rational entries and $O(k^3)$ arithmetic
 operations. These are operation bounds, not timing or byte counts.
+For a sparse pairing with $s,t$ nonzero coefficients, the actual loop
+executes $s+t$ group-sum additions, $s$ diagonal multiply-multiply-add
+steps and $e$ block multiply-multiply-add-multiply-add steps: at most
+$4s+t+5e$ rational arithmetic operations, excluding validation and
+zero filtering. For two singleton inputs and one block this is ten.
+The executable example separately reports traced Python allocation
+bytes (current and peak) for construction and queries, starting after
+imports; this is not total process RSS or a universal memory bound.
 Exact integer bit costs depend on the input. No measured general
 speedup is asserted.
 
 For a fixed label convention, the ASCII expression
 C(A,B)*C(D,E) is 13 characters; the four separate products joined
-by plus signs are 43 characters without whitespace. These are
+by plus signs are 39 characters without whitespace. These are
 literal source character counts, not a mathematical compression
 score. The conventional bipartite blow-up description is equally
 short in its own notation. The category expression replaces the
@@ -252,7 +320,7 @@ identity/termination boundary operations nor a typed-map
 certificate are needed to derive this metric. No universal
 compression advantage or general lattice reduction is established.
 
-## 6. Verification and limits
+## 7. Verification and limits
 
 The independent tests materialize small incidence Gram matrices
 and project them directly using exact SymPy arithmetic. They check
@@ -260,6 +328,8 @@ all entries, determinants and bounded norm controls, rational
 parameters, singleton groups, duplicate and reverse edges,
 perturbations, disconnected and overlapping-namespace rejection.
 The bounded controls supplement the proofs, not replace them.
+The group-cut theorem is tested independently by all indicator
+energies on the eight-generator bridge example.
 General partial overlaps, within-group edges, nonuniform
 individual bridges (split groups first), disconnected kernel
 quotients and repeated arbitrary projections are outside this API.

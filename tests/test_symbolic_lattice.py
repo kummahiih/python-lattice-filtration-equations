@@ -35,6 +35,13 @@ class SymbolicTests(unittest.TestCase):
                 v = Matrix([1]*p+[-1]*q)
                 projected = M-M*v*v.T*M/(v.T*M*v)[0]
                 self.assertEqual(Q.line_squared,(v.T*M*v)[0])
+                line = L.signed_line()
+                self.assertTrue(L.cancels(line))
+                self.assertEqual(L.norm_squared(line),Q.line_squared)
+                self.assertEqual(L.pairing(line,{a.at(0):1}),r)
+                self.assertEqual(Q.norm_squared(line),0)
+                self.assertEqual(L.cut_shortest_squared(),L.shortest_squared())
+                self.assertEqual(Q.cut_shortest_squared(),Q.shortest_squared())
                 self.assertEqual(Q.determinant().expand(),projected[1:,1:].det())
                 self.assertEqual(L.bipartite_determinant().expand(),M.det())
                 for i,j in product(range(p+q),repeat=2):
@@ -80,6 +87,26 @@ class SymbolicTests(unittest.TestCase):
         # Z^2 is not its zero-sum + constant sublattice: index two.
         self.assertEqual(abs(Matrix([[1,1],[-1,1]]).det()),2)
 
+    def test_group_cut_minimum(self):
+        C = self.C
+        a,b,d,e = [G(name,2) for name in "ABDE"]
+        L = SymbolicLattice(C(a)*C(b)+C(b)*C(d)+C(d)*C(e),
+                            weights={(a,b):10,(b,d):F(1,10),(d,e):10})
+        rows,M = self.check_explicit(L)
+        Q = L.quotient()
+        v = Matrix([1,1,-1,-1,1,1,-1,-1])
+        P = M-M*v*v.T*M/(v.T*M*v)[0]
+        vals = [Matrix([s*int(i in chosen) for i,s in enumerate(v)])
+                for mask in range(1,1<<len(rows))
+                for chosen in [{i for i in range(len(rows)) if mask&(1<<i)}]]
+        self.assertEqual(L.cut_shortest_squared(),F(22,5))
+        self.assertEqual(Q.cut_shortest_squared(),F(12,5))
+        self.assertEqual(L.cut_shortest_squared(),min((x.T*M*x)[0] for x in vals))
+        energies = [(x.T*P*x)[0] for x in vals]
+        self.assertEqual(Q.cut_shortest_squared(),min(x for x in energies if x))
+        with self.assertRaises(ValueError):
+            L.cut_shortest_squared(max_groups=3)
+
     def test_huge(self):
         a,b = G("A",10**6),G("B",10**6)
         L = SymbolicLattice(self.C(a)*self.C(b))
@@ -89,6 +116,8 @@ class SymbolicTests(unittest.TestCase):
             "diagonal_entries":2,"neighbor_entries":2,
             "materialized_generators":0,"materialized_pair_features":0})
         self.assertEqual(L.quotient().line.support_size,L.rank)
+        self.assertEqual(L.norm_squared(L.signed_line()),2*10**6)
+        self.assertEqual(L.quotient().norm_squared(L.signed_line()),0)
         self.assertEqual(L.shortest_squared(),1000001)
         self.assertEqual(len(L.bipartite_determinant().factors),4)
         self.assertEqual(L.quotient().entry(a.at(0),a.at(1)),F(-1,2000000))
