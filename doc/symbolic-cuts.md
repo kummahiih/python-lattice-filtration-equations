@@ -47,9 +47,9 @@ $$
 
 For integral $x$, take the signed levels
 
-$
+$$
 z_i^{(k)}=\mathrm{sgn}(x_i)\mathbf{1}_{\lvert x_i\rvert\ge k}.
-$
+$$
 
 Here $k$ ranges over the positive integers.
 Their sum is $x$. For one coordinate the sum of the level squares is
