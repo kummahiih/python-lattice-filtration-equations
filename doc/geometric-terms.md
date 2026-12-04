@@ -34,10 +34,10 @@ For a vector v, t rotates two coordinates in an oriented plane and
 s multiplies every coordinate by the same real factor. Coordinate indices
 are one-based; the default plane is (1, 2). The origin is fixed.
 
-$
+$$
 v'_i=v_i\cos\theta-v_j\sin\theta,\qquad
 v'_j=v_i\sin\theta+v_j\cos\theta.
-$
+$$
 
 All other coordinates remain unchanged. Plane rotations compose to
 general proper rotations in any finite dimension. Angles are in radians.
