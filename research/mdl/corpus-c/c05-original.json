@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "definition",
+    "name": "bg-c-rectangular-labels",
+    "refs": [
+      "bg-c-ambient-weyl"
+    ],
+    "body": "Let 0<g<delta, m≥1, t=t_g, r0=min(g,delta−g), and V_i=V_(i,g) for i≥1. Let A_m of Definition 16.3 be ordered by increasing |alpha| and, for equal |alpha|, by decreasing lexicographic order of nu(alpha). A_m is the set of partitions with at most r0 parts and alpha_1≤m. If a=alpha_1 and c_1≥...≥c_a are column lengths, put lambda±(alpha)=sum_(k≤a) omega_(g±c_k), with omega_0=0, and nu(alpha)=2(m−a)omega_g+lambda−(alpha)+lambda+(alpha); thus nu(alpha)=(2m−alpha_g,...,2m−alpha_1,alpha_1,...,alpha_(delta−g)). (16.1) The notation T_nu, pr_nu, e_S, p_nu is that of Section 20.1 for a basis (e_a) of U_E; the spaces are defined over any field F containing Q. Definition 21.1. For 0≤c≤r0 let pi_c be the elementary natural map exterior^g U⊗exterior^g U→exterior^(g−c) U⊗exterior^(g+c) U, xi⊗xi′↦(−1)^(c(g−c)) sum xi^(1)⊗(xi^(2) wedge xi′), where the decomposition of xi is the comultiplication to degrees g−c,c; in particular pi_0 is identity. For alpha in A_m with column sizes c_i and c_i=0 for i>alpha_1, let pi_alpha=tensor_(i≤m) pi_(c_i), with pi_(c_i) acting on the i-th factors of the two copies. Let R_alpha be the restriction of pr_nu(alpha) pi_alpha to V_m⊗V_m."
+  },
+  {
+    "kind": "statement",
+    "name": "c05-affine-chart",
+    "refs": [
+      "bg-c-rectangular-labels"
+    ],
+    "body": "Definition 21.3. Let sigma_alpha=R_alpha* p_nu(alpha). For a matrix u=(u_ba) with g<b≤delta and a≤g let gamma_u=1+sum u_ba epsilon_ba, and let xi(u)=gamma_u e_[g] be the wedge of e_a+sum_b u_ba e_b for a≤g. The map u↦xi(u) parametrizes the standard affine chart of the Grassmannian of dimension g in Plücker coordinates. Let D_c(u) be the minor on rows g+1,...,g+c and columns g−c+1,...,g, with D_0=1. For a partition lambda with at most r0 parts put D_lambda=product_c D_c^(lambda_c−lambda_(c+1)). We have gamma_u gamma_w=gamma_(u+w), and by Irreducibility the xi(u)^m span V_m; a vector y is determined by the polynomial <xi(u)^m,y>. D_lambda is homogeneous of degree |lambda|, and D_alpha=product_i D_c_i. Lemma 21.4. (a) <xi(u)^m⊗xi(u′)^m,sigma_alpha>=D_alpha(u′−u). (b) Every highest weight vector of V_m⊗V_m is a multiple of sigma_alpha for some alpha in A_m."
+  },
+  {
+    "kind": "proof",
+    "name": "c05-affine-chart-proof",
+    "refs": [
+      "c05-affine-chart",
+      "bg-c-representation-facts"
+    ],
+    "body": "The expressions are polynomials in the entries of the matrices, so we may assume the matrices are real. Then <gamma x,y>=<x,gamma^T y>. (a) By the definitions of sigma_alpha and R_alpha, and because p_nu(alpha) is in V_nu(alpha), the left side is <pi_alpha(xi(u)^m⊗xi(u′)^m),p_nu(alpha)>, the product over i of <pi_c_i(xi(u)⊗xi(u′)),e_[g−c_i]⊗e_[g+c_i]>. We show that the factor with c=c_i is D_c(w) for w=u′−u. We have xi(u)=gamma_u e_[g] and xi(u′)=gamma_u xi(w), the map pi_c commutes with gamma_u, and gamma_u^T, which is upper unitriangular, fixes the two top flags. The factor is then <pi_c(e_[g]⊗xi(w)),e_[g−c]⊗e_[g+c]>. Only the term e_[g−c]⊗e_{g−c+1,...,g} of the comultiplication contributes. Pairing e_{g−c+1,...,g} wedge xi(w) with e_[g+c] is (−1)^(c(g−c)) times the coordinate of xi(w) at e_([g−c] union {g+1,...,g+c}), which is D_c(w); the sign cancels that of pi_c. (b) Let sigma≠0 be highest, possibly complex, and let Q(u,u′) be its chart pairing, of degree at most m in each entry, determining sigma. By (a) it suffices to show Q is a multiple of D_lambda(u′−u) for a label lambda. The transpose of a lower unitriangular matrix fixes sigma. For gamma_w, Q(u+w,u′+w)=Q(u,u′); so Q=Q0(u′−u). For gamma=diag(gamma_1,gamma_2), gamma xi(u)=det(gamma_1) xi(gamma_2 u gamma_1^−1). For lower unitriangular blocks this gives invariance of Q0 under adding multiples of rows to later rows and of columns to earlier columns, and for diagonal matrices a character. The operations preserve D_c. When all D_c(w)≠0, elimination at pivots (g+i,g+1−i), i≤r0, leaves nonzero entries d_i there and zero elsewhere. Then D_c=±d_1...d_c. The pivot matrices are a single diagonal orbit, so Q0 on them is a monomial x product_i d_i^a_i with integer exponents. On the dense open set Q0=±x product_c D_c^(a_c−a_(c+1)), with a_(r0+1)=0. The D_c are irreducible of different degrees and Q0 is a nonzero polynomial, so no exponent is negative and Q0 is ±x D_lambda for lambda=(a_1,...,a_r0). All D_c with c≥1 have degree one in the entry w_(g+1,g), so D_lambda has degree lambda_1 there and lambda_1≤m."
+  },
+  {
+    "kind": "statement",
+    "name": "c05-rectangular-filtration",
+    "refs": [
+      "c05-affine-chart",
+      "c02-weak-weyl-criterion",
+      "bg-c-flag-line"
+    ],
+    "body": "Theorem 21.2. (a) The triples (nu(alpha),R_alpha,pi_alpha) satisfy the hypotheses of Proposition 20.6. In particular they give a weak Weyl filtration of V_m⊗V_m, with distinct shapes and pairwise orthogonal spaces I_alpha=R_alpha* V_nu(alpha). Every bilinear form F is uniquely sum_alpha [F]_alpha composed with R_alpha, with components [F]_alpha=F R_alpha*/Pi_alpha. (b) R_alpha(y⊗x)=(−1)^|alpha| R_alpha(x⊗y). The empty I is V_(2m) and R_empty is the orthogonal projection onto it. (c) If 0≠y in V_m(E) and y⊗y in V_(2m)(E), then y=z w^m with z in E and w≠0 in exterior^g W_E for a saturated submodule W of rank g of U; the saturated line L_(m,g) intersect Ey is (exterior^g W)^⊗m. By (a),(b) a form is symmetric if and only if its odd components vanish."
+  },
+  {
+    "kind": "proof",
+    "name": "c05-rectangular-filtration-proof",
+    "refs": [
+      "c05-rectangular-filtration",
+      "c05-affine-chart-proof"
+    ],
+    "body": "Step 1: the hypotheses of Proposition 20.6. Hypothesis (iii) holds by definition of R_alpha. The shapes are distinct by (16.1), so cross adjoint composites are zero by Isotypic components. Lemma 21.4(a) gives sigma_alpha≠0 and R_alpha≠0. The joint kernel, if nonzero, is a representation with a highest vector over C, hence some sigma_alpha up to a scalar by 21.4(b); but <R_alpha sigma_alpha,p_nu(alpha)> equals ||sigma_alpha||²>0. For (ii), if nu(alpha′)<nu(alpha), the first g coordinates sum to 2gm−|alpha| for alpha, so |alpha′|≥|alpha|. At equality the lower shape is lexicographically smaller. In both cases alpha<alpha′. Step 2: the components. On I_alpha the map R_alpha*R_alpha/Pi_alpha is identity and all other maps vanish; hence F=[F]_alpha R_alpha there with [F]_alpha=F R_alpha*/Pi_alpha. This is unique since R_alpha maps its block onto the target. Step 3: proof of (b). Equivariant maps to this target are multiples of R_alpha, so the exchanged map is a multiple. By 21.4(a) it is (−1)^|alpha|, as D_c(−w)=(−1)^c D_c(w). The elementary map for the empty label only permutes the factors; it is orthogonal and fixes the symmetric V_(2m), so its projection is the usual projection. Step 4: proof of (c). Write y=sum_i eta_i⊗z_i with nonzero eta_i in exterior^g U_E and independent remaining factors z_i. Apply pi_1 to the first and (m+1)-st wedge factors. It vanishes on xi^(2m) with decomposable xi, which span V_(2m), hence on y⊗y. Therefore pi_1(eta_i⊗eta_i′)=0. The least subspace W_E for all the eta_i is spanned by the contractions sum f(eta_i^(1)) eta_i^(2) with f on exterior^(g−1) and the comultiplication to degrees g−1,1. Applying those functionals to the first factors of the vanishing equations gives x wedge eta_i′=0 for all x in W_E. Each eta_i′ is divisible by the wedge of a basis of W_E, so dim W_E≤g, and equality follows by nonzero eta_i′ in exterior^g W_E. Thus y has its first factor in exterior^g W_E, and by symmetry y lies in its m-th tensor power. For W=U intersect W_E the saturated line L_(m,g) intersect Ey is (exterior^g W)^⊗m by Lemma 15.11(b)."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "import",
+    "name": "bg-c-number-field-minkowski",
+    "refs": [],
+    "body": "Fact 25.16: over field E of degree N and discriminant Delta_E a rank-r lattice has a saturated line of degree at least its maximal slope minus log(r)/2 and minus log(|Delta_E|)/(2N)."
+  },
+  {
+    "kind": "import",
+    "name": "bg-c-transference-input",
+    "refs": [],
+    "body": "Banaszczyk's Euclidean bound in positive rank s gives lambda_1(M) lambda_s(M*)≤s. In the normalized O_N conventions of 15.2 and 15.5, underlying rank is s=rN; nonzero vectors have Euclidean length at least exp(−d_M(1)) from the largest saturated line degree; normalized trace identifies the integer dual with field linear maps valued in the trace dual, and doubling makes such a map integral. The squared dual norm of the trace functional is the mean of the squared per-place norms of the field functional."
+  },
+  {
+    "kind": "statement",
+    "name": "c09-transference",
+    "refs": [
+      "bg-c-transference-input"
+    ],
+    "body": "For a positive-rank lattice M over O_N with largest saturated line degree d_M(1), there exists a totally positive definite integral form with log-relative norm at most 2d_M(1)+log(4r³N³). No construction is asserted."
+  },
+  {
+    "kind": "proof",
+    "name": "c09-transference-proof",
+    "refs": [
+      "c09-transference"
+    ],
+    "body": "The paired-minimum estimate and the lower primal length imply s independent integer dual functionals of norm at most s exp(d_M(1)). Their trace representatives span the field dual. Choose r forming a field basis; its extensions remain a basis at each place. The sum of the squares of their doubles is integral and positive definite. Each squared local norm is at most N times its mean. Summation gives 4rNs² exp(2d_M(1))=4r³N³ exp(2d_M(1))."
+  },
+  {
+    "kind": "lemma",
+    "name": "bg-c-dominance-linear-evaluation",
+    "refs": [
+      "c02-weyl-weight-bound"
+    ],
+    "body": "For a concave u on ranks with u(0)=0, extend u(v) by sum_g (v_g−v_(g+1))u(g), with the extra coordinate zero. If v is dominated by v′ then u(v)≤u(v′): write the difference as the sum of differences of concavity slopes times the nonnegative prefix differences, the total difference being zero. This uses only 16.1(c) and 16.2(a)."
+  },
+  {
+    "kind": "statement",
+    "name": "c09-flag-line-degree",
+    "refs": [
+      "bg-c-flag-line",
+      "c07-tensor-power-filtration",
+      "c08-isotypic-occurrence",
+      "bg-c-dominance-linear-evaluation"
+    ],
+    "body": "Let Y be a saturated line of the Weyl lattice L_nu(U), and let (X_k,x_k) be the optimum for a nonzero y in Y, with x_(last+1)=0. The X_k are defined over E. Its degree is at most the sum of (x_k−x_(k+1))deg(U∩X_k) plus log d(nu)/2, hence at most p_U(nu)+log d(nu)/2. If y is SL-semistable the sum is total shape degree times mu(U)."
+  },
+  {
+    "kind": "proof",
+    "name": "c09-flag-line-degree-proof",
+    "refs": [
+      "c09-flag-line-degree",
+      "c07-minimal-isotypic-detection",
+      "c08-weight-properties-proof",
+      "a02-index",
+      "a02-images"
+    ],
+    "body": "Choose j and lambda=j xi+ as in isotypic occurrence. Minimal detection gives a common nonzero elementary/equivariant image z of y^⊗j. Its flag value is at least j||xi||², exactly the maximum possible for shape lambda at xi. All its column lengths are flag ranks, so z spans the flag line. Contract all but a selected exterior slot with field-rational functionals nonzero on the other lines. This recovers a rational wedge generator, hence the proper flag space by wedge annihilation. Its determinant-line product Z has degree equal to j times the weighted sum of degrees of U∩X_k, since the rank-g_k column multiplicity equals j(x_k−x_(k+1)). Nonnegative drops and dominance bound that sum by p_U(nu). Write Y=c y. The elementary map gives c^j z⊆Z and the equivariant norm loss is at most (j−1)log d(nu)/2. Index monotonicity and division by j prove the bound. If the weights are not constant, center and clear denominators. The resulting trace-zero exponents have strictly positive minimum by strict Cauchy–Schwarz, so they contract y in SL. For a constant flag the main sum is the announced term."
+  },
+  {
+    "kind": "statement",
+    "name": "c09-maximal-weyl-slopes",
+    "refs": [
+      "c09-flag-line-degree",
+      "c09-transference",
+      "bg-c-number-field-minkowski",
+      "bg-c-integral-form-image"
+    ],
+    "body": "For shape nu and a saturated flag chain of the relevant ranks, the flag-degree sum is at most mu_max(L_nu), which is at most p_U(nu)+log d(nu)/2. In the specified O_N setting twice that flag sum is at most twice the maximal slope, then at most the minimum log-norm of a totally positive definite integral form, which is at most 2p_U(nu)+log(4N³r³d(nu))."
+  },
+  {
+    "kind": "proof",
+    "name": "c09-maximal-weyl-slopes-proof",
+    "refs": [
+      "c09-maximal-weyl-slopes",
+      "c09-flag-line-degree-proof",
+      "c09-transference-proof",
+      "c07-tensor-power-filtration-proof",
+      "a02-additivity",
+      "a02-index",
+      "a02-images"
+    ],
+    "body": "The saturated flag line proves the lower slope bound. For any saturated nonzero S, its tensor power is saturated by module splitting and has slope j mu(S). Intersect with the weak Weyl terms. Additivity gives a quotient at least that average. Its integral injection into a target L_lambda uses ordered kernel agreement and costs at most (j−1)log d(nu)/2 in slope, by the image and saturation laws. Minkowski plus the line bound gives target maximal slope at most p_U(lambda)+log d(lambda)+log|Delta_E|/(2N), since rank≤d(lambda). Use lambda≤j nu and dominance monotonicity. The fixed number of dimension factors gives log d(lambda)=O(log j) at fixed field and shape. Divide by j and pass to infinity. The integral-image comparison gives the lower form bound and the transference plus line degree gives the upper. Finitely many forms have bounded norm because their integral coefficients are bounded at all places in a fixed basis, so the minimum is attained."
+  }
+]

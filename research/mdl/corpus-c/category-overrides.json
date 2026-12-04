@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "proof",
+    "name": "c02-weyl-weight-bound-proof",
+    "refs": [
+      "c02-weyl-weight-bound",
+      "ce-frozen-support"
+    ],
+    "body": "Use row labels for each individual column-entry occurrence and column labels for basis axes, even if an entry repeats in another column. The rectangular selector retains the axis prescribed by each tableau entry. Count the retained payload at each axis to obtain its weight. Restricting the axis labels to the first k counts at most min(c,k) from a size-c column. Add the nonnegative prefix deficits across column slots. At top weight all deficits vanish in every prefix, making each column its top interval. This also applies after tensor regrouping. The selector counts occurrences; the deficits prove the bound."
+  },
+  {
+    "kind": "proof",
+    "name": "c02-weak-weyl-criterion-proof",
+    "refs": [
+      "c02-weak-weyl-criterion",
+      "c02-weyl-weight-bound-proof",
+      "bg-c-place-transport",
+      "ce-later-component-interface"
+    ],
+    "body": "Schur gives R_a R_a*=Pi_a times identity, positive since R_a is nonzero. Each R_a is onto on its adjoint image with norm scale sqrt(Pi_a). The cross equalities give orthogonality and common-kernel zero gives spanning. The later-component selector at row a retains just the maps annihilating the earlier metric blocks. On their joint kernel the projected elementary map equals R_a because its given correction uses these same-target payloads. A nonzero elementary image of an earlier block must have highest shape at most the target's; strict inequality would put it later, and equality has only the unique top copy by the highest weight bound. Thus projection is redundant there, proving exact integral agreement and the lattice image claim. Transport the norms by actual place isometries, not support."
+  },
+  {
+    "kind": "proof",
+    "name": "c07-compose-weak-filtration-proof",
+    "refs": [
+      "c07-compose-weak-filtration",
+      "ce-later-component-interface"
+    ],
+    "body": "Assign to the series from the outer representation to its k block and then to inner (k,a) the actual outer and inner component maps. The resulting skip payloads form a decomposition by the two given isomorphisms. At (k,a) the later-component interface retains every inner column of each later k′, plus later inner columns of k. Vanishing of all the payloads in a later outer block forces its entire intermediate value to vanish by its inner isomorphism. Expand in independent coordinates of the fixed left factor to obtain outer ordered agreement in every coefficient. The common current value satisfies the retained inner tests in k, so inner ordered agreement holds there. The elementary and equivariant series therefore give equal skip maps on this term by equality of their actual payloads."
+  }
+]

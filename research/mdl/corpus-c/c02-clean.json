@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "definition",
+    "name": "bg-c-ambient-weyl",
+    "refs": [
+      "bg-c-flag-line"
+    ],
+    "body": "For a nonincreasing nonnegative integral shape nu, T_nu is the tensor of exterior factors of its column heights. A column-increasing tableau gives an exterior basis tensor of weight equal to the sum of its column indicators. Dominance means smaller prefix sums and equal total. The distinguished flag tensor uses the top interval in every column. The rational Weyl module V_nu is the span of its general linear orbit. Tensor representations here are rational invariant subspaces of direct sums of these tensor products. A highest vector is a nonzero torus weight vector fixed by upper unitriangular matrices, equivalently annihilated by raising operators."
+  },
+  {
+    "kind": "statement",
+    "name": "c02-weyl-weight-bound",
+    "refs": [
+      "bg-c-ambient-weyl"
+    ],
+    "body": "Every weight of T_nu is dominated by nu. The top weight space is one-dimensional with the distinguished tensor as its basis."
+  },
+  {
+    "kind": "proof",
+    "name": "c02-weyl-weight-bound-proof",
+    "refs": [
+      "c02-weyl-weight-bound"
+    ],
+    "body": "Each size-c column can occupy at most min(c,k) of the first k coordinate positions. Add the deficits across distinct column positions. If the resulting weight is nu all deficits vanish for every k, and each column must be its top interval. This also proves the same bound after regrouping tensor factors with combined shape."
+  },
+  {
+    "kind": "import",
+    "name": "bg-c-representation-facts",
+    "refs": [
+      "bg-c-ambient-weyl"
+    ],
+    "body": "The required characteristic-zero highest-weight classification and Weyl specializations of Fact 20.2: tensor representations split into the Weyl modules, each irreducible with its highest-weight line and scalar equivariant endomorphisms; the lower-unipotent orbit of the top vector spans it, and over the metric place one has the orthogonal isotypic splitting and equivariance of adjoints. The Weyl dimension is the product of d_ab(nu)/(b−a) with d_ab=nu_a−nu_b+b−a over a<b; d(nu) is the numerator product, not the dimension. The unitary action preserves the standard metric. Invoke the assertions only for the prescribed characteristic-zero fields and norm transport."
+  },
+  {
+    "kind": "lemma",
+    "name": "bg-c-place-transport",
+    "refs": [
+      "bg-c-representation-facts"
+    ],
+    "body": "An orthonormalizing basis induces actual isometries on exterior and tensor factors; equivariance transports the maps and their norms. Upper-triangular factors scale the highest line. At a real place real QR gives the real orthogonal flag orbit up to sign, while complex unitary triangularization describes the complex flag orbit. Do not identify the real subset with every complex unitary image."
+  },
+  {
+    "kind": "definition",
+    "name": "bg-c-weak-weyl",
+    "refs": [
+      "bg-c-ambient-weyl"
+    ],
+    "body": "An elementary natural map composes signed tensor products of exterior products, comultiplications and permutations and is integral on the ambient exterior tensor lattices. A weak Weyl filtration gives ordered shape/component/elementary triples. The component tuple is a decomposition isomorphism. The elementary and equivariant maps agree on the common kernel of all later components; the associated quotient over the field maps to the Weyl component with lattice image of finite index in its Weyl lattice."
+  },
+  {
+    "kind": "statement",
+    "name": "c02-weak-weyl-criterion",
+    "refs": [
+      "bg-c-weak-weyl",
+      "bg-c-representation-facts"
+    ],
+    "body": "If the nonzero equivariant maps R_a have zero cross adjoint composites and zero common kernel, strictly lower shapes occur later, and proj_lambda(a) pi_a−R_a is a combination of later maps of the same shape, then the triples form a weak Weyl filtration. Its metric blocks are images of R_a*, orthogonal, with operator squared scales the positive scalars R_a R_a* at all places."
+  },
+  {
+    "kind": "proof",
+    "name": "c02-weak-weyl-criterion-proof",
+    "refs": [
+      "c02-weak-weyl-criterion",
+      "c02-weyl-weight-bound-proof",
+      "bg-c-place-transport"
+    ],
+    "body": "Schur gives R_a R_a*=Pi_a times identity, positive since R_a is nonzero. Thus R_a maps its adjoint image onto its target, scaling lengths by sqrt(Pi_a). Cross equalities give orthogonality and common-kernel zero gives spanning. An earlier block is killed by all later maps. On it the projected elementary map equals R_a. An elementary image of an earlier irreducible can be nonzero only if its highest shape does not exceed the target shape; a strict lower shape would be later, and equality is a unique top Weyl copy by the highest weight bound. So no remaining ambient component is possible on the earlier term. The exact equality there yields integrality and the claimed quotient. Transport the norms by the place isometries."
+  },
+  {
+    "kind": "statement",
+    "name": "c02-tableau-multiplicities",
+    "refs": [
+      "bg-c-representation-facts",
+      "bg-c-ambient-weyl"
+    ],
+    "body": "Read the columns of a semistandard tableau from right to left. A nu-dominant tableau means every prefix added to nu is a shape. For equal weight, dominance at every prefix implies the lexicographic refinement from the first differing column, not merely a comparison of final weights. The weight dimension of V_mu counts its semistandard tableaux. The multiplicity of V_lambda in V_nu⊗V_mu counts nu-dominant tableaux of shape mu of weight lambda−nu; one column is the Pieri rule."
+  },
+  {
+    "kind": "proof",
+    "name": "c02-tableau-multiplicities-proof",
+    "refs": [
+      "c02-tableau-multiplicities"
+    ],
+    "body": "The character count is the stated input. Apply the Schur product expansion over semistandard tableaux whose right-column suffixes give shapes when added to nu. These are precisely the specified prefixes. Compare characters using distinct Schur leading weights and isotypic decomposition to identify coefficients as multiplicities. With one column a permitted indicator adds a vertical strip, and that tableau is uniquely specified by the strip."
+  }
+]
