@@ -112,7 +112,8 @@ theorem opposite_sign_levels (t : Int) (ht : 0 ≤ t) : t ≤ t*t := by
 theorem signed_block_energy (a b c d p q : Int) :
     4*(a*c+b*d)+(a+b)*(q-c-d)+(p-a-b)*(c+d) =
       q*(a+b)+p*(c+d)+2*((a-b)*(c-d)) := by
-  simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul]
+  simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul,
+    Int.mul_comm q a, Int.mul_comm q b]
   omega
 
 def rowProducts (a : Int) : List Int → Int
