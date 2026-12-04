@@ -95,6 +95,10 @@ respectively. The hybrid ties conventional in all three. The revised
 presentation replaces duplicate graph explanations; it is a
 post-hoc comparison of the same selected proofs and fixed encoding.
 
+The same [comparison chart](research/mdl/category-v2/PILOT-RESULTS.md)
+also reports [Corpus D](research/mdl/corpus-d/PILOT-RESULTS.md), a
+separate workload for equally factored inputs and local quotient queries.
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit.
