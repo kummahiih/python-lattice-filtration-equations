@@ -8,8 +8,12 @@
 
 The [MDL corpus manifest](mdl-corpus-manifest.md) controls research
 selection and scoring. Corpus A is Section 10 plus necessary
-definitions and dependencies; A's equivalence audit is the next
-priority. B and C extend the structural filtration theory. The
+definitions and dependencies. B adds selected structural Section 11
+results, and C adds structural §§20, 21 and 25 plus needed support.
+The reproduced pilots are linked for
+[A](../research/mdl/corpus-a/PILOT-RESULTS.md),
+[B](../research/mdl/corpus-b/PILOT-RESULTS.md), and
+[C](../research/mdl/corpus-c/PILOT-RESULTS.md). The
 whole-paper inventory below is an archive and source reference,
 not a whole-paper translation backlog. The [foundation audit](mdl-corpus-a-foundations-audit.md)
 the [threshold/characterization audit](mdl-corpus-a-threshold-audit.md),
@@ -96,21 +100,21 @@ Sections 1–8 are Part 1, 9–13 Part 2, 14–25 Part 3, 26–30 Part 4, and 31
 | §8 | 39 | See upstream index | Pending |
 | §9 | 41 | T 9.1, D 9.3, D 9.5, L 9.6, D 9.7, D 9.8, C 9.9, D 9.10, C 9.11 | Definition 9.3 and Convention 9.4 structural concordances above; other items not translated |
 | §10 | 53 | T 10.1, D 10.3, D 10.4, L 10.5, L 10.6, T 10.7, C 10.8, D 10.9, L 10.10, L 10.11, D 10.12, L 10.13 | Written translation and concordance above; not a full local formalization |
-| §11 | 60 | D 11.1, C 11.2, D 11.3, C 11.4, L 11.5, L 11.6, D 11.7, P 11.8, D 11.9, L 11.10, P 11.11, L 11.12, T 11.14, C 11.15, C 11.17 | 11.1–11.6 translated above; operational decoding not being implemented; other mathematical coverage pending |
+| §11 | 60 | D 11.1, C 11.2, D 11.3, C 11.4, L 11.5, L 11.6, D 11.7, P 11.8, D 11.9, L 11.10, P 11.11, L 11.12, T 11.14, C 11.15, C 11.17 | 11.1–11.6 and abstract 11.8 translated in B; other items are outside the measured selection |
 | §12 | 69 | D 12.1, C 12.2, L 12.4, D 12.5, L 12.6, P 12.7, D 12.8, L 12.9, C 12.10, L 12.13 | Pending |
 | §13 | 80 | L 13.1, C 13.2, D 13.4, P 13.5, C 13.6, D 13.7, C 13.8 | Pending |
-| §14 | 91 | T 14.1 | Pending |
-| §15 | 96 | D 15.1, L 15.2, L 15.3, D 15.4, L 15.5, D 15.6, L 15.7, D 15.8, L 15.9, D 15.10, L 15.11, T 15.12, D 15.13, C 15.14 | 15.2(a–c) and 15.3–15.6 covered above; 15.7 structural claims translated, encoding assertion separately referenced; 15.8–15.9 covered above; remaining items not translated |
-| §16 | 101 | D 16.1, L 16.2, D 16.3, L 16.4, D 16.5, P 16.6, L 16.7, L 16.8, L 16.9 | Pending |
+| §14 | 91 | T 14.1 | Only the needed delta-zero convention is used in C; theorem not translated |
+| §15 | 96 | D 15.1, L 15.2, L 15.3, D 15.4, L 15.5, D 15.6, L 15.7, D 15.8, L 15.9, D 15.10, L 15.11, T 15.12, D 15.13, C 15.14 | Structural §§15.2–15.12 selections are identified above; unselected claims are not translated |
+| §16 | 101 | D 16.1, L 16.2, D 16.3, L 16.4, D 16.5, P 16.6, L 16.7, L 16.8, L 16.9 | Only the needed definitions and clauses in §§16.1–16.3 are used in C |
 | §17 | 106 | D 17.1, L 17.2, L 17.4, D 17.5, D 17.7, P 17.9, D 17.11, P 17.14, T 17.16 | Pending |
 | §18 | 113 | See upstream index | Pending |
-| §19 | 116 | L 19.1, L 19.2, P 19.3, D 19.4, L 19.5, C 19.6, P 19.7 | Pending |
-| §20 | 120 | D 20.1, D 20.4, D 20.5, P 20.6, D 20.7, D 20.9, L 20.10, D 20.11, L 20.12, L 20.13, D 20.14, L 20.15, T 20.16 | Pending |
-| §21 | 128 | D 21.1, T 21.2, D 21.3, L 21.4, L 21.6, P 21.7, L 21.8, L 21.9, D 21.10, L 21.11, P 21.13, P 21.14 | Pending |
+| §19 | 116 | L 19.1, L 19.2, P 19.3, D 19.4, L 19.5, C 19.6, P 19.7 | Only the needed structural conditions of Definition 19.4 are used in C |
+| §20 | 120 | D 20.1, D 20.4, D 20.5, P 20.6, D 20.7, D 20.9, L 20.10, D 20.11, L 20.12, L 20.13, D 20.14, L 20.15, T 20.16 | Structural §§20.1–20.16 covered in C as specified above; scoped local Lean checks |
+| §21 | 128 | D 21.1, T 21.2, D 21.3, L 21.4, L 21.6, P 21.7, L 21.8, L 21.9, D 21.10, L 21.11, P 21.13, P 21.14 | Structural §§21.1–21.9 covered in C; later items outside the measured selection |
 | §22 | 137 | L 22.1, D 22.2, T 22.4, D 22.5, P 22.6, D 22.7, P 22.8, L 22.9, P 22.11, L 22.12, L 22.13, L 22.14, L 22.15, L 22.17, L 22.18, P 22.19 | Pending |
 | §23 | 148 | L 23.1, L 23.2, L 23.3, P 23.5, L 23.6 | Pending |
 | §24 | 154 | P 24.1, D 24.2, L 24.3, P 24.4, T 24.5, C 24.8, C 24.9 | Pending |
-| §25 | 159 | T 25.1, P 25.4, L 25.5, C 25.6, D 25.7, D 25.8, L 25.9, D 25.10, L 25.11, D 25.12, P 25.14, P 25.15, C 25.17 | Pending |
+| §25 | 159 | T 25.1, P 25.4, L 25.5, C 25.6, D 25.7, D 25.8, L 25.9, D 25.10, L 25.11, D 25.12, P 25.14, P 25.15, C 25.17 | Structural 25.1(a,b) and 25.4–25.16 selections covered in C; 25.3 fixture unscored and 25.17 excluded |
 | §26 | 171 | T 26.1, D 26.2, T 26.3 | Pending |
 | §27 | 176 | P 27.1, C 27.2 | Pending |
 | §28 | 178 | L 28.1, L 28.2, P 28.4 | Pending |

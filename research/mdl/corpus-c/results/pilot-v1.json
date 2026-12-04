@@ -1,0 +1,46 @@
+{
+  "corpus": "C",
+  "review_commit": "cda9685988f93a0de3085c152ce276fc1287a871",
+  "source_blob": "7923d429bb02cff07f82cf4959090bba23b36d74",
+  "preregistration_commit": "cd333a06c9747604d5be7a09b219ee1c478b2099",
+  "protocol": "proof-record-v2",
+  "unicode_version": "15.0.0",
+  "presentations": {
+    "original": {
+      "bits": 554624,
+      "framing_bits": 1992,
+      "dictionary_bits": 101792,
+      "reference_bits": 450840,
+      "tokens": 31204,
+      "body_tokens": 30294,
+      "payload_sha256": "899f77d77b437eea2cd98d33c85c2fe5670013674f2c74a6cea3db13d1077f8c"
+    },
+    "conventional": {
+      "bits": 362592,
+      "framing_bits": 1592,
+      "dictionary_bits": 116648,
+      "reference_bits": 244352,
+      "tokens": 17371,
+      "body_tokens": 16568,
+      "payload_sha256": "49372a0ec56187784dd98c7d8d60f54d685927e3151657f7cd46e5c215f4472c"
+    },
+    "category": {
+      "bits": 386376,
+      "framing_bits": 1664,
+      "dictionary_bits": 124168,
+      "reference_bits": 260544,
+      "tokens": 18518,
+      "body_tokens": 17685,
+      "payload_sha256": "36c325689f65a374bf061af5d264c22344c855329a38641bc28490653cd251c2"
+    },
+    "hybrid": {
+      "bits": 362592,
+      "framing_bits": 1592,
+      "dictionary_bits": 116648,
+      "reference_bits": 244352,
+      "tokens": 17371,
+      "body_tokens": 16568,
+      "payload_sha256": "49372a0ec56187784dd98c7d8d60f54d685927e3151657f7cd46e5c215f4472c"
+    }
+  }
+}
