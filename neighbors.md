@@ -142,3 +142,38 @@ consequences. The new [dated selective salvage checklist](doc/four-paper-geometr
 tracks classical mathematical reuse, with source locators, scope and
 verification gates. PDF bodies were not independently inspected in this
 bibliographic update.
+
+## Alpöge / Claude / Anthropic — GRH and arithmetic lattices
+
+- Levent Alpöge, with Claude, [original proof remarks](https://alpo.ge/remark.pdf);
+  Leonard Sernau and colleagues at Anthropic, [Lean 4 GRH research artifact](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/README.md)
+  (pinned revision [72fead102f66](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)).
+  The repository reports proofs of RH and GRH for Dirichlet L-functions
+  in Mathlib and independent machine checks. Its README says that the
+  complete proof has not been read through by a mathematician and no
+  paper accompanies this shorter version. We have inspected selected
+  source statements, not rebuilt or independently verified the proof.
+  See the [reading guide](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md) and [theorem index](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md).
+- [Heights.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Heights.lean#L40-L75)
+  defines `HeightLe` and proves the rational product formula
+  (`log_product_formula`). Start here with exact rational arithmetic.
+- [TwistedLattice.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean)
+  defines `Carries`, `TwistedLattice`, `integralVectors`, `IndexLe`
+  and `CovolumeLe`; it bounds Gram determinants via local integrality
+  and combines index, covolume and height in `covolume_add_index_nonneg`.
+  The source uses log bounds on **squared** covolumes in `CovolumeLe`.
+  Compare our [degree laws](doc/degree-laws-translation.md),
+  [normalized covolume](doc/normalized-covolume-translation.md) and
+  [module intersections](doc/module-intersection-determinant.md) before adding APIs.
+- [LongForms.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L213-L217)
+  and [MainInequality.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L86-L90)
+  show where these estimates enter the automorphic argument. They are
+  reading context, not local implementation targets.
+
+The [easy-first GRH geometry salvage plan](doc/grh-geometry-salvage-2026-12-06.md)
+starts with rational product formula and denominator/index examples,
+then Gram bounds, finite twists, and a one-place determinant certificate.
+It is separate from the four cryptographic papers. No RH/GRH result,
+automorphic lift, full height formalization or general Harder–Narasimhan
+construction is claimed as reproduced here. Specific slope-related source
+claims beyond the inspected files require their own pinned declaration audit.

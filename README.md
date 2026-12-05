@@ -143,6 +143,8 @@ for contributors and coding agents.
 
 [Four-paper geometry salvage — 2026-12-05](doc/four-paper-geometry-salvage-2026-12-05.md): dated selective research TODO list.
 
+[GRH arithmetic geometry salvage — 2026-12-06](doc/grh-geometry-salvage-2026-12-06.md): easy-first plan for exact rational heights, indices, Gram bounds and finite twists.
+
 [Research neighbors](neighbors.md): collected references on lattice filtration,
 graph expressions and related methods.
 
