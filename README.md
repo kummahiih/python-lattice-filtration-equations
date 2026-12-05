@@ -72,7 +72,7 @@ The separate `canonical_small_filtration` and `canonical_period_filtration` APIs
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 92 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 93 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library application examples
 
@@ -85,7 +85,7 @@ Browse the topic indexes below for all 92 historical chapters, executable exampl
 
 #### Music and composition
 
-- [Geometric music and composition](doc/examples/music.md) — LXXXVIII (MIDI and WAV examples)
+- [Geometric music and composition](doc/examples/music.md) — LXXXVIII, XCIII (MIDI, WAV and fractal lyric examples)
 
 ### ML-KEM paper examples
 
