@@ -113,7 +113,19 @@ _LENGTH_SYNTHESIS_EXPORTS = ("LengthSynthesis", "IncidenceLengthSynthesis",
 __all__ += list(_LENGTH_SYNTHESIS_EXPORTS)
 
 
+_LENGTH_REFINEMENT_EXPORTS = ("RefinedInterval", "RefinementLedger", "RefinementCertificate", "IncidenceRefinement",
+                              "quadratic_content", "refine_lengths", "synthesize_refined_lengths", "refine_incidence_lengths")
+__all__ += list(_LENGTH_REFINEMENT_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _LENGTH_REFINEMENT_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".length_refinement", __name__)
+        for export in _LENGTH_REFINEMENT_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _LENGTH_SYNTHESIS_EXPORTS:
         from importlib import import_module
 
