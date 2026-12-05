@@ -62,7 +62,7 @@ class TensorGeometryTests(unittest.TestCase):
                 self.assertEqual(abs(b.det())**2, bw.det_squared())
                 self.assertEqual(Matrix(bw.materialize().gram), b * b.T)
                 ginv = (b * b.T).inv()
-                self.assertEqual(Matrix(n, n, bw.dual_gram_entry), ginv)
+                self.assertEqual(Matrix(n, n, lambda i, j: bw.dual_gram_entry(int(i), int(j))), ginv)
 
                 def in_ring_slice(x):
                     y = inv * Matrix(x) * (root if prime else 1)
@@ -97,7 +97,7 @@ class TensorGeometryTests(unittest.TestCase):
             self.assertEqual(g.det(), 2 ** (bw.rank // 2))
             self.assertTrue(all(x.is_Integer for x in g))
             self.assertTrue(all(x.is_Integer for x in 2*inv))
-            self.assertEqual(Matrix(bw.rank, bw.rank, bw.binary_dual_gram_entry), inv)
+            self.assertEqual(Matrix(bw.rank, bw.rank, lambda i, j: bw.binary_dual_gram_entry(int(i), int(j))), inv)
             self.assertEqual(bw.binary_discriminant_rank, bw.rank // 2)
 
     def test_large_bw_and_invalid(self):
