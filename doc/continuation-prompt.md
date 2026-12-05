@@ -121,7 +121,7 @@ CI requirements. No cryptographic or quantum routines.
 Authorized continuation: combine verified classical geometry APIs while retaining independent checks of typed maps, metrics and certificate premises. This does not reopen the archived MDL or whole-paper translation.
 
 - [ ] XCVIII — [Certificate-preserving symbolic geometry](certified-symbolic-geometry.md): integral isometric transport of polygon and finite-level witnesses, typed e-graph extraction with independent replay. Implementation proposed; verify CI before marking complete.
-- [ ] XCIX — Factored congruence witnesses and bounded symbolic metric expressions; distinguish storage cost from measured runtime.
+- [ ] XCIX — [Factored congruence witnesses and symbolic metrics](factored-congruence-witnesses.md): ambient or compound integral-form factors, global tensor bounds, lazy entries and small-factor transport, shared polygon ledger. Implementation proposed; verify CI before marking complete. No arbitrary dense compression or runtime speedup claimed.
 - [ ] C — Certified duality and quotient operations; explicitly track changed certificate types and hypotheses.
 - [ ] CI — Typed-path interpretation of graph simplification; require independently verified equality and preserve graph interfaces separately.
 

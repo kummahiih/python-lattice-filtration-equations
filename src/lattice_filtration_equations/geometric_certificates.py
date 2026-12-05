@@ -171,6 +171,14 @@ def certify_polygon(lattice,adapted_rows,ranks,witnesses,*,slack_factor=1,
     be saturated, full, and have strictly decreasing degree slopes.
     No form discovery, general SVP, or canonical-filtration search.
     """
+    return _certify_polygon(lattice,adapted_rows,ranks,witnesses,slack_factor=slack_factor,
+                            max_entries=max_entries,max_bits=max_bits,
+                            witness_type=IntegralFormWitness,verify_form=verify_integral_form)
+
+
+def _certify_polygon(lattice,adapted_rows,ranks,witnesses,*,slack_factor,
+                     max_entries,max_bits,witness_type,verify_form):
+    """Internal shared ledger; public wrappers supply trusted verifier implementations."""
     if not isinstance(lattice,Lattice) or not 2 <= lattice.rank <= 64:
         raise ValueError("Expected lattice rank from 2 through 64")
     _budget(max_entries)
@@ -191,14 +199,14 @@ def certify_polygon(lattice,adapted_rows,ranks,witnesses,*,slack_factor=1,
         if _power_product(((D,c-a),(A,b-c),(E,a-b)),max_bits) >= 1:
             raise ValueError("Flag degree polygon must be strictly concave at its vertices")
     forms = tuple(islice(witnesses,n))
-    if (len(forms) != n-1 or any(not isinstance(w,IntegralFormWitness) for w in forms)
+    if (len(forms) != n-1 or any(not isinstance(w,witness_type) for w in forms)
             or any(type(w.grade) is not int for w in forms)
             or {w.grade for w in forms} != set(range(1,n))):
         raise ValueError("Expected one form for every interior grade")
     checked = []
     j = 0
     for w in sorted(forms,key=lambda w:w.grade):
-        f = verify_integral_form(lattice,w,max_entries=max_entries)
+        f = verify_form(lattice,w,max_entries=max_entries)
         k,m,C = f.grade,f.exponent,f.bound
         while r[j+1] < k:
             j += 1
