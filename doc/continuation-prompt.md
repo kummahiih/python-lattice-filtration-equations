@@ -133,7 +133,7 @@ User-directed alignment with the paper: optimize Euclidean lengths and closest-p
 
 - [x] CII — [Certified Euclidean minima and closest points](euclidean-minima-certificates.md): rank 1–4 exact rational box reference, independent successive length minima, closest-point tie counts and replay of rank-one polygon bounds for shortestness and uniqueness. Integrated at cfbf3356eb04 after [CI 47559469015](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47559469015); printed paper and rendered Markdown not independently verified.
 
-- [ ] CIII — [Successive-length bounds from certified filtrations](filtration-length-bounds.md): projected window-product inequalities from replayed rank bounds; exact comparison of individual length bounds, independent upper families and attained minima. Implementation proposed; verify CI before marking complete.
+- [x] CIII — [Successive-length bounds from certified filtrations](filtration-length-bounds.md): projected window-product inequalities from replayed rank bounds; exact comparison of individual length bounds, independent upper families and attained minima. Integrated at 3def5db4dec3 after [CI 47559845566](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47559845566); printed paper and rendered Markdown not independently verified.
 
 - [ ] CIV — [Symbolic synthesis of Euclidean length certificates](length-certificate-synthesis.md): bounded independent-vector proposals, verified integral-form candidates from ambient or compound Grams, rational polygon slack and symbolic incidence adapter. Implementation proposed; verify CI before marking complete.
 
