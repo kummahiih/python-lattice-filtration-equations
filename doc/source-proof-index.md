@@ -80,6 +80,8 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 | C.1(b), C.4(b) (256, 258): least eigenvalue bounds before and after scalar extension | 15.2(a), C.4(a), positive Gram spectrum, exact dyadic rounding | proof/QL/LinAlg/Positive/Spectral.lean: PosDef.det_div_trace_pow_smul_one_le; proof/QL/P01/Data/Input/Checks.lean: half_mul_trMat_le, tau0_mul_le, tau0_le; proof/QL/P01/Data/Poly/Form.lean: exists_tau0_bounds | Translated [LVII](spectral-transport-translation.md); exact counterexample to dropping the trace factor; Local Lean integer weight cap |
 | C.1(a,c) (256): Hermite basis size and sublattice, quotient, and dual Gram forms | Cauchy–Binet, pivot minor and Cramer's rule, C.1(b), primitive completion and orthogonal projection | proof/QL/LinAlg/Hermite/Entries.lean: IsHNF.abs_apply_le; proof/QL/Algo/Lattice/Given/Sizes.lean: pow_mul_covol_sq_le, abs_hnfOf_le_of_covol; proof/QL/P01/Data/Input/Euclid.lean: sizes_hnf, Realizes.quot, Poly.given_parts | Translated [LVIII](hermite-size-translation.md); exact covolume and torsion controls; Local Lean signed interval sums. C.1(b) is in LVII. |
 
+| A.1 (247): basis from a supplied full-rank set | Integer Euclidean column operations, saturated prefixes, Gram--Schmidt size reduction | PaperDetails/Common/RatLattice.lean: flagBasis, basisOfFullRank | [LXXXIX](basis-construction.md): upstream definition inspected; independent exact construction and typed certificate, no local Lean formalization |
+
 The numbered Gaussian-mass lemma block of Appendix A.2 (A.2–A.7, including Remark A.3) has written coverage above. This does not cover Appendix A.3 or amount to a full local analytic formalization.
 
 ## Whole-paper coverage map

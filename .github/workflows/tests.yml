@@ -113,6 +113,7 @@ jobs:
       - run: python -m lattice_filtration_equations.projection_boolean
       - run: python -m lattice_filtration_equations.trace_degree
       - run: python -m lattice_filtration_equations.spectral_transport
+      - run: python -m lattice_filtration_equations.basis_construction
       - run: python -m lattice_filtration_equations.hermite_size
       - run: python -m lattice_filtration_equations.trace_dual_coordinates
       - run: python -m lattice_filtration_equations.prime_two

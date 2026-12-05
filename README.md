@@ -89,6 +89,8 @@ Browse the topic indexes below for all 88 historical chapters, executable exampl
 
 ### ML-KEM paper examples
 
+- [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX
+
 - [Canonical slopes, degrees and duality](doc/examples/slopes-and-duality.md) — XXX–XLVI
 - [Gaussian mass and lattice estimates](doc/examples/gaussian-estimates.md) — XLVII–L
 - [Module lattices and exact metric identities](doc/examples/module-lattices.md) — LI–LXIII

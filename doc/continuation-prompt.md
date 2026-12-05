@@ -84,6 +84,38 @@ general rank-four solver.
 
 - [LXXXVIII — Geometric equations as music](geometric-music.md): exact beat/pitch/duration endpoints, labeled voices, affine motif transformations and an irrational mechanical-word rhythm. MIDI quantization is explicit; WAV retains microtonal frequencies. Connection edges are not additional notes. No new dependencies. Future work: graph-aware music, canonical metric filtrations and voice leading.
 
+## Selective Paper 1 geometry salvage — TODO
+
+Authorized direction: extract self-contained classical mathematics into
+reusable geometry APIs and executable chapters. This does not reopen
+the archived whole-paper translation or MDL experiments. Review source
+statements and existing APIs before each increment; chapter numbers
+after LXXXIX are provisional.
+
+- [x] LXXXIX — [Exact basis construction and orthogonal geometry](basis-construction.md)
+  (Appendix A.1): saturated prefix basis, exact Gram--Schmidt,
+  size reduction and typed basis certificate. Implementation complete
+  on the research branch; integration is conditional on exact-head CI.
+- [ ] XC — Orthogonal lattice decomposition and symbolic direct sums
+  (extend §2 and inspect §33.1); verify supplied splits, distinguish
+  block detection from general discovery.
+- [ ] XCI — Tensor geometry and Barnes–Wall lattices (inspect §41.4–41.5);
+  exact recursive description, small dense controls, no unproved speedup.
+- [ ] XCII — Algebraic embeddings and trace metrics (§29.1–29.3);
+  rational trace forms and links to cut-and-project geometry.
+- [ ] XCIII — Periodically labeled lattices (inspect §33.4);
+  finite-group labels and exact symmetry checks.
+- [ ] XCIV — Exterior geometry, areas and volumes (reuse §10.5 and XXXIV).
+- [ ] XCV — Reciprocal lattices and geometric density (reuse duality and
+  Gaussian mass; distinguish metric dual from physical conventions).
+- [ ] XCVI — Dominance order and partition equations (§16.1–16.3).
+- [ ] XCVII — Exact geometric certificates (inspect §15.13–15.14 and
+  Appendix C); do not claim a general solver from a conditional witness.
+
+For each item retain exact arithmetic, negative controls, independent
+references, runnable documentation, source provenance and existing
+CI requirements. No cryptographic or quantum routines.
+
 ## Mathematical foundations and scope
 
 The earlier [library application examples](../README.md#library-application-examples)

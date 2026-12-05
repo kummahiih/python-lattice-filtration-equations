@@ -41,7 +41,18 @@ _CRYSTAL_FILTRATION_EXPORTS = (
 __all__ += list(_CRYSTAL_FILTRATION_EXPORTS)
 
 
+_BASIS_EXPORTS = ("BasisCertificate", "basis_from_full_rank", "gram_schmidt_squared")
+__all__ += list(_BASIS_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _BASIS_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".basis_construction", __name__)
+        for export in _BASIS_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _CRYSTAL_FILTRATION_EXPORTS:
         from importlib import import_module
 
