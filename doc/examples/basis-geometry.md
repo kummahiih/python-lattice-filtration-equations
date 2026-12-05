@@ -1,6 +1,6 @@
 # Exact basis construction and orthogonal geometry
 
-[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCVI.
+[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCVII.
 
 89. [LXXXIX — Exact basis construction and orthogonal geometry](../basis-construction.md): Construct a saturated prefix basis from independent vectors, reduce it, and verify exact Gram--Schmidt length ratios and the typed basis change.
     Run `python -m lattice_filtration_equations.basis_construction`.
@@ -25,3 +25,6 @@
 
 96. [XCVI — Dominance order and partition equations](../partition-geometry.md): Ordered dominance and exact Abel certificates, compressed shape multiplicities, reduced-width loss, paired column replacements, and log-free determinant evaluation.
     Run `python -m lattice_filtration_equations.partition_geometry`.
+
+97. [XCVII — Exact geometric certificates](../geometric-certificates.md): Exact rational form order, signed degree comparisons, integral tensor-exterior witnesses, and certified degree polygon error bounds for supplied saturated flags.
+    Run `python -m lattice_filtration_equations.geometric_certificates`.
