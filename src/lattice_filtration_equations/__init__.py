@@ -74,7 +74,19 @@ _PARTITION_EXPORTS = ("Partition", "DominanceCertificate", "dominated_by", "domi
 __all__ += list(_PARTITION_EXPORTS)
 
 
+_CERTIFICATE_EXPORTS = ("IntegralFormWitness", "VerifiedForm", "PolygonCertificate",
+                        "form_order", "degree_compare", "verify_integral_form", "certify_polygon")
+__all__ += list(_CERTIFICATE_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _CERTIFICATE_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".geometric_certificates", __name__)
+        for export in _CERTIFICATE_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _PARTITION_EXPORTS:
         from importlib import import_module
 
