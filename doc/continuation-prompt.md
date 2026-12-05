@@ -135,6 +135,8 @@ User-directed alignment with the paper: optimize Euclidean lengths and closest-p
 
 - [ ] CIII — [Successive-length bounds from certified filtrations](filtration-length-bounds.md): projected window-product inequalities from replayed rank bounds; exact comparison of individual length bounds, independent upper families and attained minima. Implementation proposed; verify CI before marking complete.
 
+- [ ] CIV — [Symbolic synthesis of Euclidean length certificates](length-certificate-synthesis.md): bounded independent-vector proposals, verified integral-form candidates from ambient or compound Grams, rational polygon slack and symbolic incidence adapter. Implementation proposed; verify CI before marking complete.
+
 ## Mathematical foundations and scope
 
 The earlier [library application examples](../README.md#library-application-examples)
