@@ -57,7 +57,7 @@ class ReciprocalTests(unittest.TestCase):
         self.assertEqual(b.vertices,(0,1,2,3))
         self.assertEqual(a.rank_minima,(1,1,4,36))
         self.assertEqual(b.rank_minima,(1,F(1,9),F(1,36),F(1,36)))
-        p = PeriodGeometry(((2,1,0),(1,2,0),(0,0,5)))
+        p = PeriodGeometry(((2,0,0),(1,2,0),(0,0,5)))
         a,b = p.reciprocal_filtrations()
         self.assertEqual(a.vertices,(0,2,3))
         self.assertEqual(b.vertices,(0,1,3))
