@@ -141,6 +141,8 @@ User-directed alignment with the paper: optimize Euclidean lengths and closest-p
 
 - [ ] Application supplement — [Simple symbolic shortest-path search](symbolic-shortest-path.md): finite category graph, exact radical edge-length sums, checked routes and independent optimality verification. User-requested illustrated tutorial; distinct from SVP/CVP. Verify CI before marking complete.
 
+- [ ] Illustrated supplement — [Simple symbolic shortest-vector search](symbolic-shortest-vector.md): signed unit connections as proposals, exact Gram lengths, global CIV/CV proof replay, distinct from routing. Verify CI before marking complete.
+
 ## Mathematical foundations and scope
 
 The earlier [library application examples](../README.md#library-application-examples)

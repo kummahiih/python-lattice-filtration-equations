@@ -52,3 +52,5 @@
 
 105. [CV — Arithmetic refinement of geometric length certificates](../length-certificate-refinement.md): Exact quadratic-content rounding for lengths and exterior volumes, cross-window isolation, and compatible proof portfolios.
     Run `python -m lattice_filtration_equations.length_refinement`.
+
+- [Illustrated supplement — Simple symbolic shortest-vector search](../symbolic-shortest-vector.md): Signed category-equation proposals and globally checked geometric minima, distinct from route length. Run `python -m lattice_filtration_equations.symbolic_shortest_vector`.

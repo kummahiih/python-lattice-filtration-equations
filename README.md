@@ -59,6 +59,14 @@ The transitive term is constructed in expanded pairwise form in the code. The gr
 python -m lattice_filtration_equations.symbolic_shortest_path
 ```
 
+### Symbolic shortest-vector search
+
+[**Illustrated shortest-vector tutorial (paper-aligned)**](doc/symbolic-shortest-vector.md) — signed category-equation proposals, geometric cancellation and globally verified Euclidean minima, with pictures and Mermaid diagrams.
+
+```sh
+python -m lattice_filtration_equations.symbolic_shortest_vector
+```
+
 ## Mathematics and exactness
 
 For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\mathrm{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
@@ -97,6 +105,8 @@ Browse the topic indexes below for all 105 historical chapters, executable examp
 - [Geometric music and composition](doc/examples/music.md) — LXXXVIII and supplement (MIDI, WAV and fractal lyric examples)
 
 ### ML-KEM paper examples
+
+- [Simple symbolic shortest-vector search (illustrated)](doc/symbolic-shortest-vector.md) — exact SVP objective and geometric certificates
 
 - [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–CV
 

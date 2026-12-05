@@ -122,7 +122,18 @@ _SYMBOLIC_PATH_EXPORTS = ("SymbolicPathGraph", "PathCertificate", "compare_lengt
 __all__ += list(_SYMBOLIC_PATH_EXPORTS)
 
 
+_SYMBOLIC_VECTOR_EXPORTS = ("VectorSearchResult", "symbolic_vector_candidates", "symbolic_shortest_vector")
+__all__ += list(_SYMBOLIC_VECTOR_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _SYMBOLIC_VECTOR_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".symbolic_shortest_vector", __name__)
+        for export in _SYMBOLIC_VECTOR_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _SYMBOLIC_PATH_EXPORTS:
         from importlib import import_module
 

@@ -132,6 +132,7 @@ jobs:
       - run: python -m lattice_filtration_equations.length_synthesis
       - run: python -m lattice_filtration_equations.length_refinement
       - run: python -m lattice_filtration_equations.symbolic_shortest_path
+      - run: python -m lattice_filtration_equations.symbolic_shortest_vector
       - run: python -m lattice_filtration_equations.hermite_size
       - run: python -m lattice_filtration_equations.trace_dual_coordinates
       - run: python -m lattice_filtration_equations.prime_two
