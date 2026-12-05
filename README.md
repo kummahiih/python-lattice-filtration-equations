@@ -69,6 +69,8 @@ python -m lattice_filtration_equations.symbolic_shortest_vector
 
 [Compare the methods in the reproducible SVP benchmark](doc/svp-benchmark.md) — exact enumeration, signed-pair-seeded enumeration, Gauss reduction and symbolic certificates, with separate runtime and memory measurements.
 
+[Lightweight first-minimum certificates and benchmark](doc/lightweight-svp.md) — a direct global length bound without full filtration construction.
+
 ## Mathematics and exactness
 
 For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\mathrm{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
@@ -90,7 +92,7 @@ The separate `canonical_small_filtration` and `canonical_period_filtration` APIs
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 106 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 107 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library application examples
 
@@ -110,7 +112,7 @@ Browse the topic indexes below for all 106 historical chapters, executable examp
 
 - [Simple symbolic shortest-vector search (illustrated)](doc/symbolic-shortest-vector.md) — exact SVP objective and geometric certificates
 
-- [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–CVI
+- [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–CVII
 
 - [Canonical slopes, degrees and duality](doc/examples/slopes-and-duality.md) — XXX–XLVI
 - [Gaussian mass and lattice estimates](doc/examples/gaussian-estimates.md) — XLVII–L
@@ -129,6 +131,8 @@ for contributors and coding agents.
 ## Research directions
 
 [Continuation prompt](doc/continuation-prompt.md): research checkpoint and next experiments for the unified collection above.
+
+[Four-paper geometry salvage — 2026-12-05](doc/four-paper-geometry-salvage-2026-12-05.md): dated selective research TODO list.
 
 [Research neighbors](neighbors.md): collected references on lattice filtration,
 graph expressions and related methods.

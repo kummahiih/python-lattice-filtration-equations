@@ -33,16 +33,18 @@ class BenchmarkTests(unittest.TestCase):
     def test_benchmark_invariants_and_incomplete_control(self):
         cases = (benchmark_cases()[1],benchmark_cases()[-1])
         rows = run_benchmark(repeat=1,cases=cases)
-        self.assertEqual(len(rows),8)
-        for i in range(0,len(rows),4):
-            group = rows[i:i+4]
-            self.assertEqual(tuple(r.method for r in group),("enum-units","enum-pairs","gauss","symbolic"))
+        self.assertEqual(len(rows),10)
+        for i in range(0,len(rows),5):
+            group = rows[i:i+5]
+            self.assertEqual(tuple(r.method for r in group),("enum-units","enum-pairs","gauss","symbolic","lightweight"))
             self.assertTrue(all(r.exact for r in group[:3]))
             self.assertTrue(all(r.construct_ns>0 and r.verify_ns>0
                                 and r.construct_peak_bytes>0 and r.verify_peak_bytes>0
                                 and r.construct_norm_calls>0 and r.verify_norm_calls>0 for r in group))
             self.assertEqual(group[3].explicit_proposals,4)
-        self.assertTrue(rows[3].exact)
+            self.assertEqual(group[4].explicit_proposals,4)
+        self.assertTrue(rows[3].exact and rows[4].exact)
+        self.assertFalse(rows[-2].exact)
         self.assertFalse(rows[-1].exact)
         self.assertEqual(rows[-1].upper,"5")
         self.assertLessEqual(F(rows[-1].lower),1)
@@ -64,9 +66,9 @@ class BenchmarkTests(unittest.TestCase):
             with redirect_stdout(out):
                 main(["--repeat","1","--json"])
             data = json.loads(out.getvalue())
-            self.assertEqual(len(data["rows"]),4)
+            self.assertEqual(len(data["rows"]),5)
             self.assertEqual(data["environment"]["repeat"],1)
-            self.assertEqual(data["rows"][-1]["method"],"symbolic")
+            self.assertEqual(data["rows"][-1]["method"],"lightweight")
 
 
 if __name__=="__main__":

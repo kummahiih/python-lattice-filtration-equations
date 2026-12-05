@@ -11,7 +11,7 @@ There is no general solver or performance guarantee.
 
 ## Matched experiment
 
-All four methods start with the same already constructed Lattice
+All five methods start with the same already constructed Lattice
 object and seek a shortest nonzero integral vector, not all higher
 successive minima.
 
@@ -21,6 +21,7 @@ successive minima.
 | enum-pairs | Same box method, also seed signed pair sums | Re-enumerate |
 | gauss | Classical exact rank-two Gauss reduction | Check a reduced unimodular basis |
 | symbolic | Signed category equation, CIV synthesis and CV refinement | Replay raw geometry certificate |
+| lightweight | Same signed category equation, direct first-minimum bound (CVII) | Replay grid and optional PSD inequality |
 
 The enumeration uses the minimum seed norm, not the maximum
 basis norm needed to compute all successive minima. The pair
@@ -119,3 +120,6 @@ True
 No new dependency or local Lean theorem is introduced. Actual
 browser-rendered Markdown and the printed paper were not independently
 inspected.
+
+
+The [CVII lightweight extension](lightweight-svp.md) adds the fifth method without changing the matched cases or baselines.

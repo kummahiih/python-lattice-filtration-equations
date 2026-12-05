@@ -56,3 +56,5 @@
 - [Illustrated supplement — Simple symbolic shortest-vector search](../symbolic-shortest-vector.md): Signed category-equation proposals and globally checked geometric minima, distinct from route length. Run `python -m lattice_filtration_equations.symbolic_shortest_vector`.
 
 106. [CVI — Comparative performance of symbolic geometric search](../svp-benchmark.md): Matched toy rank-two SVP baselines, candidate-count control, measured construction and verification time and Python memory peaks. Run `python -m lattice_filtration_equations.svp_benchmark --repeat 5`.
+
+107. [CVII — Lightweight first-minimum certificates](../lightweight-svp.md): Direct quadratic-content and scaled identity verification, matched benchmark extension. Run `python -m lattice_filtration_equations.lightweight_svp`.

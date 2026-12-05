@@ -126,7 +126,18 @@ _SYMBOLIC_VECTOR_EXPORTS = ("VectorSearchResult", "symbolic_vector_candidates", 
 __all__ += list(_SYMBOLIC_VECTOR_EXPORTS)
 
 
+_LIGHTWEIGHT_SVP_EXPORTS = ("FirstMinimumCertificate", "LightweightVectorResult", "first_minimum_certificate", "lightweight_shortest_vector")
+__all__ += list(_LIGHTWEIGHT_SVP_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _LIGHTWEIGHT_SVP_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".lightweight_svp", __name__)
+        for export in _LIGHTWEIGHT_SVP_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _SYMBOLIC_VECTOR_EXPORTS:
         from importlib import import_module
 
