@@ -139,9 +139,11 @@ User-directed alignment with the paper: optimize Euclidean lengths and closest-p
 
 - [x] CV — [Arithmetic refinement of geometric length certificates](length-certificate-refinement.md): norm and exterior-volume grids, cross-window isolation and raw-proof portfolios, with optional supplied isometric charts. Integrated at 03af17a0000d after [CI 47565551931](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47565551931); rendered Markdown not independently verified.
 
-- [ ] Application supplement — [Simple symbolic shortest-path search](symbolic-shortest-path.md): finite category graph, exact radical edge-length sums, checked routes and independent optimality verification. User-requested illustrated tutorial; distinct from SVP/CVP. Verify CI before marking complete.
+- [x] Application supplement — [Simple symbolic shortest-path search](symbolic-shortest-path.md): finite category graph, exact radical edge-length sums, checked routes and independent optimality verification. User-requested illustrated tutorial; distinct from SVP/CVP. Integrated at 02bd5cc99b1b after [CI 47567133230](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47567133230).
 
-- [ ] Illustrated supplement — [Simple symbolic shortest-vector search](symbolic-shortest-vector.md): signed unit connections as proposals, exact Gram lengths, global CIV/CV proof replay, distinct from routing. Verify CI before marking complete.
+- [x] Illustrated supplement — [Simple symbolic shortest-vector search](symbolic-shortest-vector.md): signed unit connections as proposals, exact Gram lengths, global CIV/CV proof replay, distinct from routing. Integrated at 02bd5cc99b1b after [CI 47567133230](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47567133230).
+
+- [ ] CVI — [Comparative performance of symbolic geometric search](svp-benchmark.md): exact rank-two SVP benchmark with plain and matched pair-seeded enumeration, Gauss and symbolic proof, separated timing/memory/call counts and incomplete proposal control. Verify CI and inspect measured outputs before any performance claim.
 
 ## Mathematical foundations and scope
 

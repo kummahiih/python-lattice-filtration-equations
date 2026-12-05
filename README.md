@@ -67,6 +67,8 @@ python -m lattice_filtration_equations.symbolic_shortest_path
 python -m lattice_filtration_equations.symbolic_shortest_vector
 ```
 
+[Compare the methods in the reproducible SVP benchmark](doc/svp-benchmark.md) — exact enumeration, signed-pair-seeded enumeration, Gauss reduction and symbolic certificates, with separate runtime and memory measurements.
+
 ## Mathematics and exactness
 
 For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\mathrm{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
@@ -88,7 +90,7 @@ The separate `canonical_small_filtration` and `canonical_period_filtration` APIs
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 105 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 106 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library application examples
 
@@ -108,7 +110,7 @@ Browse the topic indexes below for all 105 historical chapters, executable examp
 
 - [Simple symbolic shortest-vector search (illustrated)](doc/symbolic-shortest-vector.md) — exact SVP objective and geometric certificates
 
-- [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–CV
+- [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–CVI
 
 - [Canonical slopes, degrees and duality](doc/examples/slopes-and-duality.md) — XXX–XLVI
 - [Gaussian mass and lattice estimates](doc/examples/gaussian-estimates.md) — XLVII–L
