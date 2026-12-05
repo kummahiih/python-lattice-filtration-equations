@@ -108,7 +108,19 @@ _FILTRATION_LENGTH_EXPORTS = ("WindowBound", "LengthLower", "MinimaInterval", "F
 __all__ += list(_FILTRATION_LENGTH_EXPORTS)
 
 
+_LENGTH_SYNTHESIS_EXPORTS = ("LengthSynthesis", "IncidenceLengthSynthesis",
+                             "synthesize_lengths", "synthesize_incidence_lengths")
+__all__ += list(_LENGTH_SYNTHESIS_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _LENGTH_SYNTHESIS_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".length_synthesis", __name__)
+        for export in _LENGTH_SYNTHESIS_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _FILTRATION_LENGTH_EXPORTS:
         from importlib import import_module
 
