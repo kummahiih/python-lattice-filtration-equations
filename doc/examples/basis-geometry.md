@@ -1,6 +1,6 @@
 # Exact basis construction and orthogonal geometry
 
-[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCII.
+[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCIII.
 
 89. [LXXXIX — Exact basis construction and orthogonal geometry](../basis-construction.md): Construct a saturated prefix basis from independent vectors, reduce it, and verify exact Gram--Schmidt length ratios and the typed basis change.
     Run `python -m lattice_filtration_equations.basis_construction`.
@@ -13,3 +13,6 @@
 
 92. [XCII — Quadratic embeddings and trace metrics](../quadratic-geometry.md): Exact real and imaginary quadratic metrics, trace and Euclidean duals, principal fractional ideals, and the unweighted maximal-order filtration classification.
     Run `python -m lattice_filtration_equations.quadratic_geometry`.
+
+93. [XCIII — Finite level structures and periodically labeled lattices](../level-geometry.md): Canonical quotient labels by full-rank integer kernels, exact quotient automorphisms and supplied lattice-isometry checks, with coefficient-chart periodic motifs.
+    Run `python -m lattice_filtration_equations.level_geometry`.

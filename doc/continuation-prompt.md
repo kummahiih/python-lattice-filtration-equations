@@ -105,9 +105,8 @@ after LXXXIX are provisional.
   (§41.4–41.5): factored integer tensor products, exact bases for both
   quadratic-ring slices, subset transforms, inverse Gram and normalized
   binary discriminant proof for even prime levels. No isometry search.
-- [ ] XCII — [Quadratic embeddings and trace metrics](quadratic-geometry.md) (§29.1–29.3, scoped reconstruction): exact weighted rank-two Gram, trace and metric duals, principal fractional ideals, and unweighted maximal-order canonical ranks. Implementation proposed; verify CI and printed-source provenance before marking complete.
-- [ ] XCIII — Periodically labeled lattices (inspect §33.4);
-  finite-group labels and exact symmetry checks.
+- [x] XCII — [Quadratic embeddings and trace metrics](quadratic-geometry.md) (§29.1–29.3, scoped reconstruction): exact weighted rank-two Gram, trace and metric duals, principal fractional ideals, and unweighted maximal-order canonical ranks. Integrated at f75e06acbc40 after [CI 47538252693](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47538252693); pinned Lean source inspected, printed PDF and rendered Markdown not independently verified.
+- [ ] XCIII — [Finite level structures and periodically labeled lattices](level-geometry.md) (§33.4, scoped reconstruction): arbitrary full-rank integer kernels within rank budget, exact quotient actions, supplied isometry checks, and coefficient-chart periodic motifs. Implementation proposed; verify CI before marking complete.
 - [ ] XCIV — Exterior geometry, areas and volumes (reuse §10.5 and XXXIV).
 - [ ] XCV — Reciprocal lattices and geometric density (reuse duality and
   Gaussian mass; distinguish metric dual from physical conventions).
