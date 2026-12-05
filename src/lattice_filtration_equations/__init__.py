@@ -92,7 +92,19 @@ _DERIVED_CERTIFICATE_EXPORTS = ("PolygonProof", "PolygonState", "RankBound", "Su
 __all__ += list(_DERIVED_CERTIFICATE_EXPORTS)
 
 
+_CERTIFIED_GRAPH_EXPORTS = ("TypedGraphFrame", "GraphLedger", "BoundaryMap", "PolygonObligation",
+                            "CertifiedGraphRewrite", "graph_ledger", "simplify_certified_graph")
+__all__ += list(_CERTIFIED_GRAPH_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _CERTIFIED_GRAPH_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".certified_graph", __name__)
+        for export in _CERTIFIED_GRAPH_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _DERIVED_CERTIFICATE_EXPORTS:
         from importlib import import_module
 
