@@ -177,7 +177,7 @@ class OrthogonalSum:
                         for d, count in self.determinant_factors if d != 1)
         if bound > max_bits:
             raise ValueError("Determinant expansion exceeds bit budget")
-        return prod((d ** count for d, count in self.determinant_factors if d != 1), F(1))
+        return prod((d ** count for d, count in self.determinant_factors if d != 1), start=F(1))
 
     def _locate(self, index):
         if type(index) is not int or not 0 <= index < self.rank:
