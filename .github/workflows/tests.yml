@@ -102,6 +102,7 @@ jobs:
       - run: python -m lattice_filtration_equations.slope_canonical_polygon
       - run: python -m lattice_filtration_equations.slope_module_bridge
       - run: python -m lattice_filtration_equations.slope_place_concordance
+      - run: python -m lattice_filtration_equations.rational_product_formula
       - run: python -m lattice_filtration_equations.slope_euclidean_threshold
       - run: python -m lattice_filtration_equations.slope_successive_determinants
       - run: python -m lattice_filtration_equations.slope_module_lines

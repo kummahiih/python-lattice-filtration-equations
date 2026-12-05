@@ -29,9 +29,18 @@ the upstream proof order. Proposed chapters are not numbered until accepted.
   scope and license for each accepted translation. Prefer independent small
   derivations and fixtures; do not copy source proof code by default.
 
+Targeted inventory for CX: the existing degree laws expose full-rank index
+identities, degree products/exterior geometry cover Gram determinants, and
+the prime-two, trace-degree, normalized-covolume and place-concordance
+examples are fixed number-field/weighted-place fixtures. None of those
+inspected modules implements the nonzero rational prime ledger used here.
+The remaining inventory for later phases is still open.
+
 ## Phase 1 — why primes balance real size
 
-- [ ] Explain the rational product formula with $q=12/35$.
+- [x] Explain the rational product formula with $q=12/35$.
+  Implemented in [CX](rational-product-formula.md) with an exact bounded
+  factorization certificate, tests and executable documentation; CI pending.
   The nonzero valuations are $v_2=2$, $v_3=1$, $v_5=-1$, $v_7=-1$.
   The finite-place factors are $1/4$, $1/3$, $5$, $7$;
   their product is $35/12$. Multiplying by the real absolute value gives 1.
