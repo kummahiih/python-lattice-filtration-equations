@@ -135,7 +135,9 @@ User-directed alignment with the paper: optimize Euclidean lengths and closest-p
 
 - [x] CIII — [Successive-length bounds from certified filtrations](filtration-length-bounds.md): projected window-product inequalities from replayed rank bounds; exact comparison of individual length bounds, independent upper families and attained minima. Integrated at 3def5db4dec3 after [CI 47559845566](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47559845566); printed paper and rendered Markdown not independently verified.
 
-- [ ] CIV — [Symbolic synthesis of Euclidean length certificates](length-certificate-synthesis.md): bounded independent-vector proposals, verified integral-form candidates from ambient or compound Grams, rational polygon slack and symbolic incidence adapter. Implementation proposed; verify CI before marking complete.
+- [x] CIV — [Symbolic synthesis of Euclidean length certificates](length-certificate-synthesis.md): bounded independent-vector proposals, verified integral-form candidates from ambient or compound Grams, rational polygon slack and symbolic incidence adapter. Integrated at 8e59c8e8ff25 after [CI 47560383692](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47560383692); printed paper and rendered Markdown not independently verified.
+
+- [ ] CV — [Arithmetic refinement of geometric length certificates](length-certificate-refinement.md): norm and exterior-volume grids, cross-window isolation and raw-proof portfolios, with optional supplied isometric charts. Implementation proposed; verify CI before marking complete.
 
 ## Mathematical foundations and scope
 
