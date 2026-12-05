@@ -40,7 +40,7 @@ The remaining inventory for later phases is still open.
 
 - [x] Explain the rational product formula with $q=12/35$.
   Implemented in [CX](rational-product-formula.md) with an exact bounded
-  factorization certificate, tests and executable documentation; CI pending.
+  factorization certificate, tests and executable documentation; PR #170 CI passed.
   The nonzero valuations are $v_2=2$, $v_3=1$, $v_5=-1$, $v_7=-1$.
   The finite-place factors are $1/4$, $1/3$, $5$, $7$;
   their product is $35/12$. Multiplying by the real absolute value gives 1.
@@ -49,8 +49,11 @@ The remaining inventory for later phases is still open.
   nonzero valuation/product-formula API. Bounded toy factorization is
   sufficient; no performance claim.
   Source: [`log_product_formula`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Heights.lean#L52-L75).
-- [ ] Optional next exercise: ordinary rational height of a reduced fraction
+- [x] Ordinary rational height of a reduced fraction
   $a/b$ with positive $b$, namely $\log\max(\lvert a\rvert,b)$.
+  Implemented in [CXI](rational-height.md), reusing the CX prime ledger.
+  The scalar formula includes zero; its optional nonzero place certificate
+  inherits CX's factorization bound. CI for CXI is pending.
   Store the multiplicative height exactly; for $12/35$ it is 35.
   Test inversion for nonzero rationals and submultiplicativity (for example
   $2/3$ times $3/2$ gives height 1). This is a textbook scalar analogue,
