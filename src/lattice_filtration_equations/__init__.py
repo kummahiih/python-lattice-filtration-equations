@@ -63,7 +63,19 @@ _EXTERIOR_EXPORTS = ("ExteriorPower", "exterior_map", "filtration_volumes")
 __all__ += list(_EXTERIOR_EXPORTS)
 
 
+_RECIPROCAL_EXPORTS = ("PeriodGeometry", "GaussianDensityBounds", "gaussian_density_bounds",
+                       "crystal_position_density_squared")
+__all__ += list(_RECIPROCAL_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _RECIPROCAL_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".reciprocal_geometry", __name__)
+        for export in _RECIPROCAL_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _EXTERIOR_EXPORTS:
         from importlib import import_module
 

@@ -108,8 +108,7 @@ after LXXXIX are provisional.
 - [x] XCII — [Quadratic embeddings and trace metrics](quadratic-geometry.md) (§29.1–29.3, scoped reconstruction): exact weighted rank-two Gram, trace and metric duals, principal fractional ideals, and unweighted maximal-order canonical ranks. Integrated at f75e06acbc40 after [CI 47538252693](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47538252693); pinned Lean source inspected, printed PDF and rendered Markdown not independently verified.
 - [x] XCIII — [Finite level structures and periodically labeled lattices](level-geometry.md) (§33.4, scoped reconstruction): arbitrary full-rank integer kernels within rank budget, exact quotient actions, supplied isometry checks, and coefficient-chart periodic motifs. Integrated at 2a4a06b7508b after [CI 47539771019](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47539771019); printed PDF and rendered Markdown not independently verified.
 - [ ] XCIV — [Exterior geometry, areas and volumes](exterior-geometry.md) (§10.5 and XXXIV): signed wedge coordinates, factored compound metrics, complementary dual volumes, typed exterior maps and supplied filtration volume ledgers. Implementation proposed; verify CI before marking complete.
-- [ ] XCV — Reciprocal lattices and geometric density (reuse duality and
-  Gaussian mass; distinguish metric dual from physical conventions).
+- [ ] XCV — [Reciprocal lattices and geometric density](reciprocal-geometry.md) (reuse duality and Gaussian mass): exact rational reciprocal periods, distinct motif density, rational phases and infinite Gaussian density enclosures, plus reciprocal rank-three filtration checks. Implementation proposed; verify CI before marking complete.
 - [ ] XCVI — Dominance order and partition equations (§16.1–16.3).
 - [ ] XCVII — Exact geometric certificates (inspect §15.13–15.14 and
   Appendix C); do not claim a general solver from a conditional witness.

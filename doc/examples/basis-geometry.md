@@ -1,6 +1,6 @@
 # Exact basis construction and orthogonal geometry
 
-[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCIV.
+[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCV.
 
 89. [LXXXIX — Exact basis construction and orthogonal geometry](../basis-construction.md): Construct a saturated prefix basis from independent vectors, reduce it, and verify exact Gram--Schmidt length ratios and the typed basis change.
     Run `python -m lattice_filtration_equations.basis_construction`.
@@ -19,3 +19,6 @@
 
 94. [XCIV — Exterior geometry, areas and volumes](../exterior-geometry.md): Signed wedge coordinates, factored compound metrics, complementary dual volumes, induced typed maps and exact filtration volume ledgers.
     Run `python -m lattice_filtration_equations.exterior_geometry`.
+
+95. [XCV — Reciprocal lattices and geometric density](../reciprocal-geometry.md): Exact rational reciprocal periods, periodic position density, reciprocal phases, Gaussian density bounds and dual filtration checks.
+    Run `python -m lattice_filtration_equations.reciprocal_geometry`.
