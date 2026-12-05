@@ -84,6 +84,8 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 
 | 33.1 (208): projections between nested lattices | 1.2, 2.2, integral frame and orthogonal projection identities | PaperDetails/P01/Pairs.lean: projectionsInto | [XC](orthogonal-decomposition.md): specialization to one rational lattice, exact supplied splits, coordinate-block discovery and factored direct sums; no general source theorem or local Lean proof |
 
+| 41.4–41.5: Barnes–Wall slices and binary discriminant existence | Quadratic-ring tensor, unimodular subset incidence, explicit Gram and inverse | PaperDefs/P01/PartFive.lean: balancedBarnesWall, barnesWall, BarnesWallLatticesExist | [XCI](tensor-geometry.md): independently derived integer bases and existence proof; no group-action or algorithmic result, no local Lean formalization |
+
 The numbered Gaussian-mass lemma block of Appendix A.2 (A.2–A.7, including Remark A.3) has written coverage above. This does not cover Appendix A.3 or amount to a full local analytic formalization.
 
 ## Whole-paper coverage map
@@ -132,5 +134,5 @@ Sections 1–8 are Part 1, 9–13 Part 2, 14–25 Part 3, 26–30 Part 4, and 31
 | §38 | 228 | P 38.1, P 38.2, T 38.3, C 38.4, T 38.5 | Pending |
 | §39 | 233 | D 39.1, L 39.2, P 39.3, L 39.4, P 39.5, T 39.6, D 39.7, C 39.8 | Pending |
 | §40 | 237 | D 40.1, L 40.2, T 40.3 | Pending |
-| §41 | 240 | D 41.1, P 41.2, T 41.3, D 41.4, L 41.5, C 41.6 | Pending |
+| §41 | 240 | D 41.1, P 41.2, T 41.3, D 41.4, L 41.5, C 41.6 | 41.4–41.5 classical geometry in XCI; remaining items pending |
 | §42 | 243 | P 42.1, C 42.4, D 42.5, C 42.6 | Pending |

@@ -50,7 +50,19 @@ _ORTHOGONAL_EXPORTS = ("OrthogonalSplit", "OrthogonalSum", "orthogonal_split",
 __all__ += list(_ORTHOGONAL_EXPORTS)
 
 
+_TENSOR_EXPORTS = ("TensorProduct", "tensor_product", "tensor_power",
+                   "BarnesWall", "barnes_wall_lattice")
+__all__ += list(_TENSOR_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _TENSOR_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".tensor_geometry", __name__)
+        for export in _TENSOR_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _ORTHOGONAL_EXPORTS:
         from importlib import import_module
 

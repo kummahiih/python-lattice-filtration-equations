@@ -99,9 +99,12 @@ after LXXXIX are provisional.
 - [x] XC — [Orthogonal lattice decomposition and symbolic direct sums](orthogonal-decomposition.md)
   (§33.1 and §2): integral orthogonal projector certificates, finest
   coordinate blocks, factored repeated sums with sparse norms, duality
-  and bounded expansion. No intrinsic decomposition discovery.
-- [ ] XCI — Tensor geometry and Barnes–Wall lattices (inspect §41.4–41.5);
-  exact recursive description, small dense controls, no unproved speedup.
+  and bounded expansion. No intrinsic decomposition discovery; integrated
+  at 680d73bbfc50 after [CI 47527731830](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47527731830).
+- [x] XCI — [Tensor geometry and Barnes–Wall lattices](tensor-geometry.md)
+  (§41.4–41.5): factored integer tensor products, exact bases for both
+  quadratic-ring slices, subset transforms, inverse Gram and normalized
+  binary discriminant proof for even prime levels. No isometry search.
 - [ ] XCII — Algebraic embeddings and trace metrics (§29.1–29.3);
   rational trace forms and links to cut-and-project geometry.
 - [ ] XCIII — Periodically labeled lattices (inspect §33.4);
