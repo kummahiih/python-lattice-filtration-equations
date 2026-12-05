@@ -51,6 +51,22 @@ transitive = C(L0)*C(L1,L2,L3) + C(L1)*C(L2,L3) + C(L2)*C(L3)
 
 The transitive term is constructed in expanded pairwise form in the code. The grouped expression above describes the same edges. `+` is a union of connections; `*` creates directed connections. `evaluate()` calls the real connector callback to collect inclusion edges. The chain and adjacent representations should have the same edges, **not necessarily the same exposed sinks and sources**; they are not claimed to be equal as library objects. `transitive` explicitly constructs all strict inclusion edges; it does not pretend the library automatically computes graph closure. Node labels map to `Stage` objects containing the actual integer coefficient bases, squared covolumes and quotient ranks.
 
+### Symbolic shortest-path search
+
+[**Illustrated shortest-path tutorial**](doc/symbolic-shortest-path.md) — a runnable category-equation search that minimizes geometric distance, with lattice pictures, Mermaid diagrams and unit-tested optimality certificates.
+
+```sh
+python -m lattice_filtration_equations.symbolic_shortest_path
+```
+
+### Symbolic shortest-vector search
+
+[**Illustrated shortest-vector tutorial (paper-aligned)**](doc/symbolic-shortest-vector.md) — signed category-equation proposals, geometric cancellation and globally verified Euclidean minima, with pictures and Mermaid diagrams.
+
+```sh
+python -m lattice_filtration_equations.symbolic_shortest_vector
+```
+
 ## Mathematics and exactness
 
 For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\mathrm{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
@@ -81,6 +97,7 @@ Browse the topic indexes below for all 105 historical chapters, executable examp
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
 - [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII
+- [Simple symbolic shortest-path search (illustrated)](doc/symbolic-shortest-path.md) — geometric route length
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII
 
 #### Music and composition
@@ -88,6 +105,8 @@ Browse the topic indexes below for all 105 historical chapters, executable examp
 - [Geometric music and composition](doc/examples/music.md) — LXXXVIII and supplement (MIDI, WAV and fractal lyric examples)
 
 ### ML-KEM paper examples
+
+- [Simple symbolic shortest-vector search (illustrated)](doc/symbolic-shortest-vector.md) — exact SVP objective and geometric certificates
 
 - [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–CV
 

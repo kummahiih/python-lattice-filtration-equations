@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="335" viewBox="0 0 440 335" role="img" aria-labelledby="title desc">
+<title id="title">Hexagonal lattice</title><desc id="desc">All three displayed vectors have squared length 2</desc>
+<rect width="440" height="335" rx="16" fill="white"/>
+<text x="24" y="30" font-size="18" font-family="sans-serif" font-weight="700" fill="#172333">Hexagonal lattice</text>
+<text x="24" y="51" font-size="13" font-family="sans-serif" fill="#526172">All three displayed vectors have squared length 2</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="alt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<circle cx="33.96" cy="186.00" r="2.6" fill="#cbd5e1"/>
+<circle cx="95.48" cy="79.45" r="2.6" fill="#cbd5e1"/>
+<circle cx="157.00" cy="186.00" r="2.6" fill="#cbd5e1"/>
+<circle cx="218.52" cy="79.45" r="2.6" fill="#cbd5e1"/>
+<circle cx="280.04" cy="186.00" r="2.6" fill="#cbd5e1"/>
+<circle cx="341.55" cy="79.45" r="2.6" fill="#cbd5e1"/>
+<circle cx="403.07" cy="186.00" r="2.6" fill="#cbd5e1"/>
+<line data-name="a" data-a="1" data-b="0" data-square="2" x1="157" y1="186" x2="280.04" y2="186.00" stroke="#15803d" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="292" y="190" font-family="sans-serif" font-size="14" font-weight="600" fill="#15803d">a</text>
+<line data-name="b" data-a="0" data-b="1" data-square="2" x1="157" y1="186" x2="218.52" y2="79.45" stroke="#15803d" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="232" y="73" font-family="sans-serif" font-size="14" font-weight="600" fill="#15803d">b</text>
+<line data-name="difference" data-a="1" data-b="-1" data-square="2" x1="157" y1="186" x2="218.52" y2="292.55" stroke="#15803d" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="232" y="291" font-family="sans-serif" font-size="14" font-weight="600" fill="#15803d">a−b</text>
+<circle cx="157" cy="186" r="4" fill="#172333"/><text x="142" y="201" font-family="sans-serif" font-size="12" fill="#172333">0</text><text x="24" y="315" font-family="sans-serif" font-size="12" fill="#15803d">Green = globally shortest (ties allowed)</text></svg>
