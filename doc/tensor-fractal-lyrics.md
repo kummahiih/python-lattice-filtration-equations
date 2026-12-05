@@ -1,4 +1,4 @@
-# Worked example XCIII: Tensor fractal rhythm and lyrics
+# LXXXVIII supplement: Tensor fractal rhythm and lyrics
 
 [Back to music examples](examples/music.md)
 

@@ -84,7 +84,7 @@ general rank-four solver.
 
 - [LXXXVIII — Geometric equations as music](geometric-music.md): exact beat/pitch/duration endpoints, labeled voices, affine motif transformations and an irrational mechanical-word rhythm. MIDI quantization is explicit; WAV retains microtonal frequencies. Connection edges are not additional notes. No new dependencies. Future work: graph-aware music, canonical metric filtrations and voice leading.
 
-## Selective Paper 1 geometry salvage — TODO
+## Selective Paper 1 geometry salvage — completed
 
 Authorized direction: extract self-contained classical mathematics into
 reusable geometry APIs and executable chapters. This does not reopen
@@ -105,19 +105,37 @@ after LXXXIX are provisional.
   (§41.4–41.5): factored integer tensor products, exact bases for both
   quadratic-ring slices, subset transforms, inverse Gram and normalized
   binary discriminant proof for even prime levels. No isometry search.
-- [ ] XCII — [Quadratic embeddings and trace metrics](quadratic-geometry.md) (§29.1–29.3, scoped reconstruction): exact weighted rank-two Gram, trace and metric duals, principal fractional ideals, and unweighted maximal-order canonical ranks. Implementation proposed; verify CI and printed-source provenance before marking complete.
-- [ ] XCIII — Periodically labeled lattices (inspect §33.4);
-  finite-group labels and exact symmetry checks.
-- [ ] XCIV — Exterior geometry, areas and volumes (reuse §10.5 and XXXIV).
-- [ ] XCV — Reciprocal lattices and geometric density (reuse duality and
-  Gaussian mass; distinguish metric dual from physical conventions).
-- [ ] XCVI — Dominance order and partition equations (§16.1–16.3).
-- [ ] XCVII — Exact geometric certificates (inspect §15.13–15.14 and
-  Appendix C); do not claim a general solver from a conditional witness.
+- [x] XCII — [Quadratic embeddings and trace metrics](quadratic-geometry.md) (§29.1–29.3, scoped reconstruction): exact weighted rank-two Gram, trace and metric duals, principal fractional ideals, and unweighted maximal-order canonical ranks. Integrated at f75e06acbc40 after [CI 47538252693](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47538252693); pinned Lean source inspected, printed PDF and rendered Markdown not independently verified.
+- [x] XCIII — [Finite level structures and periodically labeled lattices](level-geometry.md) (§33.4, scoped reconstruction): arbitrary full-rank integer kernels within rank budget, exact quotient actions, supplied isometry checks, and coefficient-chart periodic motifs. Integrated at 2a4a06b7508b after [CI 47539771019](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47539771019); printed PDF and rendered Markdown not independently verified.
+- [x] XCIV — [Exterior geometry, areas and volumes](exterior-geometry.md) (§10.5 and XXXIV): signed wedge coordinates, factored compound metrics, complementary dual volumes, typed exterior maps and supplied filtration volume ledgers. Integrated at 055a0ac913b5 after [CI 47553882357](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47553882357); printed PDF and rendered Markdown not independently verified.
+- [x] XCV — [Reciprocal lattices and geometric density](reciprocal-geometry.md) (reuse duality and Gaussian mass): exact rational reciprocal periods, distinct motif density, rational phases and infinite Gaussian density enclosures, plus reciprocal rank-three filtration checks. Integrated at ba72bc06ee34 after [CI 47554420542](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47554420542); printed PDF and rendered Markdown not independently verified.
+- [x] XCVI — [Dominance order and partition equations](partition-geometry.md) (§16.1–16.3, scoped reconstruction): exact ordered dominance, Abel curvature ledger, compressed partitions, reduced-width and paired-column losses, log-free determinant polygons and frozen diagram support. Integrated at b22b68db693a after [CI 47554854915](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47554854915); printed PDF and rendered Markdown not independently verified.
+- [x] XCVII — [Exact geometric certificates](geometric-certificates.md) (§15.13–15.14 and Appendix C.4/C.6, scoped Euclidean reconstruction): exact rational form order and signed degree comparisons, supplied positive integral tensor-exterior witnesses and rigorous polygon slack bounds. Integrated at 52d23085759c after [CI 47556466386](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47556466386). Printed PDF and rendered Markdown not independently verified; no general solver or source Weyl certificate equivalence claimed.
 
 For each item retain exact arithmetic, negative controls, independent
 references, runnable documentation, source provenance and existing
 CI requirements. No cryptographic or quantum routines.
+
+## Unified symbolic geometry and certificate algebra — completed
+
+Authorized continuation: combine verified classical geometry APIs while retaining independent checks of typed maps, metrics and certificate premises. This does not reopen the archived MDL or whole-paper translation.
+
+- [x] XCVIII — [Certificate-preserving symbolic geometry](certified-symbolic-geometry.md): integral isometric transport of polygon and finite-level witnesses, typed e-graph extraction with independent replay. Integrated at e6b0079d398a after [CI 47556907156](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47556907156); rendered Markdown not independently verified.
+- [x] XCIX — [Factored congruence witnesses and symbolic metrics](factored-congruence-witnesses.md): ambient or compound integral-form factors, global tensor bounds, lazy entries and small-factor transport, shared polygon ledger. Integrated at c10ddd77d436 after [CI 47557349496](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47557349496); rendered Markdown not independently verified. No arbitrary dense compression or runtime speedup claimed.
+- [x] C — [Certified duality and subquotient operations](derived-geometric-certificates.md): replay dense or factored root witnesses and derive universal rank bounds under complementary duality, saturated flag interval quotients and integral isometries. Shared exact polygon ledger; no raw derived bounds accepted as root proof. Integrated at 422b9eee80f6 after [CI 47557934353](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47557934353); rendered Markdown not independently verified.
+- [x] CI — [Certificate-preserving category-equation simplification](certified-graph-simplification.md): immutable typed edge frame, acyclic parallel-path ledger, ordinary contextual graph extraction and replay of explicit isometry or full-ambient adapted quotient polygon obligations. Integrated at aea39348f457 after [CI 47558377428](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47558377428). No general graph-to-map inference; rendered Markdown not independently verified.
+
+These later chapter numbers are provisional, and each increment requires its own soundness argument and negative controls.
+
+## Euclidean distance and minima — active
+
+User-directed alignment with the paper: optimize Euclidean lengths and closest-point distances, not graph node count or accumulated route lengths. Classical bounded geometric examples only; no cryptographic or quantum routines.
+
+- [x] CII — [Certified Euclidean minima and closest points](euclidean-minima-certificates.md): rank 1–4 exact rational box reference, independent successive length minima, closest-point tie counts and replay of rank-one polygon bounds for shortestness and uniqueness. Integrated at cfbf3356eb04 after [CI 47559469015](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47559469015); printed paper and rendered Markdown not independently verified.
+
+- [x] CIII — [Successive-length bounds from certified filtrations](filtration-length-bounds.md): projected window-product inequalities from replayed rank bounds; exact comparison of individual length bounds, independent upper families and attained minima. Integrated at 3def5db4dec3 after [CI 47559845566](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47559845566); printed paper and rendered Markdown not independently verified.
+
+- [ ] CIV — [Symbolic synthesis of Euclidean length certificates](length-certificate-synthesis.md): bounded independent-vector proposals, verified integral-form candidates from ambient or compound Grams, rational polygon slack and symbolic incidence adapter. Implementation proposed; verify CI before marking complete.
 
 ## Mathematical foundations and scope
 

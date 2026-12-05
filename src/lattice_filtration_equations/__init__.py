@@ -55,7 +55,149 @@ _TENSOR_EXPORTS = ("TensorProduct", "tensor_product", "tensor_power",
 __all__ += list(_TENSOR_EXPORTS)
 
 
+_LEVEL_EXPORTS = ("LevelStructure", "LevelAction")
+__all__ += list(_LEVEL_EXPORTS)
+
+
+_EXTERIOR_EXPORTS = ("ExteriorPower", "exterior_map", "filtration_volumes")
+__all__ += list(_EXTERIOR_EXPORTS)
+
+
+_RECIPROCAL_EXPORTS = ("PeriodGeometry", "GaussianDensityBounds", "gaussian_density_bounds",
+                       "crystal_position_density_squared")
+__all__ += list(_RECIPROCAL_EXPORTS)
+
+
+_PARTITION_EXPORTS = ("Partition", "DominanceCertificate", "dominated_by", "dominance_certificate",
+                      "paired_shape", "paired_loss", "reduced_gap", "rectangle_partitions",
+                      "degree_polygon_concave")
+__all__ += list(_PARTITION_EXPORTS)
+
+
+_CERTIFICATE_EXPORTS = ("IntegralFormWitness", "VerifiedForm", "PolygonCertificate",
+                        "form_order", "degree_compare", "verify_integral_form", "certify_polygon")
+__all__ += list(_CERTIFICATE_EXPORTS)
+
+
+_CERTIFIED_GEOMETRY_EXPORTS = ("GeometryWitness", "LevelTransport", "CertifiedRewrite",
+                               "transport_geometry", "simplify_certified_isometry")
+__all__ += list(_CERTIFIED_GEOMETRY_EXPORTS)
+
+
+_FACTORED_CERTIFICATE_EXPORTS = ("FactoredForm", "certify_factored_polygon")
+__all__ += list(_FACTORED_CERTIFICATE_EXPORTS)
+
+
+_DERIVED_CERTIFICATE_EXPORTS = ("PolygonProof", "PolygonState", "RankBound", "SubquotientGeometry", "subquotient_geometry")
+__all__ += list(_DERIVED_CERTIFICATE_EXPORTS)
+
+
+_CERTIFIED_GRAPH_EXPORTS = ("TypedGraphFrame", "GraphLedger", "BoundaryMap", "PolygonObligation",
+                            "CertifiedGraphRewrite", "graph_ledger", "simplify_certified_graph")
+__all__ += list(_CERTIFIED_GRAPH_EXPORTS)
+
+
+_EUCLIDEAN_MINIMA_EXPORTS = ("MinimaCertificate", "ClosestPointCertificate", "MetricBoundCertificate",
+                            "successive_minima", "closest_point", "distance_squared",
+                            "certify_shortest", "certify_unique_closest")
+__all__ += list(_EUCLIDEAN_MINIMA_EXPORTS)
+
+
+_FILTRATION_LENGTH_EXPORTS = ("WindowBound", "LengthLower", "MinimaInterval", "FiltrationLengthLedger",
+                              "FiltrationLengthCertificate", "certify_filtration_lengths")
+__all__ += list(_FILTRATION_LENGTH_EXPORTS)
+
+
+_LENGTH_SYNTHESIS_EXPORTS = ("LengthSynthesis", "IncidenceLengthSynthesis",
+                             "synthesize_lengths", "synthesize_incidence_lengths")
+__all__ += list(_LENGTH_SYNTHESIS_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _LENGTH_SYNTHESIS_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".length_synthesis", __name__)
+        for export in _LENGTH_SYNTHESIS_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _FILTRATION_LENGTH_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".filtration_length_bounds", __name__)
+        for export in _FILTRATION_LENGTH_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _EUCLIDEAN_MINIMA_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".euclidean_minima", __name__)
+        for export in _EUCLIDEAN_MINIMA_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _CERTIFIED_GRAPH_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".certified_graph", __name__)
+        for export in _CERTIFIED_GRAPH_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _DERIVED_CERTIFICATE_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".derived_certificates", __name__)
+        for export in _DERIVED_CERTIFICATE_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _FACTORED_CERTIFICATE_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".factored_certificates", __name__)
+        for export in _FACTORED_CERTIFICATE_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _CERTIFIED_GEOMETRY_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".certified_geometry", __name__)
+        for export in _CERTIFIED_GEOMETRY_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _CERTIFICATE_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".geometric_certificates", __name__)
+        for export in _CERTIFICATE_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _PARTITION_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".partition_geometry", __name__)
+        for export in _PARTITION_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _RECIPROCAL_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".reciprocal_geometry", __name__)
+        for export in _RECIPROCAL_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _EXTERIOR_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".exterior_geometry", __name__)
+        for export in _EXTERIOR_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
+    if name in _LEVEL_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".level_geometry", __name__)
+        for export in _LEVEL_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _TENSOR_EXPORTS:
         from importlib import import_module
 
