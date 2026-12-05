@@ -1,6 +1,6 @@
 # Exact basis construction and orthogonal geometry
 
-[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCIII.
+[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCIV.
 
 89. [LXXXIX — Exact basis construction and orthogonal geometry](../basis-construction.md): Construct a saturated prefix basis from independent vectors, reduce it, and verify exact Gram--Schmidt length ratios and the typed basis change.
     Run `python -m lattice_filtration_equations.basis_construction`.
@@ -16,3 +16,6 @@
 
 93. [XCIII — Finite level structures and periodically labeled lattices](../level-geometry.md): Canonical quotient labels by full-rank integer kernels, exact quotient automorphisms and supplied lattice-isometry checks, with coefficient-chart periodic motifs.
     Run `python -m lattice_filtration_equations.level_geometry`.
+
+94. [XCIV — Exterior geometry, areas and volumes](../exterior-geometry.md): Signed wedge coordinates, factored compound metrics, complementary dual volumes, induced typed maps and exact filtration volume ledgers.
+    Run `python -m lattice_filtration_equations.exterior_geometry`.
