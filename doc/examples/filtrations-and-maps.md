@@ -1,6 +1,6 @@
 # Canonical filtrations and exact lattice maps
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII.
+[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII and CIX.
 
 1. [I — Canonical filtration and symbolic equations](../worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -18,3 +18,5 @@
     Run `python -m lattice_filtration_equations.transformations`.
 8. [VIII — Symbolic transformations and saturation](../symbolic-transformations.md): Typed map expressions, bounded semantic-class saturation, checked algebraic witnesses and pullback metric expansions.
     Run `python -m lattice_filtration_equations.symbolic_examples`.
+
+- [CIX — Two ways to group lattice directions](../minima-filtration-examples.md): Grow a circle on three simple grids; compare length thresholds with canonical degree stages. Run `python -m lattice_filtration_equations.minima_filtration_examples`.
