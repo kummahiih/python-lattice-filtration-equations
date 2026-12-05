@@ -88,7 +88,18 @@ _FACTORED_CERTIFICATE_EXPORTS = ("FactoredForm", "certify_factored_polygon")
 __all__ += list(_FACTORED_CERTIFICATE_EXPORTS)
 
 
+_DERIVED_CERTIFICATE_EXPORTS = ("PolygonProof", "PolygonState", "RankBound", "SubquotientGeometry", "subquotient_geometry")
+__all__ += list(_DERIVED_CERTIFICATE_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _DERIVED_CERTIFICATE_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".derived_certificates", __name__)
+        for export in _DERIVED_CERTIFICATE_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _FACTORED_CERTIFICATE_EXPORTS:
         from importlib import import_module
 
