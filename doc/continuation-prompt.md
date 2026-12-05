@@ -84,7 +84,7 @@ general rank-four solver.
 
 - [LXXXVIII — Geometric equations as music](geometric-music.md): exact beat/pitch/duration endpoints, labeled voices, affine motif transformations and an irrational mechanical-word rhythm. MIDI quantization is explicit; WAV retains microtonal frequencies. Connection edges are not additional notes. No new dependencies. Future work: graph-aware music, canonical metric filtrations and voice leading.
 
-## Selective Paper 1 geometry salvage — TODO
+## Selective Paper 1 geometry salvage — completed
 
 Authorized direction: extract self-contained classical mathematics into
 reusable geometry APIs and executable chapters. This does not reopen
@@ -110,7 +110,7 @@ after LXXXIX are provisional.
 - [x] XCIV — [Exterior geometry, areas and volumes](exterior-geometry.md) (§10.5 and XXXIV): signed wedge coordinates, factored compound metrics, complementary dual volumes, typed exterior maps and supplied filtration volume ledgers. Integrated at 055a0ac913b5 after [CI 47553882357](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47553882357); printed PDF and rendered Markdown not independently verified.
 - [x] XCV — [Reciprocal lattices and geometric density](reciprocal-geometry.md) (reuse duality and Gaussian mass): exact rational reciprocal periods, distinct motif density, rational phases and infinite Gaussian density enclosures, plus reciprocal rank-three filtration checks. Integrated at ba72bc06ee34 after [CI 47554420542](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47554420542); printed PDF and rendered Markdown not independently verified.
 - [x] XCVI — [Dominance order and partition equations](partition-geometry.md) (§16.1–16.3, scoped reconstruction): exact ordered dominance, Abel curvature ledger, compressed partitions, reduced-width and paired-column losses, log-free determinant polygons and frozen diagram support. Integrated at b22b68db693a after [CI 47554854915](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47554854915); printed PDF and rendered Markdown not independently verified.
-- [ ] XCVII — [Exact geometric certificates](geometric-certificates.md) (§15.13–15.14 and Appendix C.4/C.6, scoped Euclidean reconstruction): exact rational form order and signed degree comparisons, supplied positive integral tensor-exterior witnesses and rigorous polygon slack bounds. Implementation proposed; verify CI before marking complete. No general solver or source Weyl certificate equivalence claimed.
+- [x] XCVII — [Exact geometric certificates](geometric-certificates.md) (§15.13–15.14 and Appendix C.4/C.6, scoped Euclidean reconstruction): exact rational form order and signed degree comparisons, supplied positive integral tensor-exterior witnesses and rigorous polygon slack bounds. Integrated at 52d23085759c after [CI 47556466386](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47556466386). Printed PDF and rendered Markdown not independently verified; no general solver or source Weyl certificate equivalence claimed.
 
 For each item retain exact arithmetic, negative controls, independent
 references, runnable documentation, source provenance and existing
