@@ -61,11 +61,11 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 109 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 110 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library application examples
 
-- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX
+- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CX
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
@@ -142,6 +142,8 @@ for contributors and coding agents.
 [Continuation prompt](doc/continuation-prompt.md): cleared research checkpoint; no active continuation task.
 
 [Four-paper geometry salvage — 2026-12-05](doc/four-paper-geometry-salvage-2026-12-05.md): dated selective research TODO list.
+
+[GRH arithmetic geometry salvage — 2026-12-06](doc/grh-geometry-salvage-2026-12-06.md): easy-first plan for exact rational heights, indices, Gram bounds and finite twists.
 
 [Research neighbors](neighbors.md): collected references on lattice filtration,
 graph expressions and related methods.
