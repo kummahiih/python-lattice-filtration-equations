@@ -116,6 +116,7 @@ jobs:
       - run: python -m lattice_filtration_equations.basis_construction
       - run: python -m lattice_filtration_equations.orthogonal
       - run: python -m lattice_filtration_equations.tensor_geometry
+      - run: python -m lattice_filtration_equations.quadratic_geometry
       - run: python -m lattice_filtration_equations.hermite_size
       - run: python -m lattice_filtration_equations.trace_dual_coordinates
       - run: python -m lattice_filtration_equations.prime_two

@@ -1,6 +1,6 @@
 # Exact basis construction and orthogonal geometry
 
-[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCI.
+[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCII.
 
 89. [LXXXIX — Exact basis construction and orthogonal geometry](../basis-construction.md): Construct a saturated prefix basis from independent vectors, reduce it, and verify exact Gram--Schmidt length ratios and the typed basis change.
     Run `python -m lattice_filtration_equations.basis_construction`.
@@ -10,3 +10,6 @@
 
 91. [XCI — Tensor geometry and Barnes–Wall lattices](../tensor-geometry.md): Exact factored tensor metrics, the two quadratic-ring slices, subset-transform coordinates, and a binary discriminant normalization.
     Run `python -m lattice_filtration_equations.tensor_geometry`.
+
+92. [XCII — Quadratic embeddings and trace metrics](../quadratic-geometry.md): Exact real and imaginary quadratic metrics, trace and Euclidean duals, principal fractional ideals, and the unweighted maximal-order filtration classification.
+    Run `python -m lattice_filtration_equations.quadratic_geometry`.
