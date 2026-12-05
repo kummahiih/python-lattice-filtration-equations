@@ -1,6 +1,6 @@
 # Exact basis construction and orthogonal geometry
 
-[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCIX.
+[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–C.
 
 89. [LXXXIX — Exact basis construction and orthogonal geometry](../basis-construction.md): Construct a saturated prefix basis from independent vectors, reduce it, and verify exact Gram--Schmidt length ratios and the typed basis change.
     Run `python -m lattice_filtration_equations.basis_construction`.
@@ -34,3 +34,6 @@
 
 99. [XCIX — Factored congruence witnesses and symbolic metrics](../factored-congruence-witnesses.md): Verified ambient or compound form factors, lazy exterior-tensor entries, small-factor congruence transport and shared polygon checks.
     Run `python -m lattice_filtration_equations.factored_certificates`.
+
+100. [C — Certified duality and subquotient operations](../derived-geometric-certificates.md): Replayable proof tapes deriving universal rank bounds and polygon slack under duality, saturated flag subquotients and integral isometries.
+    Run `python -m lattice_filtration_equations.derived_certificates`.
