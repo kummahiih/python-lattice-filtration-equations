@@ -139,13 +139,13 @@ User-directed alignment with the paper: optimize Euclidean lengths and closest-p
 
 - [x] CV — [Arithmetic refinement of geometric length certificates](length-certificate-refinement.md): norm and exterior-volume grids, cross-window isolation and raw-proof portfolios, with optional supplied isometric charts. Integrated at 03af17a0000d after [CI 47565551931](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47565551931); rendered Markdown not independently verified.
 
-- [x] Application supplement — [Simple symbolic shortest-path search](symbolic-shortest-path.md): finite category graph, exact radical edge-length sums, checked routes and independent optimality verification. User-requested illustrated tutorial; distinct from SVP/CVP. Integrated at 02bd5cc99b1b after [CI 47567133230](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47567133230).
+- [x] CVIII — [Simple symbolic shortest-path search](symbolic-shortest-path.md): finite category graph, exact radical edge-length sums, checked routes and independent optimality verification. User-requested illustrated tutorial; distinct from SVP/CVP. Promoted to Chapter CVIII without renumbering existing chapters. Integrated at 02bd5cc99b1b after [CI 47567133230](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47567133230).
 
 - [x] Illustrated supplement — [Simple symbolic shortest-vector search](symbolic-shortest-vector.md): signed unit connections as proposals, exact Gram lengths, global CIV/CV proof replay, distinct from routing. Integrated at 02bd5cc99b1b after [CI 47567133230](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47567133230).
 
 - [x] CVI — [Comparative performance of symbolic geometric search](svp-benchmark.md): exact rank-two SVP benchmark with plain and matched pair-seeded enumeration, Gauss and symbolic proof, separated timing/memory/call counts and incomplete proposal control. Integrated at 66fd6762d7e3 after [CI 47568378288](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47568378288); full symbolic was slower than Gauss and pair-seeded enumeration on all exact cases.
 
-- [ ] CVII — [Lightweight first-minimum certificates](lightweight-svp.md): direct grid and one PSD check; matched five-way benchmark. Verify CI and inspect measured outputs.
+- [x] CVII — [Lightweight first-minimum certificates](lightweight-svp.md): direct grid and one PSD check; matched five-way benchmark. Integrated at b380b6851c7d after [CI 47569564216](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47569564216); measured construction 13.7–17.2 times faster than full symbolic on the six exact Python 3.12 cases, not faster than Gauss or pair-seeded enumeration.
 
 ## Selective four-paper geometry salvage — TODO (2026-12-05)
 

@@ -1,6 +1,6 @@
 # Factored metrics and symbolic lattice geometry
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters LXXVIII–LXXXII.
+[Back to example categories](../../README.md#library-application-examples) · Chapters LXXVIII–LXXXII and CVIII.
 
 78. [LXXVIII — Local quotients of factored lattices](../factored-lattice-d.md): Read a quotient from a factored block or graph without expanding unrelated rows. Run `python -m lattice_filtration_equations.factored_lattice`.
 
@@ -15,5 +15,5 @@
 82. [LXXXII — Exact lattice geometry through symbolic cuts and signed category equations](../symbolic-cuts.md): Exact group minimum cuts, signed-level and whole-group shortest-vector reductions beyond bipartiteness, compressed witnesses and full componentwise incidence-kernel quotients. Includes measured billion-rank constructions, independent reference searches and scoped Lean identities.
     Run `python -m lattice_filtration_equations.symbolic_group_examples`.
 
-- [Application supplement — Simple symbolic shortest-path search](../symbolic-shortest-path.md): Exact geometric route length on a finite category-equation graph, with pictures and a separate optimality checker.
+108. [CVIII — Simple symbolic shortest-path search](../symbolic-shortest-path.md): Exact geometric route length on a finite category-equation graph, with pictures and a separate optimality checker.
     Run `python -m lattice_filtration_equations.symbolic_shortest_path`.
