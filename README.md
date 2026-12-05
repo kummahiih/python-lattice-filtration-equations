@@ -72,7 +72,7 @@ The separate `canonical_small_filtration` and `canonical_period_filtration` APIs
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 98 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 99 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library application examples
 
@@ -89,7 +89,7 @@ Browse the topic indexes below for all 98 historical chapters, executable exampl
 
 ### ML-KEM paper examples
 
-- [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–XCVIII
+- [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–XCIX
 
 - [Canonical slopes, degrees and duality](doc/examples/slopes-and-duality.md) — XXX–XLVI
 - [Gaussian mass and lattice estimates](doc/examples/gaussian-estimates.md) — XLVII–L

@@ -84,7 +84,18 @@ _CERTIFIED_GEOMETRY_EXPORTS = ("GeometryWitness", "LevelTransport", "CertifiedRe
 __all__ += list(_CERTIFIED_GEOMETRY_EXPORTS)
 
 
+_FACTORED_CERTIFICATE_EXPORTS = ("FactoredForm", "certify_factored_polygon")
+__all__ += list(_FACTORED_CERTIFICATE_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _FACTORED_CERTIFICATE_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".factored_certificates", __name__)
+        for export in _FACTORED_CERTIFICATE_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _CERTIFIED_GEOMETRY_EXPORTS:
         from importlib import import_module
 
