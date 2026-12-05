@@ -122,6 +122,7 @@ jobs:
       - run: python -m lattice_filtration_equations.reciprocal_geometry
       - run: python -m lattice_filtration_equations.partition_geometry
       - run: python -m lattice_filtration_equations.geometric_certificates
+      - run: python -m lattice_filtration_equations.certified_geometry
       - run: python -m lattice_filtration_equations.hermite_size
       - run: python -m lattice_filtration_equations.trace_dual_coordinates
       - run: python -m lattice_filtration_equations.prime_two

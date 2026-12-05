@@ -79,7 +79,19 @@ _CERTIFICATE_EXPORTS = ("IntegralFormWitness", "VerifiedForm", "PolygonCertifica
 __all__ += list(_CERTIFICATE_EXPORTS)
 
 
+_CERTIFIED_GEOMETRY_EXPORTS = ("GeometryWitness", "LevelTransport", "CertifiedRewrite",
+                               "transport_geometry", "simplify_certified_isometry")
+__all__ += list(_CERTIFIED_GEOMETRY_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _CERTIFIED_GEOMETRY_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".certified_geometry", __name__)
+        for export in _CERTIFIED_GEOMETRY_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _CERTIFICATE_EXPORTS:
         from importlib import import_module
 

@@ -116,6 +116,17 @@ For each item retain exact arithmetic, negative controls, independent
 references, runnable documentation, source provenance and existing
 CI requirements. No cryptographic or quantum routines.
 
+## Unified symbolic geometry and certificate algebra — TODO
+
+Authorized continuation: combine verified classical geometry APIs while retaining independent checks of typed maps, metrics and certificate premises. This does not reopen the archived MDL or whole-paper translation.
+
+- [ ] XCVIII — [Certificate-preserving symbolic geometry](certified-symbolic-geometry.md): integral isometric transport of polygon and finite-level witnesses, typed e-graph extraction with independent replay. Implementation proposed; verify CI before marking complete.
+- [ ] XCIX — Factored congruence witnesses and bounded symbolic metric expressions; distinguish storage cost from measured runtime.
+- [ ] C — Certified duality and quotient operations; explicitly track changed certificate types and hypotheses.
+- [ ] CI — Typed-path interpretation of graph simplification; require independently verified equality and preserve graph interfaces separately.
+
+These later chapter numbers are provisional, and each increment requires its own soundness argument and negative controls.
+
 ## Mathematical foundations and scope
 
 The earlier [library application examples](../README.md#library-application-examples)
