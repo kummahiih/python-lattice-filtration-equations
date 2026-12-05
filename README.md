@@ -64,13 +64,29 @@ Browse the topic indexes below for all 108 chapters, executable examples and mat
 - [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII
 
-#### Symbolic shortest-path search
+#### Symbolic shortest search and benchmarks
+
+##### Symbolic shortest-path search
 
 [**CVIII — Illustrated shortest-path tutorial**](doc/symbolic-shortest-path.md) — a runnable category-equation search that minimizes geometric distance, with lattice pictures, Mermaid diagrams and unit-tested optimality certificates.
 
 ```sh
 python -m lattice_filtration_equations.symbolic_shortest_path
 ```
+
+##### Symbolic shortest-vector search
+
+[**Illustrated shortest-vector tutorial (paper-aligned)**](doc/symbolic-shortest-vector.md) — signed category-equation proposals, geometric cancellation and globally verified Euclidean minima, with pictures and Mermaid diagrams.
+
+```sh
+python -m lattice_filtration_equations.symbolic_shortest_vector
+```
+
+##### Benchmarks and lightweight certificates
+
+[Compare the methods in the reproducible SVP benchmark](doc/svp-benchmark.md) — exact enumeration, signed-pair-seeded enumeration, Gauss reduction and symbolic certificates, with separate runtime and memory measurements.
+
+[Lightweight first-minimum certificates and benchmark](doc/lightweight-svp.md) — a direct global length bound without full filtration construction.
 
 #### Music and composition
 
@@ -84,18 +100,6 @@ python -m lattice_filtration_equations.symbolic_shortest_path
 - [Gaussian mass and lattice estimates](doc/examples/gaussian-estimates.md) — XLVII–L
 - [Module lattices and exact metric identities](doc/examples/module-lattices.md) — LI–LXIII
 - [Flags, Weyl components and tensor powers](doc/examples/flags-and-tensor-powers.md) — LXIV–LXXVII
-
-#### Symbolic shortest-vector search
-
-[**Illustrated shortest-vector tutorial (paper-aligned)**](doc/symbolic-shortest-vector.md) — signed category-equation proposals, geometric cancellation and globally verified Euclidean minima, with pictures and Mermaid diagrams.
-
-```sh
-python -m lattice_filtration_equations.symbolic_shortest_vector
-```
-
-[Compare the methods in the reproducible SVP benchmark](doc/svp-benchmark.md) — exact enumeration, signed-pair-seeded enumeration, Gauss reduction and symbolic certificates, with separate runtime and memory measurements.
-
-[Lightweight first-minimum certificates and benchmark](doc/lightweight-svp.md) — a direct global length bound without full filtration construction.
 
 These study the mathematical foundations of the lattice paper relevant to ML-KEM; they do not implement ML-KEM or a cryptographic attack.
 
