@@ -143,7 +143,13 @@ User-directed alignment with the paper: optimize Euclidean lengths and closest-p
 
 - [x] Illustrated supplement — [Simple symbolic shortest-vector search](symbolic-shortest-vector.md): signed unit connections as proposals, exact Gram lengths, global CIV/CV proof replay, distinct from routing. Integrated at 02bd5cc99b1b after [CI 47567133230](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47567133230).
 
-- [ ] CVI — [Comparative performance of symbolic geometric search](svp-benchmark.md): exact rank-two SVP benchmark with plain and matched pair-seeded enumeration, Gauss and symbolic proof, separated timing/memory/call counts and incomplete proposal control. Verify CI and inspect measured outputs before any performance claim.
+- [x] CVI — [Comparative performance of symbolic geometric search](svp-benchmark.md): exact rank-two SVP benchmark with plain and matched pair-seeded enumeration, Gauss and symbolic proof, separated timing/memory/call counts and incomplete proposal control. Integrated at 66fd6762d7e3 after [CI 47568378288](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47568378288); full symbolic was slower than Gauss and pair-seeded enumeration on all exact cases.
+
+- [ ] CVII — [Lightweight first-minimum certificates](lightweight-svp.md): direct grid and one PSD check; matched five-way benchmark. Verify CI and inspect measured outputs.
+
+## Selective four-paper geometry salvage — TODO (2026-12-05)
+
+[Today's checklist](four-paper-geometry-salvage-2026-12-05.md) lists pinned classical mathematical source locators and scope gates for Papers 1–4; no duplication of completed Paper 1 salvage or cryptographic algorithm reconstruction.
 
 ## Mathematical foundations and scope
 

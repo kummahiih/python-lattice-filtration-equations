@@ -109,3 +109,36 @@ Repository-maintenance links are kept where they are used:
 [dependency/advisory sources](doc/vulnerability-assessment.md),
 [Lean scope and references](lean/README.md), and
 [Markdown rendering conventions](AGENTS.md#markdown-mathematics).
+
+## Anthropic — four papers on lattices and lattice-based cryptography
+
+Collection date: November 30, 2026 (supplied bibliography). The pinned
+[research overview](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/README.md)
+and [printed-number index](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/docs/INDEX.md)
+identify the four papers and corresponding formal statements. The
+[current overview](https://github.com/anthropics/formal-math/blob/main/lattices/README.md)
+and [full Lean 4 repository](https://github.com/anthropics/formal-math/tree/main/lattices)
+are also available. Keep mathematical references pinned in implementation.
+
+1. [Galactic quasi-polynomial quantum algorithms for integral and module lattices](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf).
+   [Pinned statements](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/PaperDefs/P01.lean).
+   The earlier selective geometry salvage is complete.
+2. [Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP](https://github.com/anthropics/formal-math/blob/main/lattices/papers/02-search-svp-to-sis-and-lwe.pdf).
+   [Pinned statements](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/PaperDefs/P02.lean).
+   Candidate reading: definitions of minima filtration and classical basis/quotient geometry.
+3. [A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates](https://github.com/anthropics/formal-math/blob/main/lattices/papers/03-converse-of-the-dual-attack.pdf).
+   [Pinned statements](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/PaperDefs/P03.lean).
+   Candidate reading: reused minima and quotient definitions, standalone dual geometry.
+4. [Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus](https://github.com/anthropics/formal-math/blob/main/lattices/papers/04-pke-from-gapsvp-classical.pdf).
+   [Pinned statements](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/PaperDefs/P04.lean).
+   Candidate reading: normalized determinants and orthogonal duality.
+
+The pinned overview explicitly describes the results as asymptotic and
+not practical for ML-KEM/ML-DSA parameter sets. Its
+[departures ledger](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/docs/departures.md)
+records differences between printed and formal statements. This library
+does not reproduce the reduction algorithms or claim cryptographic
+consequences. The new [dated selective salvage checklist](doc/four-paper-geometry-salvage-2026-12-05.md)
+tracks classical mathematical reuse, with source locators, scope and
+verification gates. PDF bodies were not independently inspected in this
+bibliographic update.

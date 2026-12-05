@@ -16,6 +16,7 @@ from category_equations import from_operator
 from .transformations import Lattice
 from .euclidean_minima import distance_squared,_box,_points
 from .symbolic_shortest_vector import symbolic_shortest_vector
+from .lightweight_svp import lightweight_shortest_vector
 
 
 def _rank2(L):
@@ -113,11 +114,12 @@ def gauss_shortest(L,*,max_iterations=10_000):
     raise ValueError("Gauss iteration budget exceeded")
 
 
-def _symbolic(L):
+def _symbolic(L,*,lightweight=False):
     _,_,C = from_operator(lambda a,b:None)
     term = (C("+a")*C("a")+C("+b")*C("b")
             +C("+a","+b")*C("sum")+C("+a","-b")*C("difference"))
-    return symbolic_shortest_vector(L,("a","b"),term)
+    fn = lightweight_shortest_vector if lightweight else symbolic_shortest_vector
+    return fn(L,("a","b"),term)
 
 
 def benchmark_cases():
@@ -158,7 +160,7 @@ def _count_calls(call):
         counter += 1
         return original(*args,**kwargs)
     modules = (".svp_benchmark",".euclidean_minima",".length_synthesis",
-               ".filtration_length_bounds",".symbolic_shortest_vector")
+               ".filtration_length_bounds",".symbolic_shortest_vector",".lightweight_svp")
     with ExitStack() as stack:
         for name in modules:
             if name==".svp_benchmark":
@@ -208,7 +210,7 @@ def _measure(L,method,build,repeat):
         b.append(t)
         if not valid:
             raise ArithmeticError("Benchmark verification failed")
-    if method=="symbolic":
+    if method in ("symbolic","lightweight"):
         lo,hi = result.check()
     else:
         lo = hi = result.squared_length
@@ -216,7 +218,7 @@ def _measure(L,method,build,repeat):
                         int(median(a)),int(median(b)),_peak(build),_peak(result.verify),
                         _count_calls(build),_count_calls(result.verify),
                         result.candidates if isinstance(result,EnumerationResult) else None,
-                        len(result.candidates) if method=="symbolic" else None,
+                        len(result.candidates) if method in ("symbolic","lightweight") else None,
                         result.iterations if isinstance(result,GaussResult) else None)
 
 
@@ -238,13 +240,14 @@ def run_benchmark(*,repeat=3,cases=None):
         methods = (("enum-units",lambda:enumerate_shortest(L)),
                    ("enum-pairs",lambda:enumerate_shortest(L,pair_seed=True)),
                    ("gauss",lambda:gauss_shortest(L)),
-                   ("symbolic",lambda:_symbolic(L)))
+                   ("symbolic",lambda:_symbolic(L)),
+                   ("lightweight",lambda:_symbolic(L,lightweight=True)))
         group = [_measure(L,name,build,repeat) for name,build in methods]
         expected = F(group[0].lower)
         for row in group:
             if not F(row.lower)<=expected<=F(row.upper):
                 raise ArithmeticError("Benchmark interval contradicts exact enumeration")
-            if row.method!="symbolic" and not row.exact:
+            if row.method not in ("symbolic","lightweight") and not row.exact:
                 raise ArithmeticError("Exact baseline was not exact")
         rows.extend(group)
     return tuple(rows)
