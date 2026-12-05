@@ -133,6 +133,8 @@ User-directed alignment with the paper: optimize Euclidean lengths and closest-p
 
 - [ ] CII — [Certified Euclidean minima and closest points](euclidean-minima-certificates.md): rank 1–4 exact rational box reference, independent successive length minima, closest-point tie counts and replay of rank-one polygon bounds for shortestness and uniqueness. Implementation proposed; verify CI before marking complete.
 
+- [ ] CIII — [Successive-length bounds from certified filtrations](filtration-length-bounds.md): projected window-product inequalities from replayed rank bounds; exact comparison of individual length bounds, independent upper families and attained minima. Implementation proposed; verify CI before marking complete.
+
 ## Mathematical foundations and scope
 
 The earlier [library application examples](../README.md#library-application-examples)

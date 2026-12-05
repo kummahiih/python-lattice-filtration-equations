@@ -103,7 +103,19 @@ _EUCLIDEAN_MINIMA_EXPORTS = ("MinimaCertificate", "ClosestPointCertificate", "Me
 __all__ += list(_EUCLIDEAN_MINIMA_EXPORTS)
 
 
+_FILTRATION_LENGTH_EXPORTS = ("WindowBound", "LengthLower", "MinimaInterval", "FiltrationLengthLedger",
+                              "FiltrationLengthCertificate", "certify_filtration_lengths")
+__all__ += list(_FILTRATION_LENGTH_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _FILTRATION_LENGTH_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".filtration_length_bounds", __name__)
+        for export in _FILTRATION_LENGTH_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _EUCLIDEAN_MINIMA_EXPORTS:
         from importlib import import_module
 
