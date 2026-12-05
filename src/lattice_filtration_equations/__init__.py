@@ -68,7 +68,20 @@ _RECIPROCAL_EXPORTS = ("PeriodGeometry", "GaussianDensityBounds", "gaussian_dens
 __all__ += list(_RECIPROCAL_EXPORTS)
 
 
+_PARTITION_EXPORTS = ("Partition", "DominanceCertificate", "dominated_by", "dominance_certificate",
+                      "paired_shape", "paired_loss", "reduced_gap", "rectangle_partitions",
+                      "degree_polygon_concave")
+__all__ += list(_PARTITION_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _PARTITION_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".partition_geometry", __name__)
+        for export in _PARTITION_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _RECIPROCAL_EXPORTS:
         from importlib import import_module
 
