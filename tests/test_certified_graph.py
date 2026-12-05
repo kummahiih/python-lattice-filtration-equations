@@ -96,6 +96,34 @@ class CertifiedGraphTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             simplify_certified_graph(d,term,(PolygonObligation("L","M",p.dual()),))
 
+    def test_noncoordinate_quotient_obligation(self):
+        from lattice_filtration_equations.transformations import prefix_quotient
+        L = Lattice("L",((1,0),(0,4)))
+        I = identity_matrix(2)
+        p = PolygonProof(L,I,(0,1,2),(IntegralFormWitness(1,1,1,I),))
+        a = change_basis(L,((1,1),(0,1)),"A").inverse()
+        proof = p.transport(a)
+        q = prefix_quotient(L,1,"Q").map
+        direct = a.inverse().then(q)
+        d = TransformationDiagram((a.inverse(),q,direct))
+        C = d.C
+        term = C("A")*C("L")*C("Q")+C("A")*C("Q")
+        c = simplify_certified_graph(d,term,(PolygonObligation("A","Q",proof,1),))
+        self.assertTrue(c.verify())
+        self.assertEqual(c.original_ledger.mapping("A","Q"),direct)
+        self.assertEqual(c.outcomes[0].determinants,(1,4))
+        self.assertEqual(c.outcomes[0].lattice,q.target)
+        # A genuinely non-coordinate kernel in the ambient chart.
+        b = change_basis(L,((1,0),(1,1)),"B").inverse()
+        proof = p.transport(b)
+        direct = b.inverse().then(q)
+        self.assertEqual(direct.matrix,((1,1),))
+        d = TransformationDiagram((direct,))
+        c = simplify_certified_graph(d,d.C("B")*d.C("Q"),
+                                     (PolygonObligation("B","Q",proof,1),))
+        self.assertTrue(c.verify())
+        self.assertEqual(c.outcomes[0].determinants,(1,4))
+
     def test_reject_wrong_quotient_even_with_right_target_metric(self):
         c = worked_example()
         p = c.obligations[0].proof
