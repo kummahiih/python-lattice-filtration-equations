@@ -85,7 +85,7 @@ Browse the topic indexes below for all 105 historical chapters, executable examp
 
 #### Music and composition
 
-- [Geometric music and composition](doc/examples/music.md) — LXXXVIII (MIDI and WAV examples)
+- [Geometric music and composition](doc/examples/music.md) — LXXXVIII and supplement (MIDI, WAV and fractal lyric examples)
 
 ### ML-KEM paper examples
 
