@@ -131,7 +131,9 @@ These later chapter numbers are provisional, and each increment requires its own
 
 User-directed alignment with the paper: optimize Euclidean lengths and closest-point distances, not graph node count or accumulated route lengths. Classical bounded geometric examples only; no cryptographic or quantum routines.
 
-- [ ] CII — [Certified Euclidean minima and closest points](euclidean-minima-certificates.md): rank 1–4 exact rational box reference, independent successive length minima, closest-point tie counts and replay of rank-one polygon bounds for shortestness and uniqueness. Implementation proposed; verify CI before marking complete.
+- [x] CII — [Certified Euclidean minima and closest points](euclidean-minima-certificates.md): rank 1–4 exact rational box reference, independent successive length minima, closest-point tie counts and replay of rank-one polygon bounds for shortestness and uniqueness. Integrated at cfbf3356eb04 after [CI 47559469015](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47559469015); printed paper and rendered Markdown not independently verified.
+
+- [ ] CIII — [Successive-length bounds from certified filtrations](filtration-length-bounds.md): projected window-product inequalities from replayed rank bounds; exact comparison of individual length bounds, independent upper families and attained minima. Implementation proposed; verify CI before marking complete.
 
 ## Mathematical foundations and scope
 
