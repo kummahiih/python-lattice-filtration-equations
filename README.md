@@ -53,11 +53,11 @@ The transitive term is constructed in expanded pairwise form in the code. The gr
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 108 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 109 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library application examples
 
-- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII
+- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
@@ -131,7 +131,7 @@ for contributors and coding agents.
 
 ## Research directions
 
-[Continuation prompt](doc/continuation-prompt.md): research checkpoint and next experiments for the unified collection above.
+[Continuation prompt](doc/continuation-prompt.md): cleared research checkpoint; no active continuation task.
 
 [Four-paper geometry salvage — 2026-12-05](doc/four-paper-geometry-salvage-2026-12-05.md): dated selective research TODO list.
 
