@@ -118,7 +118,18 @@ _LENGTH_REFINEMENT_EXPORTS = ("RefinedInterval", "RefinementLedger", "Refinement
 __all__ += list(_LENGTH_REFINEMENT_EXPORTS)
 
 
+_SYMBOLIC_PATH_EXPORTS = ("SymbolicPathGraph", "PathCertificate", "compare_lengths", "length_expression", "shortest_path")
+__all__ += list(_SYMBOLIC_PATH_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _SYMBOLIC_PATH_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".symbolic_shortest_path", __name__)
+        for export in _SYMBOLIC_PATH_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _LENGTH_REFINEMENT_EXPORTS:
         from importlib import import_module
 

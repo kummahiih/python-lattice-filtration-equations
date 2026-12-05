@@ -137,7 +137,9 @@ User-directed alignment with the paper: optimize Euclidean lengths and closest-p
 
 - [x] CIV — [Symbolic synthesis of Euclidean length certificates](length-certificate-synthesis.md): bounded independent-vector proposals, verified integral-form candidates from ambient or compound Grams, rational polygon slack and symbolic incidence adapter. Integrated at 8e59c8e8ff25 after [CI 47560383692](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47560383692); printed paper and rendered Markdown not independently verified.
 
-- [ ] CV — [Arithmetic refinement of geometric length certificates](length-certificate-refinement.md): norm and exterior-volume grids, cross-window isolation and raw-proof portfolios, with optional supplied isometric charts. Implementation proposed; verify CI before marking complete.
+- [x] CV — [Arithmetic refinement of geometric length certificates](length-certificate-refinement.md): norm and exterior-volume grids, cross-window isolation and raw-proof portfolios, with optional supplied isometric charts. Integrated at 03af17a0000d after [CI 47565551931](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47565551931); rendered Markdown not independently verified.
+
+- [ ] Application supplement — [Simple symbolic shortest-path search](symbolic-shortest-path.md): finite category graph, exact radical edge-length sums, checked routes and independent optimality verification. User-requested illustrated tutorial; distinct from SVP/CVP. Verify CI before marking complete.
 
 ## Mathematical foundations and scope
 
