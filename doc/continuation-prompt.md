@@ -94,11 +94,12 @@ after LXXXIX are provisional.
 
 - [x] LXXXIX — [Exact basis construction and orthogonal geometry](basis-construction.md)
   (Appendix A.1): saturated prefix basis, exact Gram--Schmidt,
-  size reduction and typed basis certificate. Implementation complete
-  on the research branch; integration is conditional on exact-head CI.
-- [ ] XC — Orthogonal lattice decomposition and symbolic direct sums
-  (extend §2 and inspect §33.1); verify supplied splits, distinguish
-  block detection from general discovery.
+  size reduction and typed basis certificate; integrated at 49969ad96bd1
+  after [CI 47526261817](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47526261817).
+- [x] XC — [Orthogonal lattice decomposition and symbolic direct sums](orthogonal-decomposition.md)
+  (§33.1 and §2): integral orthogonal projector certificates, finest
+  coordinate blocks, factored repeated sums with sparse norms, duality
+  and bounded expansion. No intrinsic decomposition discovery.
 - [ ] XCI — Tensor geometry and Barnes–Wall lattices (inspect §41.4–41.5);
   exact recursive description, small dense controls, no unproved speedup.
 - [ ] XCII — Algebraic embeddings and trace metrics (§29.1–29.3);

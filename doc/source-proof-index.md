@@ -82,6 +82,8 @@ In the Lean column, paths are relative to the upstream lattices directory. Local
 
 | A.1 (247): basis from a supplied full-rank set | Integer Euclidean column operations, saturated prefixes, Gram--Schmidt size reduction | PaperDetails/Common/RatLattice.lean: flagBasis, basisOfFullRank | [LXXXIX](basis-construction.md): upstream definition inspected; independent exact construction and typed certificate, no local Lean formalization |
 
+| 33.1 (208): projections between nested lattices | 1.2, 2.2, integral frame and orthogonal projection identities | PaperDetails/P01/Pairs.lean: projectionsInto | [XC](orthogonal-decomposition.md): specialization to one rational lattice, exact supplied splits, coordinate-block discovery and factored direct sums; no general source theorem or local Lean proof |
+
 The numbered Gaussian-mass lemma block of Appendix A.2 (A.2–A.7, including Remark A.3) has written coverage above. This does not cover Appendix A.3 or amount to a full local analytic formalization.
 
 ## Whole-paper coverage map
@@ -122,7 +124,7 @@ Sections 1–8 are Part 1, 9–13 Part 2, 14–25 Part 3, 26–30 Part 4, and 31
 | §30 | 185 | P 30.1, L 30.2, P 30.4, P 30.5, P 30.6 | Pending |
 | §31 | 192 | T 31.1, T 31.2, D 31.3, T 31.4, T 31.5, D 31.6, T 31.7 | Pending |
 | §32 | 201 | D 32.1, L 32.2, D 32.3, L 32.4, L 32.5, L 32.6, D 32.7, L 32.8, P 32.9, D 32.10, L 32.11, L 32.12, D 32.13, P 32.15, T 32.16 | Pending |
-| §33 | 208 | D 33.1, T 33.2, D 33.4, D 33.5, L 33.6, T 33.7 | Pending |
+| §33 | 208 | D 33.1, T 33.2, D 33.4, D 33.5, L 33.6, T 33.7 | 33.1 specialization in XC; remaining items pending |
 | §34 | 210 | D 34.1, L 34.2, T 34.3, D 34.4, L 34.5, L 34.6, L 34.7, L 34.8 | Pending |
 | §35 | 214 | L 35.1, D 35.2, P 35.3, D 35.4 | Pending |
 | §36 | 216 | D 36.1, L 36.2, T 36.3, C 36.5 | Pending |

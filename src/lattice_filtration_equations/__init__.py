@@ -45,7 +45,19 @@ _BASIS_EXPORTS = ("BasisCertificate", "basis_from_full_rank", "gram_schmidt_squa
 __all__ += list(_BASIS_EXPORTS)
 
 
+_ORTHOGONAL_EXPORTS = ("OrthogonalSplit", "OrthogonalSum", "orthogonal_split",
+                       "orthogonal_components", "coordinate_blocks", "orthogonal_sum")
+__all__ += list(_ORTHOGONAL_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _ORTHOGONAL_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".orthogonal", __name__)
+        for export in _ORTHOGONAL_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _BASIS_EXPORTS:
         from importlib import import_module
 
