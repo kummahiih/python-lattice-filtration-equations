@@ -51,15 +51,41 @@ transitive = C(L0)*C(L1,L2,L3) + C(L1)*C(L2,L3) + C(L2)*C(L3)
 
 The transitive term is constructed in expanded pairwise form in the code. The grouped expression above describes the same edges. `+` is a union of connections; `*` creates directed connections. `evaluate()` calls the real connector callback to collect inclusion edges. The chain and adjacent representations should have the same edges, **not necessarily the same exposed sinks and sources**; they are not claimed to be equal as library objects. `transitive` explicitly constructs all strict inclusion edges; it does not pretend the library automatically computes graph closure. Node labels map to `Stage` objects containing the actual integer coefficient bases, squared covolumes and quotient ranks.
 
-### Symbolic shortest-path search
+## Research and worked examples for human reasoning
 
-[**Illustrated shortest-path tutorial**](doc/symbolic-shortest-path.md) — a runnable category-equation search that minimizes geometric distance, with lattice pictures, Mermaid diagrams and unit-tested optimality certificates.
+Browse the topic indexes below for all 108 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+
+### Library application examples
+
+- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII
+- [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
+- [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
+- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
+- [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII
+- [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII
+
+#### Symbolic shortest-path search
+
+[**CVIII — Illustrated shortest-path tutorial**](doc/symbolic-shortest-path.md) — a runnable category-equation search that minimizes geometric distance, with lattice pictures, Mermaid diagrams and unit-tested optimality certificates.
 
 ```sh
 python -m lattice_filtration_equations.symbolic_shortest_path
 ```
 
-### Symbolic shortest-vector search
+#### Music and composition
+
+- [Geometric music and composition](doc/examples/music.md) — LXXXVIII and supplement (MIDI, WAV and fractal lyric examples)
+
+### ML-KEM paper examples
+
+- [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–CVII
+
+- [Canonical slopes, degrees and duality](doc/examples/slopes-and-duality.md) — XXX–XLVI
+- [Gaussian mass and lattice estimates](doc/examples/gaussian-estimates.md) — XLVII–L
+- [Module lattices and exact metric identities](doc/examples/module-lattices.md) — LI–LXIII
+- [Flags, Weyl components and tensor powers](doc/examples/flags-and-tensor-powers.md) — LXIV–LXXVII
+
+#### Symbolic shortest-vector search
 
 [**Illustrated shortest-vector tutorial (paper-aligned)**](doc/symbolic-shortest-vector.md) — signed category-equation proposals, geometric cancellation and globally verified Euclidean minima, with pictures and Mermaid diagrams.
 
@@ -71,6 +97,8 @@ python -m lattice_filtration_equations.symbolic_shortest_vector
 
 [Lightweight first-minimum certificates and benchmark](doc/lightweight-svp.md) — a direct global length bound without full filtration construction.
 
+These study the mathematical foundations of the lattice paper relevant to ML-KEM; they do not implement ML-KEM or a cryptographic attack.
+
 ## Mathematics and exactness
 
 For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\mathrm{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention.
@@ -78,7 +106,7 @@ For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det
 The original `canonical_filtration` function implements two exact cases:
 
 1. **Orthogonal basis, arbitrary rank.** Sort the squared lengths and group ties. For any rank-r sublattice with integer coefficient basis, Cauchy–Binet expresses its squared covolume as a sum of products of r squared axis lengths times squared integer minors. At least one minor is nonzero, so the covolume is no smaller than that of the r shortest axes. At a strict gap, their span is the unique minimizing rank-r subspace; equal-length axes form a single semistable block. This gives exactly the canonical filtration.
-2. **Arbitrary rank-two positive definite integer Gram matrix.** Gauss reduction finds a primitive shortest vector u with squared norm a. Let D be the Gram determinant. The line Zu is destabilizing exactly when $a^2<D$. If it is, the projected quotient has squared covolume $D/a$, which is strictly greater than a. Otherwise the full lattice is semistable, including equality, and no intermediate step is added. In the destabilizing case the line is unique: two independent vectors with squared lengths a would generate a sublattice of squared covolume at most $a^2<D$, impossible. The returned rank-two basis is unimodular in the original coordinates.
+2. **Arbitrary rank-two positive definite integer Gram matrix.** Gauss reduction finds a primitive shortest vector u with squared norm a. Let D be the Gram determinant. The line Zu is destabilizing exactly when $a^2\lt D$. If it is, the projected quotient has squared covolume $D/a$, which is strictly greater than a. Otherwise the full lattice is semistable, including equality, and no intermediate step is added. In the destabilizing case the line is unique: two independent vectors with squared lengths a would generate a sublattice of squared covolume at most $a^2\lt D$, impossible. The returned rank-two basis is unimodular in the original coordinates.
 
 All determinant and threshold computations use Python integers and fractions, not floating-point logarithms. A rank-r quotient's squared covolume is stored as a rational number; its slope is $\log(d)/(2r)$, where $d$ is its squared covolume. The graph uses the actual filtration stages as nodes. The library is not a general numerical lattice solver: the filtration arithmetic determines canonical stages, then the graph equations encode them. The separate [lazy incidence constructor](doc/lazy-lattice.md) takes a category equation as input and evaluates its metric directly.
 
@@ -89,37 +117,6 @@ The separate `canonical_small_filtration` and `canonical_period_filtration` APIs
 - Exact arithmetic tests cover equal slopes, noncoordinate shortest vectors, stable lattices, invalid input and a brute-force rank-two cross-check.
 - Graph integration tests check the actual library's evaluated edges for a multi-step filtration and a semistable lattice.
 - GitHub Actions runs the Python 3.10 and 3.12 unit suites, executable documentation and example modules, dependency integrity and vulnerability checks, and the Lean build. See [CI runs](https://github.com/kummahiih/python-lattice-filtration-equations/actions) for current results.
-
-## Research and worked examples for human reasoning
-
-Browse the topic indexes below for all 107 historical chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
-
-### Library application examples
-
-- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII
-- [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
-- [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
-- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
-- [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII
-- [Simple symbolic shortest-path search (illustrated)](doc/symbolic-shortest-path.md) — geometric route length
-- [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII
-
-#### Music and composition
-
-- [Geometric music and composition](doc/examples/music.md) — LXXXVIII and supplement (MIDI, WAV and fractal lyric examples)
-
-### ML-KEM paper examples
-
-- [Simple symbolic shortest-vector search (illustrated)](doc/symbolic-shortest-vector.md) — exact SVP objective and geometric certificates
-
-- [Exact basis construction and orthogonal geometry](doc/examples/basis-geometry.md) — LXXXIX–CVII
-
-- [Canonical slopes, degrees and duality](doc/examples/slopes-and-duality.md) — XXX–XLVI
-- [Gaussian mass and lattice estimates](doc/examples/gaussian-estimates.md) — XLVII–L
-- [Module lattices and exact metric identities](doc/examples/module-lattices.md) — LI–LXIII
-- [Flags, Weyl components and tensor powers](doc/examples/flags-and-tensor-powers.md) — LXIV–LXXVII
-
-These study the mathematical foundations of the lattice paper relevant to ML-KEM; they do not implement ML-KEM or a cryptographic attack.
 
 ## Dependency security
 
