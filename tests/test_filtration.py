@@ -41,6 +41,19 @@ class FiltrationTests(unittest.TestCase):
             if len(stages) == 3:
                 self.assertEqual(stages[1].det_squared, minimum)
 
+    def test_original_solver_input_contract(self):
+        # The zero stage is internal, not an accepted standalone input.
+        zero = canonical_filtration([[1]])[0]
+        self.assertEqual((zero.rank, zero.det_squared, zero.quotient_rank), (0, 1, 0))
+        self.assertIsNone(zero.quotient_det_squared)
+        with self.assertRaisesRegex(ValueError, 'nonempty and square'):
+            canonical_filtration([])
+        for g in ([[Fraction(1, 2)]], [[Fraction(1)]], [[True]],
+                  [[Fraction(2), 1], [1, 2]]):
+            with self.subTest(g=g):
+                with self.assertRaisesRegex(ValueError, 'integer entries'):
+                    canonical_filtration(g)
+
     def test_reject_unsupported_or_invalid(self):
         for g in ([], [[0]], [[1,2],[2,1]], [[1,2],[0,1]], [[1.0]]):
             with self.assertRaises(ValueError):

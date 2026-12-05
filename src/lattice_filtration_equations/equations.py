@@ -21,8 +21,11 @@ def filtration_equations(stages: tuple[Stage, ...]) -> FiltrationEquations:
     """Compile the filtration into chain, adjacent and strict inclusion terms.
 
     The terms are real category_equations expressions. The callback evaluates
-    their edges; the adjacent and chain terms agree as graphs, not necessarily
-    as library terms (their exposed sources/sinks can differ).
+    their edges. With labels L0 through Lk, chain exposes sinks {L0} and
+    sources {Lk}; adjacent and transitive expose sinks L0 through L(k-1)
+    and sources L1 through Lk (upstream property names). Chain and adjacent
+    agree on edges but are not contextually equal for k > 1. Transitive
+    contains every strict inclusion edge, not just the consecutive ones.
     """
     from category_equations import from_operator
 
