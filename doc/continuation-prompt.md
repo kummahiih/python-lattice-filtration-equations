@@ -116,16 +116,22 @@ For each item retain exact arithmetic, negative controls, independent
 references, runnable documentation, source provenance and existing
 CI requirements. No cryptographic or quantum routines.
 
-## Unified symbolic geometry and certificate algebra — TODO
+## Unified symbolic geometry and certificate algebra — completed
 
 Authorized continuation: combine verified classical geometry APIs while retaining independent checks of typed maps, metrics and certificate premises. This does not reopen the archived MDL or whole-paper translation.
 
 - [x] XCVIII — [Certificate-preserving symbolic geometry](certified-symbolic-geometry.md): integral isometric transport of polygon and finite-level witnesses, typed e-graph extraction with independent replay. Integrated at e6b0079d398a after [CI 47556907156](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47556907156); rendered Markdown not independently verified.
 - [x] XCIX — [Factored congruence witnesses and symbolic metrics](factored-congruence-witnesses.md): ambient or compound integral-form factors, global tensor bounds, lazy entries and small-factor transport, shared polygon ledger. Integrated at c10ddd77d436 after [CI 47557349496](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47557349496); rendered Markdown not independently verified. No arbitrary dense compression or runtime speedup claimed.
 - [x] C — [Certified duality and subquotient operations](derived-geometric-certificates.md): replay dense or factored root witnesses and derive universal rank bounds under complementary duality, saturated flag interval quotients and integral isometries. Shared exact polygon ledger; no raw derived bounds accepted as root proof. Integrated at 422b9eee80f6 after [CI 47557934353](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47557934353); rendered Markdown not independently verified.
-- [ ] CI — [Certificate-preserving category-equation simplification](certified-graph-simplification.md): immutable typed edge frame, acyclic parallel-path ledger, ordinary contextual graph extraction and replay of explicit isometry or full-ambient adapted quotient polygon obligations. Implementation proposed; verify CI before marking complete. No general graph-to-map inference.
+- [x] CI — [Certificate-preserving category-equation simplification](certified-graph-simplification.md): immutable typed edge frame, acyclic parallel-path ledger, ordinary contextual graph extraction and replay of explicit isometry or full-ambient adapted quotient polygon obligations. Integrated at aea39348f457 after [CI 47558377428](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47558377428). No general graph-to-map inference; rendered Markdown not independently verified.
 
 These later chapter numbers are provisional, and each increment requires its own soundness argument and negative controls.
+
+## Euclidean distance and minima — active
+
+User-directed alignment with the paper: optimize Euclidean lengths and closest-point distances, not graph node count or accumulated route lengths. Classical bounded geometric examples only; no cryptographic or quantum routines.
+
+- [ ] CII — [Certified Euclidean minima and closest points](euclidean-minima-certificates.md): rank 1–4 exact rational box reference, independent successive length minima, closest-point tie counts and replay of rank-one polygon bounds for shortestness and uniqueness. Implementation proposed; verify CI before marking complete.
 
 ## Mathematical foundations and scope
 

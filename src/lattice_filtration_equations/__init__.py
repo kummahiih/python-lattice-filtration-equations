@@ -97,7 +97,20 @@ _CERTIFIED_GRAPH_EXPORTS = ("TypedGraphFrame", "GraphLedger", "BoundaryMap", "Po
 __all__ += list(_CERTIFIED_GRAPH_EXPORTS)
 
 
+_EUCLIDEAN_MINIMA_EXPORTS = ("MinimaCertificate", "ClosestPointCertificate", "MetricBoundCertificate",
+                            "successive_minima", "closest_point", "distance_squared",
+                            "certify_shortest", "certify_unique_closest")
+__all__ += list(_EUCLIDEAN_MINIMA_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _EUCLIDEAN_MINIMA_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".euclidean_minima", __name__)
+        for export in _EUCLIDEAN_MINIMA_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _CERTIFIED_GRAPH_EXPORTS:
         from importlib import import_module
 
