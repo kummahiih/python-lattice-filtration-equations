@@ -59,7 +59,18 @@ _LEVEL_EXPORTS = ("LevelStructure", "LevelAction")
 __all__ += list(_LEVEL_EXPORTS)
 
 
+_EXTERIOR_EXPORTS = ("ExteriorPower", "exterior_map", "filtration_volumes")
+__all__ += list(_EXTERIOR_EXPORTS)
+
+
 def __getattr__(name):
+    if name in _EXTERIOR_EXPORTS:
+        from importlib import import_module
+
+        module = import_module(".exterior_geometry", __name__)
+        for export in _EXTERIOR_EXPORTS:
+            globals()[export] = getattr(module, export)
+        return globals()[name]
     if name in _LEVEL_EXPORTS:
         from importlib import import_module
 
