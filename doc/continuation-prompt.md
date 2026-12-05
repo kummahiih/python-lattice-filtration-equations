@@ -105,8 +105,7 @@ after LXXXIX are provisional.
   (§41.4–41.5): factored integer tensor products, exact bases for both
   quadratic-ring slices, subset transforms, inverse Gram and normalized
   binary discriminant proof for even prime levels. No isometry search.
-- [ ] XCII — Algebraic embeddings and trace metrics (§29.1–29.3);
-  rational trace forms and links to cut-and-project geometry.
+- [ ] XCII — [Quadratic embeddings and trace metrics](quadratic-geometry.md) (§29.1–29.3, scoped reconstruction): exact weighted rank-two Gram, trace and metric duals, principal fractional ideals, and unweighted maximal-order canonical ranks. Implementation proposed; verify CI and printed-source provenance before marking complete.
 - [ ] XCIII — Periodically labeled lattices (inspect §33.4);
   finite-group labels and exact symmetry checks.
 - [ ] XCIV — Exterior geometry, areas and volumes (reuse §10.5 and XXXIV).
