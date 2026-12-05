@@ -1,6 +1,6 @@
 # Exact basis construction and orthogonal geometry
 
-[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCVII.
+[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–XCVIII.
 
 89. [LXXXIX — Exact basis construction and orthogonal geometry](../basis-construction.md): Construct a saturated prefix basis from independent vectors, reduce it, and verify exact Gram--Schmidt length ratios and the typed basis change.
     Run `python -m lattice_filtration_equations.basis_construction`.
@@ -28,3 +28,6 @@
 
 97. [XCVII — Exact geometric certificates](../geometric-certificates.md): Exact rational form order, signed degree comparisons, integral tensor-exterior witnesses, and certified degree polygon error bounds for supplied saturated flags.
     Run `python -m lattice_filtration_equations.geometric_certificates`.
+
+98. [XCVIII — Certificate-preserving symbolic geometry](../certified-symbolic-geometry.md): Recheck transported integral forms, polygon flags, density and finite-level quotient maps after exact typed-map simplification.
+    Run `python -m lattice_filtration_equations.certified_geometry`.
