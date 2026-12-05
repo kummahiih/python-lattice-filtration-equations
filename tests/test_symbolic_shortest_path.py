@@ -52,6 +52,20 @@ class SymbolicShortestPathTests(unittest.TestCase):
             self.assertEqual(c.length,min(values))
         self.assertEqual(shortest_path(examples()[0],"S","S").length,0)
 
+    def test_geometric_length_not_sum_of_squares(self):
+        _,_,C = from_operator(lambda a,b:None)
+        L = Lattice("square",((1,0),(0,1)))
+        graph = SymbolicPathGraph.from_term(
+            L,{"S":(0,0),"B":(1,1),"T":(3,0)},
+            C("S")*C("T")+C("S")*C("B")*C("T"))
+        c = shortest_path(graph,"S","T")
+        weights = graph.edge_squares()
+        self.assertLess(weights["S","B"]+weights["B","T"],weights["S","T"])
+        self.assertGreater(compare_lengths((2,5),(9,)),0)
+        self.assertEqual(c.path,("S","T"))
+        self.assertEqual(c.length,3)
+        self.assertTrue(c.verify())
+
     def test_cycle_unreachable_and_tampering(self):
         _,_,C = from_operator(lambda a,b:None)
         L = Lattice("line",((1,),))
@@ -69,7 +83,7 @@ class SymbolicShortestPathTests(unittest.TestCase):
         self.assertFalse(replace(c,goal="missing").verify())
 
     def test_rational_gram_and_invalid_input(self):
-        _,I,C = from_operator(lambda a,b:None)
+        I,O,C = from_operator(lambda a,b:None)
         L = Lattice("oblique",((2,1),(1,2)))
         g = SymbolicPathGraph.from_term(L,{"S":(0,0),"T":(1,-1)},C("S")*C("T"))
         self.assertEqual(shortest_path(g,"S","T").length,sqrt(2))
@@ -77,6 +91,9 @@ class SymbolicShortestPathTests(unittest.TestCase):
         with self.assertRaises(TypeError): shortest_path(C("S"),"S","T")
         with self.assertRaises(ValueError): SymbolicPathGraph.from_term(L,{"S":(0,0)},C("S")*C("T"))
         with self.assertRaises(ValueError): SymbolicPathGraph.from_term(L,{"S":(0,0)},I)
+        empty = SymbolicPathGraph.from_term(L,{"S":(0,0),"T":(1,0)},O)
+        self.assertIsNone(shortest_path(empty,"S","T").path)
+        self.assertTrue(shortest_path(empty,"S","T").verify())
         with self.assertRaises(ValueError): SymbolicPathGraph(L,(("S",(0,0)),("T",(0,0))),(("S","T"),))
         with self.assertRaises(ValueError): SymbolicPathGraph(L,(("S",(0,0)),),(("S","S"),))
         with self.assertRaises(ValueError): SymbolicPathGraph(L,(("S",(0.5,0)),),())

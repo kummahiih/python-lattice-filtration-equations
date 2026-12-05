@@ -97,7 +97,11 @@ For a route P the objective is the sum of these lengths:
 ```
 
 Squaring individual lengths and then adding would be a different
-optimization problem. Dijkstra uses exact comparisons of sums of
+optimization problem. For instance, a direct route from (0,0) to
+(3,0) has length 3, while the route via (1,1) has length
+$\sqrt{2}+\sqrt{5}$, which is larger. The sum of squared edge lengths
+would incorrectly prefer the latter (7 rather than 9). A dedicated
+unit test checks this distinction. Dijkstra uses exact comparisons of sums of
 square roots: group rationally proportional radicals to detect
 equality, then enclose a nonzero difference with dyadic rational
 intervals. Distinct rational square classes have linearly independent
