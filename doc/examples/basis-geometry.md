@@ -1,6 +1,6 @@
 # Exact basis construction and orthogonal geometry
 
-[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–CI.
+[Back to example categories](../../README.md#ml-kem-paper-examples) · Chapters LXXXIX–CII.
 
 89. [LXXXIX — Exact basis construction and orthogonal geometry](../basis-construction.md): Construct a saturated prefix basis from independent vectors, reduce it, and verify exact Gram--Schmidt length ratios and the typed basis change.
     Run `python -m lattice_filtration_equations.basis_construction`.
@@ -40,3 +40,6 @@
 
 101. [CI — Certificate-preserving category-equation simplification](../certified-graph-simplification.md): Frozen graph path ledgers and explicit replay of isometry and adapted quotient polygon obligations after graph extraction.
     Run `python -m lattice_filtration_equations.certified_graph`.
+
+102. [CII — Certified Euclidean minima and closest points](../euclidean-minima-certificates.md): Exact small-rank successive length minima and closest-point ties, and non-enumerative optimality from replayable polygon bounds.
+    Run `python -m lattice_filtration_equations.euclidean_minima`.
