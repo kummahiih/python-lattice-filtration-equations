@@ -174,7 +174,11 @@ The remaining inventory for later phases is still open.
 - [x] [CXIX](moire-lattices.md): illustrated rational moiré overlay using the
   arithmetic rotation and common-kernel certificates, exact shared sites and
   a reproducible SVG. PR #179 CI passed on its development base; the
-  combined moiré and Markdown compatibility PR must pass CI on main.
+  combined moiré and Markdown compatibility PR #180 passed CI and merged.
+- [x] [CXXI](arithmetic-filtration.md): ordered arithmetic compatibility
+  filtrations with exact relative indices, quotient labels, typed inclusion
+  chains and stagewise canonical slope profiles. The final kernel is order
+  independent; intermediate stages need not be. CI pending.
 - [ ] Next: checked arithmetic/geometric rewrite examples preserving
   the coordinate maps and relevant quotient labels, not just Gram metrics.
   Defer general symbolic rewrites and auxiliary-vector estimates until

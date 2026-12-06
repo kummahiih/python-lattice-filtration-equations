@@ -1,6 +1,6 @@
 # Canonical filtrations and exact lattice maps
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII and CIX–CXIX.
+[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII, CIX–CXIX and CXXI.
 
 1. [I — Canonical filtration and symbolic equations](../worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -30,3 +30,4 @@
 - [CXVII — A rotation that preserves geometry but changes arithmetic](../arithmetic-rotation.md): Exact rational turns, coincidence sublattices, finite labels and prime-index budgets. Run `python -m lattice_filtration_equations.arithmetic_rotation`.
 - [CXVIII — Two shears and their common arithmetic kernel](../arithmetic-deformation.md): Exact common congruence kernels via dual HNF, geometric coordinate terms and periodic quotient labels. Run `python -m lattice_filtration_equations.arithmetic_deformation`.
 - [CXIX — Moiré patterns and exact coincidence lattices](../moire-lattices.md): Reproducible illustration using the rotation, common-kernel and level APIs. Run `python -m lattice_filtration_equations.moire_example --svg doc/images/rational-moire.svg`.
+- [CXXI — Filtration by arithmetic compatibility](../arithmetic-filtration.md): Ordered common kernels, exact finite quotients, typed inclusions and canonical slope profiles. Run `python -m lattice_filtration_equations.arithmetic_filtration`.
