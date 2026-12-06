@@ -143,3 +143,8 @@ new dependencies or new Lean theorem is claimed.
 
 Next: combine a real Gram determinant and prime-index losses
 into a single product-formula inequality.
+
+See also [CXVII — rational rotations and coincidence lattices](arithmetic-rotation.md),
+which connects the geometric turning API to the arithmetic constraints via
+finite level structures. It handles a nondiagonal rational rotation with
+unit geometric volume factor and nontrivial coincidence index.
