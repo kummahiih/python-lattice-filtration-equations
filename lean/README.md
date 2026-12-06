@@ -547,3 +547,7 @@ retain their independent integral and geometry tests. The stage
 profile now has an explicit exact immutable replay method against
 the supplied lattice, ready for later guided search. It does not
 turn a moment share into a guard or equality certificate.
+
+## CXXXVII: monotone canonical prefix selection
+
+The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeConcentration.lean) isolates strict growth of both moment numerators on adding a positive block. The finite first-feasible selection model establishes maximal score under supplied descending order and absence of feasible entries when the scan returns none. The geometric moment interpretation, sorting, certificate checks and Python correspondence are separate. No runtime bridge is introduced.

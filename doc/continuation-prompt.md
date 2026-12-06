@@ -17,9 +17,7 @@ Earlier handoffs remain in Git history.
   routing results consolidated in the benchmark subpage, merged;
   [exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47642057821)
   passed Python 3.10, Python 3.12 and Lean.
-- Next research chapter: **CXXXVII (provisional)**, paused for the
-  user-approved Lean formalization phase below. No implementation
-  of that chapter has been submitted at this checkpoint.
+- CXXXVII is proposed in PR #222: concentration-guided canonical guard selection. Accept the chapter only after exact-head Python and Lean CI pass.
 
 At every continuation, inspect current main, open PRs and exact-head
 CI before assigning chapter numbers. Finish pending scoped PRs first:
@@ -108,7 +106,7 @@ not full Python correspondence. Keep auditing Python and formalizing
 new reusable rules; do not claim that all six concentration chapters
 are completely formalized.
 
-### Deferred next research chapter — CXXXVII
+### CXXXVII — concentration-guided canonical guards
 
 **Concentration-guided selection of certified canonical guards.**
 
@@ -122,7 +120,7 @@ These are contributions to the original uniform-cell moment ledger,
 not probabilities of lying in the stage, discrete Gaussian mass,
 or moments of a different finite-index lattice.
 
-Suggested bounded experiment:
+Original design and acceptance checklist:
 
 1. Inspect filtration_concentration.py, ordered_kernel.py,
    guarded_composition.py and slope_admissibility.py and their tests.
@@ -155,6 +153,17 @@ dependencies. Do not claim a new global optimizer, general
 concentration theorem or performance advantage. The integration
 question is whether geometric information guides useful *certified*
 transformations more effectively than unguided search.
+
+The [implementation chapter](concentration-guided-guards.md) identifies
+an important simplification: both moment shares strictly increase with
+canonical prefix rank in a fixed orthogonal chart. They induce the same
+order; neither can distinguish maps at a tied stage. The proposed Lean
+model proves the cleared prefix growth and finite first-feasible scan
+properties, with independent Python certificate checks. Do not claim a
+performance advantage from the small matched example. After acceptance,
+consider extending the guard selection to different independently
+certified domains, where moment ranking need not reduce to rank; audit
+metric and arithmetic assumptions before defining that next chapter.
 
 ## 5. Benchmark evidence and follow-up opportunities
 

@@ -213,21 +213,21 @@ theorem weight_sum_positive (a : Int) (xs : List Int)
 
 /-- Extending a prefix by a nonempty nonnegative block with positive
 first weight strictly increases both cleared moment numerators. -/
-theorem prefix_moments_strict (prefix tail : List Int) (a : Int)
+theorem prefix_moments_strict (pre tail : List Int) (a : Int)
     (ha : 0 < a) (ht : ∀ b, b ∈ tail → 0 ≤ b) :
-    weightSum prefix < weightSum (prefix ++ a::tail) ∧
-      squareSum prefix < squareSum (prefix ++ a::tail) := by
+    weightSum pre < weightSum (pre ++ (a::tail)) ∧
+      squareSum pre < squareSum (pre ++ (a::tail)) := by
   have hm := weight_sum_positive a tail ha ht
   have hv := square_sum_positive a tail ha
   constructor
-  · change sumTerms id prefix < sumTerms id (prefix ++ a::tail)
+  · change sumTerms id pre < sumTerms id (pre ++ (a::tail))
     rw [sum_append]
-    change weightSum prefix < weightSum prefix + weightSum (a::tail)
+    change weightSum pre < weightSum pre + weightSum (a::tail)
     omega
-  · change sumTerms (fun b => b*b) prefix <
-      sumTerms (fun b => b*b) (prefix ++ a::tail)
+  · change sumTerms (fun b => b*b) pre <
+      sumTerms (fun b => b*b) (pre ++ (a::tail))
     rw [sum_append]
-    change squareSum prefix < squareSum prefix + squareSum (a::tail)
+    change squareSum pre < squareSum pre + squareSum (a::tail)
     omega
 
 /-- A first-success scan of a list in nonincreasing score order.
