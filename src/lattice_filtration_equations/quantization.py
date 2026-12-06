@@ -56,7 +56,7 @@ def orthogonal_quantization(lattice):
     n = len(g)
     mean = orthogonal_distance_moments(lattice).mean
     per_dimension = mean/n
-    determinant = prod(g, F(1))
+    determinant = prod(g, start=F(1))
     normalized = NormalizedSecondMoment(per_dimension**n/determinant, n)
     return OrthogonalQuantization(n, mean, per_dimension, determinant, normalized)
 
