@@ -127,33 +127,65 @@ class DualFiltration:
         Annihilation and complementary rank therefore identify the same
         integral sublattice, not just a numerical slope coincidence.
         """
-        n = len(self.gram)
-        if inverse(self.dual_gram) != self.gram:
+        try:
+            # Verify complete, immutable exact records before numerical equality.
+            if any(type(x) is not tuple for x in
+                   (self.gram,self.dual_gram,self.primal,self.dual,self.annihilator_bases)):
+                return False
+            n=len(self.gram)
+            if (not n or not self.primal or
+                    len(self.primal)!=len(self.dual) or
+                    len(self.primal)!=len(self.annihilator_bases)):
+                return False
+            def exact_rows(rows, integral=False):
+                return (type(rows) is tuple and all(
+                    type(row) is tuple and len(row)==n and
+                    all(type(x) in (int,F) and (not integral or F(x).denominator==1)
+                        for x in row) for row in rows))
+            if not exact_rows(self.gram) or not exact_rows(self.dual_gram):
+                return False
+            for g,stages in ((self.gram,self.primal),(self.dual_gram,self.dual)):
+                if any(type(s) is not RationalStage or not exact_rows(s.basis,True)
+                       or type(s.det_squared) not in (int,F)
+                       or (s.quotient_det_squared is not None and
+                           type(s.quotient_det_squared) not in (int,F))
+                       or type(s.quotient_rank) is not int for s in stages):
+                    return False
+                # A merely reciprocal pair of flags need not be canonical.
+                # Replay the supported solver, then retain independent checks.
+                if stages != rational_filtration(g):
+                    return False
+            if any(not exact_rows(ann,True) for ann in self.annihilator_bases):
+                return False
+            n = len(self.gram)
+            if inverse(self.dual_gram) != self.gram:
+                return False
+            for g, stages in ((self.gram,self.primal),(self.dual_gram,self.dual)):
+                if abs(determinant(stages[-1].basis)) != 1:
+                    return False
+                for i,s in enumerate(stages):
+                    if s.basis != stages[-1].basis[:s.rank]:
+                        return False
+                    if determinant(restricted_gram(g,s.basis)) != s.det_squared:
+                        return False
+                    if i and s.quotient_det_squared != s.det_squared/stages[i-1].det_squared:
+                        return False
+            if len(self.primal) != len(self.dual):
+                return False
+            for p,d,ann in zip(reversed(self.primal), self.dual,self.annihilator_bases):
+                if p.rank+d.rank != n or len(ann) != d.rank:
+                    return False
+                if any(pair(u,v) for u in p.basis for v in d.basis):
+                    return False
+                if any(pair(u,v) for u in p.basis for v in ann):
+                    return False
+                if determinant(restricted_gram(self.dual_gram,ann)) != d.det_squared:
+                    return False
+            return ([(s.quotient_rank,s.quotient_det_squared) for s in self.dual[1:]]
+                    == [(s.quotient_rank,1/s.quotient_det_squared)
+                        for s in reversed(self.primal[1:])])
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError,NotImplementedError):
             return False
-        for g, stages in ((self.gram,self.primal),(self.dual_gram,self.dual)):
-            if abs(determinant(stages[-1].basis)) != 1:
-                return False
-            for i,s in enumerate(stages):
-                if s.basis != stages[-1].basis[:s.rank]:
-                    return False
-                if determinant(restricted_gram(g,s.basis)) != s.det_squared:
-                    return False
-                if i and s.quotient_det_squared != s.det_squared/stages[i-1].det_squared:
-                    return False
-        if len(self.primal) != len(self.dual):
-            return False
-        for p,d,ann in zip(reversed(self.primal), self.dual,self.annihilator_bases):
-            if p.rank+d.rank != n or len(ann) != d.rank:
-                return False
-            if any(pair(u,v) for u in p.basis for v in d.basis):
-                return False
-            if any(pair(u,v) for u in p.basis for v in ann):
-                return False
-            if determinant(restricted_gram(self.dual_gram,ann)) != d.det_squared:
-                return False
-        return ([(s.quotient_rank,s.quotient_det_squared) for s in self.dual[1:]]
-                == [(s.quotient_rank,1/s.quotient_det_squared)
-                    for s in reversed(self.primal[1:])])
 
 
 def dual_filtration(matrix):
