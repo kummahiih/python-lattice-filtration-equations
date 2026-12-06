@@ -132,6 +132,7 @@ jobs:
       - run: python -m lattice_filtration_equations.basis_construction
       - run: python -m lattice_filtration_equations.orthogonal
       - run: python -m lattice_filtration_equations.cell_concentration
+      - run: python -m lattice_filtration_equations.distance_moments
       - run: python -m lattice_filtration_equations.tensor_geometry
       - run: python -m lattice_filtration_equations.quadratic_geometry
       - run: python -m lattice_filtration_equations.level_geometry

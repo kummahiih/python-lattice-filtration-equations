@@ -19,7 +19,8 @@ boundary and radial concentration are not topological holes.
 
 ## Current checkpoint
 
-The chapter sequence now includes CXXIII, [fundamental-cell concentration](cell-concentration.md).
+The chapter sequence now includes CXXIII, [fundamental-cell concentration](cell-concentration.md),
+and CXXIV, [squared-distance moments and shell bounds](distance-moments.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -40,7 +41,7 @@ the preceding PR is merged.
 | Order | Proposed chapter | Lattice-specific deliverable |
 | --- | --- | --- |
 | 1 | CXXIII (implemented) | [Fundamental-cell concentration](cell-concentration.md): exact central volume and boundary-layer fractions of orthogonal Voronoi cells |
-| 2 | CXXIV | Nearest-lattice-point squared-distance moments and certified shell-probability bounds |
+| 2 | CXXIV (implemented) | [Nearest-lattice-point squared-distance moments and certified shell-probability bounds](distance-moments.md) |
 | 3 | CXXV | Exact lattice vector shell counts using truncated generating-function convolution |
 | 4 | CXXVI | Orthogonal lattice packing and covering radii, with exact squared-radius certificates |
 | 5 | CXXVII | Lattice quantization error and normalized second moments; uniform rescaling controls |
@@ -52,7 +53,7 @@ the preceding PR is merged.
 | 11 | Later | High-dimensional lattice covering efficiency |
 | 12 | Later | General lattice concentration inequalities, only with audited hypotheses |
 
-## CXXIII foundation and next step CXXIV
+## CXXIII–CXXIV foundations and next step CXXV
 
 For an orthogonal lattice with positive diagonal Gram entries g_i,
 use its centered orthogonal fundamental cell, which is also its
@@ -66,14 +67,22 @@ only extend to absolute insets when the arithmetic representation
 and domain checks are explicit. Do not enumerate cube vertices or
 sample randomly to compute an exact fraction.
 
-Next, derive and implement CXXIV distance moments and certified shell
+CXXIV implements exact distance moments and certified shell
 probability bounds for uniform cell volume. For later chapters, the unit integer lattice has packing radius
 1/2, squared covering radius n/4, mean squared quantization error
 n/12, variance of squared quantization error n/180 and normalized
 second moment 1/12. For a diagonal Gram, the distance moments are
-sum(g_i)/12 and sum(g_i^2)/180. Derive and test these results rather
-than treating them as implemented. Any probability bounds must state
-the distribution and event precisely.
+sum(g_i)/12 and sum(g_i^2)/180. The moment and shell-bound results
+are implemented; the packing, covering and normalized second moment
+APIs remain future work. Any probability bounds must state the
+distribution and event precisely.
+
+Next implement CXXV: exact counts of integer coefficient vectors with
+specified squared norm for positive rational diagonal Gram matrices.
+Clear denominators explicitly, truncate generating-function convolution
+at a declared exact squared-norm budget, and compare with independent
+small-rank enumeration. Distinguish exact shells from cumulative balls
+and continuous cell-volume probabilities.
 
 ## Reading priorities
 

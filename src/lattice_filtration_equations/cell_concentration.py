@@ -14,6 +14,17 @@ class CellConcentration:
     boundary_fraction: F
 
 
+def _orthogonal_diagonal(lattice):
+    """Validate a typed positive-rank orthogonal basis and return its diagonal."""
+    if not isinstance(lattice, Lattice):
+        raise ValueError("Expected a typed Lattice")
+    n = lattice.rank
+    if n == 0 or any(lattice.gram[i][j] != 0
+                     for i in range(n) for j in range(i)):
+        raise ValueError("Expected a positive-rank orthogonal basis")
+    return tuple(lattice.gram[i][i] for i in range(n))
+
+
 def orthogonal_cell_concentration(lattice, inset):
     """Common fractional inset on each side of every orthogonal basis axis.
 
@@ -22,17 +33,12 @@ def orthogonal_cell_concentration(lattice, inset):
     The boundary layer is the complement of the retained central box
     (boundary conventions do not change its volume).
     """
-    if not isinstance(lattice, Lattice):
-        raise ValueError("Expected a typed Lattice")
+    n = len(_orthogonal_diagonal(lattice))
     if type(inset) not in (int, F):
         raise ValueError("Expected an exact integer or Fraction inset")
     t = F(inset)
     if not 0 <= t <= F(1, 2):
         raise ValueError("Expected an inset between zero and one half")
-    n = lattice.rank
-    if n == 0 or any(lattice.gram[i][j] != 0
-                     for i in range(n) for j in range(i)):
-        raise ValueError("Expected a positive-rank orthogonal basis")
     central = (1 - 2*t)**n
     return CellConcentration(central, 1 - central)
 
