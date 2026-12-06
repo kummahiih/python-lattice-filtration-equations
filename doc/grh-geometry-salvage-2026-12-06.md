@@ -166,12 +166,15 @@ The remaining inventory for later phases is still open.
   finite level structures to CXV twists and CXVI index–covolume budgets.
   Start with the three-four-five rotation, prove the exact coincidence kernel
   for reduced rational planar rotations, and distinguish source and image
-  intersections. Tests and executable documentation added; CI pending.
-- [ ] Next: generalize to pairs of rational linear deformations, with
-  congruence-kernel certificates and geometric term operations only where
-  those operations represent the actual map. Preserve arithmetic labels
-  as well as Gram metrics when simplifying. Defer general symbolic
-  arithmetic rewrites and auxiliary-vector estimates until this is clear.
+  intersections. Tests and executable documentation added; PR #177 CI passed.
+- [x] [CXVIII](arithmetic-deformation.md): finite rational linear deformations
+  with common congruence kernels via dual HNF, exact local witnesses and
+  actual geometric coordinate columns; CI pending. Independent shear
+  constraints differ from repeated constraints at one prime.
+- [ ] Next: checked arithmetic/geometric rewrite examples preserving
+  the coordinate maps and relevant quotient labels, not just Gram metrics.
+  Defer general symbolic rewrites and auxiliary-vector estimates until
+  the equivalence obligations are clear.
 
 ## Deferred research
 
