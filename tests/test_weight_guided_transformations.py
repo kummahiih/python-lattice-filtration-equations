@@ -75,6 +75,28 @@ class WeightGuidedTests(unittest.TestCase):
         self.assertEqual(a.guided.winner, 0)
         self.assertTrue(a.verify())
 
+    def test_exact_guide_and_search_replay(self):
+        c = worked_example()
+        g = c.guide
+        for bad in (replace(g, point=(1.0, 1, 0)),
+                    replace(g, norm_squared=2.0),
+                    replace(g, weights=((0, 2, False), (2, 0, 0))),
+                    replace(g, pairings=(2, 2.0))):
+            self.assertFalse(bad.verify())
+            with self.assertRaises(ValueError):
+                search_weighted(bad, c.reference, c.candidates, c.later)
+        for bad in (replace(c, scores=(1.0, 1, 0)),
+                    replace(c, ranked_indices=(2, False, 1)),
+                    replace(c, reference=tuple(
+                        tuple(float(x) for x in row) for row in c.reference)),
+                    replace(c, guided=replace(c.guided, attempted=(2.0,))),
+                    replace(c, guided=replace(c.guided, certificate=replace(
+                        c.guided.certificate, reference=tuple(
+                            tuple(float(x) for x in row)
+                            for row in c.guided.certificate.reference))))):
+            self.assertFalse(bad.verify())
+        self.assertTrue(c.verify())
+
     def test_no_success_and_bad_domains(self):
         c = worked_example()
         a = search_weighted(c.guide, c.reference, c.candidates[:2], c.later)

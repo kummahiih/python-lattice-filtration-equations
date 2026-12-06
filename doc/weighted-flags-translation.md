@@ -120,8 +120,10 @@ norm, and a zero exponent does not give decay.
 
 Lean checks the last arithmetic implication of optimality:
 if $(a-b)^2$ is nonpositive then the integer coordinates
-$a,b$ coincide. Neither the finite fixed-basis support nor
-the Lean implication proves the global existence or
-perturbation argument.
+$a,b$ coincide. The [later fixed-basis Lean model](../lean/WeightedFlagCertificate.lean)
+extends this to finite dot-product distributivity, convex membership
+with a positive integer denominator, the supporting norm inequality
+and uniqueness on the enumerated coordinates. Neither model proves
+the global existence or perturbation argument.
 
 Run `python -m lattice_filtration_equations.weighted_flag_certificate`.

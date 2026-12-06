@@ -13,6 +13,18 @@ def _rational(x):
     return F(x)
 
 
+def _exact_tree(value):
+    if type(value) is tuple:
+        return all(_exact_tree(x) for x in value)
+    return type(value) in (int, F)
+
+
+def _integer_tree(value):
+    if type(value) is tuple:
+        return all(_integer_tree(x) for x in value)
+    return type(value) is int
+
+
 def _guide(lattice, terms, coefficients):
     if not isinstance(lattice, Lattice):
         raise ValueError("Expected a typed lattice")
@@ -57,6 +69,11 @@ class FixedBasisGuide:
 
     def verify(self):
         try:
+            if (not _exact_tree((self.terms, self.coefficients, self.weights,
+                                 self.point, self.norm_squared, self.pairings))
+                    or type(self.weights) is not tuple
+                    or not _integer_tree(self.weights)):
+                return False
             return _guide(self.lattice, self.terms, self.coefficients) == (
                 self.terms, self.coefficients, self.weights, self.point,
                 self.norm_squared, self.pairings)
@@ -121,6 +138,22 @@ class GuidedSearch:
     def verify(self):
         """Replay the same ranking and both independent certificate searches."""
         try:
+            if (type(self.guide) is not FixedBasisGuide or not self.guide.verify()
+                    or type(self.reference) is not tuple
+                    or any(type(row) is not tuple for row in self.reference)
+                    or not _exact_tree((self.reference, self.scores))
+                    or type(self.ranked_indices) is not tuple
+                    or not _integer_tree(self.ranked_indices)):
+                return False
+            for trial in (self.baseline, self.guided):
+                if (type(trial) is not CandidateTrial
+                        or type(trial.attempted) is not tuple
+                        or not _integer_tree(trial.attempted)):
+                    return False
+                if trial.certificate is not None and (
+                        type(trial.certificate) is not OrderedKernelCertificate
+                        or not trial.certificate.verify()):
+                    return False
             return search_weighted(self.guide, self.reference, self.candidates,
                                    self.later, self.stage_index) == self
         except (ValueError, TypeError, AttributeError, IndexError,
