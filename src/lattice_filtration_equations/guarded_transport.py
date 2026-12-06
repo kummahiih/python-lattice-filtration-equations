@@ -9,7 +9,7 @@ from .guarded_composition import GuardedComposition, compose_guarded
 from .ordered_kernel import OrderedKernelCertificate, certify_ordered_kernel
 from .symbolic_maps import atom, prove_equal
 from .tensor_geometry import tensor_product
-from .transformations import Lattice, LatticeMap, identity_matrix, matmul
+from .transformations import Lattice, LatticeMap, exact_matrix, identity_matrix, matmul
 
 
 def _budget(n, ranks):
@@ -97,9 +97,16 @@ class GuardedTransport:
 
     def verify(self):
         try:
+            if (not isinstance(self.composition, GuardedComposition)
+                    or not isinstance(self.replacement, LatticeMap)
+                    or type(self.reference) is not tuple
+                    or any(type(row) is not tuple for row in self.reference)):
+                return False
+            reference = exact_matrix(self.reference, self.replacement.target.rank,
+                                     self.replacement.source.rank)
             return _transport(self.composition, self.entry, self.kind,
                               self.parameter, self.max_entries) == (
-                self.lifted_entry, self.replacement, self.reference, self.restricted)
+                self.lifted_entry, self.replacement, reference, self.restricted)
         except (ValueError, TypeError, AttributeError, IndexError, ArithmeticError):
             return False
 
@@ -138,11 +145,12 @@ def later_pair_rows(outer, inner, selected):
     This checks the linear-algebra premise, not representation theory.
     """
     from sympy import Matrix
-    from .transformations import exact_matrix
     if not isinstance(outer, tuple) or not outer or not isinstance(inner, tuple) or len(outer) != len(inner):
         raise ValueError("Expected matching nonempty outer and inner blocks")
     if not isinstance(selected, tuple) or len(selected) != 2 or any(type(i) is not int for i in selected):
         raise ValueError("Expected a pair index")
+    if not outer[0] or not outer[0][0]:
+        raise ValueError("Expected nonempty component matrices")
     n = len(outer[0][0])
     rows = []
     found = False

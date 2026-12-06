@@ -417,3 +417,26 @@ ordered-kernel and composed certificates: floating-point, Boolean,
 mutable and one-shot reference matrices cannot pass certificate replay
 through permissive Python numerical equality. Public factories still
 normalize valid exact matrix inputs. No Mathlib or toolchain change.
+
+## CXXXI: guarded tensor and exterior transport
+
+[GuardedTransport.lean](GuardedTransport.lean) extends the guarded
+function model with product maps, all-detector transport, pure-generator
+congruence, finite integer linear-combination evaluation, tuple
+congruence and a concrete signed-area specialization. The supplied
+lift-law theorem explicitly assumes the lifted composition identities:
+it does not prove a general tensor quotient, Kronecker mixed-product
+identity, compound-matrix functoriality or Cauchy–Binet.
+
+The dependent finite-family theorem `later_pair_iff` proves that all
+later lexicographic pairs detect every later outer block and all later
+inner components in the selected block, given joint zero detection and
+zero preservation. The two-coordinate omitted-row counterexample
+shows why a single inner row cannot replace joint detection.
+
+The paired Python audit hardens replay of stored rational reference
+matrices, requires the normalized guarded-composition certificate,
+and rejects empty initial outer matrices in the lexicographic
+control before indexing. These tests are separate from the Lean
+mathematical model. No canonicality, geometric isometry, representation
+theorem or Python execution correspondence is asserted.
