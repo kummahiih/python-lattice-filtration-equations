@@ -276,6 +276,9 @@ The Lean proofs also connect a computed rank-two lattice certificate to a
 contextually equivalent category expression with delta-boundary repair;
 see [certified transformation](doc/certified-transformation.md). They are
 mathematical models and do not certify the full Python implementation.
+[Guarded transformation calculus](lean/GuardedTransformation.lean) proves
+conditional equality, kernel coverage under explicit hypotheses and
+finite typed composition with pulled-back guards (CXXIX–CXXX).
 
 ## References
 

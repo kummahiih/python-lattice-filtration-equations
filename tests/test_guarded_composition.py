@@ -119,6 +119,39 @@ class GuardedCompositionTests(unittest.TestCase):
             compose_guarded(replace(c.steps[1], reference=((0, 0), (0, 0))))
         self.assertFalse(replace(c, reference=((0, 0), (0, 0))).verify())
 
+    def test_replay_rejects_nonexact_or_nonreplayable_reference(self):
+        c, j = worked_example()
+        for bad in (
+            tuple(tuple(float(x) for x in row) for row in c.reference),
+            tuple(tuple(bool(x) for x in row) for row in c.reference),
+            [list(row) for row in c.reference],
+            tuple(list(row) for row in c.reference),
+            iter(c.reference),
+        ):
+            forged = replace(c, reference=bad)
+            self.assertFalse(forged.verify())
+            self.assertFalse(forged.allows(j))
+            with self.assertRaises(ValueError):
+                forged.restricted_map(j)
+        local = c.steps[1]
+        for bad in ([list(row) for row in local.reference],
+                    tuple(list(row) for row in local.reference),
+                    iter(local.reference)):
+            forged = replace(local, reference=bad)
+            self.assertFalse(forged.verify())
+            self.assertFalse(forged.verify())
+            with self.assertRaises(ValueError):
+                forged.restricted_map(local.inclusion)
+            with self.assertRaises(ValueError):
+                compose_guarded(forged)
+        self.assertTrue(c.verify())
+        self.assertTrue(local.verify())
+        # Public factories accept and normalize ordinary exact matrix lists.
+        normalized = certify_ordered_kernel(
+            [list(row) for row in local.reference], local.replacement, local.later)
+        self.assertEqual(normalized, local)
+        self.assertTrue(normalized.verify())
+
     def test_symbolic_and_category_interfaces(self):
         c, j = worked_example()
         e = atom("E", c.replacement)

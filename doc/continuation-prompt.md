@@ -17,7 +17,8 @@ Earlier handoffs remain in Git history.
   routing results consolidated in the benchmark subpage, merged;
   [exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47642057821)
   passed Python 3.10, Python 3.12 and Lean.
-- Next research chapter: **CXXXVII (provisional)**. No implementation
+- Next research chapter: **CXXXVII (provisional)**, paused for the
+  user-approved Lean formalization phase below. No implementation
   of that chapter has been submitted at this checkpoint.
 
 At every continuation, inspect current main, open PRs and exact-head
@@ -74,7 +75,33 @@ A rational auxiliary factor witnessing R − E = HB is not automatically
 an integral LatticeMap. Coordinate transport must preserve all guards
 and actual typed source/target charts.
 
-## 4. Next deliverable — CXXXVII
+## 4. Active priority — Lean formalization before CXXXVII
+
+User-approved 2026-12-06. Keep the 136 research chapter count and
+pinned Lean 4.34.0 toolchain. Extend reusable mathematical models
+rather than mechanically adding one arithmetic lemma per chapter.
+The earlier Lean coverage reached LXXXII; subsequent Python chapters
+are not thereby Lean-verified. Maintain the [Lean scope ledger](../lean/README.md).
+At each step audit the matching Python implementation against the
+formal premises, and fix any discovered concrete bugs with regression
+tests. Never equate a mathematical model with verified Python execution.
+
+| Order | Formalization target | Scope |
+| --- | --- | --- |
+| 1 | CXXIX–CXXX | [GuardedTransformation.lean](../lean/GuardedTransformation.lean): kernel coverage premise, factor agreement, transported guards, finite typed chains and explicit restriction; submitted in this increment. |
+| 2 | CXXXI | Tensor and exterior transport: first formalize product and supplied multilinear-map congruence and all-later detector implication; do not claim compound-matrix functoriality unless proved. |
+| 3 | CXXXIII | Orthogonal components, triangular agreement for finite families, norm ledger under explicit metric premises. |
+| 4 | CXXXIV–CXXXV | Norm-volume and saturation inequalities with explicit assumptions, arithmetic restriction and index ledgers. |
+| 5 | CXXXVI | Consistent heuristic and settled-cut optimality for finite paths; distinguish abstract path theorem from Python queue and radical comparator. |
+| 6 | CXXXII, CXXIII–CXXVIII | Fixed-basis convex certificate and exact finite concentration/moment identities; real integration and probability need separate proofs. |
+
+Do not add Mathlib or upgrade the toolchain without a separate
+review. Record each theorem's exact assumptions and any unproved
+geometric bridge. Require lake build, no admitted theorems, full
+Python CI and source checks. Keep chapter numbering unchanged for
+formalization and bug-fix increments.
+
+### Deferred next research chapter — CXXXVII
 
 **Concentration-guided selection of certified canonical guards.**
 

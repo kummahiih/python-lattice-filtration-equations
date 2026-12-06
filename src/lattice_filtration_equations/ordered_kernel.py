@@ -61,6 +61,11 @@ class OrderedKernelCertificate:
             e, b, j = self.replacement, self.later, self.inclusion
             if b.source != e.source or j.target != e.source:
                 return False
+            # Directly constructed certificates must be immutable and
+            # replayable; factories normalize ordinary matrix inputs.
+            if (type(self.reference) is not tuple
+                    or any(type(row) is not tuple for row in self.reference)):
+                return False
             r = exact_matrix(self.reference, e.target.rank, e.source.rank)
             expected = canonical_stage_inclusion(e.source, self.stage_index,
                                                  j.source.name)

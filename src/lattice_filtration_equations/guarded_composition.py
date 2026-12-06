@@ -6,7 +6,7 @@ from sympy import Matrix
 
 from .ordered_kernel import OrderedKernelCertificate, worked_example as ordered_example
 from .symbolic_maps import atom, prove_equal
-from .transformations import Lattice, LatticeMap, identity_matrix, matmul
+from .transformations import Lattice, LatticeMap, exact_matrix, identity_matrix, matmul
 
 
 def _replacement(step):
@@ -54,7 +54,15 @@ class GuardedComposition:
 
     def verify(self):
         try:
-            return _compose(self.steps) == (self.reference, self.replacement,
+            if (not isinstance(self.replacement, LatticeMap)
+                    or type(self.reference) is not tuple
+                    or any(type(row) is not tuple for row in self.reference)):
+                return False
+            # Python numeric equality alone accepts floats and bools equal
+            # to Fractions. Validate the stored matrix before replay.
+            reference = exact_matrix(self.reference, self.replacement.target.rank,
+                                     self.replacement.source.rank)
+            return _compose(self.steps) == (reference, self.replacement,
                                             self.guards)
         except (ValueError, TypeError, AttributeError, IndexError,
                 ArithmeticError, NotImplementedError):
