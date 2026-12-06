@@ -19,8 +19,9 @@ boundary and radial concentration are not topological holes.
 
 ## Current checkpoint
 
-Main contains 122 chapters through CXXII (PR #183, both CI workflows
-passed). Relevant foundations:
+The chapter sequence now includes CXXIII, [fundamental-cell concentration](cell-concentration.md).
+Check the current main and exact-head CI before assigning the next chapter.
+Relevant foundations:
 
 - [Euclidean minima and closest points](euclidean-minima-certificates.md)
   and [successive-length bounds](successive-determinants-translation.md).
@@ -38,7 +39,7 @@ the preceding PR is merged.
 
 | Order | Proposed chapter | Lattice-specific deliverable |
 | --- | --- | --- |
-| 1 | CXXIII | Fundamental-cell concentration: exact central volume and boundary-layer fractions of orthogonal Voronoi cells |
+| 1 | CXXIII (implemented) | [Fundamental-cell concentration](cell-concentration.md): exact central volume and boundary-layer fractions of orthogonal Voronoi cells |
 | 2 | CXXIV | Nearest-lattice-point squared-distance moments and certified shell-probability bounds |
 | 3 | CXXV | Exact lattice vector shell counts using truncated generating-function convolution |
 | 4 | CXXVI | Orthogonal lattice packing and covering radii, with exact squared-radius certificates |
@@ -51,7 +52,7 @@ the preceding PR is merged.
 | 11 | Later | High-dimensional lattice covering efficiency |
 | 12 | Later | General lattice concentration inequalities, only with audited hypotheses |
 
-## Start with CXXIII
+## CXXIII foundation and next step CXXIV
 
 For an orthogonal lattice with positive diagonal Gram entries g_i,
 use its centered orthogonal fundamental cell, which is also its
@@ -60,12 +61,13 @@ on each side, with 0 through 1/2 allowed, the retained volume fraction
 is (1-2t)^n. The complementary boundary layer has fraction
 1-(1-2t)^n. For an absolute Euclidean inset h, the retained fraction
 is the product of max(0,1-2h/sqrt(g_i)) over the axes.
-Implement the common fractional inset first with exact fractions;
+The common fractional inset is implemented with exact fractions;
 only extend to absolute insets when the arithmetic representation
 and domain checks are explicit. Do not enumerate cube vertices or
 sample randomly to compute an exact fraction.
 
-For later chapters, the unit integer lattice has packing radius
+Next, derive and implement CXXIV distance moments and certified shell
+probability bounds for uniform cell volume. For later chapters, the unit integer lattice has packing radius
 1/2, squared covering radius n/4, mean squared quantization error
 n/12, variance of squared quantization error n/180 and normalized
 second moment 1/12. For a diagonal Gram, the distance moments are
