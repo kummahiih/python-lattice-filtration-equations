@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 from category_equations import from_operator
 from .transformations import Lattice
-from .euclidean_minima import distance_squared,_box,_points
+from .euclidean_minima import distance_squared,_box,_points,_integer_rows,_exact_values
 from .symbolic_shortest_vector import symbolic_shortest_vector
 from .lightweight_svp import lightweight_shortest_vector
 
@@ -40,8 +40,11 @@ class EnumerationResult:
 
     def verify(self,*,max_candidates=100_000):
         try:
-            return self==enumerate_shortest(self.lattice,pair_seed=self.pair_seed,
-                                            max_candidates=max_candidates)
+            return (_exact_values(self.vector,(int,)) and type(self.squared_length) in (int,F)
+                    and _integer_rows(self.box) and type(self.candidates) is int
+                    and type(self.norm_evaluations) is int
+                    and self==enumerate_shortest(self.lattice,pair_seed=self.pair_seed,
+                                                 max_candidates=max_candidates))
         except (ValueError,TypeError,ArithmeticError,AttributeError):
             return False
 
@@ -89,7 +92,9 @@ class GaussResult:
                 abs(a[0]*b[1]-a[1]*b[0])!=1):
                 return False
             A,B = _norm(self.lattice,a),_norm(self.lattice,b)
-            return self.squared_length==A and 0<A<=B and 2*abs(_inner(self.lattice,a,b))<=A
+            return (type(self.squared_length) in (int,F) and type(self.iterations) is int
+                    and self.iterations>0 and self.squared_length==A
+                    and 0<A<=B and 2*abs(_inner(self.lattice,a,b))<=A)
         except (ValueError,TypeError,ArithmeticError,AttributeError):
             return False
 
