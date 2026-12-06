@@ -17,7 +17,7 @@ theorem central_fraction_step (a b n : Nat) (h : a ≤ b) :
   rw [Nat.pow_succ a n, Nat.pow_succ b n]
   calc
     (a^n*a)*b^n = (a^n*b^n)*a := by
-      simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      simp only [Nat.mul_assoc, Nat.mul_comm]
     _ ≤ (a^n*b^n)*b := Nat.mul_le_mul (Nat.le_refl _) h
     _ = a^n*(b^n*b) := by simp only [Nat.mul_assoc]
 
@@ -88,8 +88,9 @@ theorem row_gap_formula (a : Int) (xs : List Int) :
       (1+axisCount xs)*(a*a) - 2*a*(b+weightSum xs) +
         (b*b+squareSum xs)
     rw [ih]
-    simp only [Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add,
-      Int.one_mul, Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+    simp only [Int.mul_sub, Int.add_mul, Int.mul_add,
+      Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+    simp only [Int.mul_one, ← Int.mul_assoc]
     omega
 
 def pairGap : List Int → Int
@@ -117,8 +118,9 @@ theorem pair_gap_identity (xs : List Int) :
       (a+weightSum xs)*(a+weightSum xs) =
       sumTerms (fun b => (a-b)*(a-b)) xs + pairGap xs
     rw [row_gap_formula, ← ih]
-    simp only [Int.add_mul, Int.mul_add, Int.one_mul,
+    simp only [Int.add_mul, Int.mul_add,
       Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+    simp only [Int.mul_one, ← Int.mul_assoc]
     omega
 
 /-- Cross-multiplied Cauchy–Schwarz upper bound for effective rank. -/
@@ -166,8 +168,11 @@ theorem stage_moment_ledgers (blocks : List (List Int)) :
 variance. No analytic moment calculation is asserted. -/
 theorem relative_variance_constants (s q : Int) :
     5*(144*q)*(s*s) = 4*(180*(s*s))*q := by
-  simp only [Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
-  omega
+  calc
+    5*(144*q)*(s*s) = (5*144)*(q*(s*s)) := by ac_rfl
+    _ = (4*180)*(q*(s*s)) := by
+      rw [show (5 : Int)*144 = 4*180 by decide]
+    _ = 4*(180*(s*s))*q := by ac_rfl
 
 /-- Finite weighted event bound, the arithmetic step of Chebyshev.
 Weights and squared deviations are supplied in cleared integer units. -/
