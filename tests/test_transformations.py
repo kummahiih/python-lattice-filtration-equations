@@ -1,9 +1,10 @@
 import unittest
+from dataclasses import replace
 from types import SimpleNamespace
 from fractions import Fraction as F
 from lattice_filtration_equations import context_equal,saturate
 from lattice_filtration_equations.transformations import (
-    Lattice,LatticeMap,Quotient,TransformationDiagram,identity_matrix,change_basis,
+    Lattice,LatticeMap,Quotient,PathIdentity,TransformationDiagram,identity_matrix,change_basis,
     prefix_inclusion,prefix_quotient,map_sum,adapted_quotient_example,
     metric_cancellation_example,noncommuting_example,
 )
@@ -128,6 +129,25 @@ class TransformationTests(unittest.TestCase):
                 self.assertEqual(r.cost,7)
                 self.assertTrue(r.verify())
                 self.assertTrue(e.diagram.verify_rewrite(e.expanded,r.expression))
+
+    def test_path_identity_replays_named_edges(self):
+        d,_,_=noncommuting_example()
+        p=d.prove_paths(("X","Y","Z"),("X","Z"))
+        self.assertFalse(p.verify(d))
+        self.assertFalse(replace(p,left_map=p.right_map).verify())
+        self.assertFalse(PathIdentity(("X","missing","Z"),("X","Z"),
+                                      p.right_map,p.right_map).verify())
+        valid=d.prove_paths(("X","Y","Z"),("X","Y","Z"))
+        self.assertTrue(valid.verify())
+        self.assertTrue(valid.verify(d))
+        self.assertFalse(replace(valid,left=("X","missing","Z")).verify())
+        self.assertFalse(replace(valid,left_edges=()).verify())
+        # A self-contained proof in another edge assignment is not a
+        # certificate for the original diagram.
+        other=TransformationDiagram((LatticeMap(d.nodes["X"],d.nodes["Z"],((6,),)),))
+        proof=other.prove_paths(("X","Z"),("X","Z"))
+        self.assertTrue(proof.verify(other))
+        self.assertFalse(proof.verify(d))
 
 
 if __name__=="__main__":
