@@ -1,6 +1,6 @@
 # Canonical filtrations and exact lattice maps
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII, CIX–CXIX, CXXI and CXXIX–CXXXIII.
+[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII, CIX–CXIX, CXXI and CXXIX–CXXXIV.
 
 1. [I — Canonical filtration and symbolic equations](../worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -37,3 +37,4 @@
 - [CXXXI — Guarded tensor and exterior transport](../guarded-transport.md): Exact transported restricted maps, compound metrics, dense-entry limits and all-later-component controls. Run `python -m lattice_filtration_equations.guarded_transport`.
 - [CXXXII — Weighted-flag-guided lattice transformations](../weight-guided-transformations.md): Signed tensor support, exact fixed-basis convex certificates, residual ranking and matched guarded search. Run `python -m lattice_filtration_equations.weight_guided_transformations`.
 - [CXXXIII — Orthogonal components and triangular transformation certificates](../orthogonal-components.md): Metric adjoints, exact norm scales, later-kernel agreement and restricted symbolic maps. Run `python -m lattice_filtration_equations.orthogonal_components`.
+- [CXXXIV — Quantitative slope admissibility](../slope-admissibility.md): Exact canonical polygon necessary conditions, saturation index, norm-volume certificates and component integration. Run `python -m lattice_filtration_equations.slope_admissibility`.

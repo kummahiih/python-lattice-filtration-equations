@@ -29,7 +29,8 @@ CXXIX, [ordered-kernel transformation certificates](ordered-kernel.md),
 CXXX, [compositional guarded transformations](guarded-composition.md),
 CXXXI, [guarded tensor and exterior transport](guarded-transport.md),
 CXXXII, [weighted-flag-guided transformations](weight-guided-transformations.md),
-and CXXXIII, [orthogonal component certificates](orthogonal-components.md).
+CXXXIII, [orthogonal component certificates](orthogonal-components.md),
+and CXXXIV, [quantitative slope admissibility](slope-admissibility.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -104,10 +105,10 @@ typed lattices and certified saturated flags.
 | 3 | CXXXI (implemented) | [Guarded tensor and exterior transport](guarded-transport.md); all later inner components and joint injectivity controls |
 | 4 | CXXXII (implemented) | [Weighted-flag-guided transformations](weight-guided-transformations.md); signed support, fixed-basis certificate and matched candidate search |
 | 5 | CXXXIII (implemented) | [Orthogonal component certificates](orthogonal-components.md); metric adjoints, triangular factors, ordered restrictions and exact norm scales |
-| 6 | CXXXIV | Quantitative maximal-slope or degree bounds as candidate admissibility criteria, only for source hypotheses that have been audited |
+| 6 | CXXXIV (implemented) | [Quantitative slope admissibility](slope-admissibility.md); exact canonical polygon, norm and saturation index ledger |
 | 7 | Later | Combine arithmetic compatibility kernels, canonical slope stages and concentration ledgers with certificate-preserving rewrites |
 
-### CXXIX–CXXXIII foundation and next deliverable CXXXIV
+### CXXIX–CXXXIV foundation and next deliverable
 
 CXXIX implements the ordered-kernel agreement idea from 20.5–20.6
 and 25.5 as a finite exact lattice specialization. It admits a
@@ -179,17 +180,24 @@ general rational rectangular factors are distinguished from the
 source's projected same-shape corrections. Only explicitly restricted
 integral maps enter the existing symbolic equality engine.
 
-Next implement CXXXIV: audit the exact maximal-slope and degree
-hypotheses of the pinned source (especially Section 25), and reuse
-existing maximal-slopes and determinant translations. Start with a
-finite exact bound from CXXXIII's norm scales and verified canonical
-slope certificates: compare squared determinants and rational powers
-rather than logarithm approximations. Include rank/injectivity,
-saturation and finite-index controls, and an example where a bound
-fails when a hypothesis is dropped. Use a bound as an admissibility
-filter only in its proved direction, compare against direct exact
-checks, and distinguish a classical norm-volume inequality from a
-new Weyl slope theorem.
+CXXXIV implements a rank-specific canonical polygon necessary
+condition from the classical norm-volume and saturation index
+inequalities, inspired by the degree step of Proposition 25.15.
+It compares rational powers, verifies integral injection and norm
+caps independently, and integrates CXXXIII ordered norm scales.
+The hexagonal example passes the filter without admitting a map;
+no full Weyl slope theorem or search speedup is claimed.
+
+Next research CXXXV (provisional): arithmetic compatibility and
+ordered-kernel guards together. Reuse arithmetic_filtration and
+denominator_clearing to distinguish congruence kernels (finite-index)
+from rational vanishing kernels (saturated). Check equality and
+integrality on their common certified sublattice, with explicit
+basis/index witnesses and coordinate transport. Use CXXXIV's
+norm-volume filter only for injective restricted maps; compare
+against direct exact checking and include wrong-index controls.
+Then investigate whether canonical slope stages and distance-moment
+ledgers can guide guard selection with matched search baselines.
 
 ### Research question and evidence
 

@@ -62,6 +62,7 @@ jobs:
       - run: python -m lattice_filtration_equations.guarded_transport
       - run: python -m lattice_filtration_equations.weight_guided_transformations
       - run: python -m lattice_filtration_equations.orthogonal_components
+      - run: python -m lattice_filtration_equations.slope_admissibility
       - run: python -m lattice_filtration_equations.symbolic_examples
       - run: python -m lattice_filtration_equations.parametric
       - run: python -m lattice_filtration_equations.equal_classification
