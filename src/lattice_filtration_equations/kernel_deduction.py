@@ -159,14 +159,14 @@ class KernelDiscovery:
                     or len({x.coefficients for x in self.candidates})!=len(self.candidates)
                     or not all(x in self.candidates for x in self.raw+self.sparse)
                     or not all(x.verify(self.basis,self.gram,self.regularizer)
-                               for x in self.candidates)):
+                               for x in self.raw+self.candidates+self.sparse)):
                 return False
             if (self.raw,self.candidates,self.examined,self.exhausted)!=_search(self.basis,self.regularizer,self.radius,self.max_combinations):
                 return False
             return (len(self.sparse)==d and
                     _rank(tuple(x.coefficients for x in self.sparse))==d
                     and self.sparse==_select(self.candidates,d))
-    
+
         except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
             return False
 
