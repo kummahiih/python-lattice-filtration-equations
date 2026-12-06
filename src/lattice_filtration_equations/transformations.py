@@ -200,10 +200,38 @@ class PathIdentity:
     right: tuple
     left_map: LatticeMap
     right_map: LatticeMap
+    left_edges: tuple = ()
+    right_edges: tuple = ()
 
-    def verify(self):
-        return (self.left[0]==self.right[0] and self.left[-1]==self.right[-1]
-                and self.left_map==self.right_map)
+    def verify(self, diagram=None):
+        """Replay the supplied edge witnesses, optionally against a fixed diagram.
+
+        A bare equality of composite matrices is not evidence that the
+        named paths have those composites.
+        """
+        try:
+            def replay(labels, edges, claimed):
+                if (type(labels) is not tuple or not labels
+                        or any(type(v) is not str or not v for v in labels)
+                        or type(edges) is not tuple or len(edges)!=len(labels)-1
+                        or type(claimed) is not LatticeMap
+                        or (claimed.source.name,claimed.target.name)!=(labels[0],labels[-1])):
+                    return False
+                value=LatticeMap.identity(claimed.source)
+                for a,b,m in zip(labels,labels[1:],edges):
+                    if (type(m) is not LatticeMap
+                            or (m.source.name,m.target.name)!=(a,b)):
+                        return False
+                    if diagram is not None and diagram.maps.get((a,b))!=m:
+                        return False
+                    value=value.then(m)
+                return (value==claimed and (diagram is None
+                        or diagram.path(*labels)==claimed))
+            return (replay(self.left,self.left_edges,self.left_map)
+                    and replay(self.right,self.right_edges,self.right_map)
+                    and self.left_map==self.right_map)
+        except (ValueError,TypeError,AttributeError,IndexError,KeyError,ArithmeticError):
+            return False
 
 
 class TransformationDiagram:
@@ -249,7 +277,9 @@ class TransformationDiagram:
 
     def prove_paths(self,left,right):
         left,right=tuple(left),tuple(right)
-        return PathIdentity(left,right,self.path(*left),self.path(*right))
+        return PathIdentity(left,right,self.path(*left),self.path(*right),
+                            tuple(self.maps[a,b] for a,b in zip(left,left[1:])),
+                            tuple(self.maps[a,b] for a,b in zip(right,right[1:])))
 
     def check_commutes(self,term):
         """All parallel directed paths in a finite DAG have equal matrices.
@@ -317,7 +347,8 @@ class AdaptedQuotientExample:
         g=b.target.gram
         a,p=self.ambient_lift,self.ambient_projector
         return (b.is_isometric_isomorphism and q.verify()
-                and self.identity.verify()
+                and self.identity.verify(self.diagram)
+                and self.direct==b.inverse().then(q.map)
                 and self.diagram.verify_rewrite(self.expanded,self.compact)
                 and matmul(self.direct.matrix,a)==identity_matrix(q.map.target.rank)
                 and matmul(a,self.direct.matrix)==p
