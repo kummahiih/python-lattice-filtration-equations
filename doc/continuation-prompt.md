@@ -92,8 +92,9 @@ tests. Never equate a mathematical model with verified Python execution.
 | 2 | CXXXI | [GuardedTransport.lean](../lean/GuardedTransport.lean): product, generator and finite-combination congruence, supplied lift law, signed area and all-later finite-family criterion; implemented in PR #206, verify merge and CI before relying on it. |
 | 3 | CXXXIII | [OrthogonalComponents.lean](../lean/OrthogonalComponents.lean): normalized component sections, projector identities, ordered triangular correction cancellation and scaled energy ledger under explicit metric premises; implemented in PR #207, verify merge and CI before relying on it. |
 | 4 | CXXXIV–CXXXV | [ArithmeticGuards.lean](../lean/ArithmeticGuards.lean): finite product bounds, cleared polygon rejection, pulled-back compatibility, quotient representative injection and index ledgers; implemented in PR #208, verify merge and CI before relying on it. |
-| 5 | CVIII, CXXXVI | [CertifiedShortestPath.lean](../lean/CertifiedShortestPath.lean): finite walks, abstract ordered additive costs, consistency, settled-cut optimality, unreachable closure and integer component ledger; implemented in this increment, subject to CI. |
-| 6 | CXXXII, CXXIII–CXXVIII | Fixed-basis convex certificate and exact finite concentration/moment identities; real integration and probability need separate proofs. |
+| 5 | CVIII, CXXXVI | [CertifiedShortestPath.lean](../lean/CertifiedShortestPath.lean): finite walks, abstract ordered additive costs, consistency, settled-cut optimality, unreachable closure and integer component ledger; implemented in PR #209, verify merge and CI before relying on it. |
+| 6 | LXXV, CXXXII | [WeightedFlagCertificate.lean](../lean/WeightedFlagCertificate.lean): finite dot-product calculus, positive-denominator supporting inequality and coordinate uniqueness; implemented in this increment, subject to CI. |
+| 7 | CXXIII–CXXVIII | Exact finite concentration/moment identities, positive weight effective-rank bounds and stage sums; real integration and probability need separate proofs. |
 
 Do not add Mathlib or upgrade the toolchain without a separate
 review. Record each theorem's exact assumptions and any unproved

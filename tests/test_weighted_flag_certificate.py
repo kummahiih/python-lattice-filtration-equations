@@ -23,3 +23,15 @@ class WeightCertificateTests(unittest.TestCase):
         self.assertEqual(sorted(left), sorted(right))
         self.assertEqual(common_basis_pairing(left, right), 4)
         self.assertEqual(common_basis_pairing(left, left), 5)
+
+    def test_reject_inexact_inputs_to_low_level_api(self):
+        for bad in (True, 1.0, "1"):
+            with self.assertRaises(ValueError):
+                convex_support_certificate(((1, 0), (0, 1)), (bad, 0))
+            with self.assertRaises(ValueError):
+                convex_support_certificate(((bad, 0),), (1,))
+            with self.assertRaises(ValueError):
+                common_basis_pairing((bad,), (1,))
+            with self.assertRaises(ValueError):
+                tends_to_zero(((1,),), (bad,))
+        self.assertEqual(common_basis_pairing((Q(1, 2),), (2,)), 1)

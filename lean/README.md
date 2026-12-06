@@ -508,3 +508,24 @@ radical inequalities separately; no correspondence theorem or
 A* execution proof is asserted. The paired Python audit rejects
 mutable witness records and invalid comparison budgets even on
 edgeless graphs.
+
+## LXXV and CXXXII: fixed-basis convex least-norm certificates
+
+[WeightedFlagCertificate.lean](WeightedFlagCertificate.lean) gives a
+finite coordinate dot product, distributivity over sums and integer
+scalar multiplication, weighted support combinations, and the
+supporting-hyperplane inequality with an explicit positive convex
+denominator. Actual coordinate membership of an arbitrary competitor
+implies its norm dominates the candidate norm plus the squared
+displacement. Nonnegative coordinate squares imply uniqueness on
+the enumerated axes in the equality case. The candidate must itself
+belong to the convex hull to conclude minimization. A zero-score
+counterexample keeps the guard obligation separate.
+
+The integer model permits a common rational clearing, whose
+representation bridge is external. It does not construct an optimal
+candidate or its membership witness, prove global optimality over
+bases, tensor representation theory, real convex geometry, or
+Python execution. The paired Python audit checks exact inputs to
+the lower-level convex and common-basis APIs and immutable exact
+stored guide/search data and nested ordered-kernel certificates.

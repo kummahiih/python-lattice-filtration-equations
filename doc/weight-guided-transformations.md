@@ -128,8 +128,17 @@ invalid typed inputs and tampered reports. The finite API
 accepts at most 256 terms, degree at most 16 and at most
 128 supplied candidates. These are fixture-size limits,
 not bit-complexity bounds. A full priority review, global
-optimal flag search and new Lean proof are not part of this
+optimal flag search and full representation theory are outside this
 increment. No dependencies are changed.
+
+The [Lean fixed-basis model](../lean/WeightedFlagCertificate.lean)
+proves dot-product distributivity, the weighted supporting inequality
+from actual coordinate convex membership with a positive integer
+common denominator, squared-displacement lower bounds and equality
+case uniqueness on the enumerated axes. The candidate's own hull
+membership and rational clearing are separate obligations; global
+basis optimization and Python execution are not formalized. Python
+replay requires exact immutable guide and search witnesses.
 
 Run:
 

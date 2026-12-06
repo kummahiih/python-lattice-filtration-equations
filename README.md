@@ -291,6 +291,9 @@ cleared norm-volume filter and compatibility restriction implications
 [Certified shortest paths](lean/CertifiedShortestPath.lean) formalizes
 finite-walk optimality from heuristic and settled-cut premises, not the
 Python queue or radical comparator (CVIII, CXXXVI).
+[Weighted flag certificates](lean/WeightedFlagCertificate.lean) prove
+finite fixed-basis supporting inequalities and coordinate uniqueness
+in an integer-cleared model (LXXV, CXXXII).
 
 ## References
 
