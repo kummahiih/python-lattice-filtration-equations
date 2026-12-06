@@ -13,7 +13,7 @@ from .euclidean_minima import distance_squared
 from .filtration_concentration import orthogonal_filtration_moments
 from .orthogonal_components import Component, certify_components
 from .symbolic_shortest_path import (
-    SymbolicPathGraph, compare_lengths, length_expression,
+    SymbolicPathGraph, compare_lengths, length_expression, _valid_witness_records,
 )
 from .transformations import Lattice, LatticeMap
 
@@ -83,7 +83,11 @@ class GoalCertificate:
     def verify(self, *, max_bits=256):
         """Check feasible witnesses, heuristic consistency and the settled cut."""
         try:
-            if type(self.graph) is not SymbolicPathGraph:
+            if (type(self.graph) is not SymbolicPathGraph
+                    or type(self.start) is not str or type(self.goal) is not str
+                    or type(self.method) is not str
+                    or type(max_bits) is not int or not 1 <= max_bits <= 1024
+                    or not _valid_witness_records(self.settled)):
                 return False
             points = dict(self.graph.points)
             if self.start not in points or self.goal not in points:

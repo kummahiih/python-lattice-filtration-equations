@@ -288,6 +288,9 @@ energy-ledger implications (CXXXIII), under supplied metric identities.
 [Arithmetic and slope ledgers](lean/ArithmeticGuards.lean) give the
 cleared norm-volume filter and compatibility restriction implications
 (CXXXIV–CXXXV), with explicit geometric and quotient premises.
+[Certified shortest paths](lean/CertifiedShortestPath.lean) formalizes
+finite-walk optimality from heuristic and settled-cut premises, not the
+Python queue or radical comparator (CVIII, CXXXVI).
 
 ## References
 

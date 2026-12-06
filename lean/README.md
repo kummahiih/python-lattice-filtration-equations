@@ -486,3 +486,25 @@ injection-volume witnesses and replays nested arithmetic stage
 conditions, product-formula ledgers and local corrections. The
 local correction verifier rejects nonexact or mutable stored
 matrix witnesses; its public factory still normalizes valid inputs.
+
+## CVIII and CXXXVI: certified shortest paths
+
+[CertifiedShortestPath.lean](CertifiedShortestPath.lean) proves
+heuristic consistency telescopes along arbitrary finite directed
+walks with supplied ordered additive cost laws. Its settled-cut
+theorem splits at each next vertex and uses the suffix bound on
+an exit. A feasible goal witness then attains a lower bound for
+every walk, including cyclic competitors. Forward closure proves
+unreachability. These theorems do not depend on search or queue
+order. A concrete integer cost instance and finite integer component
+triangle ledger illustrate the heuristic implication.
+
+The real Euclidean component triangle inequalities, canonical
+stage decomposition, single-component edge length identity and
+exact radical-sum order/comparator remain external. In particular
+the integer example is not a common scaling of irrational lengths.
+The Python certificates check the actual graph edges and exact
+radical inequalities separately; no correspondence theorem or
+A* execution proof is asserted. The paired Python audit rejects
+mutable witness records and invalid comparison budgets even on
+edgeless graphs.

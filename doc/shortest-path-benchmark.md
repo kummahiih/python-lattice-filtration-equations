@@ -11,7 +11,7 @@ section for the original LaTeX on GitHub in a web browser.
 All methods minimize the sum of actual Euclidean lengths of supplied
 directed edges. They do not minimize hop count, sum of squared lengths,
 or the shortest nonzero lattice vector. The original CVIII full-source
-Dijkstra implementation remains unchanged and is an independent control
+Dijkstra search algorithm is an independent control
 in the tests. The new goal-directed Dijkstra and both A* methods use
 the same exact scan queue, edge relaxations, radical comparator,
 goal stopping rule and certificate format. Ties in priority favor
@@ -97,4 +97,12 @@ The [complete work-count table](benchmarks.md#independently-reproduced-work-coun
 is now on the benchmark subpage. This heading remains for historical
 links.
 
-The mathematical certificate and its scope above are unchanged.
+The [Lean path certificate model](../lean/CertifiedShortestPath.lean)
+proves consistency telescopes and the settled cut yields optimality
+for arbitrary finite walks over supplied ordered additive cost laws.
+A feasible goal witness attains the lower bound; forward closure proves
+unreachability. The separate integer component ledger assumes its
+triangle bounds and edge cost identity. The real metric, actual radical
+comparator, canonical solver and Python queue are not formalized.
+The Python verifier also requires immutable witness records and a valid
+comparison budget.

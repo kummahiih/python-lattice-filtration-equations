@@ -64,6 +64,20 @@ class RoutingBenchmarkTests(unittest.TestCase):
             self.assertTrue(same.verify())
             self.assertEqual(same.path, ("s",))
 
+    def test_immutable_goal_witnesses_and_precision(self):
+        g = SymbolicPathGraph(Lattice("line", ((1,),)),
+                              (("s", (0,)), ("t", (1,))), ())
+        for method in METHODS:
+            c = route(g, "s", "t", method).certificate
+            self.assertTrue(c.verify())
+            for bits in (True, 0, 1025, 1.0):
+                self.assertFalse(c.verify(max_bits=bits))
+            for bad in (list(c.settled), tuple(list(r) for r in c.settled),
+                        dict(c.settled), iter(c.settled)):
+                forged = replace(c, settled=bad)
+                self.assertFalse(forged.verify())
+                self.assertFalse(forged.verify())
+
     def test_reject_incomplete_cut_and_suboptimal_witness(self):
         g = SymbolicPathGraph(Lattice("L", ((1, 0), (0, 4))),
                               (("s", (0, 0)), ("a", (0, 1)), ("t", (2, 0))),
