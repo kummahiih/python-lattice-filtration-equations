@@ -73,6 +73,29 @@ the benchmark and tests require its independent verification.
 | irrational | 5 by 5 grid | (2, 3) | Radical comparisons |
 | tied-slopes | 5 by 5 grid | (1, 1) | One-stage control |
 
+### Independently reproduced work counts
+
+An independent exact-arithmetic control uses integer squarefree radical
+normalization and integer dyadic intervals, separate from the repository's
+rational square-class comparator. It reproduces the same scan queue,
+tie rule, and permitted grid edges, and checks all consistency and
+settled-cut inequalities. The expected deterministic counts are:
+
+| Case | Exact optimum | Settled Dijkstra / Euclidean / stages | Comparisons Dijkstra / Euclidean / stages |
+| --- | --- | --- | --- |
+| rectangle | 19 | 74 / 47 / 15 | 760 / 491 / 194 |
+| wall | 27 | 52 / 43 / 37 | 215 / 165 / 336 |
+| three-dimensional | 24 | 125 / 114 / 13 | 2883 / 2756 / 246 |
+| irrational | $4\sqrt{2}+3\sqrt{3}$ | 23 / 14 / 8 | 80 / 77 / 50 |
+| tied-slopes | 7 | 24 / 14 / 14 | 119 / 78 / 78 |
+
+These are independently calculated expected work counts, not a local
+execution of the installed repository; the unit tests replay them against
+the repository implementation. The wall is an important counterexample:
+the stronger heuristic settles fewer vertices but performs more
+comparisons with this scan queue. The tied case gives identical work
+counts for the two A* methods. No wall-clock improvement is inferred.
+
 The grid edges are explicitly supplied in both directions. The original
 CVIII API can also freeze edges from a category-equation term. Unit
 tests compare every fixture to the original full-source certificate,

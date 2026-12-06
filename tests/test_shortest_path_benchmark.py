@@ -12,11 +12,20 @@ from lattice_filtration_equations.transformations import Lattice
 
 class RoutingBenchmarkTests(unittest.TestCase):
     def test_matched_cases_and_original_full_source_oracle(self):
+        expected = {
+            "rectangle": ((74, 760, 263), (47, 491, 170), (15, 194, 49)),
+            "wall": ((52, 215, 168), (43, 165, 138), (37, 336, 120)),
+            "three-dimensional": ((125, 2883, 597), (114, 2756, 556), (13, 246, 45)),
+            "irrational": ((23, 80, 72), (14, 77, 45), (8, 50, 23)),
+            "tied-slopes": ((24, 119, 75), (14, 78, 45), (14, 78, 45)),
+        }
         for name, graph, start, goal, methods in benchmark_cases():
             with self.subTest(case=name):
                 original = shortest_path(graph, start, goal)
                 self.assertTrue(original.verify())
                 runs = [route(graph, start, goal, m) for m in methods]
+                self.assertEqual(tuple((r.expanded, r.comparisons, r.relaxations)
+                                       for r in runs), expected[name])
                 for run in runs:
                     self.assertTrue(run.certificate.verify())
                     self.assertEqual(compare_lengths(run.certificate.squared_edges,

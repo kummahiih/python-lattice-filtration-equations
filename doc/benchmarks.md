@@ -13,6 +13,15 @@ are not substitutes for total cost.
 | [CVI shortest-vector comparison](svp-benchmark.md) | Minimum squared length of a nonzero lattice vector | Unit/pair-seeded enumeration, Gauss, symbolic and lightweight certificates |
 | [CVII lightweight SVP extension](lightweight-svp.md) | First-minimum bound and certificate | Direct length bound, signed proposals and exact baselines |
 
+## Routing work-count preview
+
+The independent exact control gives settled counts 74 / 47 / 15
+for the rectangular grid and 125 / 114 / 13 for the three-dimensional
+grid (Dijkstra / Euclidean A* / canonical-stage A*). The obstructed
+wall example has fewer settled vertices but more comparisons with the
+stage heuristic. See the [complete work-count table](shortest-path-benchmark.md#independently-reproduced-work-counts)
+for all five cases, exact costs, counterexamples and verification scope.
+
 ## Run the matched comparisons
 
 ```bash
