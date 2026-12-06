@@ -1,5 +1,107 @@
 # Research continuation prompt
 
-Cleared on 2026-12-06. No active continuation task.
+Updated 2026-12-06. This is the active research plan, not a proof record.
+Check main and open PRs before assigning chapter numbers. Historical
+checkpoints remain in Git history.
 
-For current context, see [application examples](../README.md#library-application-examples), [research neighbors](../neighbors.md), and [repository instructions](../AGENTS.md). Historical prompts remain in Git history.
+## Scope
+
+This is a lattice library, not a general geometry library.
+Use high-dimensional geometry only to define, calculate, explain or
+certify lattice properties. Start from the existing typed lattice and
+Gram-matrix APIs. Do not introduce standalone solid modeling, arbitrary
+convex-body operations or general-purpose visualization frameworks.
+
+Distinguish continuous volume in a lattice cell, discrete lattice point
+counts, weighted Gaussian mass, finite-index arithmetic compatibility
+and canonical slope filtrations. A high-dimensional cube remains convex;
+boundary and radial concentration are not topological holes.
+
+## Current checkpoint
+
+Main contains 122 chapters through CXXII (PR #183, both CI workflows
+passed). Relevant foundations:
+
+- [Euclidean minima and closest points](euclidean-minima-certificates.md)
+  and [successive-length bounds](successive-determinants-translation.md).
+- [Canonical filtrations](worked-lattice-examples.md),
+  [geometric terms](geometric-terms.md) and
+  [Gaussian estimates](examples/gaussian-estimates.md).
+- [Arithmetic compatibility filtrations](arithmetic-filtration.md)
+  and [quasicrystal parent filtrations](quasicrystal-arithmetic.md).
+
+## Active plan — easiest first
+
+One scoped chapter per PR. Start with orthogonal lattices and exact
+rational Gram matrices. Keep chapter numbering provisional until
+the preceding PR is merged.
+
+| Order | Proposed chapter | Lattice-specific deliverable |
+| --- | --- | --- |
+| 1 | CXXIII | Fundamental-cell concentration: exact central volume and boundary-layer fractions of orthogonal Voronoi cells |
+| 2 | CXXIV | Nearest-lattice-point squared-distance moments and certified shell-probability bounds |
+| 3 | CXXV | Exact lattice vector shell counts using truncated generating-function convolution |
+| 4 | CXXVI | Orthogonal lattice packing and covering radii, with exact squared-radius certificates |
+| 5 | CXXVII | Lattice quantization error and normalized second moments; uniform rescaling controls |
+| 6 | CXXVIII | Decompose orthogonal-cell distance moments by canonical slope stages; compare anisotropy and concentration |
+| 7 | Later | Discrete Gaussian concentration, reusing existing certified Gaussian sums |
+| 8 | Later | Concentration under arithmetic compatibility constraints |
+| 9 | Later | Concentration in projected lattice acceptance windows |
+| 10 | Later | Nonorthogonal Voronoi cells and certified quantization |
+| 11 | Later | High-dimensional lattice covering efficiency |
+| 12 | Later | General lattice concentration inequalities, only with audited hypotheses |
+
+## Start with CXXIII
+
+For an orthogonal lattice with positive diagonal Gram entries g_i,
+use its centered orthogonal fundamental cell, which is also its
+Voronoi cell up to null boundaries. For a common fractional inset t
+on each side, with 0 through 1/2 allowed, the retained volume fraction
+is (1-2t)^n. The complementary boundary layer has fraction
+1-(1-2t)^n. For an absolute Euclidean inset h, the retained fraction
+is the product of max(0,1-2h/sqrt(g_i)) over the axes.
+Implement the common fractional inset first with exact fractions;
+only extend to absolute insets when the arithmetic representation
+and domain checks are explicit. Do not enumerate cube vertices or
+sample randomly to compute an exact fraction.
+
+For later chapters, the unit integer lattice has packing radius
+1/2, squared covering radius n/4, mean squared quantization error
+n/12, variance of squared quantization error n/180 and normalized
+second moment 1/12. For a diagonal Gram, the distance moments are
+sum(g_i)/12 and sum(g_i^2)/180. Derive and test these results rather
+than treating them as implemented. Any probability bounds must state
+the distribution and event precisely.
+
+## Reading priorities
+
+Use the [research neighbors](../neighbors.md) and audit the relevant
+source before claiming a theorem has been reproduced. For the new
+direction, start with these candidate references:
+
+- Keith Ball, [An Elementary Introduction to Modern Convex Geometry](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ball/ball.pdf):
+  elementary volume and concentration background, only as needed for lattice cells.
+- Zhigljavsky and Noonan, [Covering of High-Dimensional Cubes and Quantization](https://arxiv.org/abs/2002.06118):
+  distinguish cube covering and quantization from lattice-specific results.
+- Conway and Sloane, [Voronoi Regions of Lattices, Second Moments of Polytopes, and Quantization](https://doi.org/10.1109/TIT.1982.1056483):
+  lattice Voronoi cells and normalized second moments.
+
+These are reading leads, not proof audits. Verify bibliographic details
+and exact hypotheses before translation.
+
+## Acceptance and deferred work
+
+Follow [AGENTS.md](../AGENTS.md): independent exact controls, negative
+and degenerate cases, executable documentation, runnable examples,
+Markdown math checks and full CI. Illustrations must be generated from
+the implemented lattice API, not substituted for mathematical evidence.
+Preserve existing dependency and Lean scope. Merge only green exact-head PRs.
+
+Keep the [four-paper salvage plan](four-paper-geometry-salvage-2026-12-05.md)
+and [GRH salvage plan](grh-geometry-salvage-2026-12-06.md) as separate
+research records. Arithmetic-preserving rewrites and auxiliary-vector
+height bounds are deferred, not discarded. No general geometry engine,
+general higher-rank canonical solver or RH/GRH proof is an active target.
+
+[Application examples](../README.md#library-application-examples) ·
+[Research neighbors](../neighbors.md) · [Lean scope](../lean/README.md)
