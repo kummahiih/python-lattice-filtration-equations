@@ -279,6 +279,9 @@ mathematical models and do not certify the full Python implementation.
 [Guarded transformation calculus](lean/GuardedTransformation.lean) proves
 conditional equality, kernel coverage under explicit hypotheses and
 finite typed composition with pulled-back guards (CXXIX–CXXX).
+[Guarded transport](lean/GuardedTransport.lean) covers generator and
+finite-combination congruence and the all-later kernel criterion (CXXXI),
+with matrix functoriality kept as an explicit premise.
 
 ## References
 

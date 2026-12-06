@@ -76,6 +76,29 @@ class GuardedTransportTests(unittest.TestCase):
         self.assertFalse(replace(t, reference=t.replacement.matrix).verify())
         self.assertFalse(replace(e, max_entries=1).verify())
 
+    def test_transport_reference_is_exact_and_replayable(self):
+        for certificate in worked_example():
+            self.assertTrue(certificate.verify())
+            for bad in (
+                tuple(tuple(float(x) for x in row) for row in certificate.reference),
+                tuple(tuple(bool(x) for x in row) for row in certificate.reference),
+                [list(row) for row in certificate.reference],
+                tuple(list(row) for row in certificate.reference),
+                iter(certificate.reference),
+            ):
+                forged = replace(certificate, reference=bad)
+                self.assertFalse(forged.verify())
+                self.assertFalse(forged.verify())
+                with self.assertRaises(ValueError):
+                    forged.restricted_expressions()
+            self.assertFalse(replace(
+                certificate, composition=certificate.composition.steps[0]).verify())
+
+    def test_empty_outer_matrices_rejected(self):
+        for outer in (((),), (((),),)):
+            with self.assertRaises(ValueError):
+                later_pair_rows(outer, ((((1,),),),), (0, 0))
+
     def test_lexicographic_all_later_components(self):
         outer = (((1, 0, 0, 0), (0, 1, 0, 0)),
                  ((0, 0, 1, 0), (0, 0, 0, 1)))

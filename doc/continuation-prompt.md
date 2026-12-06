@@ -88,8 +88,8 @@ tests. Never equate a mathematical model with verified Python execution.
 
 | Order | Formalization target | Scope |
 | --- | --- | --- |
-| 1 | CXXIX–CXXX | [GuardedTransformation.lean](../lean/GuardedTransformation.lean): kernel coverage premise, factor agreement, transported guards, finite typed chains and explicit restriction; submitted in this increment. |
-| 2 | CXXXI | Tensor and exterior transport: first formalize product and supplied multilinear-map congruence and all-later detector implication; do not claim compound-matrix functoriality unless proved. |
+| 1 | CXXIX–CXXX | [GuardedTransformation.lean](../lean/GuardedTransformation.lean): kernel coverage premise, factor agreement, transported guards, finite typed chains and explicit restriction; implemented in PR #205. |
+| 2 | CXXXI | [GuardedTransport.lean](../lean/GuardedTransport.lean): product, generator and finite-combination congruence, supplied lift law, signed area and all-later finite-family criterion; implemented in this increment, subject to CI. |
 | 3 | CXXXIII | Orthogonal components, triangular agreement for finite families, norm ledger under explicit metric premises. |
 | 4 | CXXXIV–CXXXV | Norm-volume and saturation inequalities with explicit assumptions, arithmetic restriction and index ledgers. |
 | 5 | CXXXVI | Consistent heuristic and settled-cut optimality for finite paths; distinguish abstract path theorem from Python queue and radical comparator. |

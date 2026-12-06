@@ -131,9 +131,16 @@ transport functions limit dense metric and map entries
 matrix sizes, not arithmetic bit complexity or runtime.
 The separate supplied-matrix later-pair control is for small
 fixtures. No general Weyl decomposition, performance advantage,
-new dependency, additional Lean proof, or theorem priority
-is claimed. A full upstream proof build and novelty audit
+new dependency or theorem priority is claimed. A full upstream proof build and novelty audit
 remain outstanding.
+
+The [CXXXI Lean model](../lean/GuardedTransport.lean) proves restricted
+product and generator agreement, finite linear-combination congruence,
+tuple and signed-area congruence, and the lexicographic all-later kernel
+criterion under joint zero detection and zero preservation. Actual
+Kronecker mixed-product and compound matrix identities are supplied
+premises of the abstract lift law, not proved by this Lean module.
+The Python verification tests check the separate exact matrix implementation.
 
 Run:
 
