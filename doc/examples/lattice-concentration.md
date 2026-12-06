@@ -1,6 +1,6 @@
 # High-dimensional lattice cells and concentration
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVII.
+[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVIII.
 
 123. [CXXIII — Fundamental-cell concentration in orthogonal lattices](../cell-concentration.md): Exact fractional central and boundary-layer volumes of orthogonal Voronoi cells, dimension dependence, and independent volume and inclusion–exclusion controls.
      Run `python -m lattice_filtration_equations.cell_concentration`.
@@ -16,5 +16,8 @@
 
 127. [CXXVII — Quantization error and normalized second moments](../quantization.md): Exact rational-root normalized moments, physical cell integration, orthogonal anisotropy and uniform rescaling.
      Run `python -m lattice_filtration_equations.quantization`.
+
+128. [CXXVIII — Distance concentration along canonical slope stages](../filtration-concentration.md): Exact canonical quotient moment shares, effective concentration rank and independent polygon and integration controls.
+     Run `python -m lattice_filtration_equations.filtration_concentration`.
 
 See the [active research plan](../continuation-prompt.md) for subsequent distance, shell, covering and quantization chapters.

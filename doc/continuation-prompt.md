@@ -23,7 +23,8 @@ The chapter sequence now includes CXXIII, [fundamental-cell concentration](cell-
 CXXIV, [squared-distance moments and shell bounds](distance-moments.md),
 CXXV, [exact discrete lattice shell counts](shell-counts.md),
 CXXVI, [packing and covering radii](packing-covering.md),
-and CXXVII, [quantization and normalized second moments](quantization.md).
+CXXVII, [quantization and normalized second moments](quantization.md),
+and CXXVIII, [canonical slope-stage concentration](filtration-concentration.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -48,7 +49,7 @@ the preceding PR is merged.
 | 3 | CXXV (implemented) | [Exact lattice vector shell counts](shell-counts.md) using truncated generating-function convolution |
 | 4 | CXXVI (implemented) | [Orthogonal lattice packing and covering radii](packing-covering.md), with exact squared-radius certificates |
 | 5 | CXXVII (implemented) | [Lattice quantization error and normalized second moments](quantization.md); uniform rescaling controls |
-| 6 | CXXVIII | Decompose orthogonal-cell distance moments by canonical slope stages; compare anisotropy and concentration |
+| 6 | CXXVIII (implemented) | [Canonical slope-stage concentration](filtration-concentration.md); exact moment shares and effective rank |
 | 7 | Later | Discrete Gaussian concentration, reusing existing certified Gaussian sums |
 | 8 | Later | Concentration under arithmetic compatibility constraints |
 | 9 | Later | Concentration in projected lattice acceptance windows |
@@ -56,7 +57,7 @@ the preceding PR is merged.
 | 11 | Later | High-dimensional lattice covering efficiency |
 | 12 | Later | General lattice concentration inequalities, only with audited hypotheses |
 
-## CXXIII–CXXVII foundations and next step CXXVIII
+## CXXIII–CXXVIII foundations and next step
 
 For an orthogonal lattice with positive diagonal Gram entries g_i,
 use its centered orthogonal fundamental cell, which is also its
@@ -94,12 +95,19 @@ using exact positive rational roots, independent integration and
 rescaling controls. The cubic lattice minimizes the normalized
 moment within the orthogonal class, not among arbitrary lattices.
 
-Next implement CXXVIII: decompose the exact orthogonal distance
-moments by canonical slope stages, preserving the original basis
-labels and grouping ties. Check the stage ranks, mean and variance
-sums against CXXIV and exact canonical filtration controls. Compare
-anisotropic and isotropic examples; use rational comparisons and
-do not generalize orthogonal independence to oblique filtrations.
+CXXVIII decomposes orthogonal distance moments along the existing
+rational canonical filtration, retaining original coordinate labels,
+tied stages and exact shares. Its effective concentration rank is
+(sum(g_i))^2/sum(g_i^2). Independence is restricted to orthogonal
+blocks.
+
+Next research discrete Gaussian concentration (order 7): inspect
+existing certified rank-one Gaussian intervals and CXXV finite shell
+counts. Start with centered orthogonal lattices and rational weights
+on a cleared integer squared-norm grid; certify omitted mass before
+bounding a normalized tail probability. Check against independent
+small-rank controls. Do not equate discrete Gaussian probabilities
+with the uniform-cell moments.
 
 ## Reading priorities
 
