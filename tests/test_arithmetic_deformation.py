@@ -93,6 +93,17 @@ class ArithmeticDeformationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 arithmetic_deformation(m, schedule)
 
+    def test_replay_checks_nested_local_witnesses(self):
+        c=arithmetic_deformation(self.model,((2,("I","X")),))
+        self.assertTrue(c.verify())
+        m,row=c.conditions[0]
+        self.assertFalse(replace(c,conditions=((float(m),row),)).verify())
+        p,checked=c.witnesses[0]
+        name,w=checked[0]
+        forged=replace(w,loss=float(w.loss))
+        self.assertFalse(forged.verify())
+        self.assertFalse(replace(c,witnesses=((p,((name,forged),*checked[1:])),)).verify())
+
 
 if __name__ == "__main__":
     unittest.main()

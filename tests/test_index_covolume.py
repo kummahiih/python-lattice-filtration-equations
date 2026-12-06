@@ -87,6 +87,18 @@ class IndexCovolumeTests(unittest.TestCase):
         self.assertEqual((w.index_factor, w.volume_factor, w.product), (1, 1, 36))
         self.assertTrue(w.verify())
 
+    def test_exact_budget_replay(self):
+        w=finite_index_covolume(self.model,self.y,((2,("I",),"I",self.u),))
+        self.assertTrue(w.verify())
+        self.assertFalse(replace(w,index_factor=float(w.index_factor)).verify())
+        self.assertFalse(replace(w,volume_factor=True).verify())
+        self.assertFalse(replace(w,family=((0.5,0),(0,1))).verify())
+        b=w.budgets[0]
+        for bad in (replace(b,loss=float(b.loss)),replace(b,ratio=float(b.ratio)),
+                    replace(b,volume_exponent=False),
+                    replace(b,corrected_gram_det=float(b.corrected_gram_det))):
+            self.assertFalse(replace(w,budgets=(bad,)).verify())
+
 
 if __name__ == "__main__":
     unittest.main()

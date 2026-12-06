@@ -1,17 +1,18 @@
 """CXXI: ordered full-rank compatibility chains of finite rational twists."""
 from dataclasses import dataclass
+from fractions import Fraction
 from math import prod
 
 from .advanced_examples import matmul
-from .arithmetic_deformation import arithmetic_deformation, shear_example
+from .arithmetic_deformation import ArithmeticDeformation, arithmetic_deformation, shear_example
 from .arithmetic_rotation import arithmetic_rotation
 from .degree_laws import index_identity
 from .dual_examples import inverse
-from .filtration import canonical_filtration
+from .filtration import Stage, canonical_filtration
 from .level_geometry import LevelStructure
-from .rational_product_formula import product_formula
+from .rational_product_formula import ProductFormulaCertificate, product_formula
 from .rational_twists import FiniteRationalTwists
-from .transformations import LatticeMap, TransformationDiagram
+from .transformations import Lattice, LatticeMap, TransformationDiagram
 
 
 @dataclass(frozen=True)
@@ -135,12 +136,33 @@ class ArithmeticFiltration:
 
     def verify(self):
         try:
+            if (type(self.constraints) is not tuple or type(self.stages) is not tuple
+                    or type(self.steps) is not tuple):
+                return False
+            for s in self.stages:
+                if (type(s) is not CompatibilityStage
+                        or type(s.deformation) is not ArithmeticDeformation
+                        or type(s.lattice) is not Lattice
+                        or type(s.canonical) is not tuple
+                        or not s.deformation.verify()):
+                    return False
+                for c in s.canonical:
+                    if (type(c) is not Stage or type(c.basis) is not tuple
+                            or any(type(row) is not tuple or any(type(x) is not int for x in row)
+                                   for row in c.basis)
+                            or type(c.det_squared) is not int
+                            or type(c.quotient_rank) is not int
+                            or (c.quotient_det_squared is not None
+                                and type(c.quotient_det_squared) not in (int,Fraction))):
+                        return False
+            for s in self.steps:
+                if (type(s) is not CompatibilityStep or type(s.inclusion) is not LatticeMap
+                        or type(s.quotient) is not LevelStructure
+                        or type(s.ledger) is not ProductFormulaCertificate
+                        or not s.ledger.verify()):
+                    return False
             expected = _data(self.model, self.constraints)
             if (self.constraints, self.stages, self.steps) != expected:
-                return False
-            if not all(s.deformation.verify() for s in self.stages):
-                return False
-            if not all(s.ledger.verify() for s in self.steps):
                 return False
             if self.steps:
                 self.diagram()

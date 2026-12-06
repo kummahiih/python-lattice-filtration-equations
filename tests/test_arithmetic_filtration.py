@@ -81,6 +81,15 @@ class ArithmeticFiltrationTests(unittest.TestCase):
             c.steps[0].quotient.lattice, ((1,0),(0,1))))
         self.assertFalse(replace(c, steps=(bad,*c.steps[1:])).verify())
 
+    def test_replay_rejects_forged_canonical_stage(self):
+        c=worked_example()
+        self.assertTrue(c.verify())
+        stage=c.stages[1]
+        a=stage.canonical[1]
+        bad=replace(a,quotient_rank=True)
+        changed=replace(stage,canonical=(stage.canonical[0],bad,*stage.canonical[2:]))
+        self.assertFalse(replace(c,stages=(c.stages[0],changed,*c.stages[2:])).verify())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,11 @@ from .exterior_geometry import ExteriorPower
 from .transformations import Lattice, exact_matrix
 
 
+def _exact_rows(rows):
+    return (type(rows) is tuple and all(type(row) is tuple
+            and all(type(x) in (int, F) for x in row) for row in rows))
+
+
 def _family(lattice, columns):
     if not isinstance(lattice, Lattice) or not 1 <= lattice.rank <= 3:
         raise ValueError("Expected an ambient lattice of rank one to three")
@@ -45,6 +50,10 @@ class GramBoundCertificate:
 
     def verify(self):
         try:
+            if (not _exact_rows(self.family) or not _exact_rows(self.gram)
+                    or type(self.volume_squared) not in (int,F)
+                    or type(self.hadamard_bound) not in (int,F)):
+                return False
             return (self.family, self.gram, self.volume_squared,
                     self.hadamard_bound) == _bounds(self.lattice, self.family)
         except (ValueError, ArithmeticError, TypeError, AttributeError):
@@ -65,7 +74,11 @@ class GramCorrectionCertificate:
 
     def verify(self):
         try:
-            if not self.before.verify() or not self.after.verify():
+            if (type(self.before) is not GramBoundCertificate
+                    or type(self.after) is not GramBoundCertificate
+                    or not _exact_rows(self.correction)
+                    or type(self.determinant_squared) not in (int,F)
+                    or not self.before.verify() or not self.after.verify()):
                 return False
             if not self.before.independent:
                 return False
