@@ -3,7 +3,7 @@ from fractions import Fraction
 from .factored_lattice import (
     LocalOracle, WeightedGraph, conventional_entry, quotient_restriction,
 )
-from .factored_metric import ProjectedMetric, orthogonal_block_invariants, spd_determinant
+from .factored_metric import ProjectedMetric, orthogonal_block_invariants, spd_determinant, _exact
 
 
 def two_row_data(f):
@@ -55,12 +55,12 @@ def joint_two(entry, e, f, rows):
     rows = tuple(rows)
     if len(set((e,f)+rows)) != 2+len(rows):
         raise ValueError("must have disjoint coordinate lists")
-    a,b,d = map(Fraction,(entry(e,e),entry(e,f),entry(f,f)))
+    a,b,d = map(_exact,(entry(e,e),entry(e,f),entry(f,f)))
     delta = a*d-b*b
     if a<=0 or delta<=0:
         raise ValueError("elimination block is not positive definite")
-    w = {i: (Fraction(entry(i,e)),Fraction(entry(i,f))) for i in rows}
-    return tuple(tuple(Fraction(entry(i,j)) - (
+    w = {i: (_exact(entry(i,e)),_exact(entry(i,f))) for i in rows}
+    return tuple(tuple(_exact(entry(i,j)) - (
         d*w[i][0]*w[j][0]-b*(w[i][0]*w[j][1]+w[i][1]*w[j][0])+a*w[i][1]*w[j][1])/delta
         for j in rows) for i in rows)
 
