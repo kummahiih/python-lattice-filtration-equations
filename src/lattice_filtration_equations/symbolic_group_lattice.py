@@ -50,10 +50,11 @@ class GroupVector:
         # A frozen record must not retain a caller-owned mutable dictionary.
         if not isinstance(self.constants,Mapping) or not isinstance(self.corrections,Mapping):
             raise TypeError("expected sparse mappings")
-        object.__setattr__(self,"constants",MappingProxyType(
-            {g:_exact(v) for g,v in self.constants.items()}))
-        object.__setattr__(self,"corrections",MappingProxyType(
-            {k:_exact(v) for k,v in self.corrections.items()}))
+        constants,corrections = dict(self.constants),dict(self.corrections)
+        for v in (*constants.values(),*corrections.values()):
+            _exact(v)
+        object.__setattr__(self,"constants",MappingProxyType(constants))
+        object.__setattr__(self,"corrections",MappingProxyType(corrections))
 
 
 @dataclass(frozen=True)
