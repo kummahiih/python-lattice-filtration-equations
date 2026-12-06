@@ -8,7 +8,8 @@ from .dual_examples import determinant, inverse
 from .guarded_composition import compose_guarded
 from .level_geometry import LevelStructure
 from .ordered_kernel import OrderedKernelCertificate, certify_ordered_kernel, worked_example as ordered_example
-from .rational_product_formula import product_formula
+from .rational_product_formula import ProductFormulaCertificate, product_formula
+from .denominator_clearing import LocalCorrectionCertificate
 from .slope_admissibility import certify_injection
 from .transformations import LatticeMap, identity_matrix, matmul
 
@@ -123,6 +124,25 @@ class ArithmeticGuardCertificate:
 
     def verify(self):
         try:
+            if type(self.stages) is not tuple or type(self.steps) is not tuple:
+                return False
+            for stage in self.stages:
+                if (type(stage) is not ArithmeticGuardStage
+                        or type(stage.conditions) is not tuple
+                        or type(stage.ledger) is not ProductFormulaCertificate
+                        or not stage.ledger.verify()
+                        or type(stage.local_witnesses) is not tuple):
+                    return False
+                for m, row in stage.conditions:
+                    if (type(m) is not int or type(row) is not tuple
+                            or any(type(x) is not int for x in row)):
+                        return False
+                for p, checked in stage.local_witnesses:
+                    if type(p) is not int or type(checked) is not tuple:
+                        return False
+                    if any(type(w) is not LocalCorrectionCertificate or not w.verify()
+                           for _, w in checked):
+                        return False
             return _data(self.guard, self.arithmetic, self.coordinate_map) == (
                 self.stages, self.steps)
         except (ValueError, TypeError, AttributeError, IndexError, ArithmeticError,

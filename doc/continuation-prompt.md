@@ -90,8 +90,8 @@ tests. Never equate a mathematical model with verified Python execution.
 | --- | --- | --- |
 | 1 | CXXIX–CXXX | [GuardedTransformation.lean](../lean/GuardedTransformation.lean): kernel coverage premise, factor agreement, transported guards, finite typed chains and explicit restriction; implemented in PR #205. |
 | 2 | CXXXI | [GuardedTransport.lean](../lean/GuardedTransport.lean): product, generator and finite-combination congruence, supplied lift law, signed area and all-later finite-family criterion; implemented in PR #206, verify merge and CI before relying on it. |
-| 3 | CXXXIII | [OrthogonalComponents.lean](../lean/OrthogonalComponents.lean): normalized component sections, projector identities, ordered triangular correction cancellation and scaled energy ledger under explicit metric premises; implemented in this increment, subject to CI. |
-| 4 | CXXXIV–CXXXV | Norm-volume and saturation inequalities with explicit assumptions, arithmetic restriction and index ledgers. |
+| 3 | CXXXIII | [OrthogonalComponents.lean](../lean/OrthogonalComponents.lean): normalized component sections, projector identities, ordered triangular correction cancellation and scaled energy ledger under explicit metric premises; implemented in PR #207, verify merge and CI before relying on it. |
+| 4 | CXXXIV–CXXXV | [ArithmeticGuards.lean](../lean/ArithmeticGuards.lean): finite product bounds, cleared polygon rejection, pulled-back compatibility, quotient representative injection and index ledgers; implemented in this increment, subject to CI. |
 | 5 | CXXXVI | Consistent heuristic and settled-cut optimality for finite paths; distinguish abstract path theorem from Python queue and radical comparator. |
 | 6 | CXXXII, CXXIII–CXXVIII | Fixed-basis convex certificate and exact finite concentration/moment identities; real integration and probability need separate proofs. |
 

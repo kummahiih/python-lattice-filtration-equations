@@ -71,6 +71,11 @@ class LocalCorrectionCertificate:
 
     def verify(self):
         try:
+            for matrix in (self.family, self.correction, self.corrected):
+                if (type(matrix) is not tuple
+                        or any(type(row) is not tuple for row in matrix)
+                        or any(type(x) not in (int, F) for row in matrix for x in row)):
+                    return False
             y, u, corrected, loss = _local_data(self.family, self.correction, self.prime)
             return (type(self.loss) is int and self.loss == loss
                     and self.family == y and self.correction == u

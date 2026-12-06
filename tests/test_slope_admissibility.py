@@ -93,6 +93,21 @@ class SlopeAdmissibilityTests(unittest.TestCase):
         self.assertEqual(result.image_det_squared, 2)
         self.assertTrue(result.verify())
 
+    def test_exact_stored_polygon_and_volume_fields(self):
+        rejected, accepted = worked_example()
+        for bad in (replace(rejected, polygon_degree=True),
+                    replace(rejected, polygon_degree=1.0),
+                    replace(rejected, polygon_power=4.0)):
+            self.assertFalse(bad.verify())
+        for bad in (replace(accepted, saturation_index=6.0),
+                    replace(accepted, image_det_squared=144.0),
+                    replace(accepted, saturation_det_squared=4.0),
+                    replace(accepted, admission=replace(
+                        accepted.admission, polygon_degree=True))):
+            self.assertFalse(bad.verify())
+        self.assertTrue(rejected.verify())
+        self.assertTrue(accepted.verify())
+
     def test_invalid_inputs_and_unsupported_chart(self):
         l = diagonal("L", (1,))
         for c in (0, -1, True, 1.0):

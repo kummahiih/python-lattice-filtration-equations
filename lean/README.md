@@ -463,3 +463,26 @@ The paired Python audit requires immutable exact component reference
 and correction matrices and validates the stored adjoint, scale,
 projector and prefix witnesses before replay equality. Regressions
 exercise nonexact numeric values and nonreplayable inputs.
+
+## CXXXIV–CXXXV: norm-volume and arithmetic restriction ledgers
+
+[ArithmeticGuards.lean](ArithmeticGuards.lean) proves finite natural
+product monotonicity, index-budget comparison and the cross-multiplied
+polygon rejection implication in common nonnegative cleared units.
+The actual relative metric eigenvalues, Smith-index determinant
+identity, canonical polygon lower bound and rational clearing are
+explicit external hypotheses.
+
+The compatibility model proves pulled-back membership, whole
+intersection equivalence from supplied landing/coverage premises,
+injection of supplied quotient representatives under equality
+reflection, index-product telescoping, squared index composition and
+guarded equality after further restriction. It does not construct HNF,
+prove finite quotient order divisibility, compute valuations or prove
+the Python implementation correct.
+
+The paired Python audit checks exact types on slope/polygon and
+injection-volume witnesses and replays nested arithmetic stage
+conditions, product-formula ledgers and local corrections. The
+local correction verifier rejects nonexact or mutable stored
+matrix witnesses; its public factory still normalizes valid inputs.

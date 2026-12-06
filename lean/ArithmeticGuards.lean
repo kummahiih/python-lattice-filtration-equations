@@ -1,0 +1,147 @@
+import OrthogonalComponents
+
+/-! CXXXIV–CXXXV: exact cleared norm-volume and compatibility ledgers.
+The metric determinant bound, Smith-index identity and polygon bound
+are explicit input hypotheses, not derived from Euclidean geometry.
+The quotient model works with supplied class representatives and an
+equality-reflecting comparison, not a constructed finite lattice quotient. -/
+
+namespace ArithmeticGuards
+
+open GuardedTransformation TransformationAlgebra
+
+/-- Finite product monotonicity for nonnegative integer eigenvalue
+ledgers. The actual relative eigenvalues are not constructed. -/
+def productTerms : List Nat → Nat
+  | [] => 1
+  | x :: xs => x * productTerms xs
+
+theorem product_cap (xs : List Nat) (cap : Nat)
+    (h : ∀ x, x ∈ xs → x ≤ cap) :
+    productTerms xs ≤ cap ^ xs.length := by
+  induction xs with
+  | nil => simp [productTerms]
+  | cons x xs ih =>
+    have hx := h x (List.mem_cons.mpr (Or.inl rfl))
+    have ht := ih (fun y hy => h y (List.mem_cons.mpr (Or.inr hy)))
+    change x * productTerms xs ≤ cap ^ (xs.length + 1)
+    rw [Nat.pow_succ]
+    calc
+      x * productTerms xs ≤ cap * cap ^ xs.length := Nat.mul_le_mul hx ht
+      _ = cap ^ xs.length * cap := Nat.mul_comm _ _
+
+theorem power_mono (a b : Nat) (h : a ≤ b) (m : Nat) :
+    a ^ m ≤ b ^ m := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    simpa only [Nat.pow_succ] using Nat.mul_le_mul ih h
+
+/-- Combine a supplied squared index identity and norm-volume cap.
+All quantities are represented in common cleared nonnegative units. -/
+theorem index_budget (q q0 sat image budget : Nat)
+    (hindex : q0 ≤ q) (hdet : image = q*q*sat)
+    (hcap : image ≤ budget) : q0*q0*sat ≤ budget := by
+  calc
+    q0*q0*sat ≤ q*q*sat := Nat.mul_le_mul (Nat.mul_le_mul hindex hindex) (Nat.le_refl sat)
+    _ = image := hdet.symm
+    _ ≤ budget := hcap
+
+/-- A necessary polygon test in denominator-cleared form: if the
+squared minimum index times the saturated determinant is bounded
+by the volume budget, raise to the polygon degree. The polygon
+bound is supplied, as is the cancellation of its denominator. -/
+theorem polygon_filter (q q0 sat image budget poly m : Nat)
+    (hindex : q0 ≤ q) (hdet : image = q*q*sat)
+    (hcap : image ≤ budget) (hpoly : poly ≤ sat^m) :
+    (q0*q0)^m * poly ≤ budget^m := by
+  have hp := power_mono _ _ (index_budget q q0 sat image budget hindex hdet hcap) m
+  rw [Nat.mul_pow] at hp
+  exact Nat.le_trans (Nat.mul_le_mul (Nat.le_refl _) hpoly) hp
+
+theorem polygon_rejection (q q0 sat image budget poly m : Nat)
+    (hindex : q0 ≤ q) (hdet : image = q*q*sat)
+    (hcap : image ≤ budget) (hpoly : poly ≤ sat^m)
+    (reject : budget^m < (q0*q0)^m * poly) : False := by
+  have h := polygon_filter q q0 sat image budget poly m hindex hdet hcap hpoly
+  omega
+
+/-- The concrete accepted index-six volume ledger and the unit
+rank-two rejected budget from CXXXIV. -/
+theorem volume_example : (6*6*4 : Nat) = 144 ∧
+    (1*1 : Nat)^1 * 4 > 1^1 := by decide
+
+/-- Pull every finite or infinite family of compatibility conditions
+back through the supplied coefficient chart and canonical entry. -/
+def Compatible {A I D : Type} (conditions : I → A → D)
+    (zero : I → D) (x : A) : Prop :=
+  ∀ i, conditions i x = zero i
+
+theorem pulled_compatibility {S L A I D : Type}
+    (entry : S → L) (chart : L → A)
+    (conditions : I → A → D) (zero : I → D) (v : S) :
+    Compatible (fun i s => conditions i (chart (entry s))) zero v ↔
+      Compatible conditions zero (chart (entry v)) := Iff.rfl
+
+/-- Kernel completeness of the supplied intersection parametrization.
+No HNF computation or unimodular basis construction is formalized. -/
+theorem intersection_complete {H S L A I D : Type}
+    (inclusion : H → S) (entry : S → L) (chart : L → A)
+    (conditions : I → A → D) (zero : I → D)
+    (lands : ∀ h, Compatible conditions zero (chart (entry (inclusion h))))
+    (covers : ∀ s, Compatible conditions zero (chart (entry s)) →
+      ∃ h, inclusion h = s) (s : S) :
+    Compatible conditions zero (chart (entry s)) ↔ ∃ h, inclusion h = s := by
+  constructor
+  · exact covers s
+  · intro h
+    obtain ⟨x, hx⟩ := h
+    rw [← hx]
+    exact lands x
+
+/-- The induced class map is injective when the equality of ambient
+classes reflects equality of the supplied stage representatives. -/
+theorem quotient_map_injective {S Q A : Type}
+    (representative : Q → S) (stageClass : S → Q)
+    (ambientClass : S → A)
+    (representativeSection : ∀ q, stageClass (representative q) = q)
+    (reflects : ∀ x y, ambientClass x = ambientClass y →
+      stageClass x = stageClass y)
+    (u v : Q)
+    (h : ambientClass (representative u) = ambientClass (representative v)) :
+    u = v := by
+  have hq := reflects _ _ h
+  rw [representativeSection, representativeSection] at hq
+  exact hq
+
+/-- Successive positive integer index ledgers telescope as supplied
+multipliers; actual quotient cardinality and divisibility in a
+finite group are separate geometric/algebraic obligations. -/
+def chainIndex (q : Nat) : List Nat → Nat
+  | [] => q
+  | k :: ks => chainIndex (q*k) ks
+
+theorem chain_index_product (q : Nat) (ks : List Nat) :
+    chainIndex q ks = q * productTerms ks := by
+  induction ks generalizing q with
+  | nil => simp [chainIndex, productTerms]
+  | cons k ks ih =>
+    simp only [chainIndex, productTerms, ih, Nat.mul_assoc]
+
+theorem chain_square_ledger (q k d : Nat) :
+    (q*k)*(q*k)*d = k*k*(q*q*d) := by
+  simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+
+/-- Compatibility restriction preserves agreement without inferring
+the output saturation index from an input index. -/
+theorem arithmetic_restriction {H S L T : Type}
+    (f : GuardedMap L T) (entry : S → L) (inclusion : H → S)
+    (h : ∀ s, f.guard (entry s)) :
+    thenMap (thenMap inclusion entry) f.reference =
+      thenMap (thenMap inclusion entry) f.replacement :=
+  further_restriction f entry inclusion h
+
+theorem arithmetic_chain_example :
+    chainIndex 1 [1, 2, 5] = 10 ∧ (10*10*1 : Nat) = 100 := by decide
+
+end ArithmeticGuards

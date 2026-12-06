@@ -285,6 +285,9 @@ with matrix functoriality kept as an explicit premise.
 [Orthogonal component calculus](lean/OrthogonalComponents.lean) proves
 normalized section/projector identities and ordered correction and
 energy-ledger implications (CXXXIII), under supplied metric identities.
+[Arithmetic and slope ledgers](lean/ArithmeticGuards.lean) give the
+cleared norm-volume filter and compatibility restriction implications
+(CXXXIV–CXXXV), with explicit geometric and quotient premises.
 
 ## References
 

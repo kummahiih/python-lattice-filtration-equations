@@ -106,6 +106,30 @@ class ArithmeticGuardTests(unittest.TestCase):
                                    c.guard.replacement, s.restricted))
         self.assertTrue(d.prove_paths(("AS3", "S", "L", "T"), ("AS3", "T")).verify())
 
+    def test_nested_arithmetic_witnesses_are_exact(self):
+        c = worked_example()
+        s = c.stages[-1]
+
+        def forged(stage):
+            return replace(c, stages=c.stages[:-1] + (stage,))
+
+        m, row = s.conditions[0]
+        bad = replace(s, conditions=((float(m), row),) + s.conditions[1:])
+        self.assertFalse(forged(bad).verify())
+        bad = replace(s, ledger=replace(s.ledger, value=float(s.ledger.value)))
+        self.assertFalse(forged(bad).verify())
+        p, checked = s.local_witnesses[0]
+        name, w = checked[0]
+        badw = replace(w, corrected=tuple(
+            tuple(float(x) for x in row) for row in w.corrected))
+        self.assertFalse(badw.verify())
+        bad = replace(s, local_witnesses=(
+            (p, ((name, badw),) + checked[1:]),) + s.local_witnesses[1:])
+        self.assertFalse(forged(bad).verify())
+        with self.assertRaises(ValueError):
+            forged(bad).norm_certificate(1)
+        self.assertTrue(c.verify())
+
     def test_reject_invalid_types_nonunimodular_and_tampering(self):
         c = worked_example()
         wrong = LatticeMap(c.coordinate_map.source, c.coordinate_map.target,

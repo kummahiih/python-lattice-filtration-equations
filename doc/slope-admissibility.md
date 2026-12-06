@@ -148,7 +148,15 @@ bound, invalid entry metric, tampered certificates and
 unsupported charts. The entry budget bounds individual
 dense matrix sizes, not arithmetic bit complexity or
 canonical solver runtime. No speedup is claimed. No new
-dependencies or Lean claims are introduced.
+dependencies are introduced.
+
+The [CXXXIV Lean model](../lean/ArithmeticGuards.lean) proves finite
+natural product monotonicity and a denominator-cleared necessary
+polygon inequality from the supplied index identity, determinant cap
+and polygon lower bound. It does not derive the metric eigenvalues,
+Smith form, actual canonical filtration or rational clearing. Python
+replay independently checks these matrix premises and requires exact
+stored polygon and volume values.
 
 Run:
 
