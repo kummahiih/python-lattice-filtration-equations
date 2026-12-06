@@ -105,6 +105,7 @@ jobs:
       - run: python -m lattice_filtration_equations.rational_product_formula
       - run: python -m lattice_filtration_equations.rational_height
       - run: python -m lattice_filtration_equations.relative_lattice_height
+      - run: python -m lattice_filtration_equations.denominator_clearing
       - run: python -m lattice_filtration_equations.slope_euclidean_threshold
       - run: python -m lattice_filtration_equations.slope_successive_determinants
       - run: python -m lattice_filtration_equations.slope_module_lines

@@ -1,6 +1,6 @@
 # Canonical filtrations and exact lattice maps
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII and CIX–CXII.
+[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII and CIX–CXIII.
 
 1. [I — Canonical filtration and symbolic equations](../worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -23,3 +23,4 @@
 - [CX — Why rational size balances across primes](../rational-product-formula.md): Exact prime valuations, rational product formula and negative certificate controls. Run `python -m lattice_filtration_equations.rational_product_formula`.
 - [CXI — Arithmetic height is not ordinary length](../rational-height.md): Exact rational height, local factors, denominator clearing in one dimension, and cancellation controls. Run `python -m lattice_filtration_equations.rational_height`.
 - [CXII — Rational height from a common sublattice](../relative-lattice-height.md): Exact diagonal intersection, inclusion indices, prime ledgers and typed category fork. Run `python -m lattice_filtration_equations.relative_lattice_height`.
+- [CXIII — Clearing denominators one prime at a time](../denominator-clearing.md): Exact local correction witnesses, minimal diagonal determinant losses and global coefficient indices. Run `python -m lattice_filtration_equations.denominator_clearing`.
