@@ -125,7 +125,7 @@ class VerifiedForm:
 
 def verify_integral_form(lattice,witness,*,max_entries=4096):
     """Verify a supplied positive integral form <= bound times tensor Gram."""
-    if not isinstance(lattice,Lattice) or not isinstance(witness,IntegralFormWitness):
+    if type(lattice) is not Lattice or type(witness) is not IntegralFormWitness:
         raise TypeError("Expected lattice and integral-form witness")
     _budget(max_entries)
     n,k,m = lattice.rank,witness.grade,witness.exponent
@@ -199,7 +199,7 @@ def _certify_polygon(lattice,adapted_rows,ranks,witnesses,*,slack_factor,
         if _power_product(((D,c-a),(A,b-c),(E,a-b)),max_bits) >= 1:
             raise ValueError("Flag degree polygon must be strictly concave at its vertices")
     forms = tuple(islice(witnesses,n))
-    if (len(forms) != n-1 or any(not isinstance(w,witness_type) for w in forms)
+    if (len(forms) != n-1 or any(type(w) is not witness_type for w in forms)
             or any(type(w.grade) is not int for w in forms)
             or {w.grade for w in forms} != set(range(1,n))):
         raise ValueError("Expected one form for every interior grade")

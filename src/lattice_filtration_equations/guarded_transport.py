@@ -26,7 +26,7 @@ def _kron(a, b):
 
 def _tensor_lattice(a, b, budget):
     return tensor_product(a, b).materialize(
-        name=f"tensor:{a.name}:{b.name}", max_entries=budget)
+        name=f"tensor:{len(a.name)}:{a.name}:{b.name}", max_entries=budget)
 
 
 def _tensor_map(a, b, budget):

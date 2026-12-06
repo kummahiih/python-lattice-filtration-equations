@@ -11,6 +11,8 @@ def shell_counts(count, half_shift=False, duplicate_origin=False):
     """Recover the retained multiplicities from the frozen membership edges."""
     if type(count) is not int or count < 1:
         raise ValueError("Expected at least one retained shell")
+    if type(half_shift) is not bool or type(duplicate_origin) is not bool:
+        raise ValueError("Expected Boolean shell convention flags")
     if half_shift and duplicate_origin:
         raise ValueError("The half-shift has no origin to duplicate")
     _, O, C = from_operator(lambda a, b: None)

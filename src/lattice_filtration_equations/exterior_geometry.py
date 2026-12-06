@@ -7,7 +7,8 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from itertools import combinations, islice
 from math import comb, gcd
-from .dual_examples import determinant, restricted_gram
+from .dual_examples import RationalStage, determinant, restricted_gram
+from .filtration import Stage
 from .transformations import Lattice, LatticeMap
 
 
@@ -108,6 +109,8 @@ class ExteriorPower:
         n,k = self.lattice.rank,self.grade
         out = {}
         for s,x in coordinates.items():
+            if type(s) is not tuple:
+                raise ValueError("Expected immutable tuple coordinate supports")
             s = _support(s,n,k)
             if type(x) not in (int,F):
                 raise ValueError("Expected exact rational exterior coefficients")
@@ -157,8 +160,8 @@ def exterior_map(mapping, grade, *, max_entries=4096):
         raise ValueError("Exterior map or metric exceeds entry budget")
     ss = tuple(source.supports(max_coordinates=max_entries))
     ts = tuple(target.supports(max_coordinates=max_entries))
-    return LatticeMap(source.materialize(name="exterior:"+mapping.source.name,max_entries=max_entries),
-                      target.materialize(name="exterior:"+mapping.target.name,max_entries=max_entries),
+    return LatticeMap(source.materialize(name=f"exterior:{grade}:{mapping.source.name}",max_entries=max_entries),
+                      target.materialize(name=f"exterior:{grade}:{mapping.target.name}",max_entries=max_entries),
                       tuple(tuple(_minor(mapping.matrix,i,j) for j in ss) for i in ts))
 
 
@@ -180,7 +183,16 @@ def filtration_volumes(lattice, stages, *, max_coordinates=4096):
     _budget(max_coordinates)
     n = lattice.rank
     stages = tuple(islice(stages,n+2))
-    if not 2 <= len(stages) <= n+1 or stages[0].rank != 0 or stages[-1].rank != n:
+    if not 2 <= len(stages) <= n+1 or any(
+            type(s) not in (Stage,RationalStage) or type(s.basis) is not tuple
+            or any(type(row) is not tuple for row in s.basis)
+            or type(s.det_squared) not in (int,F)
+            or type(s.quotient_rank) is not int
+            or (s.quotient_det_squared is not None
+                and type(s.quotient_det_squared) not in (int,F))
+            for s in stages):
+        raise ValueError("Expected exact immutable stage records")
+    if stages[0].rank != 0 or stages[-1].rank != n:
         raise ValueError("Expected a full flag from zero to the ambient lattice")
     full = _rows(stages[-1].basis,n,n)
     if any(x.denominator != 1 for row in full for x in row) or abs(determinant(full)) != 1:
