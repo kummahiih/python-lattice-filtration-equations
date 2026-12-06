@@ -141,7 +141,7 @@ class GuardedCompositionTests(unittest.TestCase):
             self.assertFalse(forged.verify())
             self.assertFalse(forged.verify())
             with self.assertRaises(ValueError):
-                forged.restricted_map(local.inclusion)
+                forged.restricted_map()
             with self.assertRaises(ValueError):
                 compose_guarded(forged)
         self.assertTrue(c.verify())
