@@ -1,6 +1,6 @@
 # Geometric operations, crystals and quasicrystals
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters LXXXIII–LXXXVII and CXX.
+[Back to example categories](../../README.md#library-application-examples) · Chapters LXXXIII–LXXXVII, CXX and CXXII.
 
 83. [LXXXIII — Turning and scaling geometric category terms](../geometric-terms.md): Exact plane rotations and uniform scaling in arbitrary dimensions, a separate simplifier, and a coordinate-span lattice interpretation. [Illustrated examples](../geometric-examples.md). Run `python -m lattice_filtration_equations.geometric_examples`.
 
@@ -13,3 +13,5 @@
 87. [LXXXVII — Symmetry breaking, parent filtration walls and acceptance windows](../quasicrystal-transitions.md): Exact arbitrary-rank paired Gram families, strict filtration walls, orthogonal-sum covolume convolution independent window controls, and rational commensurate deformations of actual projection lattices. Run `python -m lattice_filtration_equations.quasicrystal_transition_examples`.
 
 120. [CXX — Quasicrystal moiré with the geometric API](../quasicrystal-moire.md): Exact octagonal cut-and-project patches, geometric turning, retained parent labels and an illustrated overlay distinguishing exact shared sites from visual proximity. Run `python -m lattice_filtration_equations.quasicrystal_moire`.
+
+122. [CXXII — Arithmetic filtrations of quasicrystal parents](../quasicrystal-arithmetic.md): Exact prime congruence kernels, fixed-window density ratios, rotation-symmetry certificates and certified slope profiles with a reproducible illustration. Run `python -m lattice_filtration_equations.quasicrystal_arithmetic`.

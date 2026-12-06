@@ -133,3 +133,7 @@ decorated experimental models and window-aware invariants remain open.
 See [CXX — quasicrystal moiré](quasicrystal-moire.md) for a reproducible
 geometric turn of an accepted octagonal patch, with exact shared sites
 and visual near-site marks.
+
+See [CXXII — arithmetic filtrations of quasicrystal parents](quasicrystal-arithmetic.md)
+for nested projected subsets with unchanged window, exact index/density ratios
+and symmetry recovery.
