@@ -214,3 +214,16 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build formalization
         run: lake build
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install reviewed Python dependencies for the certificate bridge
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt
+          python -m pip install --no-build-isolation .
+          python -m pip check
+      - name: Independently check Python-generated guarded matrix proofs
+        run: |
+          set -euo pipefail
+          python -m lattice_filtration_equations.lean_guarded_bridge > "$RUNNER_TEMP/GuardedBridgeGenerated.lean"
+          lake env lean "$RUNNER_TEMP/GuardedBridgeGenerated.lean"
