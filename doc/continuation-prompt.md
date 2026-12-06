@@ -28,7 +28,8 @@ CXXVIII, [canonical slope-stage concentration](filtration-concentration.md),
 CXXIX, [ordered-kernel transformation certificates](ordered-kernel.md),
 CXXX, [compositional guarded transformations](guarded-composition.md),
 CXXXI, [guarded tensor and exterior transport](guarded-transport.md),
-and CXXXII, [weighted-flag-guided transformations](weight-guided-transformations.md).
+CXXXII, [weighted-flag-guided transformations](weight-guided-transformations.md),
+and CXXXIII, [orthogonal component certificates](orthogonal-components.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -102,11 +103,11 @@ typed lattices and certified saturated flags.
 | 2 | CXXX (implemented) | [Compositional guarded transformations](guarded-composition.md); pulled-back detectors and explicit restricted typed equality |
 | 3 | CXXXI (implemented) | [Guarded tensor and exterior transport](guarded-transport.md); all later inner components and joint injectivity controls |
 | 4 | CXXXII (implemented) | [Weighted-flag-guided transformations](weight-guided-transformations.md); signed support, fixed-basis certificate and matched candidate search |
-| 5 | CXXXIII | Weak Weyl component maps, triangular corrections and exact operator-norm certificates on small supplied tensor lattices |
+| 5 | CXXXIII (implemented) | [Orthogonal component certificates](orthogonal-components.md); metric adjoints, triangular factors, ordered restrictions and exact norm scales |
 | 6 | CXXXIV | Quantitative maximal-slope or degree bounds as candidate admissibility criteria, only for source hypotheses that have been audited |
 | 7 | Later | Combine arithmetic compatibility kernels, canonical slope stages and concentration ledgers with certificate-preserving rewrites |
 
-### CXXIX–CXXXII foundation and next deliverable CXXXIII
+### CXXIX–CXXXIII foundation and next deliverable CXXXIV
 
 CXXIX implements the ordered-kernel agreement idea from 20.5–20.6
 and 25.5 as a finite exact lattice specialization. It admits a
@@ -171,17 +172,24 @@ CXXIX independently. Matched first-success trials include a favorable
 example, zero-score failure and a worse guided order. Counts exclude
 guide and ranking costs; no runtime or global optimum claim follows.
 
-Next implement CXXXIII: weak Weyl component maps and triangular
-corrections on small supplied tensor lattices. Audit Definition 20.5,
-Proposition 20.6 and the existing weak_weyl_criterion and assembly
-controls. Verify actual metric adjoints, nonzero component maps,
-mutual orthogonality, joint kernel and triangular same-target
-correction factors. Replay agreement on ordered later kernels;
-keep rational maps distinct from integral elementary replacements.
-Check exact operator norm bounds from supplied metric identities
-without claiming general representation-theoretic hypotheses or
-canonicality. Include wrong-order, wrong-sign and missing-component
-controls and explicit matrix-size limits.
+CXXXIII implements supplied orthogonal components with exact metric
+adjoints, positive scalar scales, projector resolution and triangular
+agreement on later kernels. Same-target scalar corrections and more
+general rational rectangular factors are distinguished from the
+source's projected same-shape corrections. Only explicitly restricted
+integral maps enter the existing symbolic equality engine.
+
+Next implement CXXXIV: audit the exact maximal-slope and degree
+hypotheses of the pinned source (especially Section 25), and reuse
+existing maximal-slopes and determinant translations. Start with a
+finite exact bound from CXXXIII's norm scales and verified canonical
+slope certificates: compare squared determinants and rational powers
+rather than logarithm approximations. Include rank/injectivity,
+saturation and finite-index controls, and an example where a bound
+fails when a hypothesis is dropped. Use a bound as an admissibility
+filter only in its proved direction, compare against direct exact
+checks, and distinguish a classical norm-volume inequality from a
+new Weyl slope theorem.
 
 ### Research question and evidence
 
