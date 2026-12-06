@@ -71,7 +71,15 @@ def form_order(lower,upper,*,max_entries=4096):
 def _power_product(factors,max_bits):
     """Exact positive rational product, with a conservative bit bound."""
     _budget(max_bits)
-    factors = tuple((d,e) for d,e in factors if d != 1 and e)
+    # Normalize BEFORE exponentiation: int ** negative_int is a float.
+    checked = []
+    for d,e in factors:
+        d = _exact(d)
+        if d<=0 or type(e) is not int:
+            raise ValueError("Expected positive exact factors and integer exponents")
+        if d!=1 and e:
+            checked.append((d,e))
+    factors = tuple(checked)
     if 1+sum(abs(e)*max(d.numerator.bit_length(),d.denominator.bit_length())
              for d,e in factors) > max_bits:
         raise ValueError("Certificate power comparison exceeds bit budget")
@@ -179,7 +187,7 @@ def certify_polygon(lattice,adapted_rows,ranks,witnesses,*,slack_factor=1,
 def _certify_polygon(lattice,adapted_rows,ranks,witnesses,*,slack_factor,
                      max_entries,max_bits,witness_type,verify_form):
     """Internal shared ledger; public wrappers supply trusted verifier implementations."""
-    if not isinstance(lattice,Lattice) or not 2 <= lattice.rank <= 64:
+    if type(lattice) is not Lattice or not 2 <= lattice.rank <= 64:
         raise ValueError("Expected lattice rank from 2 through 64")
     _budget(max_entries)
     _budget(max_bits)
