@@ -65,7 +65,7 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 125 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 126 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library mind map
 
@@ -116,14 +116,14 @@ mindmap
       Fundamental-cell concentration
       Squared-distance moments and bounds
       Discrete lattice shell counts
-    Planned lattice research
       Packing and covering
+    Planned lattice research
       Quantization and slope stages
 ```
 
 ### Library application examples
 
-- [High-dimensional lattice cells and concentration](doc/examples/lattice-concentration.md) — CXXIII–CXXV
+- [High-dimensional lattice cells and concentration](doc/examples/lattice-concentration.md) — CXXIII–CXXVI
 
 - [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
