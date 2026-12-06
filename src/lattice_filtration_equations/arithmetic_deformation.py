@@ -6,11 +6,11 @@ from math import lcm
 from sympy import Matrix, Rational, eye
 from sympy.matrices.normalforms import hermite_normal_form
 
-from .denominator_clearing import _vp_positive
+from .denominator_clearing import LocalCorrectionCertificate, _vp_positive
 from .degree_laws import index_identity
 from .geometry import geometric_from_operator, geometric_lattice
 from .level_geometry import LevelStructure
-from .rational_product_formula import MAX_COMPONENT, product_formula
+from .rational_product_formula import MAX_COMPONENT, ProductFormulaCertificate, product_formula
 from .rational_twists import FiniteRationalTwists, RationalTwist
 from .transformations import Lattice, LatticeMap, identity_matrix
 
@@ -100,6 +100,33 @@ class ArithmeticDeformation:
 
     def verify(self):
         try:
+            if (type(self.schedule) is not tuple or type(self.conditions) is not tuple
+                    or type(self.witnesses) is not tuple
+                    or type(self.level) is not LevelStructure
+                    or type(self.inclusion) is not LatticeMap
+                    or type(self.ledger) is not ProductFormulaCertificate
+                    or not self.ledger.verify()):
+                return False
+            for entry in self.schedule:
+                if (type(entry) is not tuple or len(entry)!=2
+                        or type(entry[0]) is not int or type(entry[1]) is not tuple
+                        or any(type(name) is not str for name in entry[1])):
+                    return False
+            for entry in self.conditions:
+                if (type(entry) is not tuple or len(entry)!=2
+                        or type(entry[0]) is not int or type(entry[1]) is not tuple
+                        or any(type(x) is not int for x in entry[1])):
+                    return False
+            for entry in self.witnesses:
+                if (type(entry) is not tuple or len(entry)!=2
+                        or type(entry[0]) is not int or type(entry[1]) is not tuple):
+                    return False
+                for item in entry[1]:
+                    if (type(item) is not tuple or len(item)!=2
+                            or type(item[0]) is not str
+                            or type(item[1]) is not LocalCorrectionCertificate
+                            or not item[1].verify()):
+                        return False
             expected = _data(self.model, self.schedule)
             return ((self.schedule, self.conditions, self.level, self.inclusion,
                      self.ledger, self.witnesses) == expected
