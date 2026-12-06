@@ -157,8 +157,16 @@ supports ranks one and two. The present proper canonical
 guard thus has rank one in a rank-two ambient lattice.
 General intersections of arbitrary higher-rank guarded
 compositions are not implemented. Existing modulus and
-product-formula bounds apply. No dependency, Lean proof,
-performance claim or theorem priority is added.
+product-formula bounds apply. No dependency, performance claim or theorem priority is added.
+
+The [CXXXV Lean model](../lean/ArithmeticGuards.lean) proves pulled-back
+compatibility and intersection completeness under supplied coverage,
+quotient representative injection under equality reflection,
+index multiplication and restricted agreement. HNF construction,
+finite quotient order divisibility, rational valuation computations
+and Python correspondence remain outside that proof. Python replay
+checks exact stage conditions and each stored local correction and
+product-formula witness separately.
 
 Run:
 

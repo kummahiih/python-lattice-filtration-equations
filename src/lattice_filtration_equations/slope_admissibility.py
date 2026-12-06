@@ -62,6 +62,9 @@ class SlopeAdmission:
 
     def verify(self):
         try:
+            if (type(self.polygon_degree) is not int
+                    or type(self.polygon_power) not in (int, F)):
+                return False
             return slope_admission(self.source, self.target, self.norm_squared_bound,
                                    minimum_index=self.minimum_index,
                                    max_entries=self.max_entries) == self
@@ -112,6 +115,12 @@ class InjectionVolumeCertificate:
 
     def verify(self):
         try:
+            if (type(self.admission) is not SlopeAdmission
+                    or not self.admission.verify()
+                    or type(self.saturation_index) is not int
+                    or type(self.image_det_squared) not in (int, F)
+                    or type(self.saturation_det_squared) not in (int, F)):
+                return False
             return certify_injection(
                 self.mapping, self.admission.norm_squared_bound,
                 minimum_index=self.admission.minimum_index,
