@@ -387,3 +387,33 @@ triangle rounding, global cut algorithm, multiple-component integral
 projection geometry and Python execution are not Lean formalizations.
 See [LXXXII](../doc/symbolic-cuts.md) for those mathematical arguments
 and independent Python regression checks.
+
+## CXXIX–CXXX: guarded transformation calculus
+
+[GuardedTransformation.lean](GuardedTransformation.lean) extends the
+typed function model with proof-carrying parallel maps and sufficient
+agreement predicates. Kernel-chart coverage is a supplied hypothesis,
+not a proof of rational matrix rank or integral saturation.
+
+- `kernel_iff`, `ofKernel` and `factor_agreement` establish whole-kernel
+  agreement from the explicit chart or neutral correction premises.
+- `compose`, `pullback_guard` and `restricted_equality` establish the
+  typed guard transport and explicitly restricted equality used in
+  [CXXIX](../doc/ordered-kernel.md) and [CXXX](../doc/guarded-composition.md).
+- `Chain.compile`, `compile_snoc_guard` and
+  `chain_restricted_equality` extend the calculus to arbitrary finite
+  chains with possibly different intermediate types. The recursive
+  guard uses the replacement prefix.
+- `restricted_image` and `further_restriction` isolate the integrality
+  witness and further restriction steps under their explicit premises.
+- The integer axis, shear and swap controls include a stale-guard
+  counterexample and a chain with a different output type.
+
+These are mathematical models, not proofs of the Python matrix checker,
+canonical-filtration solver, graph contextual rewrite engine, or
+arithmetic index calculations. During the paired implementation audit,
+exact coefficient validation was tightened on directly constructed
+ordered-kernel and composed certificates: floating-point, Boolean,
+mutable and one-shot reference matrices cannot pass certificate replay
+through permissive Python numerical equality. Public factories still
+normalize valid exact matrix inputs. No Mathlib or toolchain change.
