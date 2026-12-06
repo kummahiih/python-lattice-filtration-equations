@@ -149,6 +149,23 @@ class MarkdownMathTests(unittest.TestCase):
         self.assertTrue(balanced_environments(r"\begin{matrix}1\end{matrix}"))
         self.assertFalse(balanced_environments(r"\begin{matrix}1\end{aligned}"))
 
+    def test_routing_formulas_have_mobile_fallback(self):
+        source = (ROOT / "doc" / "shortest-path-benchmark.md").read_text(encoding="utf-8")
+        primary, rest = source.split("<details>", 1)
+        typeset, tail = rest.split("</details>", 1)
+        primary += tail
+        for equation in (
+            "h(x) = ∑ⱼ ‖Pⱼ(t − x)‖.",
+            "h(x) ≤ ∑ⱼ ‖Pⱼ(y − x)‖ + h(y)",
+            "= ‖y − x‖ + h(y).",
+            "g(v) ≤ g(u) + w(u,v)",
+            "g(u) + w(u,v) + h(v) ≥ g(t).",
+            "4√2 + 3√3",
+        ):
+            self.assertIn(equation, primary)
+        self.assertEqual(list(math_lines(primary)), [])
+        self.assertEqual(len(list(math_lines(typeset))), 5)
+
     def test_moire_formulas_have_plain_text_fallback(self):
         source = (ROOT / "doc" / "moire-lattices.md").read_text(encoding="utf-8")
         self.assertIn("1 / (2 sin(θ/2)) = √401 / 2", source)
