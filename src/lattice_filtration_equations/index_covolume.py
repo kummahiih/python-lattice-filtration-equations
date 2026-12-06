@@ -4,8 +4,8 @@ from fractions import Fraction as F
 from math import prod
 
 from .advanced_examples import matmul
-from .gram_bounds import gram_bound, gram_correction
-from .rational_product_formula import product_formula
+from .gram_bounds import GramCorrectionCertificate, _exact_rows, gram_bound, gram_correction
+from .rational_product_formula import ProductFormulaCertificate, product_formula
 from .rational_twists import FiniteRationalTwists, worked_example
 from .transformations import Lattice, exact_matrix, identity_matrix
 
@@ -35,7 +35,8 @@ class GlobalIndexCovolume:
 
     def verify(self):
         try:
-            return (self.gram.verify()
+            return (type(self.gram) is GramCorrectionCertificate
+                    and self.gram.verify()
                     and self.gram == _global_data(self.gram.before.family, self.gram.correction)
                     and self.product == self.gram.after.volume_squared >= 1)
         except (ValueError, ArithmeticError, TypeError, AttributeError):
@@ -140,6 +141,23 @@ class FiniteIndexCovolume:
 
     def verify(self):
         try:
+            if (not _exact_rows(self.family) or type(self.budgets) is not tuple
+                    or type(self.determinant_ledger) is not ProductFormulaCertificate
+                    or type(self.index_factor) is not int
+                    or type(self.volume_factor) is not int
+                    or not self.determinant_ledger.verify()):
+                return False
+            for b in self.budgets:
+                if (type(b) is not PrimeBudget or type(b.prime) is not int
+                        or type(b.allowed) is not tuple
+                        or any(type(name) is not str for name in b.allowed)
+                        or type(b.selected) is not str
+                        or not _exact_rows(b.correction)
+                        or type(b.loss) is not int
+                        or type(b.volume_exponent) is not int
+                        or type(b.ratio) not in (int,F)
+                        or type(b.corrected_gram_det) not in (int,F)):
+                    return False
             schedule = tuple((b.prime, b.allowed, b.selected, b.correction)
                              for b in self.budgets)
             expected = _finite_data(self.model, self.family, schedule)
