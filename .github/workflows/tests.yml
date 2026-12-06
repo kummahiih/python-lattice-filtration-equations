@@ -112,6 +112,7 @@ jobs:
       - run: python -m lattice_filtration_equations.index_covolume
       - run: python -m lattice_filtration_equations.arithmetic_rotation
       - run: python -m lattice_filtration_equations.arithmetic_deformation
+      - run: python -m lattice_filtration_equations.arithmetic_filtration
       - run: python -m lattice_filtration_equations.moire_example
       - run: python -m lattice_filtration_equations.slope_euclidean_threshold
       - run: python -m lattice_filtration_equations.slope_successive_determinants
