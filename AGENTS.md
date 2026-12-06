@@ -21,6 +21,8 @@ Keep the main README short by linking to topical index pages under
 new increments to the appropriate topic index, with links to human-readable
 executable documentation and the runnable example module.
 
+Use Lean as a mathematical design tool when integrating new mathematics: prove reusable invariants and soundness conditions before finalizing the Python design. State proof assumptions and limits explicitly. Keep Python independent of Lean; no bridge, code generation or runtime dependency. Validate Python separately with exact arithmetic, independently checked certificates, reference calculations and counterexample tests. A Lean proof of a model is not a proof of Python correctness.
+
 ## Markdown mathematics
 
 Use GitHub-compatible Markdown mathematics in README files, research documentation and GitHub Wiki pages.
