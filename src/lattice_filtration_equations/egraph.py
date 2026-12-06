@@ -29,7 +29,12 @@ class RewriteWitness:
     after: Any
 
     def verify(self):
-        return context_equal(self.before, self.after)
+        try:
+            return (type(self.rule) is str and bool(self.rule)
+                    and isinstance(self.before,Category) and isinstance(self.after,Category)
+                    and context_equal(self.before,self.after))
+        except (ValueError,TypeError,AttributeError):
+            return False
 
 
 @dataclass(frozen=True)
