@@ -1,6 +1,6 @@
 # Canonical filtrations and exact lattice maps
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII and CIX–CXV.
+[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII and CIX–CXVI.
 
 1. [I — Canonical filtration and symbolic equations](../worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -26,3 +26,4 @@
 - [CXIII — Clearing denominators one prime at a time](../denominator-clearing.md): Exact local correction witnesses, minimal diagonal determinant losses and global coefficient indices. Run `python -m lattice_filtration_equations.denominator_clearing`.
 - [CXIV — Areas, Gram bounds and rational corrections](../gram-bounds.md): Hadamard bounds and exact squared-volume transformations, reusing exterior geometry. Run `python -m lattice_filtration_equations.gram_bounds`.
 - [CXV — One grid, two rational twists](../rational-twists.md): Finite prime-local intersections, a common correction and squared twist volumes. Run `python -m lattice_filtration_equations.rational_twists`.
+- [CXVI — Combining arithmetic index and geometric volume](../index-covolume.md): Exact index–covolume products, separate prime budgets and selected twist ratios. Run `python -m lattice_filtration_equations.index_covolume`.
