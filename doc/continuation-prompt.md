@@ -20,7 +20,8 @@ boundary and radial concentration are not topological holes.
 ## Current checkpoint
 
 The chapter sequence now includes CXXIII, [fundamental-cell concentration](cell-concentration.md),
-and CXXIV, [squared-distance moments and shell bounds](distance-moments.md).
+CXXIV, [squared-distance moments and shell bounds](distance-moments.md),
+and CXXV, [exact discrete lattice shell counts](shell-counts.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -42,7 +43,7 @@ the preceding PR is merged.
 | --- | --- | --- |
 | 1 | CXXIII (implemented) | [Fundamental-cell concentration](cell-concentration.md): exact central volume and boundary-layer fractions of orthogonal Voronoi cells |
 | 2 | CXXIV (implemented) | [Nearest-lattice-point squared-distance moments and certified shell-probability bounds](distance-moments.md) |
-| 3 | CXXV | Exact lattice vector shell counts using truncated generating-function convolution |
+| 3 | CXXV (implemented) | [Exact lattice vector shell counts](shell-counts.md) using truncated generating-function convolution |
 | 4 | CXXVI | Orthogonal lattice packing and covering radii, with exact squared-radius certificates |
 | 5 | CXXVII | Lattice quantization error and normalized second moments; uniform rescaling controls |
 | 6 | CXXVIII | Decompose orthogonal-cell distance moments by canonical slope stages; compare anisotropy and concentration |
@@ -53,7 +54,7 @@ the preceding PR is merged.
 | 11 | Later | High-dimensional lattice covering efficiency |
 | 12 | Later | General lattice concentration inequalities, only with audited hypotheses |
 
-## CXXIII–CXXIV foundations and next step CXXV
+## CXXIII–CXXV foundations and next step CXXVI
 
 For an orthogonal lattice with positive diagonal Gram entries g_i,
 use its centered orthogonal fundamental cell, which is also its
@@ -77,12 +78,15 @@ are implemented; the packing, covering and normalized second moment
 APIs remain future work. Any probability bounds must state the
 distribution and event precisely.
 
-Next implement CXXV: exact counts of integer coefficient vectors with
-specified squared norm for positive rational diagonal Gram matrices.
-Clear denominators explicitly, truncate generating-function convolution
-at a declared exact squared-norm budget, and compare with independent
-small-rank enumeration. Distinguish exact shells from cumulative balls
-and continuous cell-volume probabilities.
+CXXV implements exact discrete shell and closed-ball counts via
+truncated theta convolution for positive rational diagonal Gram
+matrices. Denominators, degree and update budgets are explicit;
+independent small-rank enumeration checks the counts.
+
+Next implement CXXVI: exact squared packing and covering radii for
+orthogonal lattices. Use independent shortest-vector and closest-point
+controls where available, demonstrate the corner attaining the covering
+bound, and preserve exact rational arithmetic.
 
 ## Reading priorities
 
