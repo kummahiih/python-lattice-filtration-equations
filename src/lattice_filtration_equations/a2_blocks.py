@@ -83,7 +83,8 @@ def canonical_ranks(flag):
     Applies the equal-slope extension theorem (examples IX) to certificates
     returned by certify_a2_flag. Decreasing slopes are never reordered.
     """
-    if not all(q.semistable for q in flag.quotients):
+    if (type(flag) is not FlagCertificate or not flag.verify()
+            or not all(q.semistable for q in flag.quotients)):
         return None
     comparisons = tuple(a.compare_slope(b)
                         for a,b in zip(flag.quotients, flag.quotients[1:]))
