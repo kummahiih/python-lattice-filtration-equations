@@ -67,6 +67,58 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 Browse the topic indexes below for all 122 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
+### Library mind map
+
+The map groups the implemented examples by mathematical subject. The
+research roadmap is shown separately from implemented results.
+
+```mermaid
+mindmap
+  root((Lattice research library))
+    Filtrations and structure
+      Canonical slopes and degrees
+      Duality and subquotients
+      Parametric families and symmetry
+      Flags and tensor powers
+    Symbolic category equations
+      Typed lattice maps
+      Incidence deduction
+      Categorical equation solving
+      Factored and lazy metrics
+      Certified rewrites
+    Euclidean lattice arithmetic
+      Exact bases and Gram matrices
+      Exterior and reciprocal lattices
+      Shortest vectors and closest points
+      Symbolic search and benchmarks
+    Module and Gaussian lattices
+      Trace metrics and real places
+      Module structures and projections
+      Gaussian mass and duality
+      ML-KEM mathematical foundations
+    Arithmetic compatibility
+      Rational heights and product formula
+      Local denominators and indices
+      Twists and common kernels
+      Coincidence lattices and moire
+      GRH-inspired elementary examples
+    Crystals and projections
+      Rotations and scaling
+      Periodic levels and motifs
+      Cut-and-project quasicrystals
+      Parent arithmetic filtrations
+      Musical applications
+    Verification
+      Exact certificates
+      Executable examples and tests
+      Lean mathematical models
+    Planned lattice research
+      Fundamental-cell concentration
+      Distance and shell distributions
+      Packing and covering
+      Quantization and slope stages
+```
+
 ### Library application examples
 
 - [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI
