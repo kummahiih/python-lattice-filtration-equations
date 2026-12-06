@@ -73,8 +73,9 @@ theorem cut_lower {V C : Type} (law : CostLaws C)
       exact law.trans (ih hv) hstep
     · have suffix := heuristic_lower law edge weight goal h consistent goalZero tail
       have hstep := law.mono (law.refl (law.add (g u) (weight u v))) suffix
-      rw [law.assoc] at hstep
-      exact law.trans (cutEdge u v huv hu hv) hstep
+      have lower := law.trans (cutEdge u v huv hu hv) hstep
+      rw [law.assoc (g u) (weight u v) c] at lower
+      exact lower
 
 /-- A feasible goal witness attains a lower bound for all walks.
 No assumption about the queue, discovery order or simple paths. -/
