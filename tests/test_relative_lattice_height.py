@@ -90,6 +90,12 @@ class RelativeLatticeHeightTests(unittest.TestCase):
                                  left_ledger=product_formula(4),
                                  right_ledger=product_formula(6)).verify())
 
+    def test_replay_rejects_one_shot_scales(self):
+        c=relative_height((F(2,3),))
+        self.assertTrue(c.verify())
+        self.assertFalse(replace(c,scales=iter(c.scales)).verify())
+        self.assertFalse(replace(c,scales=list(c.scales)).verify())
+
 
 if __name__ == "__main__":
     unittest.main()
