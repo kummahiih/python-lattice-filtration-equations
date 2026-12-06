@@ -68,6 +68,10 @@ class RelativeHeightCertificate:
 
     def verify(self):
         try:
+            if (type(self.scales) is not tuple
+                    or type(self.left) is not LatticeMap
+                    or type(self.right) is not LatticeMap):
+                return False
             q = _scales(self.scales)
             if (self.left, self.right) != _inclusions(q):
                 return False
