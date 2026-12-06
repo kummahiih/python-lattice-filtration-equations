@@ -133,8 +133,15 @@ isotropic and dominant-axis examples and invalid charts.
 The dense Gram and explicit canonical stage bases still
 have a computational cost. This is an elementary local
 orthogonal derivation, with no new dependency, performance
-claim or additional Lean proof. Independence of quotient
-errors in general oblique lattices is not assumed.
+claim. Independence of quotient errors in general oblique lattices
+is not assumed.
+
+The [Lean concentration model](../lean/LatticeConcentration.lean)
+proves the finite integer effective-rank bounds from pairwise squared
+differences and additivity over supplied blocks. Rational clearing,
+canonical geometry, integration and independence remain external.
+Use `p.verify(lattice)` to replay a supplied exact immutable profile
+against the actual lattice before using its scores in later search.
 
 Run the example with:
 

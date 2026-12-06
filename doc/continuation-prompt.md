@@ -7,7 +7,7 @@ Earlier handoffs remain in Git history.
 
 ## 1. Verified checkpoint and workflow
 
-- Main at the time of this update: [fd11828](https://github.com/kummahiih/python-lattice-filtration-equations/commit/fd11828f6874b8d79e143e6ccb5150f9ba67db5b),
+- Main at the time of this update: [1f567b5](https://github.com/kummahiih/python-lattice-filtration-equations/commit/1f567b517825a9ba6228ad5cdff876db7b329010),
   136 completed chapters through CXXXVI.
 - [PR #201](https://github.com/kummahiih/python-lattice-filtration-equations/pull/201):
   certified shortest-path benchmark, merged; all three CI jobs passed.
@@ -88,19 +88,25 @@ tests. Never equate a mathematical model with verified Python execution.
 
 | Order | Formalization target | Scope |
 | --- | --- | --- |
-| 1 | CXXIX–CXXX | [GuardedTransformation.lean](../lean/GuardedTransformation.lean): kernel coverage premise, factor agreement, transported guards, finite typed chains and explicit restriction; implemented in PR #205. |
-| 2 | CXXXI | [GuardedTransport.lean](../lean/GuardedTransport.lean): product, generator and finite-combination congruence, supplied lift law, signed area and all-later finite-family criterion; implemented in PR #206, verify merge and CI before relying on it. |
-| 3 | CXXXIII | [OrthogonalComponents.lean](../lean/OrthogonalComponents.lean): normalized component sections, projector identities, ordered triangular correction cancellation and scaled energy ledger under explicit metric premises; implemented in PR #207, verify merge and CI before relying on it. |
-| 4 | CXXXIV–CXXXV | [ArithmeticGuards.lean](../lean/ArithmeticGuards.lean): finite product bounds, cleared polygon rejection, pulled-back compatibility, quotient representative injection and index ledgers; implemented in PR #208, verify merge and CI before relying on it. |
-| 5 | CVIII, CXXXVI | [CertifiedShortestPath.lean](../lean/CertifiedShortestPath.lean): finite walks, abstract ordered additive costs, consistency, settled-cut optimality, unreachable closure and integer component ledger; implemented in PR #209, verify merge and CI before relying on it. |
-| 6 | LXXV, CXXXII | [WeightedFlagCertificate.lean](../lean/WeightedFlagCertificate.lean): finite dot-product calculus, positive-denominator supporting inequality and coordinate uniqueness; implemented in this increment, subject to CI. |
-| 7 | CXXIII–CXXVIII | Exact finite concentration/moment identities, positive weight effective-rank bounds and stage sums; real integration and probability need separate proofs. |
+| 1 | CXXIX–CXXX | [GuardedTransformation.lean](../lean/GuardedTransformation.lean): kernel coverage premise, factor agreement, transported guards, finite typed chains and explicit restriction; implemented in PR #205, merged after all CI checks. |
+| 2 | CXXXI | [GuardedTransport.lean](../lean/GuardedTransport.lean): product, generator and finite-combination congruence, supplied lift law, signed area and all-later finite-family criterion; implemented in PR #206, merged after all CI checks. |
+| 3 | CXXXIII | [OrthogonalComponents.lean](../lean/OrthogonalComponents.lean): normalized component sections, projector identities, ordered triangular correction cancellation and scaled energy ledger under explicit metric premises; implemented in PR #207, merged after all CI checks. |
+| 4 | CXXXIV–CXXXV | [ArithmeticGuards.lean](../lean/ArithmeticGuards.lean): finite product bounds, cleared polygon rejection, pulled-back compatibility, quotient representative injection and index ledgers; implemented in PR #208, merged after all CI checks. |
+| 5 | CVIII, CXXXVI | [CertifiedShortestPath.lean](../lean/CertifiedShortestPath.lean): finite walks, abstract ordered additive costs, consistency, settled-cut optimality, unreachable closure and integer component ledger; implemented in PR #209, merged after all CI checks. |
+| 6 | LXXV, CXXXII | [WeightedFlagCertificate.lean](../lean/WeightedFlagCertificate.lean): finite dot-product calculus, positive-denominator supporting inequality and coordinate uniqueness; implemented in PR #210, merged after all CI checks. |
+| 7 | CXXIII–CXXVIII | [LatticeConcentration.lean](../lean/LatticeConcentration.lean): finite box-fraction monotonicity, effective-rank bounds via pairwise squares, grouped moment ledgers and finite event inequality; submitted in this increment, subject to CI. |
 
 Do not add Mathlib or upgrade the toolchain without a separate
 review. Record each theorem's exact assumptions and any unproved
 geometric bridge. Require lake build, no admitted theorems, full
 Python CI and source checks. Keep chapter numbering unchanged for
 formalization and bug-fix increments.
+
+Once the last formalization PR is merged and all checks pass, resume
+CXXXVII. The initial Lean phase proves selected mathematical models,
+not full Python correspondence. Keep auditing Python and formalizing
+new reusable rules; do not claim that all six concentration chapters
+are completely formalized.
 
 ### Deferred next research chapter — CXXXVII
 

@@ -529,3 +529,23 @@ bases, tensor representation theory, real convex geometry, or
 Python execution. The paired Python audit checks exact inputs to
 the lower-level convex and common-basis APIs and immutable exact
 stored guide/search data and nested ordered-kernel certificates.
+
+## CXXIII–CXXVIII: finite concentration and stage-moment ledgers
+
+[LatticeConcentration.lean](LatticeConcentration.lean) proves
+dimension monotonicity of cleared central-box fractions, the
+complement identity, positivity and both effective-rank bounds
+for finite integer weight sequences. The upper bound follows from
+an explicit pairwise squared-difference identity rather than an
+assumed Cauchy–Schwarz inequality. Grouped sums preserve the first
+and second weight moments, and a finite weighted event bound
+isolates the arithmetic step of Chebyshev's inequality.
+
+The positive rational scaling bridge, real cell volumes, integrals,
+independence, Voronoi geometry, continuous probabilities, discrete
+theta convolution completeness and AM–GM quantization optimality
+are not proved by this module. The Python moment calculations
+retain their independent integral and geometry tests. The stage
+profile now has an explicit exact immutable replay method against
+the supplied lattice, ready for later guided search. It does not
+turn a moment share into a guard or equality certificate.
