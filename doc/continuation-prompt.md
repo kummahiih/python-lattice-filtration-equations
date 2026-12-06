@@ -25,7 +25,8 @@ CXXV, [exact discrete lattice shell counts](shell-counts.md),
 CXXVI, [packing and covering radii](packing-covering.md),
 CXXVII, [quantization and normalized second moments](quantization.md),
 CXXVIII, [canonical slope-stage concentration](filtration-concentration.md),
-and CXXIX, [ordered-kernel transformation certificates](ordered-kernel.md).
+CXXIX, [ordered-kernel transformation certificates](ordered-kernel.md),
+and CXXX, [compositional guarded transformations](guarded-composition.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -96,14 +97,14 @@ typed lattices and certified saturated flags.
 | Order | Provisional chapter | Integration target |
 | --- | --- | --- |
 | 1 | CXXIX (implemented) | [Ordered-kernel agreement](ordered-kernel.md) as a stage-local typed transformation certificate |
-| 2 | CXXX | Compositional guarded category-equation rewrites and explicit stage restrictions; compare with unconditional typed map saturation |
+| 2 | CXXX (implemented) | [Compositional guarded transformations](guarded-composition.md); pulled-back detectors and explicit restricted typed equality |
 | 3 | CXXXI | Tensor and exterior-power transport of guarded maps; lexicographic ordered-kernel composition with independent exact controls |
 | 4 | CXXXII | Weighted-flag support certificates to propose or prioritize lattice transformation candidates, without confusing a fixed-basis optimum with the global optimum |
 | 5 | CXXXIII | Weak Weyl component maps, triangular corrections and exact operator-norm certificates on small supplied tensor lattices |
 | 6 | CXXXIV | Quantitative maximal-slope or degree bounds as candidate admissibility criteria, only for source hypotheses that have been audited |
 | 7 | Later | Combine arithmetic compatibility kernels, canonical slope stages and concentration ledgers with certificate-preserving rewrites |
 
-### CXXIX foundation and next deliverable CXXX
+### CXXIX–CXXX foundation and next deliverable CXXXI
 
 CXXIX implements the ordered-kernel agreement idea from 20.5–20.6
 and 25.5 as a finite exact lattice specialization. It admits a
@@ -145,17 +146,26 @@ separately preserve its interfaces, contextual semantics and typed
 interpretation. A conditional equality may be used unconditionally
 only after explicit restriction to its certified source.
 
-Next implement CXXX: compositional guarded transformation certificates.
-Composition must transport the guard or prove that the preceding map
-lands in the required stage. Compare exact pullback guards with
-explicit restricted-map composition and the existing unconditional
-map e-graph. Test with a map that does not preserve the stage, and
-with nonprimitive images or different intermediate typed objects.
-Keep conditional equality out of ambient semantic classes. Preserve actual coordinate labels and
-distinguish the ordered weak Weyl kernel filtration from the canonical
-slope filtration; they need not coincide. In tensor products check
-every later inner component, not only one representative row, and
-distinguish dominance order from an arbitrary total order.
+CXXX implements composition by pulling every later detector back
+through the preceding integral replacement prefix. Agreement holds
+on the intersection of the resulting kernels. Explicit entry maps
+are checked column by column, including nonprimitive and zero
+images. Only the restricted integral expressions enter the existing
+unconditional map e-graph; graph contextual equality is checked
+separately. This is a sufficient guard, not a maximal equality
+domain or a general guarded saturation engine.
+
+Next implement CXXXI: tensor and exterior-power transport of
+certified restricted maps. Reuse existing tensor_geometry and
+exterior geometry APIs; distinguish tensoring a restricted map from
+assuming equality on the entire tensor product. Audit Lemma 25.5's
+lexicographic composition and check every later inner component,
+not just one representative row. Start with small exact coordinate
+fixtures, independent Kronecker and signed-minor calculations,
+negative controls and explicit rank/size limits. Preserve actual
+coordinate labels and distinguish ordered weak Weyl kernel flags
+from canonical slope flags; dominance is not an arbitrary total
+order.
 
 ### Research question and evidence
 
