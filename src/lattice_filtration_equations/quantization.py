@@ -23,7 +23,7 @@ class NormalizedSecondMoment:
 
     def compare(self, other):
         """Return -1, 0 or 1 using exact powers, not floating-point roots."""
-        if not isinstance(other, NormalizedSecondMoment):
+        if type(other) is not NormalizedSecondMoment:
             if type(other) not in (int, F):
                 raise ValueError("Expected a normalized moment or exact rational")
             if other <= 0:
@@ -44,6 +44,19 @@ class OrthogonalQuantization:
     mean_squared_error_per_dimension: F
     squared_covolume: F
     normalized_second_moment: NormalizedSecondMoment
+
+    def verify(self, lattice):
+        """Replay the exact error, determinant and normalized positive root."""
+        try:
+            if (type(self.rank) is not int
+                    or any(type(x) not in (int,F) for x in
+                           (self.mean_squared_error,self.mean_squared_error_per_dimension,
+                            self.squared_covolume))
+                    or type(self.normalized_second_moment) is not NormalizedSecondMoment):
+                return False
+            return self==orthogonal_quantization(lattice)
+        except (ValueError,TypeError,AttributeError,ArithmeticError):
+            return False
 
 
 def orthogonal_quantization(lattice):
