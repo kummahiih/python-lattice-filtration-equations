@@ -181,7 +181,8 @@ class CertifiedRewrite:
     def verify(self,*,max_entries=4096,max_bits=1_000_000):
         """Recheck exact map equality and transport; invalid evidence returns False."""
         try:
-            if not isinstance(self.solution,MapSolution) or not self.solution.verify():
+            if (type(self.source) is not GeometryWitness or type(self.target) is not GeometryWitness
+                    or type(self.solution) is not MapSolution or not self.solution.verify()):
                 return False
             if not prove_equal(self.solution.original,self.solution.expression):
                 return False
@@ -190,11 +191,11 @@ class CertifiedRewrite:
         except (ValueError,TypeError,ArithmeticError,AttributeError):
             return False
 
-    def level_transport(self):
+    def level_transport(self,*,max_entries=4096,max_bits=1_000_000):
+        if not self.verify(max_entries=max_entries,max_bits=max_bits):
+            raise ValueError("Invalid certified geometry rewrite")
         if self.source.level is None or self.target.level is None:
             raise ValueError("No level structure supplied")
-        if not self.solution.verify():
-            raise ValueError("Invalid typed rewrite")
         return LevelTransport(self.source.level,self.target.level,self.solution.expression.value)
 
 
