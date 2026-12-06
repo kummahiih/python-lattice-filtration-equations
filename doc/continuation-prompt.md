@@ -26,7 +26,8 @@ CXXVI, [packing and covering radii](packing-covering.md),
 CXXVII, [quantization and normalized second moments](quantization.md),
 CXXVIII, [canonical slope-stage concentration](filtration-concentration.md),
 CXXIX, [ordered-kernel transformation certificates](ordered-kernel.md),
-and CXXX, [compositional guarded transformations](guarded-composition.md).
+CXXX, [compositional guarded transformations](guarded-composition.md),
+and CXXXI, [guarded tensor and exterior transport](guarded-transport.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -98,13 +99,13 @@ typed lattices and certified saturated flags.
 | --- | --- | --- |
 | 1 | CXXIX (implemented) | [Ordered-kernel agreement](ordered-kernel.md) as a stage-local typed transformation certificate |
 | 2 | CXXX (implemented) | [Compositional guarded transformations](guarded-composition.md); pulled-back detectors and explicit restricted typed equality |
-| 3 | CXXXI | Tensor and exterior-power transport of guarded maps; lexicographic ordered-kernel composition with independent exact controls |
+| 3 | CXXXI (implemented) | [Guarded tensor and exterior transport](guarded-transport.md); all later inner components and joint injectivity controls |
 | 4 | CXXXII | Weighted-flag support certificates to propose or prioritize lattice transformation candidates, without confusing a fixed-basis optimum with the global optimum |
 | 5 | CXXXIII | Weak Weyl component maps, triangular corrections and exact operator-norm certificates on small supplied tensor lattices |
 | 6 | CXXXIV | Quantitative maximal-slope or degree bounds as candidate admissibility criteria, only for source hypotheses that have been audited |
 | 7 | Later | Combine arithmetic compatibility kernels, canonical slope stages and concentration ledgers with certificate-preserving rewrites |
 
-### CXXIX–CXXX foundation and next deliverable CXXXI
+### CXXIX–CXXXI foundation and next deliverable CXXXII
 
 CXXIX implements the ordered-kernel agreement idea from 20.5–20.6
 and 25.5 as a finite exact lattice specialization. It admits a
@@ -155,17 +156,23 @@ unconditional map e-graph; graph contextual equality is checked
 separately. This is a sufficient guard, not a maximal equality
 domain or a general guarded saturation engine.
 
-Next implement CXXXI: tensor and exterior-power transport of
-certified restricted maps. Reuse existing tensor_geometry and
-exterior geometry APIs; distinguish tensoring a restricted map from
-assuming equality on the entire tensor product. Audit Lemma 25.5's
-lexicographic composition and check every later inner component,
-not just one representative row. Start with small exact coordinate
-fixtures, independent Kronecker and signed-minor calculations,
-negative controls and explicit rank/size limits. Preserve actual
-coordinate labels and distinguish ordered weak Weyl kernel flags
-from canonical slope flags; dominance is not an arbitrary total
-order.
+CXXXI implements tensor and exterior transport of guarded restricted
+maps, with rational reference matrices, existing tensor and compound
+Gram APIs and explicit dense-entry budgets. The supplied-matrix
+lexicographic control checks joint inner injectivity and all later
+component rows; it does not assert a Weyl decomposition or a new
+canonical flag.
+
+Next implement CXXXII: weighted-flag support certificates to guide
+candidate generation or prioritization. Audit Lemmas 25.9 and 25.11
+and the existing weighted_flag_certificate API. Start with exact
+fixed-basis support and convex membership/supporting inequalities;
+use signed coefficient support, not unsigned graph incidence.
+Separate the global optimum over flags from a fixed-basis optimum.
+Verify any proposed guarded transformation independently with CXXIX
+or CXXX, include rejected candidates and compare with an unguided
+baseline on the same obligations. No automatic global optimizer or
+performance claim without evidence.
 
 ### Research question and evidence
 
