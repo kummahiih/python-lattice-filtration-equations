@@ -24,7 +24,8 @@ CXXIV, [squared-distance moments and shell bounds](distance-moments.md),
 CXXV, [exact discrete lattice shell counts](shell-counts.md),
 CXXVI, [packing and covering radii](packing-covering.md),
 CXXVII, [quantization and normalized second moments](quantization.md),
-and CXXVIII, [canonical slope-stage concentration](filtration-concentration.md).
+CXXVIII, [canonical slope-stage concentration](filtration-concentration.md),
+and CXXIX, [ordered-kernel transformation certificates](ordered-kernel.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -94,7 +95,7 @@ typed lattices and certified saturated flags.
 
 | Order | Provisional chapter | Integration target |
 | --- | --- | --- |
-| 1 | CXXIX | Ordered-kernel agreement as a stage-local typed transformation certificate |
+| 1 | CXXIX (implemented) | [Ordered-kernel agreement](ordered-kernel.md) as a stage-local typed transformation certificate |
 | 2 | CXXX | Compositional guarded category-equation rewrites and explicit stage restrictions; compare with unconditional typed map saturation |
 | 3 | CXXXI | Tensor and exterior-power transport of guarded maps; lexicographic ordered-kernel composition with independent exact controls |
 | 4 | CXXXII | Weighted-flag support certificates to propose or prioritize lattice transformation candidates, without confusing a fixed-basis optimum with the global optimum |
@@ -102,11 +103,15 @@ typed lattices and certified saturated flags.
 | 6 | CXXXIV | Quantitative maximal-slope or degree bounds as candidate admissibility criteria, only for source hypotheses that have been audited |
 | 7 | Later | Combine arithmetic compatibility kernels, canonical slope stages and concentration ledgers with certificate-preserving rewrites |
 
-### First deliverable — CXXIX
+### CXXIX foundation and next deliverable CXXX
 
-Use the ordered-kernel agreement idea from 20.5–20.6 and 25.5 as
-motivation for a finite exact lattice specialization. Do not claim
-that this elementary specialization itself is a new Weyl theorem.
+CXXIX implements the ordered-kernel agreement idea from 20.5–20.6
+and 25.5 as a finite exact lattice specialization. It admits a
+rational reference matrix with an integral replacement, checks
+whole-kernel equality with the actual saturated canonical prefix,
+and materializes only the restricted typed map. It demonstrates
+commuting category routes and rejects ambient e-graph equality.
+Do not claim this elementary specialization is a new Weyl theorem.
 
 For maps with a common typed source and target, a supplied saturated
 stage inclusion J, and later-component map B, check the exact matrix
@@ -140,9 +145,13 @@ separately preserve its interfaces, contextual semantics and typed
 interpretation. A conditional equality may be used unconditionally
 only after explicit restriction to its certified source.
 
-Subsequent composition must transport the guard or prove that the
-preceding map lands in the required stage. Test this with a map that
-does not preserve the stage. Preserve actual coordinate labels and
+Next implement CXXX: compositional guarded transformation certificates.
+Composition must transport the guard or prove that the preceding map
+lands in the required stage. Compare exact pullback guards with
+explicit restricted-map composition and the existing unconditional
+map e-graph. Test with a map that does not preserve the stage, and
+with nonprimitive images or different intermediate typed objects.
+Keep conditional equality out of ambient semantic classes. Preserve actual coordinate labels and
 distinguish the ordered weak Weyl kernel filtration from the canonical
 slope filtration; they need not coincide. In tensor products check
 every later inner component, not only one representative row, and
