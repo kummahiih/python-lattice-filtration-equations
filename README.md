@@ -65,7 +65,7 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 134 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 135 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library mind map
 
@@ -88,6 +88,7 @@ mindmap
       Weighted-flag-guided transformations
       Orthogonal component and triangular certificates
       Quantitative slope and covolume admissibility
+      Arithmetic compatibility inside ordered guards
       Incidence deduction
       Categorical equation solving
       Factored and lazy metrics
@@ -128,7 +129,7 @@ mindmap
         Effective concentration rank
     Planned lattice research
       Primary filtration-certified transformations
-        Arithmetic compatibility and guarded transformations
+        Canonical slope and concentration guided guards
       Secondary concentration research
         Discrete Gaussian concentration
         Arithmetic compatibility concentration
@@ -142,7 +143,7 @@ mindmap
 
 - [High-dimensional lattice cells and concentration](doc/examples/lattice-concentration.md) — CXXIII–CXXVIII
 
-- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXIV
+- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
