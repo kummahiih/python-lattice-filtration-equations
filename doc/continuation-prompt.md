@@ -31,7 +31,8 @@ CXXXI, [guarded tensor and exterior transport](guarded-transport.md),
 CXXXII, [weighted-flag-guided transformations](weight-guided-transformations.md),
 CXXXIII, [orthogonal component certificates](orthogonal-components.md),
 CXXXIV, [quantitative slope admissibility](slope-admissibility.md),
-and CXXXV, [arithmetic compatibility inside ordered guards](arithmetic-guards.md).
+CXXXV, [arithmetic compatibility inside ordered guards](arithmetic-guards.md),
+and CXXXVI, [certified shortest-path benchmark](shortest-path-benchmark.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -108,9 +109,10 @@ typed lattices and certified saturated flags.
 | 5 | CXXXIII (implemented) | [Orthogonal component certificates](orthogonal-components.md); metric adjoints, triangular factors, ordered restrictions and exact norm scales |
 | 6 | CXXXIV (implemented) | [Quantitative slope admissibility](slope-admissibility.md); exact canonical polygon, norm and saturation index ledger |
 | 7 | CXXXV (implemented) | [Arithmetic compatibility inside ordered guards](arithmetic-guards.md); complete pulled-back kernels, index ledgers and restricted equality |
-| 8 | CXXXVI | Canonical slope and distance-moment guidance for guard selection; matched exact search controls |
+| 8 | CXXXVI (implemented) | [Certified shortest-path benchmark](shortest-path-benchmark.md); user-directed comparison using canonical orthogonal components |
+| 9 | CXXXVII | Canonical slope and distance-moment guidance for guard selection; matched exact search controls |
 
-### CXXIX–CXXXV foundation and next deliverable CXXXVI
+### CXXIX–CXXXVI foundation and next deliverable CXXXVII
 
 CXXIX implements the ordered-kernel agreement idea from 20.5–20.6
 and 25.5 as a finite exact lattice specialization. It admits a
@@ -198,7 +200,15 @@ Restricted maps and arithmetic inclusions commute; CXXXIV checks
 actual injective output norm and saturation independently. Current
 scope is the existing rank-two finite twist model and rank-one guard.
 
-Next implement CXXXVI (provisional): use CXXVIII's exact stage
+CXXXVI implements the user-requested shortest-path comparison and
+[benchmark subpage](benchmarks.md). It uses CXXVIII quotient labels
+and CXXXIII metric components for a certified A* heuristic on
+single-component edges. Goal-directed Dijkstra and Euclidean A*
+are matched baselines; original CVIII is an independent control.
+The goal certificate checks consistency and the settled cut.
+No runtime superiority or general Weyl theorem is claimed.
+
+Next implement CXXXVII (provisional): use CXXVIII's exact stage
 moment shares and effective rank to guide selection among supplied
 canonical guarded transformation candidates. Define the objective
 explicitly (for example retain maximum certified mean or variance
