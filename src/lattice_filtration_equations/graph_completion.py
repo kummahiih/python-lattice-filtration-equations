@@ -94,28 +94,49 @@ class Completion:
     raw: object = None
     result: object = None
 
-    def verify(self):
-        """Check a unique graph against the explicit constraints and interface.
+    def verify(self,*,max_patterns=4096):
+        """Replay the finite column count and the unique graph, if any.
 
-        This independently checks the witness, not the search's uniqueness
-        proof. The latter follows from exhaustive independent column choices.
+        Infeasible and ambiguous records are intentionally not successful
+        unique certificates. The caller supplies the replay budget.
         """
-        if self.status!="unique" or self.count!=1 or self.result is None:
+        try:
+            if (self.status!="unique" or type(self.count) is not int or self.count!=1
+                    or self.result is None or self.raw is None
+                    or any(type(x) is not tuple for x in
+                           (self.rows,self.columns,self.unknown,self.relations,
+                            self.residuals,self.column_counts,self.predicted))
+                    or any(type(row) is not tuple or any(type(x) is not int for x in row)
+                           for row in self.relations+self.residuals)
+                    or any(type(x) is not int for x in self.column_counts)
+                    or type(self.pattern_tests) is not int
+                    or any(type(p) is not tuple or len(p)!=2 or type(p[1]) is not tuple
+                           for p in self.predicted)):
+                return False
+            replay = _complete_relations(self.original,self.rows,self.columns,self.unknown,
+                                         self.relations,residuals=self.residuals,
+                                         max_patterns=max_patterns)
+            return (replay.status=="unique" and self.column_counts==replay.column_counts
+                    and self.pattern_tests==replay.pattern_tests
+                    and self.predicted==replay.predicted
+                    and context_equal(self.raw,replay.raw)
+                    and context_equal(self.result,replay.result))
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
             return False
-        expected = _edges(self.original) | frozenset(
-            (u,v) for u,ns in self.predicted for v in ns)
-        if (_edges(self.result)!=expected or self.result.operator is not self.original.operator
-                or self.result.sinks!=self.original.sinks
-                or self.result.sources!=self.original.sources
-                or type(self.result) in (Identity,Zero)):
-            return False
-        return all(sum(c*int((u,v) in expected) for c,u in zip(coeff,self.rows))==target
-                   for coeff,res in zip(self.relations,self.residuals)
-                   for v,target in zip(self.columns,res))
 
 
 def complete_relations(term,rows,columns,unknown,relations,*,residuals=None,
                        max_patterns=256):
+    """Solve exact finite binary constraints; see _complete_relations."""
+    out = _complete_relations(term,rows,columns,unknown,relations,
+                              residuals=residuals,max_patterns=max_patterns)
+    if out.status=="unique" and not out.verify(max_patterns=max_patterns):
+        raise AssertionError("Completion witness failed")
+    return out
+
+
+def _complete_relations(term,rows,columns,unknown,relations,*,residuals=None,
+                        max_patterns=256):
     """Solve exact integer row constraints on a finite binary frame.
 
     Each equation has one named coefficient per row and one integer
@@ -166,10 +187,7 @@ def complete_relations(term,rows,columns,unknown,relations,*,residuals=None,
         if ns:
             raw = raw+C(u)*C(*ns)
     result = _restore_boundary(raw,term)
-    out = Completion(*args,predicted,raw,result)
-    if not out.verify():
-        raise AssertionError("Completion witness failed")
-    return out
+    return Completion(*args,predicted,raw,result)
 
 
 @dataclass(frozen=True)
@@ -286,8 +304,10 @@ def complete_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,max_patter
 
 def relation_pullback(completion,index=0,regularizer=1):
     """Independent typed metric certificate for a completed relation line."""
-    if not completion.verify():
+    if type(completion) is not Completion or not completion.verify():
         raise ValueError("Expected a verified unique completion")
+    if type(index) is not int or not 0<=index<len(completion.relations):
+        raise ValueError("Expected an in-range relation index")
     c,res = completion.relations[index],completion.residuals[index]
     g = framed_gram(completion.result,completion.rows,completion.columns,regularizer)
     norm = sum(x*x for x in res)+regularizer*sum(x*x for x in c)
