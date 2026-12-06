@@ -81,7 +81,7 @@ theorem weighted_support_bound {I : Type} (axes : List I) (x : I → Int)
   induction support with
   | nil => simp [sumTerms]
   | cons t ts ih =>
-    have ht := List.mem_cons.mpr (Or.inl (rfl : t = t))
+    have ht : t ∈ t :: ts := List.mem_cons.mpr (Or.inl rfl)
     have hn := nonnegative t ht
     have hs := supports t ht
     have hm := Int.mul_nonneg hn (show 0 ≤ dot axes x t.2 - dot axes x x by omega)
