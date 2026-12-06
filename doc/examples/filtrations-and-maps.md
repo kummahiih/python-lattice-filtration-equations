@@ -1,6 +1,6 @@
 # Canonical filtrations and exact lattice maps
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII, CIX–CXIX, CXXI and CXXIX–CXXX.
+[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII, CIX–CXIX, CXXI and CXXIX–CXXXI.
 
 1. [I — Canonical filtration and symbolic equations](../worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -34,3 +34,4 @@
 
 - [CXXIX — Ordered-kernel agreement and stage-local transformations](../ordered-kernel.md): Exact canonical kernel certificates, rational reference maps, transported guards and restricted category equations. Run `python -m lattice_filtration_equations.ordered_kernel`.
 - [CXXX — Compositional guarded lattice transformations](../guarded-composition.md): Exact pulled-back guards, ordered composition, explicit entry restrictions and checked typed symbolic/category identities. Run `python -m lattice_filtration_equations.guarded_composition`.
+- [CXXXI — Guarded tensor and exterior transport](../guarded-transport.md): Exact transported restricted maps, compound metrics, dense-entry limits and all-later-component controls. Run `python -m lattice_filtration_equations.guarded_transport`.
