@@ -88,13 +88,16 @@ The remaining inventory for later phases is still open.
 
 ## Phase 3 — squared areas and Gram determinant bounds
 
-- [ ] Unit square, rectangle, and a tilted pair: columns $(1,0)$ and
+- [x] Unit square, rectangle, and a tilted pair: columns $(1,0)$ and
   $(1,2)$ have squared lengths 1 and 5, Gram determinant 4, and
   Hadamard bound 5. Show equality for orthogonal columns, strict inequality
   for the tilted pair, and determinant zero for a dependent pair.
-  Compare [exterior geometry](exterior-geometry.md) before adding a helper.
+  Implemented in [CXIV](gram-bounds.md), reusing exterior geometry for
+  independent signed-minor norm checks. CI for CXIV pending.
   Source: [`covolumeLe_of_normSqAt_le`, `CovolumeLe.sumElim`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L316-L348).
-- [ ] Check the determinant transformation for a rational square correction:
+- [x] Check the determinant transformation for a rational square correction:
+  Implemented in CXIV, including a CXIII denominator witness and a
+  rectangular example in a nonorthogonal metric.
   if $Y$ has independent columns and $G$ is positive definite, then
   $\det((YU)^T G(YU))=\det(U)^2\det(Y^TGY)$.
   Use exact squared volumes and distinguish them from actual covolume.
