@@ -69,6 +69,17 @@ class GramBoundsTests(unittest.TestCase):
         self.assertFalse(replace(w.before, volume_squared=5).verify())
         self.assertFalse(replace(w, after=w.before).verify())
 
+    def test_replay_rejects_nonexact_and_one_shot_witnesses(self):
+        w=gram_correction(self.plane, ((1,0),(0,1)), ((1,0),(0,1)))
+        self.assertTrue(w.verify())
+        for bad in (replace(w.before,gram=((1.0,0),(0,1))),
+                    replace(w.before,volume_squared=True),
+                    replace(w.before,hadamard_bound=1.0)):
+            self.assertFalse(bad.verify())
+            self.assertFalse(replace(w,before=bad).verify())
+        self.assertFalse(replace(w,determinant_squared=1.0).verify())
+        self.assertFalse(replace(w,correction=iter(w.correction)).verify())
+
 
 if __name__ == "__main__":
     unittest.main()
