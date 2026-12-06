@@ -549,3 +549,52 @@ retain their independent integral and geometry tests. The stage
 profile now has an explicit exact immutable replay method against
 the supplied lattice, ready for later guided search. It does not
 turn a moment share into a guard or equality certificate.
+
+
+## Python–Lean coefficient bridge: guarded composition
+
+[GuardedMatrixBridge.lean](GuardedMatrixBridge.lean) is a first explicit
+cross-language certificate checker, rather than a second collection of
+unrelated examples. The Python exporter
+[lean_guarded_bridge.py](../src/lattice_filtration_equations/lean_guarded_bridge.py)
+accepts a verified guarded composition and a permitted integral entry.
+It emits bounded literal integer matrices and closed proof obligations.
+No lattice labels or arbitrary external expressions become Lean source.
+
+For each guarded step the rational difference between reference and
+replacement is factored through the detector, and a positive common
+denominator clears that factor and both maps. Lean checks the matrix
+identity by decidable finite arithmetic. The theorem `act_mul` proves
+matrix-action composition for every integer coefficient vector, and
+`factorMap` uses the existing `factor_agreement` theorem to construct a
+guarded map from the checked factor. The generated proof then uses the
+actual `compose` definition, pulls each detector through the cleared
+replacement prefix, checks its equality to the scaled Python detector,
+and proves entry membership and restricted equality for every coefficient
+vector. The final cleared result is independently checked against the
+Python integral restricted matrix. The original rational coefficients
+are emitted as numerator/denominator pairs, with positive denominators
+and cross-multiplication identities checked in Lean.
+
+| Python evidence | Lean check |
+| --- | --- |
+| Ordered kernel reference and replacement | `factorMap` and cleared factor identity |
+| Exact rational coefficients | Positive denominators and coefficient cross-products |
+| Guarded composition | `act_mul`, `compose`, prefix action equalities |
+| Pulled-back detector | Exact equality with scaled stored detector |
+| Allowed entry | `zero_product_action`, recursive guard membership |
+| Restricted output | `GuardedMap.agreement` and checked matrix equality |
+
+CI now builds the bridge and invokes Lean on proof obligations generated
+from the actual Python implementation: swap/shear, a rational reference
+on a noncoordinate kernel, multiple guards, and a zero entry. Negative
+controls prove that a stale entry and a changed reference fail their
+respective finite matrix conditions. A failed proof fails the CI job.
+
+This checks the exported instances, not every execution of Python. The
+exporter is still part of the representation boundary; correctness of
+Python's rational serialization, canonical-stage discovery, integral
+saturation, full chart coverage and metric interpretation is not proved.
+The factor identity proves whole-detector-kernel agreement directly, so
+the Lean proof does not depend on a Python rank or canonicality claim.
+No Mathlib, new dependency or toolchain change is introduced.
