@@ -1,8 +1,9 @@
 import unittest
+from types import SimpleNamespace
 from fractions import Fraction as F
 from lattice_filtration_equations import context_equal,saturate
 from lattice_filtration_equations.transformations import (
-    Lattice,LatticeMap,TransformationDiagram,identity_matrix,change_basis,
+    Lattice,LatticeMap,Quotient,TransformationDiagram,identity_matrix,change_basis,
     prefix_inclusion,prefix_quotient,map_sum,adapted_quotient_example,
     metric_cancellation_example,noncommuting_example,
 )
@@ -31,6 +32,29 @@ class TransformationTests(unittest.TestCase):
             Lattice("bad",((1,2),(2,1)))
         with self.assertRaises(ValueError):
             Lattice("bad",((1,0),(1,1)))
+
+    def test_map_endpoints_and_integral_quotient_premises(self):
+        l=Lattice("L",((1,0),(0,1)))
+        fake=SimpleNamespace(name="not-a-lattice",rank=1,gram=((-1,),))
+        for source,target,matrix in ((l,fake,((0,1),)),(fake,l,((0,),(1,)))):
+            with self.assertRaises(ValueError):
+                LatticeMap(source,target,matrix)
+        # q=(0,2) has a rational right inverse but misses odd coordinates.
+        t=Lattice("Q",((F(1,4),),))
+        bad=Quotient(LatticeMap(l,t,((0,2),)),
+                     ((0,),(F(1,2),)),((0,0),(0,1)))
+        self.assertFalse(bad.verify())
+        # Non-coordinate primitive row: integral surjectivity despite
+        # a nonintegral orthogonal lift.
+        t=Lattice("Q",((F(1,13),),))
+        good=Quotient(LatticeMap(l,t,((2,3),)),
+                      ((F(2,13),),(F(3,13),)),
+                      ((F(4,13),F(6,13)),(F(6,13),F(9,13))))
+        self.assertTrue(good.verify())
+        t=Lattice("Q",((F(1,4),),))
+        prefix=prefix_quotient(l,1,"Q")
+        self.assertFalse(Quotient(prefix.map,((0.0,),(1,)),
+                                  prefix.projector).verify())
 
     def test_projection_is_not_integral_lift(self):
         l=Lattice("L",((2,1),(1,2)))
