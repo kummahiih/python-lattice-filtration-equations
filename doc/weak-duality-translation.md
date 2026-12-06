@@ -40,7 +40,7 @@ on $L_\nu(U)$ with $\nu=\sum_g a_g\omega_g$. At every real
 place $v$, assume that $\varphi_v(p,p)\le e^{\Omega_v}$ for
 every real flag vector $p$ of unit norm in the induced
 metric $T_v$. Fix a saturated chain $W_g$ with a member of
-rank $g$ whenever $a_g>0$. The conclusion is
+rank $g$ whenever $a_g\gt 0$. The conclusion is
 
 $$
 2\sum_g a_g\deg W_g\le \mathrm{mean}_v\Omega_v.

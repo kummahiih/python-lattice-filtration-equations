@@ -44,7 +44,7 @@ are constants only of $E,g$ and the normalization.
 
 Grayson's volume is the inverse of the product of these measures,
 up to the harmless fixed Haar normalization. Consequently for
-one constant $C_{E,g}>0$ it satisfies
+one constant $C_{E,g}\gt 0$ it satisfies
 
 $$
 \mathrm{vol}_{\mathrm{Grayson}}(W)
@@ -53,8 +53,8 @@ $$
 
 Formula (10.2), not an extra convention at one lane, gives the
 equality of the nonconstant factors. At a fixed rank,
-$\deg W>b$ entails
-$\mathrm{vol}_{\mathrm{Grayson}}(W)<C_{E,g}\exp(-Nb)$.
+$\deg W\gt b$ entails
+$\mathrm{vol}_{\mathrm{Grayson}}(W)\lt C_{E,g}\exp(-Nb)$.
 Apply the stated finiteness import; rank zero contributes only
 the zero lattice. The finite set of ranks gives the source's
 Finiteness claim. For a weak cutoff take a strictly lower

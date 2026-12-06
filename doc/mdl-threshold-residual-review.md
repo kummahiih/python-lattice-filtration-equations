@@ -50,7 +50,7 @@ True
 
 **High-family residual.** The shortest vector has norm one and
 the normalized full determinant exceeds one, so $\mu_{\max}(M)=0$.
-Take $t=-\tfrac12\ln(9/10)>0$. The cut is zero, hence every saturated
+Take $t=-\tfrac12\ln(9/10)\gt 0$. The cut is zero, hence every saturated
 $B$ belongs to $H_t^\uparrow$. But $\mu_{\max}(M/A)=
 -\tfrac12\ln(4/5)>t$, so $A\notin L_t$. The strict comparison is
 exact without evaluating logarithms:
@@ -65,7 +65,7 @@ $2/\mathrm{length}$, with equality at the kernel $\mathbb Z e_2$.
 The full-rank quotient by zero has normalized determinant $\sqrt2$,
 which is smaller. Thus $\mu_{\min}(M)=-\ln2$. Take
 $t=-\ln2$ and $F=M$. Every sublattice is in $L_t^\downarrow$, but
-$\mu_{\min}(A)=-\tfrac12\ln5<t$ and hence $A\notin H_t$:
+$\mu_{\min}(A)=-\tfrac12\ln5\lt t$ and hence $A\notin H_t$:
 
 >>> a.det_squared > 2**2
 True

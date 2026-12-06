@@ -37,8 +37,8 @@ increasing order, with the last already below $3/4$:
     (True, True, True)
 
 The A.7 hypothesis holds on this example:
-$\log(4/3)<1/3$ and $\pi>3$ give $\sqrt{2\pi}s>\sqrt{54}>7$,
-while $\sqrt 2+5<7$ and the first dual minimum is one. The example
+$\log(4/3)\lt 1/3$ and $\pi\gt 3$ give $\sqrt{2\pi}s\gt \sqrt{54}\gt 7$,
+while $\sqrt 2+5\lt 7$ and the first dual minimum is one. The example
 compares masses, without generating samples.
 
 ## A.6(b): stretch the direction normal to the subspace
@@ -68,7 +68,7 @@ bound, not an asserted probability formula; it can exceed one.
 
 ## A.7: keep the exact stretched form in the dual
 
-Let $M$ have rank $r\ge1$, let $\varsigma>0$, and assume
+Let $M$ have rank $r\ge1$, let $\varsigma\gt 0$, and assume
 
 $$
 \sqrt{2\pi}\varsigma\lambda_1(M^*)\ge\sqrt r+5.
@@ -101,9 +101,9 @@ $(r+1)/\varsigma^2$ and the largest is $2/\varsigma^2$.
 With $x=4$, the left side in A.5 is
 $(\sqrt{r+1}+4)/\varsigma\le(\sqrt r+5)/\varsigma$.
 Thus A.5 at $\lambda_0=\lambda_1(M^*)$ bounds the nonzero mass
-by $2e^{-4}$, and the probability by $(1+2e^{-4})/\sqrt2<3/4$.
+by $2e^{-4}$, and the probability by $(1+2e^{-4})/\sqrt2\lt 3/4$.
 An exact scalar check: the first six terms of the exponential
-series give $e^4>40$, and $\sqrt2>7/5$ by squaring, so the
+series give $e^4\gt 40$, and $\sqrt2\gt 7/5$ by squaring, so the
 ratio is less than $(1+1/20)/(7/5)=3/4$.
 
 ## Source concordance and what is checked

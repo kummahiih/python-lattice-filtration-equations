@@ -23,7 +23,7 @@ and rank-two quotients we already have exact semistability checks.
 A flag with semistable successive quotients and strictly increasing
 slopes is the canonical filtration by its defining characterization.
 For squared covolumes $`d_1,d_2`$ and ranks $`r_1,r_2`$ the slope comparison is
-$`d_1^{r_2}<d_2^{r_1}`$. No logarithms or floating-point approximations are needed.
+$`d_1^{r_2}\lt d_2^{r_1}`$. No logarithms or floating-point approximations are needed.
 
     >>> from lattice_filtration_equations.coupled_examples import certify_flag, units
     >>> f = certify_flag(((1,0,0),(0,4,0),(0,0,25)),units(3),(0,2,3))

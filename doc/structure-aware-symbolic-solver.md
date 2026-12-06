@@ -25,7 +25,7 @@ lambda, define
 
 $$
 \begin{aligned}
-G&=AA^T+\lambda I\\
+G&=AA^T+\lambda I\cr 
 \|v\|_G^2&=\|A^Tv\|_2^2+\lambda\|v\|_2^2.
 \end{aligned}
 $$
@@ -54,7 +54,7 @@ not the canonical filtration of the full row lattice.
 
 The worked example uses six common destinations and one distinct destination
 per row. Its Gram matrix is ((8,6),(6,8)), determinant 28. The shortest
-difference has squared length 4, so $4^2<28$ and the canonical filtration
+difference has squared length 4, so $4^2\lt 28$ and the canonical filtration
 has a rank-one intermediate stage. The factorization shares the common
 neighborhood and keeps each residual row.
 

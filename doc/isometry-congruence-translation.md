@@ -56,14 +56,14 @@ $$
  \le\lVert hy\rVert+\lVert y\rVert=2\lVert y\rVert.
 $$
 
-Thus $\lVert v\rVert\le\lVert y\rVert/2<\lVert y\rVert$ and
+Thus $\lVert v\rVert\le\lVert y\rVert/2\lt \lVert y\rVert$ and
 minimality forces $hv=v$. Apply the isometry to the pairing:
 
 $$
 b(y,v)=b(hy,hv)=b(y+4v,v)=b(y,v)+4b(v,v).
 $$
 
-This contradicts $b(v,v)>0$. Thus $h$ fixes every lattice
+This contradicts $b(v,v)\gt 0$. Thus $h$ fixes every lattice
 point and hence its rational span. Congruence modulo two would
 instead give $\lVert v\rVert\le\lVert y\rVert$; the strict
 comparison that forces $v$ to be fixed is then unavailable.

@@ -78,9 +78,9 @@ projection of the target and restriction of the source give
 the equivariant map $W_{\mu,S}$ with this same normalization.
 
 Write $d_{ab}(\mu)=\mu_a-\mu_b+b-a$. The squared scale is
-the product of $d_{ab}(\mu)/(d_{ab}(\mu)-1)$ over $a<b$ with
+the product of $d_{ab}(\mu)/(d_{ab}(\mu)-1)$ over $a\lt b$ with
 $a$ outside $S$ and $b$ in $S$. The strip condition gives
-$\mu_a>\mu_b$ for all those crossing pairs and ensures
+$\mu_a\gt \mu_b$ for all those crossing pairs and ensures
 all displayed denominators are positive. Denote the product by
 $\Pi_S(\mu)$.
 
@@ -139,7 +139,7 @@ even for the valid strip selecting the first row at zero shape.
 ## Telescope in the tableau order
 
 Put $d_a(\mu)$ equal to the product of $d_{ab}(\mu)$ over
-$b>a$, and $\Psi_S(\mu)$ equal to the product of $d_a(\mu)$
+$b\gt a$, and $\Psi_S(\mu)$ equal to the product of $d_a(\mu)$
 over $a$ outside $S$. Then
 $\Pi_S(\mu)=\Psi_S(\mu)/\Psi_S(\mu+\epsilon_S)$.
 The $d_a$ decrease with $a$ and are at least one.

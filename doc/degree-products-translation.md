@@ -31,7 +31,7 @@ $$
 \mu(M\otimes N)=\mu(M)+\mu(N).
 $$
 
-For the second identity divide by $rs>0$. This proof does not identify category multiplication with the tensor product of metrics.
+For the second identity divide by $rs\gt 0$. This proof does not identify category multiplication with the tensor product of metrics.
 
 For the exterior power, let $1\le g\le r$. Its basis is indexed by the $g$-element subsets $S$ of the $r$ basis indices, and its coefficient ideal at $S$ is the product of the $\mathfrak a_i$ for $i\in S$. Each index belongs to $b=\binom{r-1}{g-1}$ subsets, because removing that index leaves a freely chosen $(g-1)$-element subset of the remaining $r-1$. The Gram is the compound matrix of all minors of size $g$, with rows and columns both indexed by supports. The exterior power of a unitary is unitary for the induced metric, since the determinant of pairings is preserved. After unitary diagonalization the eigenvalues are the products of original eigenvalues over these same supports. Their product is therefore $(\det G)^b$. The same exponent $b$ occurs in both the metric and ideal terms of the degree, hence
 
@@ -55,7 +55,7 @@ Here each row is `O*(C(i)*C(columns))*O` and the union starts at ordinary `C()`.
 
 ## Scaling at each place
 
-Let $u_v>0$ scale the Hermitian form at place $v$, not the length itself. The Gram determinant scales by $u_v^r$, since every row of a rank-$r$ Gram is multiplied by $u_v$. The fractional ideal data do not change. With the source's weighted mean and its $-1/2$ factor in (10.2), the degree changes by $-(r/2)\mathrm{mean}_v\ln u_v$. Dividing by $r>0$ gives
+Let $u_v\gt 0$ scale the Hermitian form at place $v$, not the length itself. The Gram determinant scales by $u_v^r$, since every row of a rank-$r$ Gram is multiplied by $u_v$. The fractional ideal data do not change. With the source's weighted mean and its $-1/2$ factor in (10.2), the degree changes by $-(r/2)\mathrm{mean}_v\ln u_v$. Dividing by $r\gt 0$ gives
 
 $$
 \mu(M,uh)=\mu(M,h)-\tfrac12\mathrm{mean}_v\ln u_v.

@@ -35,7 +35,7 @@ distinguish the metric quotient, the actual image, and its saturation.
 
 In the [pinned paper, printed pp. 64–65](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf),
 let $X$ be a module lattice of ring degree $n$, $A$ saturated with
-module-rank-one quotient $P=X/A$, $\lambda>0$, and $F$ a saturated
+module-rank-one quotient $P=X/A$, $\lambda\gt 0$, and $F$ a saturated
 submodule not contained in $A$ with $\det F\le\lambda^{\mathrm{rk}_{\mathbb Z}F}$.
 Let $D=F\cap A$ have module rank $j$. The assertion is
 

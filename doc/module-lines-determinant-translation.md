@@ -54,7 +54,7 @@ are no proper real sublattices; it identifies a particular
 minimizer using the module invariance theorem.
 
 **(c) Saturation, Hadamard, containment.** For $x\ne0$, its
-orbit $\zeta^i x$ for $0\le i<n$ spans $Rx$ integrally,
+orbit $\zeta^i x$ for $0\le i\lt n$ spans $Rx$ integrally,
 since $R$ has the power basis and $\zeta^n=-1$.
 These vectors are independent because a nonzero $x$ embeds
 a copy of the field span $K$ into the ambient $K$-space;
@@ -85,7 +85,7 @@ $D$ for its squared covolume. In an integral basis of the
 actual lattice or quotient, $D$ is the determinant of its
 Gram matrix. It is positive and rational if the metric is
 rational; for the quotient use the Schur complement.
-Given $u=\lambda^{2a}\in\mathbb Q_{>0}$ with integer $a\ge1$,
+Given $u=\lambda^{2a}\in\mathbb Q_{\gt 0}$ with integer $a\ge1$,
 raise both sides to $2ar$. It is a strictly increasing map
 on positive numbers and
 

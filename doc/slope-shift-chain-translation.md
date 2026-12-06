@@ -52,8 +52,8 @@ maxima. With $F=M^{\ge t}$ the projection $F\to Q$
 vanishes by Lemma 10.6 with $c=0$. Thus $F\subseteq A$.
 Now the map $F\hookrightarrow A$ is an isometry onto its
 image and also vanishes by the same lemma, since
-$\mu_{\max}(A)<t$. This forces $F=0$. The defining quotient
-condition for $F$ then says $\mu_{\max}(M)<t$. This holds
+$\mu_{\max}(A)\lt t$. This forces $F=0$. The defining quotient
+condition for $F$ then says $\mu_{\max}(M)\lt t$. This holds
 for every $t$ strictly above the larger piece maximum, so
 the desired weak bound follows. Taking $t$ equal to the
 larger maximum would not justify the strict premise.
@@ -75,7 +75,7 @@ $(M/A)/(F/A)$ isometrically with $M/F$, because minimizing
 over the two nested subspaces agrees with minimizing over
 $F$. No integral choice of shortest representative is
 assumed. Apply 10.6 again, now to $g$, since
-$\mu_{\min}(Q)\ge t>\mu_{\max}(T)$. The surjective zero
+$\mu_{\min}(Q)\ge t\gt \mu_{\max}(T)$. The surjective zero
 map forces $T=0$, so $F=M$ and $\mu_{\min}(M)\ge t$.
 
 For an exact case with both inequalities strict, the ambient Gram is

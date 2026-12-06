@@ -21,7 +21,7 @@ e-graph or a general canonical filtration algorithm.
 
 ## 43. Two equal components, either sign
 
-Write $a>0,\quad 0\le t<a,\quad b=st$ with $s=\pm1$. Thus $t=|b|$.
+Write $a\gt 0,\quad 0\le t\lt a,\quad b=st$ with $s=\pm1$. Thus $t=|b|$.
 The coordinate blocks are aH. The mixed first generator is
 $(1,-s)$, with complement $(0,1)$; the determinant of this basis is 1.
 The pullback expansion is $aH+aH-2tH=2(a-t)H$.
@@ -44,8 +44,8 @@ $(dH)^{-1}=d^{-1}H^{-1}$. Both pivots are positive on the domain,
 which also proves positivity of the original Gram by congruence.
 Saturation follows from the unimodular basis tensored with $`I_2`$.
 
-The strict inequality $2(a-t)<(a+t)/2$ is equivalent to $3a<5t$.
-Thus the mixed rank-two stage is canonical exactly when $t>3a/5$
+The strict inequality $2(a-t)\lt (a+t)/2$ is equivalent to $3a\lt 5t$.
+Thus the mixed rank-two stage is canonical exactly when $t\gt 3a/5$
 (for this proposed full two-stage flag). The opposite sign
 changes the actual sublattice, not the inequality.
 
@@ -113,13 +113,13 @@ $$
 T=\begin{pmatrix}1&0&0\cr x&1&0\cr y&z&1\end{pmatrix},\qquad D=\mathrm{diag}(p,q,r)
 $$
 
-and $p,q,r>0$ with x,y,z arbitrary real scalars (rational in
+and $p,q,r\gt 0$ with x,y,z arbitrary real scalars (rational in
 the executable specialization). Return $K=B^{-T}AB^{-1}$.
 Explicitly A has entries
 
 $$
 \begin{aligned}
-A_{11}&=p,& A_{12}&=px,& A_{13}&=py,\\
+A_{11}&=p,& A_{12}&=px,& A_{13}&=py,\cr 
 A_{22}&=px^2+q,& A_{23}&=pxy+qz,& A_{33}&=py^2+qz^2+r.
 \end{aligned}
 $$
@@ -132,8 +132,8 @@ $$
 
 and subtracting the second leaves r. These are exact symbolic
 cancellations, not fits to samples. The triangular congruence
-also proves positivity iff $p,q,r>0$. The proposed full strict
-flag has ranks 0,2,4,6 iff $p<q<r$ on that domain.
+also proves positivity iff $p,q,r\gt 0$. The proposed full strict
+flag has ranks 0,2,4,6 iff $p\lt q\lt r$ on that domain.
 For $p\le q\le r$, merge adjacent equal pivots using the extension
 argument above; decreasing pivots leave this flag inconclusive.
 There is no assertion that arbitrary coupling produces this flag.

@@ -12,12 +12,12 @@ finds every sublattice.
 ## 45. Two isometries restrict the possible canonical stages
 
 Let $`H=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$, $`K=\begin{pmatrix}a&b\cr b&a\end{pmatrix}`$, $G=K\otimes H$ with
-$a>0$ and $|b|<a$. Write an ambient coefficient vector as (u,v) with
+$a\gt 0$ and $|b|\lt a$. Write an ambient coefficient vector as (u,v) with
 $u,v\in\mathbb R^2$. Two integral unimodular isometries are
 
 $$
 \begin{aligned}
-S(u,v)&=(v,u),\\
+S(u,v)&=(v,u),\cr
 R(u,v)&=(Ju,Jv),\qquad J=\begin{pmatrix}0&-1\cr 1&1\end{pmatrix}.
 \end{aligned}
 $$
@@ -65,14 +65,14 @@ $`d_s=12(a+sb)^2`$, $s=\pm1$. They are semistable by the
 rank-two criterion explained in the preceding collection.
 
 The slope of a rank-two stage is $`\log(d_s)/4`$ and that of L is
-$\log(D)/8$, so a destabilizing stage has $`d_s^2<D`$. All quantities
+$\log(D)/8$, so a destabilizing stage has $`d_s^2\lt D`$. All quantities
 being positive, this is equivalent to
 
 $$
 \begin{aligned}
-4(a+sb)^2&<a^2-b^2\\
-\iff (a+sb)(3a+5sb)&<0\\
-\iff 3a+5sb&<0.
+4(a+sb)^2&\lt a^2-b^2\cr
+\iff (a+sb)(3a+5sb)&\lt 0\cr
+\iff 3a+5sb&\lt 0.
 \end{aligned}
 $$
 
@@ -96,8 +96,8 @@ The complete classification on the positive-definite domain is:
 | Condition | Canonical ranks | First proper stage |
 | --- | --- | --- |
 | $5\lvert b\rvert\le3a$ | 0,4 | None |
-| $5b>3a$ | 0,2,4 | W- |
-| $-5b>3a$ | 0,2,4 | W+ |
+| $5b\gt 3a$ | 0,2,4 | W- |
+| $-5b\gt 3a$ | 0,2,4 | W+ |
 
     >>> from fractions import Fraction as F
     >>> from lattice_filtration_equations.equal_classification import classify_equal

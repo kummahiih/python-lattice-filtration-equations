@@ -169,8 +169,12 @@ The remaining inventory for later phases is still open.
   intersections. Tests and executable documentation added; PR #177 CI passed.
 - [x] [CXVIII](arithmetic-deformation.md): finite rational linear deformations
   with common congruence kernels via dual HNF, exact local witnesses and
-  actual geometric coordinate columns; CI pending. Independent shear
+  actual geometric coordinate columns; PR #178 CI passed. Independent shear
   constraints differ from repeated constraints at one prime.
+- [x] [CXIX](moire-lattices.md): illustrated rational moiré overlay using the
+  arithmetic rotation and common-kernel certificates, exact shared sites and
+  a reproducible SVG. PR #179 CI passed on its development base; the
+  combined moiré and Markdown compatibility PR must pass CI on main.
 - [ ] Next: checked arithmetic/geometric rewrite examples preserving
   the coordinate maps and relevant quotient labels, not just Gram metrics.
   Defer general symbolic rewrites and auxiliary-vector estimates until

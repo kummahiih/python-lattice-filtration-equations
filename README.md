@@ -61,11 +61,11 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 118 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 119 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library application examples
 
-- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXVIII
+- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
@@ -88,6 +88,7 @@ and geometric ingredients, not a reconstruction or verification of RH/GRH.
 - [CXVI — Index–covolume inequality](doc/index-covolume.md)
 - [CXVII — Rational rotations and coincidence lattices](doc/arithmetic-rotation.md)
 - [CXVIII — Rational shears and common congruence kernels](doc/arithmetic-deformation.md)
+- [CXIX — Illustrated moiré patterns and coincidence lattices](doc/moire-lattices.md)
 
 See the [GRH salvage roadmap](doc/grh-geometry-salvage-2026-12-06.md)
 and [research neighbors](neighbors.md) for the source declarations,

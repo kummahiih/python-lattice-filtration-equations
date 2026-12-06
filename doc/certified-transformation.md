@@ -9,7 +9,7 @@ For distinct rows with finite duplicate-free neighborhoods X and Y, the
 model computes $c=|X\cap Y|$, $x=|X\setminus Y|$ and $y=|Y\setminus X|$
 from the same lists that define the row-star expressions. It forms
 $`G=\begin{pmatrix}c+x+r&c\cr c&c+y+r\end{pmatrix}`$. A positive integer regularizer r, nonempty
-common neighborhood, and $(x+y+2r)^2<\det G$ select the proposal.
+common neighborhood, and $(x+y+2r)^2\lt \det G$ select the proposal.
 
 The main theorem, `guidedCandidate_sound`, assumes the original ordinary
 term's edges consist of those two stars and the unchanged rest. If the

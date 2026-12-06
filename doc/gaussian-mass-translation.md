@@ -43,7 +43,7 @@ The executable example uses rational intervals with these endpoints.
 
 Source: [Paper 1](source-proof-index.md), Appendix A.2, Lemma A.2(a,c), printed p. 248.
 Let $L$ be a full lattice in its Euclidean span of dimension $m$,
-$c$ belong to that span, and $s>0$. Write $\rho_s(x)=e^{-\pi
+$c$ belong to that span, and $s\gt 0$. Write $\rho_s(x)=e^{-\pi
 \|x\|^2/s^2}$ and sum this weight over a discrete set to get its
 mass. The dual $L^*$ is taken in the same span. In dimension zero
 the only coset has mass one and both conclusions are identities.

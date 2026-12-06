@@ -60,7 +60,7 @@ $\zeta^n=-I$. The action of $t$ is $\zeta$.
 This does not say the lattice is free as an $R$-module.
 Indeed rank here is the dimension after extension to
 $K=\mathbb Q[t]/(t^n+1)$. The polynomial $t^n+1$ is irreducible
-over $\mathbb Q$: for $n>1$ substitute $t=v+1$ and apply
+over $\mathbb Q$: for $n\gt 1$ substitute $t=v+1$ and apply
 Eisenstein at two since modulo two the polynomial becomes $v^n$,
 and its constant term is two. Degree one is immediate.
 For any invariant sublattice $W$, its rational span is then a
@@ -108,7 +108,7 @@ not redefine the minimum over a different universe.
 
 For the coefficient model in the source, the $n$ complex
 embeddings send $t$ to its $n$ roots of $-1$. The sum of
-$z^{i-j}$ over these roots is zero for distinct $0\le i,j<n$
+$z^{i-j}$ over these roots is zero for distinct $0\le i,j\lt n$
 and $n$ for $i=j$. For a coefficient vector this gives the
 canonical-embedding squared norm equal to $n$ times the squared
 coefficient norm. Multiplication by $t$ permutes the
@@ -121,7 +121,7 @@ In particular $R^k$ is the standard integer lattice of rank
 $kn$. An integer basis matrix of any rank-$d$ sublattice has
 squared covolume the sum of squares of its $d$-row minors,
 at least one. Thus $R^k$ is semistable and has the one-step
-filtration for $k>0$.
+filtration for $k\gt 0$.
 
 ## Source concordance and what is checked
 

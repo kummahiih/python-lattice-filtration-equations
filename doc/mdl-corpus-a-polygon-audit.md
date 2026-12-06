@@ -45,12 +45,12 @@ paragraph is not an A proof obligation. No scores computed.
 
 Let $p$ be the true profile, $q$ the finite candidate profile, $g$ a
 proper rank and $S=p(g-1)+p(g+1)$. Once the declared gap satisfies
-$S+2\eta<2p(g)$ and $p(g)\le q(g)+\eta$, we have $S<2q(g)$.
+$S+2\eta\lt 2p(g)$ and $p(g)\le q(g)+\eta$, we have $S\lt 2q(g)$.
 The catalog must have an attaining witness at that rank, by leastness
 and the strict corner; no inference from the rank-only incidence graph.
 Let $W$ be that witness and $Y$ the canonical term at $g$. Their scalar
 ledger is
-$2\deg W\le\deg W+\deg Y\le D\le O\le S<2q(g)=2\deg W$
+$2\deg W\le\deg W+\deg Y\le D\le O\le S\lt 2q(g)=2\deg W$
 if $W$ and $Y$ are distinct. Here $D$ is the sum of degrees of their
 intersection and saturated sum, and $O$ is the corresponding outer
 polygon cap. It follows that every genuine attaining witness is $Y$;

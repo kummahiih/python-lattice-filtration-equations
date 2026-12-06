@@ -9,7 +9,7 @@ sees one factor downstairs.
 
 ## 1. One fraction, five places
 
-For a nonzero rational $q=a/b$ in lowest terms with $b>0$, write
+For a nonzero rational $q=a/b$ in lowest terms with $b\gt 0$, write
 $v_p(q)$ for the exponent of $p$ in $\lvert a\rvert$ minus the exponent
 in $b$. The finite-place absolute value is $\lvert q\rvert_p=p^{-v_p(q)}$.
 All unlisted primes have exponent zero and contribute 1.

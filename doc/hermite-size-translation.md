@@ -79,7 +79,7 @@ hypothesis matters: arbitrary unimodular row changes can
 make entries large while keeping the Gram determinant.
 For example a shear of the standard two-row basis by
 adding three times one row to the other has $d=1$ but
-an entry $3>2d^2$.
+an entry $3\gt 2d^2$.
 
 ## C.1(c): why the basis has few bits, and what its frame computes
 
@@ -91,7 +91,7 @@ $\beta$ the encoded size of $Q$. For any row combination
 of $T$, the ambient comparison gives a comparison of
 restricted forms $TQT^T\ge\tau TT^T$. Both restricted
 forms are positive definite when the rows are independent
-and $g>0$. Conjugate the first by the inverse square root
+and $g\gt 0$. Conjugate the first by the inverse square root
 of the second *unscaled* form $TT^T$ to obtain eigenvalues
 at least $\tau$. Taking their product proves
 

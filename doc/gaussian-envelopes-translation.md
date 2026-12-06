@@ -19,13 +19,13 @@ For this witness the hypothesis of A.5 holds without estimating
 $\pi$ or a tail numerically. Squaring the trace-and-norm condition
 and multiplying by $\log256/\pi$ reduces it to
 $1+4\log2+4\sqrt{\log2}\le16\log2$, which follows from
-$1/2<\log2<1$ by integrating $1/t$ over $[1,2]$.
-Also $x=\log4>1$ and $\lambda_1(\mathbb Z)=1$.
+$1/2\lt \log2\lt 1$ by integrating $1/t$ over $[1,2]$.
+Also $x=\log4\gt 1$ and $\lambda_1(\mathbb Z)=1$.
 
 For A.6(a) use basis $(1,0),(1/2,1)$. Both orthogonalized lengths
 are one. Choose a width with $e^{-\pi/s^2}=1/16$. This has
-$s>1$: the first three terms of the exponential series at $3/4$
-give more than two, so $\log16<3<\pi$.
+$s\gt 1$: the first three terms of the exponential series at $3/4$
+give more than two, so $\log16\lt 3\lt \pi$.
 The conditional horizontal sum is centered for even second
 coordinate and half-shifted for odd second coordinate, after
 reindexing by integers. Centered domination bounds every row,
@@ -55,7 +55,7 @@ the relative graph operation can be reused on a larger frame.
 
 Let $b$ be the original inner product on the common span of
 $\Lambda$ and $L$, and let $S$ be positive definite.
-For a set $Z$ write $\rho_S(Z)=\sum_{z\in Z}e^{-\pi S(z,z)}$. Choose $0<\lambda_0\le\lambda_1(\Lambda)$ and $x\ge1$.
+For a set $Z$ write $\rho_S(Z)=\sum_{z\in Z}e^{-\pi S(z,z)}$. Choose $0\lt \lambda_0\le\lambda_1(\Lambda)$ and $x\ge1$.
 Relative to the $S$ inner product, $b(z,z)=S(z,Az)$ with
 $A$ positive and self-adjoint. In an $S$-orthonormal basis the
 trace and operator norm of $A$ are the printed
@@ -67,7 +67,7 @@ $$
 \le\sqrt{2\pi}\lambda_0 .
 $$
 
-At width $\varsigma>0$ in the $S$ metric the weighting form
+At width $\varsigma\gt 0$ in the $S$ metric the weighting form
 is $S/\varsigma^2$. The centered quadratic tail in [XLVIII](gaussian-tilt-translation.md)
 bounds the fraction of this mass with $b(z,z)\ge\varsigma^2
 \lambda_0^2$ by $\epsilon=e^{-x}$. The threshold condition
@@ -95,7 +95,7 @@ were above the first minimum.
 ## A.6(a): eliminate one conditional sum at a time
 
 Let $e_1,\ldots,e_m$ be the given basis and $\widetilde e_i$
-its Gram–Schmidt vectors. Assume $R_1>0$ and $\lVert\widetilde e_i\rVert\le
+its Gram–Schmidt vectors. Assume $R_1\gt 0$ and $\lVert\widetilde e_i\rVert\le
 R_1\le s$. In orthogonal coordinates the $i$-th coefficient
 of $\sum_i z_i e_i$ is $z_i+c_i(z_{i+1},\ldots,z_m)$, so
 the Gaussian weight is the product of the one-dimensional
@@ -121,9 +121,9 @@ $$
 \le\frac{201}{100}e^{-\pi a^2}.
 $$
 
-For the last constant, $\pi>3$ and the nonnegative terms of
-the exponential series through degree four show $e^9>201$,
-hence $e^{-3\pi}<1/201$. Since $s_i\ge s/R_1$, every
+For the last constant, $\pi\gt 3$ and the nonnegative terms of
+the exponential series through degree four show $e^9\gt 201$,
+hence $e^{-3\pi}\lt 1/201$. Since $s_i\ge s/R_1$, every
 centered factor is at most
 $s_i(1+(201/100)e^{-\pi s^2/R_1^2})$. Multiply and use
 centered Poisson once more: $\rho_s(L)=\rho_{1/s}(L^*)
