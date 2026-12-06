@@ -18,7 +18,11 @@ class MapWitness:
     after: MapExpr
 
     def verify(self):
-        return prove_equal(self.before,self.after)
+        try:
+            return (type(self.rule) is str and bool(self.rule)
+                    and prove_equal(self.before,self.after))
+        except (ValueError,TypeError,AttributeError,ArithmeticError):
+            return False
 
 
 @dataclass(frozen=True)
@@ -41,9 +45,23 @@ class MapSolution:
         return structural_cost(self.expression,self.objective)
 
     def verify(self):
-        return (prove_equal(self.original,self.expression)
-                and self.cost<=self.original_cost
-                and all(w.verify() for w in self.witnesses))
+        try:
+            if (type(self.original) is not MapExpr or type(self.expression) is not MapExpr
+                    or type(self.objective) is not str or self.objective not in ("compact","factored")
+                    or any(type(x) is not int for x in (self.enodes,self.eclasses,self.rounds))
+                    or not 1<=self.eclasses<=self.enodes or self.rounds<0
+                    or type(self.stop_reason) is not str
+                    or self.stop_reason not in ("round_budget","fixed_point","node_budget")
+                    or type(self.witnesses) is not tuple or not self.witnesses
+                    or any(type(w) is not MapWitness or not w.verify() for w in self.witnesses)):
+                return False
+            # The audit log is not a linear derivation, but its final
+            # extraction witness must actually name the claimed endpoints.
+            return (self.witnesses[-1]==MapWitness("extraction",self.original,self.expression)
+                    and prove_equal(self.original,self.expression)
+                    and self.cost<=self.original_cost)
+        except (ValueError,TypeError,AttributeError,ArithmeticError):
+            return False
 
 
 class MapBudgetExceeded(Exception):
@@ -61,6 +79,8 @@ class TransformationEGraph:
         self.witnesses=[]
 
     def add(self,expr):
+        if type(expr) is not MapExpr:
+            raise ValueError("Expected a typed symbolic expression")
         children=tuple(self.add(a) for a in expr.args)
         key=(expr.op,children,expr.leaf,expr.label,expr.lattice)
         if key in self.nodes:
