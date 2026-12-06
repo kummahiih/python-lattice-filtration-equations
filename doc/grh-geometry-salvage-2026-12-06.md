@@ -66,12 +66,15 @@ The remaining inventory for later phases is still open.
 - [x] Start with the inclusion $6\mathbb Z\subseteq\mathbb Z$.
   Implemented in [CXII](relative-lattice-height.md), with an independent
   coprimality proof of the diagonal intersection, two typed inclusion maps,
-  exact prime-index ledgers and coset-count controls. CI for CXII pending.
+  exact prime-index ledgers and coset-count controls. PR #172 CI passed.
   Index 6, prime exponents 1 at 2 and 3, squared covolume 36.
   Extend to $A=\mathrm{diag}(2,3)$ in $\mathbb Z^2$: index 6,
   Gram determinant 36 and primitive saturation of the image equal to
   the ambient lattice. Reuse existing degree/index code.
-- [ ] Distinguish inclusion index from clearing a rational family:
+- [x] Distinguish inclusion index from clearing a rational family:
+  Implemented in [CXIII](denominator-clearing.md): exact rational local
+  witnesses, diagonal minimum proof and separate prime budgets, reusing
+  CXII's right-hand index. CI for CXIII pending.
   for columns $y=(e_1/2,e_2)$, the correction matrix
   $U=\mathrm{diag}(2,1)$ makes the columns integral.
   The minimal 2-adic determinant loss is 1 (the first coordinate requires
