@@ -8,6 +8,8 @@ Before changing this repository, read:
 - [Dependency vulnerability assessment](doc/vulnerability-assessment.md) — dependency inventory, known advisories, integrity controls, residual risks and security review procedure.
 - [Parametric families](doc/parametric-families.md) and [Lean proof scope](lean/README.md) for current mathematical results and limits.
 
+Keep the lattice as the central mathematical object. Add geometric or probabilistic tools only when they serve a stated lattice-theoretic calculation, certificate or example. Do not expand into a general-purpose geometry library.
+
 Preserve the distinction between graph equality, exact typed-map equality, geometric isometry, canonical-filtration certificates and Lean proofs. Do not remove executable documentation or weaken test assertions. Do not claim generality, proof coverage or a performance improvement without evidence.
 
 Verify every new or updated dependency against its actual upstream metadata and advisory sources. Do not introduce untrusted symbolic parsing or execute user-provided strings. Keep the existing immutable upstream commit pin unless a reviewed change is necessary. Update the checked PyPI wheel hashes and the assessment when dependencies change; do not bypass the audit to make CI pass.

@@ -164,7 +164,7 @@ for contributors and coding agents.
 
 ## Research directions
 
-[Continuation prompt](doc/continuation-prompt.md): cleared research checkpoint; no active continuation task.
+[Continuation prompt](doc/continuation-prompt.md): active easy-first research plan for high-dimensional lattice cells, shell counts, covering and quantization.
 
 [Four-paper geometry salvage — 2026-12-05](doc/four-paper-geometry-salvage-2026-12-05.md): dated selective research TODO list.
 
