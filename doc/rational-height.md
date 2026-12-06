@@ -9,7 +9,7 @@ and denominator, not distance from the origin.
 
 ## 1. Three sizes for one rational number
 
-For $q=a/b$ in lowest terms with $b>0$, the ordinary multiplicative
+For $q=a/b$ in lowest terms with $b\gt 0$, the ordinary multiplicative
 rational height is $H(q)=\max(\lvert a\rvert,b)$. Its logarithmic
 height is $h(q)=\log H(q)$. The code retains the integer $H(q)$ exactly.
 

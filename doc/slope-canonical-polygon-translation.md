@@ -48,7 +48,7 @@ so $\mu_{\min}(Q_i)\ge b_i$: nonzero saturated quotients of $Q_i$
 are quotients of $M_i$ with the same nested quotient metrics.
 Since the mean slope lies between the extrema, both are $b_i$.
 Thus $Q_i$ is semistable, its slope is $b_i$, and the cut is
-$M_i$ exactly when $b_i\ge t>b_{i+1}$. Duality also gives
+$M_i$ exactly when $b_i\ge t\gt b_{i+1}$. Duality also gives
 $b_i=-\mu_{\max}(M_i^\vee)$.
 
 ## Characterization and 10.8(c)
@@ -57,7 +57,7 @@ For a competing saturated chain $Y_i$ with semistable pieces of
 strictly decreasing slopes $c_i$, the chain bounds 10.7(d)
 give $\mu_{\min}(Y_i)\ge c_i$ and $\mu_{\max}(M/Y_i)\le c_{i+1}$,
 by applying them to the prefix and to the quotient tail. Therefore
-10.7(a) identifies $Y_i$ with $M^{\ge t}$ for $c_i\ge t>c_{i+1}$.
+10.7(a) identifies $Y_i$ with $M^{\ge t}$ for $c_i\ge t\gt c_{i+1}$.
 With the two infinite endpoint conventions, these intervals cover
 the line. This proves equality of the chains, not merely equality
 of their ranks or degrees.
@@ -91,7 +91,7 @@ quotients are the $Q_i^\vee$ in reverse order. Their slopes negate,
 so they are again strictly decreasing in that order. Semistability is
 preserved by duality. For $M_b/M_a$, the subchain of the $M_i/M_a$
 has successive quotients isometric to the original $Q_i$ for
-$a<i\le b$, using the nested quotient metrics. Both claims now
+$a\lt i\le b$, using the nested quotient metrics. Both claims now
 follow from the chain characterization. The isometries, not merely
 the reversed graph, come from [XXXIII](slope-duality-translation.md).
 
@@ -111,16 +111,16 @@ $\mathrm{nd}_j=e^{-\mu_j}$, the normalized determinants are
 nondecreasing, and the first and last are $\mathrm{nd}_{\min}$
 and $\eta_{\det}$ respectively.
 
-The score $p_M(j)-t j$ rises while $\mu_j>t$, is constant across
+The score $p_M(j)-t j$ rises while $\mu_j\gt t$, is constant across
 the tied increments, and falls after them. Thus the closed cut's
 rank is the **right** endpoint and the strict cut's rank is the
 left endpoint. The rank-slot relation is computed on a frozen
 rectangle of threshold rows and primal columns. If $R$ is the whole
-rectangle, $E_{\ge}$ the closed primal relation and $E_{>}$ the
+rectangle, $E_{\ge}$ the closed primal relation and $E_{\gt }$ the
 strict one, subtracting $E_{\ge}$ from $R$ yields the strict dual
 relation at the opposite thresholds, after reversing the rank-slot
-labels; subtracting $E_{>}$ gives the closed dual relation. This
-uses $s<t$ exactly when $-s>-t$. In the exact example, replacing
+labels; subtracting $E_{\gt }$ gives the closed dual relation. This
+uses $s\lt t$ exactly when $-s\gt -t$. In the exact example, replacing
 closed by closed on the two sides at equality would add two
 spurious dual slots. The dual polygon obeys
 $p_{M^\vee}(j)=p_M(r-j)-p_M(r)$, by the reversed, negated increments.

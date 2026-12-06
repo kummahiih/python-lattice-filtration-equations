@@ -118,7 +118,7 @@ $$
 
 For $N=1$ the constant is $1$; for finite $N\ge1$
 it is at least $1$ and strictly smaller than $\sqrt2$.
-The general argument requires $r>0$ for the root and
+The general argument requires $r\gt 0$ for the root and
 slope expressions.
 
 ## Lemma 15.5(b): compare the saturated line to one vector

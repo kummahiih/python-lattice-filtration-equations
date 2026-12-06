@@ -42,10 +42,10 @@ does not draw samples or approximate either infinite Gaussian mass.
 
 Use the notation of XLVII. If $y$ has the Gaussian law on $L$ with
 center $c$, put $z=y-c$. Its weights on $L-c$ are proportional to
-$\rho_s(z)$; the normalization is $\rho_s(L-c)>0$. Let $A$ be
+$\rho_s(z)$; the normalization is $\rho_s(L-c)\gt 0$. Let $A$ be
 nonzero, self-adjoint and positive semidefinite on the span of $L$,
-and put $a=\lVert A\rVert>0$, $\tau=\mathrm{Tr} A>0$.
-For $0\le u<1/a$ set $T=(I-uA)^{-1/2}$. The spectral theorem gives
+and put $a=\lVert A\rVert\gt 0$, $\tau=\mathrm{Tr} A\gt 0$.
+For $0\le u\lt 1/a$ set $T=(I-uA)^{-1/2}$. The spectral theorem gives
 $T\ge I$ and the pointwise identity
 
 $$
@@ -68,10 +68,10 @@ $$
 
 Indeed $-\log(1-t)$ is the integral of $1/(1-r)$ over $[0,t]$,
 at most $t/(1-t)$; then $a_i\le a$. Take $p=\sqrt{\tau}$,
-$q=\sqrt{2xa}$, $\theta=p+q$ with $x>0$. At the threshold
+$q=\sqrt{2xa}$, $\theta=p+q$ with $x\gt 0$. At the threshold
 $s^2\theta^2/(2\pi)$, Markov gives the centered/coset mass ratio
 times the exponential of $u\tau/[2(1-ua)]-u\theta^2/2$.
-Choosing $u=q/(a\theta)$ makes $1-ua=p/\theta>0$; the exponent is
+Choosing $u=q/(a\theta)$ makes $1-ua=p/\theta\gt 0$; the exponent is
 $u(p\theta-\theta^2)/2=-q^2/(2a)=-x$. In full, the bound is
 
 $$

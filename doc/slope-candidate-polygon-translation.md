@@ -60,12 +60,12 @@ is $\mu_g-\mu_{g+1}=2p(g)-p(g-1)-p(g+1)$. Suppose it is strictly
 larger than $2\eta$. Then
 
 $$
-2q(g)\ge2p(g)-2\eta>p(g-1)+p(g+1)\ge q(g-1)+q(g+1).
+2q(g)\ge2p(g)-2\eta\gt p(g-1)+p(g+1)\ge q(g-1)+q(g+1).
 $$
 
 The last inequality gives a strict vertex of the candidate envelope.
 A candidate $X$ must attain it. Otherwise there is a strictly
-smaller height $b<q(g)$ still dominating all candidate degrees at
+smaller height $b\lt q(g)$ still dominating all candidate degrees at
 rank $g$: use their finite maximum, or any smaller number if that
 rank is absent. Replace $q(g)$ by the greater of $b$ and
 $(q(g-1)+q(g+1))/2$. Both are strictly smaller than $q(g)$. This
@@ -75,7 +75,7 @@ only on the right, so the inequality becomes weaker; all other
 centers are unchanged. The updated function still dominates every
 candidate, contradicting leastness.
 
-Now $2\deg X=2q(g)>p(g-1)+p(g+1)$, the stronger inequality in
+Now $2\deg X=2q(g)\gt p(g-1)+p(g+1)$, the stronger inequality in
 the display. Use Lemma 10.11 with the **true** polygon $p$ as its
 concave upper bound to conclude $X$ is a proper term. The candidate
 polygon $q$ cannot generally serve as that upper bound: it need

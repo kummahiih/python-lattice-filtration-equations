@@ -162,7 +162,7 @@ and the three separate images have Grams 16H,5H,10H.
 The map sum $`f=f_1+f_2+f_3`$ is pointwise addition of actual integral
 matrices, a distinct operation called map_sum. Its metric expands
 as $`\sum_i f_i^TGf_i`$ plus the cross terms
-$`\sum_{i<j}(f_i^TGf_j+f_j^TGf_i)`$. The latter cancel 30H
+$`\sum_{i\lt j}(f_i^TGf_j+f_j^TGf_i)`$. The latter cancel 30H
 of the 31H diagonal contribution. The resulting isometric embedding
 is the first discovered canonical sublattice.
 

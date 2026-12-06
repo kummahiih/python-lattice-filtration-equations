@@ -144,7 +144,7 @@ Thus the symbolic derivation is
 
 $$
 \begin{aligned}
-f^TGf&=(16+5+10)H+(-10-22+2)H\\
+f^TGf&=(16+5+10)H+(-10-22+2)H\cr 
 &=31H-30H=H.
 \end{aligned}
 $$

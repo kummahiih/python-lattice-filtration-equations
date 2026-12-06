@@ -5,11 +5,11 @@ gives the rational trace Gram matrix $Q$ and its leading minors.
 Its determinant is $4$ and its trace is $6$. Thus C.1(b)
 gives the exact lower bound $\lambda_{\min}(Q)\ge2/3$.
 But at the real place sending $\sqrt2$ to $-\sqrt2$, the form
-is the scalar $2-\sqrt2<2/3$, because $\sqrt2>4/3$.
+is the scalar $2-\sqrt2\lt 2/3$, because $\sqrt2\gt 4/3$.
 The bound for $Q$ cannot be applied to the real places
 unchanged. Halving it gives $1/3$, and the greatest power of
 two not exceeding $1/3$ is $1/4$. This bound works at both
-places; the weaker scalar exceeds $1/4$ since $\sqrt2<7/4$.
+places; the weaker scalar exceeds $1/4$ since $\sqrt2\lt 7/4$.
 All the radical comparisons here can be decided by rational
 squaring with positive sides.
 
@@ -55,9 +55,9 @@ and the positive eigenvalue factors.
 
 Use Definition 15.1: $N$ is a power of two, $z$ is a
 primitive $4N$-th root, $\theta_0=1$, and
-$\theta_j=z^j+z^{-j}$ for $j>0$. The normalized field trace
+$\theta_j=z^j+z^{-j}$ for $j\gt 0$. The normalized field trace
 is the mean over the $N$ real embeddings. For
-$0<j<2N$ the primitive conjugates of $z^j$ sum to zero:
+$0\lt j\lt 2N$ the primitive conjugates of $z^j$ sum to zero:
 its order is a power of two at least four, and the residues
 of odd powers pair with their translates by half the order.
 Consequently $\mathrm{tr}(\theta_j)=0$ in this range.
@@ -66,16 +66,16 @@ The normalized real trace gives the same mean for the
 real expression $z^j+z^{-j}$, since complex conjugate
 embeddings restrict in pairs to each real place.
 
-For positive $j,l<N$ with $j\ne l$, expanding the products
+For positive $j,l\lt N$ with $j\ne l$, expanding the products
 gives $\theta_j\theta_l=\theta_{j+l}+\theta_{\lvert j-l\rvert}$.
 For $j=l$ it gives $\theta_j^2=\theta_{2j}+2$. This gives
 orthogonality and squared lengths $1,2,\ldots,2$ for the
 normalized trace form. Multiplication stays in the integral
 span of this basis since $\theta_N=0$ and
-$\theta_{N+i}=-\theta_{N-i}$ for $0<i<N$. Each basis
+$\theta_{N+i}=-\theta_{N-i}$ for $0\lt i\lt N$. Each basis
 element is an integral polynomial in $\theta_1$ by the
 recurrence, and that span contains $1$ and $\theta_1$ when
-$N>1$, so equals $\mathbb Z[\theta_1]$. For $N=1$ the sole
+$N\gt 1$, so equals $\mathbb Z[\theta_1]$. For $N=1$ the sole
 basis element is $1$. Also $\lvert\theta_{j,v}\rvert\le2$
 by the conjugate root formula, and the integral span and
 the first trace value give $\mathrm{tr}(\mathcal O)=\mathbb Z$.

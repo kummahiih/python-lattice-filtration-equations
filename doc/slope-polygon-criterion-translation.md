@@ -5,7 +5,7 @@ the two unit coordinate vectors is canonical. A rank-two plane formed
 by taking one coordinate from each pair is not. This is not a rank
 test: the two planes have squared covolumes $1$ and $4$, while the
 neighboring ranks have minima $1$ and $4$. Only the first plane
-passes the strict comparison $v(W)^2<1\cdot4$. This chapter explains
+passes the strict comparison $v(W)^2\lt 1\cdot4$. This chapter explains
 why the comparison certifies the actual sublattice, not just its rank.
 
 ```py
@@ -35,7 +35,7 @@ Write $d_M(j)$ for the maximum degree at rank $j$. If a concave
 degree bound $u$ dominates $d_M$ at every rank and
 
 $$
-2\deg W>u(g-1)+u(g+1),
+2\deg W\gt u(g-1)+u(g+1),
 $$
 
 then $W$ itself is a proper term of the canonical filtration. No
@@ -44,7 +44,7 @@ assumption that $W$ attains the maximum at rank $g$ is required.
 1. By Definition 10.9 the polygon $p=p_M$ is the least concave
    majorant of $d_M$. A discretely concave bound on integer ranks
    has a concave linear interpolant, so $p\le u$ at the ranks.
-   Thus $2p(g)\ge2\deg W>u(g-1)+u(g+1)\ge p(g-1)+p(g+1)$.
+   Thus $2p(g)\ge2\deg W\gt u(g-1)+u(g+1)\ge p(g-1)+p(g+1)$.
    This is a genuine corner rather than an intermediate point
    on a straight segment. Corollary 10.8 (Characterization)
    gives the canonical term $X$ there, with $\deg X=p(g)$.
@@ -64,7 +64,7 @@ $$
 \le p(g-1)+p(g+1).
 $$
 
-   For the last step let $s(j)=p(j)-p(j-1)$. For $1\le k<c$,
+   For the last step let $s(j)=p(j)-p(j-1)$. For $1\le k\lt c$,
    the increase on shrinking the symmetric spread from $k+1$
    to $k$ is $s(g-k)-s(g+k+1)\ge0$. This also covers $c=1$,
    when the outer and inner sums coincide. The final bound
@@ -104,7 +104,7 @@ labels that assert geometry. In the runnable Euclidean slice we
 write degree as $-\tfrac12\ln v$. Concavity of $u$ becomes
 $b_j^2\le b_{j-1}b_{j+1}$ for its positive encoding $b_j$;
 majorization becomes $b_j\le v_j$ for the true rank minima
-$v_j$. The certificate is $v(W)^2<b_{g-1}b_{g+1}$, checked
+$v_j$. The certificate is $v(W)^2\lt b_{g-1}b_{g+1}$, checked
 exactly without taking logs. Failure of the test does not disprove
 canonicity, since a loose upper bound can hide a corner.
 
@@ -134,7 +134,7 @@ canonicity, since a loose upper bound can hide a corner.
   $2/3$ times the positive integer form $x^2-xy+y^2$ in each block.
   Rank four has determinant $9$. The degree profile itself majorizes
   $d_M$ trivially, but is not concave. The raw comparison wrongly
-  suggests a rank-two stage because $3^2<2\cdot6$. In fact, the
+  suggests a rank-two stage because $3^2\lt 2\cdot6$. In fact, the
   endpoint chord majorizes all five degrees: its squared encoding is
   $3^{j/2}$ at rank $j$, no larger than each minimum. Any concave
   majorant must lie above the endpoint chord in degree units, so

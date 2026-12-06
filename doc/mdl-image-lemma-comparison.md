@@ -50,7 +50,7 @@ for such a shortcut must be charged in the primary code.
 
 ## Strengthening that both presentations may reuse
 
-For a nonzero map, write $r=\mathrm{rk} J>0$ and let
+For a nonzero map, write $r=\mathrm{rk} J\gt 0$ and let
 $\iota=\ln[S:J]/(Nr)\ge0$ be the saturation loss. The index
 identity is $\mu(J)=\mu(S)-\iota$, so the same chain gives
 

@@ -25,7 +25,7 @@ for short vectors in a general lattice.
 ## Definition 11.1: transport the cut, not just its name
 
 In the [pinned paper, printed p. 61](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
-let $\lambda>0$, set $t=-\ln\lambda$, and define $X^{\le\lambda}=X^{\ge t}$.
+let $\lambda\gt 0$, set $t=-\ln\lambda$, and define $X^{\le\lambda}=X^{\ge t}$.
 The correspondences of [XLIII](hermitian-definition-concordance.md) are
 
 $$
@@ -37,7 +37,7 @@ With extended endpoint values these are $+\infty$ and $0$
 respectively at the zero lattice. The map $s\mapsto e^{-s}$
 reverses order and keeps strictness, so [Theorem 10.7(a)](slope-threshold-projection-translation.md)
 says the cut is the unique primitive $W$ with
-$\eta_{\det}(W)\le\lambda<\mathrm{nd}_{\min}(X/W)$.
+$\eta_{\det}(W)\le\lambda\lt \mathrm{nd}_{\min}(X/W)$.
 Equality is allowed inside and forbidden on the quotient.
 For the example, at $\lambda=1/2$, the cut still contains $e_1$;
 below $1/2$ it is zero.

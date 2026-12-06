@@ -38,7 +38,7 @@ The coordinate enumeration is not a general sublattice search.
 
 For any lattice $M$ over $\mathcal O$ and real $t$, there is a
 unique saturated $F$ with $\mu_{\min}(F)\ge t$ and
-$\mu_{\max}(M/F)<t$. It contains every sublattice satisfying the
+$\mu_{\max}(M/F)\lt t$. It contains every sublattice satisfying the
 first inequality, is contained in every saturated cut satisfying
 the second, and is the greatest maximizer of the score
 $H_t(W)=\deg W-t \mathrm{rk} W$. Use the empty-lattice values
@@ -69,14 +69,14 @@ $$
    a maximizer $F$ of largest rank. A nonzero saturated submodule
    of $M/F$ is $U/F$ for a saturated preimage $U$, and $U$
    has strictly larger rank. The rank inequality rules out a
-   tie in score, so $H_t(U)<H_t(F)$. The same identity with
-   $U,F$ gives $\mu(U/F)<t$. When $M/F$ is nonzero its
+   tie in score, so $H_t(U)\lt H_t(F)$. The same identity with
+   $U,F$ gives $\mu(U/F)\lt t$. When $M/F$ is nonzero its
    maximum slope is attained, so this is a strict upper bound
    on that maximum, not merely a bound on a possibly
    unattained supremum. When $M/F=0$ use the empty convention.
 4. **One vanishing statement gives both inclusions.** For any
    sublattice $Y\subseteq M$ with $\mu_{\min}(Y)\ge t$ and
-   any saturated $B$ with $\mu_{\max}(M/B)<t$, the composite
+   any saturated $B$ with $\mu_{\max}(M/B)\lt t$, the composite
    $Y\hookrightarrow M\to M/B$ has norm at most one at each
    place by restriction and orthogonal projection. Lemma 10.6
    with $c=0$ makes it zero, so its image in the quotient is

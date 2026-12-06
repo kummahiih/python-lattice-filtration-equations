@@ -82,7 +82,7 @@ trace norm before the width gain.
 
 ## Gain from the same polynomial at smaller width
 
-If $e>0$, set $a=\alpha_1$ and
+If $e\gt 0$, set $a=\alpha_1$ and
 $q=(a+r_0-1)/(m+r_0-1)$. The same difference polynomial is
 realized at widths $a$ and $m$. In their two-fold chart
 coefficient spaces it has one common family of tensors
@@ -96,7 +96,7 @@ isometric chart map, one per factor.
 In a single ratio $N_\lambda(m)/N_\lambda(a)$ the hook
 lengths cancel. Each factor $(m+x)/(a+x)$, for a box offset
 $x=r-j$, is nonincreasing in $x$ on the relevant domain
-and $x\le r_0-1$ with $a+x>0$. Thus the ratio is at least
+and $x\le r_0-1$ with $a+x\gt 0$. Thus the ratio is at least
 $q^{-\lvert\lambda\rvert}$, and the product of two ratios
 is at least $q^{-e}$. Consequently the squared Frobenius
 norm is at most $q^e b_e$. Since $q\le r_0a/m\le r_0e/m$,

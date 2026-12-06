@@ -41,7 +41,7 @@ quantity $\eta_{\det}$ from Definition 11.1.
 
 Write $\alpha_i=\mathrm{nd}(X_i/X_{i-1})$. The reversal of
 the logarithmic threshold in 10.8(b) gives $X^{\le\lambda}=X_i$
-when $\alpha_i\le\lambda<\alpha_{i+1}$, with endpoints $0$
+when $\alpha_i\le\lambda\lt \alpha_{i+1}$, with endpoints $0$
 and $+\infty$. Thus $\mathrm{nd}_j$ is the smallest positive
 $\lambda$ at which the cut reaches rank $j$: it equals the
 $\alpha_i$ of the step containing the rank slot $j$.
@@ -74,7 +74,7 @@ finite slot product is not a proof of that identity.
 
 ## Corollary 11.4(b): squeeze the rank by two different cuts
 
-If $\mathrm{rk} Y_{i-1}<j\le\mathrm{rk} Y_i$ in a primitive
+If $\mathrm{rk} Y_{i-1}\lt j\le\mathrm{rk} Y_i$ in a primitive
 flag, let $U=\max_{i'\le i}\eta_{\det}(P_{i'})$, where
 $P_{i'}=Y_{i'}/Y_{i'-1}$. By 11.2(c) the prefix has
 $\eta_{\det}(Y_i)\le U$, so 10.7(b) puts $Y_i$ inside the
@@ -82,9 +82,9 @@ cut at $U$. Its rank forces $\mathrm{nd}_j(X)\le U$.
 
 For the other direction, put $L=\min_{i'\ge i}\mathrm{nd}_{\min}(P_{i'})$.
 The quotient tail has minimum normalized determinant at
-least $L$ by 11.2(c). At any positive $\lambda<L$ its minimum
+least $L$ by 11.2(c). At any positive $\lambda\lt L$ its minimum
 is strictly above $\lambda$, so the cut is contained in $Y_{i-1}$.
-Its rank is less than $j$, giving $\mathrm{nd}_j(X)>\lambda$
+Its rank is less than $j$, giving $\mathrm{nd}_j(X)\gt \lambda$
 for all such $\lambda$, hence $\mathrm{nd}_j(X)\ge L$.
 For a basis flag the quotient of each step is rank one and
 its generator is the orthogonal Gram–Schmidt vector, giving
@@ -113,8 +113,8 @@ cut, which proves $\mathrm{nd}_j(X)\le\lambda_j(X)$.
 This inequality can be strict: the rank-two Gram
 $\begin{pmatrix}2&1\cr1&2\end{pmatrix}$ has minimum squared
 length $2$ and determinant $3$. Its lines have normalized
-determinant at least $\sqrt2>3^{1/4}$, so it is semistable
-with $\mathrm{nd}_1=3^{1/4}<\sqrt2=\lambda_1$.
+determinant at least $\sqrt2\gt 3^{1/4}$, so it is semistable
+with $\mathrm{nd}_1=3^{1/4}\lt \sqrt2=\lambda_1$.
 
 Minkowski's first theorem applied in the first nonzero
 term of rank $m$ bounds its shortest length by

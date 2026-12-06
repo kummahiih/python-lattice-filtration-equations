@@ -11,7 +11,7 @@ So the trace dual is not generally closed under multiplication.
 For the coordinate bound, take the element
 $x=(49/100)(1+\sqrt2)$. Its two coefficients are nearest
 to zero; the specified coordinate choice is $y=0$. At the
-positive real place $x_+>1/2$, so the different integral
+positive real place $x_+\gt 1/2$, so the different integral
 point $1$ is closer at that place. This does not contradict
 the stated uniform upper bound on the error at each place.
 The two tests are different: one bounds an error for a
@@ -38,7 +38,7 @@ residual support.
 Keep Definition 15.1 and the trace-orthogonal integral
 basis $\theta_0,\ldots,\theta_{N-1}$ of
 [LVII](spectral-transport-translation.md). Put
-$w_0=1$, and $w_j=2$ for $j>0$. For
+$w_0=1$, and $w_j=2$ for $j\gt 0$. For
 $x=\sum_j x_j\theta_j\in E$, pairing with $\theta_j$
 gives $w_jx_j$. Testing integral pairings against this
 basis is necessary and sufficient for integral pairings
@@ -71,7 +71,7 @@ $$
 \lvert x_v-y_v\rvert
 \le \sum_j\lvert x_j-z_j\rvert\lvert\theta_{j,v}\rvert
 \le \frac{1+2(N-1)}2
-<N.
+\lt N.
 $$
 
 The one comes from $\theta_0=1$ and the twos from the

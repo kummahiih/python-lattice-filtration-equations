@@ -1,6 +1,6 @@
 # Worked examples XI: unequal A2 components and discovered adapted bases
 
-Let $`K=\begin{pmatrix}a&b\cr b&c\end{pmatrix}`$, $a>0$, $D=ac-b^2>0$, and $`H=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$.
+Let $`K=\begin{pmatrix}a&b\cr b&c\end{pmatrix}`$, $a\gt 0$, $D=ac-b^2\gt 0$, and $`H=\begin{pmatrix}2&1\cr 1&2\end{pmatrix}`$.
 The rank-four lattice with Gram $G=K\otimes H$ has a complete canonical
 filtration for every such real K; the executable solver accepts exact
 rational entries. Unlike X, the swap need not be an isometry.
@@ -54,11 +54,11 @@ plane can destabilize: the whole rank-four lattice is semistable,
 including equality. This is a geometric exclusion proof, not a
 heuristic or a finite enumeration.
 
-If $m^2<D$, Gauss reduction of K supplies a primitive shortest vector
+If $m^2\lt D$, Gauss reduction of K supplies a primitive shortest vector
 u and unimodular complement v. Lift that row basis by tensoring with
 $`I_2`$. The projected Gram blocks are mH and $(D/m)H$ (scalar Schur
 complement); each is semistable by the A2 argument in IX, and their
-slopes strictly increase because $m<D/m$. Saturation follows from
+slopes strictly increase because $m\lt D/m$. Saturation follows from
 unimodularity. Thus the strict flag is canonical. Write $F$ for the
 canonical filtration (the sequence of stages). Equivalently:
 
@@ -69,7 +69,7 @@ $$
 where this statement concerns the stages, not an equality of graph
 expressions or maps. It holds for every positive binary K, not just
 a prescribed parametric chamber. For any proposed primitive first
-row (s,t) with $Q(s,t)>0$, the condition $Q(s,t)^2<D$ is sufficient
+row (s,t) with $Q(s,t)\gt 0$, the condition $Q(s,t)^2\lt D$ is sufficient
 and necessary for its lifted two-block flag to be strict canonical.
 The polynomial inequality is an exact chamber description; the
 algorithm uses the existing rank-two solver rather than enumerating
@@ -126,10 +126,10 @@ No timing claim is made.
 The proof also supplies a larger semistable-block building block:
 in an adapted rank-six component basis, take scalar Gram
 $T\mathrm{diag}(p,B)T^T$ for a unit lower triangular block matrix T with
-bottom-left arbitrary column and bottom-right identity, $p>0$ and
+bottom-left arbitrary column and bottom-right identity, $p\gt 0$ and
 positive binary B. After projecting the first A2 block the remaining
 Gram is $B\otimes H$. If B is semistable (minimum squared at least det B)
-and $p^2<\det B$, ranks 0,2,6 are canonical; equality merges by the
+and $p^2\lt \det B$, ranks 0,2,6 are canonical; equality merges by the
 extension theorem in IX. These sufficient conditions are not a full
 rank-six classification. The current executable API covers binary K;
 a reusable larger-block certifier remains future work.

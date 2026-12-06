@@ -125,7 +125,7 @@ The upstream theorem
 [IsDiscreteLattice.finite_covol_le](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/Lattice/Reduce/Finite.lean#L14-L47)
 chooses a Siegel-reduced basis for every Euclidean sublattice.
 For ambient rank $n$, take a common lower norm bound
-$0<m\le1$ on nonzero ambient lattice vectors (the zero lattice is
+$0\lt m\le1$ on nonzero ambient lattice vectors (the zero lattice is
 trivial). If the sublattice has rank $k$ and covolume at most $C$,
 the [reduced-basis product inequality](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/Lattice/Reduce/Reduced.lean#L125-L153)
 bounds the product of squared basis lengths by

@@ -17,7 +17,7 @@ The components individually have Gram 16H, 5H and 10H. For matching
 generators the collective combination $c=(1,1,1)$ has Gram
 
 $$
-G(c)=\sum_i c_i^2G_{ii}+\sum_{i<j}c_ic_j(G_{ij}+G_{ji}).
+G(c)=\sum_i c_i^2G_{ii}+\sum_{i\lt j}c_ic_j(G_{ij}+G_{ji}).
 $$
 
 Here the diagonal contribution is 31H and the cross contribution

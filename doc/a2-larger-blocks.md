@@ -10,7 +10,7 @@ canonical quotient into rank-two blocks.
 ## 51. A collective family with a genuinely rank-four quotient
 
 Use the unimodular row basis $U=(e_1+e_2+e_3,e_2,e_3)$ in component
-coordinates. For $p>0$, $a>0$, $D=ac-b^2>0$ and arbitrary real x,y, set
+coordinates. For $p\gt 0$, $a\gt 0$, $D=ac-b^2\gt 0$ and arbitrary real x,y, set
 
 $$
 B=\begin{pmatrix}a&b\cr b&c\end{pmatrix},\qquad
@@ -73,12 +73,12 @@ is made by the executable certifier.
 The slope inequality for the proposed two-block flag is
 
 $$
-\frac{\log(3p^2)}{4}<\frac{\log(9D^2)}{8}
-\iff p^2<D.
+\frac{\log(3p^2)}{4}\lt \frac{\log(9D^2)}{8}
+\iff p^2\lt D.
 $$
 
 Thus on the positive domain the proposed flag is strict canonical
-if and only if $m^2\ge D$ and $p^2<D$. For $m^2\ge D$ and
+if and only if $m^2\ge D$ and $p^2\lt D$. For $m^2\ge D$ and
 $p^2=D$, both semistable blocks have equal slope and the whole
 rank-six lattice is semistable by the extension theorem of IX.
 No such conclusion is inferred from a failed search. If the tail

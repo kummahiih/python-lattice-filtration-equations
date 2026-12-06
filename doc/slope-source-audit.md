@@ -21,7 +21,7 @@ Let $M$ be a Hermitian lattice over the ring of integers $\mathcal O$ of a numbe
 
 1. The restriction of $Y\to Q$ to $W$ has kernel $K$. Thus it factors uniquely through $P$ as an injective $\mathcal O$-linear map $j:P\to Q$. After extending scalars to the fraction field, $Y_E=W_E+V_E$, so $j_E$ is onto. Its image $J=j(P)$ has finite index in $Q$; rational surjectivity does not make the integral map surjective.
 2. At every Archimedean place, represent a class in $P_v$ by the shortest representative $w$ in $W_v$, perpendicular to $K_v$. Then $j_v$ sends it to the orthogonal projection of $w$ perpendicular to $V_v$ in $Y_v$. Its norm is at most that of $w$. Thus $\lVert j\rVert_v\le 1$. This uses the quotient metrics at both ends.
-3. Put $s=\mathrm{rk} P=\mathrm{rk} Q>0$. Lemma 10.5 (Images) gives $\deg P\le\deg J+s \mathrm{mean}_v\ln\lVert j\rVert_v\le\deg J$. Lemma 10.5 (Index) gives $\deg J=\deg Q-[E:\mathbb Q]^{-1}\ln[Q:J]\le\deg Q$. Keep the two inequalities separate.
+3. Put $s=\mathrm{rk} P=\mathrm{rk} Q\gt 0$. Lemma 10.5 (Images) gives $\deg P\le\deg J+s \mathrm{mean}_v\ln\lVert j\rVert_v\le\deg J$. Lemma 10.5 (Index) gives $\deg J=\deg Q-[E:\mathbb Q]^{-1}\ln[Q:J]\le\deg Q$. Keep the two inequalities separate.
 4. Lemma 10.5 (Additivity) gives $\deg W=\deg K+\deg P$ and $\deg Y=\deg V+\deg Q$. Substitute the two inequalities into the additivity ledger:
 
 $$

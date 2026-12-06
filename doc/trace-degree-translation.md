@@ -36,7 +36,7 @@ $$
 Both sides are $1/4$; the weak test passes and the strict test
 does not. A sign error is visible by taking $x=0$: then the
 degree statement is strict, and the correct rational test is
-$1/4<1$, not $1/4>1$.
+$1/4\lt 1$, not $1/4\gt 1$.
 
     >>> from lattice_filtration_equations.trace_degree import trace_comparison_witness, degree_comparison_witness
     >>> trace_comparison_witness()
@@ -105,20 +105,20 @@ $$
 The rational norm factors are positive: ideal norms are
 positive and all real Gram determinants are positive.
 Thus powers with negative integer exponents are reciprocals
-of nonzero rationals. For $q=\exp(2x)>0$ we obtain
+of nonzero rationals. For $q=\exp(2x)\gt 0$ we obtain
 
 $$
-\sum_i a_i\deg W_i>a_0 x
+\sum_i a_i\deg W_i\gt a_0 x
 \quad\Longleftrightarrow\quad
-\prod_i D(W_i)^{a_i}<q^{-N a_0}.
+\prod_i D(W_i)^{a_i}\lt q^{-N a_0}.
 $$
 
 Multiplication by the negative constant $-2N$ reverses the
 inequality, while exponentiation preserves its new direction.
-Replace $>$ and $<$ by $\ge$ and $\le$ to handle equality.
-For the slope score, let $r=\mathrm{rk} U>0$. Multiplying
-by $r$ first turns $\deg W>\mu(U)+x$ into
-$r\deg W-\deg U>rx$; the same argument compares
+Replace $\gt $ and $\lt $ by $\ge$ and $\le$ to handle equality.
+For the slope score, let $r=\mathrm{rk} U\gt 0$. Multiplying
+by $r$ first turns $\deg W\gt \mu(U)+x$ into
+$r\deg W-\deg U\gt rx$; the same argument compares
 $D(W)^r/D(U)$ with $q^{-Nr}$. This is an exact decision on
 rational inputs, not an approximation to either logarithm.
 Use the known pseudo-basis computation for saturated submodules
