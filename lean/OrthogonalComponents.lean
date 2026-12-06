@@ -66,14 +66,14 @@ theorem own_component_in_guard {V : Type} {n : Nat} {T : Fin n → Type}
     omega
   exact c.cross j p hne y
 
-/-- If a supplied prefix map lands in the ordered kernel and fixes
+/-- If a supplied prefixMap map lands in the ordered kernel and fixes
 it pointwise, its image is exactly that kernel. This is not a
-construction of the prefix as a matrix sum. -/
+construction of the prefixMap as a matrix sum. -/
 theorem prefix_image_iff {V : Type} {n : Nat} {T : Fin n → Type}
-    (c : ComponentSystem V n T) (p : Fin n) (prefix : V → V)
-    (lands : ∀ x, OrderedKernel c p (prefix x))
-    (fixes : ∀ x, OrderedKernel c p x → prefix x = x) (x : V) :
-    OrderedKernel c p x ↔ ∃ y, prefix y = x := by
+    (c : ComponentSystem V n T) (p : Fin n) (prefixMap : V → V)
+    (lands : ∀ x, OrderedKernel c p (prefixMap x))
+    (fixes : ∀ x, OrderedKernel c p x → prefixMap x = x) (x : V) :
+    OrderedKernel c p x ↔ ∃ y, prefixMap y = x := by
   constructor
   · intro hx
     exact ⟨x, fixes x hx⟩
@@ -99,7 +99,7 @@ theorem sumTerms_zero {X : Type} (f : X → Int) (xs : List X) :
 theorem sumTerms_nonnegative {X : Type} (f : X → Int) (xs : List X) :
     (∀ x, x ∈ xs → 0 ≤ f x) → 0 ≤ sumTerms f xs := by
   induction xs with
-  | nil => intro _; decide
+  | nil => intro _; simp [sumTerms]
   | cons x xs ih =>
     intro h
     have hx := h x (List.mem_cons.mpr (Or.inl rfl))
