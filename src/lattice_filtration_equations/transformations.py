@@ -11,6 +11,8 @@ from types import MappingProxyType
 from collections import deque
 from functools import reduce
 from operator import mul, add
+from sympy import Matrix, ZZ
+from sympy.matrices.normalforms import smith_normal_form
 
 from category_equations import from_operator
 from .advanced_examples import matmul, transpose, projected_gram, projection
@@ -68,6 +70,8 @@ class LatticeMap:
     matrix: tuple
 
     def __post_init__(self):
+        if type(self.source) is not Lattice or type(self.target) is not Lattice:
+            raise ValueError("Expected validated Lattice endpoints")
         a=exact_matrix(self.matrix,self.target.rank,self.source.rank)
         if any(x.denominator!=1 for row in a for x in row):
             raise ValueError("Map does not send integral coefficients to integral coefficients")
@@ -131,15 +135,31 @@ class Quotient:
     projector: tuple
 
     def verify(self):
-        q=self.map
-        a,p=self.lift,self.projector
-        g=q.source.gram
-        return (matmul(q.matrix,a)==identity_matrix(q.target.rank)
-                and matmul(a,q.matrix)==p
-                and matmul(p,p)==p
-                and matmul(transpose(p),g)==matmul(g,p)
-                and matmul(transpose(a),matmul(g,a))==q.target.gram
-                and matmul(q.matrix,p)==q.matrix)
+        try:
+            q=self.map
+            if type(q) is not LatticeMap or q.target.rank > q.source.rank:
+                return False
+            n,m=q.source.rank,q.target.rank
+            if any(type(x) is not tuple or any(type(row) is not tuple for row in x)
+                   for x in (self.lift,self.projector)):
+                return False
+            a=exact_matrix(self.lift,n,m)
+            p=exact_matrix(self.projector,n,n)
+            # A rational right inverse alone proves only rational surjectivity.
+            # The integer quotient must have every Smith invariant equal to 1.
+            smith=smith_normal_form(Matrix([[int(x) for x in row] for row in q.matrix]),
+                                    domain=ZZ)
+            if any(abs(smith[i,i]) != 1 for i in range(m)):
+                return False
+            g=q.source.gram
+            return (matmul(q.matrix,a)==identity_matrix(m)
+                    and matmul(a,q.matrix)==p
+                    and matmul(p,p)==p
+                    and matmul(transpose(p),g)==matmul(g,p)
+                    and matmul(transpose(a),matmul(g,a))==q.target.gram
+                    and matmul(q.matrix,p)==q.matrix)
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
+            return False
 
 
 def prefix_quotient(lattice,k,name):
