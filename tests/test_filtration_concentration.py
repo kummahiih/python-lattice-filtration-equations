@@ -1,3 +1,4 @@
+from dataclasses import replace
 from fractions import Fraction as F
 import unittest
 
@@ -111,6 +112,27 @@ class FiltrationConcentrationTests(unittest.TestCase):
             self.assertEqual((s.mean_share, s.variance_share),
                              (t.mean_share, t.variance_share))
             self.assertEqual((s.mean, s.variance), (u.mean, u.variance))
+
+    def test_profile_replay_rejects_nonexact_and_stale_witnesses(self):
+        l = diagonal_lattice((4, 1, 16, 4))
+        p = orthogonal_filtration_moments(l)
+        self.assertTrue(p.verify(l))
+        self.assertFalse(p.verify(diagonal_lattice((1, 4, 16, 4))))
+        self.assertFalse(replace(p, stages=list(p.stages)).verify(l))
+        self.assertFalse(replace(p, filtration=iter(p.filtration)).verify(l))
+        self.assertFalse(replace(p, total=replace(
+            p.total, maximum=float(p.total.maximum))).verify(l))
+        first = p.stages[0]
+        for bad in (replace(first, axes=(True,)),
+                    replace(first, squared_axis_length=1.0),
+                    replace(first, mean_share=F(0)),
+                    replace(first, stage=replace(first.stage, quotient_rank=True))):
+            self.assertFalse(replace(p, stages=(bad,) + p.stages[1:]).verify(l))
+        cube = diagonal_lattice((1, 1))
+        q = orthogonal_filtration_moments(cube)
+        self.assertTrue(q.verify(cube))
+        self.assertFalse(replace(q, effective_rank=2.0).verify(cube))
+        self.assertTrue(p.verify(l))
 
     def test_invalid_charts(self):
         l = diagonal_lattice((1, 1))

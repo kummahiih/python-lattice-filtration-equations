@@ -294,6 +294,9 @@ Python queue or radical comparator (CVIII, CXXXVI).
 [Weighted flag certificates](lean/WeightedFlagCertificate.lean) prove
 finite fixed-basis supporting inequalities and coordinate uniqueness
 in an integer-cleared model (LXXV, CXXXII).
+[Finite concentration ledgers](lean/LatticeConcentration.lean) cover
+central fractions, effective-rank bounds and grouped moment identities
+in cleared units, not continuous integration (CXXIII–CXXVIII).
 
 ## References
 

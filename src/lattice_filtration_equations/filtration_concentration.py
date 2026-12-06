@@ -34,9 +34,53 @@ class FiltrationDistanceMoments:
     total: DistanceMoments
     effective_rank: F
 
+    def verify(self, lattice):
+        """Replay the supplied profile in the actual orthogonal chart.
+
+        Reject nonexact and mutable witnesses before comparing numerical
+        equality; a profile is not itself a transformation certificate.
+        """
+        try:
+            if (type(self.filtration) is not tuple
+                    or type(self.stages) is not tuple
+                    or type(self.total) is not DistanceMoments
+                    or type(self.effective_rank) not in (int, F)
+                    or any(type(x) not in (int, F) for x in
+                           (self.total.mean, self.total.variance, self.total.maximum))):
+                return False
+            for stage in self.filtration:
+                if not _exact_stage(stage):
+                    return False
+            for record in self.stages:
+                if (type(record) is not SlopeStageMoments
+                        or not _exact_stage(record.stage)
+                        or type(record.axes) is not tuple
+                        or any(type(i) is not int for i in record.axes)
+                        or any(type(x) not in (int, F) for x in
+                               (record.squared_axis_length, record.mean,
+                                record.variance, record.mean_share,
+                                record.variance_share))):
+                    return False
+            return orthogonal_filtration_moments(lattice) == self
+        except (ValueError, TypeError, AttributeError, IndexError,
+                ArithmeticError, NotImplementedError):
+            return False
+
     @property
     def relative_variance(self):
         return self.total.variance/self.total.mean**2
+
+
+def _exact_stage(stage):
+    return (type(stage) is RationalStage
+            and type(stage.basis) is tuple
+            and all(type(row) is tuple
+                    and all(type(x) in (int, F) for x in row)
+                    for row in stage.basis)
+            and type(stage.det_squared) in (int, F)
+            and (stage.quotient_det_squared is None
+                 or type(stage.quotient_det_squared) in (int, F))
+            and type(stage.quotient_rank) is int)
 
 
 def orthogonal_filtration_moments(lattice):

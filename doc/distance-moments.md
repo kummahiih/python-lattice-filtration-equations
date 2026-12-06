@@ -122,7 +122,9 @@ probability bounds are unchanged.
 The API requires the supplied typed lattice basis to be orthogonal.
 It does not discover a new basis or solve a nonorthogonal closest
 point problem. It is an elementary local derivation, with no external
-theorem reconstruction or additional Lean proof claim.
+theorem reconstruction. The [Lean finite ledger](../lean/LatticeConcentration.lean)
+proves grouped sums and the finite weighted event inequality, not
+continuous integration or the real probability theorem.
 The implementation neither enumerates lattice vectors nor samples
 points; the dense Gram validation and exact arithmetic still have
 a cost. Exact discrete shell counts are a separate next chapter.

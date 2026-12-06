@@ -90,8 +90,9 @@ Gram representation; its construction and the bit sizes of exact
 powers still matter.
 
 This is an elementary local derivation, not a reconstruction of a
-specific external theorem or an additional Lean formalization.
-The existing Lean proof scope is unchanged. For related reading
+specific external theorem. The [Lean finite ledger](../lean/LatticeConcentration.lean)
+proves monotonicity of the cleared central fraction and the complement
+identity, not the underlying real box volume formula. For related reading
 leads and subsequent distance moments see the
 [continuation plan](continuation-prompt.md).
 
