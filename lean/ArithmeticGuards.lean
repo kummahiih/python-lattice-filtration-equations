@@ -104,14 +104,14 @@ classes reflects equality of the supplied stage representatives. -/
 theorem quotient_map_injective {S Q A : Type}
     (representative : Q → S) (stageClass : S → Q)
     (ambientClass : S → A)
-    (section : ∀ q, stageClass (representative q) = q)
+    (representativeSection : ∀ q, stageClass (representative q) = q)
     (reflects : ∀ x y, ambientClass x = ambientClass y →
       stageClass x = stageClass y)
     (u v : Q)
     (h : ambientClass (representative u) = ambientClass (representative v)) :
     u = v := by
   have hq := reflects _ _ h
-  rw [section, section] at hq
+  rw [representativeSection, representativeSection] at hq
   exact hq
 
 /-- Successive positive integer index ledgers telescope as supplied
