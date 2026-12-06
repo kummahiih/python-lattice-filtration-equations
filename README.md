@@ -61,16 +61,36 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 116 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 117 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library application examples
 
-- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXVI
+- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXVII
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
 - [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII
+
+#### Riemann hypothesis (RH/GRH) research examples
+
+Easy-first, exact rational lattice examples inspired by the
+[Alpöge/Claude GRH formalization](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+These are independent elementary reconstructions of selected arithmetic
+and geometric ingredients, not a reconstruction or verification of RH/GRH.
+
+- [CX — Rational product formula](doc/rational-product-formula.md)
+- [CXI — Arithmetic height](doc/rational-height.md)
+- [CXII — Rational height from a common sublattice](doc/relative-lattice-height.md)
+- [CXIII — Local denominator clearing](doc/denominator-clearing.md)
+- [CXIV — Gram bounds and rational corrections](doc/gram-bounds.md)
+- [CXV — Finite rational twisted lattices](doc/rational-twists.md)
+- [CXVI — Index–covolume inequality](doc/index-covolume.md)
+- [CXVII — Rational rotations and coincidence lattices](doc/arithmetic-rotation.md)
+
+See the [GRH salvage roadmap](doc/grh-geometry-salvage-2026-12-06.md)
+and [research neighbors](neighbors.md) for the source declarations,
+assumptions and remaining research steps.
 
 #### Symbolic shortest search and benchmarks
 

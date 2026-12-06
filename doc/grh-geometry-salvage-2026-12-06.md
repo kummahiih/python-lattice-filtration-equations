@@ -142,7 +142,7 @@ The remaining inventory for later phases is still open.
   identity correction as a rejected certificate. This elementary
   rational statement follows because a nonsingular integer Gram
   determinant is a positive integer; it is not the full upstream theorem.
-  Implemented in [CXVI](index-covolume.md), with strict and rejected controls; CI pending.
+  Implemented in [CXVI](index-covolume.md), with strict and rejected controls; PR #176 CI passed.
 - [x] Derive the prime-by-prime variant from integrality of corrected
   Gram matrices and the rational product formula. Test two independent
   denominators; check that a missing prime invalidates the certificate.
@@ -159,6 +159,19 @@ The remaining inventory for later phases is still open.
   when a genuinely verified example satisfies the added premises.
   CXVI records the premises and verifies the no-auxiliary finite rational
   model. General heights and auxiliary-column extensions remain open.
+
+## Geometric integration — before auxiliary-column generalization
+
+- [x] [CXVII](arithmetic-rotation.md): connect LXXXIII geometric turns and XCIII
+  finite level structures to CXV twists and CXVI index–covolume budgets.
+  Start with the three-four-five rotation, prove the exact coincidence kernel
+  for reduced rational planar rotations, and distinguish source and image
+  intersections. Tests and executable documentation added; CI pending.
+- [ ] Next: generalize to pairs of rational linear deformations, with
+  congruence-kernel certificates and geometric term operations only where
+  those operations represent the actual map. Preserve arithmetic labels
+  as well as Gram metrics when simplifying. Defer general symbolic
+  arithmetic rewrites and auxiliary-vector estimates until this is clear.
 
 ## Deferred research
 
