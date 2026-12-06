@@ -36,7 +36,132 @@ Relevant foundations:
 - [Arithmetic compatibility filtrations](arithmetic-filtration.md)
   and [quasicrystal parent filtrations](quasicrystal-arithmetic.md).
 
-## Active plan — easiest first
+## Primary research direction — filtration-certified category equations
+
+User-directed priority, 2026-12-06: integrate selected potentially novel
+structural mathematics from the AI-assisted lattice papers with the
+library's own interaction between lattice geometry, canonical filtrations,
+and symbolic category-equation transformations. Favor reusable mathematical
+rules and certificates over isolated source-paper examples. This priority
+supersedes the order of the remaining concentration tasks below, which
+remain available as a secondary track.
+
+### Source and novelty discipline
+
+Start with Anthropic Paper 1, pinned at
+[6bb031d7ecd6f25331359cd20e5d4333f389da9b](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices),
+especially structural Sections 20–25. The
+[source-proof index](source-proof-index.md) and
+[flags and tensor powers index](examples/flags-and-tensor-powers.md)
+record the earlier translations LXIV–LXXVII. These are not a claim that
+every result in these sections was new in 2026. Classical lattice theory,
+representation theory, invariant theory and elementary linear algebra
+must be credited separately. A new combination, new implementation,
+new proof, and a new theorem are different claims.
+
+Priority source locators (printed numbers refer to the pinned source):
+
+- Definition 20.5, Proposition 20.6, Theorem 20.16:
+  ordered weak Weyl filtrations, integral agreement on later kernels,
+  orthogonal metric blocks and norm bounds.
+  [Local criterion](weak-weyl-criterion-translation.md),
+  [assembly](weak-weyl-assembly-translation.md),
+  [pinned Decomp.lean](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/P01/Weyl/Decomp.lean).
+- Lemma 25.5 and Corollary 25.6: lexicographic composition of ordered
+  filtrations, minimal isotypic components and tensor-power norm
+  control. [Local translation](tensor-power-filtration-translation.md),
+  [pinned Power.lean](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/P01/MaxSlope/Power.lean).
+- Lemma 25.9 and Lemma 25.11: weight support, optimal weighted flags
+  and common-basis pairings. [Local translation](weighted-flags-translation.md).
+- Sections 21 and 25, especially 25.15 and structural 25.1:
+  [filtered forms](filtered-forms-translation.md),
+  [maximal Weyl slopes](maximal-slopes-translation.md), and their
+  hypotheses, not a blanket bound on arbitrary lattice maps.
+
+The pinned source index and departures ledger were consulted for this
+roadmap; selected source text and existing local translations were
+inspected. Full upstream proof rebuilding, a fresh PDF audit of each
+candidate and a priority/novelty literature review are outstanding.
+Before each implementation, record the exact declaration, source
+hypotheses, local specialization, prior mathematical ingredients,
+and what is proposed as the repository-specific contribution.
+
+### Primary plan — easiest first
+
+One scoped chapter per PR. Chapter numbers are provisional until the
+previous PR is merged. Start with small exact integral maps between
+typed lattices and certified saturated flags.
+
+| Order | Provisional chapter | Integration target |
+| --- | --- | --- |
+| 1 | CXXIX | Ordered-kernel agreement as a stage-local typed transformation certificate |
+| 2 | CXXX | Compositional guarded category-equation rewrites and explicit stage restrictions; compare with unconditional typed map saturation |
+| 3 | CXXXI | Tensor and exterior-power transport of guarded maps; lexicographic ordered-kernel composition with independent exact controls |
+| 4 | CXXXII | Weighted-flag support certificates to propose or prioritize lattice transformation candidates, without confusing a fixed-basis optimum with the global optimum |
+| 5 | CXXXIII | Weak Weyl component maps, triangular corrections and exact operator-norm certificates on small supplied tensor lattices |
+| 6 | CXXXIV | Quantitative maximal-slope or degree bounds as candidate admissibility criteria, only for source hypotheses that have been audited |
+| 7 | Later | Combine arithmetic compatibility kernels, canonical slope stages and concentration ledgers with certificate-preserving rewrites |
+
+### First deliverable — CXXIX
+
+Use the ordered-kernel agreement idea from 20.5–20.6 and 25.5 as
+motivation for a finite exact lattice specialization. Do not claim
+that this elementary specialization itself is a new Weyl theorem.
+
+For maps with a common typed source and target, a supplied saturated
+stage inclusion J, and later-component map B, check the exact matrix
+identities BJ = 0 and (R - E)J = 0. If claiming that J describes the
+whole kernel of B, additionally check the rational kernel dimension,
+saturation and integral basis certificate. Equivalently, a factor
+witness R - E = H B gives agreement on ker B, even when R and E differ
+on the ambient space. Check all source/target types and coordinate
+conventions; if H is rational it is an auxiliary rational linear
+map, not an integral LatticeMap.
+
+First fixture: L with Gram diagonal (1, 4), its canonical short
+rank-one stage generated by the first coefficient axis, B(x,y)=y,
+R(x,y)=(x,y) and E(x,y)=(x+y,y). These differ on the ambient lattice
+but their restrictions to the short stage are the same integral
+isometric inclusion. Reject a replacement changing the first
+column, an incorrect stage or kernel witness, and a rewrite after
+a basis change that fails to transport the guard. Use an independent
+matrix/nullspace check and verify the actual canonical stage using
+the rational filtration API. Include a tied-slope control to avoid
+inventing a proper canonical stage.
+
+Reuse [typed transformation calculus](transformation-calculus.md),
+[symbolic transformations](symbolic-transformations.md),
+[ordered weak Weyl components](weak-weyl-criterion-translation.md),
+and existing rational filtration, basis-change and quotient APIs.
+The initial API may return a restricted typed equality certificate
+rather than modify the e-graph. Do not merge ambient e-classes merely
+because their representatives agree on a stage. A graph rewrite must
+separately preserve its interfaces, contextual semantics and typed
+interpretation. A conditional equality may be used unconditionally
+only after explicit restriction to its certified source.
+
+Subsequent composition must transport the guard or prove that the
+preceding map lands in the required stage. Test this with a map that
+does not preserve the stage. Preserve actual coordinate labels and
+distinguish the ordered weak Weyl kernel filtration from the canonical
+slope filtration; they need not coincide. In tensor products check
+every later inner component, not only one representative row, and
+distinguish dominance order from an arbitrary total order.
+
+### Research question and evidence
+
+Can the additional filtration and weight structure justify useful
+symbolic transformations that the existing unconditional rule set
+cannot express without explicit expansion? Compare guarded and
+unconditional methods on matched mathematical obligations, including
+rejected candidates, certificate construction and replay, expression
+cost, and separately measured runtime and memory where appropriate.
+Do not infer a general reduction algorithm or performance improvement
+from small examples. Test whether any proposed new bound is stronger
+than an appropriate classical baseline; an equality obtained by
+ordinary restriction alone is not evidence of a novel theorem.
+
+## Secondary plan — high-dimensional lattice concentration
 
 One scoped chapter per PR. Start with orthogonal lattices and exact
 rational Gram matrices. Keep chapter numbering provisional until
@@ -57,7 +182,7 @@ the preceding PR is merged.
 | 11 | Later | High-dimensional lattice covering efficiency |
 | 12 | Later | General lattice concentration inequalities, only with audited hypotheses |
 
-## CXXIII–CXXVIII foundations and next step
+## CXXIII–CXXVIII foundations and secondary next step
 
 For an orthogonal lattice with positive diagonal Gram entries g_i,
 use its centered orthogonal fundamental cell, which is also its
@@ -101,7 +226,7 @@ tied stages and exact shares. Its effective concentration rank is
 (sum(g_i))^2/sum(g_i^2). Independence is restricted to orthogonal
 blocks.
 
-Next research discrete Gaussian concentration (order 7): inspect
+When resuming the secondary track, research discrete Gaussian concentration (order 7): inspect
 existing certified rank-one Gaussian intervals and CXXV finite shell
 counts. Start with centered orthogonal lattices and rational weights
 on a cleared integer squared-norm grid; certify omitted mass before
@@ -112,8 +237,7 @@ with the uniform-cell moments.
 ## Reading priorities
 
 Use the [research neighbors](../neighbors.md) and audit the relevant
-source before claiming a theorem has been reproduced. For the new
-direction, start with these candidate references:
+source before claiming a theorem has been reproduced. For the secondary concentration direction, start with these candidate references:
 
 - Keith Ball, [An Elementary Introduction to Modern Convex Geometry](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ball/ball.pdf):
   elementary volume and concentration background, only as needed for lattice cells.
@@ -135,8 +259,9 @@ Preserve existing dependency and Lean scope. Merge only green exact-head PRs.
 
 Keep the [four-paper salvage plan](four-paper-geometry-salvage-2026-12-05.md)
 and [GRH salvage plan](grh-geometry-salvage-2026-12-06.md) as separate
-research records. Arithmetic-preserving rewrites and auxiliary-vector
-height bounds are deferred, not discarded. No general geometry engine,
+research records. Arithmetic-preserving rewrites may be revisited in the
+primary track after the guarded certificate foundation; general
+auxiliary-vector height bounds remain deferred, not discarded. No general geometry engine,
 general higher-rank canonical solver or RH/GRH proof is an active target.
 
 [Application examples](../README.md#library-application-examples) ·

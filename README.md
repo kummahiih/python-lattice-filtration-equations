@@ -121,12 +121,17 @@ mindmap
       Canonical slope-stage concentration
         Effective concentration rank
     Planned lattice research
-      Discrete Gaussian concentration
-      Arithmetic compatibility concentration
-      Projected acceptance windows
-      Nonorthogonal Voronoi quantization
-      High-dimensional covering efficiency
-      General lattice concentration inequalities
+      Primary filtration-certified transformations
+        Ordered-kernel agreement
+        Guarded composition and tensor transport
+        Weighted flags and Weyl slope bounds
+      Secondary concentration research
+        Discrete Gaussian concentration
+        Arithmetic compatibility concentration
+        Projected acceptance windows
+        Nonorthogonal Voronoi quantization
+        High-dimensional covering efficiency
+        General lattice concentration inequalities
 ```
 
 ### Library application examples
