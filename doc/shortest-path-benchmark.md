@@ -2,6 +2,10 @@
 
 [Benchmark index](benchmarks.md) · [CVIII tutorial](symbolic-shortest-path.md)
 
+The equations below use readable Unicode notation so they also work in
+GitHub Mobile without a LaTeX renderer. Expand the typeset-equations
+section for the original LaTeX on GitHub in a web browser.
+
 ## Objective and methods
 
 All methods minimize the sum of actual Euclidean lengths of supplied
@@ -13,25 +17,22 @@ the same exact scan queue, edge relaxations, radical comparator,
 goal stopping rule and certificate format. Ties in priority favor
 smaller remaining heuristic, then the original sorted vertex label.
 
-For a goal $t$, the Euclidean heuristic is the straight-line
-distance to $t$. The new heuristic uses [CXXVIII](filtration-concentration.md)
+For a goal t, the Euclidean heuristic is the straight-line
+distance to t. The new heuristic uses [CXXVIII](filtration-concentration.md)
 to obtain actual canonical orthogonal quotient groups and
 [CXXXIII](orthogonal-components.md) to certify their component maps
-and metric adjoints with squared norm scales one. Write $P_j$ for
+and metric adjoints with squared norm scales one. Write Pⱼ for
 their orthogonal projections. If each permitted edge belongs to a
 single component, set
 
-```math
-h(x)=\sum_j\lVert P_j(t-x)\rVert.
-```
+**h(x) = ∑ⱼ ‖Pⱼ(t − x)‖.**
 
-For an edge from $x$ to $y$, the triangle inequality in each component
+For an edge from x to y, the triangle inequality in each component
 and the single-component premise imply
 
-```math
-h(x)\le \sum_j\lVert P_j(y-x)\rVert+h(y)
-=\lVert y-x\rVert+h(y).
-```
+**h(x) ≤ ∑ⱼ ‖Pⱼ(y − x)‖ + h(y)**
+
+**= ‖y − x‖ + h(y).**
 
 Thus the heuristic is consistent, vanishes at the goal and gives
 a lower bound on every remaining allowed route. It is at least the
@@ -45,14 +46,12 @@ a block-norm argument, not a new Weyl theorem or a general speedup.
 
 ## Independent goal certificate
 
-Each settled vertex has a feasible witness route with cost $g(v)$.
+Each settled vertex has a feasible witness route with cost g(v).
 Verify the source cost zero and every edge between settled vertices
-against $g(v)\le g(u)+w(u,v)$. If the goal was settled, also verify
+against g(v) ≤ g(u) + w(u,v). If the goal was settled, also verify
 every edge exiting the settled set against
 
-```math
-g(u)+w(u,v)+h(v)\ge g(t).
-```
+**g(u) + w(u,v) + h(v) ≥ g(t).**
 
 Any possible route either stays inside the set, where the edge
 inequalities telescope, or exits it for the first time, where the
@@ -62,6 +61,32 @@ closure under outgoing edges, proving unreachability. This verifies
 optimality without trusting the search order, though checking every
 edge has its own cost. The search API returns a candidate certificate;
 the benchmark and tests require its independent verification.
+
+<details>
+<summary>Typeset equations (GitHub browser)</summary>
+
+```math
+h(x)=\sum_j\lVert P_j(t-x)\rVert.
+```
+
+```math
+h(x)\le \sum_j\lVert P_j(y-x)\rVert+h(y)
+=\lVert y-x\rVert+h(y).
+```
+
+```math
+g(v)\le g(u)+w(u,v).
+```
+
+```math
+g(u)+w(u,v)+h(v)\ge g(t).
+```
+
+```math
+4\sqrt{2}+3\sqrt{3}.
+```
+
+</details>
 
 ## Matched cases and measurement
 
@@ -86,7 +111,7 @@ settled-cut inequalities. The expected deterministic counts are:
 | rectangle | 19 | 74 / 47 / 15 | 760 / 491 / 194 |
 | wall | 27 | 52 / 43 / 37 | 215 / 165 / 336 |
 | three-dimensional | 24 | 125 / 114 / 13 | 2883 / 2756 / 246 |
-| irrational | $4\sqrt{2}+3\sqrt{3}$ | 23 / 14 / 8 | 80 / 77 / 50 |
+| irrational | 4√2 + 3√3 | 23 / 14 / 8 | 80 / 77 / 50 |
 | tied-slopes | 7 | 24 / 14 / 14 | 119 / 78 / 78 |
 
 These are independently calculated expected work counts, not a local
