@@ -130,7 +130,7 @@ theorem chain_index_product (q : Nat) (ks : List Nat) :
 
 theorem chain_square_ledger (q k d : Nat) :
     (q*k)*(q*k)*d = k*k*(q*q*d) := by
-  simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+  simp only [Nat.mul_left_comm, Nat.mul_comm]
 
 /-- Compatibility restriction preserves agreement without inferring
 the output saturation index from an input index. -/

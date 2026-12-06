@@ -125,6 +125,15 @@ class SymbolicPathGraph:
         return {(a,b):distance_squared(self.lattice,points[a],points[b]) for a,b in self.edges}
 
 
+def _valid_witness_records(records):
+    """Require immutable, ordinary string-keyed route records."""
+    return (type(records) is tuple
+            and all(type(row) is tuple and len(row) == 2
+                    and type(row[0]) is str and type(row[1]) is tuple
+                    and all(type(v) is str for v in row[1])
+                    for row in records))
+
+
 @dataclass(frozen=True)
 class PathCertificate:
     graph: SymbolicPathGraph
@@ -156,7 +165,10 @@ class PathCertificate:
         Closure of reachable labels also proves unreachable goals.
         """
         try:
-            if type(self.graph) is not SymbolicPathGraph:
+            if (type(self.graph) is not SymbolicPathGraph
+                    or type(self.start) is not str or type(self.goal) is not str
+                    or type(max_bits) is not int or not 1 <= max_bits <= 1024
+                    or not _valid_witness_records(self.witnesses)):
                 return False
             labels = dict(self.graph.points)
             if self.start not in labels or self.goal not in labels:

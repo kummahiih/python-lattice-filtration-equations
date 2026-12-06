@@ -98,6 +98,20 @@ class SymbolicShortestPathTests(unittest.TestCase):
         with self.assertRaises(ValueError): SymbolicPathGraph(L,(("S",(0,0)),),(("S","S"),))
         with self.assertRaises(ValueError): SymbolicPathGraph(L,(("S",(0.5,0)),),())
 
+    def test_immutable_replay_and_edgeless_precision(self):
+        g = SymbolicPathGraph(Lattice("line", ((1,),)),
+                              (("s", (0,)), ("t", (1,))), ())
+        c = shortest_path(g, "s", "t")
+        self.assertTrue(c.verify())
+        for bits in (True, 0, 1025, 1.0):
+            self.assertFalse(c.verify(max_bits=bits))
+        for bad in (list(c.witnesses), tuple(list(r) for r in c.witnesses),
+                    dict(c.witnesses), iter(c.witnesses)):
+            forged = replace(c, witnesses=bad)
+            self.assertFalse(forged.verify())
+            self.assertFalse(forged.verify())
+        self.assertTrue(shortest_path(g, "s", "s").verify(max_bits=1))
+
     def test_pictures_match_actual_examples(self):
         root = Path(__file__).resolve().parents[1]/"doc"/"images"
         ns = {"s":"http://www.w3.org/2000/svg"}

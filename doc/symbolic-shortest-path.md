@@ -118,6 +118,13 @@ so an absent goal is certified unreachable. No missing edge is
 implicitly added, and graph addition remains union, not arithmetic
 addition of weights.
 
+The [Lean path model](../lean/CertifiedShortestPath.lean) proves
+finite-walk lower bounds and unreachable closure under supplied
+ordered additive cost laws. It does not formalize the radical
+comparator or Python execution. Certificate replay requires immutable
+witness records and a valid comparison budget, including on an
+edgeless graph.
+
 ## Run and test
 
 ```bash
