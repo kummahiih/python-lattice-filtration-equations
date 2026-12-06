@@ -171,6 +171,9 @@ The remaining inventory for later phases is still open.
   with common congruence kernels via dual HNF, exact local witnesses and
   actual geometric coordinate columns; CI pending. Independent shear
   constraints differ from repeated constraints at one prime.
+- [x] [CXIX](moire-lattices.md): illustrated rational moiré overlay using the
+  arithmetic rotation and common-kernel certificates, exact shared sites and
+  a reproducible SVG. CI pending.
 - [ ] Next: checked arithmetic/geometric rewrite examples preserving
   the coordinate maps and relevant quotient labels, not just Gram metrics.
   Defer general symbolic rewrites and auxiliary-vector estimates until
