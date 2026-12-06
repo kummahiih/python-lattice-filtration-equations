@@ -20,7 +20,7 @@ def _positive(value):
 def _budget(source, target, max_entries):
     if type(max_entries) is not int or max_entries < 1:
         raise ValueError("Expected positive entry budget")
-    if not isinstance(source, Lattice) or not isinstance(target, Lattice):
+    if type(source) is not Lattice or type(target) is not Lattice:
         raise ValueError("Expected typed lattices")
     if max(source.rank, target.rank)**2 > max_entries:
         raise ValueError("Metric or map exceeds entry budget")
@@ -132,7 +132,7 @@ class InjectionVolumeCertificate:
 def certify_injection(mapping, norm_squared_bound, *, minimum_index=1,
                       max_entries=4096):
     """Independently verify injectivity, norm cap and the saturation ledger."""
-    if not isinstance(mapping, LatticeMap):
+    if type(mapping) is not LatticeMap:
         raise ValueError("Expected an integral typed map")
     admission = slope_admission(mapping.source, mapping.target, norm_squared_bound,
                                 minimum_index=minimum_index, max_entries=max_entries)
@@ -166,7 +166,7 @@ def certify_component_injection(components, index, entry, *, minimum_index=1,
     """Use a verified CXXXIII ordered norm scale on an isometric entry chart."""
     if not isinstance(components, OrthogonalComponents) or not components.verify():
         raise ValueError("Expected verified orthogonal components")
-    if not isinstance(entry, LatticeMap) or not entry.is_isometric_embedding:
+    if type(entry) is not LatticeMap or not entry.is_isometric_embedding:
         raise ValueError("Expected an isometric integral entry")
     mapping = components.restricted_map(index, entry)
     return certify_injection(mapping, components.scales_squared[index],
