@@ -201,7 +201,9 @@ actual injective output norm and saturation independently. Current
 scope is the existing rank-two finite twist model and rank-one guard.
 
 CXXXVI implements the user-requested shortest-path comparison and
-[benchmark subpage](benchmarks.md). It uses CXXVIII quotient labels
+[benchmark subpage](benchmarks.md#shortest-path-routing), now the single
+location for routing measurements, comparison fixtures and commands.
+The mathematical derivation remains in the chapter. It uses CXXVIII quotient labels
 and CXXXIII metric components for a certified A* heuristic on
 single-component edges. Goal-directed Dijkstra and Euclidean A*
 are matched baselines; original CVIII is an independent control.

@@ -1,6 +1,6 @@
 # CVIII — Simple symbolic shortest-path search
 
-[Back to README](../README.md#symbolic-shortest-path-search) · [Library application examples](examples/symbolic-lattice-geometry.md)
+[Back to README](../README.md#symbolic-shortest-path-search) · [Library application examples](examples/symbolic-lattice-geometry.md) · [Shortest-path benchmarks](benchmarks.md#shortest-path-routing)
 
 A small, runnable example of using ordinary category equations to
 specify allowed directed connections between named lattice points.
