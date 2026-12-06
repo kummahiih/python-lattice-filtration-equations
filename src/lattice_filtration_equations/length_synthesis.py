@@ -131,10 +131,13 @@ class LengthSynthesis:
     selected_methods: tuple  # explanatory selection log, not proof input
 
     def check(self,*,max_entries=4096,max_bits=1_000_000):
+        if type(self.certificate) is not FiltrationLengthCertificate:
+            raise TypeError("Expected raw filtration length evidence")
         return self.certificate.check(max_entries=max_entries,max_bits=max_bits)
 
     def verify(self,*,max_entries=4096,max_bits=1_000_000):
-        return self.certificate.verify(max_entries=max_entries,max_bits=max_bits)
+        return (type(self.certificate) is FiltrationLengthCertificate
+                and self.certificate.verify(max_entries=max_entries,max_bits=max_bits))
 
 
 def synthesize_lengths(lattice,*,suggestions=(),rounds=12,slack_rounds=16,
@@ -198,8 +201,8 @@ class IncidenceLengthSynthesis:
     def verify(self,metric,*,max_entries=4096,max_bits=1_000_000):
         try:
             L = _incidence_lattice(metric)
-            return (self.rows==metric.rows and
-                    self.result.check(max_entries=max_entries,max_bits=max_bits).lattice==L)
+            return (type(self.rows) is tuple and self.rows==metric.rows
+                    and type(self.result) is LengthSynthesis and self.result.check(max_entries=max_entries,max_bits=max_bits).lattice==L)
         except (ValueError,TypeError,ArithmeticError,AttributeError):
             return False
 
