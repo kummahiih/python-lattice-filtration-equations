@@ -282,6 +282,9 @@ finite typed composition with pulled-back guards (CXXIX–CXXX).
 [Guarded transport](lean/GuardedTransport.lean) covers generator and
 finite-combination congruence and the all-later kernel criterion (CXXXI),
 with matrix functoriality kept as an explicit premise.
+[Orthogonal component calculus](lean/OrthogonalComponents.lean) proves
+normalized section/projector identities and ordered correction and
+energy-ledger implications (CXXXIII), under supplied metric identities.
 
 ## References
 

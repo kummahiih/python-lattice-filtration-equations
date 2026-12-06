@@ -20,6 +20,20 @@ def _zero(a):
     return all(x == 0 for row in a for x in row)
 
 
+def _exact_tree(value):
+    """Reject mutable containers and permissive float/bool equality."""
+    if type(value) is tuple:
+        return all(_exact_tree(x) for x in value)
+    return type(value) in (int, F)
+
+
+def _immutable_matrix(matrix, rows, columns):
+    if (type(matrix) is not tuple
+            or any(type(row) is not tuple for row in matrix)):
+        raise ValueError("Expected an immutable exact coefficient matrix")
+    return exact_matrix(matrix, rows, columns)
+
+
 @dataclass(frozen=True)
 class Component:
     """Rational reference in replacement charts, with later correction factors.
@@ -36,7 +50,7 @@ class Component:
 def _data(components, max_entries):
     if type(max_entries) is not int or max_entries < 1:
         raise ValueError("Expected positive entry budget")
-    if (not isinstance(components, tuple) or not components
+    if (type(components) is not tuple or not components
             or not all(isinstance(c, Component) and isinstance(c.replacement, LatticeMap)
                        for c in components)):
         raise ValueError("Expected immutable nonempty typed components")
@@ -47,7 +61,7 @@ def _data(components, max_entries):
     if (any(c.replacement.source != source for c in components)
             or sum(c.replacement.target.rank for c in components) != n):
         raise ValueError("Expected common source and total target rank equal to ambient rank")
-    refs = tuple(exact_matrix(c.reference, c.replacement.target.rank, n)
+    refs = tuple(_immutable_matrix(c.reference, c.replacement.target.rank, n)
                  for c in components)
     ginv = inverse(source.gram)
     adjoints = tuple(matmul(ginv, matmul(transpose(r), c.replacement.target.gram))
@@ -62,14 +76,17 @@ def _data(components, max_entries):
             raise ValueError("Components are not mutually orthogonal")
         scales.append(p)
         projectors.append(_scale(matmul(adj, r), 1/p))
-        if not isinstance(c.corrections, tuple) or len(c.corrections) > len(components)-i-1:
+        if (type(c.corrections) is not tuple
+                or len(c.corrections) > len(components)-i-1
+                or any(type(pair) is not tuple or len(pair) != 2
+                       for pair in c.corrections)):
             raise ValueError("Expected immutable later corrections")
         previous = i
         corrected = r
         for j, h in c.corrections:
             if type(j) is not int or not previous < j < len(components):
                 raise ValueError("Corrections must refer to distinct strictly later components in order")
-            h = exact_matrix(h, c.replacement.target.rank,
+            h = _immutable_matrix(h, c.replacement.target.rank,
                              components[j].replacement.target.rank)
             corrected = _add(corrected, matmul(h, refs[j]))
             previous = j
@@ -101,8 +118,11 @@ class OrthogonalComponents:
 
     def verify(self):
         try:
-            return _data(self.components, self.max_entries) == (
-                self.adjoints, self.scales_squared, self.projectors, self.prefixes)
+            stored = (self.adjoints, self.scales_squared, self.projectors,
+                      self.prefixes)
+            if not _exact_tree(stored):
+                return False
+            return _data(self.components, self.max_entries) == stored
         except (ValueError, TypeError, AttributeError, IndexError, ArithmeticError):
             return False
 

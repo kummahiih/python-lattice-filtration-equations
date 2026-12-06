@@ -440,3 +440,26 @@ and rejects empty initial outer matrices in the lexicographic
 control before indexing. These tests are separate from the Lean
 mathematical model. No canonicality, geometric isometry, representation
 theorem or Python execution correspondence is asserted.
+
+## CXXXIII: orthogonal component and ordered correction calculus
+
+[OrthogonalComponents.lean](OrthogonalComponents.lean) models normalized
+component sections (scaled adjoint inclusions) with explicit own-component
+and cross-component equations. It proves injectivity of each section,
+projector idempotence, cross-projector vanishing, and inclusion of the
+selected section in its ordered kernel. The supplied-prefix theorem
+identifies the image from landing and fixed-point premises; no general
+projector-sum theorem is asserted.
+
+Finite integer-cleared coordinate sums give triangular correction
+cancellation on the full ordered kernel. Under a supplied nonnegative
+normalized energy ledger, the scaled component bound and section
+attainment follow; equality on the guard transfers that bound to the
+replacement. The actual rational Gram adjoints, metric decomposition,
+resolution of identity, real operator norms and Python checker are
+not formalized by these statements.
+
+The paired Python audit requires immutable exact component reference
+and correction matrices and validates the stored adjoint, scale,
+projector and prefix witnesses before replay equality. Regressions
+exercise nonexact numeric values and nonreplayable inputs.

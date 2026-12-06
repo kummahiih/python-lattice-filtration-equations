@@ -162,9 +162,18 @@ The entry budget bounds the squared ambient rank, hence each
 individual dense matrix here, but not total arithmetic bit
 complexity or runtime. No representation decomposition,
 canonicality, slope theorem, automatic kernel basis,
-performance improvement, new dependency or Lean proof
-is claimed. Quantitative slope and covolume admissibility
+performance improvement or new dependency is claimed. Quantitative slope and covolume admissibility
 is the next increment.
+
+The [CXXXIII Lean model](../lean/OrthogonalComponents.lean) proves
+normalized section and projector identities from supplied component
+relations, triangular correction cancellation on the full ordered
+kernel, and a scaled energy bound and attainment identity from an
+explicit integer-cleared metric ledger. It does not construct the
+actual rational Gram adjoints or prove real operator-norm equality.
+The Python certificate continues to check the matrix premises directly.
+Stored rational witnesses and component matrices must be exact and
+immutable for replay.
 
 Run:
 
