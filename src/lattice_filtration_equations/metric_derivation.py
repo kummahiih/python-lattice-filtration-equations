@@ -3,7 +3,13 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from itertools import combinations
 from .advanced_examples import matmul,transpose
-from .symbolic_maps import linear_sum
+from .symbolic_maps import MapExpr, linear_sum
+from .transformations import exact_matrix
+
+
+def _exact_rows(rows):
+    return (type(rows) is tuple and all(type(row) is tuple
+            and all(type(x) in (int,F) for x in row) for row in rows))
 
 
 def add_matrices(*matrices):
@@ -13,6 +19,9 @@ def add_matrices(*matrices):
 
 
 def pairing(f,g):
+    if (type(f) is not MapExpr or type(g) is not MapExpr
+            or (f.source,f.target)!=(g.source,g.target)):
+        raise ValueError("Metric pairing requires parallel typed maps")
     return matmul(transpose(f.value.matrix),matmul(f.target.gram,g.value.matrix))
 
 
@@ -24,10 +33,15 @@ class MetricTerm:
     cross_term: bool = False
 
     def verify(self):
-        expected=pairing(self.left,self.right)
-        if self.cross_term:
-            expected=add_matrices(expected,pairing(self.right,self.left))
-        return self.matrix==expected
+        try:
+            if type(self.cross_term) is not bool or not _exact_rows(self.matrix):
+                return False
+            expected=pairing(self.left,self.right)
+            if self.cross_term:
+                expected=add_matrices(expected,pairing(self.right,self.left))
+            return self.matrix==expected
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
+            return False
 
     def __str__(self):
         a,b=map(str,(self.left,self.right))
@@ -44,22 +58,33 @@ class PullbackExpansion:
     result: tuple
 
     def verify(self):
-        expected_pairs=tuple((a,b) for a,b in combinations(self.components,2))
-        # Equal repeated operands still contribute two off-diagonal terms.
-        return (self.expression==linear_sum(*self.components)
-                and tuple((t.left,t.right) for t in self.diagonal)==tuple((a,a) for a in self.components)
-                and tuple((t.left,t.right) for t in self.cross)==expected_pairs
-                and all(not t.cross_term for t in self.diagonal)
-                and all(t.cross_term for t in self.cross)
-                and all(t.verify() for t in self.diagonal+self.cross)
-                and add_matrices(*(t.matrix for t in self.diagonal+self.cross))==self.result
-                and self.expression.value.pullback()==self.result)
+        try:
+            if (type(self.expression) is not MapExpr
+                    or type(self.components) is not tuple or not self.components
+                    or any(type(c) is not MapExpr for c in self.components)
+                    or type(self.diagonal) is not tuple or type(self.cross) is not tuple
+                    or any(type(t) is not MetricTerm for t in self.diagonal+self.cross)
+                    or not _exact_rows(self.result)):
+                return False
+            expected_pairs=tuple((a,b) for a,b in combinations(self.components,2))
+            # Equal repeated operands still contribute two off-diagonal terms.
+            return (self.expression==linear_sum(*self.components)
+                    and tuple((t.left,t.right) for t in self.diagonal)==tuple((a,a) for a in self.components)
+                    and tuple((t.left,t.right) for t in self.cross)==expected_pairs
+                    and all(not t.cross_term for t in self.diagonal)
+                    and all(t.cross_term for t in self.cross)
+                    and all(t.verify() for t in self.diagonal+self.cross)
+                    and add_matrices(*(t.matrix for t in self.diagonal+self.cross))==self.result
+                    and self.expression.value.pullback()==self.result)
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
+            return False
 
     def multiples_of(self,reference):
         """Return exact scalar coefficients of a specified nonzero metric."""
-        ref=tuple(tuple(F(x) for x in row) for row in reference)
-        if len(ref)!=len(self.result) or any(len(a)!=len(b) for a,b in zip(ref,self.result)):
-            raise ValueError("Incompatible reference shape")
+        if not self.verify():
+            raise ValueError("Invalid pullback expansion")
+        n=self.expression.source.rank
+        ref=exact_matrix(reference,n,n)
         pivot=next(((i,j) for i,row in enumerate(ref) for j,x in enumerate(row) if x),None)
         if pivot is None:
             raise ValueError("Zero reference")
@@ -74,6 +99,8 @@ class PullbackExpansion:
 
 
 def expand_pullback(expression):
+    if type(expression) is not MapExpr:
+        raise ValueError("Expected a typed symbolic expression")
     def flatten(t):
         return tuple(v for a in t.args for v in flatten(a)) if t.op=="sum" else (t,)
     components=flatten(expression)
