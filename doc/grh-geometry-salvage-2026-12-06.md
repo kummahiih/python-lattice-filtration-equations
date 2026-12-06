@@ -74,7 +74,7 @@ The remaining inventory for later phases is still open.
 - [x] Distinguish inclusion index from clearing a rational family:
   Implemented in [CXIII](denominator-clearing.md): exact rational local
   witnesses, diagonal minimum proof and separate prime budgets, reusing
-  CXII's right-hand index. CI for CXIII pending.
+  CXII's right-hand index. PR #173 CI passed.
   for columns $y=(e_1/2,e_2)$, the correction matrix
   $U=\mathrm{diag}(2,1)$ makes the columns integral.
   The minimal 2-adic determinant loss is 1 (the first coordinate requires
@@ -93,7 +93,7 @@ The remaining inventory for later phases is still open.
   Hadamard bound 5. Show equality for orthogonal columns, strict inequality
   for the tilted pair, and determinant zero for a dependent pair.
   Implemented in [CXIV](gram-bounds.md), reusing exterior geometry for
-  independent signed-minor norm checks. CI for CXIV pending.
+  independent signed-minor norm checks. PR #174 CI passed.
   Source: [`covolumeLe_of_normSqAt_le`, `CovolumeLe.sumElim`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L316-L348).
 - [x] Check the determinant transformation for a rational square correction:
   Implemented in CXIV, including a CXIII denominator witness and a
@@ -107,7 +107,9 @@ The remaining inventory for later phases is still open.
 
 ## Phase 4 — a tiny twisted lattice without automorphic forms
 
-- [ ] Use rational coordinates, the identity twist and $T=\mathrm{diag}(1/2,1)$,
+- [x] Use rational coordinates, the identity twist and $T=\mathrm{diag}(1/2,1)$,
+  implemented in [CXV](rational-twists.md), including exact membership,
+  common corrections and diagonal integer intersections; CI pending.
   with standard metrics. At prime 2 require both $x$ and $Tx$ to have
   2-integral coordinates; at 3 the same condition adds no restriction.
   In integer coordinates the 2-condition means the first coordinate is even.
@@ -116,7 +118,9 @@ The remaining inventory for later phases is still open.
   intersection, and the difference between allowing and disallowing the
   nontrivial twist at a prime. Clearly separate local $\mathbb Z_{(p)}$
   integrality (rational denominators prime to $p$) from global integrality.
-- [ ] Add a finite, explicitly supplied family of rational maps only if
+- [x] Add a finite, explicitly supplied family of rational maps only if
+  Needed in CXV: existing typed lattice maps require integral matrices;
+  the new finite rational layer reuses their exact matrix and metric checks.
   existing typed-map and intersection APIs cannot express it. Require
   invertible twists in the first version, verify positive metrics and
   use exact rational valuations. Compare the squared volume factor of
