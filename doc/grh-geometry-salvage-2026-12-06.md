@@ -178,7 +178,11 @@ The remaining inventory for later phases is still open.
 - [x] [CXXI](arithmetic-filtration.md): ordered arithmetic compatibility
   filtrations with exact relative indices, quotient labels, typed inclusion
   chains and stagewise canonical slope profiles. The final kernel is order
-  independent; intermediate stages need not be. CI pending.
+  independent; intermediate stages need not be. PR #182 passed CI and merged.
+- [x] [CXXII](quasicrystal-arithmetic.md): rank-four octagonal parent
+  congruence filtrations, fixed-window density ratios and exact symmetry/slope
+  profiles with a reproducible figure. CI pending. General rank-four twisted
+  lattice and canonical solvers remain out of scope.
 - [ ] Next: checked arithmetic/geometric rewrite examples preserving
   the coordinate maps and relevant quotient labels, not just Gram metrics.
   Defer general symbolic rewrites and auxiliary-vector estimates until
