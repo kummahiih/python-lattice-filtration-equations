@@ -36,7 +36,11 @@ class OrthogonalSplit:
         try:
             a = self.ambient
             b = self.basis_change
-            if (not self.components
+            if (type(b) is not LatticeMap
+                    or any(type(x) is not tuple for x in (self.components,self.inclusions,self.retractions))
+                    or any(type(c) is not Lattice for c in self.components)
+                    or any(type(m) is not LatticeMap for m in self.inclusions+self.retractions)
+                    or not self.components
                     or len(self.components) != len(self.inclusions)
                     or len(self.components) != len(self.retractions)
                     or sum(c.rank for c in self.components) != a.rank
@@ -65,6 +69,8 @@ class OrthogonalSplit:
 
     def as_equation(self):
         """A fan-in of typed inclusions, not graph addition of vectors."""
+        if not self.verify():
+            raise ValueError("Invalid orthogonal split")
         diagram = TransformationDiagram(self.inclusions)
         term = diagram.C(*(c.name for c in self.components)) * diagram.C(self.ambient.name)
         if not diagram.check_term(term):
