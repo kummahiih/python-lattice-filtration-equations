@@ -6,14 +6,18 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 ## Install and run
 
-Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit.
+Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit. From the repository root, create and activate a local virtual environment (Linux/macOS), then install and run the library:
 
 ```sh
-python -m pip install .
-python -m lattice_filtration_equations
-python -m lattice_filtration_equations --gram '[[5,6],[6,8]]'
-python -m unittest discover -s tests -v
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install .
+python3 -m lattice_filtration_equations
+python3 -m lattice_filtration_equations --gram '[[5,6],[6,8]]'
+python3 -m unittest discover -s tests -v
 ```
+
+On Debian/Ubuntu, install the `python3-venv` system package if virtual environment creation fails because `venv` or `ensurepip` is unavailable. On Windows PowerShell, create the environment with `py -3 -m venv .venv`, activate it with `.\.venv\Scripts\Activate.ps1`, and use `python -m` inside the activated environment. Run `deactivate` when finished.
 
 The first command-line example uses the Gram matrix $\mathrm{diag}(1,4,16)$, i.e. an orthogonal basis with lengths 1, 2 and 4. The predicted filtration is
 
@@ -104,7 +108,7 @@ assumptions and remaining research steps.
 [**CVIII — Illustrated shortest-path tutorial**](doc/symbolic-shortest-path.md) — a runnable category-equation search that minimizes geometric distance, with lattice pictures, Mermaid diagrams and unit-tested optimality certificates.
 
 ```sh
-python -m lattice_filtration_equations.symbolic_shortest_path
+python3 -m lattice_filtration_equations.symbolic_shortest_path
 ```
 
 ##### Symbolic shortest-vector search
@@ -112,7 +116,7 @@ python -m lattice_filtration_equations.symbolic_shortest_path
 [**Illustrated shortest-vector tutorial (paper-aligned)**](doc/symbolic-shortest-vector.md) — signed category-equation proposals, geometric cancellation and globally verified Euclidean minima, with pictures and Mermaid diagrams.
 
 ```sh
-python -m lattice_filtration_equations.symbolic_shortest_vector
+python3 -m lattice_filtration_equations.symbolic_shortest_vector
 ```
 
 ##### Benchmarks and lightweight certificates
