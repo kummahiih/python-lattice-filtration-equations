@@ -151,6 +151,61 @@ class ExactSlopeRankMinimaTests(unittest.TestCase):
             if a==c:
                 self.assertEqual(classify_equal(a,b).canonical_ranks,ranks)
 
+    def test_derived_dual_and_quotient_bounds_against_independent_minima(self):
+        from lattice_filtration_equations.transformations import Lattice,identity_matrix,change_basis
+        from lattice_filtration_equations.factored_certificates import FactoredForm
+        from lattice_filtration_equations.derived_certificates import PolygonProof
+        from lattice_filtration_equations.filtration_length_bounds import certify_filtration_lengths
+        from lattice_filtration_equations.length_refinement import refine_lengths
+
+        L=Lattice("diagonal",((1,0,0),(0,4,0),(0,0,9)))
+        I=identity_matrix(3)
+        root=PolygonProof(L,I,(0,1,2,3),
+                         (FactoredForm(L,1,1,1,I),FactoredForm(L,2,1,F(1,4),I)))
+        change=change_basis(L,((1,1,0),(0,1,1),(0,0,1)),"sheared")
+        p=root.transport(change.inverse())
+        for proof in (p,p.dual(),p.subquotient(0,2),p.subquotient(1,3),
+                      p.dual().subquotient(1,3),p.subquotient(1,2)):
+            state=proof.check()
+            G=Matrix(state.lattice.gram)
+            n=G.rows
+            minima=all_minima(G)
+            self.assertEqual(state.ranks,hull_oracle(minima))
+            self.assertEqual(state.determinants,tuple(minima[k] for k in state.ranks))
+            for w in state.bounds:
+                self.assertGreaterEqual(minima[w.grade]**w.exponent*w.bound,1)
+
+            # Independent ordinary norm box and rational rank tests, not
+            # production SVP, refinement, or incremental elimination.
+            upper=max(G[i,i] for i in range(n))
+            inv=G.inv()
+            limits=tuple(isqrt(int(upper*inv[i,i])) for i in range(n))
+            eligible=[]
+            for x in product(*(range(-d,d+1) for d in limits)):
+                if next((v for v in x if v),0)<=0:
+                    continue
+                q=rational((Matrix([x])*G*Matrix(x))[0])
+                if q<=upper:
+                    eligible.append((q,x))
+            independent,values=[],[]
+            for q,x in sorted(eligible):
+                if Matrix(independent+[x]).rank()>len(independent):
+                    independent.append(x)
+                    values.append(q)
+                    if len(values)==n:
+                        break
+            self.assertEqual(len(values),n)
+            c=certify_filtration_lengths(proof)
+            for ledger in (c.check(),refine_lengths((c,)).check()):
+                for w in ledger.windows:
+                    self.assertGreaterEqual(prod(values[w.a:w.j])**w.exponent,w.lower)
+                for q,v in zip(values,ledger.intervals):
+                    if type(v.lower) is LengthLower:
+                        self.assertGreaterEqual(q**v.lower.exponent,v.lower.lower)
+                    else:
+                        self.assertGreaterEqual(q,v.lower)
+                    self.assertLessEqual(q,v.upper)
+
     def test_forged_rank_minima_and_period_binding(self):
         G=((1,0,0),(0,4,0),(0,0,9))
         r=canonical_small_filtration(G)
