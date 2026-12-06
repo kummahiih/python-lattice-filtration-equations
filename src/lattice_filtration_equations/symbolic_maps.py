@@ -19,14 +19,15 @@ class MapExpr:
     lattice: Lattice | None = None
 
     def __post_init__(self):
-        if not isinstance(self.args,tuple) or any(not isinstance(a,MapExpr) for a in self.args):
-            raise ValueError("Expected immutable symbolic operands")
+        if (type(self.op) is not str or type(self.label) is not str
+                or type(self.args) is not tuple or any(type(a) is not MapExpr for a in self.args)):
+            raise ValueError("Expected ordinary symbolic operation and label metadata")
         if self.op=="atom":
-            if self.args or not isinstance(self.leaf,LatticeMap) or not self.label or self.lattice is not None:
+            if self.args or type(self.leaf) is not LatticeMap or not self.label or self.lattice is not None:
                 raise ValueError("Expected a named typed map")
             return
         if self.op=="id":
-            if self.args or self.leaf is not None or self.label or not isinstance(self.lattice,Lattice):
+            if self.args or self.leaf is not None or self.label or type(self.lattice) is not Lattice:
                 raise ValueError("Expected a typed identity")
             return
         if self.leaf is not None or self.label or self.lattice is not None:
@@ -138,7 +139,7 @@ def linear_sum(*args):
 
 def prove_equal(a,b):
     """Equality of typed maps, not equality of category equations."""
-    return a.value==b.value
+    return type(a) is MapExpr and type(b) is MapExpr and a.value==b.value
 
 
 def structural_cost(expr,objective="compact"):
