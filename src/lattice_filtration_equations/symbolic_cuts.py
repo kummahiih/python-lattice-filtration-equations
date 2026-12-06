@@ -146,6 +146,24 @@ class ShortestWitness:
     search_pruned: int = 0
     search_edge_terms: int = 0
 
+    def verify(self, parent, *, projected=False, max_groups=16):
+        """Check integral attainment and replay the bounded exact search."""
+        from .symbolic_group_lattice import SymbolicGroupLattice
+        try:
+            if (type(parent) is not SymbolicGroupLattice or type(projected) is not bool
+                    or type(self.squared) not in (int,F) or self.squared<=0
+                    or type(self.vector) is not GroupVector
+                    or type(self.method) is not str or type(self.cuts) is not tuple
+                    or any(type(x) is not int or x<0 for x in
+                           (self.search_nodes,self.search_pruned,self.search_edge_terms))):
+                return False
+            metric = parent.kernel_quotient() if projected else parent
+            return (metric.is_primitive(self.vector)
+                    and metric.norm_squared(self.vector)==self.squared
+                    and self==shortest_witness(parent,projected=projected,max_groups=max_groups))
+        except (ValueError,TypeError,AttributeError,ArithmeticError,KeyError):
+            return False
+
 
 def _constant(values):
     return GroupVector(MappingProxyType(dict(values)))
@@ -242,6 +260,9 @@ def _component_shortest(parent, comp, projected, max_groups):
 
 def shortest_witness(parent, *, projected=False, max_groups=16):
     """Exact minimum, componentwise; projected means the entire kernel."""
+    from .symbolic_group_lattice import SymbolicGroupLattice
+    if type(parent) is not SymbolicGroupLattice or type(projected) is not bool:
+        raise ValueError("expected a symbolic group lattice and Boolean projection option")
     if type(max_groups) is not int or max_groups < 1:
         raise ValueError("max_groups must be a positive integer")
     if not projected:
@@ -331,6 +352,9 @@ class FullKernelQuotient:
     have no kernel. The pivot chart is integral on integral inputs.
     """
     def __init__(self, parent):
+        from .symbolic_group_lattice import SymbolicGroupLattice
+        if type(parent) is not SymbolicGroupLattice:
+            raise TypeError("expected a symbolic group lattice")
         self.parent = parent
         self.components = components(parent)
         self.kernel_rank = sum(c.kernel_rank for c in self.components)

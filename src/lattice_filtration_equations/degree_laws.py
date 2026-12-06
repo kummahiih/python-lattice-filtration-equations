@@ -14,6 +14,8 @@ from .transformations import (
 
 def index_identity(mapping):
     """For a full-rank integral map, return index and the two squared volumes."""
+    if type(mapping) is not LatticeMap:
+        raise TypeError("Expected an integral lattice map")
     if mapping.source.rank != mapping.target.rank:
         raise ValueError("Index requires equal ranks")
     index = abs(determinant(mapping.matrix))
@@ -56,6 +58,8 @@ def degree_certificate(mapping, basis, kernel_rank, norm_bound_sq):
     Report the index only if the image has full rank in the target.
     A false operator bound is reported separately from the weaker determinant check.
     """
+    if type(mapping) is not LatticeMap:
+        raise TypeError("Expected an integral lattice map")
     if type(norm_bound_sq) not in (int, Fraction) or norm_bound_sq <= 0:
         raise ValueError("Expected a positive exact squared norm bound")
     bound = Fraction(norm_bound_sq)

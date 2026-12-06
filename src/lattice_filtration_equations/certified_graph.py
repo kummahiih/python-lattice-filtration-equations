@@ -9,7 +9,7 @@ from collections import deque
 from itertools import islice
 from .transformations import LatticeMap,TransformationDiagram,identity_matrix,matmul,transpose
 from .dual_examples import inverse
-from .derived_certificates import PolygonProof,subquotient_geometry
+from .derived_certificates import PolygonProof,PolygonState,RankBound,subquotient_geometry
 from .semantics import context_equal
 from .saturation import SaturationResult,saturate
 
@@ -79,11 +79,13 @@ def graph_ledger(frame,term,*,max_compositions=100_000):
     Reject literal I, ambiguous labels, cycles and noncommuting internal
     paths, even when they are not visible at the boundary.
     """
-    if not isinstance(frame,TypedGraphFrame):
+    if type(frame) is not TypedGraphFrame:
         raise TypeError("Expected a typed graph frame")
     _budget(max_compositions)
     if term.operator is not frame.connector:
         raise ValueError("Foreign graph connector")
+    if term.is_identity():
+        raise ValueError("Generic identity does not specify a typed boundary")
     d = frame.registry()
     labels = set(term.sinks)|set(term.sources)
     if any(type(x) is not str or x not in d.nodes for x in labels):
@@ -197,14 +199,29 @@ class CertifiedGraphRewrite:
 
     def verify(self,*,max_compositions=100_000,max_entries=4096,max_bits=1_000_000):
         try:
-            if (type(self.solution) is not SaturationResult or not self.solution.verify()
+            if (type(self.frame) is not TypedGraphFrame
+                    or type(self.original_ledger) is not GraphLedger
+                    or type(self.outcomes) is not tuple
+                    or any(type(p) is not PolygonState
+                           or type(p.bounds) is not tuple
+                           or any(type(w) is not RankBound or type(w.grade) is not int
+                                  or type(w.exponent) is not int
+                                  or type(w.bound) not in (int,F) for w in p.bounds)
+                           or type(p.slack_factor) not in (int,F)
+                           or type(p.determinants) is not tuple
+                           or any(type(v) not in (int,F) for v in p.determinants)
+                           for p in self.outcomes)
+                    or type(self.solution) is not SaturationResult or not self.solution.verify()
                     or self.solution.cost>self.solution.original_cost):
                 return False
             if not context_equal(self.solution.original,self.solution.expression):
                 return False
             before = graph_ledger(self.frame,self.solution.original,max_compositions=max_compositions)
             after = graph_ledger(self.frame,self.solution.expression,max_compositions=max_compositions)
-            if before!=self.original_ledger or before!=after:
+            if (type(self.original_ledger.boundary) is not tuple
+                    or any(type(w) is not BoundaryMap or type(w.count) is not int
+                           or type(w.mapping) is not LatticeMap for w in self.original_ledger.boundary)
+                    or before!=self.original_ledger or before!=after):
                 return False
             if type(self.obligations) is not tuple or len(self.obligations)>128 or any(
                     type(o) is not PolygonObligation for o in self.obligations):

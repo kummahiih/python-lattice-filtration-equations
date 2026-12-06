@@ -27,7 +27,11 @@ def symbolic_vector_candidates(lattice,labels,term):
               for sign,k in (("+",1),("-",-1))}
     rows = {}
     seen = set()
-    for e in islice(term.operations,1025):
+    for count,e in enumerate(islice(term.operations,1025),1):
+        # The cap bounds raw inspected records, not only distinct edges:
+        # a duplicated prefix must never hide an uninspected suffix.
+        if count>1024:
+            raise ValueError("Candidate edge budget exceeded")
         a,b = e.source,e.sink
         if (a not in signed or type(b) is not str or not b or b in signed
                 or e.operator is not term.operator):
@@ -35,8 +39,6 @@ def symbolic_vector_candidates(lattice,labels,term):
         if (a,b) in seen:
             continue
         seen.add((a,b))
-        if len(seen)>1024:
-            raise ValueError("Candidate edge budget exceeded")
         if b not in rows:
             rows[b] = [0]*n
             if len(rows)>128:

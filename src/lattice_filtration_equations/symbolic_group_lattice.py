@@ -46,6 +46,16 @@ class GroupVector:
     constants: Mapping = field(default_factory=dict)
     corrections: Mapping = field(default_factory=dict)
 
+    def __post_init__(self):
+        # A frozen record must not retain a caller-owned mutable dictionary.
+        if not isinstance(self.constants,Mapping) or not isinstance(self.corrections,Mapping):
+            raise TypeError("expected sparse mappings")
+        constants,corrections = dict(self.constants),dict(self.corrections)
+        for v in (*constants.values(),*corrections.values()):
+            _exact(v)
+        object.__setattr__(self,"constants",MappingProxyType(constants))
+        object.__setattr__(self,"corrections",MappingProxyType(corrections))
+
 
 @dataclass(frozen=True)
 class FactoredDeterminant:
@@ -54,6 +64,15 @@ class FactoredDeterminant:
     Construction never exponentiates; evaluate() explicitly expands it.
     """
     factors: tuple
+
+    def __post_init__(self):
+        factors = []
+        for base,exponent in self.factors:
+            base = _exact(base)
+            if base<=0 or type(exponent) is not int:
+                raise ValueError("expected positive rational bases and integer exponents")
+            factors.append((base,exponent))
+        object.__setattr__(self,"factors",tuple(factors))
 
     def evaluate(self):
         return prod((base ** exponent for base, exponent in self.factors),
@@ -90,7 +109,7 @@ class SymbolicGroupLattice:
     def __init__(self, term, *, groups=(), weight=1, weights=None, regularizer=1):
         edges = _edges(term)
         groups = set(groups) | {g for edge in edges for g in edge}
-        if not groups or any(not isinstance(g, GeneratorGroup) for g in groups):
+        if not groups or any(type(g) is not GeneratorGroup for g in groups):
             raise ValueError("expected symbolic GeneratorGroup endpoints")
         if len({g.name for g in groups}) != len(groups):
             raise ValueError("conflicting sizes for the same group namespace")
@@ -251,6 +270,8 @@ class SymbolicGroupLattice:
         """Exact connected bipartite minimum; exponential in group count
         outside the uniform complete bipartite family. No vertex enumeration.
         """
+        if type(projected) is not bool or type(max_groups) is not int or max_groups<1:
+            raise ValueError("expected Boolean projected and positive group budget")
         signs = self.bipartite_relation().constants
         r, n = self.regularizer, self.rank
         complete = self._complete_parameters(signs)
@@ -297,7 +318,18 @@ class SignedGroupQuotient:
     """Quotient on representatives; eliminate one unit pivot for a basis."""
 
     def __init__(self, parent, line):
-        self.parent, self.line = parent, line
+        if type(parent) is not SymbolicGroupLattice:
+            raise TypeError("expected a symbolic group lattice")
+        # The closed formula subtracts r/n times the signed pairing.
+        # This is the Schur correction only for a primitive signed
+        # incidence-kernel line spanning the entire kernel.
+        expected = parent.bipartite_relation().constants
+        c,s = parent._vector(line)
+        if (any(s.values()) or set(c)!=set(expected)
+                or not any(all(c[g]==sign*expected[g] for g in expected)
+                           for sign in (-1,1))):
+            raise ValueError("expected the connected primitive signed kernel line")
+        self.parent, self.line = parent, GroupVector(c)
         self.rank = parent.rank-1
         self.line_squared = parent.rank*parent.regularizer
         self.pivot = parent.groups[0].at(0)

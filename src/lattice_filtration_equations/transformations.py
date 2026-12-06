@@ -40,7 +40,7 @@ class Lattice:
     gram: tuple
 
     def __post_init__(self):
-        if not isinstance(self.name,str) or not self.name:
+        if type(self.name) is not str or not self.name:
             raise ValueError("Expected a nonempty lattice name")
         g=_rational_matrix(self.gram)
         n=len(g)
@@ -210,6 +210,17 @@ class PathIdentity:
         named paths have those composites.
         """
         try:
+            # A single label/edge registry must apply to BOTH paths,
+            # even when the caller does not supply an external diagram.
+            nodes,assigned = {},{}
+            def register(obj):
+                if obj.name in nodes and nodes[obj.name]!=obj:
+                    return False
+                if diagram is not None and diagram.nodes.get(obj.name)!=obj:
+                    return False
+                nodes[obj.name]=obj
+                return True
+
             def replay(labels, edges, claimed):
                 if (type(labels) is not tuple or not labels
                         or any(type(v) is not str or not v for v in labels)
@@ -217,13 +228,18 @@ class PathIdentity:
                         or type(claimed) is not LatticeMap
                         or (claimed.source.name,claimed.target.name)!=(labels[0],labels[-1])):
                     return False
+                if not register(claimed.source) or not register(claimed.target):
+                    return False
                 value=LatticeMap.identity(claimed.source)
                 for a,b,m in zip(labels,labels[1:],edges):
                     if (type(m) is not LatticeMap
                             or (m.source.name,m.target.name)!=(a,b)):
                         return False
-                    if diagram is not None and diagram.maps.get((a,b))!=m:
+                    if (not register(m.source) or not register(m.target)
+                            or ((a,b) in assigned and assigned[a,b]!=m)
+                            or (diagram is not None and diagram.maps.get((a,b))!=m)):
                         return False
+                    assigned[a,b]=m
                     value=value.then(m)
                 return (value==claimed and (diagram is None
                         or diagram.path(*labels)==claimed))
@@ -246,6 +262,8 @@ class TransformationDiagram:
         nodes={}
         edges={}
         for m in maps:
+            if type(m) is not LatticeMap:
+                raise TypeError("Expected actual integral lattice maps")
             for obj in (m.source,m.target):
                 if obj.name in nodes and nodes[obj.name]!=obj:
                     raise ValueError("Conflicting metric for lattice label")
