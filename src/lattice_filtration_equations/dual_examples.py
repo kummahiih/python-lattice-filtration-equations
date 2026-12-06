@@ -109,7 +109,10 @@ def rational_filtration(matrix):
 
 def pair(u,v):
     """Primal/dual coefficient pairing: the bases themselves are dual."""
-    return sum(x*y for x,y in zip(u,v))
+    u,v=tuple(u),tuple(v)
+    if len(u)!=len(v) or any(type(x) not in (int,F) for x in u+v):
+        raise ValueError("Expected equal-rank exact coefficient vectors")
+    return sum((x*y for x,y in zip(u,v)),F(0))
 
 
 @dataclass(frozen=True)
