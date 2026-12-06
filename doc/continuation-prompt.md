@@ -1,341 +1,245 @@
 # Research continuation prompt
 
-Updated 2026-12-06. This is the active research plan, not a proof record.
-Check main and open PRs before assigning chapter numbers. Historical
-checkpoints remain in Git history.
+Updated 2026-12-06. This is the active research handoff, not a proof
+record. Completed derivations and executable examples live in their
+chapter pages; performance data live in the [benchmark subpage](benchmarks.md).
+Earlier handoffs remain in Git history.
 
-## Scope
+## 1. Verified checkpoint and workflow
 
-This is a lattice library, not a general geometry library.
-Use high-dimensional geometry only to define, calculate, explain or
-certify lattice properties. Start from the existing typed lattice and
-Gram-matrix APIs. Do not introduce standalone solid modeling, arbitrary
-convex-body operations or general-purpose visualization frameworks.
+- Main at the time of this update: [fd11828](https://github.com/kummahiih/python-lattice-filtration-equations/commit/fd11828f6874b8d79e143e6ccb5150f9ba67db5b),
+  136 completed chapters through CXXXVI.
+- [PR #201](https://github.com/kummahiih/python-lattice-filtration-equations/pull/201):
+  certified shortest-path benchmark, merged; all three CI jobs passed.
+- [PR #202](https://github.com/kummahiih/python-lattice-filtration-equations/pull/202):
+  mobile-readable routing equations, merged; all three jobs passed.
+- [PR #203](https://github.com/kummahiih/python-lattice-filtration-equations/pull/203):
+  routing results consolidated in the benchmark subpage, merged;
+  [exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47642057821)
+  passed Python 3.10, Python 3.12 and Lean.
+- Next research chapter: **CXXXVII (provisional)**. No implementation
+  of that chapter has been submitted at this checkpoint.
 
-Distinguish continuous volume in a lattice cell, discrete lattice point
-counts, weighted Gaussian mass, finite-index arithmetic compatibility
-and canonical slope filtrations. A high-dimensional cube remains convex;
-boundary and radial concentration are not topological holes.
+At every continuation, inspect current main, open PRs and exact-head
+CI before assigning chapter numbers. Finish pending scoped PRs first:
+diagnose failures, preserve assertions, and merge only after all
+required checks pass. Follow [AGENTS.md](../AGENTS.md), read the
+[research neighbors](../neighbors.md),
+[dependency assessment](vulnerability-assessment.md),
+[parametric families](parametric-families.md) and
+[Lean scope](../lean/README.md). Work on a branch; keep one scoped
+research increment per PR. Documentation-only maintenance does not
+increment the chapter count. Do not publish packages without a request.
 
-## Current checkpoint
+## 2. Research objective and mathematical boundaries
 
-The chapter sequence now includes CXXIII, [fundamental-cell concentration](cell-concentration.md),
-CXXIV, [squared-distance moments and shell bounds](distance-moments.md),
-CXXV, [exact discrete lattice shell counts](shell-counts.md),
-CXXVI, [packing and covering radii](packing-covering.md),
-CXXVII, [quantization and normalized second moments](quantization.md),
-CXXVIII, [canonical slope-stage concentration](filtration-concentration.md),
-CXXIX, [ordered-kernel transformation certificates](ordered-kernel.md),
-CXXX, [compositional guarded transformations](guarded-composition.md),
-CXXXI, [guarded tensor and exterior transport](guarded-transport.md),
-CXXXII, [weighted-flag-guided transformations](weight-guided-transformations.md),
-CXXXIII, [orthogonal component certificates](orthogonal-components.md),
-CXXXIV, [quantitative slope admissibility](slope-admissibility.md),
-CXXXV, [arithmetic compatibility inside ordered guards](arithmetic-guards.md),
-and CXXXVI, [certified shortest-path benchmark](shortest-path-benchmark.md).
-Check the current main and exact-head CI before assigning the next chapter.
-Relevant foundations:
+Primary priority: combine selected structural mathematics from the
+AI-assisted lattice papers with canonical lattice filtrations and
+symbolic category-equation transformations. Favor reusable exact rules,
+certificates and meaningful applications over additional isolated
+translations. High-dimensional concentration is a supporting research
+track; this is a lattice library, not a general geometry engine.
 
-- [Euclidean minima and closest points](euclidean-minima-certificates.md)
-  and [successive-length bounds](successive-determinants-translation.md).
-- [Canonical filtrations](worked-lattice-examples.md),
-  [geometric terms](geometric-terms.md) and
-  [Gaussian estimates](examples/gaussian-estimates.md).
-- [Arithmetic compatibility filtrations](arithmetic-filtration.md)
-  and [quasicrystal parent filtrations](quasicrystal-arithmetic.md).
+Maintain separate notions of contextual graph equality, ambient typed-map
+equality, equality on a certified restricted domain, isometry, canonical
+filtration and formal Lean proof. Never merge ambient e-classes based
+only on stage equality. An explicit restricted integral map may use the
+existing unconditional equality engine; graph rewrites also require
+their own interface and commutativity checks.
 
-## Primary research direction — filtration-certified category equations
+Do not confuse an increasing-rank saturated slope flag with a
+finite-index arithmetic compatibility chain or an ordered weak Weyl
+kernel flag. Distinguish uniform-cell volume and distance moments,
+discrete shell counts, Gaussian mass and projected-window measures.
+Boundary concentration is not a topological hole in a convex cell.
 
-User-directed priority, 2026-12-06: integrate selected potentially novel
-structural mathematics from the AI-assisted lattice papers with the
-library's own interaction between lattice geometry, canonical filtrations,
-and symbolic category-equation transformations. Favor reusable mathematical
-rules and certificates over isolated source-paper examples. This priority
-supersedes the order of the remaining concentration tasks below, which
-remain available as a secondary track.
+## 3. Completed primary foundations
 
-### Source and novelty discipline
+| Chapter | Reusable result and scope |
+| --- | --- |
+| [CXXIX](ordered-kernel.md) | Rational reference R and integral replacement E agree on an actual saturated canonical stage J; check BJ = 0, (R − E)J = 0, rank and integral saturation of ker B. |
+| [CXXX](guarded-composition.md) | Pull each detector back through the preceding replacement product; intersection of kernels is a sufficient domain, not necessarily the maximal agreement domain. |
+| [CXXXI](guarded-transport.md) | Tensor and exterior transport after explicit restriction; exact compound metrics, matrix budgets, joint inner injectivity and all later lexicographic component rows. |
+| [CXXXII](weight-guided-transformations.md) | Signed tensor support and supplied fixed-basis least-norm convex witness guide candidate ranking. Independent guard checks, zero-score failure and worse-order controls; no global flag optimum. |
+| [CXXXIII](orthogonal-components.md) | Supplied rational components, Gram adjoints, positive scalar norm identities, projector resolution and triangular corrections on ordered kernels. Rectangular factors are not the source's same-shape scalar theorem. |
+| [CXXXIV](slope-admissibility.md) | Necessary rank-specific canonical polygon filter; rational powers, exact norm cap, injectivity, Smith index and covolume ledger. Hexagonal counterexample to sufficiency. |
+| [CXXXV](arithmetic-guards.md) | Pull congruences into a canonical guard via an explicit unimodular coefficient chart, dual HNF, local integrality and index ledgers. Current finite-twist scope: rank-two ambient, rank-one proper guard. |
+| [CXXXVI](shortest-path-benchmark.md) | Certified canonical-stage A* for single-component edges; exact goal-directed baselines and settled-cut optimality certificates. |
+
+Read the relevant chapter and implementation before extending it.
+Core APIs are the [typed transformation calculus](transformation-calculus.md),
+[symbolic transformations](symbolic-transformations.md), rational
+canonical filtration, integral basis change and quotient maps.
+A rational auxiliary factor witnessing R − E = HB is not automatically
+an integral LatticeMap. Coordinate transport must preserve all guards
+and actual typed source/target charts.
+
+## 4. Next deliverable — CXXXVII
+
+**Concentration-guided selection of certified canonical guards.**
+
+Use [CXXVIII](filtration-concentration.md) to score supplied canonical
+prefix candidates by exact retained mean squared-distance share or
+variance share. For a positive rational orthogonal Gram with diagonal
+entries g_i and prefix axis set I, these shares are respectively
+sum(g_i for i in I) / sum(g_i) and
+sum(g_i^2 for i in I) / sum(g_i^2).
+These are contributions to the original uniform-cell moment ledger,
+not probabilities of lying in the stage, discrete Gaussian mass,
+or moments of a different finite-index lattice.
+
+Suggested bounded experiment:
+
+1. Inspect filtration_concentration.py, ordered_kernel.py,
+   guarded_composition.py and slope_admissibility.py and their tests.
+   Supply parallel candidate maps, actual canonical prefix indices
+   and detectors; define the exact objective and rank, norm and
+   saturation-index budgets. Reject unsupported charts and fictitious
+   prefixes splitting tied slopes.
+2. Score independently of validity. Check the real ordered-kernel
+   certificate for every attempted candidate. Apply the norm-volume
+   filter only for injective restricted maps, then verify actual
+   norm and index. No score or necessary inequality is an equality
+   or existence oracle. Do not infer the output saturation index
+   from the input index.
+3. Compare the same finite candidate set, deterministic tie rules
+   and acceptance obligations. A descending-score first feasible
+   candidate is best only among that supplied set and for that
+   objective. Compare against exhaustive exact selection to verify
+   objective optimality, and separately against input-order first
+   success for attempt counts and achieved score. Do not compare
+   different objectives as if they were the same search task.
+4. Include favorable and unfavorable ordering, tied slopes, invalid
+   high-score candidates, budget failures, no feasible candidate,
+   and independent moment and matrix checks. Count guide construction,
+   scoring, preflight, certificate construction and replay separately.
+   If measuring performance, use matched inputs and report actual
+   timings and allocations with the same verification obligation.
+
+Keep the first implementation small and exact, using existing
+dependencies. Do not claim a new global optimizer, general
+concentration theorem or performance advantage. The integration
+question is whether geometric information guides useful *certified*
+transformations more effectively than unguided search.
+
+## 5. Benchmark evidence and follow-up opportunities
+
+The [benchmark subpage](benchmarks.md#shortest-path-routing) is the
+single location for routing fixtures, work counts, recorded runtime,
+memory, verification cost and reproduction commands. Keep the
+[CVIII tutorial](symbolic-shortest-path.md) and
+[CXXXVI mathematical derivation](shortest-path-benchmark.md) focused
+on reasoning, not duplicate performance tables. Shortest-vector
+benchmarks remain a different objective.
+
+CXXXVI uses actual orthogonal canonical stage projections. The sum
+of projected distances is consistent when each edge moves in just
+one component; reject mixed-stage edges for that heuristic. The
+original full-source CVIII implementation independently checks the
+goal-directed comparisons. The exact comparator and certificate
+must not be replaced by approximate floating-point equality.
+
+The initial five-case CI experiment confirmed all optimal routes.
+On the 125-vertex three-dimensional fixture, stage A* settled 13
+vertices versus 125 for goal-directed Dijkstra and 114 for Euclidean
+A*. The observed search times were roughly four times and 6.7 times
+faster, respectively, on both Python versions. The wall and tied-slope
+cases were slower. These are one timed repetition per case after
+warm-up on shared runners, not a general speed guarantee; the
+search-only ratios exclude additional certificate replay.
+
+If the user requests further benchmark research, a useful next
+comparison is an ordinary weighted Manhattan heuristic on axis-only
+grids, with a matching priority queue and cached exact length
+representations for all methods. The singleton-stage heuristic
+coincides with weighted Manhattan distance on these fixtures;
+therefore the existing result is not evidence that the canonical
+filtration beats that classical baseline. Include larger matched
+fixtures, obstacles, tied stages, mixed moves (with proved admissible
+fallbacks), at least several repetitions, setup and replay costs,
+and any negative results. Keep actual measurements centralized.
+This is a follow-up opportunity, not a replacement for CXXXVII.
+
+## 6. Source audit and novelty discipline
 
 Start with Anthropic Paper 1, pinned at
 [6bb031d7ecd6f25331359cd20e5d4333f389da9b](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices),
-especially structural Sections 20–25. The
-[source-proof index](source-proof-index.md) and
-[flags and tensor powers index](examples/flags-and-tensor-powers.md)
-record the earlier translations LXIV–LXXVII. These are not a claim that
-every result in these sections was new in 2026. Classical lattice theory,
-representation theory, invariant theory and elementary linear algebra
-must be credited separately. A new combination, new implementation,
-new proof, and a new theorem are different claims.
+especially Sections 20–25. The [source-proof index](source-proof-index.md)
+and [flags and tensor powers index](examples/flags-and-tensor-powers.md)
+locate earlier LXIV–LXXVII translations.
 
-Priority source locators (printed numbers refer to the pinned source):
+| Source locator | Relevant local material |
+| --- | --- |
+| Definition 20.5, Proposition 20.6, Theorem 20.16 | [Weak Weyl criterion](weak-weyl-criterion-translation.md), [assembly](weak-weyl-assembly-translation.md), [pinned Decomp.lean](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/P01/Weyl/Decomp.lean) |
+| Lemma 25.5, Corollary 25.6 | [Tensor-power filtration](tensor-power-filtration-translation.md), [pinned Power.lean](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/P01/MaxSlope/Power.lean) |
+| Lemmas 25.9 and 25.11 | [Weighted flags](weighted-flags-translation.md); distinguish fixed-basis from global optimality |
+| Sections 21 and 25, especially 25.15 and 25.1 | [Filtered forms](filtered-forms-translation.md), [maximal Weyl slopes](maximal-slopes-translation.md); retain all representation hypotheses |
 
-- Definition 20.5, Proposition 20.6, Theorem 20.16:
-  ordered weak Weyl filtrations, integral agreement on later kernels,
-  orthogonal metric blocks and norm bounds.
-  [Local criterion](weak-weyl-criterion-translation.md),
-  [assembly](weak-weyl-assembly-translation.md),
-  [pinned Decomp.lean](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/P01/Weyl/Decomp.lean).
-- Lemma 25.5 and Corollary 25.6: lexicographic composition of ordered
-  filtrations, minimal isotypic components and tensor-power norm
-  control. [Local translation](tensor-power-filtration-translation.md),
-  [pinned Power.lean](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/P01/MaxSlope/Power.lean).
-- Lemma 25.9 and Lemma 25.11: weight support, optimal weighted flags
-  and common-basis pairings. [Local translation](weighted-flags-translation.md).
-- Sections 21 and 25, especially 25.15 and structural 25.1:
-  [filtered forms](filtered-forms-translation.md),
-  [maximal Weyl slopes](maximal-slopes-translation.md), and their
-  hypotheses, not a blanket bound on arbitrary lattice maps.
+The source index, departures ledger, selected declarations and local
+translations have been inspected. A full upstream proof rebuild,
+fresh PDF audit and theorem-by-theorem priority review remain open.
+Before claiming another translation, record its exact declaration,
+hypotheses, classical ingredients, local specialization and genuinely
+proposed contribution. A new combination, implementation, proof and
+theorem are distinct claims. The current finite integrations do not
+establish general weak Weyl decomposition or maximal-slope theorems.
 
-The pinned source index and departures ledger were consulted for this
-roadmap; selected source text and existing local translations were
-inspected. Full upstream proof rebuilding, a fresh PDF audit of each
-candidate and a priority/novelty literature review are outstanding.
-Before each implementation, record the exact declaration, source
-hypotheses, local specialization, prior mathematical ingredients,
-and what is proposed as the repository-specific contribution.
+## 7. Secondary concentration track
 
-### Primary plan — easiest first
+Completed exact foundations:
 
-One scoped chapter per PR. Chapter numbers are provisional until the
-previous PR is merged. Start with small exact integral maps between
-typed lattices and certified saturated flags.
+| Chapter | Result |
+| --- | --- |
+| [CXXIII](cell-concentration.md) | Orthogonal cell central and boundary volume fractions; common fractional inset t gives (1 − 2t)^n. |
+| [CXXIV](distance-moments.md) | Uniform-cell squared-distance mean sum(g_i)/12, variance sum(g_i^2)/180 and shell-probability bounds. |
+| [CXXV](shell-counts.md) | Exact discrete shell and closed-ball counts via truncated theta convolution; denominator, degree and update budgets. |
+| [CXXVI](packing-covering.md) | Exact orthogonal squared packing and covering radii, shortest-vector and covering-corner witnesses. |
+| [CXXVII](quantization.md) | Exact rational-root normalized second moments; cubic lattice optimal within orthogonal class only. |
+| [CXXVIII](filtration-concentration.md) | Canonical stage moment shares and effective rank (sum(g_i))^2/sum(g_i^2), with actual axis labels and ties. |
 
-| Order | Provisional chapter | Integration target |
-| --- | --- | --- |
-| 1 | CXXIX (implemented) | [Ordered-kernel agreement](ordered-kernel.md) as a stage-local typed transformation certificate |
-| 2 | CXXX (implemented) | [Compositional guarded transformations](guarded-composition.md); pulled-back detectors and explicit restricted typed equality |
-| 3 | CXXXI (implemented) | [Guarded tensor and exterior transport](guarded-transport.md); all later inner components and joint injectivity controls |
-| 4 | CXXXII (implemented) | [Weighted-flag-guided transformations](weight-guided-transformations.md); signed support, fixed-basis certificate and matched candidate search |
-| 5 | CXXXIII (implemented) | [Orthogonal component certificates](orthogonal-components.md); metric adjoints, triangular factors, ordered restrictions and exact norm scales |
-| 6 | CXXXIV (implemented) | [Quantitative slope admissibility](slope-admissibility.md); exact canonical polygon, norm and saturation index ledger |
-| 7 | CXXXV (implemented) | [Arithmetic compatibility inside ordered guards](arithmetic-guards.md); complete pulled-back kernels, index ledgers and restricted equality |
-| 8 | CXXXVI (implemented) | [Certified shortest-path benchmark](shortest-path-benchmark.md); user-directed comparison using canonical orthogonal components |
-| 9 | CXXXVII | Canonical slope and distance-moment guidance for guard selection; matched exact search controls |
+When resuming this secondary track, start with centered orthogonal
+discrete Gaussian concentration: reuse certified rank-one Gaussian
+intervals and CXXV finite shell counts, clear rational squared norms
+to an integer grid, certify omitted mass before bounding normalized
+tail probabilities, and compare independent small-rank controls.
+Do not equate this with uniform-cell moments. Subsequent directions:
+arithmetic compatibility concentration, projected acceptance windows,
+nonorthogonal Voronoi quantization, high-dimensional lattice covering
+efficiency and general inequalities only with audited hypotheses.
+Absolute cell insets require an explicit exact representation of
+the product of max(0, 1 − 2h/sqrt(g_i)).
 
-### CXXIX–CXXXVI foundation and next deliverable CXXXVII
+Additional reading leads (not proof audits): Keith Ball,
+[An Elementary Introduction to Modern Convex Geometry](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ball/ball.pdf);
+Zhigljavsky and Noonan,
+[Covering of High-Dimensional Cubes and Quantization](https://arxiv.org/abs/2002.06118);
+Conway and Sloane,
+[Voronoi Regions of Lattices, Second Moments of Polytopes, and Quantization](https://doi.org/10.1109/TIT.1982.1056483).
+Verify bibliographic details and hypotheses before use.
 
-CXXIX implements the ordered-kernel agreement idea from 20.5–20.6
-and 25.5 as a finite exact lattice specialization. It admits a
-rational reference matrix with an integral replacement, checks
-whole-kernel equality with the actual saturated canonical prefix,
-and materializes only the restricted typed map. It demonstrates
-commuting category routes and rejects ambient e-graph equality.
-Do not claim this elementary specialization is a new Weyl theorem.
+## 8. Acceptance and deferred work
 
-For maps with a common typed source and target, a supplied saturated
-stage inclusion J, and later-component map B, check the exact matrix
-identities BJ = 0 and (R - E)J = 0. If claiming that J describes the
-whole kernel of B, additionally check the rational kernel dimension,
-saturation and integral basis certificate. Equivalently, a factor
-witness R - E = H B gives agreement on ker B, even when R and E differ
-on the ambient space. Check all source/target types and coordinate
-conventions; if H is rational it is an auxiliary rational linear
-map, not an integral LatticeMap.
-
-First fixture: L with Gram diagonal (1, 4), its canonical short
-rank-one stage generated by the first coefficient axis, B(x,y)=y,
-R(x,y)=(x,y) and E(x,y)=(x+y,y). These differ on the ambient lattice
-but their restrictions to the short stage are the same integral
-isometric inclusion. Reject a replacement changing the first
-column, an incorrect stage or kernel witness, and a rewrite after
-a basis change that fails to transport the guard. Use an independent
-matrix/nullspace check and verify the actual canonical stage using
-the rational filtration API. Include a tied-slope control to avoid
-inventing a proper canonical stage.
-
-Reuse [typed transformation calculus](transformation-calculus.md),
-[symbolic transformations](symbolic-transformations.md),
-[ordered weak Weyl components](weak-weyl-criterion-translation.md),
-and existing rational filtration, basis-change and quotient APIs.
-The initial API may return a restricted typed equality certificate
-rather than modify the e-graph. Do not merge ambient e-classes merely
-because their representatives agree on a stage. A graph rewrite must
-separately preserve its interfaces, contextual semantics and typed
-interpretation. A conditional equality may be used unconditionally
-only after explicit restriction to its certified source.
-
-CXXX implements composition by pulling every later detector back
-through the preceding integral replacement prefix. Agreement holds
-on the intersection of the resulting kernels. Explicit entry maps
-are checked column by column, including nonprimitive and zero
-images. Only the restricted integral expressions enter the existing
-unconditional map e-graph; graph contextual equality is checked
-separately. This is a sufficient guard, not a maximal equality
-domain or a general guarded saturation engine.
-
-CXXXI implements tensor and exterior transport of guarded restricted
-maps, with rational reference matrices, existing tensor and compound
-Gram APIs and explicit dense-entry budgets. The supplied-matrix
-lexicographic control checks joint inner injectivity and all later
-component rows; it does not assert a Weyl decomposition or a new
-canonical flag.
-
-CXXXII implements fixed-basis least-norm guides on nonzero signed
-tensor weight support, with supplied exact convex witnesses and
-weighted target-metric residual ranking. Every candidate must pass
-CXXIX independently. Matched first-success trials include a favorable
-example, zero-score failure and a worse guided order. Counts exclude
-guide and ranking costs; no runtime or global optimum claim follows.
-
-CXXXIII implements supplied orthogonal components with exact metric
-adjoints, positive scalar scales, projector resolution and triangular
-agreement on later kernels. Same-target scalar corrections and more
-general rational rectangular factors are distinguished from the
-source's projected same-shape corrections. Only explicitly restricted
-integral maps enter the existing symbolic equality engine.
-
-CXXXIV implements a rank-specific canonical polygon necessary
-condition from the classical norm-volume and saturation index
-inequalities, inspired by the degree step of Proposition 25.15.
-It compares rational powers, verifies integral injection and norm
-caps independently, and integrates CXXXIII ordered norm scales.
-The hexagonal example passes the filter without admitting a map;
-no full Weyl slope theorem or search speedup is claimed.
-
-CXXXV pulls every finite compatibility stage back into an actual
-saturated canonical ordered kernel. It reuses dual HNF, local
-correction and product-formula ledgers, with explicit unimodular
-coefficient chart transport and geometric metrics kept separate.
-Restricted maps and arithmetic inclusions commute; CXXXIV checks
-actual injective output norm and saturation independently. Current
-scope is the existing rank-two finite twist model and rank-one guard.
-
-CXXXVI implements the user-requested shortest-path comparison and
-[benchmark subpage](benchmarks.md#shortest-path-routing), now the single
-location for routing measurements, comparison fixtures and commands.
-The mathematical derivation remains in the chapter. It uses CXXVIII quotient labels
-and CXXXIII metric components for a certified A* heuristic on
-single-component edges. Goal-directed Dijkstra and Euclidean A*
-are matched baselines; original CVIII is an independent control.
-The goal certificate checks consistency and the settled cut.
-No runtime superiority or general Weyl theorem is claimed.
-
-Next implement CXXXVII (provisional): use CXXVIII's exact stage
-moment shares and effective rank to guide selection among supplied
-canonical guarded transformation candidates. Define the objective
-explicitly (for example retain maximum certified mean or variance
-share under a rank/norm/index budget); compare guided order with
-input order on identical obligations, including worse-order and
-tied-stage controls. Use the actual guard certificates, not a
-probability or variance score as an equality oracle. Distinguish
-uniform cell volume from arithmetic-index effects and discrete
-Gaussian mass. No general optimizer or performance claim.
-
-### Research question and evidence
-
-Can the additional filtration and weight structure justify useful
-symbolic transformations that the existing unconditional rule set
-cannot express without explicit expansion? Compare guarded and
-unconditional methods on matched mathematical obligations, including
-rejected candidates, certificate construction and replay, expression
-cost, and separately measured runtime and memory where appropriate.
-Do not infer a general reduction algorithm or performance improvement
-from small examples. Test whether any proposed new bound is stronger
-than an appropriate classical baseline; an equality obtained by
-ordinary restriction alone is not evidence of a novel theorem.
-
-## Secondary plan — high-dimensional lattice concentration
-
-One scoped chapter per PR. Start with orthogonal lattices and exact
-rational Gram matrices. Keep chapter numbering provisional until
-the preceding PR is merged.
-
-| Order | Proposed chapter | Lattice-specific deliverable |
-| --- | --- | --- |
-| 1 | CXXIII (implemented) | [Fundamental-cell concentration](cell-concentration.md): exact central volume and boundary-layer fractions of orthogonal Voronoi cells |
-| 2 | CXXIV (implemented) | [Nearest-lattice-point squared-distance moments and certified shell-probability bounds](distance-moments.md) |
-| 3 | CXXV (implemented) | [Exact lattice vector shell counts](shell-counts.md) using truncated generating-function convolution |
-| 4 | CXXVI (implemented) | [Orthogonal lattice packing and covering radii](packing-covering.md), with exact squared-radius certificates |
-| 5 | CXXVII (implemented) | [Lattice quantization error and normalized second moments](quantization.md); uniform rescaling controls |
-| 6 | CXXVIII (implemented) | [Canonical slope-stage concentration](filtration-concentration.md); exact moment shares and effective rank |
-| 7 | Later | Discrete Gaussian concentration, reusing existing certified Gaussian sums |
-| 8 | Later | Concentration under arithmetic compatibility constraints |
-| 9 | Later | Concentration in projected lattice acceptance windows |
-| 10 | Later | Nonorthogonal Voronoi cells and certified quantization |
-| 11 | Later | High-dimensional lattice covering efficiency |
-| 12 | Later | General lattice concentration inequalities, only with audited hypotheses |
-
-## CXXIII–CXXVIII foundations and secondary next step
-
-For an orthogonal lattice with positive diagonal Gram entries g_i,
-use its centered orthogonal fundamental cell, which is also its
-Voronoi cell up to null boundaries. For a common fractional inset t
-on each side, with 0 through 1/2 allowed, the retained volume fraction
-is (1-2t)^n. The complementary boundary layer has fraction
-1-(1-2t)^n. For an absolute Euclidean inset h, the retained fraction
-is the product of max(0,1-2h/sqrt(g_i)) over the axes.
-The common fractional inset is implemented with exact fractions;
-only extend to absolute insets when the arithmetic representation
-and domain checks are explicit. Do not enumerate cube vertices or
-sample randomly to compute an exact fraction.
-
-CXXIV implements exact distance moments and certified shell
-probability bounds for uniform cell volume. For later chapters, the unit integer lattice has packing radius
-1/2, squared covering radius n/4, mean squared quantization error
-n/12, variance of squared quantization error n/180 and normalized
-second moment 1/12. For a diagonal Gram, the distance moments are
-sum(g_i)/12 and sum(g_i^2)/180. The moment and shell-bound results
-are implemented; CXXVI implements packing and covering squared radii.
-CXXVII implements the normalized second moment API. Any probability bounds must state the
-distribution and event precisely.
-
-CXXV implements exact discrete shell and closed-ball counts via
-truncated theta convolution for positive rational diagonal Gram
-matrices. Denominators, degree and update budgets are explicit;
-independent small-rank enumeration checks the counts.
-
-CXXVI implements exact squared packing and covering radii, with
-replayable shortest-vector and covering-corner witnesses and independent
-small-rank minima, closest-point and shell-count controls.
-
-CXXVII implements quantization error and normalized second moments
-using exact positive rational roots, independent integration and
-rescaling controls. The cubic lattice minimizes the normalized
-moment within the orthogonal class, not among arbitrary lattices.
-
-CXXVIII decomposes orthogonal distance moments along the existing
-rational canonical filtration, retaining original coordinate labels,
-tied stages and exact shares. Its effective concentration rank is
-(sum(g_i))^2/sum(g_i^2). Independence is restricted to orthogonal
-blocks.
-
-When resuming the secondary track, research discrete Gaussian concentration (order 7): inspect
-existing certified rank-one Gaussian intervals and CXXV finite shell
-counts. Start with centered orthogonal lattices and rational weights
-on a cleared integer squared-norm grid; certify omitted mass before
-bounding a normalized tail probability. Check against independent
-small-rank controls. Do not equate discrete Gaussian probabilities
-with the uniform-cell moments.
-
-## Reading priorities
-
-Use the [research neighbors](../neighbors.md) and audit the relevant
-source before claiming a theorem has been reproduced. For the secondary concentration direction, start with these candidate references:
-
-- Keith Ball, [An Elementary Introduction to Modern Convex Geometry](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ball/ball.pdf):
-  elementary volume and concentration background, only as needed for lattice cells.
-- Zhigljavsky and Noonan, [Covering of High-Dimensional Cubes and Quantization](https://arxiv.org/abs/2002.06118):
-  distinguish cube covering and quantization from lattice-specific results.
-- Conway and Sloane, [Voronoi Regions of Lattices, Second Moments of Polytopes, and Quantization](https://doi.org/10.1109/TIT.1982.1056483):
-  lattice Voronoi cells and normalized second moments.
-
-These are reading leads, not proof audits. Verify bibliographic details
-and exact hypotheses before translation.
-
-## Acceptance and deferred work
-
-Follow [AGENTS.md](../AGENTS.md): independent exact controls, negative
-and degenerate cases, executable documentation, runnable examples,
-Markdown math checks and full CI. Illustrations must be generated from
-the implemented lattice API, not substituted for mathematical evidence.
-Preserve existing dependency and Lean scope. Merge only green exact-head PRs.
-
-Keep the [four-paper salvage plan](four-paper-geometry-salvage-2026-12-05.md)
-and [GRH salvage plan](grh-geometry-salvage-2026-12-06.md) as separate
-research records. Arithmetic-preserving rewrites may be revisited in the
-primary track after the guarded certificate foundation; general
-auxiliary-vector height bounds remain deferred, not discarded. No general geometry engine,
-general higher-rank canonical solver or RH/GRH proof is an active target.
+- Reuse typed lattice APIs; verify with independent exact arithmetic,
+  negative and degenerate cases and explicit complexity/size limits.
+  Never weaken assertions to pass CI.
+- Preserve executable documentation, runnable modules, historical
+  chapter numbers and topical indices. Update the README mind map
+  and active handoff for each new chapter; keep benchmark results on
+  the benchmark subpage. Prefer mobile-readable Unicode for key
+  routing equations and retain optional GitHub-compatible LaTeX.
+  Source checks do not prove Android or browser rendering; report
+  unavailable visual checks honestly.
+- Run the full required Python 3.10/3.12, doctest, example, dependency
+  audit and Lean checks. No new dependencies without upstream
+  integrity and advisory review. No formal-proof coverage claims
+  beyond the actual Lean models.
+- Preserve the [four-paper salvage plan](four-paper-geometry-salvage-2026-12-05.md)
+  and [GRH salvage plan](grh-geometry-salvage-2026-12-06.md) as separate
+  records. Arithmetic-preserving rewrites remain an integration
+  direction; general auxiliary-vector height bounds, a general
+  higher-rank canonical solver, general geometry engine and RH/GRH
+  proof are not active deliverables.
 
 [Application examples](../README.md#library-application-examples) ·
-[Research neighbors](../neighbors.md) · [Lean scope](../lean/README.md)
+[Research neighbors](../neighbors.md) · [Benchmark subpage](benchmarks.md) ·
+[Lean scope](../lean/README.md)
