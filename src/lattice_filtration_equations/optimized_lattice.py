@@ -1,4 +1,4 @@
-"""Small exact factored determinant and quotient controls for Corpus E."""
+"""Small exact factored determinant and quotient controls."""
 from fractions import Fraction
 from .factored_lattice import (
     LocalOracle, WeightedGraph, conventional_entry, quotient_restriction,

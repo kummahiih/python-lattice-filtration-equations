@@ -1,10 +1,9 @@
-# Corpus E: keep the pieces through successive deductions
+# LXXIX. Factored metrics through successive deductions
 
-Corpus D used a weighted graph or a factored matrix to ask for a
+[The preceding chapter](factored-lattice-d.md) used a weighted graph or a factored matrix to ask for a
 local quotient metric. Here the same decomposition is used again
 for rank, determinant, covolume, two successive projected quotients,
-and metric duality. [The map](../research/mdl/corpus-e/OPERATION-MAP.md)
-fixes what is included and where the shortcuts require exact weights.
+and metric duality.
 
 With regularizer 1, the bridge on two named pairs changes the
 full Gram determinant to 21. Eliminating the first named row

@@ -115,7 +115,7 @@ thresholds $4,0,-2$ select ranks $1,3,4$ in half-log-two units.
 
 ```
 
-## Where the graph helps, and what the MDL protocol would charge
+## Where the graph helps
 
 For a fixed matrix, freeze its nonzero support as the sum $R$ of
 row rectangles from each **input basis label** to the output
@@ -142,15 +142,6 @@ cleaner as a hybrid here: use slope uniqueness and the field rank
 argument for the theorem, and the graph as a check of the finite
 example. The alternative uniqueness-only argument above is retained
 as a comparable conventional candidate.
-
-Under the [merged MDL protocol](continuation-prompt.md#final-research-objective-minimum-description-length-mdl),
-this is provenance, not a length result. A fair comparison must
-charge any nonshared invariant-span inference rules, graph semantics,
-and typed or metric certificates actually needed by a proof, while
-allowing conventional arguments the same opportunities for reuse and
-simplification. An optional executable illustration need not be a
-required certificate. Do not rank the four whole-paper presentations
-from this case.
 
 ## Original and local Lean
 

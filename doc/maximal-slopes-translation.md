@@ -3,7 +3,7 @@
 Source: structural Theorem 25.1, Proposition 25.4,
 Proposition 25.15 and Fact 25.16, pinned PDF pp. 159–167.
 The rational hexagonal part of Example 25.3 is a validation
-control, not an additional theorem of the scored corpus.
+control, not an additional theorem.
 Use 10.5, 15.9, 15.11, 20.2 and 25.5–25.14 as indicated
 below; include only the monotonicity of 16.2(a) and its
 linear definition in 16.1(c). There is no procedure here

@@ -1,6 +1,6 @@
 # LXXX. Category equations as lazy lattice constructors
 
-This is a library application, not an MDL experiment or a new general
+This is a library application, not a new general
 lattice reduction algorithm. It extends [XIII](graph-relations.md) and
 the local metric infrastructure of [LXXIX](optimized-lattice-e.md).
 

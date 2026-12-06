@@ -46,7 +46,7 @@ def large_example(*, connected=True):
         groups.extend((a,b,d,GeneratorGroup("isolated",100_000_000)))
     r, default = F(1,10**8), F(3,2)
     L = symbolic_group_lattice(term, groups=groups, weight=default, weights=weights, regularizer=r)
-    # Description character counts, not optimal encodings or MDL measurements.
+    # Description character counts, not optimal encodings.
     metadata = ";".join(f"{g.name}:{g.size}" for g in sorted(groups))
     metadata += f";r={r};default={default};"
     metadata += ";".join(f"{a.name}>{b.name}:{w}" for (a,b),w in sorted(weights.items()))

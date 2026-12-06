@@ -146,6 +146,6 @@ graph-to-map inference, speedup or complete e-matching
 claim is made. Browser-rendered math was not independently
 inspected. This completes the proposed implementation
 sequence for unified symbolic geometry, subject to CI and
-integration; archived MDL and whole-paper work remain closed.
+integration; whole-paper work remains closed.
 
 Run with `python -m lattice_filtration_equations.certified_graph`.

@@ -143,8 +143,7 @@ the same product but the wrong closed rank at a tie.
 Direct comparisons are simpler for a single ordered list;
 no graph calculation supplies geometric minima, the
 Gaussian inequality or the required Poisson or Minkowski
-inputs. The competing derivations are recorded for later
-comparison; no whole-paper MDL score is inferred.
+inputs. The competing derivations are recorded as alternative mathematical arguments.
 
 The original proofs are in
 [Profile.lean](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/Lattice/Filtration/Profile.lean#L139-L305),

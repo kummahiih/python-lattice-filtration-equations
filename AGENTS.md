@@ -19,8 +19,7 @@ subsections: library application examples and ML-KEM paper examples.
 Keep the main README short by linking to topical index pages under
 `doc/examples/`. Preserve the historical chapter numbers and append
 new increments to the appropriate topic index, with links to human-readable
-executable documentation and the runnable example module. Keep archived MDL material behind the
-link to research/mdl/README.md rather than restoring it to the main README.
+executable documentation and the runnable example module.
 
 ## Markdown mathematics
 

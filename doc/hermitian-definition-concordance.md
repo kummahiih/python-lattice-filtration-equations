@@ -156,9 +156,7 @@ are essential: parallel copies of the same Boolean edge would
 collapse. This is incidence bookkeeping, not a deduction of
 local degrees, ideal norms, or determinants. The exact weighted
 power product is shorter by direct arithmetic on the same
-inputs. The graph and ordinary calculation are retained as
-provenance under the MDL protocol, not counted as a proof-length
-comparison.
+inputs. The graph and ordinary calculation are retained as alternative derivations.
 
 ## Upstream concordance and local scope
 

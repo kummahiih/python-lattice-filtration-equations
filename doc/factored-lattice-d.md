@@ -1,4 +1,4 @@
-# Corpus D: local quotients of factored lattices
+# LXXVIII. Local quotients of factored lattices
 
 The same lattice can be left as a repeated small block and an optional
 one-feature bridge, or as a weighted graph equation with private
@@ -28,9 +28,8 @@ the projected cross entry is now -1/3.
 The six entries are the upper triangle on three named rows, not a
 claim that six queries are unavoidable. The factored conventional
 oracle has the same opportunity. The dense validation oracle appears
-only in tests. No total bit score can be obtained from this example.
+only in tests.
 
-The exact [scope](../research/mdl/corpus-d/PROTOCOL.md) covers the
-whole family, not just this example. Lean checks the no-overlap sum,
+Lean checks the no-overlap sum,
 the signed control and cleared quotient correction, not the
 geometric derivation of the projected quotient metric.
