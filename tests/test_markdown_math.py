@@ -160,11 +160,17 @@ class MarkdownMathTests(unittest.TestCase):
             "= ‖y − x‖ + h(y).",
             "g(v) ≤ g(u) + w(u,v)",
             "g(u) + w(u,v) + h(v) ≥ g(t).",
-            "4√2 + 3√3",
         ):
             self.assertIn(equation, primary)
         self.assertEqual(list(math_lines(primary)), [])
-        self.assertEqual(len(list(math_lines(typeset))), 5)
+        self.assertEqual(len(list(math_lines(typeset))), 4)
+        benchmark = (ROOT / "doc" / "benchmarks.md").read_text(encoding="utf-8")
+        self.assertIn("4√2 + 3√3", benchmark)
+        self.assertIn("## Shortest-path routing", benchmark)
+        self.assertIn("### Recorded CI measurements", benchmark)
+        self.assertIn("### Independently reproduced work counts", benchmark)
+        self.assertIn("```pycon\n>>> from lattice_filtration_equations.shortest_path_benchmark".replace("\n", chr(10)), benchmark)
+        self.assertEqual(len(list(math_lines(benchmark))), 1)
 
     def test_moire_formulas_have_plain_text_fallback(self):
         source = (ROOT / "doc" / "moire-lattices.md").read_text(encoding="utf-8")

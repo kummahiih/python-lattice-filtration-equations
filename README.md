@@ -182,7 +182,7 @@ assumptions and remaining research steps.
 
 ##### Symbolic shortest-path search
 
-[**CVIII — Illustrated shortest-path tutorial**](doc/symbolic-shortest-path.md) — a runnable category-equation search that minimizes geometric distance, with lattice pictures, Mermaid diagrams and unit-tested optimality certificates. [CXXXVI — Certified shortest-path benchmark](doc/shortest-path-benchmark.md) compares exact Dijkstra, Euclidean A* and canonical-stage A*.
+[**CVIII — Illustrated shortest-path tutorial**](doc/symbolic-shortest-path.md) — a runnable category-equation search that minimizes geometric distance, with lattice pictures, Mermaid diagrams and unit-tested optimality certificates.
 
 ```sh
 python3 -m lattice_filtration_equations.symbolic_shortest_path

@@ -18,4 +18,4 @@
 108. [CVIII — Simple symbolic shortest-path search](../symbolic-shortest-path.md): Exact geometric route length on a finite category-equation graph, with pictures and a separate optimality checker.
     Run `python -m lattice_filtration_equations.symbolic_shortest_path`.
 
-136. [CXXXVI — Certified shortest-path benchmark](../shortest-path-benchmark.md): Matched exact goal-directed routing, canonical-stage heuristic and independent goal certificates. Run `python -m lattice_filtration_equations.shortest_path_benchmark --repeat 3`. See the [benchmark subpage](../benchmarks.md).
+136. [CXXXVI — Certified shortest-path methods](../shortest-path-benchmark.md): Canonical-stage heuristic and independent goal certificates. See [all shortest-path benchmark results and commands](../benchmarks.md#shortest-path-routing).
