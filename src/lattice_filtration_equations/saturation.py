@@ -34,10 +34,29 @@ class SaturationResult:
         These witnesses are an audit log of class merges, not a linear proof
         path. The final extraction witness certifies the whole expression.
         """
-        return (context_equal(self.expression, self.original)
-                and expression_cost(self.expression) == self.cost
-                and expression_cost(self.original) == self.original_cost
-                and all(w.verify() for w in self.witnesses))
+        try:
+            if (type(self.witnesses) is not tuple or not self.witnesses
+                    or any(type(w) is not RewriteWitness or not w.verify() for w in self.witnesses)
+                    or any(type(x) is not int or x<0 for x in
+                        (self.original_cost,self.cost,self.rounds,self.enodes,self.eclasses,
+                         self.created_enodes,self.proposals,self.geometric_proposals,self.rejected_proposals))
+                    or self.eclasses>self.enodes or self.enodes>self.created_enodes
+                    or self.geometric_proposals>self.proposals or self.rejected_proposals>self.proposals
+                    or type(self.stop_reason) is not str
+                    or self.stop_reason not in ("round_budget","fixed_point","node_budget")):
+                return False
+            last=self.witnesses[-1]
+            return (last.rule=="extraction"
+                    and context_equal(last.before,self.original)
+                    and context_equal(last.after,self.expression)
+                    and expression_cost(last.before)==self.original_cost
+                    and expression_cost(last.after)==self.cost
+                    and context_equal(self.expression,self.original)
+                    and expression_cost(self.expression)==self.cost
+                    and expression_cost(self.original)==self.original_cost
+                    and self.cost<=self.original_cost)
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
+            return False
 
 
 def _binary(term, op):
@@ -142,6 +161,8 @@ def saturate(term, mode="lattice", regularizer=1, max_rounds=8, max_nodes=2000,
     A too-small budget for the input raises NodeBudgetExceeded. Exhaustion
     during saturation returns a verified best-so-far result.
     """
+    if type(structural) is not bool:
+        raise ValueError("Expected Boolean structural option")
     if mode not in ("plain", "intersection", "lattice", "grouping", "collective"):
         raise ValueError("Unknown saturation mode")
     if type(max_rounds) is not int or max_rounds < 0:
