@@ -12,8 +12,8 @@ from operator import add
 
 from category_equations import from_operator
 from .graph_completion import _edges, framed_gram
-from .kernel_deduction import discover_kernel, _key
-from .masked_deduction import _append, _diagonal_probe, _formula
+from .kernel_deduction import KernelDiscovery, discover_kernel, _key
+from .masked_deduction import Observation, _append, _diagonal_probe, _formula, _exact_bits, _exact_stars
 from .semantics import context_equal
 from .transformations import Lattice, LatticeMap
 
@@ -97,6 +97,32 @@ class Inference:
     products: tuple = ()
     bounds: tuple = ()
     projection: object = None
+
+
+def _exact_inference(x):
+    from .projection_deduction import ProjectionEvidence, LocalProjection
+    def domain(d):
+        return type(d) is tuple and all(type(b) is int and b in (0,1) for b in d)
+    if (type(x) is not Inference or type(x.kind) is not str or type(x.index) is not int
+            or (x.forced is not None and not _exact_bits(x.forced,3))
+            or not _exact_bits(x.products,4) or type(x.bounds) is not tuple
+            or any(v is not None and type(v) is not int for v in x.bounds)):
+        return False
+    p=x.projection
+    if p is None:
+        return True
+    if (type(p) is not ProjectionEvidence or type(p.pair) is not tuple
+            or type(p.target) is not int or type(p.local) is not tuple
+            or any(type(rows) is not tuple or any(type(row) is not tuple
+                or len(row)!=2 or not domain(row[1]) for row in rows)
+                for rows in (p.prior,p.domains))):
+        return False
+    return all(type(a) is LocalProjection and type(a.relation) is int
+               and type(a.support) is tuple and _exact_bits(a.observed,2)
+               and _exact_bits(a.products,3) and type(a.tests) is int
+               and (a.choices is None or (type(a.choices) is tuple
+                    and all(domain(row) for row in a.choices)))
+               and (a.domain is None or domain(a.domain)) for a in p.local)
 
 
 def _choose(obs,values,facts,selected,g,r,max_patterns,diagonal,mode):
@@ -267,6 +293,21 @@ class OverlapProgram:
         return {(u,w,v):b for step in self.steps for u,w,v,b in step.inference.products}
 
     def verify(self):
+        try:
+            return self._verify()
+        except (ValueError,TypeError,AttributeError,IndexError,KeyError,ArithmeticError):
+            return False
+
+    def _verify(self):
+        if (type(self.observation) is not Observation or type(self.discovery) is not KernelDiscovery
+                or type(self.steps) is not tuple
+                or any(type(x) is not str for x in (self.kernel_mode,self.overlap_mode,self.status))
+                or any(type(x) is not int or x<0 for x in (self.pattern_tests,self.diagonal_tests,
+                     self.pair_tests,self.formula_cells,self.projection_tests))
+                or (self.conflict is not None and not _exact_inference(self.conflict))
+                or any(type(s) is not OverlapStep or not _exact_inference(s.inference)
+                       or not _exact_stars(s.stars,s.labels) for s in self.steps)):
+            return False
         obs,g,r = self.observation,self.discovery.gram,self.discovery.regularizer
         if (self.kernel_mode not in ("raw","pool")
                 or self.overlap_mode not in ("off","bits","relational","projected")
@@ -361,6 +402,8 @@ def solve_overlap(obs,gram,regularizer=1,*,overlap_mode="relational",kernel_mode
     Pair tests count row-pair scans, not operations or wall time. Every step makes
     progress in bits or retained product facts, hence terminates.
     """
+    if type(obs) is not Observation:
+        raise ValueError("Expected an actual observation")
     values,facts = obs.initial(),{}
     if (overlap_mode not in ("off","bits","relational","projected") or kernel_mode not in ("raw","pool")
             or type(diagonal) is not bool or type(max_patterns) is not int or max_patterns<1):

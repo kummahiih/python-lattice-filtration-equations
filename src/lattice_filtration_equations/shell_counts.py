@@ -28,6 +28,19 @@ class ShellCounts:
     max_squared_norm: F
     counts: tuple
 
+    def verify(self, lattice, *, max_degree=10_000, max_updates=2_000_000):
+        """Replay the complete truncated convolution in the supplied chart."""
+        try:
+            if (type(self.scale) is not int or self.scale<=0
+                    or type(self.max_squared_norm) not in (int,F)
+                    or type(self.counts) is not tuple
+                    or any(type(c) is not int or c<0 for c in self.counts)):
+                return False
+            return self==orthogonal_shell_counts(lattice,self.max_squared_norm,
+                       max_degree=max_degree,max_updates=max_updates)
+        except (ValueError,TypeError,AttributeError,ArithmeticError):
+            return False
+
     def _exponent(self, squared_norm):
         s = _nonnegative(squared_norm)
         if s > self.max_squared_norm:

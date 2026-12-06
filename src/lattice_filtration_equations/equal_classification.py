@@ -10,7 +10,7 @@ from fractions import Fraction as F
 
 from sympy import ImmutableMatrix, symbols, cancel
 from category_equations import from_operator
-from .coupled_examples import block_gram, certify_flag
+from .coupled_examples import FlagCertificate, block_gram, certify_flag
 from .dual_examples import determinant
 from .advanced_examples import matmul, transpose
 from .semantics import context_equal
@@ -107,7 +107,10 @@ class EqualClassification:
         The invariant-subspace exclusion and canonical filtration theorem
         are mathematical arguments, not an exhaustive Python enumeration.
         """
-        if not (self.a>0 and abs(self.b)<self.a):
+        if (type(self.a) not in (int,F) or type(self.b) not in (int,F)
+                or type(self.plus) is not FlagCertificate or type(self.minus) is not FlagCertificate
+                or not self.plus.verify() or not self.minus.verify()
+                or not (self.a>0 and abs(self.b)<self.a)):
             return False
         g = block_gram(((self.a,self.b),(self.b,self.a)))
         if self.gram!=g:
@@ -127,6 +130,8 @@ class EqualClassification:
 
     def diagram(self):
         """Select the actual inclusion diagram, including the direct case."""
+        if not self.verify():
+            raise ValueError("Invalid equal-family classification")
         labels = ("U","V","W+","W-")
         selected = {1:"W+",-1:"W-",0:None}[self.selected_sign]
         I,O,C = from_operator(lambda a,b: None)

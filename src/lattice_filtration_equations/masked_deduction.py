@@ -13,7 +13,7 @@ from operator import add
 
 from category_equations import Category, Identity, Zero, from_operator
 from .graph_completion import _edges, _restore_boundary, framed_gram
-from .kernel_deduction import discover_kernel, _key, _metric
+from .kernel_deduction import KernelDiscovery, discover_kernel, _key, _metric
 from .semantics import check_atom, context_equal
 from .transformations import Lattice, LatticeMap
 
@@ -27,14 +27,15 @@ class Observation:
 
     def initial(self):
         rows,cols = self.rows,self.columns
-        if (not rows or not cols or len(set(rows))!=len(rows)
+        if (type(rows) is not tuple or type(cols) is not tuple
+                or not rows or not cols or len(set(rows))!=len(rows)
                 or len(set(cols))!=len(cols)
                 or any(isinstance(v,Category) for v in rows+cols)
                 or not isinstance(self.term,Category)
                 or type(self.term) in (Identity,Zero)):
             raise ValueError("Expected ordinary term and distinct nonempty frame")
         frame = frozenset(product(rows,cols))
-        if not isinstance(self.known,frozenset) or not self.known<=frame:
+        if type(self.known) is not frozenset or not self.known<=frame:
             raise ValueError("Observation mask must be a frozenset of frame pairs")
         edges = _edges(self.term)
         for v in self.term.sinks | self.term.sources:
@@ -55,6 +56,18 @@ def observe(term,rows,columns,known):
     out = Observation(term,tuple(rows),tuple(columns),frozenset(known))
     out.initial()
     return out
+
+
+def _exact_bits(records,width):
+    """Frozen finite incidence or product records, with native binary bits."""
+    return (type(records) is tuple and all(type(x) is tuple and len(x)==width
+            and type(x[-1]) is int and x[-1] in (0,1) for x in records))
+
+
+def _exact_stars(stars,labels):
+    return (type(stars) is tuple and all(type(x) is tuple and len(x)==2
+            and isinstance(x[1],Category) for x in stars)
+            and type(labels) is tuple and all(type(x) is str for x in labels))
 
 
 def _positive(values,u,columns):
@@ -238,6 +251,26 @@ class MaskedProgram:
 
     def verify(self):
         """Replay the schedule, arithmetic, syntax, observations and outcome."""
+        try:
+            return self._verify()
+        except (ValueError,TypeError,AttributeError,IndexError,KeyError,ArithmeticError):
+            return False
+
+    def _verify(self):
+        if (type(self.observation) is not Observation or type(self.discovery) is not KernelDiscovery
+                or type(self.steps) is not tuple or type(self.mode) is not str
+                or type(self.status) is not str
+                or any(type(x) is not int or x<0 for x in
+                       (self.pattern_tests,self.diagonal_tests,self.formula_cells))
+                or (self.conflict is not None and
+                    (type(self.conflict) is not tuple or len(self.conflict)!=2
+                     or type(self.conflict[0]) is not str or type(self.conflict[1]) is not int))):
+            return False
+        for step in self.steps:
+            if (type(step) is not MaskedStep or type(step.kind) is not str
+                    or type(step.index) is not int or not _exact_bits(step.forced,3)
+                    or not _exact_stars(step.stars,step.labels)):
+                return False
         obs,g,r = self.observation,self.discovery.gram,self.discovery.regularizer
         if (self.mode not in ("raw","pool") or type(self.diagonal) is not bool
                 or type(self.max_patterns) is not int or self.max_patterns<1
@@ -309,6 +342,8 @@ def solve_masked(obs,gram,regularizer=1,*,mode="raw",diagonal=True,
     The pattern cap is per column per premise. It is not a global time
     or memory cap. All premises are rescanned after every forced step.
     """
+    if type(obs) is not Observation:
+        raise ValueError("Expected an actual observation")
     values = obs.initial()
     if mode not in ("raw","pool") or type(diagonal) is not bool:
         raise ValueError("Expected raw/pool and Boolean diagonal option")
@@ -361,6 +396,8 @@ class Enumeration:
 
 def kernel_control(obs,discovery,*,max_patterns=256):
     """Independent simultaneous column enumeration of the whole kernel."""
+    if type(obs) is not Observation or type(discovery) is not KernelDiscovery:
+        raise ValueError("Expected actual observation and kernel evidence")
     values = obs.initial()
     if (type(max_patterns) is not int or max_patterns<1
             or len(discovery.gram)!=len(obs.rows) or not discovery.verify()):
@@ -387,6 +424,8 @@ def kernel_control(obs,discovery,*,max_patterns=256):
 
 def full_gram_control(obs,gram,regularizer=1,*,max_assignments=4096):
     """Small exhaustive full-Gram oracle; no kernel or category formula search."""
+    if type(obs) is not Observation:
+        raise ValueError("Expected an actual observation")
     values = obs.initial()
     g,_ = _metric(gram,regularizer)
     if (len(g)!=len(obs.rows) or type(max_assignments) is not int or max_assignments<1):
