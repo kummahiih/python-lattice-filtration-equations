@@ -16,7 +16,7 @@ class CellConcentration:
 
 def _orthogonal_diagonal(lattice):
     """Validate a typed positive-rank orthogonal basis and return its diagonal."""
-    if not isinstance(lattice, Lattice):
+    if type(lattice) is not Lattice:
         raise ValueError("Expected a typed Lattice")
     n = lattice.rank
     if n == 0 or any(lattice.gram[i][j] != 0
