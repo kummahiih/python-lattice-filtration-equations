@@ -92,6 +92,42 @@ class OrthogonalComponentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             replace(c, scales_squared=(1, 1)).restricted_map(0, j)
 
+    def test_exact_immutable_component_replay(self):
+        c, j = tensor_example()
+
+        def convert(value, fn):
+            if type(value) is tuple:
+                return tuple(convert(x, fn) for x in value)
+            return fn(value)
+
+        for field in ("adjoints", "scales_squared", "projectors", "prefixes"):
+            value = getattr(c, field)
+            forged = replace(c, **{field: convert(value, float)})
+            self.assertFalse(forged.verify())
+            with self.assertRaises(ValueError):
+                forged.restricted_map(0, j)
+            self.assertFalse(replace(c, **{field: list(value)}).verify())
+        self.assertFalse(replace(c, scales_squared=(True, 2)).verify())
+        a, b = c.components
+        for bad in ([list(row) for row in a.reference],
+                    tuple(list(row) for row in a.reference),
+                    iter(a.reference)):
+            forged = replace(c, components=(replace(a, reference=bad), b))
+            self.assertFalse(forged.verify())
+            self.assertFalse(forged.verify())
+            with self.assertRaises(ValueError):
+                forged.restricted_map(0, j)
+        index, matrix = a.corrections[0]
+        for corrections in ([(index, matrix)], ([index, matrix],),
+                            ((index, list(matrix)),),
+                            ((index, iter(matrix)),)):
+            forged = replace(c, components=(replace(a, corrections=corrections), b))
+            self.assertFalse(forged.verify())
+            self.assertFalse(forged.verify())
+            with self.assertRaises(ValueError):
+                certify_components(forged.components)
+        self.assertTrue(c.verify())
+
     def test_later_components_all_checked(self):
         l = Lattice("L3", ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
         t = Lattice("T", ((1,),))
