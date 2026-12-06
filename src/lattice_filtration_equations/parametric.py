@@ -12,7 +12,7 @@ from operator import mul
 
 from sympy import ImmutableMatrix, Rational, symbols, cancel, kronecker_product
 from category_equations import from_operator
-from .coupled_examples import block_gram, certify_flag
+from .coupled_examples import FlagCertificate, block_gram, certify_flag
 from .transformations import Lattice, LatticeMap, change_basis, prefix_inclusion
 from .symbolic_maps import atom, linear_sum, prove_equal
 from .metric_derivation import expand_pullback
@@ -77,7 +77,11 @@ class Family:
         domain. Each scalar Schur complement tensors with H since H is
         invertible. This method checks identities, not positivity.
         """
-        if abs(self.basis.det()) != 1:
+        if (not isinstance(self.basis,ImmutableMatrix) or not isinstance(self.coordinate,ImmutableMatrix)
+                or self.basis.rows!=self.basis.cols or self.coordinate.shape!=self.basis.shape
+                or type(self.pivots) is not tuple or len(self.pivots)!=self.basis.rows
+                or not self.pivots or any(x.is_Integer is not True for x in self.basis)
+                or abs(self.basis.det())!=1):
             return False
         if not _same(self.coordinate, self.coordinate.T):
             return False
@@ -101,6 +105,8 @@ class Family:
 
     def specialize(self, *values):
         """Check the domain, then independently certify the concrete flag."""
+        if not self.verify_identities():
+            raise ValueError("Incomplete or nonintegral symbolic family")
         values = tuple(map(_exact, values))
         if len(values) != len(self.parameters):
             raise ValueError("Wrong number of parameters")
@@ -171,10 +177,31 @@ class Specialization:
         None means this adapted flag is inconclusive, NOT semistability.
         Strictly increasing or weakly increasing pivots are sufficient.
         """
+        if not self.verify():
+            raise ValueError("Invalid specialization evidence")
         if any(a>b for a,b in zip(self.pivots,self.pivots[1:])):
             return None
         return (0,) + tuple(2*i for i in range(1,len(self.pivots))
                             if self.pivots[i-1]<self.pivots[i]) + (2*len(self.pivots),)
+
+    def verify(self):
+        """Bind every scalar pivot to its actual projected A2 block."""
+        try:
+            if (type(self.family) is not Family or not self.family.verify_identities()
+                    or type(self.flag) is not FlagCertificate or not self.flag.verify()
+                    or type(self.pivots) is not tuple or not self.pivots
+                    or any(type(p) not in (int,F) or p<=0 for p in self.pivots)
+                    or len(self.pivots)!=len(self.family.pivots)
+                    or self.flag.ranks!=tuple(range(0,2*len(self.pivots)+1,2))):
+                return False
+            b=kronecker_product(self.family.basis,ImmutableMatrix.eye(2))
+            expected_basis=tuple(tuple(int(x) for x in row) for row in b.T.tolist())
+            return (self.flag.basis==expected_basis
+                    and tuple(q.gram for q in self.flag.quotients)==tuple(
+                        block_gram(((p,),)) for p in self.pivots)
+                    and all(q.semistable for q in self.flag.quotients))
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
+            return False
 
     def chain(self):
         ranks = self.canonical_ranks
@@ -185,6 +212,8 @@ class Specialization:
 
     def typed_pullback(self):
         """Specialized typed-map witness, separate from universal identity."""
+        if not self.verify():
+            raise ValueError("Invalid specialization evidence")
         g = Lattice("L", self.flag.gram)
         b = tuple(zip(*self.flag.basis))
         change = change_basis(g,b,"adapted")
