@@ -1,6 +1,6 @@
 # High-dimensional lattice cells and concentration
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVI.
+[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVII.
 
 123. [CXXIII — Fundamental-cell concentration in orthogonal lattices](../cell-concentration.md): Exact fractional central and boundary-layer volumes of orthogonal Voronoi cells, dimension dependence, and independent volume and inclusion–exclusion controls.
      Run `python -m lattice_filtration_equations.cell_concentration`.
@@ -13,5 +13,8 @@
 
 126. [CXXVI — Exact packing and covering radii of orthogonal lattices](../packing-covering.md): Exact squared radii, replayable shortest-vector and covering-corner witnesses, independent controls, rank and rescaling laws.
      Run `python -m lattice_filtration_equations.packing_covering`.
+
+127. [CXXVII — Quantization error and normalized second moments](../quantization.md): Exact rational-root normalized moments, physical cell integration, orthogonal anisotropy and uniform rescaling.
+     Run `python -m lattice_filtration_equations.quantization`.
 
 See the [active research plan](../continuation-prompt.md) for subsequent distance, shell, covering and quantization chapters.

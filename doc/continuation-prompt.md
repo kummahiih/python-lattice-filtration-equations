@@ -22,7 +22,8 @@ boundary and radial concentration are not topological holes.
 The chapter sequence now includes CXXIII, [fundamental-cell concentration](cell-concentration.md),
 CXXIV, [squared-distance moments and shell bounds](distance-moments.md),
 CXXV, [exact discrete lattice shell counts](shell-counts.md),
-and CXXVI, [packing and covering radii](packing-covering.md).
+CXXVI, [packing and covering radii](packing-covering.md),
+and CXXVII, [quantization and normalized second moments](quantization.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -46,7 +47,7 @@ the preceding PR is merged.
 | 2 | CXXIV (implemented) | [Nearest-lattice-point squared-distance moments and certified shell-probability bounds](distance-moments.md) |
 | 3 | CXXV (implemented) | [Exact lattice vector shell counts](shell-counts.md) using truncated generating-function convolution |
 | 4 | CXXVI (implemented) | [Orthogonal lattice packing and covering radii](packing-covering.md), with exact squared-radius certificates |
-| 5 | CXXVII | Lattice quantization error and normalized second moments; uniform rescaling controls |
+| 5 | CXXVII (implemented) | [Lattice quantization error and normalized second moments](quantization.md); uniform rescaling controls |
 | 6 | CXXVIII | Decompose orthogonal-cell distance moments by canonical slope stages; compare anisotropy and concentration |
 | 7 | Later | Discrete Gaussian concentration, reusing existing certified Gaussian sums |
 | 8 | Later | Concentration under arithmetic compatibility constraints |
@@ -55,7 +56,7 @@ the preceding PR is merged.
 | 11 | Later | High-dimensional lattice covering efficiency |
 | 12 | Later | General lattice concentration inequalities, only with audited hypotheses |
 
-## CXXIII–CXXVI foundations and next step CXXVII
+## CXXIII–CXXVII foundations and next step CXXVIII
 
 For an orthogonal lattice with positive diagonal Gram entries g_i,
 use its centered orthogonal fundamental cell, which is also its
@@ -76,7 +77,7 @@ n/12, variance of squared quantization error n/180 and normalized
 second moment 1/12. For a diagonal Gram, the distance moments are
 sum(g_i)/12 and sum(g_i^2)/180. The moment and shell-bound results
 are implemented; CXXVI implements packing and covering squared radii.
-The normalized second moment API remains future work. Any probability bounds must state the
+CXXVII implements the normalized second moment API. Any probability bounds must state the
 distribution and event precisely.
 
 CXXV implements exact discrete shell and closed-ball counts via
@@ -88,12 +89,17 @@ CXXVI implements exact squared packing and covering radii, with
 replayable shortest-vector and covering-corner witnesses and independent
 small-rank minima, closest-point and shell-count controls.
 
-Next implement CXXVII: lattice quantization error and normalized second
-moments. Reuse CXXIV's exact mean squared nearest-point distance, normalize
-per dimension and by the covolume to the power 2/n, and make the exact
-root representation explicit. Test uniform rescaling, equal-axis cases
-and independent integration; distinguish the normalized moment from
-unnormalized squared error and covering radius.
+CXXVII implements quantization error and normalized second moments
+using exact positive rational roots, independent integration and
+rescaling controls. The cubic lattice minimizes the normalized
+moment within the orthogonal class, not among arbitrary lattices.
+
+Next implement CXXVIII: decompose the exact orthogonal distance
+moments by canonical slope stages, preserving the original basis
+labels and grouping ties. Check the stage ranks, mean and variance
+sums against CXXIV and exact canonical filtration controls. Compare
+anisotropic and isotropic examples; use rational comparisons and
+do not generalize orthogonal independence to oblique filtrations.
 
 ## Reading priorities
 
