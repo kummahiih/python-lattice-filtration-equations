@@ -1,0 +1,138 @@
+# CXXXII — Weighted-flag-guided lattice transformations
+
+## 1. Source and scope
+
+Anthropic Paper 1, Lemma 25.11, Step 1, identifies a least-norm
+point of the convex hull of the nonzero tensor weight support in
+a fixed compatible basis. The global optimal flag requires an
+additional maximization across bases and a mixed-flag argument.
+The pinned [Optimal.lean](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/P01/MaxSlope/Optimal.lean)
+declarations exists_leastNorm, LeastNorm.minWt_le, exists_max
+and existsUnique_optimal distinguish these steps. See
+[LXXV](weighted-flags-translation.md) for the source translation.
+
+Here we reuse the fixed-basis convex certificate on an ordinary
+homogeneous tensor of a typed Euclidean lattice, without requiring
+a Weyl module or searching over compatible bases. The least-norm
+characterization is classical convex geometry. The proposed
+repository-specific experiment is its use to prioritize integral
+transformation candidates, followed by independent CXXIX
+certification. Neither global optimality nor theorem novelty is
+claimed. The candidate score is a local design choice, not a
+consequence of the source theorem.
+
+## 2. Signed tensor support
+
+Fix the coefficient basis of $L$. A word of length $b$ indexes
+a tensor basis vector. Its weight is the vector of occurrence
+counts of the original axis indices. Sum all signed rational
+coefficients of the same word first and discard zero terms.
+Distinct words with the same weight remain independent basis
+vectors: equal and opposite coefficients on different words
+do not cancel. This is not unsigned graph incidence.
+
+Let $\Sigma$ be the sorted distinct weights of the remaining
+nonzero terms. A supplied convex witness consists of nonnegative
+rational coefficients summing to one and gives a point $\xi$ in
+the convex hull of $\Sigma$. Check every supporting inequality
+
+```math
+\langle \sigma,\xi\rangle\ge\langle \xi,\xi\rangle
+\qquad(\sigma\in\Sigma).
+```
+
+For any point $v$ in the hull the same inequality holds by
+convexity. Expanding the norm of $v=\xi+(v-\xi)$ shows that
+the squared norm of $v$ is at least that of $\xi$ plus the
+squared distance from $\xi$. Hence the certificate proves the
+unique least-norm point in this basis. No floating-point
+optimizer is needed. The witness is supplied, not inferred.
+
+## 3. Search score and independent certificate
+
+For a rational reference matrix $R$, an integral parallel
+candidate $E:L\to T$, and the target Gram $G_T$, define the
+residual columns $d_j=(R-E)e_j$ in the supplied source chart.
+Rank candidates by increasing score
+
+```math
+s(E)=\sum_j \xi_j d_j^T G_T d_j.
+```
+
+This prioritizes small residuals along axes emphasized by the
+guide. The score is nonnegative by the support and Gram
+conditions. Zero score only checks directions with positive
+weight; it does not prove that the candidate agrees on the
+actual canonical stage. The score is basis-dependent, is not
+a canonical slope or operator norm, and cannot be used as an
+equality oracle. Each attempted candidate must independently
+pass [CXXIX](ordered-kernel.md), including the exact canonical
+stage, whole detector kernel and restricted matrix equality.
+The guide, detector and candidates must use the same typed
+source. A bad detector is rejected before either search.
+
+## 4. Matched experiment
+
+```pycon
+>>> from lattice_filtration_equations.weight_guided_transformations import worked_example
+>>> r = worked_example()
+>>> r.guide.weights
+((0, 2, 0), (2, 0, 0))
+>>> r.guide.point
+(Fraction(1, 1), Fraction(1, 1), Fraction(0, 1))
+>>> r.scores
+(Fraction(1, 1), Fraction(1, 1), Fraction(0, 1))
+>>> r.baseline.attempted, r.guided.attempted
+((0, 1, 2), (2,))
+>>> r.baseline.certificate == r.guided.certificate
+True
+>>> r.guided.certificate.verify()
+True
+
+```
+
+The lattice Gram is diagonal (1, 1, 4). Its first canonical
+stage is the first two axes. The signed tensor is the sum
+of the first axis tensor square and minus twice the second;
+two opposite terms on the third axis cancel. The equal
+convex weights produce the guide (1, 1, 0). The first two
+candidate maps change one of the first two axes and fail.
+The third changes only the third axis and passes.
+Both searches have exactly the same supplied candidate set
+and first-success rule; the guided order breaks ties by
+original index. In this example the certificate attempts
+decrease from three to one.
+
+The negative controls deliberately omit a stage direction
+from the guide. A candidate with zero score then fails
+the independent certificate. A guide concentrated on the
+third axis can even make the search worse: with the good
+candidate first in the original order, the guided search
+tries both wrong candidates before the good one.
+
+These are certificate-attempt counts, excluding support
+construction, scoring, guard preflight and replay costs.
+They do not demonstrate a runtime, memory or asymptotic
+improvement. Candidates are supplied, not generated by
+a general optimizer. The example uses a guide aligned
+with the intended stage; there is no claim of automatic
+alignment.
+
+## 5. Verification and limits
+
+Tests independently check the least-norm segment identity,
+signed cancellation, exact target-metric residual scores,
+small coefficient evaluations on the certified stage,
+same-score rejection, a worse guided order, exhaustion,
+invalid typed inputs and tampered reports. The finite API
+accepts at most 256 terms, degree at most 16 and at most
+128 supplied candidates. These are fixture-size limits,
+not bit-complexity bounds. A full priority review, global
+optimal flag search and new Lean proof are not part of this
+increment. No dependencies are changed.
+
+Run:
+
+```bash
+python -m lattice_filtration_equations.weight_guided_transformations
+```
