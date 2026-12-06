@@ -83,11 +83,17 @@ def meet_join_diamond():
 
 
 def transpose(a):
+    a=tuple(tuple(row) for row in a)
+    if a and any(len(row)!=len(a[0]) for row in a):
+        raise ValueError("Expected rectangular matrix")
     return tuple(zip(*a))
 
 
 def matmul(a,b):
-    if not a or not b or len(a[0]) != len(b):
+    a,b=tuple(tuple(row) for row in a),tuple(tuple(row) for row in b)
+    if (not a or not b or len(a[0]) != len(b)
+            or any(len(row)!=len(a[0]) for row in a)
+            or any(len(row)!=len(b[0]) for row in b)):
         raise ValueError("Incompatible matrix shapes")
     return tuple(tuple(sum((x*y for x,y in zip(row,col)), F(0))
                        for col in transpose(b)) for row in a)

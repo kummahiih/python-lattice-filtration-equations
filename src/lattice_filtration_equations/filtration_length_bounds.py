@@ -40,6 +40,11 @@ class LengthLower:
     exponent: int
     lower: F
 
+    def __post_init__(self):
+        if type(self.exponent) is not int or self.exponent<=0:
+            raise ValueError("Expected a positive integer root exponent")
+        object.__setattr__(self,"lower",_positive(self.lower))
+
     def compare(self,value,*,max_bits=1_000_000):
         """Sign of this lower bound minus a positive rational value."""
         v = _positive(value)
@@ -48,6 +53,8 @@ class LengthLower:
 
     def compare_bound(self,other,*,max_bits=1_000_000):
         """Compare positive roots by exact cross powers, reducing exponents."""
+        if type(other) is not LengthLower:
+            raise ValueError("Expected a positive formal root bound")
         g = gcd(self.exponent,other.exponent)
         p = _power_product(((self.lower,other.exponent//g),
                             (other.lower,-(self.exponent//g))),max_bits)

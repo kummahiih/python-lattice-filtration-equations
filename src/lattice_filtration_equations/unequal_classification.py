@@ -9,7 +9,7 @@ from fractions import Fraction as F
 from sympy import ImmutableMatrix, symbols, expand
 from category_equations import from_operator
 from .coupled_examples import block_gram, certify_flag
-from .dual_examples import rational_filtration
+from .dual_examples import RationalStage, rational_filtration
 from .semantics import context_equal
 
 
@@ -74,7 +74,32 @@ class UnequalClassification:
         return tuple(3**s.quotient_rank*s.quotient_det_squared**2
                      for s in self.component_stages[1:])
 
+    def verify(self):
+        """Replay the binary component classification and strict tensor flag."""
+        try:
+            if (type(self.k) is not tuple or len(self.k)!=2
+                    or any(type(row) is not tuple or len(row)!=2
+                           or any(type(x) not in (int,F) for x in row) for row in self.k)
+                    or type(self.component_stages) is not tuple
+                    or any(type(s) is not RationalStage or type(s.basis) is not tuple
+                           or any(type(row) is not tuple or any(type(x) is not int for x in row)
+                                  for row in s.basis)
+                           or type(s.det_squared) not in (int,F)
+                           or type(s.quotient_rank) is not int
+                           or (s.quotient_det_squared is not None
+                               and type(s.quotient_det_squared) not in (int,F))
+                           for s in self.component_stages)
+                    or self.component_stages!=rational_filtration(self.k)):
+                return False
+            flag=self.canonical_flag
+            return (flag is None or (flag.canonical
+                    and tuple(q.det_squared for q in flag.quotients)==self.quotient_determinants))
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError,NotImplementedError):
+            return False
+
     def diagram(self):
+        if not self.verify():
+            raise ValueError("Invalid unequal-family classification")
         # W is the actual lifted first component stage, when present.
         I,O,C = from_operator(lambda a,b: None)
         direct = C("Z")*C("L")
@@ -95,9 +120,7 @@ def classify_unequal(a,b,c):
         raise ValueError("Require a>0 and a*c>b*b")
     k = ((a,b),(b,c))
     result = UnequalClassification(k,rational_filtration(k))
-    flag = result.canonical_flag
-    if flag is not None and (not flag.canonical or
-            tuple(q.det_squared for q in flag.quotients)!=result.quotient_determinants):
+    if not result.verify():
         raise AssertionError("Independent strict flag certificate failed")
     return result
 

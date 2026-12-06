@@ -12,7 +12,7 @@ from fractions import Fraction as F
 from itertools import product
 from math import gcd, isqrt, lcm, prod
 
-from sympy import Matrix
+from sympy import Matrix, Rational
 from .dual_examples import RationalStage, inverse, determinant, restricted_gram
 from .transformations import Lattice
 from .geometry import Vector, _normal
@@ -27,7 +27,7 @@ def _rational(value):
     # No string parsing, floating point or uncertain symbolic comparisons.
     if type(value) in (int, F):
         return F(value)
-    if getattr(value, "is_Rational", False):
+    if isinstance(value, Rational):
         return F(int(value.p), int(value.q))
     raise TypeError("expected an exact rational Gram entry")
 
@@ -140,6 +140,28 @@ class GramFiltration:
     def vertices(self):
         return tuple(s.rank for s in self.stages)
 
+    def verify(self,*,max_candidates=1_000_000):
+        """Replay the rank minima, strict hull and complete saturated flag."""
+        try:
+            if (type(self.gram) is not tuple
+                    or any(type(row) is not tuple or any(type(x) not in (int,F) for x in row)
+                           for row in self.gram)
+                    or type(self.rank_minima) is not tuple
+                    or any(type(x) not in (int,F) for x in self.rank_minima)
+                    or type(self.stages) is not tuple
+                    or any(type(s) is not RationalStage or type(s.basis) is not tuple
+                           or any(type(row) is not tuple or any(type(x) is not int for x in row)
+                                  for row in s.basis)
+                           or type(s.det_squared) not in (int,F)
+                           or type(s.quotient_rank) is not int
+                           or (s.quotient_det_squared is not None
+                               and type(s.quotient_det_squared) not in (int,F))
+                           for s in self.stages)):
+                return False
+            return self==canonical_small_filtration(self.gram,max_candidates=max_candidates)
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError,NotImplementedError):
+            return False
+
 
 def canonical_small_filtration(matrix, *, max_candidates=1_000_000):
     """Canonical stages for any positive definite rational Gram of rank 1-3.
@@ -194,6 +216,15 @@ class PeriodFiltration:
     @property
     def gram(self):
         return self.result.gram
+
+    def verify(self,*,max_candidates=1_000_000):
+        """Bind the abstract Gram flag to the actual supplied period vectors."""
+        try:
+            return (type(self.periods) is tuple and all(type(v) is Vector for v in self.periods)
+                    and type(self.result) is GramFiltration and self.result.verify(max_candidates=max_candidates)
+                    and self==canonical_period_filtration(self.periods,max_candidates=max_candidates))
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError,NotImplementedError):
+            return False
 
     def stage_periods(self, stage_index):
         """Actual ambient basis vectors of a stage, not coefficient labels."""
