@@ -254,8 +254,6 @@ graph expressions and related methods.
 
 [Source proof index](doc/source-proof-index.md): mathematical coverage and proof status.
 
-[Archived MDL experiments](research/mdl/README.md): historical research record.
-
 See [the research design and executable examples](doc/structure-aware-symbolic-solver.md).
 Version 0.2.0 adds graph-to-lattice embedding, exact rank-two filtration-guided
 factorization candidates, and a direct neighborhood-intersection control.

@@ -5,45 +5,6 @@ results we have reproduced. It separates sources the project reconstructs,
 standard tools it relies on, and neighboring approaches that ask a
 different question.
 
-## Description length, definitions, and proof reuse
-
-- Jorma Rissanen, [Modeling by shortest data description](https://doi.org/10.1016/0005-1098%2878%2990005-5),
-  and Peter Grünwald, [A tutorial introduction to the minimum description length principle](https://arxiv.org/abs/math/0406077).
-  These give the MDL background. Our protocol is MDL-inspired: hold the
-  mathematical obligations and code fixed and compare the total bits for
-  candidate definitions, their supporting rules, and the proofs that use
-  them. It is not a statistical MDL optimality theorem or an estimate of
-  Kolmogorov complexity.
-- Jacques Carette, [Understanding Expression Simplification](https://www.cas.mcmaster.ca/~carette/publications/simplification.pdf).
-  An especially close precedent for the accounting: Carette charges both
-  an expression and the theory supporting it, to compare equivalent
-  expressions in computer algebra. Here the units compared are complete
-  corpora of matched mathematical deductions, with the supporting
-  definition/rule package paid once and the uses measured together.
-- Stephen Cook and Robert Reckhow, [The Relative Efficiency of
-  Propositional Proof Systems](https://www.cs.toronto.edu/~sacook/homepage/cook_reckhow.pdf).
-  Extended Frege allows fresh symbols as formula abbreviations. This is
-  prior work on how adding abbreviations can change proof length; it is
-  not a measured ranking of alternative definitions in lattice proofs.
-- Vitaly Aksenov, Eve Bodnia, Michael H. Freedman and Michael Mulligan,
-  [Compression is all you need: Modeling Mathematics](https://arxiv.org/abs/2603.20396).
-  Definitions and theorems act as macros; the paper measures wrapped
-  and expanded lengths in Mathlib. The comparison here holds target
-  judgments fixed, writes competing presentations, and charges the
-  candidate notation and rules as well as the proof using them.
-- Kevin Ellis and coauthors, [DreamCoder](https://people.csail.mit.edu/asolar/papers/EllisWNSMHCST21.pdf),
-  and David Cao and coauthors, [babble](https://arxiv.org/abs/2212.04596).
-  Both learn reusable abstractions across a program corpus; babble uses
-  e-graphs to represent alternative expressions. This is neighboring
-  work on making a library pay for its uses. Our comparison is between
-  worked mathematical presentations, with equal obligations and
-  separately checked certificates, not automated program-library induction.
-
-Start with the [corpus manifest](doc/mdl-corpus-manifest.md) for what is
-charged and the [comparison chart](research/mdl/category-v2/PILOT-RESULTS.md)
-for the current results. Corpus D separately measures how many entries
-the reference methods demand; bit length is not running time or human effort.
-
 ## Lattice filtration and the pinned source
 
 - Anthropic, [Galactic quasi-polynomial quantum algorithms for integral
@@ -100,10 +61,8 @@ the reference methods demand; bit length is not running time or human effort.
   [Sparsity-Specific Code Optimization using Expression Trees](https://dl.acm.org/doi/10.1145/3520484),
   use deferred expression trees and shared computation in sparse
   numerical code. They establish neighboring ways to postpone matrix
-  work, not a description-length result for the project's proofs.
-  [Corpus D](research/mdl/corpus-d/PROTOCOL.md) lets both graph and
-  ordinary block presentations stay factored and measures expansion
-  separately from encoded length.
+  work.
+
 
 Repository-maintenance links are kept where they are used:
 [dependency/advisory sources](doc/vulnerability-assessment.md),

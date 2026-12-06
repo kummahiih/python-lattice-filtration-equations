@@ -388,7 +388,7 @@ the conventional `K(p,q)` takes six; neither count includes the shared
 parameter declarations, interpretation or proofs. For a rectangle
 `C(A,B)*C(D,E)` takes 13 characters and the ordinary set product
 `{A,B}x{D,E}` takes 11. These are illustrative spelling counts,
-not an MDL experiment or optimized encoding comparison.
+not an optimized encoding comparison.
 
 Contextual graph equality includes interfaces and the connector;
 it is stronger than just equality of directed edges. The group
@@ -454,5 +454,4 @@ arbitrary finite lists of integer coefficient pairs, the constant-value
 operator determinant factorization, and the denominator-cleared chord
 identity and nonnegativity. It does not formalize the spectral splitting,
 integral-quotient or shortest-vector theorems, the rational specialization,
-or the Python evaluator. No archived MDL experiment or paper translation
-is resumed.
+or the Python evaluator.

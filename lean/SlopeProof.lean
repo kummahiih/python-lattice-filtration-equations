@@ -107,7 +107,7 @@ theorem image_index_budget (source image saturation budget loss : Int)
     (index_nonneg : 0 ≤ loss) :
     source + loss ≤ saturation + budget ∧ source ≤ saturation + budget := by omega
 
-/-- Corpus A: compose Images and Index with supplied extrema.
+/-- Compose Images and Index with supplied extrema.
 All numbers share an exact integer scale; no metric premise
 is inferred by the ledger. -/
 theorem minimum_image_budget (minimum quotient image saturation maximum shift loss : Int)

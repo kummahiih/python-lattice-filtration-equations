@@ -639,5 +639,4 @@ The sign-case count interpretation, full finite-level theorem,
 group triangle rounding, Stoer-Wagner correctness, primitive
 integral quotient geometry and Python execution are mathematical
 arguments or tests, not fully formalized Lean theorems.
-No new dependencies, admitted statements, MDL experiment or
-paper translation are introduced.
+No new dependencies, admitted statements or paper translation are introduced.

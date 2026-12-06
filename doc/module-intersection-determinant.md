@@ -92,7 +92,6 @@ The [upstream Lean structural result](https://github.com/anthropics/formal-math/
 proves `IsModLat.covol_inf_mul_le`, including divisibility and
 the rank correction. The local Lean result only composes **supplied**
 degree additivity, contraction and index identities; it does not
-derive metric geometry or the module rank theorem. The operational
-application and following embedding definitions are outside Corpus B.
+derive metric geometry or the module rank theorem. The operational application and following embedding definitions are separate from this proof.
 
 Run `python -m lattice_filtration_equations.module_intersection`.

@@ -127,8 +127,7 @@ the index by $16$. Switching to the invariant diagonal Gram
 $3I$ likewise leaves the graph and index unchanged but makes
 Hadamard equality hold. Direct multiplication by the signed
 shift reaches the same support on the same input more simply.
-The paired derivations are preserved for later comparison,
-not scored under MDL now.
+The paired derivations are preserved as alternative mathematical arguments.
 
 The upstream [module rank and multiplicity proof](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/Lattice/Module/Filtration.lean#L46-L112)
 uses the interval of rank slots of a single term.

@@ -1,4 +1,4 @@
-"""Exact local queries on the registered, unexpanded Corpus D families."""
+"""Exact local queries on unexpanded factored lattice families."""
 from dataclasses import dataclass
 from fractions import Fraction
 

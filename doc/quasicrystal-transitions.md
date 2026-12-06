@@ -294,5 +294,4 @@ are retained for finite enumeration; this is not a resource sandbox.
 There are no new dependencies or changes to the immutable upstream
 pin, existing simplification rules or security workflow. The existing
 Python 3.10/3.12, dependency integrity and advisory audit, and Lean
-checks remain required. No archived MDL or paper translation work
-is reopened.
+checks remain required.

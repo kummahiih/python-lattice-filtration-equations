@@ -4,19 +4,9 @@
 
 **Status vocabulary:** Pending = not individually audited; Source-read = checked against the PDF; Reconstruction = a mathematical reconstruction including alternatives; Translated = faithful argument with obligations made explicit; Example = exact executable slice only; Local Lean = conditional theorem in this repo; Upstream proof read = inspected original statement/proof, not a local rerun. None of the local items is a full formalization of the original metric theorem.
 
-## Active filtration corpora
+## Scope
 
-The [MDL corpus manifest](mdl-corpus-manifest.md) controls research
-selection and scoring. Corpus A is Section 10 plus necessary
-definitions and dependencies. B adds selected structural Section 11
-results, and C adds structural §§20, 21 and 25 plus needed support.
-The [revised MDL report](../research/mdl/category-v2/PILOT-RESULTS.md)
-gives the reproduced results for A, B and C. The
-whole-paper inventory below is an archive and source reference,
-not a whole-paper translation backlog. The [foundation audit](mdl-corpus-a-foundations-audit.md)
-the [threshold/characterization audit](mdl-corpus-a-threshold-audit.md),
-and the [polygon audit](mdl-corpus-a-polygon-audit.md) record
-clause-level obligations for A01–A11.
+The inventory below records selected source proofs and local implementation and verification status; it is not a whole-paper translation backlog.
 
 ## Current proof block
 

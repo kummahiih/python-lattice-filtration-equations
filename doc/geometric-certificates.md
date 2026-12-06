@@ -197,7 +197,6 @@ quantum routines, representation-theory discovery or package
 publication are included.
 
 This completes the proposed nine-chapter implementation
-roadmap, subject to CI and integration. The archived MDL and
-whole-paper translation work remain closed.
+roadmap, subject to CI and integration. Whole-paper translation work remains closed.
 
 Run with `python -m lattice_filtration_equations.geometric_certificates`.

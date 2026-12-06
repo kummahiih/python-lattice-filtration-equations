@@ -1,8 +1,0 @@
-[
-  {
-    "kind": "rule",
-    "name": "ce-rank-neighbors",
-    "refs": ["ce-frozen-support"],
-    "body": "With candidate labels on one side and all rank slots on the other, apply the frozen rectangular selector whose row mask for a proper rank g keeps exactly g-1 and g+1. If only one candidate is considered, use its one row. The surviving operations assign the two verified neighboring values for every listed proper rank; summing their numerical labels gives the neighbor cap. This requires the rank and value data and does not infer a concavity or majorization inequality."
-  }
-]

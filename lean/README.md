@@ -204,9 +204,9 @@ XXXVIII adds a weak-cutoff tightness ledger under supplied integer inequalities,
 
 XXXIX checks the maximal-rank score tie rule and the signed quotient score identity after rank and degree additivity have been supplied. It does not formalize score attainment, projection norms, or existence and uniqueness of a saturated threshold cut.
 
-XL proves uniqueness of descent across an assumed surjection and combines the earlier slope contradiction with surjectivity to conclude a target is trivial. The Corpus A audit also verifies the section-based factor equation from fibre constancy and transfers surjectivity to that factor. The existence of the lattice factor, norm and slope inputs, and the general chain inequalities are not formalized locally.
+XL proves uniqueness of descent across an assumed surjection and combines the earlier slope contradiction with surjectivity to conclude a target is trivial. The local proof also verifies the section-based factor equation from fibre constancy and transfers surjectivity to that factor. The existence of the lattice factor, norm and slope inputs, and the general chain inequalities are not formalized locally.
 
-The Corpus A polygon audit composes the strict vertical-error bound
+The polygon proof composes the strict vertical-error bound
 with the supplied competitor ledger. It does not derive existence of
 an attaining candidate or verify the lattice geometry.
 
@@ -293,7 +293,7 @@ LXIII combines the supplied Images, Index and Duality bounds in integer-scaled s
 
 LXIV checks a telescoping adjacent-difference sum for supplied row lengths. It does not formalize flag tensors or saturated Weyl submodules.
 
-Corpus A foundation audit composes the prior Images–Index theorem with source and target extrema in a common integer scale. Lattice metrics and logarithmic norm estimates are supplied hypotheses.
+The foundation lemma composes the prior Images–Index theorem with source and target extrema in a common integer scale. Lattice metrics and logarithmic norm estimates are supplied hypotheses.
 
 The Euclidean determinant bridge records the matched finite-index
 cancellation when both genuine quotients have already been compared.
@@ -352,13 +352,11 @@ in the hexagonal control; it does not prove the slope or transference theorem.
 
 [FactoredLattice.lean](FactoredLattice.lean) checks dot-product vanishing
 for disjoint features, the signed-cancellation control, and the cleared
-local quotient correction in Corpus D. It does not formalize the
+local quotient correction. It does not formalize the
 geometric quotient metric or a general lattice decomposition.
 
 [OptimizedLattice.lean](OptimizedLattice.lean) checks cleared
-correction signs, cancellation and bridge pivot positivity for
-Corpus E. No claim is made that it proves the geometric quotient
-argument or measures the size of equivalent Lean proofs.
+correction signs, cancellation and bridge pivot positivity. No claim is made that it proves the geometric quotient argument.
 
 [SymbolicGroupLattice.lean](SymbolicGroupLattice.lean) is the LXXXI
 finite integer-list proof of Cartesian pair-feature bilinear aggregation.

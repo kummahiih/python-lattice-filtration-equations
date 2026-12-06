@@ -8,7 +8,6 @@ It combines the existing [typed map e-graph](symbolic-transformations.md),
 [tensor metrics](tensor-geometry.md),
 [reciprocal density](reciprocal-geometry.md), and
 [polygon certificates](geometric-certificates.md).
-It does not reopen the archived whole-paper translation or MDL work.
 The construction is a classical compositional invariant of these APIs,
 not a new general isometry or canonical filtration discovery algorithm.
 
