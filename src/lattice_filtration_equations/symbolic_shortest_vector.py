@@ -56,7 +56,10 @@ def _best(lattice,candidates):
         raise ValueError("Expected frozen candidates")
     names = set()
     values = []
-    for a,v in candidates:
+    for item in candidates:
+        if type(item) is not tuple or len(item)!=2:
+            raise ValueError("Expected immutable candidate records")
+        a,v = item
         if (type(a) is not str or not a or a in names or type(v) is not tuple
                 or len(v)!=n or not any(v) or any(type(x) is not int or abs(x)>1 for x in v)):
             raise ValueError("Invalid signed-unit candidate")
@@ -82,7 +85,9 @@ class VectorSearchResult:
         if type(self.lattice) is not Lattice or not 2<=self.lattice.rank<=4:
             raise ValueError("Invalid lattice")
         q,a,v = _best(self.lattice,self.candidates)
-        if (self.selected,self.vector)!=(a,v):
+        if (type(self.selected) is not str or type(self.vector) is not tuple
+                or any(type(x) is not int for x in self.vector)
+                or (self.selected,self.vector)!=(a,v)):
             raise ValueError("Selected vector is not the least proposal")
         if type(self.certificate) is not RefinementCertificate:
             raise TypeError("Expected raw refinement certificate")
