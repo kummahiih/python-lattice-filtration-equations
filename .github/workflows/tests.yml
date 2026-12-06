@@ -69,6 +69,7 @@ jobs:
       - run: python -m lattice_filtration_equations.crystal_examples
       - run: python -m lattice_filtration_equations.crystal_filtration_examples
       - run: python -m lattice_filtration_equations.quasicrystal_examples
+      - run: python -m lattice_filtration_equations.quasicrystal_moire
       - run: python -m lattice_filtration_equations.quasicrystal_transition_examples
       - run: python -m lattice_filtration_equations.music_examples
       - run: python -m lattice_filtration_equations.tensor_lyrics_examples --annotate

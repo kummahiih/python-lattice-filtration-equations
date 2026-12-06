@@ -129,3 +129,7 @@ Only display projection uses floating point. No new dependencies,
 physical simulation, general rank-four filtration solver or Lean
 formalization are introduced. A general arbitrary-window constructor,
 decorated experimental models and window-aware invariants remain open.
+
+See [CXX — quasicrystal moiré](quasicrystal-moire.md) for a reproducible
+geometric turn of an accepted octagonal patch, with exact shared sites
+and visual near-site marks.
