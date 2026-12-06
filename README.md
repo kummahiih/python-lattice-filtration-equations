@@ -65,7 +65,7 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 135 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 136 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library mind map
 
@@ -98,6 +98,9 @@ mindmap
       Exterior and reciprocal lattices
       Shortest vectors and closest points
       Symbolic search and benchmarks
+        Exact goal-directed routing
+        Canonical-stage A*
+        Shortest-vector comparisons
     Module and Gaussian lattices
       Trace metrics and real places
       Module structures and projections
@@ -129,7 +132,7 @@ mindmap
         Effective concentration rank
     Planned lattice research
       Primary filtration-certified transformations
-        Canonical slope and concentration guided guards
+        Canonical slope and concentration guided guards (CXXXVII)
       Secondary concentration research
         Discrete Gaussian concentration
         Arithmetic compatibility concentration
@@ -147,7 +150,7 @@ mindmap
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
-- [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII
+- [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII and CXXXVI
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII, CXX, CXXII
   - [CXX — Illustrated quasicrystal moiré using the geometric API](doc/quasicrystal-moire.md)
   - [CXXII — Illustrated arithmetic filtrations of quasicrystal parents](doc/quasicrystal-arithmetic.md)
@@ -179,7 +182,7 @@ assumptions and remaining research steps.
 
 ##### Symbolic shortest-path search
 
-[**CVIII — Illustrated shortest-path tutorial**](doc/symbolic-shortest-path.md) — a runnable category-equation search that minimizes geometric distance, with lattice pictures, Mermaid diagrams and unit-tested optimality certificates.
+[**CVIII — Illustrated shortest-path tutorial**](doc/symbolic-shortest-path.md) — a runnable category-equation search that minimizes geometric distance, with lattice pictures, Mermaid diagrams and unit-tested optimality certificates. [CXXXVI — Certified shortest-path benchmark](doc/shortest-path-benchmark.md) compares exact Dijkstra, Euclidean A* and canonical-stage A*.
 
 ```sh
 python3 -m lattice_filtration_equations.symbolic_shortest_path
@@ -195,9 +198,7 @@ python3 -m lattice_filtration_equations.symbolic_shortest_vector
 
 ##### Benchmarks and lightweight certificates
 
-[Compare the methods in the reproducible SVP benchmark](doc/svp-benchmark.md) — exact enumeration, signed-pair-seeded enumeration, Gauss reduction and symbolic certificates, with separate runtime and memory measurements.
-
-[Lightweight first-minimum certificates and benchmark](doc/lightweight-svp.md) — a direct global length bound without full filtration construction.
+[**Benchmark subpage**](doc/benchmarks.md) — matched shortest-path and shortest-vector comparisons, commands, exact certificates, timing, memory and work-count protocols.
 
 #### Music and composition
 

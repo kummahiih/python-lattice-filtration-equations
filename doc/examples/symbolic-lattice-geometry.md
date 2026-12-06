@@ -1,6 +1,6 @@
 # Factored metrics and symbolic lattice geometry
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters LXXVIII–LXXXII and CVIII.
+[Back to example categories](../../README.md#library-application-examples) · Chapters LXXVIII–LXXXII, CVIII and CXXXVI.
 
 78. [LXXVIII — Local quotients of factored lattices](../factored-lattice-d.md): Read a quotient from a factored block or graph without expanding unrelated rows. Run `python -m lattice_filtration_equations.factored_lattice`.
 
@@ -17,3 +17,5 @@
 
 108. [CVIII — Simple symbolic shortest-path search](../symbolic-shortest-path.md): Exact geometric route length on a finite category-equation graph, with pictures and a separate optimality checker.
     Run `python -m lattice_filtration_equations.symbolic_shortest_path`.
+
+136. [CXXXVI — Certified shortest-path benchmark](../shortest-path-benchmark.md): Matched exact goal-directed routing, canonical-stage heuristic and independent goal certificates. Run `python -m lattice_filtration_equations.shortest_path_benchmark --repeat 3`. See the [benchmark subpage](../benchmarks.md).
