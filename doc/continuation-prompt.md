@@ -30,7 +30,8 @@ CXXX, [compositional guarded transformations](guarded-composition.md),
 CXXXI, [guarded tensor and exterior transport](guarded-transport.md),
 CXXXII, [weighted-flag-guided transformations](weight-guided-transformations.md),
 CXXXIII, [orthogonal component certificates](orthogonal-components.md),
-and CXXXIV, [quantitative slope admissibility](slope-admissibility.md).
+CXXXIV, [quantitative slope admissibility](slope-admissibility.md),
+and CXXXV, [arithmetic compatibility inside ordered guards](arithmetic-guards.md).
 Check the current main and exact-head CI before assigning the next chapter.
 Relevant foundations:
 
@@ -106,9 +107,10 @@ typed lattices and certified saturated flags.
 | 4 | CXXXII (implemented) | [Weighted-flag-guided transformations](weight-guided-transformations.md); signed support, fixed-basis certificate and matched candidate search |
 | 5 | CXXXIII (implemented) | [Orthogonal component certificates](orthogonal-components.md); metric adjoints, triangular factors, ordered restrictions and exact norm scales |
 | 6 | CXXXIV (implemented) | [Quantitative slope admissibility](slope-admissibility.md); exact canonical polygon, norm and saturation index ledger |
-| 7 | Later | Combine arithmetic compatibility kernels, canonical slope stages and concentration ledgers with certificate-preserving rewrites |
+| 7 | CXXXV (implemented) | [Arithmetic compatibility inside ordered guards](arithmetic-guards.md); complete pulled-back kernels, index ledgers and restricted equality |
+| 8 | CXXXVI | Canonical slope and distance-moment guidance for guard selection; matched exact search controls |
 
-### CXXIX–CXXXIV foundation and next deliverable
+### CXXIX–CXXXV foundation and next deliverable CXXXVI
 
 CXXIX implements the ordered-kernel agreement idea from 20.5–20.6
 and 25.5 as a finite exact lattice specialization. It admits a
@@ -188,16 +190,24 @@ caps independently, and integrates CXXXIII ordered norm scales.
 The hexagonal example passes the filter without admitting a map;
 no full Weyl slope theorem or search speedup is claimed.
 
-Next research CXXXV (provisional): arithmetic compatibility and
-ordered-kernel guards together. Reuse arithmetic_filtration and
-denominator_clearing to distinguish congruence kernels (finite-index)
-from rational vanishing kernels (saturated). Check equality and
-integrality on their common certified sublattice, with explicit
-basis/index witnesses and coordinate transport. Use CXXXIV's
-norm-volume filter only for injective restricted maps; compare
-against direct exact checking and include wrong-index controls.
-Then investigate whether canonical slope stages and distance-moment
-ledgers can guide guard selection with matched search baselines.
+CXXXV pulls every finite compatibility stage back into an actual
+saturated canonical ordered kernel. It reuses dual HNF, local
+correction and product-formula ledgers, with explicit unimodular
+coefficient chart transport and geometric metrics kept separate.
+Restricted maps and arithmetic inclusions commute; CXXXIV checks
+actual injective output norm and saturation independently. Current
+scope is the existing rank-two finite twist model and rank-one guard.
+
+Next implement CXXXVI (provisional): use CXXVIII's exact stage
+moment shares and effective rank to guide selection among supplied
+canonical guarded transformation candidates. Define the objective
+explicitly (for example retain maximum certified mean or variance
+share under a rank/norm/index budget); compare guided order with
+input order on identical obligations, including worse-order and
+tied-stage controls. Use the actual guard certificates, not a
+probability or variance score as an equality oracle. Distinguish
+uniform cell volume from arithmetic-index effects and discrete
+Gaussian mass. No general optimizer or performance claim.
 
 ### Research question and evidence
 
