@@ -53,7 +53,7 @@ The remaining inventory for later phases is still open.
   $a/b$ with positive $b$, namely $\log\max(\lvert a\rvert,b)$.
   Implemented in [CXI](rational-height.md), reusing the CX prime ledger.
   The scalar formula includes zero; its optional nonzero place certificate
-  inherits CX's factorization bound. CI for CXI is pending.
+  inherits CX's factorization bound. PR #171 CI passed.
   Store the multiplicative height exactly; for $12/35$ it is 35.
   Test inversion for nonzero rationals and submultiplicativity (for example
   $2/3$ times $3/2$ gives height 1). This is a textbook scalar analogue,
@@ -63,7 +63,10 @@ The remaining inventory for later phases is still open.
 
 ## Phase 2 — index is a denominator count
 
-- [ ] Start with the inclusion $6\mathbb Z\subseteq\mathbb Z$.
+- [x] Start with the inclusion $6\mathbb Z\subseteq\mathbb Z$.
+  Implemented in [CXII](relative-lattice-height.md), with an independent
+  coprimality proof of the diagonal intersection, two typed inclusion maps,
+  exact prime-index ledgers and coset-count controls. CI for CXII pending.
   Index 6, prime exponents 1 at 2 and 3, squared covolume 36.
   Extend to $A=\mathrm{diag}(2,3)$ in $\mathbb Z^2$: index 6,
   Gram determinant 36 and primitive saturation of the image equal to
