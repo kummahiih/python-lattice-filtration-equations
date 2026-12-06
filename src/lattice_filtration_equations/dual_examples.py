@@ -112,7 +112,7 @@ def pair(u,v):
     u,v=tuple(u),tuple(v)
     if len(u)!=len(v) or any(type(x) not in (int,F) for x in u+v):
         raise ValueError("Expected equal-rank exact coefficient vectors")
-    return sum((x*y for x,y in zip(u,v)),F(0))
+    return sum(x*y for x,y in zip(u,v))
 
 
 @dataclass(frozen=True)
