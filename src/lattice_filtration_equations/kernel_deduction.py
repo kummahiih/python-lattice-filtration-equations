@@ -11,7 +11,7 @@ from math import gcd, lcm
 
 from sympy import Matrix, eye
 
-from .compositional_deduction import deduce, relation_block
+from .compositional_deduction import Deduction, deduce, relation_block
 from .graph_completion import _frame, framed_gram
 from .semantics import context_equal
 from .transformations import Lattice, LatticeMap
@@ -69,7 +69,13 @@ class KernelRelation:
 
     def verify(self,basis,gram,regularizer):
         c = self.coefficients
-        if (len(c)!=len(gram) or len(self.weights)!=len(basis)
+        if (type(c) is not tuple or type(self.weights) is not tuple
+                or type(self.norm) is not int or type(regularizer) is not int or regularizer<=0
+                or not gram or any(len(row)!=len(gram) or any(type(x) is not int for x in row)
+                                   for row in gram)
+                or any(len(row)!=len(gram) or any(type(x) is not int for x in row)
+                       for row in basis)
+                or len(c)!=len(gram) or len(self.weights)!=len(basis)
                 or type(self.divisor) is not int or not self.divisor
                 or any(type(x) is not int for x in c+self.weights)
                 or not any(c) or gcd(*c)!=1 or next(x for x in c if x)<0):
@@ -134,20 +140,35 @@ class KernelDiscovery:
         Does not certify an optimal sparse basis outside the enumerated
         candidate set, nor generation of the full integral kernel lattice.
         """
-        _,h = _metric(self.gram,self.regularizer)
-        d = len(self.basis)
-        if (self.basis!=_basis(h) or d!=len(self.gram)-h.rank()
-                or _rank(self.basis)!=d
-                or tuple(x.coefficients for x in self.raw)!=self.basis
-                or not 0<=self.examined<=self.max_combinations
-                or len({x.coefficients for x in self.candidates})!=len(self.candidates)
-                or not all(x in self.candidates for x in self.raw+self.sparse)
-                or not all(x.verify(self.basis,self.gram,self.regularizer)
-                           for x in self.candidates)):
+        try:
+            if (type(self.gram) is not tuple or any(type(row) is not tuple for row in self.gram)
+                    or type(self.basis) is not tuple or any(type(row) is not tuple
+                       or any(type(x) is not int for x in row) for row in self.basis)
+                    or any(type(x) is not tuple for x in (self.raw,self.candidates,self.sparse))
+                    or any(type(v) is not KernelRelation for v in self.raw+self.candidates+self.sparse)
+                    or type(self.examined) is not int or type(self.exhausted) is not bool
+                    or type(self.radius) is not int or not 1<=self.radius<=16
+                    or type(self.max_combinations) is not int or self.max_combinations<0):
+                return False
+            _,h = _metric(self.gram,self.regularizer)
+            d = len(self.basis)
+            if (self.basis!=_basis(h) or d!=len(self.gram)-h.rank()
+                    or _rank(self.basis)!=d
+                    or tuple(x.coefficients for x in self.raw)!=self.basis
+                    or not 0<=self.examined<=self.max_combinations
+                    or len({x.coefficients for x in self.candidates})!=len(self.candidates)
+                    or not all(x in self.candidates for x in self.raw+self.sparse)
+                    or not all(x.verify(self.basis,self.gram,self.regularizer)
+                               for x in self.candidates)):
+                return False
+            if (self.raw,self.candidates,self.examined,self.exhausted)!=_search(self.basis,self.regularizer,self.radius,self.max_combinations):
+                return False
+            return (len(self.sparse)==d and
+                    _rank(tuple(x.coefficients for x in self.sparse))==d
+                    and self.sparse==_select(self.candidates,d))
+    
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
             return False
-        return (len(self.sparse)==d and
-                _rank(tuple(x.coefficients for x in self.sparse))==d
-                and self.sparse==_select(self.candidates,d))
 
 
 def _select(candidates,dimension):
@@ -158,6 +179,22 @@ def _select(candidates,dimension):
         if len(chosen)==dimension:
             break
     return tuple(chosen)
+
+
+def _search(basis,regularizer,radius,max_combinations):
+    d = len(basis)
+    raw = tuple(_relation(basis,tuple(int(i==j) for j in range(d)),regularizer)
+                for i in range(d))
+    candidates = {v.coefficients:v for v in raw}
+    examined,exhausted = 0,True
+    for w in _weight_patterns(d,radius):
+        if examined>=max_combinations:
+            exhausted = False
+            break
+        examined += 1
+        v = _relation(basis,w,regularizer)
+        candidates.setdefault(v.coefficients,v)
+    return raw,tuple(candidates.values()),examined,exhausted
 
 
 def discover_kernel(gram,regularizer=1,*,radius=2,max_combinations=128):
@@ -175,18 +212,7 @@ def discover_kernel(gram,regularizer=1,*,radius=2,max_combinations=128):
         raise ValueError("Invalid kernel combination budget")
     basis = _basis(h)
     d = len(basis)
-    raw = tuple(_relation(basis,tuple(int(i==j) for j in range(d)),regularizer)
-                for i in range(d))
-    candidates = {v.coefficients:v for v in raw}
-    examined,exhausted = 0,True
-    for w in _weight_patterns(d,radius):
-        if examined>=max_combinations:
-            exhausted = False
-            break
-        examined += 1
-        v = _relation(basis,w,regularizer)
-        candidates.setdefault(v.coefficients,v)
-    candidates = tuple(candidates.values())
+    raw,candidates,examined,exhausted = _search(basis,regularizer,radius,max_combinations)
     result = KernelDiscovery(target,regularizer,basis,raw,candidates,
                              _select(candidates,d),examined,exhausted,radius,max_combinations)
     if not result.verify():
@@ -231,7 +257,9 @@ class GramProgram:
         kernel relation. A rational spanning basis preserves all kernel
         constraints, even if it is not an integral lattice basis.
         """
-        if self.mode not in ("raw","sparse","pool","adaptive") or not self.discovery.verify():
+        if (type(self.discovery) is not KernelDiscovery
+                or self.mode not in ("raw","sparse","pool","adaptive")
+                or not self.discovery.verify()):
             return False
         g,r = self.discovery.gram,self.discovery.regularizer
         if len(g)!=len(self.rows):
@@ -240,9 +268,10 @@ class GramProgram:
         partial = framed_gram(self.original,self.rows,self.columns,r)
         compatible = all(partial[i][j]==g[i][j] for i in known for j in known)
         if not compatible:
-            return self.status=="inconsistent_known_block" and self.deduction is None
+            return (self.status=="inconsistent_known_block" and self.deduction is None
+                    and self.actual_gram is None)
         d = self.deduction
-        if (d is None or not context_equal(d.original,self.original)
+        if (type(d) is not Deduction or not context_equal(d.original,self.original)
                 or (d.rows,d.columns,d.unknown)!=(self.rows,self.columns,self.unknown)
                 or tuple(p.coefficients for p in d.premises)!=tuple(v.coefficients for v in self.selected)
                 or any(any(p.residual) for p in d.premises)):
