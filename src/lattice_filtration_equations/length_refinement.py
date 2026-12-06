@@ -220,11 +220,13 @@ class IncidenceRefinement:
     certificate: RefinementCertificate
 
     def check(self,*,max_entries=4096,max_bits=1_000_000):
+        if type(self.certificate) is not RefinementCertificate:
+            raise TypeError("Expected raw refinement certificate")
         return self.certificate.check(max_entries=max_entries,max_bits=max_bits)
 
     def verify(self,metric,*,max_entries=4096,max_bits=1_000_000):
         try:
-            return (self.rows==metric.rows and
+            return (type(self.rows) is tuple and self.rows==metric.rows and
                     self.check(max_entries=max_entries,max_bits=max_bits).lattice==_incidence_lattice(metric))
         except (ValueError,TypeError,ArithmeticError,AttributeError):
             return False

@@ -93,6 +93,12 @@ class BasisCertificate:
     def verify(self):
         try:
             mapping = self.basis_change
+            if (type(mapping) is not LatticeMap or any(type(rows) is not tuple
+                    or any(type(row) is not tuple or any(type(x) not in (int,F) for x in row)
+                           for row in rows) for rows in (self.vectors,self.basis,self.triangular))
+                    or any(type(v) is not tuple or any(type(x) not in (int,F) for x in v)
+                           for v in (self.input_squared,self.basis_squared))):
+                return False
             ambient = mapping.target
             n = ambient.rank
             v = _integer_rows(self.vectors, n)

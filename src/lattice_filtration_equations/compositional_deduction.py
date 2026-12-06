@@ -12,7 +12,7 @@ from math import lcm
 from operator import add
 
 from category_equations import Adder, Identity, Zero, from_operator
-from .graph_completion import (_edges, _frame, _restore_boundary,
+from .graph_completion import (Completion, _edges, _frame, _restore_boundary,
                                complete_relations, framed_gram)
 from .semantics import context_equal
 from .transformations import Lattice, LatticeMap
@@ -26,7 +26,9 @@ class Premise:
 
     def follows_from(self, originals):
         """Check exact integer linear-combination provenance."""
-        if (len(self.weights)!=len(originals) or not any(self.weights)
+        if (any(type(x) is not tuple for x in (self.weights,self.coefficients,self.residual))
+                or type(originals) is not tuple or any(type(p) is not Premise for p in originals)
+                or len(self.weights)!=len(originals) or not any(self.weights)
                 or any(type(v) is not int for v in self.weights+self.coefficients+self.residual)
                 or any(len(p.coefficients)!=len(self.coefficients)
                        or len(p.residual)!=len(self.residual) for p in originals)):
@@ -213,13 +215,19 @@ class DeductionStep:
         p = self.premise
         expected_known = tuple(u for u in rows if u in known)
         unknown = _unknown_support(rows,known,p)
-        if (self.known_before!=expected_known or not unknown
+        if (type(p) is not Premise or type(self.completion) is not Completion
+                or type(self.known_before) is not tuple or type(self.stars) is not tuple
+                or self.known_before!=expected_known or not unknown
                 or not p.follows_from(originals)
                 or not context_equal(before,self.completion.original)):
             return False
         check = complete_relations(before,rows,columns,unknown,(p.coefficients,),
                                    residuals=(p.residual,),max_patterns=max_patterns)
-        if (not check.verify() or not self.completion.verify()
+        if (not check.verify(max_patterns=max_patterns)
+                or not self.completion.verify(max_patterns=max_patterns)
+                or (check.rows,check.columns,check.unknown,check.relations,check.residuals)
+                   !=(self.completion.rows,self.completion.columns,self.completion.unknown,
+                      self.completion.relations,self.completion.residuals)
                 or check.predicted!=self.completion.predicted
                 or tuple(u for u,_ in self.stars)!=unknown):
             return False
@@ -252,15 +260,33 @@ class Deduction:
 
     def verify_prefix(self):
         """Replay the ordered proof, including provenance and local uniqueness."""
-        known = set(self.rows)-set(self.unknown)
-        before = self.original
-        for step in self.steps:
-            if not step.verify(before,self.rows,self.columns,known,self.premises,
-                               2**self.max_local_unknown):
+        try:
+            if (any(type(x) is not tuple for x in
+                    (self.rows,self.columns,self.unknown,self.premises,self.steps))
+                    or type(self.max_local_unknown) is not int
+                    or not 1<=self.max_local_unknown<=12
+                    or any(type(p) is not Premise or any(type(x) is not tuple for x in
+                           (p.coefficients,p.residual,p.weights))
+                           or any(type(v) is not int for v in p.coefficients+p.residual+p.weights)
+                           for p in self.premises)
+                    or any(type(s) is not DeductionStep for s in self.steps)):
                 return False
-            known.update(u for u,_ in step.inferred)
-            before = step.result
-        return True
+            _frame(self.original,self.rows,self.columns,self.unknown)
+            if self.premises!=_premises(self.rows,self.columns,
+                                      tuple(p.coefficients for p in self.premises),
+                                      tuple(p.residual for p in self.premises)):
+                return False
+            known = set(self.rows)-set(self.unknown)
+            before = self.original
+            for step in self.steps:
+                if not step.verify(before,self.rows,self.columns,known,self.premises,
+                                   2**self.max_local_unknown):
+                    return False
+                known.update(u for u,_ in step.inferred)
+                before = step.result
+            return True
+        except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
+            return False
 
     def verify(self):
         """Check a complete deduction, not an inconclusive/failed prefix."""
@@ -274,7 +300,7 @@ class Deduction:
 
     def verify_conflict(self):
         """A contradiction in a forced prefix rules out any global solution."""
-        if self.status!="infeasible" or self.conflict is None or not self.verify_prefix():
+        if self.status!="infeasible" or type(self.conflict) is not Premise or not self.verify_prefix():
             return False
         p = self.conflict
         if not p.follows_from(self.premises):

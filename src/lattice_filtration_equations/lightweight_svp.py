@@ -102,7 +102,9 @@ class LightweightVectorResult:
         if type(L) is not Lattice or not 2<=L.rank<=4:
             raise ValueError("Expected illustrated rank 2 through 4 lattice")
         q,a,v = _best(L,self.candidates)
-        if (a,v)!=(self.selected,self.vector):
+        if (type(self.selected) is not str or type(self.vector) is not tuple
+                or any(type(x) is not int for x in self.vector)
+                or (a,v)!=(self.selected,self.vector)):
             raise ValueError("Selected vector is not the least proposal")
         if (type(self.certificate) is not FirstMinimumCertificate
                 or self.certificate.lattice!=L or self.certificate.vector!=v):

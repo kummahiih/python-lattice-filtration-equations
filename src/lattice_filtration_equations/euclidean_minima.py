@@ -77,6 +77,14 @@ def _extend(basis,x):
     return True
 
 
+def _exact_values(values,allowed):
+    return type(values) is tuple and all(type(x) in allowed for x in values)
+
+
+def _integer_rows(rows):
+    return type(rows) is tuple and all(_exact_values(row,(int,)) for row in rows)
+
+
 @dataclass(frozen=True)
 class MinimaCertificate:
     lattice: Lattice
@@ -88,7 +96,10 @@ class MinimaCertificate:
     def verify(self,*,max_candidates=100_000):
         """Re-enumerate the certified box; the record itself is not a proof token."""
         try:
-            return self == successive_minima(self.lattice,max_candidates=max_candidates)
+            return (_exact_values(self.squared_minima,(int,F))
+                    and _integer_rows(self.vectors) and _integer_rows(self.box)
+                    and type(self.candidates) is int
+                    and self == successive_minima(self.lattice,max_candidates=max_candidates))
         except (ValueError,TypeError,ArithmeticError,AttributeError):
             return False
 
@@ -142,7 +153,11 @@ class ClosestPointCertificate:
 
     def verify(self,*,max_candidates=100_000):
         try:
-            return self == closest_point(self.lattice,self.target,max_candidates=max_candidates)
+            return (_exact_values(self.target,(int,F)) and _exact_values(self.point,(int,))
+                    and type(self.distance_squared) in (int,F)
+                    and type(self.multiplicity) is int and type(self.candidates) is int
+                    and _integer_rows(self.box)
+                    and self == closest_point(self.lattice,self.target,max_candidates=max_candidates))
         except (ValueError,TypeError,ArithmeticError,AttributeError):
             return False
 
