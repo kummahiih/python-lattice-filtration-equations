@@ -6,6 +6,17 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 **New to lattices or category equations?** Start with the [doctested introduction to lattices and lattice equation systems](doc/introduction.md), covering the definitions, canonical filtrations, equation operators and worked examples.
 
+## Research preprint
+
+**[Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants (preprint v1)](paper/online-word-lattices.tex)** — exact online lattice invariants, inspired by Esko Ukkonen's online suffix-tree construction. The manuscript includes an AI-assistance disclosure.
+
+[Executable Python example](src/lattice_filtration_equations/online_word_lattice.py) · [Background: optional-factor products](doc/optional-factor-lattices.md)
+
+```sh
+python -m lattice_filtration_equations.online_word_lattice
+python -m lattice_filtration_equations.online_word_lattice --verify
+```
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit. From the repository root, create and activate a local virtual environment (Linux/macOS), then install and run the library:
