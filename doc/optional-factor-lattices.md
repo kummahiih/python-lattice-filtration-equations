@@ -7,6 +7,8 @@ existing canonical filtration solver. The factors are initially
 singleton terms; arbitrary subgraphs are not treated as single
 letters without further hypotheses.
 
+**Next chapter:** [CXLI — Efficiently testing Simon’s congruence with the lattice API](simon-congruence.md).
+
 ## 1. Order and multiplicity
 
 Fix a connector and an ordinary finite label frame. Write
