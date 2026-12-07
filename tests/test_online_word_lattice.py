@@ -2,6 +2,7 @@
 import unittest
 
 from lattice_filtration_equations.online_word_lattice import OnlineWordLattice, verify
+from lattice_filtration_equations.structured_svp_examples import worked_svp
 
 
 class OnlineWordLatticeTests(unittest.TestCase):
@@ -12,6 +13,17 @@ class OnlineWordLatticeTests(unittest.TestCase):
         for letter, expected in zip("abcabc", results):
             self.assertEqual(lattice.append(letter), expected)
         self.assertEqual(lattice.tridiagonal, (2, 2, 4))
+
+    def test_worked_svp(self):
+        result = worked_svp()
+        self.assertEqual(result["adjacency"], ((1, 1, 1), (1, 1, 1), (1, 1, 0)))
+        self.assertEqual(result["degrees"], (3, 3, 2))
+        self.assertEqual(result["gram"], ((4, 3, 2), (3, 4, 2), (2, 2, 3)))
+        self.assertEqual(result["diagonal"], (2, 3, 3))
+        self.assertEqual(result["determinant"], 13)
+        self.assertEqual(result["coefficients"], (1, -1, 0))
+        self.assertEqual(result["shortest_vector"], (1, -1, 0, 0, 0, 0))
+        self.assertEqual(result["minimum_squared"], 2)
 
     def test_exhaustive_small(self):
         count, _ = verify(alphabet_size=3, max_length=5)
