@@ -64,3 +64,5 @@ Suggested Suno style (not an exact score):
 Suno may change the timing or phrasing; the exact symbolic meter and
 masks are reproducible in Python. No acoustic validation or
 compression-optimization claim is made.
+
+**Python example source:** [`tensor_lyrics_examples.py`](../src/lattice_filtration_equations/tensor_lyrics_examples.py)

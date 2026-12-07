@@ -154,3 +154,5 @@ Run:
 ```bash
 python -m lattice_filtration_equations.index_covolume
 ```
+
+**Python example source:** [`index_covolume.py`](../src/lattice_filtration_equations/index_covolume.py)

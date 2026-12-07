@@ -174,3 +174,5 @@ principal integer ideal under a triangular coordinate change.
 It does not prove the representation-theory inputs or the general
 Dedekind-module statement. Run `python -m lattice_filtration_equations.pieri_norms`
 and `python -m lattice_filtration_equations.semistandard_basis`.
+
+**Python example sources:** [`pieri_norms.py`](../src/lattice_filtration_equations/pieri_norms.py) · [`semistandard_basis.py`](../src/lattice_filtration_equations/semistandard_basis.py)

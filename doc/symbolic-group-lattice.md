@@ -455,3 +455,5 @@ operator determinant factorization, and the denominator-cleared chord
 identity and nonnegativity. It does not formalize the spectral splitting,
 integral-quotient or shortest-vector theorems, the rational specialization,
 or the Python evaluator.
+
+**Python example source:** [`symbolic_group_examples.py`](../src/lattice_filtration_equations/symbolic_group_examples.py)

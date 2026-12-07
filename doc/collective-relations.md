@@ -184,3 +184,5 @@ a more systematic measure of human readability.
 ## Continue
 
 [Typed lattice transformations and commuting diagrams](transformation-calculus.md).
+
+**Python example source:** [`collective.py`](../src/lattice_filtration_equations/collective.py)

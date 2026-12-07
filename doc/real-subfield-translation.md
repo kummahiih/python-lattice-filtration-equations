@@ -177,3 +177,5 @@ not construct real eigenspaces, the field-valued metric,
 or the canonical flag.
 
 Run with `python -m lattice_filtration_equations.real_subfield`.
+
+**Python example source:** [`real_subfield.py`](../src/lattice_filtration_equations/real_subfield.py)

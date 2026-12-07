@@ -66,3 +66,5 @@ and 3 share the pinned
 The exact examples above are independent illustrations, not reproduced
 paper algorithms. Paper PDFs and upstream Lean proof builds were not
 independently verified here.
+
+**Python example source:** [`minima_filtration_examples.py`](../src/lattice_filtration_equations/minima_filtration_examples.py)

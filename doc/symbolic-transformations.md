@@ -209,3 +209,5 @@ The symbolic layer evaluates exact matrices during enode insertion,
 so this experiment does not yet defer all expensive calculations and
 makes no runtime speedup claim. It is a typed, bounded solver alongside
 the original graph algebra, not a replacement for it.
+
+**Python example source:** [`symbolic_examples.py`](../src/lattice_filtration_equations/symbolic_examples.py)

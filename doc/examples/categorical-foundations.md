@@ -23,3 +23,5 @@
 
 29. [XXIX — Square closure and safe substitution](../square-closure.md): Derive cross-term defects, the greatest nucleus domain containing passing endomorphisms, and a canonical root quotient; exhibit a metric and contextual obstruction.
     Run `python -m lattice_filtration_equations.square_closure_examples`.
+
+**Python example sources:** [`categorical_examples.py`](../../src/lattice_filtration_equations/categorical_examples.py) · [`completion_categories_examples.py`](../../src/lattice_filtration_equations/completion_categories_examples.py) · [`passing_categories_examples.py`](../../src/lattice_filtration_equations/passing_categories_examples.py) · [`hom_enrichment_examples.py`](../../src/lattice_filtration_equations/hom_enrichment_examples.py) · [`residuation_examples.py`](../../src/lattice_filtration_equations/residuation_examples.py) · [`simultaneous_equations_examples.py`](../../src/lattice_filtration_equations/simultaneous_equations_examples.py) · [`exact_equations_examples.py`](../../src/lattice_filtration_equations/exact_equations_examples.py) · [`square_closure_examples.py`](../../src/lattice_filtration_equations/square_closure_examples.py)

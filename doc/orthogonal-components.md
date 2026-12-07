@@ -180,3 +180,5 @@ Run:
 ```bash
 python -m lattice_filtration_equations.orthogonal_components
 ```
+
+**Python example source:** [`orthogonal_components.py`](../src/lattice_filtration_equations/orthogonal_components.py)

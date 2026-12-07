@@ -80,3 +80,5 @@ The implementation reuses the existing exact filtration, ordered
 kernel and injection APIs, with 128 candidates and a configurable
 matrix-entry budget. It is not a new general optimizer or
 concentration theorem.
+
+**Python example source:** [`concentration_guided_guards.py`](../src/lattice_filtration_equations/concentration_guided_guards.py)

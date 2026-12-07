@@ -142,3 +142,5 @@ elementary bridge toward those bounds.
 Next: given rational columns, find and check the coefficient
 sublattice that makes them integral, with a distinction between
 a supplied correction and its minimality.
+
+**Python example source:** [`relative_lattice_height.py`](../src/lattice_filtration_equations/relative_lattice_height.py)

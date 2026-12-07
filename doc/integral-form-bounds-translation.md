@@ -163,3 +163,5 @@ three supplied inequalities in integer-scaled units. Neither the
 map into the dual nor the relative spectrum is formalized locally.
 
 Run with `python -m lattice_filtration_equations.integral_form_bounds`.
+
+**Python example source:** [`integral_form_bounds.py`](../src/lattice_filtration_equations/integral_form_bounds.py)

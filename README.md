@@ -318,3 +318,5 @@ in cleared units, not continuous integration (CXXIII–CXXVIII).
 - [python-category-equations upstream documentation](https://github.com/kummahiih/python-category-equations/blob/master/README.md).
 
 This project is released under the [MIT License](LICENSE). Third-party material retains its original license and copyright notices; see [lean/UPSTREAM-LICENSE](lean/UPSTREAM-LICENSE) for the upstream Lean material. Dependencies retain their respective licenses.
+
+**Python example sources:** [`__main__.py`](src/lattice_filtration_equations/__main__.py) · [`symbolic_shortest_path.py`](src/lattice_filtration_equations/symbolic_shortest_path.py) · [`symbolic_shortest_vector.py`](src/lattice_filtration_equations/symbolic_shortest_vector.py)

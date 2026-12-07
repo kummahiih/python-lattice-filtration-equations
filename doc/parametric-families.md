@@ -204,3 +204,5 @@ checks, specializations and matched graph-saturation budgets.
 No existing graph rules or upstream dependency revision are changed.
 The Lean arithmetic covers the linear threshold and coordinate
 cancellation, not the Euclidean extension theorem or the SymPy checker.
+
+**Python example source:** [`parametric.py`](../src/lattice_filtration_equations/parametric.py)

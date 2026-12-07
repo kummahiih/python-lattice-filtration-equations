@@ -177,3 +177,5 @@ entries S generally ceases to be an isometry, so the proof does not
 extend automatically to general $K\otimes H$. The next research target
 is to exploit other verified isometry groups or larger semistable-block
 certificates without relying on failure of bounded discovery.
+
+**Python example source:** [`equal_classification.py`](../src/lattice_filtration_equations/equal_classification.py)

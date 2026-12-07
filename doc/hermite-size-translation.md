@@ -183,3 +183,5 @@ quotient computations in this chapter are exact Python
 examples, not a local Lean formalization of Hermite normal form.
 
 Run with `python -m lattice_filtration_equations.hermite_size`.
+
+**Python example source:** [`hermite_size.py`](../src/lattice_filtration_equations/hermite_size.py)

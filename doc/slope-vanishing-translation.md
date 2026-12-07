@@ -155,3 +155,5 @@ metrics. This source argument is the vanishing dependency for
 Theorem 10.7, distinct from the optional score proof in XXX.
 
 Run `python -m lattice_filtration_equations.slope_vanishing`.
+
+**Python example source:** [`slope_vanishing.py`](../src/lattice_filtration_equations/slope_vanishing.py)

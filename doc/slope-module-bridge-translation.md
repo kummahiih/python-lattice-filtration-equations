@@ -155,3 +155,5 @@ the induction counting strict module-rank steps under supplied rank
 premises. It does not formalize the isometry or field construction.
 
 Run `python -m lattice_filtration_equations.slope_module_bridge`.
+
+**Python example source:** [`slope_module_bridge.py`](../src/lattice_filtration_equations/slope_module_bridge.py)

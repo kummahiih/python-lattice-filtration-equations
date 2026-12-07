@@ -209,3 +209,5 @@ The exact-head Lean retry was needed because the first attempt failed
 to download the pinned bootstrap (HTTP 403); no source changes or
 verification bypass were made. PR #30 was merged only after the
 successful exact-head run.
+
+**Python example source:** [`adaptive_examples.py`](../src/lattice_filtration_equations/adaptive_examples.py)

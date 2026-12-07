@@ -245,3 +245,5 @@ projected quotient maps and compatible decompositions remain research targets. I
 particular, distinguish the ambient Euclidean geometry from the auxiliary
 graph-neighborhood lattice throughout. Neither the solver nor these
 examples establish a general symbolic calculus for lattice quotients.
+
+**Python example source:** [`examples.py`](../src/lattice_filtration_equations/examples.py)

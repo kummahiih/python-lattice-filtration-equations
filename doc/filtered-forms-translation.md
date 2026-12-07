@@ -98,3 +98,5 @@ invariant under exchange despite the choice of retraction.
 
 Lean isolates exchange and doubling of the integer retraction slice.
 Run `python -m lattice_filtration_equations.filtered_forms`.
+
+**Python example source:** [`filtered_forms.py`](../src/lattice_filtration_equations/filtered_forms.py)

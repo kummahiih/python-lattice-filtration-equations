@@ -191,3 +191,5 @@ The library does not infer a maximal translation lattice,
 material properties, or diffraction intensities.
 
 Run with `python -m lattice_filtration_equations.reciprocal_geometry`.
+
+**Python example source:** [`reciprocal_geometry.py`](../src/lattice_filtration_equations/reciprocal_geometry.py)

@@ -196,3 +196,5 @@ where a simple ordering of basis lengths is insufficient.
 ## Continue
 
 [Worked examples IV: coupled semistable components](coupled-lattice-examples.md).
+
+**Python example source:** [`dual_examples.py`](../src/lattice_filtration_equations/dual_examples.py)

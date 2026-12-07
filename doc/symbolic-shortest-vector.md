@@ -137,3 +137,5 @@ certificate budgets apply. This is a pedagogical signed-unit
 proposal interpreter and a sufficient exact certificate,
 not a general SVP algorithm or a reproduction of the paper's
 quantum method. No new dependency or local Lean theorem is claimed.
+
+**Python example source:** [`symbolic_shortest_vector.py`](../src/lattice_filtration_equations/symbolic_shortest_vector.py)

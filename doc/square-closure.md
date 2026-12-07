@@ -190,3 +190,5 @@ graph laws, not a full quantale instance or Python correspondence.
 No optimization or geometric classification claim is made.
 Variable-target exact systems and other maximal nucleus domains
 remain open.
+
+**Python example source:** [`square_closure_examples.py`](../src/lattice_filtration_equations/square_closure_examples.py)

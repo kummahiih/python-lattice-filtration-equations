@@ -190,3 +190,5 @@ unchanged. It does not derive the place measure, the
 covolume formula or the logarithmic inequality.
 
 Run with `python -m lattice_filtration_equations.normalized_covolume`.
+
+**Python example source:** [`normalized_covolume.py`](../src/lattice_filtration_equations/normalized_covolume.py)

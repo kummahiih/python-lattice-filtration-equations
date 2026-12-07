@@ -117,3 +117,5 @@ obtains the real orthogonal orbit up to sign. This is the real
 counterpart of the source's unitary/triangular argument on
 complexified spaces; it is not an assumption that all complex
 unitary images are real.
+
+**Python example source:** [`weyl_weights.py`](../src/lattice_filtration_equations/weyl_weights.py)

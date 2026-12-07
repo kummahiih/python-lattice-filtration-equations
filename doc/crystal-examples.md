@@ -48,3 +48,5 @@ All motif coordinates and periodic operations are exact before screen
 projection. The renderer uses only the Python standard library and
 the existing SymPy dependency. This is a geometric illustration, not
 a physical model of energy, stability, or chemical bonding.
+
+**Python example source:** [`crystal_examples.py`](../src/lattice_filtration_equations/crystal_examples.py)

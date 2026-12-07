@@ -224,3 +224,5 @@ combined). There were 2440 bottom-absorption failures on each side.
 These are model counts, not actual upstream or Lean CI results. The
 regression asserts the first five counts against the actual term table.
 CI status and actual counts must be recorded after the exact head runs.
+
+**Python example source:** [`hom_enrichment_examples.py`](../src/lattice_filtration_equations/hom_enrichment_examples.py)

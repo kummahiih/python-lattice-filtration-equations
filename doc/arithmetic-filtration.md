@@ -138,3 +138,5 @@ Run:
 ```bash
 python -m lattice_filtration_equations.arithmetic_filtration
 ```
+
+**Python example source:** [`arithmetic_filtration.py`](../src/lattice_filtration_equations/arithmetic_filtration.py)

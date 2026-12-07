@@ -149,3 +149,5 @@ paper and browser-rendered documentation were not independently
 inspected.
 
 Run with `python -m lattice_filtration_equations.length_synthesis`.
+
+**Python example source:** [`length_synthesis.py`](../src/lattice_filtration_equations/length_synthesis.py)

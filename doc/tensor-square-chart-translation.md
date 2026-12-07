@@ -161,3 +161,5 @@ can survive the size-one transfer but vanish at size two.
 Lean checks the size-two determinant parity. It does not formalize
 the invariant-theory classification or the saturation argument.
 Run `python -m lattice_filtration_equations.tensor_square_chart`.
+
+**Python example source:** [`tensor_square_chart.py`](../src/lattice_filtration_equations/tensor_square_chart.py)

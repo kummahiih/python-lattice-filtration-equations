@@ -58,3 +58,5 @@ to screen coordinates. No new plotting dependency is needed.
 
 See [the geometric operations and separate simplifier](geometric-terms.md)
 for the mathematical semantics and limitations.
+
+**Python example source:** [`geometric_examples.py`](../src/lattice_filtration_equations/geometric_examples.py)

@@ -153,3 +153,5 @@ typed-path interpretation. None of those stronger claims
 is made by this increment.
 
 Run with `python -m lattice_filtration_equations.certified_geometry`.
+
+**Python example source:** [`certified_geometry.py`](../src/lattice_filtration_equations/certified_geometry.py)

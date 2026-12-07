@@ -145,3 +145,5 @@ Run:
 ```bash
 python -m lattice_filtration_equations.weight_guided_transformations
 ```
+
+**Python example source:** [`weight_guided_transformations.py`](../src/lattice_filtration_equations/weight_guided_transformations.py)

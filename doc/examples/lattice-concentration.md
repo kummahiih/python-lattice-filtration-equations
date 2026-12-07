@@ -21,3 +21,5 @@
      Run `python -m lattice_filtration_equations.filtration_concentration`.
 
 See the [active research plan](../continuation-prompt.md) for subsequent distance, shell, covering and quantization chapters.
+
+**Python example sources:** [`cell_concentration.py`](../../src/lattice_filtration_equations/cell_concentration.py) · [`distance_moments.py`](../../src/lattice_filtration_equations/distance_moments.py) · [`shell_counts.py`](../../src/lattice_filtration_equations/shell_counts.py) · [`packing_covering.py`](../../src/lattice_filtration_equations/packing_covering.py) · [`quantization.py`](../../src/lattice_filtration_equations/quantization.py) · [`filtration_concentration.py`](../../src/lattice_filtration_equations/filtration_concentration.py)

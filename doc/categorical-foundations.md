@@ -315,3 +315,5 @@ category instances, full Python correspondence, and equivalence
 to any standard category of open networks are not claimed.
 Run python -m lattice_filtration_equations.categorical_examples
 for finite controls and actual category expressions.
+
+**Python example source:** [`categorical_examples.py`](../src/lattice_filtration_equations/categorical_examples.py)

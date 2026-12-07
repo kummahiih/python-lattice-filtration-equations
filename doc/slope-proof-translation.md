@@ -259,3 +259,5 @@ python -m doctest -v doc/slope-proof-translation.md, unit tests,
 and lake build. The Lean file is a conditional integer/graph
 slice; it does not reprove Anthropic's real or module-lattice
 theorems or verify Python correspondence.
+
+**Python example source:** [`slope_proof.py`](../src/lattice_filtration_equations/slope_proof.py)

@@ -239,3 +239,5 @@ optimizations. Joint linear forms of products may preserve
 correlations lost by separate pair projections. The next increment
 should test this on independently specified metrics and compare
 actual category expressions as well as deduction strength.
+
+**Python example source:** [`projection_examples.py`](../src/lattice_filtration_equations/projection_examples.py)

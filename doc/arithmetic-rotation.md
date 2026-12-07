@@ -148,3 +148,5 @@ The index proof is independent of the GRH formalization;
 the connection is to its selected rational twist and common
 integrality mechanism. No general arithmetic geometric term
 simplifier, new dependency or local Lean theorem is claimed.
+
+**Python example source:** [`arithmetic_rotation.py`](../src/lattice_filtration_equations/arithmetic_rotation.py)

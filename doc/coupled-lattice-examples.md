@@ -218,3 +218,5 @@ rewrites. This collection does not implement such a search.
 ## Continue
 
 [Automatic discovery and structural solver tuning](automatic-discovery.md).
+
+**Python example source:** [`coupled_examples.py`](../src/lattice_filtration_equations/coupled_examples.py)

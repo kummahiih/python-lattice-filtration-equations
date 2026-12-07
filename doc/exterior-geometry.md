@@ -165,3 +165,5 @@ orientation, zero and nonprimitive wedges, incorrect determinant
 ledgers, and rejected dense expansion. No dependencies change.
 
 Run with `python -m lattice_filtration_equations.exterior_geometry`.
+
+**Python example source:** [`exterior_geometry.py`](../src/lattice_filtration_equations/exterior_geometry.py)

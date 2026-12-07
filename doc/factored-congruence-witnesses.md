@@ -156,3 +156,5 @@ translation or general certificate discovery are claimed.
 Browser-rendered Markdown was not independently inspected.
 
 Run with `python -m lattice_filtration_equations.factored_certificates`.
+
+**Python example source:** [`factored_certificates.py`](../src/lattice_filtration_equations/factored_certificates.py)

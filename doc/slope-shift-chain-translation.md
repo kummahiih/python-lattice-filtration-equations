@@ -171,3 +171,5 @@ inconsistent slope ledger, the target is trivial. It does not
 construct the descent or verify its metric or slope premises.
 
 Run `python -m lattice_filtration_equations.slope_shift_chain`.
+
+**Python example source:** [`slope_shift_chain.py`](../src/lattice_filtration_equations/slope_shift_chain.py)

@@ -136,3 +136,5 @@ dependencies are added. This is a reconstruction of standard
 finite-quotient geometry, not a mathematical novelty claim.
 
 Run with `python -m lattice_filtration_equations.level_geometry`.
+
+**Python example source:** [`level_geometry.py`](../src/lattice_filtration_equations/level_geometry.py)

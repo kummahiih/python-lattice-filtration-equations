@@ -133,3 +133,5 @@ This is a finite prime-linear congruence model on the octagonal
 rank-four parent, not a general higher-rank twisted-lattice or
 canonical-filtration solver, and not a GRH proof step. No new
 dependencies or Lean claims.
+
+**Python example source:** [`quasicrystal_arithmetic.py`](../src/lattice_filtration_equations/quasicrystal_arithmetic.py)

@@ -307,3 +307,5 @@ explicit poset of dependencies, which joins and meets
 composition preserves, and whether a formal zero-adjoining
 construction produces a quantaloid. This is separate from
 the quotient by the already established factorization ideal.
+
+**Python example source:** [`passing_categories_examples.py`](../src/lattice_filtration_equations/passing_categories_examples.py)

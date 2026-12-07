@@ -137,3 +137,5 @@ trace pairing and dual Gram inversion, compare canonical stages to
 the existing rank-two solver, and exercise invalid inputs.
 
 Run with `python -m lattice_filtration_equations.quadratic_geometry`.
+
+**Python example source:** [`quadratic_geometry.py`](../src/lattice_filtration_equations/quadratic_geometry.py)

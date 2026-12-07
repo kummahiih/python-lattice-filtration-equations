@@ -58,3 +58,5 @@ python -m lattice_filtration_equations.quasicrystal_moire --svg doc/images/quasi
 
 No new plotting dependencies or Lean claims. This is a geometric API
 example, not an optical simulation.
+
+**Python example source:** [`quasicrystal_moire.py`](../src/lattice_filtration_equations/quasicrystal_moire.py)

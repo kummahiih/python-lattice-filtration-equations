@@ -117,3 +117,5 @@ The distinction between the local exact example, the written
 general proof and the source's formalization is unchanged.
 
 Run `python -m lattice_filtration_equations.slope_euclidean_threshold`.
+
+**Python example source:** [`slope_euclidean_threshold.py`](../src/lattice_filtration_equations/slope_euclidean_threshold.py)

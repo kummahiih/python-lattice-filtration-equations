@@ -137,3 +137,5 @@ a reusable larger-block certifier remains future work.
 Lean checks the integer minimum-bound arithmetic with explicit
 hypotheses; it does not formalize Gauss reduction, the rounding
 argument, or the real invariant-subspace theorem.
+
+**Python example source:** [`unequal_classification.py`](../src/lattice_filtration_equations/unequal_classification.py)

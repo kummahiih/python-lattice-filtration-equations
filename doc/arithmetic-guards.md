@@ -173,3 +173,5 @@ Run:
 ```bash
 python -m lattice_filtration_equations.arithmetic_guards
 ```
+
+**Python example source:** [`arithmetic_guards.py`](../src/lattice_filtration_equations/arithmetic_guards.py)

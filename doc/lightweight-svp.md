@@ -100,3 +100,5 @@ measurements. The new comparison is printed by CI; no new
 runtime result is claimed until the logs can be inspected.
 No dependencies or local Lean theorem were added. Printed
 papers and browser-rendered Markdown were not independently inspected.
+
+**Python example sources:** [`lightweight_svp.py`](../src/lattice_filtration_equations/lightweight_svp.py) · [`svp_benchmark.py`](../src/lattice_filtration_equations/svp_benchmark.py)

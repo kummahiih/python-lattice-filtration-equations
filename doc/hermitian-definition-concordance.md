@@ -171,3 +171,5 @@ Local Lean checks only the cancellation and common-offset
 order facts in integer ledgers, not the number-field identities.
 
 Run `python -m lattice_filtration_equations.slope_place_concordance`.
+
+**Python example source:** [`slope_place_concordance.py`](../src/lattice_filtration_equations/slope_place_concordance.py)

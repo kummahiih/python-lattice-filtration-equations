@@ -137,3 +137,5 @@ integer units. It is not a formalization of the full polygon,
 the hull routine, or stage recovery.
 
 Run `python -m lattice_filtration_equations.slope_candidate_polygon`.
+
+**Python example source:** [`slope_candidate_polygon.py`](../src/lattice_filtration_equations/slope_candidate_polygon.py)

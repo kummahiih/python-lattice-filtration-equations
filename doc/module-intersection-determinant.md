@@ -95,3 +95,5 @@ degree additivity, contraction and index identities; it does not
 derive metric geometry or the module rank theorem. The operational application and following embedding definitions are separate from this proof.
 
 Run `python -m lattice_filtration_equations.module_intersection`.
+
+**Python example source:** [`module_intersection.py`](../src/lattice_filtration_equations/module_intersection.py)

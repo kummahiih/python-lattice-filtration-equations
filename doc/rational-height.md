@@ -122,3 +122,5 @@ coverage is claimed.
 Next: distinguish a lattice inclusion index from the index of the
 integral coefficient sublattice needed to clear a rational vector family,
 reusing the existing [degree laws](degree-laws-translation.md).
+
+**Python example source:** [`rational_height.py`](../src/lattice_filtration_equations/rational_height.py)

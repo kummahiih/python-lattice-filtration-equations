@@ -122,3 +122,5 @@ values from graph support.
 Lean isolates one cross-multiplied width-factor inequality, not the
 chart representation theory or the singular-value bounds.
 Run `python -m lattice_filtration_equations.tensor_square_norms`.
+
+**Python example source:** [`tensor_square_norms.py`](../src/lattice_filtration_equations/tensor_square_norms.py)

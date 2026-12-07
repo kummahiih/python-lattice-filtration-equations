@@ -126,3 +126,5 @@ Run:
 ```bash
 python -m lattice_filtration_equations.arithmetic_deformation
 ```
+
+**Python example source:** [`arithmetic_deformation.py`](../src/lattice_filtration_equations/arithmetic_deformation.py)

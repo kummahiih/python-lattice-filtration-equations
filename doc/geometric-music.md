@@ -81,3 +81,5 @@ Both exporters have explicit note and time/work bounds.
 No dependencies are added. Canonical filtration of musical metrics,
 voice-leading cost, graph-aware rendering, richer instruments, and
 musical evaluation remain subsequent research questions.
+
+**Python example source:** [`music_examples.py`](../src/lattice_filtration_equations/music_examples.py)

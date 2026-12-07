@@ -128,3 +128,5 @@ The geometric search and graph reconstruction are separate algorithms.
 ## Continue
 
 [Collective relations and unpaired discovery](collective-relations.md).
+
+**Python example source:** [`discovery.py`](../src/lattice_filtration_equations/discovery.py)

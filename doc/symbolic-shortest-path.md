@@ -146,3 +146,5 @@ not the paper's SVP/CVP problem or its quantum algorithm.
 A direct edge, if permitted, is already shortest by the triangle
 inequality. The search makes no claim about routes outside the
 specified finite graph or asymptotic speedup.
+
+**Python example source:** [`symbolic_shortest_path.py`](../src/lattice_filtration_equations/symbolic_shortest_path.py)

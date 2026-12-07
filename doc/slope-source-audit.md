@@ -75,3 +75,5 @@ For $0\ne x\in M$, write $\ell=M\cap Ex=\mathfrak a x$. The coefficient ideal $\
 Next proof block: **Lemma 10.5 (Additivity, Index and Images)**. It is the common metric dependency of both 10.6 and 10.10; finishing it will replace three currently external inputs with explicit determinant and index certificates. The other parts of 10.5 are indexed separately. Here the exact runnable slice is rank two over $\mathbb Z$; the Lean additions check only the conditional integer degree ledger, not the full metric theorem or Python correspondence.
 
 Run `python -m lattice_filtration_equations.slope_source_audit` and `python -m doctest -v doc/slope-source-audit.md`.
+
+**Python example source:** [`slope_source_audit.py`](../src/lattice_filtration_equations/slope_source_audit.py)
