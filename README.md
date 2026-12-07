@@ -4,6 +4,8 @@ A Python research library for exact lattice geometry and symbolic category equat
 
 The filtration work is inspired by Anthropic's November 2026 [lattice research](https://github.com/anthropics/formal-math/tree/main/lattices). This is classical mathematical software, not an implementation of its quantum algorithm or a cryptographic attack.
 
+**New to lattices or category equations?** Start with the [doctested introduction to lattices and lattice equation systems](doc/introduction.md), covering the definitions, canonical filtrations, equation operators and worked examples.
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit. From the repository root, create and activate a local virtual environment (Linux/macOS), then install and run the library:
