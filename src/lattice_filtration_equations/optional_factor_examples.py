@@ -190,6 +190,149 @@ def repeated_cycle_flag():
     return certify_flag(g, ((1,-1,0), (0,1,-1), (0,0,1)), (0,2,3))
 
 
+def ordered_degrees(word):
+    """Bucket-sort observed letters by outdegree in expected linear time."""
+    sig = degree_signature(word)
+    buckets = [[] for _ in range(len(sig)+1)]
+    for a, (d, _) in sig.items():
+        buckets[d].append(a)
+    return tuple((a, d) for d, group in enumerate(buckets) for a in group)
+
+
+def _degrees(degrees):
+    d = tuple(degrees)
+    if any(type(x) is not int or x < 0 for x in d) or any(
+            a > b for a,b in zip(d,d[1:])):
+        raise ValueError("Expected sorted nonnegative integer degrees")
+    return d
+
+
+def min_gram_norm(degrees, coefficients):
+    """Exact squared norm by suffix sums, without a matrix."""
+    d = _degrees(degrees)
+    x = tuple(coefficients)
+    if len(x) != len(d) or any(type(a) is not int for a in x):
+        raise ValueError("Expected one integer per degree")
+    suffix = 0
+    result = 0
+    for i in reversed(range(len(d))):
+        suffix += x[i]
+        gap = d[i] - (d[i-1] if i else 0)
+        result += x[i]**2 + gap*suffix**2
+    return result
+
+
+def min_gram_determinant(degrees):
+    """Continuant of the unimodular tridiagonal basis Gram."""
+    d = _degrees(degrees)
+    if not d:
+        return 1
+    prev, cur = 1, 1+d[0]
+    for a,b in zip(d,d[1:]):
+        prev, cur = cur, (2+b-a)*cur-prev
+    return cur
+
+
+def min_gram_shortest(degrees):
+    """Exact squared minimum and one sparse coordinate witness."""
+    d = _degrees(degrees)
+    if not d:
+        raise ValueError("Positive rank required")
+    best, vector = 1+d[0], ((0,1),)
+    for i in range(1,len(d)):
+        q = 2+d[i]-d[i-1]
+        if q < best:
+            best, vector = q, ((i-1,-1),(i,1))
+    return best, vector
+
+
+def min_gram_minima_basis(degrees):
+    """Sparse integral basis realizing all successive minima.
+
+    Each entry is (squared norm, nonzero (index, coefficient) pairs).
+    Output is in coordinate order, not sorted by squared norm.
+    """
+    d = _degrees(degrees)
+    basis = []
+    for i, a in enumerate(d):
+        if i == 0 or d[i-1] == 0:
+            basis.append((1+a, ((i,1),)))
+        else:
+            basis.append((2+a-d[i-1], ((i-1,-1),(i,1))))
+    return tuple(basis)
+
+
+def root_quotient(degrees):
+    """Degree-block sizes and exact quotient Gram, in distinct degree order.
+
+    This materializes only the quotient matrix, not the original matrix.
+    The compressed representation is the returned (degree, multiplicity) pairs.
+    """
+    from itertools import groupby
+    from fractions import Fraction as F
+    blocks = tuple((d, sum(1 for _ in group))
+                   for d, group in groupby(_degrees(degrees)))
+    q = tuple(tuple(F(min(a,b)) + (F(1,m) if i==j else 0)
+                    for j,(b,_) in enumerate(blocks))
+              for i,(a,m) in enumerate(blocks))
+    return blocks, q
+
+
+def min_gram_check(alphabet="abc", max_length=5):
+    """Actual graph Gram and independent bounded integer-vector controls."""
+    from math import prod
+    frame = Frame(tuple(alphabet))
+    count = 0
+    for n in range(1,max_length+1):
+        for w in product(alphabet, repeat=n):
+            ordered = ordered_degrees(w)
+            labels = tuple(a for a,d in ordered)
+            degrees = tuple(d for a,d in ordered)
+            actual = Matrix(framed_gram(optional_product(frame,w),labels,labels))
+            expected = Matrix(len(degrees),len(degrees),
+                              lambda i,j: min(degrees[i],degrees[j])+int(i==j))
+            if actual != expected or actual.det() != min_gram_determinant(degrees):
+                raise AssertionError("Min Gram or determinant mismatch")
+            shortest, sparse = min_gram_shortest(degrees)
+            witness = [dict(sparse).get(i,0) for i in range(len(degrees))]
+            if min_gram_norm(degrees,witness) != shortest:
+                raise AssertionError("Shortest witness mismatch")
+            # Since G >= I, every vector with squared norm at most
+            # max basis norm lies inside this coefficient box.
+            from math import isqrt
+            basis = min_gram_minima_basis(degrees)
+            bound = max(q for q,_ in basis)
+            candidates = []
+            for x in product(range(-isqrt(bound),isqrt(bound)+1),repeat=len(degrees)):
+                if not any(x) or sum(a*a for a in x) > bound:
+                    continue
+                q = min_gram_norm(degrees,x)
+                v = Matrix(x)
+                if q != (v.T*actual*v)[0]:
+                    raise AssertionError("Norm mismatch")
+                if q <= bound:
+                    candidates.append((q,x))
+            if min(q for q,_ in candidates) != shortest:
+                raise AssertionError("Shortest bound mismatch")
+            # The rank of all vectors at each basis threshold must equal
+            # the number of proposed successive minima at or below it.
+            for threshold in set(q for q,_ in basis):
+                vectors = [x for q,x in candidates if q <= threshold]
+                if Matrix(vectors).rank() != sum(q <= threshold for q,_ in basis):
+                    raise AssertionError("Successive minima mismatch")
+            bmat = Matrix([tuple(dict(s).get(i,0) for i in range(len(degrees)))
+                           for _,s in basis])
+            if abs(bmat.det()) != 1 or any(
+                    min_gram_norm(degrees,tuple(row)) != q
+                    for row,(q,_) in zip(bmat.tolist(),basis)):
+                raise AssertionError("Basis witness mismatch")
+            blocks, q = root_quotient(degrees)
+            if Matrix(q).det()*prod(m for _,m in blocks) != actual.det():
+                raise AssertionError("Root quotient determinant mismatch")
+            count += 1
+    return count
+
+
 def main():
     frame = Frame(tuple("ab"))
     for w in ("ab", "aab", "abb", "aba", "abab", "baba"):
@@ -201,6 +344,9 @@ def main():
     print("exhaustive words/classes:", exhaustive_check())
     print("degree/root checks:", degree_root_check())
     print("repeated cycle flag:", repeated_cycle_flag().canonical)
+    degrees = tuple(d for _,d in ordered_degrees("abacabad"))
+    print("degrees:", degrees, "det:", min_gram_determinant(degrees),
+          "shortest:", min_gram_shortest(degrees))
     for name, result in (
         ("rotation 60 degrees", rotation_case(0, pi/3)),
         ("rotation 180 degrees", rotation_case(0, pi)),
