@@ -17,12 +17,20 @@ L=\left\lbrace\sum_{i=1}^{r}z_i b_i:\ z_i\in\mathbb{Z}\right\rbrace
 =B\mathbb{Z}^r
 ```
 
-Here $B$ has the basis vectors as columns, $\mathbb{R}$ denotes
-the real numbers, and $\mathbb{Z}$ denotes all integers
-($\ldots,-2,-1,0,1,2,\ldots$). The coefficients $`z_i`$ are
-integers, but the basis vectors $`b_i`$ are real vectors and need
-not have integer coordinates. Linear independence gives unique
-integer coordinates for each lattice point.
+Here $B$ has the basis vectors as columns. The symbol $\mathbb{R}$
+denotes the real numbers, and $\mathbb{Z}$ denotes the set of all
+integers (negative, zero and positive):
+
+```math
+\mathbb{Z}=\lbrace\ldots,-3,-2,-1,0,1,2,3,\ldots\rbrace
+```
+
+The coefficients $`z_i`$ are integers, but the basis vectors $`b_i`$
+are real vectors and need not have integer coordinates. Linear
+independence gives unique integer coefficients for each lattice point.
+In particular, choosing every coefficient to be zero gives the zero
+vector, so every Euclidean lattice contains the origin. Integer
+coefficients also make the lattice closed under addition and negation.
 
 Equivalently, a Euclidean lattice is a discrete additive subgroup
 of its real span. Its rank $r$ is the dimension of that span, which
@@ -46,6 +54,10 @@ of independent coordinate labels.
 True
 >>> tuple(L.point((1, 1)))
 (1, 2)
+>>> tuple(L.point((0, 0)))
+(0, 0)
+>>> tuple(L.point((-1, -1)))
+(-1, -2)
 >>> (1, 1) in L.points(1)
 False
 >>> (1, 2) in L.points(1)
