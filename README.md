@@ -26,6 +26,8 @@ python -m lattice_filtration_equations.structured_svp_examples
 For the word `abcab`, the outgoing degrees are `(3, 3, 2)`, the compressed Gram diagonal is `(2, 3, 3)`, and the exact squared shortest length is 2. The example constructs genuine category terms, the explicit Euclidean basis, and a shortest-vector witness, then compares them with an independent dense control. Ukkonen's online construction is an inspiration, not a suffix-tree implementation or dependency. This algorithm concerns the word-derived min-Gram family, not general SVP or an attack on ML-KEM.
 
 
+[**CXLI — Efficiently testing Simon’s congruence with the lattice API**](doc/simon-congruence.md) — a worked companion to the [STACS 2021 paper](https://doi.org/10.4230/LIPIcs.STACS.2021.34), including exact compressed level-two testing, paired incidence Grams and online examples.
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit. From the repository root, create and activate a local virtual environment (Linux/macOS), then install and run the library:
@@ -87,7 +89,7 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 140 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 141 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library mind map
 
@@ -174,7 +176,7 @@ mindmap
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
-- [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII, CXXXVI and CXL
+- [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII, CXXXVI, CXL and CXLI
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII, CXX, CXXII
   - [CXX — Illustrated quasicrystal moiré using the geometric API](doc/quasicrystal-moire.md)
   - [CXXII — Illustrated arithmetic filtrations of quasicrystal parents](doc/quasicrystal-arithmetic.md)
