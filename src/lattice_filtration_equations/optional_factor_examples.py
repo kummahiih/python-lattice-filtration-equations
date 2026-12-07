@@ -113,6 +113,83 @@ def shear_case(x, y):
     return term, generator_gram(term)
 
 
+def degree_signature(word):
+    """Two linear scans; sparse dictionaries on observed letters only.
+
+    Incoming degree counts distinct letters before the last occurrence;
+    outgoing degree counts distinct letters after the first occurrence.
+    Expected linear time for hashable labels with constant-time hashing.
+    """
+    w = tuple(word)
+    incoming, outgoing = {}, {}
+    seen = set()
+    for a in w:
+        incoming[a] = len(seen)
+        seen.add(a)
+    seen.clear()
+    for a in reversed(w):
+        outgoing[a] = len(seen)
+        seen.add(a)
+    return {a: (outgoing[a], incoming[a]) for a in incoming}
+
+
+def degree_equal(left, right):
+    """Exact level-two congruence without materializing the edge set."""
+    return degree_signature(left) == degree_signature(right)
+
+
+def difference_root_groups(word):
+    """Group observed labels whose outgoing neighborhoods are identical.
+
+    Nested neighborhoods make equal cardinalities equivalent to equality.
+    A group of m labels contributes an A_(m-1) difference-root lattice.
+    Singleton groups are retained for diagnosis.
+    """
+    groups = {}
+    for a, (outdegree, _) in degree_signature(word).items():
+        groups.setdefault(outdegree, []).append(a)
+    return {d: tuple(labels) for d, labels in groups.items()}
+
+
+def degree_root_check(alphabet="abc", max_length=5):
+    """Cross-check compressed signatures and difference roots against actual API."""
+    frame = Frame(tuple(alphabet))
+    by_state, by_signature = {}, {}
+    count = 0
+    for n in range(max_length + 1):
+        for w in product(alphabet, repeat=n):
+            state = frame.state(optional_product(frame, w))
+            sig = frozenset(degree_signature(w).items())
+            if by_state.setdefault(state, sig) != sig:
+                raise AssertionError("Equal states have different signatures")
+            if by_signature.setdefault(sig, state) != state:
+                raise AssertionError("Signature is not injective on states")
+            g = gram(frame, w)
+            degrees = dict(sig)
+            for i, a in enumerate(frame.labels):
+                if a not in state.sinks:
+                    continue
+                actual_in = sum(v == a for u, v in state.edges)
+                actual_out = sum(u == a for u, v in state.edges)
+                if degrees[a] != (actual_out, actual_in):
+                    raise AssertionError("Incorrect degree signature")
+                for j, b in enumerate(frame.labels):
+                    if i != j and b in state.sinks:
+                        expected = 2 + abs(degrees[a][0] - degrees[b][0])
+                        if g[i][i] + g[j][j] - 2*g[i][j] != expected:
+                            raise AssertionError("Difference-root identity failed")
+            count += 1
+    return count, len(by_signature)
+
+
+def repeated_cycle_flag():
+    """A2 difference roots form the proper canonical stage of abcabc."""
+    from .coupled_examples import certify_flag
+    frame = Frame(tuple("abc"))
+    g = gram(frame, "abcabc")
+    return certify_flag(g, ((1,-1,0), (0,1,-1), (0,0,1)), (0,2,3))
+
+
 def main():
     frame = Frame(tuple("ab"))
     for w in ("ab", "aab", "abb", "aba", "abab", "baba"):
@@ -122,6 +199,8 @@ def main():
               "Gram", g, "det", Matrix(g).det(),
               "ranks", [s.rank for s in stages])
     print("exhaustive words/classes:", exhaustive_check())
+    print("degree/root checks:", degree_root_check())
+    print("repeated cycle flag:", repeated_cycle_flag().canonical)
     for name, result in (
         ("rotation 60 degrees", rotation_case(0, pi/3)),
         ("rotation 180 degrees", rotation_case(0, pi)),
