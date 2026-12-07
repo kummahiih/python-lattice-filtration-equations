@@ -8,9 +8,9 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 ## Research preprint
 
-**[Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants (preprint v1)](paper/online-word-lattices.tex)** — exact online lattice invariants, inspired by Esko Ukkonen's online suffix-tree construction. The manuscript includes an AI-assistance disclosure.
+**[Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants (preprint v1)](https://zenodo.org/records/24938394)** — exact online lattice invariants, inspired by Esko Ukkonen's online suffix-tree construction. The manuscript includes an AI-assistance disclosure.
 
-[Executable Python example](src/lattice_filtration_equations/online_word_lattice.py) · [Background: optional-factor products](doc/optional-factor-lattices.md)
+[LaTeX manuscript](paper/online-word-lattices.tex) · [Executable Python example](src/lattice_filtration_equations/online_word_lattice.py) · [Background: optional-factor products](doc/optional-factor-lattices.md)
 
 ```sh
 python -m lattice_filtration_equations.online_word_lattice
