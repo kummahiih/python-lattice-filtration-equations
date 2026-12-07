@@ -207,3 +207,5 @@ explicit least-root construction and complete finite Boolean
 solver proof are mathematical arguments, not a fully mechanized
 Python correspondence or SAT certification. The upstream algebra
 and dependency pins remain unchanged.
+
+**Python example source:** [`exact_equations_examples.py`](../src/lattice_filtration_equations/exact_equations_examples.py)

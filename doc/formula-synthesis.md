@@ -238,3 +238,5 @@ examined 2091 formula pairs. It avoided the adaptive regression only
 by retaining the fixed proof as a control, so there is no evidence
 here for a better global scheduling policy. No runtime, memory or
 general shortest-expression claim is established.
+
+**Python example source:** [`formula_examples.py`](../src/lattice_filtration_equations/formula_examples.py)

@@ -128,3 +128,5 @@ runtime speedup is claimed. The printed paper and browser-rendered
 mathematics were not independently inspected.
 
 Run with `python -m lattice_filtration_equations.length_refinement`.
+
+**Python example source:** [`length_refinement.py`](../src/lattice_filtration_equations/length_refinement.py)

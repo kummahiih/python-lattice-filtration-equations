@@ -244,3 +244,5 @@ failing premise. A stalled prefix proves neither impossibility nor
 multiple full-Gram realizations. Lean checks the composed binary
 adder, cyclic elimination identities and composition of repaired graph
 additions, not the Python scheduler or general matrix elimination.
+
+**Python example source:** [`deduction_examples.py`](../src/lattice_filtration_equations/deduction_examples.py)

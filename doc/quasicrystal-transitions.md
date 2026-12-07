@@ -295,3 +295,5 @@ There are no new dependencies or changes to the immutable upstream
 pin, existing simplification rules or security workflow. The existing
 Python 3.10/3.12, dependency integrity and advisory audit, and Lean
 checks remain required.
+
+**Python example source:** [`quasicrystal_transition_examples.py`](../src/lattice_filtration_equations/quasicrystal_transition_examples.py)

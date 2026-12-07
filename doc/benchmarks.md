@@ -215,3 +215,5 @@ For geometric intuition see the illustrated
 The [factored and symbolic geometry index](examples/symbolic-lattice-geometry.md)
 also describes lazy metrics and symbolic cuts, with their own scoped
 measurements.
+
+**Python example sources:** [`shortest_path_benchmark.py`](../src/lattice_filtration_equations/shortest_path_benchmark.py) · [`svp_benchmark.py`](../src/lattice_filtration_equations/svp_benchmark.py)

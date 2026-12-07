@@ -246,3 +246,5 @@ bounds, using explicit budgets and reproducible proof provenance.
 A useful positive control would be a category construction forced
 by that stronger projection but not by XX. A stalled result is
 inconclusive unless independently supported by a full-Gram oracle.
+
+**Python example source:** [`overlap_examples.py`](../src/lattice_filtration_equations/overlap_examples.py)

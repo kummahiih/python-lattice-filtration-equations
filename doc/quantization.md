@@ -128,3 +128,5 @@ Run the example with:
 ```bash
 python -m lattice_filtration_equations.quantization
 ```
+
+**Python example source:** [`quantization.py`](../src/lattice_filtration_equations/quantization.py)

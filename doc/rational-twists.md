@@ -148,3 +148,5 @@ See also [CXVII — rational rotations and coincidence lattices](arithmetic-rota
 which connects the geometric turning API to the arithmetic constraints via
 finite level structures. It handles a nondiagonal rational rotation with
 unit geometric volume factor and nontrivial coincidence index.
+
+**Python example source:** [`rational_twists.py`](../src/lattice_filtration_equations/rational_twists.py)

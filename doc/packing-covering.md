@@ -123,3 +123,5 @@ Run the example with:
 ```bash
 python -m lattice_filtration_equations.packing_covering
 ```
+
+**Python example source:** [`packing_covering.py`](../src/lattice_filtration_equations/packing_covering.py)

@@ -144,3 +144,5 @@ new Lean theorem is claimed.
 
 Next: squared areas, Hadamard bounds and the transformation
 of Gram determinants under corrections.
+
+**Python example source:** [`denominator_clearing.py`](../src/lattice_filtration_equations/denominator_clearing.py)

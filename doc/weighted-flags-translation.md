@@ -127,3 +127,5 @@ and uniqueness on the enumerated coordinates. Neither model proves
 the global existence or perturbation argument.
 
 Run `python -m lattice_filtration_equations.weighted_flag_certificate`.
+
+**Python example source:** [`weighted_flag_certificate.py`](../src/lattice_filtration_equations/weighted_flag_certificate.py)

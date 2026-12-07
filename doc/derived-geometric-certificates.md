@@ -180,3 +180,5 @@ introduced. Browser-rendered math was not independently
 inspected.
 
 Run with `python -m lattice_filtration_equations.derived_certificates`.
+
+**Python example source:** [`derived_certificates.py`](../src/lattice_filtration_equations/derived_certificates.py)

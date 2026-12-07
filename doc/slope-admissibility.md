@@ -163,3 +163,5 @@ Run:
 ```bash
 python -m lattice_filtration_equations.slope_admissibility
 ```
+
+**Python example source:** [`slope_admissibility.py`](../src/lattice_filtration_equations/slope_admissibility.py)

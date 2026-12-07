@@ -221,3 +221,5 @@ cyclic example. It uses the same discovered finite pool, local width
 and no-elimination setting as static sparse selection. The pool may
 perform extra local tests, and its fixed ordering may choose different
 valid constructions. No assertion of optimal scheduling is made.
+
+**Python example source:** [`kernel_examples.py`](../src/lattice_filtration_equations/kernel_examples.py)

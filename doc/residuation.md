@@ -239,3 +239,5 @@ memory speedup claim. Inverse equations with *both* factors
 unknown are not solved by a single residual, and enumerating
 minimal exact covers can still be combinatorial. No unrestricted
 category-equation solver or global term-cost optimality is claimed.
+
+**Python example source:** [`residuation_examples.py`](../src/lattice_filtration_equations/residuation_examples.py)

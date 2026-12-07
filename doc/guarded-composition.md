@@ -167,3 +167,5 @@ Run the example with:
 ```bash
 python -m lattice_filtration_equations.guarded_composition
 ```
+
+**Python example source:** [`guarded_composition.py`](../src/lattice_filtration_equations/guarded_composition.py)

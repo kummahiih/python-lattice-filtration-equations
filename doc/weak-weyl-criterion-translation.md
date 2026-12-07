@@ -131,3 +131,5 @@ alternating kernel. It does not construct an integral filtration
 of a general tensor representation.
 
 Run `python -m lattice_filtration_equations.weak_weyl_criterion`.
+
+**Python example source:** [`weak_weyl_criterion.py`](../src/lattice_filtration_equations/weak_weyl_criterion.py)

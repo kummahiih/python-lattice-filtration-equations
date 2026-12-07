@@ -141,3 +141,5 @@ and equality in an integer abstraction. The real power and
 metric theorems are not formalized locally.
 
 Run `python -m lattice_filtration_equations.slope_module_lines`.
+
+**Python example source:** [`slope_module_lines.py`](../src/lattice_filtration_equations/slope_module_lines.py)

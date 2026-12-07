@@ -189,3 +189,5 @@ combinatorial identities specialized to the repository, not a
 claim of novel representation theory.
 
 Run with `python -m lattice_filtration_equations.partition_geometry`.
+
+**Python example source:** [`partition_geometry.py`](../src/lattice_filtration_equations/partition_geometry.py)

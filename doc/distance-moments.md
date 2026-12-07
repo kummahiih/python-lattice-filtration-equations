@@ -134,3 +134,5 @@ Run the example with:
 ```bash
 python -m lattice_filtration_equations.distance_moments
 ```
+
+**Python example source:** [`distance_moments.py`](../src/lattice_filtration_equations/distance_moments.py)

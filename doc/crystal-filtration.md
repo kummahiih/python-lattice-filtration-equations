@@ -171,3 +171,5 @@ Run the examples with:
 ```bash
 python -m lattice_filtration_equations.crystal_filtration_examples
 ```
+
+**Python example source:** [`crystal_filtration_examples.py`](../src/lattice_filtration_equations/crystal_filtration_examples.py)

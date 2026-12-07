@@ -156,3 +156,5 @@ inverses and explicit projector conjugation in random unimodular
 frames. No dependency or new Lean proof is introduced.
 
 Run python -m lattice_filtration_equations.orthogonal.
+
+**Python example source:** [`orthogonal.py`](../src/lattice_filtration_equations/orthogonal.py)

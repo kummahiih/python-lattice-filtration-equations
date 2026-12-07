@@ -121,3 +121,5 @@ evaluated at two. It does not formalize the symbolic
 polynomials, field norm, or quotient ideal in this repo.
 
 Run with `python -m lattice_filtration_equations.prime_two`.
+
+**Python example source:** [`prime_two.py`](../src/lattice_filtration_equations/prime_two.py)

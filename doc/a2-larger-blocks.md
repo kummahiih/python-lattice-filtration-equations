@@ -162,3 +162,5 @@ include four. A negative search result is not used as the proof.
 There is no speedup claim. Lean checks denominator-cleared
 Schur cancellation over integers, not the geometric extension or
 rank-four semistability theorem.
+
+**Python example source:** [`a2_blocks.py`](../src/lattice_filtration_equations/a2_blocks.py)

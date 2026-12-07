@@ -104,3 +104,5 @@ The next step is to interpret denominator exponents as local integrality
 loss for a lattice map, reusing [finite-index degree laws](degree-laws-translation.md).
 No category graph is needed to prove this scalar identity, and no new local
 Lean theorem is claimed.
+
+**Python example source:** [`rational_product_formula.py`](../src/lattice_filtration_equations/rational_product_formula.py)

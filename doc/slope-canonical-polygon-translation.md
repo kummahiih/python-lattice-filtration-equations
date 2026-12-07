@@ -145,3 +145,5 @@ Local Lean proves the closed/strict dual endpoint swap and the
 supporting-score step in integer units, not the geometry.
 
 Run `python -m lattice_filtration_equations.slope_canonical_polygon`.
+
+**Python example source:** [`slope_canonical_polygon.py`](../src/lattice_filtration_equations/slope_canonical_polygon.py)

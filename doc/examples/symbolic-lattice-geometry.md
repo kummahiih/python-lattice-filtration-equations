@@ -22,3 +22,5 @@
 
 140. [CXL — Optional-factor products and their lattice invariants](../optional-factor-lattices.md): Study factor order, multiplicity, minimal representatives, Simon's congruence, square saturation, equal spectral polynomials with different canonical lattice filtrations, and rotation/shear degenerations.
      Run `python -m lattice_filtration_equations.optional_factor_examples`.
+
+**Python example sources:** [`factored_lattice.py`](../../src/lattice_filtration_equations/factored_lattice.py) · [`lazy_lattice_examples.py`](../../src/lattice_filtration_equations/lazy_lattice_examples.py) · [`symbolic_group_examples.py`](../../src/lattice_filtration_equations/symbolic_group_examples.py) · [`symbolic_shortest_path.py`](../../src/lattice_filtration_equations/symbolic_shortest_path.py) · [`optional_factor_examples.py`](../../src/lattice_filtration_equations/optional_factor_examples.py)

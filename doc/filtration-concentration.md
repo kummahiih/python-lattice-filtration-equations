@@ -148,3 +148,5 @@ Run the example with:
 ```bash
 python -m lattice_filtration_equations.filtration_concentration
 ```
+
+**Python example source:** [`filtration_concentration.py`](../src/lattice_filtration_equations/filtration_concentration.py)

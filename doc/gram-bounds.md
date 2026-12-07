@@ -128,3 +128,5 @@ the GRH proof. No new local Lean theorem is claimed.
 Next: intersect allowed integrality conditions for two finite
 rational twists, then combine the local determinant budgets with
 the real Gram bound.
+
+**Python example source:** [`gram_bounds.py`](../src/lattice_filtration_equations/gram_bounds.py)

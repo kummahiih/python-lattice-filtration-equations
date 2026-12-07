@@ -83,3 +83,5 @@ It does not prove that the inner decomposition is injective
 for a general representation.
 
 Run `python -m lattice_filtration_equations.tensor_power_filtration`.
+
+**Python example source:** [`tensor_power_filtration.py`](../src/lattice_filtration_equations/tensor_power_filtration.py)

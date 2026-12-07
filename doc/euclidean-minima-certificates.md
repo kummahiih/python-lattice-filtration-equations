@@ -144,3 +144,5 @@ new Lean theorem or cryptographic procedure is included.
 Browser-rendered mathematics was not independently inspected.
 
 Run with `python -m lattice_filtration_equations.euclidean_minima`.
+
+**Python example source:** [`euclidean_minima.py`](../src/lattice_filtration_equations/euclidean_minima.py)

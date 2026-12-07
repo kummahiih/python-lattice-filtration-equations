@@ -133,3 +133,5 @@ Run the example with:
 ```bash
 python -m lattice_filtration_equations.shell_counts
 ```
+
+**Python example source:** [`shell_counts.py`](../src/lattice_filtration_equations/shell_counts.py)

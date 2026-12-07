@@ -102,3 +102,5 @@ ratios and rational prefix ranks. The source concordance is to the
 upstream statement and flag-basis definition, not a full Lean proof audit.
 
 Run python -m lattice_filtration_equations.basis_construction.
+
+**Python example source:** [`basis_construction.py`](../src/lattice_filtration_equations/basis_construction.py)

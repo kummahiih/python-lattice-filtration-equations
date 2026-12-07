@@ -250,3 +250,5 @@ globally minimal expressions require additional mathematics.
 The Lean slice proves typed order/monotonicity and projection
 principles; the full finite-system solver, cover compiler and
 Python correspondence are not formalized.
+
+**Python example source:** [`simultaneous_equations_examples.py`](../src/lattice_filtration_equations/simultaneous_equations_examples.py)

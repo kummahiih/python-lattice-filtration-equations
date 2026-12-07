@@ -158,3 +158,5 @@ units and weights one or two. It neither derives those weights
 from the trace pairing nor estimates eigenvalues locally.
 
 Run with `python -m lattice_filtration_equations.spectral_transport`.
+
+**Python example source:** [`spectral_transport.py`](../src/lattice_filtration_equations/spectral_transport.py)

@@ -734,3 +734,5 @@ not a formal proof of every general mathematical definition.
 Continue with [canonical filtrations and exact lattice maps](examples/filtrations-and-maps.md),
 [incidence relations and equation deduction](examples/incidence-deduction.md),
 or [categorical foundations and equation solving](examples/categorical-foundations.md).
+
+**Python example sources:** [`__init__.py`](../src/lattice_filtration_equations/__init__.py) · [`exact_equations_examples.py`](../src/lattice_filtration_equations/exact_equations_examples.py)

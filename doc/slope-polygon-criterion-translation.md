@@ -179,3 +179,5 @@ build a polygon or a Hermitian lattice.
 Run `python -m lattice_filtration_equations.slope_polygon_criterion`
 for both exact examples. See the [proof index](source-proof-index.md)
 for dependency status.
+
+**Python example source:** [`slope_polygon_criterion.py`](../src/lattice_filtration_equations/slope_polygon_criterion.py)

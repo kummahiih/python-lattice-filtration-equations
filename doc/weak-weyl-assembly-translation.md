@@ -96,3 +96,5 @@ on a later kernel only.
     (True, Fraction(-3, 5))
 
 Run `python -m lattice_filtration_equations.weak_weyl_assembly`.
+
+**Python example source:** [`weak_weyl_assembly.py`](../src/lattice_filtration_equations/weak_weyl_assembly.py)

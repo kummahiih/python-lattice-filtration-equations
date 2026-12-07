@@ -123,3 +123,5 @@ inspected.
 
 
 The [CVII lightweight extension](lightweight-svp.md) adds the fifth method without changing the matched cases or baselines.
+
+**Python example source:** [`svp_benchmark.py`](../src/lattice_filtration_equations/svp_benchmark.py)

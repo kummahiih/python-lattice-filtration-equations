@@ -68,3 +68,5 @@ As a compatibility check, scaling one tensor factor by $u_v$ multiplies the tens
 The local Lean additions check only cleared integer slope arithmetic and composition of supplied rank-scaled losses. Python covers exact rational Gram determinants and the original frozen graph identities, not operations over actual number fields, Lean/Python correspondence, or full local metric formalization. Run `python -m lattice_filtration_equations.degree_products`.
 
 **Next:** Finiteness in Lemma 10.5. Read the upstream reduction and its Euclidean exterior/discreteness proof; then verify how a degree lower bound becomes a height upper bound. This is the remaining existence input to the printed proof of Theorem 10.7.
+
+**Python example source:** [`degree_products.py`](../src/lattice_filtration_equations/degree_products.py)

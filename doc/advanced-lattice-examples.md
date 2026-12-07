@@ -216,3 +216,5 @@ explanations, not guaranteed optimality targets.
 ## Continue
 
 [Worked examples III: duality and nonorthogonal decompositions](dual-lattice-examples.md).
+
+**Python example source:** [`advanced_examples.py`](../src/lattice_filtration_equations/advanced_examples.py)

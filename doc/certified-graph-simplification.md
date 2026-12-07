@@ -149,3 +149,5 @@ sequence for unified symbolic geometry, subject to CI and
 integration; whole-paper work remains closed.
 
 Run with `python -m lattice_filtration_equations.certified_graph`.
+
+**Python example source:** [`certified_graph.py`](../src/lattice_filtration_equations/certified_graph.py)

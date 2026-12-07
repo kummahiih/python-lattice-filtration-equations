@@ -95,3 +95,5 @@ metric rule is therefore needed. The determinant product uses the same
 additivity theorem as above; the typed image map, index and norm bound
 still require their own premises. This exact Euclidean illustration is
 not a claim about ML-KEM parameters, security or the paper's quantum algorithm.
+
+**Python example source:** [`degree_laws.py`](../src/lattice_filtration_equations/degree_laws.py)

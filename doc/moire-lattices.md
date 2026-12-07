@@ -56,3 +56,5 @@ Tests compare every marked point against the two inverse-rotation
 integer congruences and check reproduction of the committed SVG.
 No plotting dependency is needed. This is a geometric and arithmetic
 example, not an optical simulation or a new GRH proof.
+
+**Python example source:** [`moire_example.py`](../src/lattice_filtration_equations/moire_example.py)

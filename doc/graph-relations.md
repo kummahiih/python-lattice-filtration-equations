@@ -154,3 +154,5 @@ Boolean signatures to avoid unfolding graphs in impossible cases.
 input with symbolic destination cardinalities. It obtains the cancelling line
 and its projected metric without constructing the incidence or Gram matrices.
 The original contextual and typed quotient checks above remain unchanged.
+
+**Python example source:** [`graph_relations.py`](../src/lattice_filtration_equations/graph_relations.py)

@@ -211,3 +211,5 @@ check a million-size block, and test shared-label union, signed
 cancellation, weighted and rational data, nonunit pivot rejection,
 perturbation, restriction, and successive quotient cross terms.
 No dense ambient matrix is needed by these new tests.
+
+**Python example source:** [`lazy_lattice_examples.py`](../src/lattice_filtration_equations/lazy_lattice_examples.py)

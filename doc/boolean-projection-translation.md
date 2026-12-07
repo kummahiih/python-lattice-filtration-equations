@@ -184,3 +184,5 @@ written common-eigenspace explanation is a derivation of the
 Boolean laws, not a claim that upstream uses that construction.
 
 Run with `python -m lattice_filtration_equations.projection_boolean`.
+
+**Python example source:** [`projection_boolean.py`](../src/lattice_filtration_equations/projection_boolean.py)

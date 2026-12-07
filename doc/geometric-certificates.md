@@ -200,3 +200,5 @@ This completes the proposed nine-chapter implementation
 roadmap, subject to CI and integration. Whole-paper translation work remains closed.
 
 Run with `python -m lattice_filtration_equations.geometric_certificates`.
+
+**Python example source:** [`geometric_certificates.py`](../src/lattice_filtration_equations/geometric_certificates.py)

@@ -163,3 +163,5 @@ Run the example with:
 ```bash
 python -m lattice_filtration_equations.ordered_kernel
 ```
+
+**Python example source:** [`ordered_kernel.py`](../src/lattice_filtration_equations/ordered_kernel.py)

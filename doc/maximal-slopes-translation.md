@@ -175,3 +175,5 @@ Lean isolates positivity of the weighted sum of two nonnegative
 integer squares, with one supplied as positive. It does not
 formalize the norm-limit comparison. Run
 `python -m lattice_filtration_equations.hexagonal_slope_control`.
+
+**Python example source:** [`hexagonal_slope_control.py`](../src/lattice_filtration_equations/hexagonal_slope_control.py)

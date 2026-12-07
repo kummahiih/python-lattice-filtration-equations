@@ -679,3 +679,5 @@ The scope is finite singleton products and the rank-two
 examples, not general polynomial factorization, a general
 canonical filtration algorithm or an extension of the
 upstream category operations. No dependency is changed.
+
+**Python example source:** [`optional_factor_examples.py`](../src/lattice_filtration_equations/optional_factor_examples.py)

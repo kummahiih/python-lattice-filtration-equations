@@ -232,3 +232,5 @@ positive rank. Exact geometric metadata remains alongside every label.
 ## Continue
 
 [Symbolic transformation derivations](symbolic-transformations.md).
+
+**Python example source:** [`transformations.py`](../src/lattice_filtration_equations/transformations.py)

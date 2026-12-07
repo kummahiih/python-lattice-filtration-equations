@@ -160,3 +160,5 @@ metric projection, existence of slopes, and geometric
 characterization remain written arguments or upstream theorems.
 
 Run `python -m lattice_filtration_equations.slope_threshold_projection`.
+
+**Python example source:** [`slope_threshold_projection.py`](../src/lattice_filtration_equations/slope_threshold_projection.py)

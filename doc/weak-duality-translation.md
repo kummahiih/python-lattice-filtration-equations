@@ -78,3 +78,5 @@ common integer scale. It does not construct the saturated line
 or prove the norm bound or integrality.
 
 Run `python -m lattice_filtration_equations.weak_duality`.
+
+**Python example source:** [`weak_duality.py`](../src/lattice_filtration_equations/weak_duality.py)

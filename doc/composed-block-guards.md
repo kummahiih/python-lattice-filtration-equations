@@ -54,3 +54,5 @@ claim is made. The runnable module also checks the symbolic and
 category-equation identities after restriction.
 
 Run `python -m lattice_filtration_equations.composed_block_guards`.
+
+**Python example source:** [`composed_block_guards.py`](../src/lattice_filtration_equations/composed_block_guards.py)

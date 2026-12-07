@@ -13,3 +13,5 @@
 
 50. [L — Proper-subspace mass](../gaussian-subspace-translation.md): Compare two normal stretches, track the inverse scale on the dual, and check a proper-subspace mass comparison exactly.
     Run `python -m lattice_filtration_equations.gaussian_subspace`.
+
+**Python example sources:** [`gaussian_mass.py`](../../src/lattice_filtration_equations/gaussian_mass.py) · [`gaussian_tilt.py`](../../src/lattice_filtration_equations/gaussian_tilt.py) · [`gaussian_envelopes.py`](../../src/lattice_filtration_equations/gaussian_envelopes.py) · [`gaussian_subspace.py`](../../src/lattice_filtration_equations/gaussian_subspace.py)

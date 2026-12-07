@@ -120,3 +120,5 @@ strict bound on total capacity. The actual place values
 and trace pairing are not formalized by this lemma.
 
 Run with `python -m lattice_filtration_equations.trace_dual_coordinates`.
+
+**Python example source:** [`trace_dual_coordinates.py`](../src/lattice_filtration_equations/trace_dual_coordinates.py)

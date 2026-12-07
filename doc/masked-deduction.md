@@ -249,3 +249,5 @@ premises, including relational product-zero constraints that do not
 force either individual bit. The current scheduler uses no such
 off-diagonal inference and cannot claim completeness for full-Gram
 reconstruction or a computational speedup.
+
+**Python example source:** [`masked_examples.py`](../src/lattice_filtration_equations/masked_examples.py)

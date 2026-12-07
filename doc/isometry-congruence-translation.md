@@ -144,3 +144,5 @@ norm and pairing proof does all the deductive work. There is no
 operational use of these facts in this chapter.
 
 Run with `python -m lattice_filtration_equations.isometry_congruence`.
+
+**Python example source:** [`isometry_congruence.py`](../src/lattice_filtration_equations/isometry_congruence.py)

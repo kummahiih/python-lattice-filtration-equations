@@ -187,3 +187,5 @@ the normalized trace, prove rationality of the expression,
 or formalize the exponential function.
 
 Run with `python -m lattice_filtration_equations.trace_degree`.
+
+**Python example source:** [`trace_degree.py`](../src/lattice_filtration_equations/trace_degree.py)

@@ -178,3 +178,5 @@ The example is intentionally bounded to a small exact box.
 the strict local concavity/degree certificate, with a unique versus
 nonunique vertex example. Keep the 10.7 score alternative clearly
 separate from the printed proof.
+
+**Python example source:** [`slope_finiteness.py`](../src/lattice_filtration_equations/slope_finiteness.py)

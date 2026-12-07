@@ -124,3 +124,5 @@ Run the executable example with
 The existing exact SymPy dependency supplies scalar algebra. This small
 extension does not change the upstream category package or its pin, and
 does not formalize new Lean statements or reopen earlier experiments.
+
+**Python example source:** [`geometric_examples.py`](../src/lattice_filtration_equations/geometric_examples.py)

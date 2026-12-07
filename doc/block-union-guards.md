@@ -48,3 +48,5 @@ No search over all sublattices, runtime speedup, or general nonorthogonal
 moment formula is claimed.
 
 Run `python -m lattice_filtration_equations.block_union_guards`.
+
+**Python example source:** [`block_union_guards.py`](../src/lattice_filtration_equations/block_union_guards.py)

@@ -184,3 +184,5 @@ is exhaustively checked on a small box. There is no new dependency,
 general canonical filtration claim, or local Lean formalization.
 
 Run python -m lattice_filtration_equations.tensor_geometry.
+
+**Python example source:** [`tensor_geometry.py`](../src/lattice_filtration_equations/tensor_geometry.py)

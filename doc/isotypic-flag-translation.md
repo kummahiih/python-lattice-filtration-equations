@@ -79,3 +79,5 @@ Lean slice checks only the integer exponent sign, not
 that an invariant exists.
 
 Run `python -m lattice_filtration_equations.isotypic_flag`.
+
+**Python example source:** [`isotypic_flag.py`](../src/lattice_filtration_equations/isotypic_flag.py)

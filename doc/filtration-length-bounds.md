@@ -157,3 +157,5 @@ algorithm, or a runtime speedup. Printed paper and
 browser-rendered math were not independently inspected.
 
 Run with `python -m lattice_filtration_equations.filtration_length_bounds`.
+
+**Python example source:** [`filtration_length_bounds.py`](../src/lattice_filtration_equations/filtration_length_bounds.py)

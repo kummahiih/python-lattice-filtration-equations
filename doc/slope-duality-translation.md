@@ -140,3 +140,5 @@ Next: finish the non-algorithmic parts of Lemma 10.5. Scaling and
 tensor/exterior powers have explicit determinant calculations.
 Finiteness should remain a separately tracked cited dependency until
 its proof has been read and translated.
+
+**Python example source:** [`slope_duality.py`](../src/lattice_filtration_equations/slope_duality.py)

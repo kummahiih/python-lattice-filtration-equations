@@ -156,3 +156,5 @@ Local Lean checks only the order squeeze from supplied cutoff
 implications, not the analytic premises or metric results.
 
 Run `python -m lattice_filtration_equations.slope_successive_determinants`.
+
+**Python example source:** [`slope_successive_determinants.py`](../src/lattice_filtration_equations/slope_successive_determinants.py)

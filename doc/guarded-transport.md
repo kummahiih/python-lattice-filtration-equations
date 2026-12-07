@@ -147,3 +147,5 @@ Run:
 ```bash
 python -m lattice_filtration_equations.guarded_transport
 ```
+
+**Python example source:** [`guarded_transport.py`](../src/lattice_filtration_equations/guarded_transport.py)

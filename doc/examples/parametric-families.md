@@ -10,3 +10,5 @@
     Run `python -m lattice_filtration_equations.unequal_classification`.
 12. [XII — Larger A2 quotient blocks](../a2-larger-blocks.md): Certify supplied A2 tensor flags with rank-four semistable quotient blocks; rank-six parameter regions and equality walls.
     Run `python -m lattice_filtration_equations.a2_blocks`.
+
+**Python example sources:** [`parametric.py`](../../src/lattice_filtration_equations/parametric.py) · [`equal_classification.py`](../../src/lattice_filtration_equations/equal_classification.py) · [`unequal_classification.py`](../../src/lattice_filtration_equations/unequal_classification.py) · [`a2_blocks.py`](../../src/lattice_filtration_equations/a2_blocks.py)

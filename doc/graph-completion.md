@@ -221,3 +221,5 @@ must not silently stand in for full Gram verification.
 The rank identity is justified above and independently checked by
 exact matrix ranks in Python. Lean formalizes the finite binary carry
 identity, not this general rank theorem.
+
+**Python example source:** [`graph_completion.py`](../src/lattice_filtration_equations/graph_completion.py)
