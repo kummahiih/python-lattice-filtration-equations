@@ -1,0 +1,61 @@
+name: Import verified public preprint
+on:
+  push:
+    branches:
+      - automation/import-original-preprint
+    paths:
+      - .github/workflows/import-original-preprint.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Fetch and verify the exact original PDF
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          def fetch(url):
+              with urlopen(Request(url, headers={"User-Agent": "preprint-mirror/1.0"}), timeout=60) as response:
+                  return response.read()
+
+          metadata = json.loads(fetch("https://zenodo.org/api/records/24938394"))
+          candidates = [f for f in metadata["files"]
+                        if f.get("checksum") == "md5:9938468fc34f7ac5c8bcb1a7a473ffe4"]
+          if len(candidates) != 1:
+              raise SystemExit("No unique matching original file in Zenodo record")
+          url = candidates[0]["links"].get("content") or candidates[0]["links"]["self"]
+          if not url.startswith("https://zenodo.org/"):
+              raise SystemExit("Unexpected file URL")
+          pdf = fetch(url)
+          expected = "383c21851d760c84644724b385a587a02d82de379520f1357d59d8cba9845d7e"
+          if hashlib.sha256(pdf).hexdigest() != expected or not pdf.startswith(b"%PDF-"):
+              raise SystemExit("PDF does not match the author-supplied original")
+          path = Path("paper/online-word-lattices.pdf")
+          path.write_bytes(pdf)
+          readme = Path("README.md")
+          old = readme.read_text(encoding="utf-8")
+          marker = "[LaTeX manuscript](paper/online-word-lattices.tex)"
+          if "[Read/download PDF](paper/online-word-lattices.pdf)" not in old:
+              if old.count(marker) != 1:
+                  raise SystemExit("Unexpected README structure")
+              readme.write_text(old.replace(marker, "[Read/download PDF](paper/online-word-lattices.pdf) · " + marker), encoding="utf-8")
+          print("Verified original PDF SHA-256:", expected)
+          PY
+      - name: Commit PDF and link to publication branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f paper/online-word-lattices.pdf
+          git add README.md
+          git commit -m "Publish original v1 preprint PDF and README link"
+          git push origin HEAD:refs/heads/publication/online-word-lattice-pdf
