@@ -144,6 +144,7 @@ jobs:
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration
+      - run: python -m lattice_filtration_equations.concentration_guided_guards
       - run: python -m lattice_filtration_equations.tensor_geometry
       - run: python -m lattice_filtration_equations.quadratic_geometry
       - run: python -m lattice_filtration_equations.level_geometry

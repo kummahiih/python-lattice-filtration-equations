@@ -199,4 +199,86 @@ theorem anisotropic_example :
     weightSum [4,1,16,4] = 25 ∧ squareSum [4,1,16,4] = 289 ∧
       pairGap [4,1,16,4] = 531 := by decide
 
+/-! CXXXVII design: prefix ranking in integer-cleared moment units.
+For rational positive axis weights a common positive denominator clears
+the mean numerators and its square clears the variance numerators.
+The geometric interpretation and Python sorting are separate. -/
+
+theorem weight_sum_positive (a : Int) (xs : List Int)
+    (ha : 0 < a) (ht : ∀ b, b ∈ xs → 0 ≤ b) :
+    0 < weightSum (a::xs) := by
+  have hs := weight_sum_nonnegative xs ht
+  change 0 < a + weightSum xs
+  omega
+
+/-- Extending a prefix by a nonempty nonnegative block with positive
+first weight strictly increases both cleared moment numerators. -/
+theorem prefix_moments_strict (pre tail : List Int) (a : Int)
+    (ha : 0 < a) (ht : ∀ b, b ∈ tail → 0 ≤ b) :
+    weightSum pre < weightSum (pre ++ (a::tail)) ∧
+      squareSum pre < squareSum (pre ++ (a::tail)) := by
+  have hm := weight_sum_positive a tail ha ht
+  have hv := square_sum_positive a tail ha
+  constructor
+  · change sumTerms id pre < sumTerms id (pre ++ (a::tail))
+    rw [sum_append]
+    change weightSum pre < weightSum pre + weightSum (a::tail)
+    omega
+  · change sumTerms (fun b => b*b) pre <
+      sumTerms (fun b => b*b) (pre ++ (a::tail))
+    rw [sum_append]
+    change squareSum pre < squareSum pre + squareSum (a::tail)
+    omega
+
+/-- A first-success scan of a list in nonincreasing score order.
+The feasibility predicate is supplied; ranking never proves feasibility. -/
+def firstFeasible {A : Type} (ok : A → Bool) : List A → Option A
+  | [] => none
+  | a::rest => if ok a then some a else firstFeasible ok rest
+
+def descending {A : Type} (score : A → Int) : List A → Prop
+  | [] => True
+  | a::rest => (∀ b, b ∈ rest → score b ≤ score a) ∧ descending score rest
+
+theorem first_feasible_max {A : Type} (score : A → Int) (ok : A → Bool)
+    (xs : List A) (winner : A) (ordered : descending score xs)
+    (found : firstFeasible ok xs = some winner) :
+    winner ∈ xs ∧ ok winner = true ∧
+      (∀ b, b ∈ xs → ok b = true → score b ≤ score winner) := by
+  induction xs with
+  | nil => simp [firstFeasible] at found
+  | cons a rest ih =>
+    change (∀ b, b ∈ rest → score b ≤ score a) ∧ descending score rest at ordered
+    by_cases h : ok a = true
+    · have eq : a = winner := by simpa [firstFeasible, h] using found
+      subst winner
+      refine ⟨List.mem_cons.mpr (Or.inl rfl), h, ?_⟩
+      intro b hb _
+      rcases List.mem_cons.mp hb with rfl | hb
+      · exact Int.le_refl _
+      · exact ordered.1 b hb
+    · have tailFound : firstFeasible ok rest = some winner := by
+        simpa [firstFeasible, h] using found
+      obtain ⟨hm, hok, hmax⟩ := ih ordered.2 tailFound
+      refine ⟨List.mem_cons.mpr (Or.inr hm), hok, ?_⟩
+      intro b hb hbOk
+      rcases List.mem_cons.mp hb with rfl | hb
+      · exact False.elim (h hbOk)
+      · exact hmax b hb hbOk
+
+theorem first_feasible_none {A : Type} (ok : A → Bool) (xs : List A)
+    (h : firstFeasible ok xs = none) :
+    ∀ b, b ∈ xs → ok b ≠ true := by
+  induction xs with
+  | nil => simp
+  | cons a rest ih =>
+    by_cases ha : ok a = true
+    · simp [firstFeasible, ha] at h
+    · have ht : firstFeasible ok rest = none := by
+        simpa [firstFeasible, ha] using h
+      intro b hb
+      rcases List.mem_cons.mp hb with rfl | hb
+      · exact ha
+      · exact ih ht b hb
+
 end LatticeConcentration
