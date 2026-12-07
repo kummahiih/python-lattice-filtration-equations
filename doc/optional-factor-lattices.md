@@ -324,7 +324,7 @@ string matching algorithm.
 
 In the squared-norm-two convention, a root of an integral
 Euclidean lattice is a vector of squared length two. See
-[Polarization of lattices: Stable cold spots and spherical designs](https://www.cambridge.org/core/journals/forum-mathematics-sigma/article/polarization-of-lattices-stable-cold-spots-and-spherical-designs/16B869EA8216480737BB2BD00B115F9D)
+[Polarization of lattices: Stable cold spots and spherical designs](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/polarization-of-lattices-stable-cold-spots-and-spherical-designs/16B869EA8216480737BB2BD00B115F9D)
 for root lattices and their standard types. This meaning
 of root is not the same as a polynomial zero or a singleton
 optional factor.
