@@ -391,6 +391,186 @@ of expression cost. It does not assert that every equal-degree
 block of every word must be a canonical stage. More general
 words and their projected quotients remain a research question.
 
+## 7. Exact shortest vectors and successive minima from the degree list
+
+Sort the observed letters by nondecreasing outgoing degree.
+The degrees range from zero to the number of observed letters,
+so bucket sorting uses linear space and operations.
+Write $d_0=0$ and $\Delta_i=d_i-d_{i-1}$ for one-based indices.
+For integer coefficients x, put $s_i=\sum_{j\ge i}x_j$
+and $s_{m+1}=0$. The min-matrix identity gives
+
+```math
+x^TGx=\sum_{i=1}^{m}x_i^2+
+\sum_{i=1}^{m}\Delta_i s_i^2.
+```
+
+This evaluates the norm in a single backwards scan.
+If the sum of coefficients is nonzero, the first sum is at
+least one and the second is at least d1. If the sum is zero
+and x is nonzero, there must be at least two nonzero
+coefficients and a nonzero suffix sum at some index i at
+least two. Thus the squared minimum in rank at least two is
+
+```math
+\lambda_1(L)^2=
+\min(1+d_1,\ 2+\min_{2\le i\le m}\Delta_i).
+```
+
+The lower bounds are attained by e1 and consecutive
+differences of unit coefficient vectors. In rank one only
+the first candidate exists. This proves an exact minimum,
+not a heuristic shortlist or a rank-two approximation.
+
+There is also a basis attaining all successive minima.
+The following argument is for the regularizer one and
+nonnegative integer degrees. Successive minimum number k
+is the smallest radius containing k real-linearly independent
+lattice vectors.
+
+Take the first unit vector. For each later index i, take
+the unit vector ei if the previous degree is zero, and
+the difference of ei and the previous unit vector otherwise.
+The resulting integer basis is triangular with unit diagonal.
+Its squared lengths are the successive squared minima,
+after sorting.
+
+To prove this claim, use suffix coordinates s in the norm
+formula. Decompose an integer sequence s into signed
+indicator functions of maximal contiguous intervals in
+its positive and negative integer level sets. At each position
+the number of covering indicators is the absolute value of
+s there. At each adjacent boundary, including the final
+boundary to zero, the number of indicator jumps equals
+the absolute jump of s. Since integer squares dominate
+absolute values, the sum of the energies of all these
+interval indicators is at most the energy of s.
+Each interval therefore has energy at most that of s.
+In the original x coordinates an interval gives either
+a unit vector (if it starts at the first index) or a
+difference of two unit vectors, up to sign.
+
+View these elementary vectors as oriented edges on a graph
+with vertices 0 through m: a spoke from 0 to i has weight
+$1+d_i$, and an edge from i to j has weight
+$2+|d_i-d_j|$. The proposed basis is a tree: connect each
+index to 0 if it is first or its previous degree is zero,
+otherwise to its predecessor. Every elementary edge can
+be expressed along the tree path joining its endpoints,
+whose edge weights are no greater than the elementary
+edge weight. For a spoke, this follows from monotonicity
+and the fact that any positive previous degree is at least
+one. For a difference, use the intervening consecutive
+degree gaps, or the two spokes through zero if the path
+crosses the zero-degree prefix. Hence every vector of
+squared norm at most R is spanned by basis vectors of
+squared norm at most R. The reverse inclusion is immediate.
+The rank at each threshold therefore proves the successive
+minima claim.
+
+```pycon
+>>> ordered_degrees("abacabad")
+(('d', 0), ('c', 3), ('a', 4), ('b', 4))
+>>> d = (0, 3, 4, 4)
+>>> min_gram_shortest(d)
+(1, ((0, 1),))
+>>> sorted(q for q,_ in min_gram_minima_basis(d))
+[1, 2, 3, 4]
+>>> min_gram_norm(d, (0, 0, 1, -1))
+2
+>>> min_gram_shortest((3, 3, 3))
+(2, ((0, -1), (1, 1)))
+
+```
+
+This gives all successive minima and an integral basis
+attaining them in a linear number of operations; sorting
+the output lengths is also possible by buckets for degrees
+derived from words. It does not imply the basis is a
+canonical filtration basis: slope comparisons use volumes
+of sublattices, not only individual vector lengths.
+
+## 8. Determinant, inverse application and root quotient
+
+The integral change of basis with columns e1 and the adjacent
+differences transforms the Gram by congruence to a tridiagonal
+matrix H. Its first diagonal entry is $1+d_1$; the later
+diagonal entries are $2+\Delta_i$, with off-diagonal entries
+equal to minus one. Its determinant equals the original
+Gram determinant because the change of basis is unimodular.
+
+Write $D_0=1$, $D_1=1+d_1$ and use the continuant recurrence
+
+```math
+D_i=(2+\Delta_i)D_{i-1}-D_{i-2}.
+```
+
+Tridiagonal elimination gives exact inverse application to a
+single rational right-hand side in a linear number of operations.
+An explicit dense inverse still has quadratic output size.
+See [Factorizations and Accurate Computations with Min and Max Matrices](https://doi.org/10.3390/sym17050684)
+for neighboring structured matrix theory.
+
+```pycon
+>>> min_gram_determinant((0,1,2,3))
+13
+>>> min_gram_determinant((3,3,3))
+10
+>>> Matrix(min_gram_solve((3,3,3), (1,2,3))).T.tolist()
+[[-4/5, 1/5, 6/5]]
+
+```
+
+The root quotient compresses equal-degree blocks of sizes
+m_a. The quotient coordinates are the integer sums in each
+block, because the kernel is the direct sum of the zero-sum
+root lattices. Orthogonal projection distributes each sum
+equally over its block. Thus the quotient metric in these
+coordinates is
+
+```math
+Q_{ab}=\min(d_a,d_b)+\frac{\delta_{ab}}{m_a}.
+```
+
+The root lattice determinant is the product of the block
+sizes, and the original determinant is that product times
+the quotient determinant. Store only the distinct degree
+and multiplicity pairs if no explicit quotient matrix is
+needed. The diagnostic API materializes the smaller quotient
+matrix for independent dense checks.
+
+```pycon
+>>> blocks, q = root_quotient((3,3,3))
+>>> blocks, Matrix(q).tolist()
+(((3, 3),), [[10/3]])
+>>> blocks, q = root_quotient((0,3,4,4))
+>>> blocks
+((0, 1), (3, 1), (4, 2))
+>>> Matrix(q).tolist()
+[[1, 0, 0], [0, 4, 3], [0, 3, 9/2]]
+>>> min_gram_check()
+363
+
+```
+
+The last independent control compares the actual upstream
+Gram, exact determinant, norm, inverse application, shortest
+vector and successive-minima thresholds (by exhaustive bounded
+integer enumeration), unimodular basis and quotient determinant.
+All words of lengths one to five over three letters are used.
+Since the Gram dominates the identity, the coefficient box
+used in the control contains all vectors up to the largest
+proposed minimum. The fast algorithms themselves do not
+enumerate vectors or materialize the full Gram matrix.
+
+Linear complexity here counts arithmetic operations on
+integers or rationals, not their bit costs. Exact determinants
+can grow exponentially in rank and output bit lengths and
+fraction operations are not constant cost. No timing advantage
+is claimed until measured. The proofs apply only to the
+min-matrix metric described here and do not establish a general
+canonical filtration or closest-vector algorithm.
+
 Run the examples:
 
 ```bash
