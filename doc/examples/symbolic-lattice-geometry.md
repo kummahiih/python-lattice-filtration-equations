@@ -19,3 +19,6 @@
     Run `python -m lattice_filtration_equations.symbolic_shortest_path`.
 
 136. [CXXXVI — Certified shortest-path methods](../shortest-path-benchmark.md): Canonical-stage heuristic and independent goal certificates. See [all shortest-path benchmark results and commands](../benchmarks.md#shortest-path-routing).
+
+140. [CXL — Optional-factor products and their lattice invariants](../optional-factor-lattices.md): Study factor order, multiplicity, minimal representatives, Simon's congruence, square saturation, equal spectral polynomials with different canonical lattice filtrations, and rotation/shear degenerations.
+     Run `python -m lattice_filtration_equations.optional_factor_examples`.
