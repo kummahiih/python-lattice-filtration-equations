@@ -571,6 +571,103 @@ is claimed until measured. The proofs apply only to the
 min-matrix metric described here and do not establish a general
 canonical filtration or closest-vector algorithm.
 
+## 9. The inverse problem: recognize and reconstruct optional factors
+
+Suppose an integral Gram matrix is supplied in a named coefficient
+basis of rank m, with regularizer one. We ask whether it is exactly
+the framed incidence Gram of a singleton optional product on all
+m labels, with each label appearing at least once. This is not
+recognition up to arbitrary integral isometry.
+
+Read the candidate outgoing degrees from the diagonal:
+
+```math
+d_i=G_{ii}-1.
+```
+
+The necessary and sufficient conditions are:
+
+- Every degree is an integer from zero to m.
+- Every entry of G is the minimum of the two named degrees plus
+  the identity contribution on the diagonal.
+- After sorting degrees in nondecreasing order,
+
+```math
+d_{(i)}\ge i-1,\qquad 1\le i\le m.
+```
+
+The last condition is essential: a diagonal identity matrix of
+rank two satisfies the minimum-matrix form but is not the incidence
+Gram of a word containing both letters.
+
+Necessity follows because the j-th distinct letter to appear
+must have all m-j later first occurrences in its outgoing
+neighborhood. Outgoing degrees are nonincreasing in first
+occurrence order, so this gives the sorted inequality.
+
+For sufficiency, order labels by nonincreasing degree. Open
+each label by emitting its first occurrence. At the first
+occurrence of the j-th label, exactly m minus its degree
+labels must have ended (had their last occurrence).
+Close earlier open labels in first-occurrence order just
+before emitting the new label until that count is reached.
+If the target count is j, the new label is a singleton,
+so its first occurrence is also its last. The sorted
+inequality ensures the target never exceeds j; the targets
+are nondecreasing. After opening all labels, emit the last
+occurrences of those still open. At every first occurrence,
+the number of labels with a later last occurrence is exactly
+the desired degree. This constructs a word of length at
+most twice the rank, hence a genuine optional-factor product
+with the supplied Gram.
+
+```pycon
+>>> factor_degrees({"a": 1, "b": 1})
+('a', 'b', 'b')
+>>> factor_gram(("a", "b"), ((2, 1), (1, 2)))
+('a', 'b', 'b')
+>>> recovered = factor_gram(("a", "b"), ((3, 0), (0, 1)))
+>>> recovered
+('a', 'a', 'b')
+>>> gram(f2, recovered)
+((3, 0), (0, 1))
+>>> factor_gram(("a", "b"), ((1, 0), (0, 1))) is None
+True
+>>> factor_gram(("a", "b"), ((2, 0), (0, 2))) is None
+True
+>>> factor_recognition_check()
+75
+
+```
+
+The independent control enumerates all words on at most
+three named letters of lengths up to twice their alphabet
+size, then tests all 75 possible named degree vectors against
+that reference and reconstructs actual upstream terms for
+the feasible cases.
+
+For a compressed degree representation, the inequality check
+and reconstruction are linear in rank using buckets and two
+events per label. For a supplied dense Gram matrix, checking
+all entries is quadratic in rank, linear in the input size;
+an unverified diagonal alone cannot certify the off-diagonal
+entries. The reconstructed word reproduces the metric, not
+necessarily the original contextual state. For instance:
+
+```pycon
+>>> gram(f2, "abb") == gram(f2, "baa")
+True
+>>> context_equal(optional_product(f2, "abb"), optional_product(f2, "baa"))
+False
+
+```
+
+The incoming degrees from Section 5 are additional information
+needed to determine the original contextual class. We do not
+claim a unique factorization, recognition after an unknown
+unimodular basis change, or a method for arbitrary factors
+that themselves contain edges.
+
 Run the examples:
 
 ```bash
