@@ -360,6 +360,90 @@ def min_gram_check(alphabet="abc", max_length=5):
     return count
 
 
+def factor_degrees(degrees):
+    """Recover one singleton optional-factor word from named outgoing degrees.
+
+    Return None if no such word on exactly these labels exists. A valid
+    signature is reconstructed in a linear number of operations, using
+    degree buckets and at most two occurrences of each label.
+    """
+    m = len(degrees)
+    buckets = [[] for _ in range(m+1)]
+    for a,d in degrees.items():
+        if type(d) is not int or not 0 <= d <= m:
+            return None
+        buckets[d].append(a)
+    ordered = tuple(a for group in reversed(buckets) for a in group)
+    word = []
+    closed = 0
+    for j,a in enumerate(ordered,1):
+        target = m-degrees[a]
+        if target > j:
+            return None
+        while closed < min(target,j-1):
+            word.append(ordered[closed])
+            closed += 1
+        word.append(a)
+        if target == j:
+            # First and last occurrence coincide.
+            closed += 1
+    word.extend(ordered[closed:])
+    return tuple(word)
+
+
+def factor_gram(labels, matrix):
+    """Recognize G=I+min(d_i,d_j) in the supplied coefficient basis.
+
+    Read the complete dense input; no claim of recognition up to arbitrary
+    unimodular basis changes. The resulting word need not be unique.
+    """
+    labels = tuple(labels)
+    g = tuple(tuple(row) for row in matrix)
+    m = len(labels)
+    if len(set(labels)) != m or len(g) != m or any(
+            len(row) != m or any(type(v) is not int for v in row)
+            for row in g):
+        raise ValueError("Expected distinct labels and square integer Gram")
+    d = tuple(g[i][i]-1 for i in range(m))
+    word = factor_degrees(dict(zip(labels,d)))
+    if word is None:
+        return None
+    if any(g[i][j] != min(d[i],d[j])+int(i==j)
+           for i in range(m) for j in range(m)):
+        return None
+    return word
+
+
+def factor_recognition_check(max_rank=3):
+    """Compare recognition with exhaustive independently generated words.
+
+    First/last occurrence reduction ensures words of length <= 2m
+    suffice. Check every possible named degree vector in the bounded frame.
+    """
+    checked = 0
+    for m in range(1,max_rank+1):
+        labels = tuple(range(m))
+        frame = Frame(labels)
+        observed = set()
+        for length in range(m,2*m+1):
+            for w in product(labels,repeat=length):
+                if len(set(w)) != m:
+                    continue
+                state = word_state(w)
+                observed.add(tuple(sum(a==u for u,v in state.edges) for a in labels))
+        for d in product(range(m+1),repeat=m):
+            g = tuple(tuple(min(a,b)+int(i==j) for j,b in enumerate(d))
+                      for i,a in enumerate(d))
+            word = factor_gram(labels,g)
+            if (word is not None) != (d in observed):
+                raise AssertionError("Recognition disagrees with word enumeration")
+            if word is not None:
+                if set(word) != set(labels) or len(word)>2*m or gram(frame,word)!=g:
+                    raise AssertionError("Reconstructed Gram mismatch")
+            checked += 1
+    return checked
+
+
 def main():
     frame = Frame(tuple("ab"))
     for w in ("ab", "aab", "abb", "aba", "abab", "baba"):
@@ -370,6 +454,7 @@ def main():
               "ranks", [s.rank for s in stages])
     print("exhaustive words/classes:", exhaustive_check())
     print("degree/root checks:", degree_root_check())
+    print("factor recognition checks:", factor_recognition_check())
     print("repeated cycle flag:", repeated_cycle_flag().canonical)
     degrees = tuple(d for _,d in ordered_degrees("abacabad"))
     print("degrees:", degrees, "det:", min_gram_determinant(degrees),
