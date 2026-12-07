@@ -355,11 +355,7 @@ theorem safe_blocks_sound {I K D : Type} (indices : List I)
   have h := masked_row_agreement indices keep (rows d) (fun _ => 0) x
     (fun i hi hk => safe i hi hk i hi rfl d) kernel
   rw [h]
-  induction indices with
-  | nil => rfl
-  | cons i rest ih =>
-    simp only [sumTerms, Int.zero_mul, Int.zero_add]
-    exact ih
+  exact sumTerms_zero _ _ (fun i _ => by simp)
 
 /-- Any union passing the generator tests is contained in the safe
 block set. This is maximality among whole blocks, not all vectors. -/
