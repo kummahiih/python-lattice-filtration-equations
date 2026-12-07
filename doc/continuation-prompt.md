@@ -1,6 +1,6 @@
 # Research continuation prompt
 
-Updated 2026-12-06. This is the active research handoff, not a proof
+Updated 2026-12-07. This is the active research handoff, not a proof
 record. Completed derivations and executable examples live in their
 chapter pages; performance data live in the [benchmark subpage](benchmarks.md).
 Earlier handoffs remain in Git history.
@@ -17,7 +17,8 @@ Earlier handoffs remain in Git history.
   routing results consolidated in the benchmark subpage, merged;
   [exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47642057821)
   passed Python 3.10, Python 3.12 and Lean.
-- CXXXVII is proposed in PR #222: concentration-guided canonical guard selection. Accept the chapter only after exact-head Python and Lean CI pass.
+- [PR #222](https://github.com/kummahiih/python-lattice-filtration-equations/pull/222): CXXXVII merged at `75c091665bb270fde4463a7935437f80188ffc9e`; [exact-head CI](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/47703493049) passed Lean and both Python versions. 137 accepted chapters.
+- CXXXVIII: proposed nonnested slope-block guard selection; accept only after exact-head CI passes.
 
 At every continuation, inspect current main, open PRs and exact-head
 CI before assigning chapter numbers. Finish pending scoped PRs first:
@@ -73,7 +74,7 @@ A rational auxiliary factor witnessing R − E = HB is not automatically
 an integral LatticeMap. Coordinate transport must preserve all guards
 and actual typed source/target charts.
 
-## 4. Active priority — Lean formalization before CXXXVII
+## 4. Lean design foundations and ongoing integration
 
 User-approved 2026-12-06. Keep the 136 research chapter count and
 pinned Lean 4.34.0 toolchain. Extend reusable mathematical models
@@ -160,10 +161,7 @@ canonical prefix rank in a fixed orthogonal chart. They induce the same
 order; neither can distinguish maps at a tied stage. The proposed Lean
 model proves the cleared prefix growth and finite first-feasible scan
 properties, with independent Python certificate checks. Do not claim a
-performance advantage from the small matched example. After acceptance,
-consider extending the guard selection to different independently
-certified domains, where moment ranking need not reduce to rank; audit
-metric and arithmetic assumptions before defining that next chapter.
+performance advantage from the small matched example. CXXXVIII extends this to [nonnested unions of whole slope blocks](block-union-guards.md), using complementary coordinate masks to certify saturated domains. Equal-rank candidates can reverse the mean and variance orders. Do not equate these unions with canonical stages; the source chart is explicitly orthogonal and tied blocks remain intact. Further work should preserve this distinction and investigate mathematically justified certificate composition rather than optimize unsupported global objectives.
 
 ## 5. Benchmark evidence and follow-up opportunities
 

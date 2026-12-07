@@ -1,6 +1,6 @@
 # Canonical filtrations and exact lattice maps
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII, CIX–CXIX, CXXI CXXIX–CXXXV and CXXXVII.
+[Back to example categories](../../README.md#library-application-examples) · Chapters I–VIII, CIX–CXIX, CXXI CXXIX–CXXXV and CXXXVII–CXXXVIII.
 
 1. [I — Canonical filtration and symbolic equations](../worked-lattice-examples.md): Canonical stages, equal-slope refinements, optional paths, boundary termination, subtraction and changes of basis, with exact lattice metadata and checked inclusions.
     Run `python -m lattice_filtration_equations.examples`.
@@ -40,3 +40,4 @@
 - [CXXXIV — Quantitative slope admissibility](../slope-admissibility.md): Exact canonical polygon necessary conditions, saturation index, norm-volume certificates and component integration. Run `python -m lattice_filtration_equations.slope_admissibility`.
 - [CXXXV — Arithmetic compatibility inside ordered guards](../arithmetic-guards.md): Complete pulled-back congruence kernels, finite stage indices, transported coefficient charts and certified restricted maps. Run `python -m lattice_filtration_equations.arithmetic_guards`.
 - [CXXXVII — Concentration-guided canonical guards](../concentration-guided-guards.md): Exact nested prefix moment ranking, separate ordered-kernel and norm-index certificates, and checked restricted category rewrites. Run `python -m lattice_filtration_equations.concentration_guided_guards`.
+- [CXXXVIII — Nonnested slope-block guard selection](../block-union-guards.md): Complementary coordinate kernel certificates, exact mean-versus-variance ranking of equal-rank block unions, and restricted category rewrites. Run `python -m lattice_filtration_equations.block_union_guards`.
