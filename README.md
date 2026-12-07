@@ -17,6 +17,15 @@ python -m lattice_filtration_equations.online_word_lattice
 python -m lattice_filtration_equations.online_word_lattice --verify
 ```
 
+[Worked structured-lattice SVP example](src/lattice_filtration_equations/structured_svp_examples.py):
+
+```sh
+python -m lattice_filtration_equations.structured_svp_examples
+```
+
+For the word `abcab`, the outgoing degrees are `(3, 3, 2)`, the compressed Gram diagonal is `(2, 3, 3)`, and the exact squared shortest length is 2. The example constructs genuine category terms, the explicit Euclidean basis, and a shortest-vector witness, then compares them with an independent dense control. Ukkonen's online construction is an inspiration, not a suffix-tree implementation or dependency. This algorithm concerns the word-derived min-Gram family, not general SVP or an attack on ML-KEM.
+
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit. From the repository root, create and activate a local virtual environment (Linux/macOS), then install and run the library:
