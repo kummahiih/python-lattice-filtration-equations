@@ -256,6 +256,141 @@ one should distinguish factor equality, coordinate collision,
 rank loss, integral isometry, spectral equality and slope
 walls. A single scalar polynomial cannot detect all six.
 
+## 5. Simon congruence in linear time from two degree scans
+
+The first occurrence of a letter a and the last occurrence of b
+determine whether the edge a to b exists: the former must
+strictly precede the latter. Consequently all outgoing
+neighborhoods are nested in decreasing order of first
+occurrence, and incoming neighborhoods are nested in increasing
+order of last occurrence. The binary adjacency, with separate
+row and column orderings, is a Ferrers (chain) graph.
+
+Write $d_a$ for outgoing degree and $c_a$ for incoming degree.
+These two integers per named letter completely determine the
+contextual state of a singleton optional product. To see this,
+sort the rows by decreasing outgoing degree. Every column has
+its ones in an initial segment of this order, of length its
+incoming degree; ties in row degree correspond to identical
+rows and cannot be split by a column. Thus equality of both
+named degree dictionaries is equivalent to level-two Simon
+congruence, including the observed support.
+
+The outgoing degree is the number of distinct letters after
+the first occurrence of a; the incoming degree is the number
+of distinct letters before the last occurrence. A backward
+scan and a forward scan, each maintaining a set of seen letters,
+suffice. This avoids constructing the potentially quadratic
+edge set. For a word of length n with m observed letters,
+the two scans and equality of signatures cost expected O(n)
+time under constant-cost hashing, with O(m) dictionary/set
+space plus the O(n) materialized input tuple in this example.
+The algorithm does not construct an expanded upstream term
+until an independent verification is requested.
+
+```pycon
+>>> degree_signature("aab")
+{'a': (2, 1), 'b': (0, 1)}
+>>> degree_signature("abb")
+{'a': (1, 0), 'b': (1, 2)}
+>>> degree_equal("abab", "baba")
+True
+>>> degree_equal("aab", "abb")
+False
+>>> degree_root_check()
+(364, 133)
+
+```
+
+The last control verifies the compressed signature in both
+directions against the actual category API on all 364 words,
+and checks the norm identity below against the actual fixed-frame
+Gram matrices. It is an executable finite control, not a proof
+of the general running time or a performance benchmark.
+
+For general k, see Gawrychowski et al.,
+[Efficiently Testing Simon's Congruence](https://doi.org/10.4230/LIPIcs.STACS.2021.34)
+(2021), whose Simon-tree algorithm achieves linear time under
+the stated alphabet assumptions. Compare Ukkonen's
+[On-line construction of suffix trees](https://doi.org/10.1007/BF01206331)
+(1995): suffix trees represent contiguous substrings, whereas
+Simon's congruence compares scattered subsequences.
+[Simon's Congruence Pattern Matching](https://doi.org/10.4230/LIPIcs.ISAAC.2022.60)
+(2022) studies congruent substrings of a text, including
+shortest and longest matches. We do not claim a new general-k
+string matching algorithm.
+
+## 6. Genuine lattice roots from equal future neighborhoods
+
+In the squared-norm-two convention, a root of an integral
+Euclidean lattice is a vector of squared length two. See
+[Polarization of lattices: Stable cold spots and spherical designs](https://www.cambridge.org/core/journals/forum-mathematics-sigma/article/polarization-of-lattices-stable-cold-spots-and-spherical-designs/16B869EA8216480737BB2BD00B115F9D)
+for root lattices and their standard types. This meaning
+of root is not the same as a polynomial zero or a singleton
+optional factor.
+
+For the regularizer one, a difference of two coefficient unit
+vectors has squared norm
+
+```math
+(e_a-e_b)^T G(e_a-e_b)
+=2+|N(a)\mathbin{\triangle}N(b)|
+=2+|d_a-d_b|.
+```
+
+The last equality uses the nested neighborhoods proved in
+Section 5. Thus for distinct observed letters a,b the
+difference is a root precisely when the degrees are equal.
+A block of m equal outgoing degrees has the saturated
+zero-sum lattice of integer vectors supported on that block.
+On this lattice the incidence map vanishes and the metric
+is just the ordinary coefficient dot product. The adjacent
+differences form its standard $A_{m-1}$ root-lattice basis,
+with Gram determinant m. Distinct blocks give orthogonal
+difference-root lattices. This describes the difference roots,
+not necessarily every squared-norm-two vector of the full
+regularized metric.
+
+```pycon
+>>> difference_root_groups("abcabc")
+{3: ('a', 'b', 'c')}
+>>> difference_root_groups("abc")
+{2: ('a',), 1: ('b',), 0: ('c',)}
+>>> gram(f, "abcabc")
+((4, 3, 3), (3, 4, 3), (3, 3, 4))
+
+```
+
+In the repeated cycle abcabc, every letter connects to
+every letter. The lattice is not itself a root lattice of
+type A2: it has rank three, with a proper rank-two A2
+sublattice. The existing independent exact flag certifier
+checks that the two difference roots give the canonical
+first stage, and the remaining quotient has rank one.
+
+```pycon
+>>> flag = repeated_cycle_flag()
+>>> flag.ranks
+(0, 2, 3)
+>>> Matrix(flag.quotients[0].gram).tolist()
+[[2, -1], [-1, 2]]
+>>> tuple(map(int, flag.cumulative_det_squared))
+(1, 3, 10)
+>>> flag.quotients[1].det_squared == Rational(10, 3)
+True
+>>> flag.verify(), flag.canonical
+(True, True)
+
+```
+
+This is a bridge from an optional-factor word to a canonical
+lattice stage: the repeated word produces indistinguishable
+future neighborhoods, the differences produce genuine roots,
+and the lattice certificate verifies the stage independently
+of expression cost. It does not assert that every equal-degree
+block of every word must be a canonical stage. More general
+words and their projected quotients remain a research question.
+
 Run the examples:
 
 ```bash
