@@ -233,6 +233,30 @@ def min_gram_determinant(degrees):
     return cur
 
 
+def min_gram_solve(degrees, rhs):
+    """Apply the inverse to one vector in linear exact-rational operations."""
+    from fractions import Fraction as F
+    d = _degrees(degrees)
+    b = tuple(rhs)
+    if len(b) != len(d) or any(type(v) not in (int,F) for v in b):
+        raise ValueError("Expected one exact rational per degree")
+    if not d:
+        return ()
+    # H = U^T G U where columns of U are e0 and adjacent differences.
+    # Solve H y = U^T b, then x = U y.
+    diagonal = [F(1+d[0])] + [F(2+v-u) for u,v in zip(d,d[1:])]
+    z = [F(b[0])] + [F(v-u) for u,v in zip(b,b[1:])]
+    for i in range(1,len(d)):
+        diagonal[i] -= 1/diagonal[i-1]
+        z[i] += z[i-1]/diagonal[i-1]
+    y = [F(0)]*len(d)
+    y[-1] = z[-1]/diagonal[-1]
+    for i in reversed(range(len(d)-1)):
+        y[i] = (z[i]+y[i+1])/diagonal[i]
+    return tuple(y[i]-(y[i+1] if i+1<len(d) else 0)
+                 for i in range(len(d)))
+
+
 def min_gram_shortest(degrees):
     """Exact squared minimum and one sparse coordinate witness."""
     d = _degrees(degrees)
@@ -293,6 +317,9 @@ def min_gram_check(alphabet="abc", max_length=5):
                               lambda i,j: min(degrees[i],degrees[j])+int(i==j))
             if actual != expected or actual.det() != min_gram_determinant(degrees):
                 raise AssertionError("Min Gram or determinant mismatch")
+            b = tuple(range(1,len(degrees)+1))
+            if actual*Matrix(min_gram_solve(degrees,b)) != Matrix(b):
+                raise AssertionError("Exact inverse application mismatch")
             shortest, sparse = min_gram_shortest(degrees)
             witness = [dict(sparse).get(i,0) for i in range(len(degrees))]
             if min_gram_norm(degrees,witness) != shortest:
@@ -323,7 +350,7 @@ def min_gram_check(alphabet="abc", max_length=5):
             bmat = Matrix([tuple(dict(s).get(i,0) for i in range(len(degrees)))
                            for _,s in basis])
             if abs(bmat.det()) != 1 or any(
-                    min_gram_norm(degrees,tuple(row)) != q
+                    min_gram_norm(degrees,tuple(map(int,row))) != q
                     for row,(q,_) in zip(bmat.tolist(),basis)):
                 raise AssertionError("Basis witness mismatch")
             blocks, q = root_quotient(degrees)
