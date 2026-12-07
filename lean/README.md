@@ -551,3 +551,7 @@ turn a moment share into a guard or equality certificate.
 ## CXXXVII: monotone canonical prefix selection
 
 The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeConcentration.lean) isolates strict growth of both moment numerators on adding a positive block. The finite first-feasible selection model establishes maximal score under supplied descending order and absence of feasible entries when the scan returns none. The geometric moment interpretation, sorting, certificate checks and Python correspondence are separate. No runtime bridge is introduced.
+
+## CXXXVIII: nonnested coordinate-mask guard design
+
+[LatticeConcentration.lean](LatticeConcentration.lean) models complementary integer coordinate masks, their kernel identity and additive splitting, and finite row agreement on a masked domain. An exact integer example reverses mean and variance numerator rankings at equal rank. The model does not construct canonical quotient blocks, certify the norm or index of a Python map, or formalize Python execution.
