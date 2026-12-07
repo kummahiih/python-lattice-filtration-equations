@@ -146,6 +146,7 @@ jobs:
       - run: python -m lattice_filtration_equations.filtration_concentration
       - run: python -m lattice_filtration_equations.concentration_guided_guards
       - run: python -m lattice_filtration_equations.block_union_guards
+      - run: python -m lattice_filtration_equations.composed_block_guards
       - run: python -m lattice_filtration_equations.tensor_geometry
       - run: python -m lattice_filtration_equations.quadratic_geometry
       - run: python -m lattice_filtration_equations.level_geometry

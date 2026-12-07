@@ -335,4 +335,38 @@ theorem nonnested_moment_reversal :
     weightSum [1,9] < weightSum [5,6] ∧
       squareSum [5,6] < squareSum [1,9] := by decide
 
+/-! CXXXIX: maximal whole-block domain for supplied pulled-back
+detectors. Each row is a finite integer-cleared linear functional.
+The list of indices represents the source chart; block membership
+is supplied, not inferred by Lean. -/
+
+def blockSafe {I K D : Type} (indices : List I) (block : I → K)
+    (rows : D → I → Int) (k : K) : Prop :=
+  ∀ i, i ∈ indices → block i = k → ∀ d, rows d i = 0
+
+/-- All safe blocks simultaneously annihilate all supplied rows. -/
+theorem safe_blocks_sound {I K D : Type} (indices : List I)
+    (block : I → K) (rows : D → I → Int)
+    (keep : I → Bool) (x : I → Int)
+    (safe : ∀ i, i ∈ indices → keep i = true →
+      blockSafe indices block rows (block i))
+    (kernel : discard keep x = (fun _ => 0)) (d : D) :
+    sumTerms (fun i => rows d i * x i) indices = 0 := by
+  have h := masked_row_agreement indices keep (rows d) (fun _ => 0) x
+    (fun i hi hk => safe i hi hk i hi rfl d) kernel
+  rw [h]
+  exact sumTerms_zero _ _ (fun i _ => by simp)
+
+/-- Any union passing the generator tests is contained in the safe
+block set. This is maximality among whole blocks, not all vectors. -/
+theorem safe_blocks_maximal {I K D : Type} (indices : List I)
+    (block : I → K) (rows : D → I → Int) (chosen : K → Prop)
+    (passes : ∀ i, i ∈ indices → chosen (block i) →
+      ∀ d, rows d i = 0) :
+    ∀ k, chosen k → blockSafe indices block rows k := by
+  intro k hk i hi eq d
+  apply passes i hi
+  rw [eq]
+  exact hk
+
 end LatticeConcentration

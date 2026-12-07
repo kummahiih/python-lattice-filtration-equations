@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from sympy import Matrix
 
+from .block_union_guards import BlockGuardWitness
 from .ordered_kernel import OrderedKernelCertificate, worked_example as ordered_example
 from .symbolic_maps import atom, prove_equal
 from .transformations import Lattice, LatticeMap, exact_matrix, identity_matrix, matmul
@@ -14,13 +15,15 @@ def _replacement(step):
         return step
     if isinstance(step, OrderedKernelCertificate) and step.verify():
         return step.replacement
-    raise ValueError("Expected an integral map or verified ordered-kernel certificate")
+    if type(step) is BlockGuardWitness and step.verify():
+        return step.candidate.replacement
+    raise ValueError("Expected an integral map or verified guard certificate")
 
 
 def _compose(steps):
     if not isinstance(steps, tuple) or not steps:
         raise ValueError("Expected a nonempty immutable sequence of steps")
-    if not any(isinstance(s, OrderedKernelCertificate) for s in steps):
+    if not any(isinstance(s, (OrderedKernelCertificate, BlockGuardWitness)) for s in steps):
         raise ValueError("Expected at least one guarded step")
     first = _replacement(steps[0])
     prefix = LatticeMap.identity(first.source)
@@ -32,6 +35,9 @@ def _compose(steps):
             raise ValueError("Incompatible intermediate typed lattice")
         if isinstance(step, OrderedKernelCertificate):
             guards.append(prefix.then(step.later))
+            reference = matmul(step.reference, reference)
+        elif type(step) is BlockGuardWitness:
+            guards.append(prefix.then(step.detector))
             reference = matmul(step.reference, reference)
         else:
             reference = matmul(e.matrix, reference)
@@ -109,7 +115,7 @@ class GuardedComposition:
 
 
 def compose_guarded(*steps):
-    """Compose ordinary integral maps and certified conditional replacements.
+    """Compose integral maps and certified ordered-kernel or block guards.
 
     For each guarded step pull its detector back through the preceding
     replacement prefix. Induction on the ordered steps gives agreement

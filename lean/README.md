@@ -555,3 +555,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXXXVIII: nonnested coordinate-mask guard design
 
 [LatticeConcentration.lean](LatticeConcentration.lean) models complementary integer coordinate masks, their kernel identity and additive splitting, and finite row agreement on a masked domain. An exact integer example reverses mean and variance numerator rankings at equal rank. The model does not construct canonical quotient blocks, certify the norm or index of a Python map, or formalize Python execution.
+
+## CXXXIX: whole-block domains of composed guards
+
+[LatticeConcentration.lean](LatticeConcentration.lean) adds `blockSafe`, `safe_blocks_sound` and `safe_blocks_maximal`: supplied integer-cleared detector rows annihilate every combination supported on safe blocks, and any whole-block selection passing all generator tests is contained in the safe set. This uses supplied block membership, not a proof of canonical filtration computation, unrestricted kernel maximality or Python correctness. Composition soundness uses the existing conditional model in GuardedTransformation.
