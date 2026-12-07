@@ -51,7 +51,7 @@ The state of P(w) contains the support S(w) in both ordinary
 interfaces and the directed relation
 
 ```math
-E(w)=\{(a,b):\operatorname{first}_w(a)<\operatorname{last}_w(b)\}.
+E(w)=\lbrace(a,b):\mathrm{first}_w(a)\lt\mathrm{last}_w(b)\rbrace.
 ```
 
 The endpoints are only defined for observed letters. Under the
@@ -72,6 +72,7 @@ False
 [('a', 'a'), ('a', 'b'), ('b', 'a')]
 >>> "".join(minimal_factors(f, "ababa"))
 'abba'
+
 ```
 
 Retaining the first and last occurrence of each letter preserves every
@@ -105,6 +106,7 @@ False
 True
 >>> degree_equal("", "a")
 False
+
 ```
 
 The implementation uses a forward scan counting distinct letters before
@@ -173,6 +175,7 @@ False
 {'a': (1, 0), 'b': (1, 2)}
 >>> degree_signature("baa") == {"a": (1, 2), "b": (1, 0)}
 True
+
 ```
 
 The words have identical named Grams, hence identical determinant,
@@ -205,6 +208,7 @@ observed letter. This proves both directions.
 True
 >>> degree_equal("a", "")
 False
+
 ```
 
 For checking rather than illustrating the geometry, do not allocate these
@@ -237,6 +241,7 @@ all contextual distinctions. On the observed three-letter frame:
 10
 >>> min_gram_shortest(d)
 (2, ((0, -1), (1, 1)))
+
 ```
 
 Here all nine ordered pairs occur. The exact squared shortest length
@@ -264,6 +269,7 @@ segment tree can maintain both invariants.
 (2, 2, 4)
 >>> online.rank
 3
+
 ```
 
 The update cost is amortized O(log(m+1)) exact arithmetic operations
@@ -317,6 +323,7 @@ with real category states:
 ```pycon
 >>> degree_root_check()
 (364, 133)
+
 ```
 
 It enumerates the empty word and words of length up to five over
