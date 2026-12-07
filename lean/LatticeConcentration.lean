@@ -281,4 +281,58 @@ theorem first_feasible_none {A : Type} (ok : A → Bool) (xs : List A)
       · exact ha
       · exact ih ht b hb
 
+/-! CXXXVIII: complementary coordinate masks. The index set models
+the supplied chart, not an arbitrary lattice or canonical stage. -/
+
+def retain {I : Type} (keep : I → Bool) (x : I → Int) : I → Int :=
+  fun i => if keep i then x i else 0
+
+def discard {I : Type} (keep : I → Bool) (x : I → Int) : I → Int :=
+  fun i => if keep i then 0 else x i
+
+theorem mask_kernel {I : Type} (keep : I → Bool) (x : I → Int) :
+    discard keep x = (fun _ => 0) ↔ retain keep x = x := by
+  constructor
+  · intro h
+    funext i
+    have hi := congrFun h i
+    cases hk : keep i
+    · simpa [discard, retain, hk] using hi.symm
+    · simp [retain, hk]
+  · intro h
+    funext i
+    have hi := congrFun h i
+    cases hk : keep i
+    · simpa [discard, retain, hk] using hi.symm
+    · simp [discard, hk]
+
+theorem mask_split {I : Type} (keep : I → Bool) (x : I → Int) (i : I) :
+    retain keep x i + discard keep x i = x i := by
+  cases hk : keep i <;> simp [retain, discard, hk]
+
+/-- Row agreement on every retained coordinate implies agreement of
+the corresponding finite linear combination on the mask kernel. -/
+theorem masked_row_agreement {I : Type} (indices : List I)
+    (keep : I → Bool) (r e x : I → Int)
+    (h : ∀ i, i ∈ indices → keep i = true → r i = e i)
+    (kernel : discard keep x = (fun _ => 0)) :
+    sumTerms (fun i => r i * x i) indices =
+      sumTerms (fun i => e i * x i) indices := by
+  induction indices with
+  | nil => rfl
+  | cons i rest ih =>
+    have ht := ih (fun j hj => h j (List.mem_cons.mpr (Or.inr hj)))
+    have hx := congrFun kernel i
+    have he : r i * x i = e i * x i := by
+      cases hk : keep i
+      · have hz : x i = 0 := by simpa [discard, hk] using hx
+        simp [hz]
+      · rw [h i (List.mem_cons.mpr (Or.inl rfl)) hk]
+    simp only [sumTerms, he, ht]
+
+/-- Equal-rank, nonnested selections may reverse the two moment orders. -/
+theorem nonnested_moment_reversal :
+    weightSum [1,9] < weightSum [5,6] ∧
+      squareSum [5,6] < squareSum [1,9] := by decide
+
 end LatticeConcentration
