@@ -17,6 +17,9 @@ L=\left\lbrace\sum_{i=1}^{r}z_i b_i:\ z_i\in\mathbb{Z}\right\rbrace
 =B\mathbb{Z}^r
 ```
 
+The summation sign $\sum$ means to add the $r$ terms, from index
+$1$ to index $r$. In other words, choose one integer for each basis
+vector, multiply the vectors by those integers and add the results.
 Here $B$ has the basis vectors as columns. The symbol $\mathbb{R}$
 denotes the real numbers, and $\mathbb{Z}$ denotes the set of all
 integers (negative, zero and positive):
@@ -32,8 +35,15 @@ In particular, choosing every coefficient to be zero gives the zero
 vector, so every Euclidean lattice contains the origin. Integer
 coefficients also make the lattice closed under addition and negation.
 
-Equivalently, a Euclidean lattice is a discrete additive subgroup
-of its real span. Its rank $r$ is the dimension of that span, which
+The **real span** is the set of all linear combinations of the basis
+vectors when real coefficients are allowed instead of just integers.
+For example, the real span of $(1,0),(0,2)$ is the entire plane.
+Linear independence means that the only real combination of the
+basis vectors equal to zero is the combination with all coefficients
+zero. A lattice is discrete: around each lattice point there is a
+small ball containing no other lattice point. It is an additive
+subgroup because it contains zero and is closed under addition and
+negation. Its rank $r$ is the dimension of its real span, which
 may be smaller than the ambient dimension $n$. The rank-zero
 lattice contains only the zero vector. This is the definition in
 [Wikipedia: Lattice (group)](https://en.wikipedia.org/wiki/Lattice_(group)),
@@ -97,39 +107,183 @@ ValueError: expected one integer coefficient per basis vector
 
 ## 2. Gram matrices, lengths and covolume
 
-Let $B$ be the matrix whose columns are the basis vectors. The Gram
-matrix $G$ records their inner products. For an integer coefficient
-column $x$, the actual Euclidean vector is $Bx$, and its squared length
-is the quadratic form:
+### Coordinates, matrix multiplication and length
+
+A point in the lattice can be described in two ways. The coefficient
+column $x$ lists how many copies of each basis vector to add. The
+ambient vector $v=Bx$ lists the resulting coordinates in the
+surrounding Euclidean space. For the basis $(1,0),(0,2)$, the
+coefficient column $(3,-1)$ therefore represents the point $(3,-2)$.
+
+The **Euclidean norm** of a vector $v$, written $\|v\|$, is its
+ordinary distance from the origin. In two dimensions the Pythagorean
+theorem gives
 
 ```math
-G=B^T B,\qquad \|Bx\|^2=x^T G x
+\|v\|=\sqrt{v_1^2+v_2^2},\qquad \|v\|^2=v_1^2+v_2^2.
 ```
 
-The Gram matrix is symmetric positive definite because the basis is
-independent. Its determinant is the **square** of the covolume, the
-$r$-dimensional volume of a fundamental parallelepiped in the real span.
+In any dimension, add the squares of all coordinates. The squared
+norm is the square of the length, not a second vector or a matrix.
+For our point $(3,-2)$ the squared norm is $13$ and the norm is
+$\sqrt{13}$.
 
 ```pycon
 >>> from sympy import Matrix, sqrt
 >>> B = Matrix([[1, 0], [0, 2]])
+>>> x = Matrix([3, -1])
+>>> v = B * x
+>>> list(v)
+[3, -2]
+>>> sum(t**2 for t in v), v.norm()
+(13, sqrt(13))
+
+```
+
+### Inner products, transpose and Gram matrix
+
+An **inner product** (here the ordinary dot product) of two ambient
+vectors $u,v$ multiplies corresponding coordinates and adds them.
+It measures how the vectors align: perpendicular nonzero vectors
+have dot product zero, and the dot product of a vector with itself
+is its squared norm.
+
+```math
+u\cdot v=\sum_{j=1}^{n}u_j v_j,\qquad v\cdot v=\|v\|^2.
+```
+
+For example, $(1,0)$ and $(0,2)$ are perpendicular (orthogonal).
+Their squared lengths are $1$ and $4$.
+
+The **transpose**, indicated by the superscript $T$, interchanges
+rows and columns of a matrix. In particular, a coefficient column
+$x$ becomes a row $x^T$. The **Gram matrix** $G$ is the square
+table of all dot products between the basis vectors: entry
+$G_{ij}$ is the inner product of basis vectors $b_i$ and $b_j$.
+Its diagonal therefore records squared basis lengths; its
+off-diagonal entries record how different basis vectors align.
+
+```math
+G_{ij}=b_i\cdot b_j,\qquad G=B^T B.
+```
+
+```pycon
+>>> b1, b2 = B[:, 0], B[:, 1]
+>>> b1.dot(b2), b1.dot(b1), b2.dot(b2)
+(0, 1, 4)
 >>> G = B.T * B
 >>> G.tolist()
 [[1, 0], [0, 4]]
->>> x = Matrix([3, -1])
->>> list(B * x), (x.T * G * x)[0]
-([3, -2], 13)
->>> G.det(), sqrt(G.det())
-(4, 2)
->>> L.determinant == G.det()
+>>> x.T.tolist()
+[[3, -1]]
+
+```
+
+The Gram matrix lets us calculate lengths using only integer
+coefficients, even if the original basis vectors have irrational
+coordinates. The expression $x^T G x$ is a scalar: multiply the
+matrix by the coefficient column and take the dot product with
+the coefficient row. It is called a **quadratic form**, because
+each term is a product of two coefficients.
+
+```math
+\|Bx\|^2=(Bx)^T(Bx)=x^T G x.
+```
+
+Read the left side as "the squared length of the actual vector
+obtained by applying the basis matrix to the coefficients."
+For this example the right side is
+
+```math
+1\cdot 3^2+4\cdot(-1)^2=13.
+```
+
+```pycon
+>>> list(G * x)
+[3, -4]
+>>> (x.T * G * x)[0]
+13
+>>> (x.T * G * x)[0] == v.dot(v)
 True
 
 ```
 
-A different integer basis of the same lattice is obtained by a
-unimodular matrix $U$ (integer entries and determinant $\pm1$).
-The Gram matrix changes to $U^T G U$, but its determinant does not.
-A basis change is not the same as deforming the lattice.
+The matrix is **symmetric** because interchanging the order of
+a dot product gives the same number, so $G^T=G$. It is
+**positive definite** because $x^T G x$ is strictly positive
+for every nonzero real coefficient vector $x$: independence
+ensures that $Bx$ cannot be zero unless $x$ is zero.
+
+### Determinant and covolume: the size of one lattice cell
+
+The **fundamental parallelepiped** is the region formed by adding
+the basis vectors with real coefficients between zero (included)
+and one (excluded). It is one basic repeating cell of the lattice:
+its lattice translates tile the real span. In rank one it is a
+line segment, in rank two a parallelogram, and in rank three a
+parallelepiped. In higher rank the same idea uses higher-dimensional
+volume.
+
+The **covolume**, written $\mathrm{covol}(L)$, is the length,
+area or volume of that cell, measured in the lattice's own real
+span. It is not the volume of the entire infinite lattice and does
+not count lattice points. The rank-two rectangular lattice above
+has a cell of width $1$ and height $2$, hence covolume $2$.
+
+The **determinant** of a square matrix is a scalar computed from
+its entries. For a two-by-two matrix with first row $(a,b)$
+and second row $(c,d)$ it is $ad-bc$. For a square basis matrix
+$B$, the absolute determinant is its volume scaling factor.
+For any independent basis (even with fewer columns than ambient
+dimensions), the Gram determinant is the square of the cell volume:
+
+```math
+\mathrm{covol}(L)=\sqrt{\det G},\qquad
+\mathrm{covol}(L)^2=\det G.
+```
+
+The library stores squared covolumes to avoid unnecessary square
+roots and retain exact integer or rational arithmetic.
+
+```pycon
+>>> G.det(), sqrt(G.det())
+(4, 2)
+>>> L.determinant == G.det()
+True
+>>> line.gram.det(), sqrt(line.gram.det())
+(2, sqrt(2))
+
+```
+
+The last example has rank one in a two-dimensional ambient space:
+its covolume is a segment length, not a planar area.
+For a nonorthogonal basis, simply multiplying the two basis
+lengths generally overestimates the area. The determinant accounts
+for the angle between them.
+
+```pycon
+>>> skew_B = Matrix([[1, 1], [0, 2]])
+>>> skew_G = skew_B.T * skew_B
+>>> skew_G.tolist()
+[[1, 1], [1, 5]]
+>>> skew_G.det(), sqrt(skew_G.det())
+(4, 2)
+
+```
+
+The slanted parallelogram still has base $1$ and perpendicular
+height $2$; its area is unchanged.
+
+### Changing the basis without changing the lattice
+
+A different basis of the same lattice is obtained by multiplying
+the basis matrix by a **unimodular matrix** $U$: a square integer
+matrix with determinant $1$ or $-1$. Its inverse also has integer
+entries, so integer combinations of the new basis generate exactly
+the same points as before. The new basis matrix is $BU$ and the
+new Gram matrix is $U^T G U$. Its determinant does not change, so
+neither does the covolume. A basis change is not a deformation
+of the lattice.
 
 ```pycon
 >>> U = Matrix([[1, 1], [0, 1]])
@@ -145,7 +299,10 @@ True
 The geometric API uses actual ambient basis vectors, as above.
 The Gram-matrix API instead represents the coefficient group
 $\mathbb{Z}^r$ with inner product $\langle x,y\rangle_G=x^TGy$.
-The map $x\mapsto Bx$ identifies these descriptions isometrically.
+The notation $x\mapsto Bx$ means that the coefficient column is
+mapped to its ambient point. The map is an **isometry**: it
+preserves the inner products and distances calculated in these
+two descriptions.
 
 An **integral lattice** has integer inner products between all
 lattice vectors, equivalently an integer Gram matrix. This does
@@ -179,11 +336,42 @@ These API restrictions do not narrow the general definition.
 
 ## 3. Sublattices, slopes and canonical filtrations
 
-A sublattice $M$ of $L$ is an additive subgroup of $L$. It is saturated
-if $L/M$ has no torsion: whenever an integer multiple $kx$ of a lattice
-vector $x$ lies in $M$, with $k\ne 0$, $x$ already lies in $M$.
-For example, the line generated by the first basis vector is saturated,
-whereas the line generated by twice that vector is not.
+### Sublattices and quotients
+
+A **sublattice** $M$ of $L$ is a subset of $L$ which is itself
+a lattice under the same addition and metric. For example, in
+the rectangular lattice of Section 1, the horizontal points
+$(m,0)$ form a rank-one sublattice.
+
+A sublattice is **saturated** if it contains every lattice point
+in its own real span. Equivalently, if an integer multiple $kx$
+of a lattice vector $x$ lies in $M$ and $k\ne 0$, then $x$
+already lies in $M$. The horizontal sublattice is saturated;
+the sublattice of only even horizontal points is not, because
+it omits $(1,0)$ but contains $(2,0)$.
+
+The **quotient** $L/M$ identifies two points of $L$ if their
+difference belongs to $M$. For a saturated sublattice it can be
+represented geometrically by orthogonally projecting $L$ onto the
+space perpendicular to the real span of $M$. Projection removes
+the component along $M$. In our example the quotient by the
+horizontal sublattice consists of the vertical points $(0,2n)$.
+
+```pycon
+>>> p = Matrix([3, -2])
+>>> horizontal = Matrix([1, 0])
+>>> parallel = horizontal * (p.dot(horizontal) / horizontal.dot(horizontal))
+>>> list(parallel), list(p - parallel)
+([3, 0], [0, -2])
+>>> (p - parallel).dot(horizontal)
+0
+
+```
+
+The projected quotient has rank one, with a basis vector of
+length $2$. Its covolume is therefore $2$.
+
+### Slopes and semistability
 
 For a nonzero lattice $M$ of rank $d$, this project uses the slope
 convention
@@ -192,19 +380,54 @@ convention
 \mu(M)=\frac{\log(\mathrm{covol}(M))}{d}.
 ```
 
-A lattice is semistable if every nonzero sublattice has slope at least
-the slope of the whole lattice. A canonical filtration is the increasing
-chain of saturated sublattices
+Here $\mathrm{covol}(M)$ is the cell size of $M$ from Section 2,
+$d$ is its rank and $\log$ is the natural logarithm (logarithm
+to base $e$). The slope is the logarithm of the cell size per
+dimension: dividing by the rank normalizes volumes of different
+dimensions. For a rank-one lattice generated by a vector of
+length $a$, the slope is $\log(a)$. For the rectangle of area
+$2$ and rank two, the slope is $\log(2)/2$.
+
+A lattice is **semistable** if every nonzero sublattice has slope
+at least the slope of the whole lattice. In plain language, it
+does not contain a lower-slope sublattice with a disproportionately
+small cell for its rank. The rectangle is not semistable: its
+horizontal sublattice has slope $\log(1)=0$, which is smaller
+than $\log(2)/2$. The square lattice with unit basis lengths
+is semistable. The exact solver does not need floating-point
+logarithms to make this comparison.
+
+```pycon
+>>> from sympy import log
+>>> log(1), log(2)/2
+(0, log(2)/2)
+>>> bool(log(1) < log(2)/2)
+True
+>>> [stage.rank for stage in canonical_filtration([[1, 0], [0, 4]])]
+[0, 1, 2]
+>>> [stage.rank for stage in canonical_filtration([[1, 0], [0, 1]])]
+[0, 2]
+
+```
+
+### Canonical filtration
+
+A **filtration** is a sequence of nested sublattices, starting
+from the zero lattice and building up to the whole lattice. The
+symbol $\subsetneq$ means proper inclusion: every point of the
+smaller lattice belongs to the larger one, and the larger one
+contains additional points. The canonical filtration is the
+distinguished increasing chain of saturated sublattices
 
 ```math
 0=L_0\subsetneq L_1\subsetneq\cdots\subsetneq L_k=L
 ```
 
 whose successive quotients are semistable and have strictly increasing
-slopes. The quotient metric is obtained by orthogonally projecting
-away the preceding sublattice's real span. Thus this is a geometric
-decomposition into slope blocks, not simply a sort of arbitrary basis
-vectors.
+slopes. At each step, the quotient measures the new directions
+after removing the preceding sublattice by orthogonal projection,
+as illustrated above. Thus this is a geometric decomposition into
+slope blocks, not simply a sort of arbitrary basis vectors.
 
 For an orthogonal basis with lengths $1,2,4$, each axis is one block.
 The exact solver returns the nested bases and squared covolumes.
@@ -227,9 +450,24 @@ The exact solver returns the nested bases and squared covolumes.
 ```
 
 The zero lattice has covolume $1$ by convention and has no slope.
-The quotient squared covolume $`d_q`$ and quotient rank $`r_q`$ encode
-the slope as $`\log(d_q)/(2r_q)`$, so the solver need not approximate
-logarithms. Equal slopes are grouped, not artificially separated.
+The field `det_squared` measures the entire stage; `quotient_det_squared`
+measures only the newly added directions. For example, the last
+stage above has cell volume $8$, with squared volume $64$, whereas
+the last quotient is a line segment of length $4$ with squared
+length $16$.
+
+The quotient squared covolume $`d_q`$ and quotient rank $`r_q`$
+encode its slope as
+
+```math
+\frac{\log(\sqrt{d_q})}{r_q}=\frac{\log(d_q)}{2r_q}.
+```
+
+The factor of two appears because the stored value is the square
+of the covolume. Since the logarithm is strictly increasing,
+comparing slopes is equivalent to comparing suitable integer
+powers of the positive squared covolumes. Equal slopes are
+grouped, not artificially separated.
 
 ```pycon
 >>> [s.rank for s in canonical_filtration([[1, 0], [0, 1]])]
@@ -253,8 +491,11 @@ Fraction(4, 1)
 
 ```
 
-The last lattice is semistable. In rank two, a primitive shortest
-vector with squared norm $a$ splits off precisely when $a^2\lt\det G$,
+The last lattice is semistable. A **primitive** vector is not a
+nontrivial integer multiple of another lattice vector; it
+generates a saturated rank-one sublattice. In rank two, a
+primitive shortest vector with squared norm $a$ splits off
+precisely when $a^2\lt\det G$,
 where $G$ is the Gram matrix. The original
 `canonical_filtration` solver supports nonempty positive integer diagonal
 Gram matrices of any rank and arbitrary positive definite integer
@@ -265,8 +506,12 @@ for the separate small-rank rational API.
 ## 4. Category-equation basics
 
 The underlying python-category-equations library represents expressions
-as directed connections with exposed left and right interfaces. A
-connector is a callback invoked when a term is evaluated. The factory
+as directed connections between labels. A directed connection, or
+**edge**, is an ordered pair (origin, destination), like an arrow
+from one node to another. An **interface** is the set of labels still
+available to connect to another expression on that side. A
+connector is a Python function called for each stored edge when a
+term is evaluated. The factory
 `from_operator` returns `I`, `O` and `C` bound to that connector.
 
 For ordinary labels (without special I/O passage):
@@ -375,20 +620,27 @@ its inclusions; the graph alone does not determine the Euclidean metric.
 ## 6. From a system of connections back to a lattice
 
 The reverse direction is useful for symbolic simplification. Given
-an ordinary category expression with binary adjacency matrix $A$,
-the row-incidence embedding assigns an integer coefficient to each
-row and uses the positive definite Gram form
+an ordinary category expression, make a **binary adjacency matrix**
+$A$: one row per origin label, one column per destination label,
+with entry $1$ for an existing edge and $0$ otherwise. The
+row-incidence embedding treats each row as a generator and assigns
+an integer coefficient to it. It uses the positive definite Gram form
 
 ```math
 G=AA^T+\lambda I,\qquad \lambda\gt 0.
 ```
 
-Here $I$ is the identity matrix, not the category literal `I`. The positive
-regularizer ensures that every nonzero vector has positive squared
-length even when the incidence matrix has dependent rows. In this
-metric, the squared norm of the difference between two row basis
-vectors counts the size of their symmetric difference plus twice
-the regularizer. Short differences can therefore suggest shared
+Here $AA^T$ is the table of dot products between the rows: its
+diagonal counts destinations of each origin and its off-diagonal
+entries count destinations shared by two origins. $I$ is the
+identity matrix (ones on the diagonal, zeros elsewhere), not the
+category literal `I`. The positive number $\lambda$ (lambda) is
+called a **regularizer**: adding it to the diagonal gives every
+nonzero coefficient vector positive squared length even when the
+rows are dependent. In this metric, the squared norm of the
+difference between two row basis vectors counts destinations
+belonging to exactly one of the two rows (their symmetric
+difference) plus twice the regularizer. Short differences can therefore suggest shared
 neighborhoods worth factoring.
 
 The following example has six common destinations and one distinct
@@ -427,8 +679,9 @@ and [lazy lattice constructors](lazy-lattice.md) for the details.
 So far we constructed or verified equations between known terms.
 An equation system can also ask for unknown terms that satisfy several
 constraints simultaneously. The finite typed solver restricts unknowns
-to specified contextual intervals and checks the actual category
-products; it does not solve arbitrary integer polynomial equations.
+to specified contextual intervals (lower and upper bounds in
+the order of allowed interfaces and stored edges, with compatible
+types) and checks the actual category products; it does not solve arbitrary integer polynomial equations.
 
 For a small example from the exact solver, let $z$ be an ordinary term
 with no edges or interfaces and let $h$ have a single frozen loop and no
@@ -454,8 +707,12 @@ True
 
 ```
 
-There are two incomparable minimal solutions, not a unique least
-solution. The example uses a finite typed contextual order, separate
+A **minimal solution** is one for which no strictly smaller allowed
+solution exists in the componentwise contextual order (compare each
+unknown separately). A **least solution** would have to be smaller
+than or equal to every solution. Here there are two minimal
+solutions that cannot be ordered relative to one another, so
+there is no least solution. The example uses a finite typed contextual order, separate
 from the Euclidean lattice in Sections 1–3. See
 [simultaneous equations](simultaneous-equations.md) for inequalities and
 [exact category equations](exact-equations.md) for equalities and
