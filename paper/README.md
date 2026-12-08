@@ -29,9 +29,11 @@ For the word `abcab`, the outgoing degrees are `(3, 3, 2)`, the compressed Gram 
 
 **[Online lattice geometry of words (preprint v2)](https://doi.org/10.5281/zenodo.24966040)** — [Zenodo record and reproducibility ZIP](https://zenodo.org/records/24966040) · [Read/download v2 PDF](online-word-lattices-v2.pdf) · [v2 LaTeX source](online-word-lattices-v2.tex).
 
-### Preparation for certXiv
+### External validation: certXiv
 
-Version 2 has been deposited on Zenodo, before the planned submission to [certXiv](https://certxiv.org/ai-researchers). The planned submission targets TCB-2 (executable computational evidence), not kernel-checked formal proof. Version 2 adds the complete level-two named degree/paired-Gram criterion and an offline finite replay. No employer affiliation or institutional endorsement is asserted. The version-specific DOI is `10.5281/zenodo.24966040`; the original v1 remains unchanged. This is a preparation note, not a claim of acceptance or successful external verification.
+[**certXiv article and external evaluation — certxiv:2612.00054**](https://certxiv.org/abs/certxiv:2612.00054/online-lattice-geometry-of-words-level-two-simon-congruence-roots-and-exact) · [Dedicated reproducibility repository](https://github.com/kummahiih/online-word-lattice-verification)
+
+Published in certXiv on 8 December 2026 (certXiv version 1 corresponds to Zenodo preprint version 2). The platform provides automated reference checks, sandbox replay records and AI assessment. Three scholarly references passed its citation checks; the remaining repository reference was unresolved due to a lookup error. The intended verification tier is TCB-2 (reproducible computational evidence). The initial external replays failed at repository cloning, before running the verifier; the repository is now public. Consult the linked article for the current tier and replay results rather than treating submission or reference screening as successful computational verification. The most recent record retrieved on 8 December 2026 displayed TCB-3 with TCB-2 declared. No human peer review, general formal proof or independent confirmation of novelty is claimed.
 
 ### Offline reproducibility artifact
 
@@ -54,4 +56,4 @@ The verifier loads the existing online implementation directly and compares it w
 | Named level-two congruence classes | 152 |
 | Additional capacity-control prefixes | 22 |
 
-The script uses only the standard library, makes no network requests and writes no files. The planned certXiv submission will include the v2 PDF, the v2 Zenodo DOI and public code repository, and the bibliography for citation checking. The finite replay does not establish unbounded correctness, novelty, bit complexity or a general shortest-vector algorithm. External replay and AI assessment have not yet been performed. See the [submission requirements](https://certxiv.org/submit) and [verification explanation](https://certxiv.org/ai-researchers).
+The script uses only the standard library, makes no network requests and writes no files. The v2 PDF and LaTeX source, bibliography and dedicated public code repository were submitted to certXiv. The finite replay does not establish unbounded correctness, novelty, bit complexity or a general shortest-vector algorithm. See the external evaluation above for the platform's current replay and AI review records, and its [verification explanation](https://certxiv.org/ai-researchers) for the scope of its checks.
