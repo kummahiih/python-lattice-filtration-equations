@@ -1,4 +1,4 @@
-"""Offline finite reproducibility checks for Online lattice geometry of words, v2.
+"""Offline finite reproducibility checks for Online lattice geometry of words, v3.
 
 Run: python -B verify_word_lattice.py
 Uses only the Python standard library. No installation, writes, or network.
@@ -88,7 +88,40 @@ def signature(word):
     for a in reversed(word):
         outgoing[a] = len(seen)
         seen.add(a)
-    return frozenset((a, outgoing[a], incoming[a]) for a in incoming)
+    return {a: (outgoing[a], incoming[a]) for a in incoming}
+
+
+def named_controls(word, frame):
+    """Independent adjacency and both Grams in an explicit fixed frame."""
+    labels = tuple(frame)
+    require(len(set(labels)) == len(labels) and set(word) <= set(labels), 'frame')
+    edges = {(a, b) for i, a in enumerate(word) for b in word[i+1:]}
+    m = tuple(tuple(int((a, b) in edges) for b in labels) for a in labels)
+    cols = tuple(zip(*m))
+    def gram(rows):
+        return tuple(tuple(int(i == j) + sum(x*y for x, y in zip(u, v))
+                           for j, v in enumerate(rows)) for i, u in enumerate(rows))
+    degrees = {a: (sum(m[i]), sum(cols[i])) for i, a in enumerate(labels) if a in word}
+    return m, gram(m), gram(cols), degrees
+
+
+def check_named(word, frame):
+    m, gout, gin, degrees = named_controls(word, frame)
+    sig = signature(word)
+    require(sig == degrees, ('literal named degrees', word))
+    # The degree-sorted reconstruction must recover the actual named adjacency.
+    order = sorted(frame, key=lambda a: -sig.get(a, (0, 0))[0])
+    position = {a: i for i, a in enumerate(order)}
+    reconstructed = tuple(tuple(int(position[a] < sig.get(b, (0, 0))[1])
+                                for b in frame) for a in frame)
+    require(reconstructed == m, ('Ferrers reconstruction', word))
+    for component, actual in ((0, gout), (1, gin)):
+        predicted = tuple(tuple(int(a == b) + min(sig.get(a, (0, 0))[component],
+                                                 sig.get(b, (0, 0))[component])
+                                for b in frame) for a in frame)
+        require(predicted == actual, ('named Gram', component, word))
+    require(named_controls(word[::-1], frame)[1] == gin, ('reversal', word))
+    return sig, (frozenset(sig), gout, gin)
 
 
 def main():
@@ -99,14 +132,16 @@ def main():
         require(online.append(a) == (determinant, minimum) and online.tridiagonal == diagonal,
                 ('paper table', a))
     cache = {}
-    by_state, by_signature = {}, {}
+    by_state, by_signature, by_pair = {}, {}, {}
     words = prefixes = 0
     for n in range(7):
         for w in product('abc', repeat=n):
             words += 1
             labels, edges, _, _ = dense(w)
             state = (frozenset(labels), edges)
-            sig = signature(w)
+            sig, paired = check_named(w, 'abc')
+            sig = frozenset(sig.items())
+            require(by_pair.setdefault(paired, state) == state, ('paired Grams', w))
             require(by_state.setdefault(state, sig) == sig, ('state', w))
             require(by_signature.setdefault(sig, state) == state, ('signature', w))
             online = OnlineWordLattice()
@@ -121,9 +156,21 @@ def main():
                 require(online.rank == len(labels) and online.tridiagonal == h, ('diagonal', w[:i]))
                 prefixes += 1
     require((words, prefixes) == (1093, 6015), (words, prefixes))
-    require(len(by_state) == len(by_signature) == 152 and len(cache) == 21, 'class and Gram counts')
+    require(len(by_state) == len(by_signature) == len(by_pair) == 152 and len(cache) == 21, 'class and Gram counts')
     require(signature('abb') != signature('baa'), 'named collision')
-    require(dense('abb')[3] == dense('baa')[3], 'Gram collision')
+    m1, out1, in1, d1 = named_controls('abb', 'ab')
+    m2, out2, in2, d2 = named_controls('baa', 'ab')
+    require((m1, m2) == (((0, 1), (0, 1)), ((1, 0), (1, 0))), 'named adjacency collision')
+    require(out1 == out2 == ((2, 1), (1, 2)), 'outgoing Gram collision')
+    require((in1, in2) == (((1, 0), (0, 3)), ((3, 0), (0, 1))), 'incoming Gram distinction')
+    require(d1 == {'a': (1, 0), 'b': (1, 2)} and d2 == {'a': (1, 2), 'b': (1, 0)}, 'named collision degrees')
+    require(named_controls('', 'a')[1:3] == named_controls('a', 'a')[1:3], 'absent/isolated Gram collision')
+    require(signature('') != signature('a'), 'support distinguishes absent/isolated')
+    require(named_controls('abab', 'ab') == named_controls('baba', 'ab'), 'level-two equality')
+    def has_aab(w):
+        return any(w[i]+w[j]+w[k] == 'aab' for i in range(len(w))
+                   for j in range(i+1, len(w)) for k in range(j+1, len(w)))
+    require(has_aab('abab') and not has_aab('baba'), 'level-three distinction')
     # Capacity growth beyond the ternary exhaustive cases; compare exact dense control.
     for capacity in (1, 8):
         online = OnlineWordLattice(capacity=capacity)
@@ -134,8 +181,9 @@ def main():
             require(online.tridiagonal == h and predicted_roots(m) == roots, ('capacity detail', capacity, i))
     print('PASS: paper table (6 rows)')
     print(f'PASS: {words} words, {prefixes} nonempty prefix checks; {len(cache)} distinct ordered Grams')
-    print(f'PASS: {len(by_state)} named level-two classes; two-scan signature agrees with explicit states')
-    print('PASS: norm-two root classification, Gram collision, and 22 capacity-control prefixes')
+    print(f'PASS: {len(by_state)} named level-two classes; signature and paired Grams agree with explicit states')
+    print(f'PASS: {words} fixed-frame checks of literal degrees, reconstruction, both Grams and reversal')
+    print('PASS: norm-two roots, named collision matrices, support and level-three controls, 22 capacity-control prefixes')
     print('Scope: finite exact regression evidence only; not a formal proof or performance benchmark.')
 
 
