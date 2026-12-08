@@ -25,9 +25,13 @@ For the word `abcab`, the outgoing degrees are `(3, 3, 2)`, the compressed Gram 
 
 [**CXLI — Efficiently testing Simon’s congruence with the lattice API**](../doc/simon-congruence.md) — a worked companion to the [STACS 2021 paper](https://doi.org/10.4230/LIPIcs.STACS.2021.34), including exact compressed level-two testing, paired incidence Grams and online examples.
 
-## Version 2 and preparation for certXiv
+## Version 2 — 8 December 2026
 
-A revision of the online word-lattice preprint is being prepared for deposit as a new version of the existing Zenodo record, **before** submission to [certXiv](https://certxiv.org/ai-researchers). The planned submission targets TCB-2 (executable computational evidence), not kernel-checked formal proof. Version 2 adds the complete level-two named degree/paired-Gram criterion and an offline finite replay. No employer affiliation or institutional endorsement is asserted. The new Zenodo version DOI and PDF link will be recorded here after publication; the original v1 remains unchanged. This is a preparation note, not a claim of acceptance or successful external verification.
+**[Online lattice geometry of words (preprint v2)](https://doi.org/10.5281/zenodo.24966040)** — [Zenodo record and reproducibility ZIP](https://zenodo.org/records/24966040) · [Read/download v2 PDF](online-word-lattices-v2.pdf) · [v2 LaTeX source](online-word-lattices-v2.tex).
+
+### Preparation for certXiv
+
+Version 2 has been deposited on Zenodo, before the planned submission to [certXiv](https://certxiv.org/ai-researchers). The planned submission targets TCB-2 (executable computational evidence), not kernel-checked formal proof. Version 2 adds the complete level-two named degree/paired-Gram criterion and an offline finite replay. No employer affiliation or institutional endorsement is asserted. The version-specific DOI is `10.5281/zenodo.24966040`; the original v1 remains unchanged. This is a preparation note, not a claim of acceptance or successful external verification.
 
 ### Offline reproducibility artifact
 
