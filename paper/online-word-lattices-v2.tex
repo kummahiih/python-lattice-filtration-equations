@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{pdftitle={Online lattice geometry of words},pdfauthor={Pauli Rikula},colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Online lattice geometry of words:\\Level-two Simon congruence, roots and exact invariants}
+\author{Pauli Rikula\\Independent researcher}
+\date{Preprint v2 --- 8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We associate an integral lattice to a word using its binary scattered-subword relation of length two. A unimodular difference basis makes its Gram matrix tridiagonal. Appending a letter changes at most two diagonal entries, counting a newly appended entry. A segment tree maintains the exact determinant and squared first minimum in amortized \(O(\log(m+1))\) arithmetic operations per letter and \(O(m)\) integer cells, where \(m\) is the observed alphabet size. We classify the norm-two roots and show that the named outgoing and incoming degree signatures, equivalently two named incidence Grams together with support, determine level-two Simon congruence. A small dependency-free verifier checks the numerical table, finite congruence classes, roots, and online updates against independent dense controls. The construction connects singleton optional-factor category products to Simon congruence and is inspired by Ukkonen's online suffix-tree construction.
+\end{abstract}
+\noindent\textbf{Version note.} Version 2 extends the \href{https://zenodo.org/records/24938394}{v1 preprint} (7 December 2026) with the paired-Gram criterion and an offline reproducibility protocol. The online algorithm is unchanged. This is an exploratory independent research preprint, not a peer-reviewed or formally certified result.
+
+\section{Motivation and scope}
+Ukkonen's online suffix-tree construction \cite{ukkonen} explicitly inspires our incremental approach. We use scattered subsequences rather than contiguous substrings and maintain lattice invariants rather than a suffix tree. Linear-time algorithms for general Simon congruence already exist \cite{simon}; structured minimum matrices likewise have an established literature \cite{minmax}. Our focus is the word-specific update law and its geometric consequences. Novelty relative to the broader literature remains to be established. We do not claim a new general-k congruence algorithm or general shortest-vector algorithm.
+
+\section{The word lattice}
+Let \(w=a_1\cdots a_n\) have observed support \(S\) of size \(m\). Let \(M_{ab}=1\) if \(ab\) is a scattered subword and zero otherwise. A loop records at least two occurrences. Level-two Simon congruence is equality of the named support and this relation. In the balanced singleton part of the category algebra \cite{repo}, the optional product \(P(w)=\prod_i(C(a_i)+I)\) has support \(S\), identity pass-through, and edge relation \(M\): appending a factor preserves old edges and joins each old letter to the new one. The empty product is the balanced unit \(C(I)\), not literal \(I\). The remaining results depend only on the word relation.
+
+Define \(L(w)\) on \(\mathbb Z^m\) by \(G=I_m+MM^T\). Order the letters by first occurrence, and let \(d_i\) be their outgoing degrees. Since an edge exists exactly when the first occurrence of its source strictly precedes the last occurrence of its target, the row neighborhoods are nested and
+\[
+ d_1\ge\cdots\ge d_m,\qquad G_{ij}=\delta_{ij}+\min(d_i,d_j).
+\]
+The lattice map forgets some contextual information: \(\mathtt{abb}\) and \(\mathtt{baa}\) have identical named Grams but different relations.
+
+\begin{lemma}
+Put \(d_{m+1}=0\), \(g_i=d_i-d_{i+1}\) and \(p_i=\sum_{j=1}^i x_j\). Then \(x^TGx=\sum_i x_i^2+\sum_i g_i p_i^2\). In the unimodular basis \(b_i=e_i-e_{i+1}\) for \(i<m\), \(b_m=e_m\), the Gram \(H\) is tridiagonal with off-diagonal entries \(-1\) and
+\[
+ h_i=2+d_i-d_{i+1}\ (i<m),\qquad h_m=1+d_m.
+\]
+\end{lemma}
+\begin{proof}
+The minimum matrix is the sum of \(g_i u_i u_i^T\), where \(u_i\) indicates the first \(i\) coordinates. In the new basis \(p_i=y_i\) and \(x_i=y_i-y_{i-1}\), with \(y_0=0\). Substitution gives the stated Gram.
+\end{proof}
+\begin{theorem}
+For nonempty support the squared first minimum is \(\min_i h_i\).
+\end{theorem}
+\begin{proof}
+If \(p_m\ne0\), the energy is at least \(1+d_m\). Otherwise a nonzero vector has at least two nonzero coordinates and some nonzero \(p_i\) for \(i<m\), giving energy at least \(2+\min_{i<m}g_i\). The latter case is absent in rank one. The basis vectors attain the bounds.
+\end{proof}
+\begin{theorem}
+The norm-two vectors are exactly
+\[
+ \{\pm e_i:d_i=1\}\cup\{\pm(e_i-e_j):i<j,\ d_i=d_j\}.
+\]
+\end{theorem}
+\begin{proof}
+Since \(G\succeq I\), candidates have one or two signed unit coordinates. A unit has squared norm \(1+d_i\), a difference \(2+|d_i-d_j|\), and a sum \(2+d_i+d_j+2\min(d_i,d_j)\). The sum case requires two zero degrees, impossible since every letter except the final first-occurring one has a later distinct first occurrence.
+\end{proof}
+A degree block of size \(t\) and degree at least two generates an \(A_{t-1}\) root lattice; a degree-one block generates \(A_t\), with Gram \(I_t+\mathbf1\mathbf1^T\). These blocks are mutually orthogonal since the difference roots have coordinate sum zero. This is not a classification of canonical slope filtrations.
+
+\section{A complete level-two signature}
+For each named observed letter let \(d(a)\) and \(c(a)\) be the outgoing and incoming degrees. On a common named frame (including absent labels if desired) define
+\[
+ G_{\mathrm{out}}=I+MM^T,\qquad G_{\mathrm{in}}=I+M^TM.
+\]
+The incoming Gram is the outgoing Gram of the reversed word. The regularizer is one in both matrices.
+\begin{theorem}
+Two words are level-two Simon congruent if and only if their observed supports and both named incidence Grams coincide. Equivalently, the named dictionary \(a\mapsto(d(a),c(a))\) on the observed support coincides.
+\end{theorem}
+\begin{proof}
+Congruence gives the same support and adjacency, hence the same Grams and degrees. Conversely, order rows by decreasing outgoing degree; nested neighborhoods imply identical rows at any tie. Each column consists of an initial segment of ones of length equal to its incoming degree. Thus the two named degree lists uniquely reconstruct the adjacency, independently of tie order. The diagonal entries of the two Grams, minus one, are precisely these degrees. Support is needed on a fixed frame because an isolated observed label and an absent label have the same zero row and column.
+\end{proof}
+Two scans suffice: a forward scan records the number of distinct preceding letters at the last occurrence, and a backward scan records the number of distinct following letters at the first occurrence. This tests congruence in expected linear time under constant-cost hashing, with \(O(m)\) dictionary/set space and access to the word in both directions. The repository implementation materializes the word as a tuple. Dense Gram construction is unnecessary for equality testing.
+
+In the named frame \((a,b)\), \(\mathtt{abb}\) and \(\mathtt{baa}\) have the same outgoing Gram \(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\), but incoming Grams \(\mathrm{diag}(1,3)\) and \(\mathrm{diag}(3,1)\). Their distinct loops distinguish the words. Conversely \(\mathtt{abab}\) and \(\mathtt{baba}\) are level-two congruent but are distinguished at level three by \(\mathtt{aab}\). The theorem applies only to named level-two relations, not arbitrary lattice isometries or general Simon levels.
+
+\section{Online update theorem}
+Store for each observed letter \(a\) the count \(r(a)\) of distinct first occurrences strictly preceding its last occurrence.
+\begin{theorem}
+On appending an old letter \(a\), set \(r=r(a)\). The degrees change by \(d_i'=d_i+\mathbf1_{i>r}\). For \(0<r<m\), only \(h_r\) decreases by one and \(h_m\) increases by one. For \(r=0<m\), only \(h_m\) increases; for \(r=m\), nothing changes. On appending a new letter, the old terminal entry increases by two (if present) and a new terminal entry one is appended.
+\end{theorem}
+\begin{proof}
+For an old letter only its column changes: previously the first \(r\) entries were one and now all are one. Consecutive differences cancel the degree increments except at the indicated boundary. A new letter adds a column of ones in the old rows and a zero new row. The terminal formula follows directly.
+\end{proof}
+In either case update \(r(a)\) to the rank before appending. Other counts remain unchanged. No word positions need be retained.
+
+\section{Dynamic determinant and complexity}
+The continuant recurrence is \(D_j=h_jD_{j-1}-D_{j-2}\), with \(D_0=1,D_{-1}=0\). Thus
+\[
+ \binom{D_m}{D_{m-1}}=T(h_m)\cdots T(h_1)\binom10,\quad
+ T(h)=\begin{pmatrix}h&-1\\1&0\end{pmatrix}.
+\]
+A segment tree stores interval products (right times left) and interval minima. Unused leaves have identity product and no minimum. The root gives \(\det G=\det H\), the squared covolume, and the squared first minimum. Each append edits at most two leaves, costing \(O(\log(m+1))\) amortized operations. Doubling a full tree costs \(O(m)\) and rebuild costs sum to \(O(M)\) for final rank \(M\). With expected constant-time dictionary access, total cost is \(O(n\log(M+1))\) arithmetic operations; space is \(O(m)\) integer cells for nonempty words. Scalar queries cost \(O(1)\) operations. Empty determinant is one and empty minimum undefined. Preallocated capacity \(C\) instead costs \(O(C)\) space and \(O(\log(C+1))\) tree updates. These are not bit-complexity bounds, and materializing or serializing outputs has its own cost. The online scalar queries alone do not decide congruence.
+
+\section{Example and executable evidence}
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Prefix&Diagonal&Determinant&Squared minimum\\\midrule
+a&(1)&1&1\\
+ab&(3,1)&2&1\\
+abc&(3,3,1)&5&1\\
+abca&(3,3,2)&13&2\\
+abcab&(2,3,3)&13&2\\
+abcabc&(2,2,4)&10&2\\\bottomrule
+\end{tabular}
+\end{center}
+Adding edges can decrease the determinant. The existing module uses exact Python integers and no extra dependencies. The archival files include the verifier \texttt{verify\_word\_lattice.py} and the implementation \texttt{online\_word\_lattice.py}. The same verifier is intended for the root of the public repository. Run in either location:
+\begin{verbatim}
+python -B verify_word_lattice.py
+\end{verbatim}
+The checker loads the actual online implementation directly without importing the rest of the library, installing dependencies, writing files, or using network access. The independent oracle constructs the explicit binary adjacency, forms the dense Gram, evaluates its determinant by the Leibniz formula, computes the difference-basis diagonal from dense entries, and enumerates bounded integer coefficients for shortest vectors and all norm-two roots. Because \(G\succeq I\), a unit-vector upper bound \(B\) ensures that all candidates for the minimum or squared norm two are within the Euclidean squared coefficient bound \(\max(2,B)\). The empty lattice is handled separately.
+
+\begin{center}
+\begin{tabular}{lr}\toprule
+Finite reproducibility check & Count\\\midrule
+Displayed prefix table rows & 6\\
+Words over three letters, lengths 0--6 & 1,093\\
+Nonempty prefix checks (with repetitions) & 6,015\\
+Distinct ordered dense Grams of those prefixes & 21\\
+Distinct named congruence classes & 152\\
+Additional capacity-control prefixes & 22\\\bottomrule
+\end{tabular}
+\end{center}
+The signature is checked in both directions against explicit named states, and the root formula against the enumerated norm-two vectors. The named Gram collision is checked separately. Two runs of an eleven-letter sequence compare growing and preallocated trees up to rank five. The word count is \(\sum_{k=0}^6 3^k\); the prefix count is \(\sum_{k=1}^6 k3^k\). The script prints the counts and exits with an error on discrepancy. The reference checks reproduce finite examples, not unbounded correctness. They do not measure asymptotic complexity, validate all proofs, or establish novelty.
+
+The original, larger repository regression is also available from an installed checkout:
+\begin{verbatim}
+python -m lattice_filtration_equations.online_word_lattice --verify
+\end{verbatim}
+Its default loop contains \(\sum_{k=1}^8 k4^k=669924\) nonempty prefix checks. It is separate from the bounded replay target and is not required for it.
+
+\section{Further work and disclosure}
+Dynamic canonical slope filtrations, successive minima maintenance, higher Simon levels, and bit-complexity estimates remain further research. Chapter CXL of \cite{repo} develops the static successive-minima and inverse-factorization results; Chapter CXLI explains the paired-Gram criterion and its limitations. No new Lean formalization is claimed. The intended external evaluation is computational reproduction (certXiv TCB-2), not a claim that the manuscript has passed that platform's replay or that a machine has proved the theorems.
+
+\paragraph{AI assistance.}
+OpenAI ChatGPT was used in collaborative mathematical exploration, drafting proofs and prose, developing example code and designing verification tests, including the v2 replay. The manuscript is an exploratory preprint; AI assistance is not independent peer review. The human author is responsible for assessing the claims before further dissemination.
+
+\begin{thebibliography}{9}
+\bibitem{ukkonen} E. Ukkonen, On-line construction of suffix trees, Algorithmica 14 (1995), 249--260. \url{https://doi.org/10.1007/BF01206331}.
+\bibitem{simon} P. Gawrychowski, M. Kosche, T. Ko{\ss}, F. Manea, S. Siemer, Efficiently testing Simon's congruence, STACS 2021, LIPIcs 187, 34:1--34:18. \url{https://doi.org/10.4230/LIPIcs.STACS.2021.34}.
+\bibitem{minmax} Y. Khiar, E. Mainar, E. Royo-Amondarain, Factorizations and accurate computations with min and max matrices, Symmetry 17 (2025), 684. \url{https://doi.org/10.3390/sym17050684}.
+\bibitem{repo} python-lattice-filtration-equations, Chapters CXL and CXLI. \url{https://github.com/kummahiih/python-lattice-filtration-equations}.
+\end{thebibliography}
+\end{document}
