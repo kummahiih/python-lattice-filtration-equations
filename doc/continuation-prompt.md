@@ -285,3 +285,7 @@ Verify bibliographic details and hypotheses before use.
 [Application examples](../README.md#library-application-examples) ·
 [Research neighbors](../neighbors.md) · [Benchmark subpage](benchmarks.md) ·
 [Lean scope](../lean/README.md)
+
+## CXLII — full saturated agreement kernels
+
+The proposed increment [CXLII](saturated-agreement.md) extends CXXXIX by constructing an integral unimodular chart for the complete common detector kernel. The certificate checks determinant, annihilation and complementary rank separately, then checks the induced metric and actual restricted equality. It is not necessarily the full equalizer of the final matrices. No new source theorem or normal-form algorithm is claimed. Accept after exact-head Python and Lean CI. Next, study the intrinsic canonical filtration of the agreement lattice (within the supported solver charts), distinguishing it from the ambient filtration; compare the two with existing minima-filtration examples before introducing a new API.
