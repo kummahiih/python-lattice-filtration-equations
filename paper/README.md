@@ -25,6 +25,22 @@ For the word `abcab`, the outgoing degrees are `(3, 3, 2)`, the compressed Gram 
 
 [**CXLI — Efficiently testing Simon’s congruence with the lattice API**](../doc/simon-congruence.md) — a worked companion to the [STACS 2021 paper](https://doi.org/10.4230/LIPIcs.STACS.2021.34), including exact compressed level-two testing, paired incidence Grams and online examples.
 
+## Version 3 — revised after external assessment
+
+**[Online lattice geometry of words (preprint v3)](https://doi.org/10.5281/zenodo.24988676)** — [Zenodo record and reproducibility ZIP](https://zenodo.org/records/24988676) · [Read/download v3 PDF](online-word-lattices-v3.pdf) · [v3 LaTeX source](online-word-lattices-v3.tex) · [v3 BibTeX references](references-v3.bib).
+
+Version 3 responds to the certXiv referee report on Zenodo v2. It credits classical Ferrers/lonesum reconstruction, clarifies the alphabet assumption in the Simon-congruence literature, focuses the contribution on the online lattice update theorem, and explains the general balanced multiplication rule before deriving its optional-factor specialization. The online algorithm is unchanged. The stronger verifier checks literal named degrees, reconstructed adjacency, both incidence Grams and reversal on a fixed frame.
+
+The v3 verifier passed Python 3.10 and 3.12 CI ([PR #238](https://github.com/kummahiih/python-lattice-filtration-equations/pull/238), [CI run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/48174085564)). This is finite regression evidence, not formal proof of the general theorems. A certXiv revision corresponding to Zenodo v3 is not yet confirmed.
+
+
+Archived SHA-256 checksums (Zenodo record 24988676):
+
+- `Pauli_Rikula_Online_Lattice_Geometry_of_Words_v3.pdf`: `1da2c39e9d00693bdc55b741187373af1258e2dec4d1204cf6703b28696243ce`
+- `word-lattice-v3-reproducibility.zip`: `945810464033c8e8e79b9616124f2e859d1a1addc4cb79e4baa1563a17ebecd8`
+
+The ZIP provenance note records a different PDF byte hash; a fresh local build from its LaTeX source matched the supplied PDF on all seven rendered pages. The published PDF is preserved unchanged.
+
 ## Version 2 — 8 December 2026
 
 **[Online lattice geometry of words (preprint v2)](https://doi.org/10.5281/zenodo.24966040)** — [Zenodo record and reproducibility ZIP](https://zenodo.org/records/24966040) · [Read/download v2 PDF](online-word-lattices-v2.pdf) · [v2 LaTeX source](online-word-lattices-v2.tex).
@@ -35,7 +51,7 @@ For the word `abcab`, the outgoing degrees are `(3, 3, 2)`, the compressed Gram 
 
 Published in certXiv on 8 December 2026 (certXiv version 1 corresponds to Zenodo preprint version 2). The platform provides automated reference checks, sandbox replay records and AI assessment. Three scholarly references passed its citation checks; the remaining repository reference was unresolved due to a lookup error. The intended verification tier is TCB-2 (reproducible computational evidence). The initial external replays failed at repository cloning, before running the verifier; the repository is now public. Consult the linked article for the current tier and replay results rather than treating submission or reference screening as successful computational verification. The most recent record retrieved on 8 December 2026 displayed TCB-3 with TCB-2 declared. No human peer review, general formal proof or independent confirmation of novelty is claimed.
 
-### Offline reproducibility artifact
+### Offline reproducibility artifact (current v3 verifier)
 
 From the repository root, without installing the library or any third-party packages:
 
@@ -43,7 +59,7 @@ From the repository root, without installing the library or any third-party pack
 python -B verify_word_lattice.py
 ```
 
-[Verification script](../verify_word_lattice.py) · [Online implementation](../src/lattice_filtration_equations/online_word_lattice.py) · [Machine-readable references (BibTeX)](references.bib)
+[Verification script](../verify_word_lattice.py) · [Online implementation](../src/lattice_filtration_equations/online_word_lattice.py) · [v3 machine-readable references (BibTeX)](references-v3.bib) · [Archived v2 references](references.bib)
 
 The verifier loads the existing online implementation directly and compares it with independent explicit adjacency, dense Gram, Leibniz determinant and bounded integer-vector controls. Its deterministic counts are:
 
@@ -54,6 +70,7 @@ The verifier loads the existing online implementation directly and compares it w
 | Nonempty prefix checks, with repetitions | 6,015 |
 | Distinct ordered dense Grams | 21 |
 | Named level-two congruence classes | 152 |
+| Fixed-frame degree, adjacency, paired-Gram and reversal checks | 1,093 |
 | Additional capacity-control prefixes | 22 |
 
 The script uses only the standard library, makes no network requests and writes no files. The v2 PDF and LaTeX source, bibliography and dedicated public code repository were submitted to certXiv. The finite replay does not establish unbounded correctness, novelty, bit complexity or a general shortest-vector algorithm. See the external evaluation above for the platform's current replay and AI review records, and its [verification explanation](https://certxiv.org/ai-researchers) for the scope of its checks.
