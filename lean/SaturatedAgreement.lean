@@ -12,7 +12,7 @@ theorem kernel_chart_iff {K Q A B : Type} (chart : K × Q → A)
     (coords : A → K × Q) (zero : Q) (outZero : B)
     (detector : A → B) (tail : Q → B)
     (rightInv : ∀ x, chart (coords x) = x)
-    (leftInv : ∀ z, coords (chart z) = z)
+    (_leftInv : ∀ z, coords (chart z) = z)
     (factor : ∀ z, detector (chart z) = tail z.2)
     (tailKernel : ∀ q, tail q = outZero ↔ q = zero)
     (x : A) :
@@ -44,7 +44,7 @@ theorem integer_kernel_saturated {D : Type} (a : Int) (ha : a ≠ 0)
     (values : D → Int) (h : ∀ d, a * values d = 0) :
     ∀ d, values d = 0 := by
   intro d
-  exact (mul_eq_zero.mp (h d)).resolve_left ha
+  exact (Int.mul_eq_zero.mp (h d)).resolve_left ha
 
 /-- A concrete mixed-vector kernel, rather than a whole-coordinate block. -/
 def mixedChart (z : (Int × Int) × (Int × Int)) :
@@ -73,7 +73,7 @@ theorem mixed_kernel (x : (Int × Int) × (Int × Int)) :
     · apply Prod.ext <;> simp [mixedChart, mixedCoords] <;> omega
   · intro z
     apply Prod.ext
-    · simp [mixedChart, mixedDetector]
+    · simp [mixedChart, mixedDetector] <;> omega
     · rfl
   · intro q
     rfl
