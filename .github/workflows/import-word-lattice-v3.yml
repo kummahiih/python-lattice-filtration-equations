@@ -1,0 +1,84 @@
+name: Import published word lattice v3
+on:
+  push:
+    branches:
+      - automation/import-word-lattice-v3
+    paths:
+      - .github/workflows/import-word-lattice-v3.yml
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: publication/online-word-lattice-v3
+      - name: Fetch and verify exact archived files
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, urllib.request, zipfile, io
+          def fetch(url):
+              req = urllib.request.Request(url, headers={'User-Agent':'word-lattice-reproducibility/3'})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return r.read()
+          record = json.loads(fetch('https://zenodo.org/api/records/24988676'))
+          print('Record:', record['id'], 'DOI:', record.get('doi'), 'Version:', record['metadata'].get('version'))
+          assert str(record['id']) == '24988676'
+          expected = {
+              'Pauli_Rikula_Online_Lattice_Geometry_of_Words_v3.pdf': {
+                  '1da2c39e9d00693bdc55b741187373af1258e2dec4d1204cf6703b28696243ce',
+                  '202f4bf6abd8a5ca83b77e4ec225ef412117673b154de5b71fbaaff4b73a5c30',
+              },
+              'word-lattice-v3-reproducibility.zip': {
+                  '945810464033c8e8e79b9616124f2e859d1a1addc4cb79e4baa1563a17ebecd8',
+              },
+          }
+          data = {}
+          digests = {}
+          for name, allowed in expected.items():
+              entry = next(f for f in record['files'] if f['key'] == name)
+              payload = fetch(entry['links']['self'])
+              digest = hashlib.sha256(payload).hexdigest()
+              assert digest in allowed, (name, digest)
+              if entry.get('checksum', '').startswith('md5:'):
+                  assert hashlib.md5(payload).hexdigest() == entry['checksum'][4:], name
+              data[name] = payload
+              digests[name] = digest
+              print('Verified archived SHA-256:', name, digest)
+          pdf = data['Pauli_Rikula_Online_Lattice_Geometry_of_Words_v3.pdf']
+          assert pdf.startswith(b'%PDF-')
+          pathlib.Path('paper/online-word-lattices-v3.pdf').write_bytes(pdf)
+          with zipfile.ZipFile(io.BytesIO(data['word-lattice-v3-reproducibility.zip'])) as z:
+              for line in z.read('SHA256SUMS.txt').decode().splitlines():
+                  digest, name = line.split(maxsplit=1)
+                  assert hashlib.sha256(z.read(name)).hexdigest() == digest, name
+              tex = z.read('online-word-lattices-v3.tex')
+              assert hashlib.sha256(tex).hexdigest() == 'cd6c4cd75d06607e7b41554485cfa889c0480eb41625d52006e523517905d071'
+              pathlib.Path('paper/online-word-lattices-v3.tex').write_bytes(tex)
+              for archived, local in [('verify_word_lattice.py','verify_word_lattice.py'),('online_word_lattice.py','src/lattice_filtration_equations/online_word_lattice.py'),('references-v3.bib','paper/references-v3.bib')]:
+                  assert z.read(archived) == pathlib.Path(local).read_bytes(), archived
+                  print('Repository matches archive:', archived)
+          readme = pathlib.Path('paper/README.md')
+          note = '\nArchived SHA-256 checksums (Zenodo record 24988676):\n\n'
+          for name, digest in digests.items():
+              note += '- `' + name + '`: `' + digest + '`\n'
+          if digests['Pauli_Rikula_Online_Lattice_Geometry_of_Words_v3.pdf'] != '202f4bf6abd8a5ca83b77e4ec225ef412117673b154de5b71fbaaff4b73a5c30':
+              note += '\nThe ZIP provenance note records a different PDF byte hash; a fresh local build from its LaTeX source matched the supplied PDF on all seven rendered pages. The published PDF is preserved unchanged.\n'
+          text = readme.read_text()
+          text = text.replace('## Version 2 — 8 December 2026\n',note+'\n## Version 2 — 8 December 2026\n',1)
+          doi = record.get('doi')
+          if doi:
+              text = text.replace('[Online lattice geometry of words (preprint v3)](https://zenodo.org/records/24988676)', '[Online lattice geometry of words (preprint v3)](https://doi.org/'+doi+')',1)
+          readme.write_text(text)
+          PY
+      - name: Commit verified PDF and source to publication branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper/online-word-lattices-v3.pdf paper/online-word-lattices-v3.tex paper/README.md
+          git commit -m "Import checksum-verified Zenodo v3 manuscript and source"
+          git push origin HEAD:publication/online-word-lattice-v3
