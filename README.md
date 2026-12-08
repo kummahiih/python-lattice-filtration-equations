@@ -6,27 +6,9 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 **New to lattices or category equations?** Start with the [doctested introduction to lattices and lattice equation systems](doc/introduction.md), covering the definitions, canonical filtrations, equation operators and worked examples.
 
-## Research preprint
+## Research papers
 
-**[Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants (preprint v1)](https://zenodo.org/records/24938394)** — exact online lattice invariants, inspired by Esko Ukkonen's online suffix-tree construction. The manuscript includes an AI-assistance disclosure.
-
-[Read/download PDF](paper/online-word-lattices.pdf) · [LaTeX manuscript](paper/online-word-lattices.tex) · [Executable Python example](src/lattice_filtration_equations/online_word_lattice.py) · [Background: optional-factor products](doc/optional-factor-lattices.md)
-
-```sh
-python -m lattice_filtration_equations.online_word_lattice
-python -m lattice_filtration_equations.online_word_lattice --verify
-```
-
-[Worked structured-lattice SVP example](src/lattice_filtration_equations/structured_svp_examples.py):
-
-```sh
-python -m lattice_filtration_equations.structured_svp_examples
-```
-
-For the word `abcab`, the outgoing degrees are `(3, 3, 2)`, the compressed Gram diagonal is `(2, 3, 3)`, and the exact squared shortest length is 2. The example constructs genuine category terms, the explicit Euclidean basis, and a shortest-vector witness, then compares them with an independent dense control. Ukkonen's online construction is an inspiration, not a suffix-tree implementation or dependency. This algorithm concerns the word-derived min-Gram family, not general SVP or an attack on ML-KEM.
-
-
-[**CXLI — Efficiently testing Simon’s congruence with the lattice API**](doc/simon-congruence.md) — a worked companion to the [STACS 2021 paper](https://doi.org/10.4230/LIPIcs.STACS.2021.34), including exact compressed level-two testing, paired incidence Grams and online examples.
+[**Papers and reproducibility artifacts**](paper/README.md) — versioned preprints, PDF downloads, archival records, executable examples and preparation for independent computational replay.
 
 ## Install and run
 
