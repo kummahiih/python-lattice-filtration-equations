@@ -74,3 +74,11 @@ The verifier loads the existing online implementation directly and compares it w
 | Additional capacity-control prefixes | 22 |
 
 The script uses only the standard library, makes no network requests and writes no files. The v2 PDF and LaTeX source, bibliography and dedicated public code repository were submitted to certXiv. The finite replay does not establish unbounded correctness, novelty, bit complexity or a general shortest-vector algorithm. See the external evaluation above for the platform's current replay and AI review records, and its [verification explanation](https://certxiv.org/ai-researchers) for the scope of its checks.
+
+## Active research track — Arithmetic control of canonical filtrations
+
+**Working title: Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains.** This is an unpublished research track, separate from the archived word-lattice preprint. No manuscript, DOI, external assessment or priority claim is implied.
+
+[Research roadmap and publication gates](../doc/arithmetic-flag-control-roadmap.md) · [CXLVI: planar minimum-index and counting theorems](../doc/arithmetic-flag-control.md) · [CXLV: arithmetic agreement domains](../doc/arithmetic-agreement.md) · [Continuation prompt](../doc/continuation-prompt.md).
+
+The central question is inverse design: choose finite-index arithmetic restrictions that realize prescribed canonical lattice directions or flags while retaining verified symbolic transformation equality. The planar results follow from classical area geometry and Hermite normal form; the research roadmap tracks the literature audit, quantitative and higher-rank extensions, and the evidence required before a new preprint is justified.
