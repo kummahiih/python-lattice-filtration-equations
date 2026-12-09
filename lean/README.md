@@ -571,3 +571,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXLIV: exact short-span stages
 
 [SaturatedAgreement.lean](SaturatedAgreement.lean) adds `annihilator_stage_agreement`, `destabilizing_excludes_tie` and `tilted_minima_not_degree_split`: equal supplied spans have identical annihilators; the rank-two strict destabilization threshold contradicts the supplied tied-minimum area bound; the concrete determinant comparison is exact. The greedy enumeration, double-annihilator linear algebra and Euclidean bridge remain outside the Lean model.
+
+## CXLV: arithmetic intersections of agreement domains
+
+[ArithmeticGuards.lean](ArithmeticGuards.lean) adds `congruence_lift_iff`, `congruence_slack_unique` and `parity_changes_split`: equivalence of integer divisibility and lifted homogeneous equations, unique slack for nonzero moduli, and the concrete squared-determinant inequality. Matrix kernel projection, HNF computation, finite quotient cardinality and Python execution remain external.
