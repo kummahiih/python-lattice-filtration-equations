@@ -567,3 +567,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXLIII: intrinsic and inherited agreement flags
 
 [SaturatedAgreement.lean](SaturatedAgreement.lean) adds `intersection_chart`, `nested_saturation` and `inherited_length_reversal`: intersection coverage in a supplied kernel chart, transitive saturation under supplied integer scaling and the concrete length comparison. Canonicality, quotient metrics, chart construction and Python execution remain external.
+
+## CXLIV: exact short-span stages
+
+[SaturatedAgreement.lean](SaturatedAgreement.lean) adds `annihilator_stage_agreement`, `destabilizing_excludes_tie` and `tilted_minima_not_degree_split`: equal supplied spans have identical annihilators; the rank-two strict destabilization threshold contradicts the supplied tied-minimum area bound; the concrete determinant comparison is exact. The greedy enumeration, double-annihilator linear algebra and Euclidean bridge remain outside the Lean model.
