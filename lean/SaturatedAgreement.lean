@@ -114,14 +114,19 @@ theorem inherited_length_reversal : (9 : Int) < 3*3 + 4 := by decide
 /-! CXLIV: exact short-vector span stages. The finite prefix spanning
 property is supplied, rather than a formal proof of enumeration. -/
 
-/-- Two families with the same linear span have the same annihilators,
-when the span-to-annihilator equivalence is supplied in both directions. -/
-theorem annihilator_stage_agreement {X : Type}
-    (shortSpan selectedSpan : X → Prop)
+/-- Two supplied equal spans have identical annihilators.
+The greedy span-coverage premise is external. -/
+theorem annihilator_stage_agreement {X D : Type}
+    (shortSpan selectedSpan : X → Prop) (evaluate : D → X → Int)
     (covers : ∀ x, shortSpan x → selectedSpan x)
-    (lands : ∀ x, selectedSpan x → shortSpan x) (x : X) :
-    shortSpan x ↔ selectedSpan x :=
-  ⟨covers x, lands x⟩
+    (lands : ∀ x, selectedSpan x → shortSpan x) (d : D) :
+    (∀ x, shortSpan x → evaluate d x = 0) ↔
+      (∀ x, selectedSpan x → evaluate d x = 0) := by
+  constructor
+  · intro h x hx
+    exact h x (lands x hx)
+  · intro h x hx
+    exact h x (covers x hx)
 
 /-- Under the rank-two determinant bound for two independent shortest
 vectors, a strictly destabilizing shortest line precludes a tied
