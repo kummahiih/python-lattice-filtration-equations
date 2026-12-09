@@ -595,3 +595,14 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CL: stability power comparisons
 
 [ArithmeticGuards.lean](ArithmeticGuards.lean) adds `strict_stability_from_lower`, `exterior_threshold_exclusion` and `root_rank_four_margin`, checking cleared monotone powers, contradictions to a supplied necessary coordinate bound and the concrete A4 margin. The root-minor argument, compound metric and exterior kernel characterization, Gram bounds, complete enumeration and Python execution remain external.
+
+## Binary Gauss reduction arithmetic
+
+[GaussReduction.lean](GaussReduction.lean) adds the shortest-vector bound in a
+reduced binary Gram chart, the independent-line determinant exclusion, the
+shear norm and determinant identities, the floor-remainder interval,
+integral basis determinant preservation, strict score descent for swap and
+shear steps and a length bound for nonnegative descending score runs.
+The positive-definite chart invariant, Euclidean division correspondence,
+full executable loop and its Python correspondence are not formalized by
+these arithmetic lemmas. The general canonical filtration theorem is external.
