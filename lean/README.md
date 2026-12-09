@@ -596,6 +596,19 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 
 [ArithmeticGuards.lean](ArithmeticGuards.lean) adds `strict_stability_from_lower`, `exterior_threshold_exclusion` and `root_rank_four_margin`, checking cleared monotone powers, contradictions to a supplied necessary coordinate bound and the concrete A4 margin. The root-minor argument, compound metric and exterior kernel characterization, Gram bounds, complete enumeration and Python execution remain external.
 
+## Global arithmetic flag optimization
+
+[ArithmeticFlagControl.lean](ArithmeticFlagControl.lean) adds bounded least-witness
+existence, greedy continuation existence, componentwise domination, positive
+product minimality and the equality characterization for arbitrary finite
+lists of steps. The first-block and strict block-step constructors instantiate
+the arithmetic model; admissibility need not be upward closed. The abstract
+admissibility predicates, rational denominator clearing across block comparisons,
+HNF classification, geometric realization and Python correspondence remain
+external. The product equality theorem concerns index tuples, not unique
+sublattices. A candidate-budget exception is not a mathematical infeasibility
+certificate.
+
 ## Binary Gauss reduction arithmetic
 
 [GaussReduction.lean](GaussReduction.lean) adds the shortest-vector bound in a
