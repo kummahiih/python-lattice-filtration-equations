@@ -608,3 +608,14 @@ HNF classification, geometric realization and Python correspondence remain
 external. The product equality theorem concerns index tuples, not unique
 sublattices. A candidate-budget exception is not a mathematical infeasibility
 certificate.
+
+## Binary Gauss reduction arithmetic
+
+[GaussReduction.lean](GaussReduction.lean) adds the shortest-vector bound in a
+reduced binary Gram chart, the independent-line determinant exclusion, the
+shear norm and determinant identities, the floor-remainder interval,
+integral basis determinant preservation, strict score descent for swap and
+shear steps and a length bound for nonnegative descending score runs.
+The positive-definite chart invariant, Euclidean division correspondence,
+full executable loop and its Python correspondence are not formalized by
+these arithmetic lemmas. The general canonical filtration theorem is external.
