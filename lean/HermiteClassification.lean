@@ -255,10 +255,10 @@ theorem mem_extend (d : Nat) (x : Nat) (xs : List Nat)
     constructor
     · rintro (⟨t,ht,he,hxs⟩ | ⟨hx,hxs⟩)
       · subst t
-        exact ⟨ht,Or.inl hxs⟩
+        exact ⟨ht,Or.inl hxs.symm⟩
       · exact ⟨hx,Or.inr hxs⟩
     · rintro ⟨hx,hxs | hxs⟩
-      · exact Or.inl ⟨x,hx,rfl,hxs⟩
+      · exact Or.inl ⟨x,hx,rfl,hxs.symm⟩
       · exact Or.inr ⟨hx,hxs⟩
 
 theorem nil_not_mem_extend (d : Nat) (xss : List (List Nat)) :
@@ -305,5 +305,28 @@ theorem fixed_diagonal_count (ds : List Nat) :
   | nil => rfl
   | cons d ds ih =>
     simp only [hnfRadices,hnfMultiplicity,product_append,product_replicate,ih]
+
+/-- No repeated residue assignment is generated. -/
+theorem extend_nodup (d : Nat) (xss : List (List Nat)) (h : xss.Nodup) :
+    (extendChoices d xss).Nodup := by
+  induction xss with
+  | nil => simp [extendChoices]
+  | cons xs xss ih =>
+    obtain ⟨hnot,htail⟩ := List.nodup_cons.mp h
+    change ((List.range d).map (fun x => x::xs) ++ extendChoices d xss).Nodup
+    refine List.nodup_append.mpr ⟨?_,ih htail,?_⟩
+    · change ((List.range d).map (fun x => x::xs)).Pairwise (fun a b => a ≠ b)
+      rw [List.pairwise_map]
+      have hr : (List.range d).Nodup := List.nodup_range
+      simpa only [List.cons.injEq, and_true] using hr
+    · intro a ha b hb he
+      subst b
+      obtain ⟨x,hx,rfl⟩ := List.mem_map.mp ha
+      exact hnot ((mem_extend d x xs xss).mp hb).2
+
+theorem choices_nodup (ds : List Nat) : (choices ds).Nodup := by
+  induction ds with
+  | nil => simp [choices]
+  | cons d ds ih => exact extend_nodup d (choices ds) ih
 
 end HermiteClassification
