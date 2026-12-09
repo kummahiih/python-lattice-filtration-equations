@@ -12,6 +12,10 @@ or a priority assertion.
   canonical line, construction by one congruence, and exact count
   by divisors of the index. Proof in the chapter, implementation
   and independent HNF-enumeration tests proposed in the same PR.
+  Section 3 now derives the all-index limiting unstable fraction 3/pi,
+  a uniform normalized shortest-length threshold law for 0 < t <= 1,
+  and an elementary divisor-dependent error estimate. These agree with
+  classical modular-surface geometry; no priority claim.
 - CXLII–CXLV: complete homogeneous agreement kernels, intrinsic
   versus inherited flags, saturated minima stages and finite
   congruence intersections. These give the typed transformation
@@ -61,13 +65,11 @@ its mathematical value must also be assessed independently.
 
 ## Next mathematical increments
 
-1. Derive and verify the total unstable count in terms of primitive
-   short-line counts at radii scaled by divisors of the index.
-   Explore a classical asymptotic: for fixed planar L, primitive
-   line counting in the Euclidean disk suggests a leading unstable
-   proportion 3/pi. Derive an error estimate uniformly over
-   divisors; compare with modular-surface cusp measure and Hecke
-   equidistribution. This is a research lead, not a novelty claim.
+1. The planar divisor-sum asymptotic is now derived in CXLVI, Section 3.
+   Extend the finite counting API to general exact normalized thresholds
+   in (0,1] and test against independent complete HNF enumeration.
+   Compare the direct error estimate with known Hecke/cusp results;
+   audit the full source statements before making any novelty claim.
 2. Extend inverse design to a prescribed complete saturated flag in
    higher rank: an adapted integral basis and successive integer
    column scalings make projected rank-one lengths strictly
@@ -87,6 +89,17 @@ its mathematical value must also be assessed independently.
    the proof and novelty gates. Maintain immutable version links,
    exact source and artifact provenance, and distinguish finite
    verification from general proof. Acknowledge AI assistance.
+
+
+## Repository status
+
+PR #244 initially completed Lean successfully and failed one Markdown
+math compatibility test among 778 Python 3.12 tests; the parallel Python
+3.10 job was cancelled. The mathematical formula is unchanged by the
+syntax fix. The papers index now links this unpublished track. Fresh
+exact-head CI is required before accepting CXLVI. No paper has been
+submitted. The asymptotic derivation is not a Lean theorem, and the
+current API tests only the instability threshold t=1.
 
 ## Publication gates
 
