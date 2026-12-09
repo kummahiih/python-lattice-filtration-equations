@@ -13,7 +13,7 @@ private theorem square_nonnegative (x : Int) : 0 ≤ x*x := by
   by_cases h : 0 ≤ x
   · exact Int.mul_nonneg h h
   · have hn : 0 ≤ -x := by omega
-    simpa using Int.mul_nonneg hn hn
+    simpa only [Int.neg_mul, Int.mul_neg, Int.neg_neg] using Int.mul_nonneg hn hn
 
 private theorem square_at_least_one (x : Int) (h : x ≠ 0) : 1 ≤ x*x := by
   by_cases hp : 0 < x
@@ -23,7 +23,7 @@ private theorem square_at_least_one (x : Int) (h : x ≠ 0) : 1 ≤ x*x := by
   · have hn : 0 < -x := by omega
     have hm := Int.mul_nonneg (show 0 ≤ -x-1 by omega) (show 0 ≤ -x by omega)
     rw [Int.sub_mul, Int.one_mul] at hm
-    simp at hm
+    simp only [Int.neg_mul, Int.mul_neg, Int.neg_neg] at hm
     omega
 
 /-- Reduced Gram entries imply twice the norm dominates the diagonal
