@@ -144,4 +144,32 @@ theorem arithmetic_restriction {H S L T : Type}
 theorem arithmetic_chain_example :
     chainIndex 1 [1, 2, 5] = 10 ∧ (10*10*1 : Nat) = 100 := by decide
 
+/-! CXLV: congruence compatibility as a projected homogeneous kernel.
+The actual integer matrix chart and HNF computation remain external. -/
+
+theorem congruence_lift_iff {X I : Type} (value : X → I → Int)
+    (modulus : I → Int) (x : X) :
+    (∀ i, ∃ t : Int, value x i = modulus i * t) ↔
+      ∃ slack : I → Int, ∀ i, value x i - modulus i * slack i = 0 := by
+  constructor
+  · intro h
+    classical
+    let slack : I → Int := fun i => Classical.choose (h i)
+    refine ⟨slack, ?_⟩
+    intro i
+    have hi : value x i = modulus i * slack i := Classical.choose_spec (h i)
+    omega
+  · rintro ⟨slack, h⟩ i
+    exact ⟨slack i, by have hi := h i; omega⟩
+
+theorem congruence_slack_unique (m a b : Int) (hm : m ≠ 0)
+    (h : m*a = m*b) : a = b := by
+  have hz : m*(a-b) = 0 := by rw [Int.mul_sub, h]; omega
+  have hdiff := (Int.mul_eq_zero.mp hz).resolve_left hm
+  omega
+
+/-- Cleared squared determinants for the index-two tilted example. -/
+theorem parity_changes_split :
+    (6*6 : Nat) ≥ 33 ∧ 7*7 < 4*33 ∧ 7*24-6*6 = 4*33 := by decide
+
 end ArithmeticGuards
