@@ -193,4 +193,19 @@ theorem strict_threshold_excludes_equality (a m D : Nat)
 theorem square_diagonal_threshold :
     ¬ ((2*2 : Nat) < 2*2*1) ∧ 2*2 < 3*3*1 := by decide
 
+/-! CXLVII: minimal positive integer multipliers for a prescribed
+complete flag. Quotient geometry and HNF classification are external. -/
+
+/-- If a candidate next multiplier meets the stricter threshold
+at a competing prefix, it also meets the greedy prefix threshold. -/
+theorem greedy_next_lower_bound (a b g p h q : Nat)
+    (hp : g ≤ p) (hq : 1 ≤ q) (strict : p*p*a < q*q*b)
+    (least : ∀ t : Nat, 1 ≤ t → g*g*a < t*t*b → h ≤ t) :
+    h ≤ q := by
+  have hle := Nat.mul_le_mul (Nat.mul_le_mul hp hp) (Nat.le_refl a)
+  exact least q hq (Nat.lt_of_le_of_lt hle strict)
+
+theorem complete_flag_example :
+    (4 : Nat) < 3*3 ∧ 3*3 < 4*4 ∧ 1*3*4 = 12 := by decide
+
 end ArithmeticGuards
