@@ -86,7 +86,7 @@ sublattices whose proper canonical stage lies in the prescribed
 unoriented line of v is
 
 ```math
-N_m(v)=\sum_{\substack{k\mid m\\ k^4a^2\lt m^2D}} k.
+N_m(v)=\sum_{k\mid m, k^4a^2\lt m^2D} k.
 ```
 
 This is a classification of actual sublattices, not just of their
