@@ -176,4 +176,35 @@ theorem independent_not_destabilizing (a b c x y : Int)
   rw [Int.sub_mul] at hm
   omega
 
+/-- Swap and shear are invertible integral coordinate transformations. -/
+theorem shear_inverse (q x y : Int) :
+    (x-q*y)+q*y = x := by omega
+
+theorem swap_basis_det (u₁ u₂ v₁ v₂ : Int) :
+    v₁*u₂-v₂*u₁ = -(u₁*v₂-u₂*v₁) := by grind
+
+theorem shear_basis_det (u₁ u₂ v₁ v₂ q : Int) :
+    u₁*(v₂-q*u₂)-u₂*(v₁-q*u₁) = u₁*v₂-u₂*v₁ := by grind
+
+theorem score_nonnegative (a c : Int) (ha : 0 ≤ a) (hc : 0 ≤ c) :
+    0 ≤ score a c := by
+  unfold score
+  split <;> omega
+
+/-- A strictly descending run with nonnegative integer scores has
+at most its starting score many transitions. -/
+def Descending : Int → List Int → Prop
+  | _, [] => True
+  | s, t :: ts => 0 ≤ t ∧ t < s ∧ Descending t ts
+
+theorem descent_bound (s : Int) (ts : List Int) (hs : 0 ≤ s)
+    (h : Descending s ts) : (ts.length : Int) ≤ s := by
+  induction ts generalizing s with
+  | nil => simpa using hs
+  | cons t ts ih =>
+    change 0 ≤ t ∧ t < s ∧ Descending t ts at h
+    have ht := ih t h.1 h.2.2
+    simp only [List.length_cons]
+    omega
+
 end GaussReduction
