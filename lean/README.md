@@ -587,3 +587,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXLVIII: partial-flag first multiplier
 
 [ArithmeticGuards.lean](ArithmeticGuards.lean) adds `partial_flag_first_multiplier`, `partial_flag_index_improvement` and `partial_flag_volume_example`: the cleared strict slope threshold is preserved when the first multiplier is reduced to one, and any larger first multiplier strictly increases the index for a fixed positive plane index. The HNF geometry, semistability, counting and Python execution are external.
+
+## CXLIX: mixed-block greedy optimality
+
+[ArithmeticGuards.lean](ArithmeticGuards.lean) adds `block_greedy_lower_bound`, `block_residue_ledger` and `mixed_block_example`: a supplied admissible next index stays above the greedy minimum under the monotone integer-cleared slope comparison, and row residue powers multiply. The general induction, HNF geometry and counts, semistability, duality and Python execution remain external.
