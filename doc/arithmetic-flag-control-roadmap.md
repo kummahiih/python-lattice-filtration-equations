@@ -11,11 +11,12 @@ or a priority assertion.
   planar finite-index sublattices realizing a prescribed rational
   canonical line, construction by one congruence, and exact count
   by divisors of the index. Proof in the chapter, implementation
-  and independent HNF-enumeration tests proposed in the same PR.
+  and independent HNF-enumeration tests accepted in PR #244.
   Section 3 now derives the all-index limiting unstable fraction 3/pi,
   a uniform normalized shortest-length threshold law for 0 < t <= 1,
   and an elementary divisor-dependent error estimate. These agree with
   classical modular-surface geometry; no priority claim.
+- [CXLVII](complete-flag-control.md): proposed global minimum index for a prescribed complete saturated flag in arbitrary finite rank, exact count of minimizers and fixed-index HNF count. Greedy diagonal is componentwise minimal among all feasible Hermite diagonals; a congruence realization extends to the original agreement chart. This is stronger than diagonal-only optimization. The proof uses the classical slope criterion, not a general flag discovery algorithm.
 - CXLII–CXLV: complete homogeneous agreement kernels, intrinsic
   versus inherited flags, saturated minima stages and finite
   congruence intersections. These give the typed transformation
@@ -70,13 +71,7 @@ its mathematical value must also be assessed independently.
    in (0,1] and test against independent complete HNF enumeration.
    Compare the direct error estimate with known Hecke/cusp results;
    audit the full source statements before making any novelty claim.
-2. Extend inverse design to a prescribed complete saturated flag in
-   higher rank: an adapted integral basis and successive integer
-   column scalings make projected rank-one lengths strictly
-   increasing. Establish the exact assumptions, existence proof
-   and index bound, then investigate optimization over all
-   sublattices versus diagonal scalings alone. Do not assume a
-   general higher-rank minimum-index formula.
+2. CXLVII solves the complete saturated flag case over all sublattices, not only diagonal scalings. Next investigate partial flags, whose higher-rank quotient semistability is an additional condition. Begin with a rank-three (1,2) flag and exact bounded HNF controls; distinguish an exact global minimum from a feasible construction.
 3. Study simultaneous requirements on multiple prescribed directions
    or stages and on several typed guarded transformations. Separate
    incompatible canonical targets, arithmetic index constraints,
@@ -96,8 +91,7 @@ its mathematical value must also be assessed independently.
 PR #244 initially completed Lean successfully and failed one Markdown
 math compatibility test among 778 Python 3.12 tests; the parallel Python
 3.10 job was cancelled. The mathematical formula is unchanged by the
-syntax fix. The papers index now links this unpublished track. Fresh
-exact-head CI is required before accepting CXLVI. No paper has been
+syntax fix. The papers index now links this unpublished track. The corrected exact-head CI run 48235853999 passed Python 3.10, Python 3.12 and Lean; PR #244 merged at `ac72f8572cce6e0aebb985dfd37b4bb2793d5b71`. CXLVII is proposed and requires separate exact-head CI. No paper has been
 submitted. The asymptotic derivation is not a Lean theorem, and the
 current API tests only the instability threshold t=1.
 
