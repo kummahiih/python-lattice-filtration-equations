@@ -89,8 +89,10 @@ class StabilityTests(unittest.TestCase):
         k = primitive_exterior_kernel(l,2,(1,1,0,0,0,0))
         self.assertTrue(k.verify())
         self.assertEqual(k.rank,2)
-        self.assertEqual(k.coordinates((1,0,0,0)),k.coordinates((1,0,0,0)))
-        k.coordinates((0,1,1,0))
+        for x in ((1,0,0,0),(0,1,1,0)):
+            y = k.coordinates(x)
+            self.assertEqual(tuple(sum(a*b for a,b in zip(row,y))
+                                   for row in k.columns),x)
         with self.assertRaises(ValueError):
             k.coordinates((0,1,0,0))
         with self.assertRaises(ValueError):
