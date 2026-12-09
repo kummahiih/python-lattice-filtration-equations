@@ -225,4 +225,27 @@ theorem partial_flag_volume_example :
     ¬ ((4*4 : Nat) < 2*2*4) ∧ 4*4 < 3*3*4 ∧
     4*4 < 4*4*4 := by decide
 
+/-! CXLIX: the next admissible block index is monotone in the
+previous block's index. Admissibility (semistability) and
+the geometric interpretation of the powers are supplied. -/
+theorem block_greedy_lower_bound
+    (a b r s g p h q : Nat) (admissible : Nat → Prop)
+    (hp : g ≤ p) (hq : admissible q)
+    (strict : (p*p*a)^s < (q*q*b)^r)
+    (least : ∀ t : Nat, admissible t →
+      (g*g*a)^s < (t*t*b)^r → h ≤ t) :
+    h ≤ q := by
+  have hh := Nat.mul_le_mul (Nat.mul_le_mul hp hp) (Nat.le_refl a)
+  exact least q hq (Nat.lt_of_le_of_lt (power_mono _ _ hh s) strict)
+
+/-- Across a block boundary each row residue is repeated once
+per remaining column; this elementary ledger is not an HNF proof. -/
+theorem block_residue_ledger (a b t : Nat) :
+    a^t*b^t = (a*b)^t := by
+  rw [Nat.mul_pow]
+
+theorem mixed_block_example :
+    (4*4 : Nat) < 4*4*4 ∧ 4*4*4 < (3*3)^2 ∧
+      1*4*3 = 12 := by decide
+
 end ArithmeticGuards
