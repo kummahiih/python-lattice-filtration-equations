@@ -3,7 +3,7 @@
 [Paper roadmap](arithmetic-flag-control-roadmap.md) · [CXLIX block theorem](block-flag-control.md)
 
 This note closes the existence premise of the abstract block theorem.
-It does not extend the current rank-one/two Python solver or claim
+The companion [CL certificate chapter](stability-certificates.md) implements exact rational witness construction and bounded complete stability decisions. It does not extend the current rank-one/two block solver or claim
 priority for the classical stability or approximation arguments.
 Here strictly stable means that every proper nonzero sublattice
 has strictly larger normalized covolume than the full lattice.
@@ -149,9 +149,7 @@ The sufficient certificate above cannot be used to reject a block
 that fails it. A complete finite decision procedure would need to
 test all potentially destabilizing primitive sublattices, for example
 using bounded integral exterior coordinates with decomposability
-and saturation checks. The next scoped implementation should
-distinguish this complete decision procedure from the sufficient
-certificate and from the existing width-one/two optimized API.
+and saturation checks. The companion CL chapter implements that complete decision procedure separately from the sufficient certificate and the existing width-one/two optimized API.
 
 The argument is derived from elementary root-lattice geometry,
 Cauchy–Binet and rounding. Related literature includes the
@@ -160,6 +158,4 @@ constructions; [Dense Generic Well-Rounded Lattices](https://doi.org/10.1137/22M
 has related A_n constructions, but well-roundedness differs from
 strict stability. Only available bibliographic information and
 excerpts were inspected. No priority claim or independent
-verification of novelty is made. This note is a mathematical
-proof draft; no new Lean theorem, complete higher-rank solver,
-or publication is implied.
+verification of novelty is made. This note is a mathematical proof; the companion chapter documents the separate implementation and its proof scope. No publication is implied.

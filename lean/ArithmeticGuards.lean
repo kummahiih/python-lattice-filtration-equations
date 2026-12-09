@@ -248,4 +248,19 @@ theorem mixed_block_example :
     (4*4 : Nat) < 4*4*4 ∧ 4*4*4 < (3*3)^2 ∧
       1*4*3 = 12 := by decide
 
+/-! CL: integer-cleared stability threshold comparisons. The
+root-lattice minor bound, form comparison, exterior decomposition
+and completeness of the coordinate box are external. -/
+theorem strict_stability_from_lower (lower actual full k n : Nat)
+    (bound : lower ≤ actual) (strict : full^k < lower^n) :
+    full^k < actual^n :=
+  Nat.lt_of_lt_of_le strict (power_mono _ _ bound n)
+
+theorem exterior_threshold_exclusion (coord bound n : Nat)
+    (outside : bound < coord^n) (necessary : coord^n ≤ bound) :
+    False := by omega
+
+theorem root_rank_four_margin :
+    (5 : Nat) < 2^4 ∧ 5^2 < 3^4 ∧ 5^3 < 4^4 := by decide
+
 end ArithmeticGuards
