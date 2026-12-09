@@ -1,0 +1,97 @@
+# Research track — Arithmetic control of canonical filtrations
+
+Working title: **Arithmetic Control of Canonical Filtrations in Lattice
+Agreement Domains**. Independent research; no institutional affiliation
+is implied. This is a research notebook, not a submission-ready manuscript
+or a priority assertion.
+
+## Candidate mathematical core
+
+- [CXLVI](arithmetic-flag-control.md): exact minimum index over all
+  planar finite-index sublattices realizing a prescribed rational
+  canonical line, construction by one congruence, and exact count
+  by divisors of the index. Proof in the chapter, implementation
+  and independent HNF-enumeration tests proposed in the same PR.
+- CXLII–CXLV: complete homogeneous agreement kernels, intrinsic
+  versus inherited flags, saturated minima stages and finite
+  congruence intersections. These give the typed transformation
+  application and independent arithmetic certificate.
+- The minimum is over sublattices of a fixed lattice with its fixed
+  metric, not over isometry classes or arbitrary changes of metric.
+  The line's primitive generator can change after restriction.
+
+## Literature audit (initial, not exhaustive)
+
+The source and novelty obligations are separate from mathematical
+correctness. The initial search inspected abstracts, bibliographic
+metadata and available excerpts, not a complete reading of each paper.
+
+- Stuhler and Grayson, canonical slope filtration and semistability.
+  [Grayson, Reduction theory using semistability](https://www.graysonfamily.org/dan/Papers/ReductionTheoryI.pdf)
+  is already in the research neighbors. Compare the positive log
+  covolume convention and strict extremal-point criterion.
+- Coulangeon and Nebe, [Slopes of Euclidean lattices, tensor product
+  and group actions](https://arxiv.org/abs/1806.04984), classical slope
+  conventions and characterization of the canonical filtration.
+  Theorem 1.5 was located in available text; audit the full source
+  before final citation. Coulangeon, [On slopes of isodual lattices](https://doi.org/10.5802/pmb.48),
+  provides additional context on the prior theory.
+- Baake, Scharlau and Zeiner, [Well-rounded sublattices of planar
+  lattices](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/166/4/83737/well-rounded-sublattices-of-planar-lattices).
+  The abstract establishes overlapping planar sublattice enumeration,
+  but well-roundedness is not the same as semistability. Verify the
+  full bibliographic record and detailed counting results.
+- [Tempered perfect lattices in the binary case](https://www.sciencedirect.com/science/article/abs/pii/S0022314X24000672):
+  directly neighboring prime-index sublattices and short-vector
+  geometry. Audit definitions and classification before any novelty
+  claim about prime neighbors.
+- [Translates of rational points along expanding closed horocycles
+  on the modular surface](https://doi.org/10.1007/s00208-021-02267-7):
+  Hecke operators, cusp geometry and distribution of points.
+  Investigate whether the exact finite counts already follow from
+  classical Hecke/cusp-height identities. Do not equate related
+  distribution theorems with novelty.
+
+The minimum-index theorem and directional count are elementary
+consequences of planar area geometry and HNF. Treat them as baseline
+lemmas unless a wider literature audit establishes a stronger
+contribution. The novel-looking application is deliberate arithmetic
+selection of canonical agreement domains with checked typed maps;
+its mathematical value must also be assessed independently.
+
+## Next mathematical increments
+
+1. Derive and verify the total unstable count in terms of primitive
+   short-line counts at radii scaled by divisors of the index.
+   Explore a classical asymptotic: for fixed planar L, primitive
+   line counting in the Euclidean disk suggests a leading unstable
+   proportion 3/pi. Derive an error estimate uniformly over
+   divisors; compare with modular-surface cusp measure and Hecke
+   equidistribution. This is a research lead, not a novelty claim.
+2. Extend inverse design to a prescribed complete saturated flag in
+   higher rank: an adapted integral basis and successive integer
+   column scalings make projected rank-one lengths strictly
+   increasing. Establish the exact assumptions, existence proof
+   and index bound, then investigate optimization over all
+   sublattices versus diagonal scalings alone. Do not assume a
+   general higher-rank minimum-index formula.
+3. Study simultaneous requirements on multiple prescribed directions
+   or stages and on several typed guarded transformations. Separate
+   incompatible canonical targets, arithmetic index constraints,
+   image saturation indices and operator norm requirements.
+4. Compare with known results on Hecke neighbors, lattice cusp
+   heights and semistability. Identify a question not already
+   resolved by elementary normal-form arguments. Expand only if
+   there is a clear mathematical contribution.
+5. Produce a standalone verifier, examples and manuscript after
+   the proof and novelty gates. Maintain immutable version links,
+   exact source and artifact provenance, and distinguish finite
+   verification from general proof. Acknowledge AI assistance.
+
+## Publication gates
+
+Require exact statements and proofs, independent exhaustive finite
+controls, accepted Python/Lean CI, explicit boundaries and
+counterexamples, accurate source attribution, and a defensible
+contribution relative to prior work. No paper version, DOI or
+external submission is created by opening this track.
