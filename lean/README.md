@@ -563,3 +563,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXLII: full integral agreement kernels
 
 [SaturatedAgreement.lean](SaturatedAgreement.lean) proves coverage and uniqueness for a supplied invertible coordinate chart with a complementary detector of trivial kernel. It also proves the torsion-free integer saturation implication and a concrete mixed-vector kernel. The matrix rank bridge, chart construction, metric pullback and Python execution remain external.
+
+## CXLIII: intrinsic and inherited agreement flags
+
+[SaturatedAgreement.lean](SaturatedAgreement.lean) adds `intersection_chart`, `nested_saturation` and `inherited_length_reversal`: intersection coverage in a supplied kernel chart, transitive saturation under supplied integer scaling and the concrete length comparison. Canonicality, quotient metrics, chart construction and Python execution remain external.
