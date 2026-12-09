@@ -69,10 +69,12 @@ class FiltrationTests(unittest.TestCase):
                 self.assertEqual(abs(p[0]*q[1]-p[1]*q[0]),1)
                 self.assertTrue(0<a<=c and 2*abs(b)<=a)
                 self.assertEqual(a*c-b*b,4)
-        # Negative cross terms and the equality wall remain semistable.
+        # Both signed half-integer reduction boundaries and the strict
+        # slope equality wall must leave the lattice semistable.
         for b in (-1,1):
-            self.assertEqual(tuple(s.rank for s in canonical_filtration(((2,b),(b,2)))),
-                             (0,2))
+            for c in (1,2):
+                self.assertEqual(tuple(s.rank for s in canonical_filtration(((2,b),(b,c)))),
+                                 (0,2))
 
     def test_original_solver_input_contract(self):
         # The zero stage is internal, not an accepted standalone input.
