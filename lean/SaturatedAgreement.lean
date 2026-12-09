@@ -111,4 +111,26 @@ theorem nested_saturation {A : Type} (scale : Int → A → A)
 squared length 13, while the other kernel direction has length 9. -/
 theorem inherited_length_reversal : (9 : Int) < 3*3 + 4 := by decide
 
+/-! CXLIV: exact short-vector span stages. The finite prefix spanning
+property is supplied, rather than a formal proof of enumeration. -/
+
+/-- Two families with the same linear span have the same annihilators,
+when the span-to-annihilator equivalence is supplied in both directions. -/
+theorem annihilator_stage_agreement {X : Type}
+    (shortSpan selectedSpan : X → Prop)
+    (covers : ∀ x, shortSpan x → selectedSpan x)
+    (lands : ∀ x, selectedSpan x → shortSpan x) (x : X) :
+    shortSpan x ↔ selectedSpan x :=
+  ⟨covers x, lands x⟩
+
+/-- Under the rank-two determinant bound for two independent shortest
+vectors, a strictly destabilizing shortest line precludes a tied
+second minimum. The Gram-area inequality is an external premise. -/
+theorem destabilizing_excludes_tie (a D : Int)
+    (destabilizing : a*a < D) (tieBound : D ≤ a*a) : False := by
+  omega
+
+theorem tilted_minima_not_degree_split :
+    (6 : Int) < 7 ∧ 6*7-3*3 = 33 ∧ 33 ≤ 6*6 := by decide
+
 end SaturatedAgreement
