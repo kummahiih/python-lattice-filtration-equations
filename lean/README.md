@@ -591,3 +591,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXLIX: mixed-block greedy optimality
 
 [ArithmeticGuards.lean](ArithmeticGuards.lean) adds `block_greedy_lower_bound`, `block_residue_ledger` and `mixed_block_example`: a supplied admissible next index stays above the greedy minimum under the monotone integer-cleared slope comparison, and row residue powers multiply. The general induction, HNF geometry and counts, semistability, duality and Python execution remain external.
+
+## CL: stability power comparisons
+
+[ArithmeticGuards.lean](ArithmeticGuards.lean) adds `strict_stability_from_lower`, `exterior_threshold_exclusion` and `root_rank_four_margin`, checking cleared monotone powers, contradictions to a supplied necessary coordinate bound and the concrete A4 margin. The root-minor argument, compound metric and exterior kernel characterization, Gram bounds, complete enumeration and Python execution remain external.
