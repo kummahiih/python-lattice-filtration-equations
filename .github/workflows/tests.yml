@@ -151,6 +151,7 @@ jobs:
       - run: python -m lattice_filtration_equations.composed_block_guards
       - run: python -m lattice_filtration_equations.saturated_agreement
       - run: python -m lattice_filtration_equations.agreement_filtration
+      - run: python -m lattice_filtration_equations.agreement_minima
       - run: python -m lattice_filtration_equations.tensor_geometry
       - run: python -m lattice_filtration_equations.quadratic_geometry
       - run: python -m lattice_filtration_equations.level_geometry
