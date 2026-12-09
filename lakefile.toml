@@ -2,7 +2,7 @@ name = "lattice_filtration_equations"
 version = "0.1.0"
 srcDir = "lean"
 description = "Formal models of category equations and lattice-guided factorization"
-defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration"]
+defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement"]
 
 [[lean_lib]]
 name = "CategoryEquations"
@@ -54,3 +54,6 @@ name = "WeightedFlagCertificate"
 
 [[lean_lib]]
 name = "LatticeConcentration"
+
+[[lean_lib]]
+name = "SaturatedAgreement"

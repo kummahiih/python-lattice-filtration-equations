@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Replay v2 word-lattice paper without dependencies
+      - name: Replay current word-lattice paper without dependencies
         run: python -B verify_word_lattice.py
       - name: Install reviewed PyPI wheels
         run: |
@@ -149,6 +149,7 @@ jobs:
       - run: python -m lattice_filtration_equations.concentration_guided_guards
       - run: python -m lattice_filtration_equations.block_union_guards
       - run: python -m lattice_filtration_equations.composed_block_guards
+      - run: python -m lattice_filtration_equations.saturated_agreement
       - run: python -m lattice_filtration_equations.tensor_geometry
       - run: python -m lattice_filtration_equations.quadratic_geometry
       - run: python -m lattice_filtration_equations.level_geometry

@@ -559,3 +559,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXXXIX: whole-block domains of composed guards
 
 [LatticeConcentration.lean](LatticeConcentration.lean) adds `blockSafe`, `safe_blocks_sound` and `safe_blocks_maximal`: supplied integer-cleared detector rows annihilate every combination supported on safe blocks, and any whole-block selection passing all generator tests is contained in the safe set. This uses supplied block membership, not a proof of canonical filtration computation, unrestricted kernel maximality or Python correctness. Composition soundness uses the existing conditional model in GuardedTransformation.
+
+## CXLII: full integral agreement kernels
+
+[SaturatedAgreement.lean](SaturatedAgreement.lean) proves coverage and uniqueness for a supplied invertible coordinate chart with a complementary detector of trivial kernel. It also proves the torsion-free integer saturation implication and a concrete mixed-vector kernel. The matrix rank bridge, chart construction, metric pullback and Python execution remain external.
