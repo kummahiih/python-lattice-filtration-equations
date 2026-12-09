@@ -150,7 +150,10 @@ class BlockFlagTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             block_count_at_index(l,b,c.ranks,4,max_candidates=1)
         self.assertFalse(replace(c,ranks=(0,True,3)).verify())
-        self.assertFalse(replace(c,block_hnfs=(((1,),),((4,0),(0,1)))).verify())
+        # The valid HNF in this adapted chart is already ((4,0),(0,1)).
+        # Change its shear to a different residue, not the same witness.
+        self.assertEqual(c.block_hnfs, (((1,),),((4,0),(0,1))))
+        self.assertFalse(replace(c,block_hnfs=(((1,),),((4,1),(0,1)))).verify())
 
     def test_single_block_and_restricted_map(self):
         l = Lattice("plane",((1,0),(0,4)))
