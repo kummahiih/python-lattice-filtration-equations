@@ -579,3 +579,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXLVI: inverse-design threshold
 
 [ArithmeticGuards.lean](ArithmeticGuards.lean) adds `direction_index_lower_bound`, `strict_threshold_excludes_equality` and `square_diagonal_threshold`. These certify the integer-cleared necessary inequality for a primitive direction, strict equality boundary and concrete square example. The geometric slope characterization, HNF count, congruence construction and Python execution remain external.
+
+## CXLVII: complete-flag greedy optimality
+
+[ArithmeticGuards.lean](ArithmeticGuards.lean) adds `greedy_next_lower_bound` and `complete_flag_example`: the cleared integer comparison propagates the lower bound on a competing multiplier, given the next-step minimality premise. The general induction, HNF classification, geometric characterization and Python implementation are external.
