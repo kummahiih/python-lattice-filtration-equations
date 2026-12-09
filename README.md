@@ -71,7 +71,7 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 148 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 149 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library mind map
 
@@ -104,6 +104,7 @@ mindmap
       Inverse arithmetic control of planar canonical directions
       Minimum-index control of complete canonical flags
       Minimum-index control of partial canonical flags
+      Global optimization of mixed canonical flags
       Incidence deduction
       Categorical equation solving
       Factored and lazy metrics
@@ -161,7 +162,7 @@ mindmap
 
 - [High-dimensional lattice cells and concentration](doc/examples/lattice-concentration.md) — CXXIII–CXXVIII
 
-- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CXLVIII
+- [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CXLIX
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX
