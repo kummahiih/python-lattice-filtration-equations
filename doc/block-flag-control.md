@@ -235,8 +235,11 @@ criterion, semistable counting or Python execution.
 The abstract block criterion, greedy optimality and counting
 identity hold conditional on the relevant admissible block
 indices existing. Unconditional existence was shown here for
-widths one and two. Higher-rank block existence and efficient
-semistability certificates remain separate questions. Novelty
+widths one and two. The subsequent [CL research note](stable-sublattice-existence.md)
+proves existence in arbitrary rank by rounding toward a strictly stable
+root lattice. Thus the abstract theorem is unconditional in every rank;
+the implemented solver remains limited to widths one and two. Complete
+higher-rank semistability tests remain a separate question. Novelty
 relative to classical HNF and slope literature is not established.
 
 Run `python -m lattice_filtration_equations.block_flag_control`.
