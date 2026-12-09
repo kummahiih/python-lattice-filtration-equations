@@ -154,6 +154,7 @@ jobs:
       - run: python -m lattice_filtration_equations.agreement_minima
       - run: python -m lattice_filtration_equations.arithmetic_agreement
       - run: python -m lattice_filtration_equations.arithmetic_flag_control
+      - run: python -m lattice_filtration_equations.complete_flag_control
       - run: python -m lattice_filtration_equations.tensor_geometry
       - run: python -m lattice_filtration_equations.quadratic_geometry
       - run: python -m lattice_filtration_equations.level_geometry
