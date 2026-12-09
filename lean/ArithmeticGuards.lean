@@ -172,4 +172,25 @@ theorem congruence_slack_unique (m a b : Int) (hm : m ≠ 0)
 theorem parity_changes_split :
     (6*6 : Nat) ≥ 33 ∧ 7*7 < 4*33 ∧ 7*24-6*6 = 4*33 := by decide
 
+/-! CXLVI: integer-cleared inverse-design inequalities.
+The geometric identification of the destabilizing line, HNF count
+and existence of an adapted integral basis are external. -/
+
+theorem direction_index_lower_bound (a k m D : Nat)
+    (hk : 1 ≤ k) (h : (k*k*a)*(k*k*a) < m*m*D) :
+    a*a < m*m*D := by
+  have hkk : 1 ≤ k*k := by
+    simpa using Nat.mul_le_mul hk hk
+  have ha : a ≤ k*k*a := by
+    simpa using Nat.mul_le_mul hkk (Nat.le_refl a)
+  exact Nat.lt_of_le_of_lt (Nat.mul_le_mul ha ha) h
+
+/-- Equality at the strict instability threshold does not split. -/
+theorem strict_threshold_excludes_equality (a m D : Nat)
+    (h : a*a = m*m*D) : ¬ a*a < m*m*D := by
+  omega
+
+theorem square_diagonal_threshold :
+    ¬ ((2*2 : Nat) < 2*2*1) ∧ 2*2 < 3*3*1 := by decide
+
 end ArithmeticGuards

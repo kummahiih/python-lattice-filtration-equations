@@ -575,3 +575,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXLV: arithmetic intersections of agreement domains
 
 [ArithmeticGuards.lean](ArithmeticGuards.lean) adds `congruence_lift_iff`, `congruence_slack_unique` and `parity_changes_split`: equivalence of integer divisibility and lifted homogeneous equations, unique slack for nonzero moduli, and the concrete squared-determinant inequality. Matrix kernel projection, HNF computation, finite quotient cardinality and Python execution remain external.
+
+## CXLVI: inverse-design threshold
+
+[ArithmeticGuards.lean](ArithmeticGuards.lean) adds `direction_index_lower_bound`, `strict_threshold_excludes_equality` and `square_diagonal_threshold`. These certify the integer-cleared necessary inequality for a primitive direction, strict equality boundary and concrete square example. The geometric slope characterization, HNF count, congruence construction and Python execution remain external.
