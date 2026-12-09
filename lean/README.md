@@ -619,3 +619,16 @@ shear steps and a length bound for nonnegative descending score runs.
 The positive-definite chart invariant, Euclidean division correspondence,
 full executable loop and its Python correspondence are not formalized by
 these arithmetic lemmas. The general canonical filtration theorem is external.
+
+## Planar Hermite classification and finite residue choices
+
+[HermiteClassification.lean](HermiteClassification.lean) treats an additive
+subgroup of the integral plane containing positive multiples of both coordinate
+axes. It constructs its normalized upper triangular column Hermite chart by
+least positive pivots and Euclidean remainder, proves uniqueness of the
+normalized chart and existence and uniqueness of bounded coset labels.
+For arbitrary finite diagonals, the independent bounded residue assignments
+are enumerated without duplicates, with length equal to the product of
+row-pivot powers. This gives the fixed-diagonal combinatorial multiplicity,
+not yet a general-rank subgroup classification, determinant-index theorem,
+Schur quotient metric proof, or correspondence with the SymPy implementation.

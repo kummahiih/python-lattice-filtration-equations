@@ -80,6 +80,41 @@ def exhaustive(lattice,basis,ranks,m):
 
 
 class GeneralFlagTests(unittest.TestCase):
+    def test_hnf_enumeration_distinct_and_complete_small_indices(self):
+        # Prime index p: (p**n-1)/(p-1) kernels of nonzero linear
+        # forms modulo p, up to scalar. Coprime indices multiply.
+        # Index p**2: Gaussian binomial coefficient [n+1 choose 2]_p.
+        from lattice_filtration_equations.level_geometry import LevelStructure
+        for n in range(1,5):
+            l = Lattice("standard",units(n))
+            prime2,prime3 = 2**n-1,(3**n-1)//2
+            counts = {1:1,2:prime2,3:prime3,
+                      4:(2**(n+1)-1)*(2**n-1)//3,6:prime2*prime3}
+            for m,expected in counts.items():
+                with self.subTest(rank=n,index=m):
+                    hnfs = tuple(_hnfs(n,m))
+                    self.assertEqual(len(hnfs),expected)
+                    self.assertEqual(len(set(hnfs)),expected)
+                    for h in hnfs:
+                        self.assertEqual(prod(h[i][i] for i in range(n)),m)
+                        self.assertTrue(all(h[i][j]==0 for i in range(n)
+                                            for j in range(i)))
+                        self.assertTrue(all(0<=h[i][j]<h[i][i]
+                                            for i in range(n) for j in range(i+1,n)))
+                    # Check actual normalization, not merely tuple distinctness.
+                    if n<=3:
+                        for h in hnfs:
+                            level = LevelStructure(l,h)
+                            self.assertEqual(level.kernel,h)
+                            self.assertEqual(len(set(level.representatives())),m)
+                            a = Matrix(h)
+                            if n>1:
+                                # Change generators by an integral invertible
+                                # column shear, preserving the actual subgroup.
+                                a[:,1] = a[:,1]-101*a[:,0]
+                            self.assertEqual(LevelStructure(l,tuple(
+                                tuple(int(x) for x in row) for row in a.tolist())),level)
+
     def test_higher_rank_counts(self):
         l = Lattice("plane-and-line",((1,0,0),(0,1,0),(0,0,2)))
         for m,expected in enumerate((0,2,0,1),1):
