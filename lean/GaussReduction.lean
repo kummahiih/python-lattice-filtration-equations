@@ -132,12 +132,48 @@ def score (a c : Int) : Int := 2*(a+c) + if c<a then 1 else 0
 theorem swap_decreases (a c : Int) (h : c < a) :
     score c a < score a c := by
   have hn : ¬ a < c := by omega
-  simp [score, h, hn]
-  omega
+  simp [score, h, hn] <;> omega
 
 theorem shorter_second_decreases (a c d : Int) (h : d < c) :
     score a d < score a c := by
   unfold score
   split <;> split <;> omega
+
+/-- The Euclidean quotient used in Python's floor formula has a
+remainder in [0,2a); that remainder gives the reduced interval. -/
+theorem rounding_interval (a b q r : Int)
+    (h : 2*b+a = (2*a)*q+r)
+    (hr : 0 ≤ r) (hu : r < 2*a) :
+    -a ≤ 2*(b-q*a) ∧ 2*(b-q*a) < a := by
+  have he : 2*(b-q*a) = r-a := by
+    grind
+  omega
+
+/-- A nonzero second coefficient gives the standard determinant bound.
+Together with reduced_shortest this excludes any other destabilizing line. -/
+theorem independent_norm_bound (a b c x y : Int)
+    (hD : 0 < a*c-b*b) (hy : y ≠ 0) :
+    a*c-b*b ≤ a*norm a b c x y := by
+  have hsq := square_at_least_one y hy
+  have hm := Int.mul_nonneg (show 0 ≤ a*c-b*b by omega)
+    (show 0 ≤ y*y-1 by omega)
+  rw [Int.mul_sub, Int.mul_one] at hm
+  have hs := square_nonnegative (a*x+b*y)
+  have he : a*norm a b c x y =
+      (a*x+b*y)*(a*x+b*y)+(a*c-b*b)*(y*y) := by
+    unfold norm
+    grind
+  omega
+
+theorem independent_not_destabilizing (a b c x y : Int)
+    (ha : 0 < a) (hc : a ≤ c) (hb₁ : -a ≤ 2*b) (hb₂ : 2*b ≤ a)
+    (hD : 0 < a*c-b*b) (hy : y ≠ 0) :
+    a*c-b*b ≤ norm a b c x y * norm a b c x y := by
+  have hl := reduced_shortest a b c x y ha hc hb₁ hb₂ (Or.inr hy)
+  have hd := independent_norm_bound a b c x y hD hy
+  have hm := Int.mul_nonneg (show 0 ≤ norm a b c x y-a by omega)
+    (show 0 ≤ norm a b c x y by omega)
+  rw [Int.sub_mul] at hm
+  omega
 
 end GaussReduction
