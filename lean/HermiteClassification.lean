@@ -171,14 +171,14 @@ theorem planar_unique (a b c d e f : Int)
   have hfc := positive_multiple f q hf (by omega)
   have hcf := positive_multiple c q' hc (by omega)
   have cf : c=f := by omega
-  subst d
-  subst f
+  rw [← ad] at hp hed
+  rw [← cf] at hq
   have hq1 : q=1 := by
     have hz : c*(q-1)=0 := by rw [Int.mul_sub,Int.mul_one]; omega
     have hz' := (Int.mul_eq_zero.mp hz).resolve_left (by omega)
     omega
   rw [hq1,Int.mul_one,Int.add_comm] at hp
-  exact ⟨rfl,residue_unique a b e p ha ⟨hb,hba⟩ ⟨he,hed⟩ hp,rfl⟩
+  exact ⟨ad,residue_unique a b e p ha ⟨hb,hba⟩ ⟨he,hed⟩ hp,cf⟩
 
 /-- Reduction by the last column and then by the first gives bounded
 representatives of every coset, without assuming that H is diagonal. -/
@@ -318,7 +318,10 @@ theorem extend_nodup (d : Nat) (xss : List (List Nat)) (h : xss.Nodup) :
     · change ((List.range d).map (fun x => x::xs)).Pairwise (fun a b => a ≠ b)
       rw [List.pairwise_map]
       have hr : (List.range d).Nodup := List.nodup_range
-      simpa only [List.cons.injEq, and_true] using hr
+      change (List.range d).Pairwise (fun a b => a ≠ b) at hr
+      apply List.Pairwise.imp _ hr
+      intro x y hxy heq
+      exact hxy (List.cons.inj heq).1
     · intro a ha b hb he
       subst b
       obtain ⟨x,hx,rfl⟩ := List.mem_map.mp ha
