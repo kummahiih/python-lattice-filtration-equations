@@ -198,4 +198,112 @@ theorem planar_labels (a b c x y : Int) (hn : Normal a b c) :
     change y-y%c = c*(y/c)
     omega
 
+/-- No two different bounded representatives belong to the same coset. -/
+theorem planar_label_unique (a b c r s r' s' : Int) (hn : Normal a b c)
+    (hr : 0 ≤ r ∧ r < a) (hs : 0 ≤ s ∧ s < c)
+    (hr' : 0 ≤ r' ∧ r' < a) (hs' : 0 ≤ s' ∧ s' < c)
+    (h : spans a b c (r-r') (s-s')) : r=r' ∧ s=s' := by
+  obtain ⟨ha,hc,_,_⟩ := hn
+  obtain ⟨u,v,hu,hv⟩ := h
+  have he : s=s'+c*v := by omega
+  have hss := residue_unique c s s' v hc hs hs' he
+  have hvz : v=0 := by
+    have hz : c*v=0 := by omega
+    exact (Int.mul_eq_zero.mp hz).resolve_left (by omega)
+  rw [hvz,Int.mul_zero,Int.add_zero] at hu
+  exact ⟨residue_unique a r r' u ha hr hr' (by omega),hss⟩
+
+open ArithmeticGuards (productTerms)
+
+/-- A list of radices specifies independently bounded residue slots.
+Extend by all digits of a single slot for every previous choice. -/
+def extendChoices (d : Nat) : List (List Nat) → List (List Nat)
+  | [] => []
+  | xs :: xss => (List.range d).map (fun x => x::xs) ++ extendChoices d xss
+
+def choices : List Nat → List (List Nat)
+  | [] => [[]]
+  | d :: ds => extendChoices d (choices ds)
+
+theorem extend_length (d : Nat) (xss : List (List Nat)) :
+    (extendChoices d xss).length = d*xss.length := by
+  induction xss with
+  | nil => simp [extendChoices]
+  | cons xs xss ih =>
+    simp [extendChoices, ih, Nat.mul_succ, Nat.add_comm]
+
+/-- Number of enumerated independent residue assignments. -/
+theorem choices_length (ds : List Nat) :
+    (choices ds).length = productTerms ds := by
+  induction ds with
+  | nil => rfl
+  | cons d ds ih => simp [choices, extend_length, ih, productTerms]
+
+def Bounded : List Nat → List Nat → Prop
+  | [], [] => True
+  | d :: ds, x :: xs => x < d ∧ Bounded ds xs
+  | _, _ => False
+
+theorem mem_extend (d : Nat) (x : Nat) (xs : List Nat)
+    (xss : List (List Nat)) :
+    x::xs ∈ extendChoices d xss ↔ x < d ∧ xs ∈ xss := by
+  induction xss with
+  | nil => simp [extendChoices]
+  | cons ys yss ih =>
+    simp only [extendChoices, List.mem_append, List.mem_map, List.mem_range,
+      List.cons.injEq, ih, List.mem_cons]
+    constructor
+    · rintro (⟨t,ht,he,hxs⟩ | ⟨hx,hxs⟩)
+      · subst t
+        exact ⟨ht,Or.inl hxs⟩
+      · exact ⟨hx,Or.inr hxs⟩
+    · rintro ⟨hx,hxs | hxs⟩
+      · exact Or.inl ⟨x,hx,rfl,hxs⟩
+      · exact Or.inr ⟨hx,hxs⟩
+
+theorem nil_not_mem_extend (d : Nat) (xss : List (List Nat)) :
+    [] ∉ extendChoices d xss := by
+  induction xss with
+  | nil => simp [extendChoices]
+  | cons xs xss ih => simp [extendChoices, ih]
+
+theorem choices_complete (ds xs : List Nat) :
+    xs ∈ choices ds ↔ Bounded ds xs := by
+  induction ds generalizing xs with
+  | nil => cases xs <;> simp [choices,Bounded]
+  | cons d ds ih =>
+    cases xs with
+    | nil => simp [choices,Bounded,nil_not_mem_extend]
+    | cons x xs => simp only [choices,Bounded,mem_extend,ih]
+
+/-- For a fixed triangular diagonal, row i has one residue per later
+column, each with radix equal to its pivot. -/
+def hnfRadices : List Nat → List Nat
+  | [] => []
+  | d :: ds => List.replicate ds.length d ++ hnfRadices ds
+
+def hnfMultiplicity : List Nat → Nat
+  | [] => 1
+  | d :: ds => d^ds.length * hnfMultiplicity ds
+
+theorem product_append (xs ys : List Nat) :
+    productTerms (xs++ys) = productTerms xs * productTerms ys := by
+  induction xs with
+  | nil => simp [productTerms]
+  | cons x xs ih => simp [productTerms,ih,Nat.mul_assoc]
+
+theorem product_replicate (d n : Nat) :
+    productTerms (List.replicate n d) = d^n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [List.replicate_succ,productTerms,ih,Nat.pow_succ,Nat.mul_comm]
+
+theorem fixed_diagonal_count (ds : List Nat) :
+    (choices (hnfRadices ds)).length = hnfMultiplicity ds := by
+  rw [choices_length]
+  induction ds with
+  | nil => rfl
+  | cons d ds ih =>
+    simp only [hnfRadices,hnfMultiplicity,product_append,product_replicate,ih]
+
 end HermiteClassification
