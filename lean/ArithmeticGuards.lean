@@ -208,4 +208,21 @@ theorem greedy_next_lower_bound (a b g p h q : Nat)
 theorem complete_flag_example :
     (4 : Nat) < 3*3 ∧ 3*3 < 4*4 ∧ 1*3*4 = 12 := by decide
 
+/-! CXLVIII: eliminating the first-line multiplier in a partial flag.
+The quotient metric and semistability predicates are supplied. -/
+
+theorem partial_flag_first_multiplier (a D k q : Nat)
+    (hk : 1 ≤ k) (h : (k*k*a)*(k*k*a) < q*q*D) :
+    a*a < q*q*D :=
+  direction_index_lower_bound a k q D hk h
+
+theorem partial_flag_index_improvement (k q : Nat)
+    (hk : 1 < k) (hq : 0 < q) : q < k*q := by
+  have h := Nat.mul_lt_mul_of_pos_right hk hq
+  simpa using h
+
+theorem partial_flag_volume_example :
+    ¬ ((4*4 : Nat) < 2*2*4) ∧ 4*4 < 3*3*4 ∧
+    4*4 < 4*4*4 := by decide
+
 end ArithmeticGuards
