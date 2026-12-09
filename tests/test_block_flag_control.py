@@ -155,6 +155,25 @@ class BlockFlagTests(unittest.TestCase):
         self.assertEqual(c.block_hnfs, (((1,),),((4,0),(0,1))))
         self.assertFalse(replace(c,block_hnfs=(((1,),),((4,1),(0,1)))).verify())
 
+    def test_admissible_index_gaps_and_global_cap(self):
+        # The plane diag(1,4) has semistable restrictions at index 2
+        # and 4, but not 3. A monotone binary search on semistability
+        # itself would be invalid.
+        from lattice_filtration_equations.partial_flag_control import semistable_count
+        plane = Lattice("gap-plane",((1,0),(0,4)))
+        self.assertEqual(tuple(semistable_count(plane,m) for m in (2,3,4)),
+                         (2,0,1))
+        l = Lattice("gap-flag",((4,0,0),(0,1,0),(0,0,4)))
+        b,r = units(3),(0,1,3)
+        c = control_block_flag(l,b,r,max_index=4)
+        self.assertEqual(c.block_indices,(1,4))
+        self.assertTrue(c.verify())
+        for m in range(1,5):
+            self.assertEqual(block_count_at_index(l,b,r,m),
+                             exhaustive(l,b,r,m))
+        with self.assertRaisesRegex(ValueError,"No feasible"):
+            control_block_flag(l,b,r,max_index=3)
+
     def test_single_block_and_restricted_map(self):
         l = Lattice("plane",((1,0),(0,4)))
         c = control_block_flag(l,units(2),(0,2))
