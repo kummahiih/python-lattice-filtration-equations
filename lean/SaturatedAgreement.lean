@@ -78,4 +78,37 @@ theorem mixed_kernel (x : (Int × Int) × (Int × Int)) :
   · intro q
     rfl
 
+/-! CXLIII: nested domains. An inherited ambient stage is pulled back
+to the kernel chart. Its image is the intersection, not an assertion
+of intrinsic slope canonicality. -/
+
+theorem intersection_chart {K A D : Type} (entry : K → A)
+    (outer : A → Prop) (detector : A → D) (zero : D)
+    (lands : ∀ k, outer (entry k))
+    (covers : ∀ x, outer x → ∃ k, entry k = x) (x : A) :
+    (outer x ∧ detector x = zero) ↔
+      ∃ k, entry k = x ∧ detector (entry k) = zero := by
+  constructor
+  · intro h
+    obtain ⟨k, hk⟩ := covers x h.1
+    refine ⟨k, hk, ?_⟩
+    rw [hk]
+    exact h.2
+  · rintro ⟨k, hk, h⟩
+    rw [← hk]
+    exact ⟨lands k, h⟩
+
+/-- Saturation is transitive, with integer scaling supplied. -/
+theorem nested_saturation {A : Type} (scale : Int → A → A)
+    (inner outer : A → Prop) (subset : ∀ x, inner x → outer x)
+    (outerSat : ∀ a x, a ≠ 0 → outer (scale a x) → outer x)
+    (innerSat : ∀ a x, a ≠ 0 → outer x → inner (scale a x) → inner x)
+    (a : Int) (x : A) (ha : a ≠ 0) (h : inner (scale a x)) :
+    inner x :=
+  innerSat a x ha (outerSat a x ha (subset (scale a x) h)) h
+
+/-- The order reversal example: the inherited mixed direction has
+squared length 13, while the other kernel direction has length 9. -/
+theorem inherited_length_reversal : (9 : Int) < 3*3 + 4 := by decide
+
 end SaturatedAgreement
