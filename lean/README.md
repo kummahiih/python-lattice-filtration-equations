@@ -583,3 +583,7 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 ## CXLVII: complete-flag greedy optimality
 
 [ArithmeticGuards.lean](ArithmeticGuards.lean) adds `greedy_next_lower_bound` and `complete_flag_example`: the cleared integer comparison propagates the lower bound on a competing multiplier, given the next-step minimality premise. The general induction, HNF classification, geometric characterization and Python implementation are external.
+
+## CXLVIII: partial-flag first multiplier
+
+[ArithmeticGuards.lean](ArithmeticGuards.lean) adds `partial_flag_first_multiplier`, `partial_flag_index_improvement` and `partial_flag_volume_example`: the cleared strict slope threshold is preserved when the first multiplier is reduced to one, and any larger first multiplier strictly increases the index for a fixed positive plane index. The HNF geometry, semistability, counting and Python execution are external.
