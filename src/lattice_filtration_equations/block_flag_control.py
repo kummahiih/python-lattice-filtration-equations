@@ -15,13 +15,14 @@ from .saturated_agreement import SaturatedAgreementDomain
 from .transformations import Lattice, LatticeMap, matmul, transpose
 
 
-def _data(lattice,basis,ranks):
+def _data(lattice,basis,ranks,*,general=False):
     b = _basis(lattice,basis)
     ranks = tuple(ranks)
     if (len(ranks)<2 or any(type(r) is not int for r in ranks)
             or ranks[0]!=0 or ranks[-1]!=lattice.rank
-            or any(t-s not in (1,2) for s,t in zip(ranks,ranks[1:]))):
-        raise ValueError("Expected flag with rank-one/two blocks")
+            or any(t<=s or (not general and t-s>2)
+                   for s,t in zip(ranks,ranks[1:]))):
+        raise ValueError("Expected increasing flag ranks with supported block widths")
     g = _gram(lattice,b)
     blocks = []
     for i,(s,t) in enumerate(zip(ranks,ranks[1:])):
@@ -80,9 +81,10 @@ def _first_threshold(previous,p,block,cap):
     return lo
 
 
-def _greedy(blocks,max_index,max_candidates):
+def _greedy(blocks,max_index,max_candidates,*,search=None):
     _limit(max_index)
-    search = _Search(max_candidates)
+    if search is None:
+        search = _Search(max_candidates)
     indices,counts,hnfs = [],[],[]
     left = max_index
     for i,block in enumerate(blocks):
@@ -198,8 +200,11 @@ def control_block_flag(lattice,basis,ranks,*,max_index=128,max_candidates=100_00
 def block_count_at_index(lattice,basis,ranks,m,*,max_candidates=100_000):
     """Fixed-index count by block factorization and planar HNF tests."""
     _,r,blocks = _data(lattice,basis,ranks)
+    return _count(blocks,r,m,_Search(max_candidates))
+
+
+def _count(blocks,r,m,search):
     _limit(m)
-    search = _Search(max_candidates)
 
     def visit(i,left,p):
         search.tick()
