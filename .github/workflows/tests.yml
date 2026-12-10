@@ -17,6 +17,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Replay current word-lattice paper without dependencies
         run: python -B verify_word_lattice.py
+      - name: Replay arithmetic flag paper without dependencies
+        run: python -B verify_arithmetic_flag_control.py
       - name: Install reviewed PyPI wheels
         run: |
           python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt
