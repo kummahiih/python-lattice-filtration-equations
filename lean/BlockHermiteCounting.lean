@@ -30,7 +30,6 @@ theorem split_join_vec {m : Nat} (n : Nat) (x : Vec m) (y : Vec n) :
     change ( (splitVec n (joinVec n x y.1)).1,
       ((splitVec n (joinVec n x y.1)).2,y.2)) = (x,y)
     rw [ih y.1]
-    rfl
 
 theorem join_split_vec {m : Nat} (n : Nat) (x : Vec (m+n)) :
     joinVec n (splitVec n x).1 (splitVec n x).2=x := by
@@ -68,7 +67,6 @@ theorem split_join_chart {m : Nat} (A : Chart m) {n : Nat}
             (⟨p.left,.step p.right v.2 d,(p.cross,v.1)⟩ : Parts m (n+1))) =
       ⟨A,.step B b d,C⟩
     rw [ih C.1,split_join_vec]
-    rfl
 
 theorem join_split_chart {m : Nat} (n : Nat) (H : Chart (m+n)) :
     joinChart (splitChart n H).left (splitChart n H).right
