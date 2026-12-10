@@ -69,6 +69,25 @@ class StabilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             stable_restriction(Lattice("thin",((1,0),(0,10000))),max_precision=1)
 
+    def test_root_minor_support_and_volume_identity(self):
+        # Independent zero-sum embedding of A_n into Z^(n+1).
+        # Test all proper grades with dense integral columns, also after
+        # a nonunimodular rescaling of one column.
+        for n in range(2,7):
+            a = Matrix(n,n,lambda i,j: (int(i==j) +
+                        (i+1)*(j+1) if i<=j else 0))
+            gram = Matrix(root_gram(n))
+            for k in range(1,n):
+                for multiplier in (1,3):
+                    x = a[:,:k].copy()
+                    x[:,0] = multiplier*x[:,0]
+                    e = x.col_join(Matrix([[-sum(x[:,j]) for j in range(k)]]))
+                    minors = [e.extract(s,range(k)).det()
+                              for s in combinations(range(n+1),k)]
+                    self.assertGreaterEqual(sum(v!=0 for v in minors),k+1)
+                    self.assertEqual(sum(v*v for v in minors),(x.T*gram*x).det())
+                    self.assertGreaterEqual(sum(v*v for v in minors),k+1)
+
     def test_psd_boundary_and_sufficient_not_complete(self):
         l = Lattice("rounded-A4",tuple(tuple(10+9*int(i==j) for j in range(4))
                                         for i in range(4)))
