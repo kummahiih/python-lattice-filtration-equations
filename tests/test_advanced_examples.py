@@ -73,6 +73,35 @@ class AdvancedLatticeTests(unittest.TestCase):
             projection(g,4)
         self.assertFalse(q.check_maps(q.C(2)*q.C(1)))
 
+    def test_projection_covariance_under_block_lifts(self):
+        from sympy import Matrix, eye, diag
+        # Construct a positive definite rational metric with dense
+        # off-diagonal entries independently of the projection code.
+        b = Matrix(((1,2,-1,0,3),(0,1,1,-2,0),(0,0,1,2,1),
+                    (0,0,0,1,-1),(0,0,0,0,1)))
+        g = b.T*diag(2,3,5,7,11)*b/13
+        native = lambda a: tuple(tuple(F(int(v.p),int(v.q)) for v in row)
+                                 for row in a.tolist())
+        for k in range(1,5):
+            with self.subTest(prefix=k):
+                p = Matrix(projection(native(g),k))
+                # Change both diagonal blocks by nonunimodular bases,
+                # with very large off-block lifts.
+                h = eye(5)
+                for i in range(5):
+                    h[i,i] = i+2
+                    for j in range(i+1,5):
+                        h[i,j] = (-1)**(i+j)*(10**12+i+j)
+                restricted = h.T*g*h
+                q = Matrix(projection(native(restricted),k))
+                self.assertEqual(h*q,p*h)
+                self.assertEqual(q*q,q)
+                self.assertEqual(q.T*restricted,restricted*q)
+                schur = g[k:,k:]-g[k:,:k]*g[:k,:k].inv()*g[:k,k:]
+                tail = h[k:,k:]
+                self.assertEqual(Matrix(projected_gram(native(restricted),k)),
+                                 tail.T*schur*tail)
+
     def test_all_modes(self):
         for e in (summand_grid()[0],tied_refinement(),meet_join_diamond()):
             for mode,r,_ in compare_modes(e,max_rounds=3,max_nodes=1000):
