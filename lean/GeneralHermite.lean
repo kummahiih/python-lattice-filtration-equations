@@ -300,16 +300,27 @@ theorem mem_extendLabels {n : Nat} (a : Int) (x : Vec n) (t : Int)
     change (x,t) ∈ ([] : List (Vec (n+1))) ↔ x ∈ ([] : List (Vec n)) ∧ 0 ≤ t ∧ t < a
     exact ⟨fun h => False.elim (List.not_mem_nil h),fun h => False.elim (List.not_mem_nil h.1)⟩
   | cons y ys ih =>
-    simp only [extendLabels,List.mem_append,List.mem_map,List.mem_range,
-      Prod.mk.injEq,ih,List.mem_cons]
+    change (x,t) ∈ ((List.range a.toNat).map (fun (j : Nat) => (y,Int.ofNat j)) ++
+      (extendLabels a ys : List (Vec n × Int))) ↔
+      x ∈ y::ys ∧ 0 ≤ t ∧ t < a
     constructor
-    · rintro (⟨j,hj,hx,ht⟩ | ⟨hx,hlo,hhi⟩)
-      · exact ⟨Or.inl hx.symm,by omega,by omega⟩
-      · exact ⟨Or.inr hx,hlo,hhi⟩
+    · intro h
+      rcases List.mem_append.mp h with h | h
+      · obtain ⟨j,hj,he⟩ := List.mem_map.mp h
+        have hx : y=x := congrArg Prod.fst he
+        have ht : Int.ofNat j=t := congrArg Prod.snd he
+        have hj' : j<a.toNat := List.mem_range.mp hj
+        exact ⟨List.mem_cons.mpr (Or.inl hx.symm),by omega,by omega⟩
+      · obtain ⟨hx,hlo,hhi⟩ := ih.mp h
+        exact ⟨List.mem_cons.mpr (Or.inr hx),hlo,hhi⟩
     · rintro ⟨hx,hlo,hhi⟩
-      rcases hx with hx | hx
-      · exact Or.inl ⟨t.toNat,by omega,hx.symm,by omega⟩
-      · exact Or.inr ⟨hx,hlo,hhi⟩
+      rcases List.mem_cons.mp hx with hx | hx
+      · apply List.mem_append.mpr
+        apply Or.inl
+        apply List.mem_map.mpr
+        refine ⟨t.toNat,List.mem_range.mpr (by omega),?_⟩
+        exact Prod.ext hx.symm (by omega)
+      · exact List.mem_append.mpr (Or.inr (ih.mpr ⟨hx,hlo,hhi⟩))
 
 theorem labels_complete {n : Nat} (H : Chart n) (x : Vec n) :
     x ∈ labels H ↔ bounded H x := by
@@ -344,7 +355,7 @@ theorem extendLabels_nodup {n : Nat} (a : Int) (xs : List (Vec n))
       change (List.range a.toNat).Pairwise (fun i j => i ≠ j) at hr
       apply List.Pairwise.imp _ hr
       intro i j hij he
-      have hh := congrArg Prod.snd he
+      have hh : Int.ofNat i = Int.ofNat j := congrArg Prod.snd he
       exact hij (by omega)
     · intro u hu v hv he
       subst v
@@ -369,7 +380,9 @@ theorem quotient_count {n : Nat} (H : Chart n) :
     (labels H).length = pivotProduct H := by
   induction H with
   | empty => rfl
-  | @step n H b a ih => simp [labels,pivotProduct,extendLabels_length,ih]
+  | @step n H b a ih =>
+    change (extendLabels a (labels H)).length = a.toNat * pivotProduct H
+    rw [extendLabels_length (n := n) a (labels H), ih]
 
 /-- Every coset of a classified subgroup meets the finite transversal
 exactly once; its length is the triangular pivot product. -/
