@@ -148,6 +148,27 @@ class BlockFlagTests(unittest.TestCase):
             self.assertEqual(projected_gram(native(restricted),2),native(expected_second))
         self.assertEqual(len(kernels),int(a.det())**b.cols)
 
+    def test_fixed_index_suffix_state_reuse(self):
+        # Every index-12 HNF realizes this complete flag: the ratio of
+        # successive squared lengths exceeds the square of the index.
+        # Distinct ordered factorizations share suffixes. The old
+        # uncached traversal consumed 428 ticks; the shared-state
+        # recurrence needs only 121, including the block option cache.
+        n,m = 6,12
+        g = tuple(tuple(145**i if i==j else 0 for j in range(n))
+                  for i in range(n))
+        l = Lattice("separated",g)
+        expected = ((2**(n+1)-1)*(2**n-1)//3)*((3**n-1)//2)
+        b,r = units(n),tuple(range(n+1))
+        self.assertEqual(block_count_at_index(l,b,r,m,max_candidates=150),
+                         expected)
+        self.assertEqual(count_at_index(l,b,m),expected)
+        from lattice_filtration_equations.general_flag_control import general_count_at_index
+        self.assertEqual(general_count_at_index(l,b,r,m,max_candidates=150),
+                         expected)
+        with self.assertRaisesRegex(ValueError,"budget"):
+            block_count_at_index(l,b,r,m,max_candidates=120)
+
     def test_previous_specializations(self):
         l = Lattice("oblique",((4,2,0),(2,2,1),(0,1,2)))
         b = units(3)

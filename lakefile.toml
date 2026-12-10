@@ -2,7 +2,7 @@ name = "lattice_filtration_equations"
 version = "0.1.0"
 srcDir = "lean"
 description = "Formal models of category equations and lattice-guided factorization"
-defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "WeightedIndexEnumeration"]
+defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "BlockHermiteCounting", "WeightedIndexEnumeration"]
 
 [[lean_lib]]
 name = "CategoryEquations"
@@ -75,6 +75,9 @@ name = "HermiteDeterminant"
 
 [[lean_lib]]
 name = "BlockQuotientMetric"
+
+[[lean_lib]]
+name = "BlockHermiteCounting"
 
 [[lean_lib]]
 name = "WeightedIndexEnumeration"
