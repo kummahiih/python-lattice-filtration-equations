@@ -29,7 +29,7 @@ A2/A3/A4 strict, cube ties, rank-four middle-grade instability
 PASS — independent finite checks; no general proof or novelty claim
 ```
 
-Both repository Python CI jobs now run this script before installing dependencies. Their first exact-head replay is pending.
+Both repository Python CI jobs now run this script before installing dependencies. Both passed at PR #258 exact head `b9bdd14888124af0e2df2f14378867d9087984ba` in [CI run 48664795741](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/48664795741), with Lean also successful. Merged at `26c741f51cb68f7a8c47b8dbef584e930edfe3e3`.
 
 ## Independent methods and finite scope
 
