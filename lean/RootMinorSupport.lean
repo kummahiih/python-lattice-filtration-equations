@@ -113,16 +113,18 @@ theorem root_support {I : Type} [DecidableEq I]
   have ex : ∀ i, i∈inside → ∃ j, R i j := by
     intro i hi
     classical
-    by_contra h
-    have hz : sumTerms (fun o => sign i o*w (replaceRow p i o)) outside=0 := by
-      apply sumTerms_zero
-      intro o ho
-      have hw : w (replaceRow p i o)=0 := by
-        by_contra hw
-        exact h ⟨replaceRow p i o,hin i hi,o,ho,rfl,hw⟩
-      rw [hw,Int.mul_zero]
-    have he := relations i hi
-    exact hp (by omega)
+    by_cases h : ∃ j, R i j
+    · exact h
+    · have hz : sumTerms (fun o => sign i o*w (replaceRow p i o)) outside=0 := by
+        apply sumTerms_zero
+        intro o ho
+        have hw : w (replaceRow p i o)=0 := by
+          by_cases hw : w (replaceRow p i o)=0
+          · exact hw
+          · exact False.elim (h ⟨replaceRow p i o,hin i hi,o,ho,rfl,hw⟩)
+        rw [hw,Int.mul_zero]
+      have he := relations i hi
+      exact False.elim (hp (by omega))
   have disjoint : ∀ i i' j, i≠i' → R i j → R i' j → False := by
     intro i i' j hne h h'
     obtain ⟨hi,o,ho,he,hw⟩ := h
