@@ -283,4 +283,101 @@ theorem classification_unique {n : Nat} (H K : Chart n)
       cases ad
       rfl
 
+/-- Enumerate one bounded last coordinate for each prefix label. -/
+def extendLabels {n : Nat} (a : Int) : List (Vec n) → List (Vec (n+1))
+  | [] => []
+  | x :: xs => (List.range a.toNat).map (fun t => (x,(t : Int))) ++ extendLabels a xs
+
+def labels : {n : Nat} → Chart n → List (Vec n)
+  | 0, .empty => [()]
+  | _+1, .step H _ a => extendLabels a (labels H)
+
+theorem mem_extendLabels {n : Nat} (a : Int) (x : Vec n) (t : Int)
+    (xs : List (Vec n)) :
+    (x,t) ∈ extendLabels a xs ↔ x ∈ xs ∧ 0 ≤ t ∧ t < a := by
+  induction xs with
+  | nil => simp [extendLabels]
+  | cons y ys ih =>
+    simp only [extendLabels,List.mem_append,List.mem_map,List.mem_range,
+      Prod.mk.injEq,ih,List.mem_cons]
+    constructor
+    · rintro (⟨j,hj,hx,ht⟩ | ⟨hx,hlo,hhi⟩)
+      · exact ⟨Or.inl hx.symm,by omega,by omega⟩
+      · exact ⟨Or.inr hx,hlo,hhi⟩
+    · rintro ⟨hx | hx,hlo,hhi⟩
+      · exact Or.inl ⟨t.toNat,by omega,hx.symm,by omega⟩
+      · exact Or.inr ⟨hx,hlo,hhi⟩
+
+theorem labels_complete {n : Nat} (H : Chart n) (x : Vec n) :
+    x ∈ labels H ↔ bounded H x := by
+  induction H with
+  | empty => cases x; simp [labels,bounded]
+  | @step n H b a ih =>
+    change (x.1,x.2) ∈ extendLabels a (labels H) ↔
+      bounded H x.1 ∧ 0 ≤ x.2 ∧ x.2<a
+    rw [mem_extendLabels,ih]
+
+theorem extendLabels_length {n : Nat} (a : Int) (xs : List (Vec n)) :
+    (extendLabels a xs).length = a.toNat * xs.length := by
+  induction xs with
+  | nil => simp [extendLabels]
+  | cons x xs ih => simp [extendLabels,ih,Nat.mul_succ,Nat.add_comm]
+
+theorem extendLabels_nodup {n : Nat} (a : Int) (xs : List (Vec n))
+    (h : xs.Nodup) : (extendLabels a xs).Nodup := by
+  induction xs with
+  | nil => simp [extendLabels]
+  | cons x xs ih =>
+    obtain ⟨hnot,htail⟩ := List.nodup_cons.mp h
+    change ((List.range a.toNat).map (fun t => (x,(t : Int))) ++ extendLabels a xs).Nodup
+    refine List.nodup_append.mpr ⟨?_,ih htail,?_⟩
+    · change ((List.range a.toNat).map (fun t => (x,(t : Int)))).Pairwise
+        (fun u v => u ≠ v)
+      rw [List.pairwise_map]
+      have hr : (List.range a.toNat).Nodup := List.nodup_range
+      change (List.range a.toNat).Pairwise (fun i j => i ≠ j) at hr
+      apply List.Pairwise.imp _ hr
+      intro i j hij he
+      have hh := congrArg Prod.snd he
+      exact hij (by omega)
+    · intro u hu v hv he
+      subst v
+      obtain ⟨t,ht,rfl⟩ := List.mem_map.mp hu
+      exact hnot ((mem_extendLabels a x (t : Int) xs).mp hv).1
+
+theorem labels_nodup {n : Nat} (H : Chart n) : (labels H).Nodup := by
+  induction H with
+  | empty => simp [labels]
+  | @step n H b a ih => exact extendLabels_nodup a (labels H) ih
+
+/-- Product of positive diagonal pivots: the absolute determinant
+of the represented triangular matrix, expressed recursively.
+The identification with a general matrix determinant is external. -/
+def pivotProduct : {n : Nat} → Chart n → Nat
+  | 0, .empty => 1
+  | _+1, .step H _ a => a.toNat * pivotProduct H
+
+theorem quotient_count {n : Nat} (H : Chart n) :
+    (labels H).length = pivotProduct H := by
+  induction H with
+  | empty => rfl
+  | @step n H b a ih => simp [labels,pivotProduct,extendLabels_length,ih]
+
+/-- Every coset of a classified subgroup meets the finite transversal
+exactly once; its length is the triangular pivot product. -/
+theorem finite_transversal {n : Nat} (L : Subgroup n) (full : Full L) :
+    ∃ H : Chart n, Normal H ∧ (∀ x, L.mem x ↔ spans H x) ∧
+      (labels H).Nodup ∧ (labels H).length = pivotProduct H ∧
+      (∀ x, ∃ r, r ∈ labels H ∧ L.mem (submul n x 1 r)) ∧
+      (∀ r s, r ∈ labels H → s ∈ labels H →
+        L.mem (submul n r 1 s) → r=s) := by
+  obtain ⟨H,hn,bridge⟩ := classification_exists n L full
+  refine ⟨H,hn,bridge,labels_nodup H,quotient_count H,?_,?_⟩
+  · intro x
+    obtain ⟨r,hr,hm⟩ := label_exists H hn x
+    exact ⟨r,(labels_complete H r).mpr hr,(bridge _).mpr hm⟩
+  · intro r s hr hs hm
+    exact label_unique H hn r s ((labels_complete H r).mp hr)
+      ((labels_complete H s).mp hs) ((bridge _).mp hm)
+
 end GeneralHermite
