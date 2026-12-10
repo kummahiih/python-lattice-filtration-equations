@@ -380,4 +380,23 @@ theorem finite_transversal {n : Nat} (L : Subgroup n) (full : Full L) :
     exact label_unique H hn r s ((labels_complete H r).mp hr)
       ((labels_complete H s).mp hs) ((bridge _).mp hm)
 
+open ArithmeticGuards (productTerms)
+
+/-- For a fixed leading diagonal block and k later columns, each
+leading row supplies k independent residues modulo its pivot. -/
+def crossRadices (k : Nat) : List Nat → List Nat
+  | [] => []
+  | d :: ds => List.replicate k d ++ crossRadices k ds
+
+theorem cross_product (k : Nat) (ds : List Nat) :
+    productTerms (crossRadices k ds) = (productTerms ds)^k := by
+  induction ds with
+  | nil => simp [crossRadices,productTerms]
+  | cons d ds ih =>
+    simp only [crossRadices,product_append,product_replicate,ih,productTerms,Nat.mul_pow]
+
+theorem cross_residue_count (k : Nat) (ds : List Nat) :
+    (choices (crossRadices k ds)).length = (productTerms ds)^k := by
+  rw [choices_length,cross_product]
+
 end GeneralHermite
