@@ -9,7 +9,7 @@ namespace GeneralHermite
 
 open HermiteClassification
 
-def Vec : Nat → Type
+@[reducible] def Vec : Nat → Type
   | 0 => Unit
   | n+1 => Vec n × Int
 
@@ -286,7 +286,7 @@ theorem classification_unique {n : Nat} (H K : Chart n)
 /-- Enumerate one bounded last coordinate for each prefix label. -/
 def extendLabels {n : Nat} (a : Int) : List (Vec n) → List (Vec (n+1))
   | [] => []
-  | x :: xs => (List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1))) ++ extendLabels a xs
+  | x :: xs => List.append (α := Vec (n+1)) ((List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1)))) (extendLabels a xs)
 
 def labels : {n : Nat} → Chart n → List (Vec n)
   | 0, .empty => [()]
@@ -298,7 +298,7 @@ theorem mem_extendLabels {n : Nat} (a : Int) (x : Vec n) (t : Int)
   induction xs with
   | nil =>
     change (x,t) ∈ ([] : List (Vec (n+1))) ↔ x ∈ ([] : List (Vec n)) ∧ 0 ≤ t ∧ t < a
-    simp only [List.not_mem_nil, false_and]
+    exact ⟨fun h => False.elim (List.not_mem_nil h),fun h => False.elim (List.not_mem_nil h.1)⟩
   | cons y ys ih =>
     simp only [extendLabels,List.mem_append,List.mem_map,List.mem_range,
       Prod.mk.injEq,ih,List.mem_cons]
@@ -335,7 +335,7 @@ theorem extendLabels_nodup {n : Nat} (a : Int) (xs : List (Vec n))
   | nil => simp [extendLabels]
   | cons x xs ih =>
     obtain ⟨hnot,htail⟩ := List.nodup_cons.mp h
-    change ((List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1))) ++ extendLabels a xs).Nodup
+    change (List.append (α := Vec (n+1)) ((List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1)))) (extendLabels a xs)).Nodup
     refine List.nodup_append.mpr ⟨?_,ih htail,?_⟩
     · change ((List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1)))).Pairwise
         (fun u v => u ≠ v)
