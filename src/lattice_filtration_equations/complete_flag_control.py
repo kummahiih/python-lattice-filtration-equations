@@ -4,6 +4,7 @@ The flag is supplied as rows of a unimodular adapted basis. This is
 inverse design, not discovery of an arbitrary canonical flag.
 """
 from dataclasses import dataclass
+from functools import cache
 from fractions import Fraction as F
 from math import isqrt, prod
 
@@ -180,6 +181,10 @@ def count_at_index(lattice,basis,m,*,max_states=100_000):
     n = len(a)
     visited = 0
 
+    # Earlier factorizations with the same suffix and preceding slope
+    # have identical continuation counts. Preserve each prefix's weight
+    # in the caller, but charge only distinct suffix computations.
+    @cache
     def visit(i,left,previous):
         nonlocal visited
         visited += 1
