@@ -69,6 +69,25 @@ class StabilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             stable_restriction(Lattice("thin",((1,0),(0,10000))),max_precision=1)
 
+    def test_root_minor_support_and_volume_identity(self):
+        # Independent zero-sum embedding of A_n into Z^(n+1).
+        # Test all proper grades with dense integral columns, also after
+        # a nonunimodular rescaling of one column.
+        for n in range(2,7):
+            a = Matrix(n,n,lambda i,j: (int(i==j) +
+                        (i+1)*(j+1) if i<=j else 0))
+            gram = Matrix(root_gram(n))
+            for k in range(1,n):
+                for multiplier in (1,3):
+                    x = a[:,:k].copy()
+                    x[:,0] = multiplier*x[:,0]
+                    e = x.col_join(Matrix([[-sum(x[:,j]) for j in range(k)]]))
+                    minors = [e.extract(s,range(k)).det()
+                              for s in combinations(range(n+1),k)]
+                    self.assertGreaterEqual(sum(v!=0 for v in minors),k+1)
+                    self.assertEqual(sum(v*v for v in minors),(x.T*gram*x).det())
+                    self.assertGreaterEqual(sum(v*v for v in minors),k+1)
+
     def test_psd_boundary_and_sufficient_not_complete(self):
         l = Lattice("rounded-A4",tuple(tuple(10+9*int(i==j) for j in range(4))
                                         for i in range(4)))
@@ -97,6 +116,23 @@ class StabilityTests(unittest.TestCase):
             k.coordinates((0,1,0,0))
         with self.assertRaises(ValueError):
             primitive_exterior_kernel(l,2,(2,0,0,0,0,0))
+
+    def test_exterior_coordinate_iterators_are_bounded(self):
+        l = Lattice("A4",root_gram(4))
+        coordinates = (1,1,0,0,0,0)
+        self.assertEqual(primitive_exterior_kernel(l,2,iter(coordinates)),
+                         primitive_exterior_kernel(l,2,coordinates))
+        consumed = []
+        def too_many():
+            for i in range(7):
+                consumed.append(i)
+                yield 1 if i==0 else 0
+            self.fail("Exterior coordinates consumed past the first excess entry")
+        with self.assertRaisesRegex(ValueError,"primitive integral exterior"):
+            primitive_exterior_kernel(l,2,too_many())
+        self.assertEqual(len(consumed),7)
+        with self.assertRaises(ValueError):
+            primitive_exterior_kernel(l,2,iter(coordinates[:5]))
 
     def test_middle_rank_instability(self):
         l = middle_rank_example()

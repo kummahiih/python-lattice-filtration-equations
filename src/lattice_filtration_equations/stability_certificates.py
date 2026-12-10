@@ -5,7 +5,7 @@ norm or implicit assumption that an exterior vector is decomposable.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
-from itertools import combinations, product
+from itertools import combinations, islice, product
 from math import gcd, isqrt, lcm, prod
 
 from .dual_examples import determinant, inverse
@@ -174,7 +174,9 @@ def primitive_exterior_kernel(lattice,k,coordinates):
     if type(k) is not int or not 1<=k<n:
         raise ValueError("Expected proper positive grade")
     supports = tuple(combinations(range(n),k))
-    w = tuple(coordinates)
+    # Read at most one excess coordinate. A malformed or unbounded
+    # iterable must not bypass the rank bound by forcing materialization.
+    w = tuple(islice(coordinates,len(supports)+1))
     if (len(w)!=len(supports) or any(type(x) is not int for x in w)
             or gcd(*w)!=1):
         raise ValueError("Expected primitive integral exterior coordinates")

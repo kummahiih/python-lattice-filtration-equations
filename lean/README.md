@@ -695,3 +695,24 @@ unique minimum tuple. The first-block and integer-cleared strict adjacent
 slope constructors satisfy lower closure. Runtime budgets, actual Python
 divisor traversal, rational denominator clearing and semistability-derived
 candidate counts are external to this reference recurrence.
+
+## Stability coordinate bounds and root-minor support
+
+[StabilityCoordinateBounds.lean](StabilityCoordinateBounds.lean) derives
+Cauchy--Schwarz from positivity of an integer Gram pairing, then proves a
+coordinate bound using a supplied cleared dual column and its diagonal
+pairing identity. Raising powers gives the necessary exact coordinate
+threshold, including ties. Certified floor-root endpoints bound every
+candidate, and signed boxes are enumerated completely without duplicates
+with the product of interval sizes as their cardinality. Filtering by a
+supplied Boolean witness predicate is complete inside that box. Constructing
+the dual columns from compound inverses, linking actual exterior witnesses
+to the predicate, primitivity/decomposability, and Python execution remain
+separate obligations.
+
+[RootMinorSupport.lean](RootMinorSupport.lean) derives at least k+1 distinct
+nonzero coordinates from a nonzero pivot minor and supplied signed
+zero-sum row replacement identities, then bounds their sum of integral
+squares. The determinant multilinearity/alternation derivation of the
+replacement identities, existence of a nonzero pivot, Cauchy--Binet and
+form-order determinant comparison remain external.
