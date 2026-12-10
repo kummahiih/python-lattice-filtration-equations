@@ -43,7 +43,7 @@ theorem candidates_mem (b : Block) (p m q : Nat) :
 theorem candidates_nodup (b : Block) (p m : Nat) :
     (candidates b p m).Nodup := by
   unfold candidates
-  exact List.Nodup.filter _ List.nodup_range
+  exact List.Nodup.sublist List.filter_sublist List.nodup_range
 
 theorem feasible_product_pos (bs : List Block) (p : Nat) (qs : List Nat)
     (h : Feasible bs p qs) : 0<productTerms qs := by
