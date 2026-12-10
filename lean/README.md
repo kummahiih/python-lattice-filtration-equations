@@ -665,3 +665,16 @@ The resulting projected Gram entries are the diagonal-block congruence sums,
 independently of cross-block lifts. Construction of rational residuals from
 an inverse prefix Gram and the link to the Python projection implementation
 are separate obligations.
+
+## Weighted ordered index enumeration
+
+[WeightedIndexEnumeration.lean](WeightedIndexEnumeration.lean) enumerates all
+positive ordered index tuples at an exact total product using a finite divisor
+filter and supplied Boolean block guards and candidate counts. It proves
+completeness, absence of duplicates, and equality of the weighted suffix
+recurrence with the sum over actual enumerated tuples. A zero count is
+equivalent to absence of feasible tuples in this model. Under the explicit
+predicate correspondence to ArithmeticFlagControl, the count at the greedy
+minimum is precisely the multiplicity of the unique minimum tuple. Runtime
+budgets, actual Python divisor traversal and semistability-derived candidate
+counts are external to this reference recurrence.
