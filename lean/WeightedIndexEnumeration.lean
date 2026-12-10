@@ -298,4 +298,73 @@ theorem minimum_count (bs : List Block) (ss : List ArithmeticFlagControl.Step)
   rw [count_exact,he]
   simp [sumBy]
 
+/-- The arithmetic condition used by the greedy search: reducing the
+previous index cannot remove an accepted next index. No monotonicity
+in q or in the geometric count is assumed. -/
+def LowerGuard (b : Block) : Prop :=
+  ∀ g p q, g≤p → b.accept p q=true → b.accept g q=true
+
+def asStep (b : Block) (h : LowerGuard b) : ArithmeticFlagControl.Step where
+  accept := admissible b
+  positive := fun _ _ hq => hq.1
+  lower := by
+    intro g p q hgp hq
+    exact ⟨hq.1,h g p q hgp hq.2.1,hq.2.2⟩
+
+theorem steps_bridge (bs : List Block)
+    (h : ∀ b, b∈bs → LowerGuard b) :
+    ∃ ss : List ArithmeticFlagControl.Step,
+      ∀ p qs, Feasible bs p qs ↔ ArithmeticFlagControl.Feasible p ss qs := by
+  induction bs with
+  | nil =>
+    refine ⟨[],?_⟩
+    intro p qs
+    cases qs <;> rfl
+  | cons b bs ih =>
+    have hb := h b List.mem_cons_self
+    obtain ⟨ss,hs⟩ := ih (fun c hc => h c (List.mem_cons.mpr (Or.inr hc)))
+    refine ⟨asStep b hb::ss,?_⟩
+    intro p qs
+    cases qs with
+    | nil => rfl
+    | cons q qs =>
+      change (admissible b p q ∧ Feasible bs q qs) ↔
+        (admissible b p q ∧ ArithmeticFlagControl.Feasible q ss qs)
+      rw [hs q qs]
+
+/-- Every feasible tuple gives a unique least index tuple, and the
+weighted recurrence counts exactly its multiplicity at that product. -/
+theorem greedy_count_optimum (bs : List Block)
+    (h : ∀ b, b∈bs → LowerGuard b)
+    (p : Nat) (qs : List Nat) (hf : Feasible bs p qs) :
+    ∃ gs, Feasible bs p gs ∧
+      (∀ cs, Feasible bs p cs → productTerms gs≤productTerms cs ∧
+        (productTerms gs=productTerms cs ↔ gs=cs)) ∧
+      count bs p (productTerms gs)=weight bs gs := by
+  obtain ⟨ss,bridge⟩ := steps_bridge bs h
+  obtain ⟨gs,hg,hgf,hop⟩ := ArithmeticFlagControl.global_optimum ss p qs ((bridge p qs).mp hf)
+  refine ⟨gs,(bridge p gs).mpr hgf,?_,minimum_count bs ss bridge p gs hg⟩
+  intro cs hc
+  exact (hop cs ((bridge p cs).mp hc)).2
+
+/-- Executable constructors corresponding to the first block and the
+strict denominator-cleared adjacent slope comparison. -/
+def firstBlock (c : Nat → Nat) (t : Nat) : Block :=
+  ⟨fun _ _ => true,c,t⟩
+
+def nextBlock (a b r s : Nat) (c : Nat → Nat) (t : Nat) : Block :=
+  ⟨fun p q => decide ((p*p*a)^s < (q*q*b)^r),c,t⟩
+
+theorem first_lower (c : Nat → Nat) (t : Nat) : LowerGuard (firstBlock c t) := by
+  intro g p q hgp h
+  rfl
+
+theorem next_lower (a b r s : Nat) (c : Nat → Nat) (t : Nat) :
+    LowerGuard (nextBlock a b r s c t) := by
+  intro g p q hgp h
+  change decide ((p*p*a)^s < (q*q*b)^r)=true at h
+  change decide ((g*g*a)^s < (q*q*b)^r)=true
+  have he := Nat.mul_le_mul (Nat.mul_le_mul hgp hgp) (Nat.le_refl a)
+  exact decide_eq_true (Nat.lt_of_le_of_lt (ArithmeticGuards.power_mono _ _ he s) (of_decide_eq_true h))
+
 end WeightedIndexEnumeration
