@@ -164,9 +164,9 @@ theorem root_minor_bound {I : Type} [DecidableEq I]
     (inside.length : Int)+1≤sumTerms (fun j => w j*w j) all := by
   classical
   letI : BEq (Support I) := ⟨fun x y => decide (x=y)⟩
-  letI : LawfulBEq (Support I) where
+  letI : LawfulBEq (Support I) := {
     eq_of_beq := fun h => of_decide_eq_true h
-    rfl := by intro x; exact decide_eq_true rfl
+    rfl := by intro x; exact decide_eq_true rfl }
   obtain ⟨js,hl,hd,hcover⟩ := root_support p inside outside w sign hn hin hp relations
   have hs := square_count w js all hd
     (fun j hj => by
