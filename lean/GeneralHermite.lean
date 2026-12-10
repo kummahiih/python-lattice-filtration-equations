@@ -286,7 +286,7 @@ theorem classification_unique {n : Nat} (H K : Chart n)
 /-- Enumerate one bounded last coordinate for each prefix label. -/
 def extendLabels {n : Nat} (a : Int) : List (Vec n) → List (Vec (n+1))
   | [] => []
-  | x :: xs => (List.range a.toNat).map (fun t => (x,(t : Int))) ++ extendLabels a xs
+  | x :: xs => (List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1))) ++ extendLabels a xs
 
 def labels : {n : Nat} → Chart n → List (Vec n)
   | 0, .empty => [()]
@@ -296,7 +296,9 @@ theorem mem_extendLabels {n : Nat} (a : Int) (x : Vec n) (t : Int)
     (xs : List (Vec n)) :
     (x,t) ∈ extendLabels a xs ↔ x ∈ xs ∧ 0 ≤ t ∧ t < a := by
   induction xs with
-  | nil => simp [extendLabels]
+  | nil =>
+    change (x,t) ∈ ([] : List (Vec (n+1))) ↔ x ∈ ([] : List (Vec n)) ∧ 0 ≤ t ∧ t < a
+    simp only [List.not_mem_nil, false_and]
   | cons y ys ih =>
     simp only [extendLabels,List.mem_append,List.mem_map,List.mem_range,
       Prod.mk.injEq,ih,List.mem_cons]
@@ -304,14 +306,18 @@ theorem mem_extendLabels {n : Nat} (a : Int) (x : Vec n) (t : Int)
     · rintro (⟨j,hj,hx,ht⟩ | ⟨hx,hlo,hhi⟩)
       · exact ⟨Or.inl hx.symm,by omega,by omega⟩
       · exact ⟨Or.inr hx,hlo,hhi⟩
-    · rintro ⟨hx | hx,hlo,hhi⟩
+    · rintro ⟨hx,hlo,hhi⟩
+      rcases hx with hx | hx
       · exact Or.inl ⟨t.toNat,by omega,hx.symm,by omega⟩
       · exact Or.inr ⟨hx,hlo,hhi⟩
 
 theorem labels_complete {n : Nat} (H : Chart n) (x : Vec n) :
     x ∈ labels H ↔ bounded H x := by
   induction H with
-  | empty => cases x; simp [labels,bounded]
+  | empty =>
+    cases x
+    change () ∈ ([()] : List (Vec 0)) ↔ True
+    exact ⟨fun _ => trivial,fun _ => List.mem_cons_self⟩
   | @step n H b a ih =>
     change (x.1,x.2) ∈ extendLabels a (labels H) ↔
       bounded H x.1 ∧ 0 ≤ x.2 ∧ x.2<a
@@ -329,9 +335,9 @@ theorem extendLabels_nodup {n : Nat} (a : Int) (xs : List (Vec n))
   | nil => simp [extendLabels]
   | cons x xs ih =>
     obtain ⟨hnot,htail⟩ := List.nodup_cons.mp h
-    change ((List.range a.toNat).map (fun t => (x,(t : Int))) ++ extendLabels a xs).Nodup
+    change ((List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1))) ++ extendLabels a xs).Nodup
     refine List.nodup_append.mpr ⟨?_,ih htail,?_⟩
-    · change ((List.range a.toNat).map (fun t => (x,(t : Int)))).Pairwise
+    · change ((List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1)))).Pairwise
         (fun u v => u ≠ v)
       rw [List.pairwise_map]
       have hr : (List.range a.toNat).Nodup := List.nodup_range
@@ -347,7 +353,9 @@ theorem extendLabels_nodup {n : Nat} (a : Int) (xs : List (Vec n))
 
 theorem labels_nodup {n : Nat} (H : Chart n) : (labels H).Nodup := by
   induction H with
-  | empty => simp [labels]
+  | empty =>
+    change ([()] : List (Vec 0)).Nodup
+    exact List.nodup_cons.mpr ⟨List.not_mem_nil,List.Pairwise.nil⟩
   | @step n H b a ih => exact extendLabels_nodup a (labels H) ih
 
 /-- Product of positive diagonal pivots: the absolute determinant
