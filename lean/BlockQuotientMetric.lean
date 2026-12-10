@@ -263,4 +263,75 @@ theorem block_metric_entry {I J : Type} (axes : List I) (G : I → I → Int)
     (residual_combo axes G sym P d cols e x r h) hv ht
   rw [he,hf]
 
+/-- The clearing factor may change without changing the rational
+projected column. This is the cross-multiplied uniqueness assertion. -/
+theorem residual_rescale {I : Type} (axes : List I) (G : I → I → Int)
+    (sym : ∀ i j, G i j=G j i) (P : Prefix I) (d k : Int)
+    (x r : Vec I) (hr : Residual axes G P d x r) :
+    Residual axes G P (k*d) x (scale k r) := by
+  constructor
+  · have he : sub (scale (k*d) x) (scale k r) =
+        scale k (sub (scale d x) r) := by
+      funext i
+      simp only [sub,scale,Int.mul_sub,Int.mul_assoc]
+    rw [he]
+    exact P.scale_mem _ _ hr.1
+  · intro v hv
+    rw [pairing_symm axes G sym (scale k r) v,pairing_scale,
+      pairing_symm axes G sym v r,hr.2 v hv,Int.mul_zero]
+
+theorem residual_cross_scale {I : Type} (axes : List I) (G : I → I → Int)
+    (sym : ∀ i j, G i j=G j i)
+    (definite : ∀ v, pairing axes G v v=0 → v=zero)
+    (P : Prefix I) (d e : Int) (x r s : Vec I)
+    (hr : Residual axes G P d x r) (hs : Residual axes G P e x s) :
+    scale e r = scale d s := by
+  have h₁ := residual_rescale axes G sym P d e x r hr
+  have h₂ := residual_rescale axes G sym P e d x s hs
+  rw [Int.mul_comm d e] at h₂
+  exact residual_unique axes G sym definite P (e*d) x _ _ h₁ h₂
+
+/-- Expand the lifted projected pairing as an actual double sum:
+this is the entrywise Hᵀ S H identity for the diagonal block. -/
+theorem pairing_two_combos {I J : Type} (axes : List I) (G : I → I → Int)
+    (sym : ∀ i j, G i j=G j i) (cols : List J)
+    (c e : J → Int) (r : J → Vec I) :
+    pairing axes G (combo (cols.map (fun j => (c j,r j))))
+      (combo (cols.map (fun j => (e j,r j)))) =
+      sumTerms (fun j => sumTerms (fun k =>
+        c j * pairing axes G (r j) (r k) * e k) cols) cols := by
+  rw [pairing_symm axes G sym (combo (cols.map (fun j => (c j,r j)))) _,
+    pairing_combo]
+  have hm : ∀ (f : J → Int) (l : List J),
+      sumTerms (fun t : Int × Vec I => t.1 * pairing axes G
+        (combo (cols.map (fun j => (e j,r j)))) t.2)
+        (l.map (fun j => (f j,r j))) =
+      sumTerms (fun j => f j * pairing axes G
+        (combo (cols.map (fun k => (e k,r k)))) (r j)) l := by
+    intro f l
+    induction l with
+    | nil => rfl
+    | cons j js ih => simp only [List.map_cons,sumTerms,ih]
+  rw [hm c cols]
+  have heq : ∀ j, c j * pairing axes G (combo (cols.map (fun k => (e k,r k)))) (r j) =
+      sumTerms (fun k => c j * pairing axes G (r j) (r k) * e k) cols := by
+    intro j
+    rw [pairing_symm axes G sym _ (r j),pairing_combo]
+    have hn : ∀ l : List J,
+        sumTerms (fun t : Int × Vec I => t.1 * pairing axes G (r j) t.2)
+          (l.map (fun k => (e k,r k))) =
+        sumTerms (fun k => e k * pairing axes G (r j) (r k)) l := by
+      intro l
+      induction l with
+      | nil => rfl
+      | cons k ks ih => simp only [List.map_cons,sumTerms,ih]
+    rw [hn cols,← sum_smul]
+    have h : (fun k => c j * (e k * pairing axes G (r j) (r k))) =
+        (fun k => c j * pairing axes G (r j) (r k) * e k) := by
+      funext k
+      ac_rfl
+    rw [h]
+  have hfun := funext heq
+  rw [hfun]
+
 end BlockQuotientMetric
