@@ -334,7 +334,7 @@ g(x)=(x_1+x_5,x_2,x_3,x_4).
 
 Their exact agreement kernel is K given by x_5=0. One optimal ambient restriction is the system of congruences x_1-x_2=0 modulo two and x_4=0 modulo two. It has index four, retains the coordinate complement, and its intersection with K has the first displayed semistable HNF and last-line multiplier two. Theorem 7.1 gives 16 ambient minimizers, four for each of the four minimizing kernel subgroups. Each intersection domain satisfies the exact map equality.
 
-An independent small-index enumeration was also performed in preparing this draft: enumerate all upper triangular HNFs at indices one through four in ranks four and five, compute the actual restricted Gram on the first four HNF columns and its projected rank-three quotient and last line, and test the strict slope comparison and primal/dual short-vector criterion. The totals and counts were
+An independent small-index enumeration was also performed in preparing this draft: enumerate all upper triangular HNFs at indices one through four and eight in ranks four and five, compute the actual restricted Gram on the first four HNF columns and its projected rank-three quotient and last line, and test the strict slope comparison and primal/dual short-vector criterion. The totals and counts were
 
 | Index | All rank-four HNFs | Kernel realizations | All rank-five HNFs | Ambient realizations |
 | ---: | ---: | ---: | ---: | ---: |
