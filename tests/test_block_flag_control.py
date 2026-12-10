@@ -121,6 +121,33 @@ class BlockFlagTests(unittest.TestCase):
             self.assertEqual(block_count_at_index(l,c.basis,c.ranks,m),
                              exhaustive(l,c.basis,c.ranks,m))
 
+    def test_fixed_block_cross_residue_metric_independence(self):
+        # Nonorthogonal ambient metric with nontrivial diagonal HNF blocks.
+        # Off-block residues change the actual sublattice, not its projected
+        # quotient metrics. There are det(H1)**width(H2) different lifts.
+        from lattice_filtration_equations.level_geometry import LevelStructure
+        from lattice_filtration_equations.advanced_examples import projected_gram
+        g = Matrix(((4,1,1,0),(1,3,1,1),(1,1,5,1),(0,1,1,4)))/7
+        native = lambda a: tuple(tuple(F(int(v.p),int(v.q)) for v in row)
+                                 for row in a.tolist())
+        l = Lattice("skew-rational",native(g))
+        a, b = Matrix(((2,1),(0,3))), Matrix(((2,1),(0,1)))
+        expected_first = a.T*g[:2,:2]*a
+        expected_second = b.T*(g[2:,2:]-g[2:,:2]*g[:2,:2].inv()*g[:2,2:])*b
+        kernels = set()
+        for x,y,z,w in product(range(2),range(2),range(3),range(3)):
+            h = a.row_join(Matrix(((x,y),(z,w)))).col_join(
+                Matrix.zeros(2,2).row_join(b))
+            rows = tuple(tuple(int(v) for v in row) for row in h.tolist())
+            q = LevelStructure(l,rows)
+            self.assertEqual(q.kernel,rows)
+            self.assertEqual(q.order,12)
+            kernels.add(q.kernel)
+            restricted = h.T*g*h
+            self.assertEqual(restricted[:2,:2],expected_first)
+            self.assertEqual(projected_gram(native(restricted),2),native(expected_second))
+        self.assertEqual(len(kernels),int(a.det())**b.cols)
+
     def test_previous_specializations(self):
         l = Lattice("oblique",((4,2,0),(2,2,1),(0,1,2)))
         b = units(3)
