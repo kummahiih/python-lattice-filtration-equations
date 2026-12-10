@@ -98,6 +98,23 @@ class StabilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             primitive_exterior_kernel(l,2,(2,0,0,0,0,0))
 
+    def test_exterior_coordinate_iterators_are_bounded(self):
+        l = Lattice("A4",root_gram(4))
+        coordinates = (1,1,0,0,0,0)
+        self.assertEqual(primitive_exterior_kernel(l,2,iter(coordinates)),
+                         primitive_exterior_kernel(l,2,coordinates))
+        consumed = []
+        def too_many():
+            for i in range(7):
+                consumed.append(i)
+                yield 1 if i==0 else 0
+            self.fail("Exterior coordinates consumed past the first excess entry")
+        with self.assertRaisesRegex(ValueError,"primitive integral exterior"):
+            primitive_exterior_kernel(l,2,too_many())
+        self.assertEqual(len(consumed),7)
+        with self.assertRaises(ValueError):
+            primitive_exterior_kernel(l,2,iter(coordinates[:5]))
+
     def test_middle_rank_instability(self):
         l = middle_rank_example()
         c = decide_stability(l)
