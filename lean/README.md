@@ -632,3 +632,17 @@ are enumerated without duplicates, with length equal to the product of
 row-pivot powers. This gives the fixed-diagonal combinatorial multiplicity,
 not yet a general-rank subgroup classification, determinant-index theorem,
 Schur quotient metric proof, or correspondence with the SymPy implementation.
+
+## General-rank recursive Hermite classification
+
+[GeneralHermite.lean](GeneralHermite.lean) models integral vectors as nested
+products, adjoining the last coordinate. For any additive subgroup with a
+positive multiple of each vector in the subgroup, the classification constructs
+its normalized triangular chart by induction and proves uniqueness of the
+whole chart. Euclidean reduction yields bounded coset representatives;
+the finite transversal is duplicate-free, covers every coset exactly once,
+and has length equal to the product of the positive diagonal pivots.
+The cross-block independent residue count is the leading block pivot product
+raised to the number of later columns. The general matrix determinant bridge,
+finite-index-to-positive-multiple implication, block Schur metric invariance,
+and Python/SymPy execution are separate obligations.

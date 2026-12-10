@@ -1,6 +1,7 @@
 """Exact controls for classical finite level structures."""
 import unittest
 from itertools import product
+from collections import Counter
 from fractions import Fraction as F
 from sympy import Matrix
 from lattice_filtration_equations.transformations import Lattice
@@ -62,6 +63,39 @@ class LevelTests(unittest.TestCase):
         self.assertEqual(q.order,30)
         self.assertEqual(q.kernel_lattice().det_squared,G.det_squared*30**2)
         self.assertEqual(len(tuple(q.representatives())),30)
+
+    def test_skew_rank_four_complete_transversal(self):
+        # The determinant annihilates the finite quotient, so the full
+        # coefficient box modulo the determinant maps onto every coset.
+        h = ((2,1,1,0),(0,1,0,0),(0,0,3,2),(0,0,0,1))
+        l = Lattice("rank-four",tuple(tuple(int(i==j) for j in range(4))
+                                     for i in range(4)))
+        q = LevelStructure(l,h)
+        self.assertEqual(q.order,6)
+        inv = Matrix(h).inv()
+        inv = tuple(tuple(F(int(v.p),int(v.q)) for v in row)
+                    for row in inv.tolist())
+        labels = tuple(q.representatives())
+        self.assertEqual(len(set(labels)),6)
+        self.assertTrue(all(q.label(x)==x for x in labels))
+        seen = Counter()
+        for x in product(range(q.order),repeat=4):
+            # Also exercise floor reduction on negative coordinates.
+            x = tuple(v-3*q.order if i%2 else v for i,v in enumerate(x))
+            y = q.label(x)
+            seen[y] += 1
+            delta = tuple(a-b for a,b in zip(x,y))
+            self.assertTrue(all(sum(a*b for a,b in zip(row,delta)).denominator==1
+                                for row in inv))
+        self.assertEqual(set(seen),set(labels))
+        self.assertEqual(set(seen.values()),{q.order**3})
+        # Distinct bounded labels cannot differ by a kernel vector.
+        for x in labels:
+            for y in labels:
+                delta = tuple(a-b for a,b in zip(x,y))
+                member = all(sum(a*b for a,b in zip(row,delta)).denominator==1
+                             for row in inv)
+                self.assertEqual(member,x==y)
 
     def test_coefficient_crystal(self):
         q = LevelStructure(self.square,((2,1),(0,2)))
