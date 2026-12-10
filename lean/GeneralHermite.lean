@@ -286,7 +286,7 @@ theorem classification_unique {n : Nat} (H K : Chart n)
 /-- Enumerate one bounded last coordinate for each prefix label. -/
 def extendLabels {n : Nat} (a : Int) : List (Vec n) → List (Vec (n+1))
   | [] => []
-  | x :: xs => List.append (α := Vec (n+1)) ((List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1)))) (extendLabels a xs)
+  | x :: xs => List.append (α := Vec (n+1)) ((List.range a.toNat).map (fun (t : Nat) => ((x,(t : Int)) : Vec (n+1)))) (extendLabels a xs)
 
 def labels : {n : Nat} → Chart n → List (Vec n)
   | 0, .empty => [()]
@@ -300,7 +300,7 @@ theorem mem_extendLabels {n : Nat} (a : Int) (x : Vec n) (t : Int)
     change (x,t) ∈ ([] : List (Vec (n+1))) ↔ x ∈ ([] : List (Vec n)) ∧ 0 ≤ t ∧ t < a
     exact ⟨fun h => False.elim (List.not_mem_nil h),fun h => False.elim (List.not_mem_nil h.1)⟩
   | cons y ys ih =>
-    change (x,t) ∈ ((List.range a.toNat).map (fun (j : Nat) => (y,Int.ofNat j)) ++
+    change (x,t) ∈ ((List.range a.toNat).map (fun (j : Nat) => (y,(j : Int))) ++
       (extendLabels a ys : List (Vec n × Int))) ↔
       x ∈ y::ys ∧ 0 ≤ t ∧ t < a
     constructor
@@ -308,9 +308,11 @@ theorem mem_extendLabels {n : Nat} (a : Int) (x : Vec n) (t : Int)
       rcases List.mem_append.mp h with h | h
       · obtain ⟨j,hj,he⟩ := List.mem_map.mp h
         have hx : y=x := congrArg Prod.fst he
-        have ht : Int.ofNat j=t := congrArg Prod.snd he
+        have ht : (j : Int)=t := congrArg Prod.snd he
         have hj' : j<a.toNat := List.mem_range.mp hj
-        exact ⟨List.mem_cons.mpr (Or.inl hx.symm),by omega,by omega⟩
+        refine ⟨List.mem_cons.mpr (Or.inl hx.symm),?_,?_⟩
+        · rw [← ht]; omega
+        · rw [← ht]; omega
       · obtain ⟨hx,hlo,hhi⟩ := ih.mp h
         exact ⟨List.mem_cons.mpr (Or.inr hx),hlo,hhi⟩
     · rintro ⟨hx,hlo,hhi⟩
@@ -319,7 +321,9 @@ theorem mem_extendLabels {n : Nat} (a : Int) (x : Vec n) (t : Int)
         apply Or.inl
         apply List.mem_map.mpr
         refine ⟨t.toNat,List.mem_range.mpr (by omega),?_⟩
-        exact Prod.ext hx.symm (by omega)
+        apply Prod.ext hx.symm
+        change (t.toNat : Int)=t
+        omega
       · exact List.mem_append.mpr (Or.inr (ih.mpr ⟨hx,hlo,hhi⟩))
 
 theorem labels_complete {n : Nat} (H : Chart n) (x : Vec n) :
@@ -346,17 +350,17 @@ theorem extendLabels_nodup {n : Nat} (a : Int) (xs : List (Vec n))
   | nil => simp [extendLabels]
   | cons x xs ih =>
     obtain ⟨hnot,htail⟩ := List.nodup_cons.mp h
-    change (List.append (α := Vec (n+1)) ((List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1)))) (extendLabels a xs)).Nodup
+    change (List.append (α := Vec (n+1)) ((List.range a.toNat).map (fun (t : Nat) => ((x,(t : Int)) : Vec (n+1)))) (extendLabels a xs)).Nodup
     refine List.nodup_append.mpr ⟨?_,ih htail,?_⟩
-    · change ((List.range a.toNat).map (fun (t : Nat) => ((x,Int.ofNat t) : Vec (n+1)))).Pairwise
+    · change ((List.range a.toNat).map (fun (t : Nat) => ((x,(t : Int)) : Vec (n+1)))).Pairwise
         (fun u v => u ≠ v)
       rw [List.pairwise_map]
       have hr : (List.range a.toNat).Nodup := List.nodup_range
       change (List.range a.toNat).Pairwise (fun i j => i ≠ j) at hr
       apply List.Pairwise.imp _ hr
       intro i j hij he
-      have hh : Int.ofNat i = Int.ofNat j := congrArg Prod.snd he
-      exact hij (by omega)
+      have hh : (i : Int) = (j : Int) := congrArg Prod.snd he
+      exact hij (Int.ofNat.inj hh)
     · intro u hu v hv he
       subst v
       obtain ⟨t,ht,rfl⟩ := List.mem_map.mp hu
