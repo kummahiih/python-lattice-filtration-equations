@@ -34,9 +34,8 @@ theorem cauchy {I : Type} (axes : List I) (G : I → I → Int)
   let b := pairing axes G x y
   let c := pairing axes G y y
   have hn := psd (sub (scale c x) (scale b y))
-  rw [pairing_sub_left axes G sym,pairing_sub,pairing_sub,
-    pairing_scale_left axes G sym,pairing_scale,pairing_scale,
-    pairing_scale_left axes G sym,pairing_scale,pairing_scale,
+  simp only [pairing_sub_left axes G sym,pairing_sub,
+    pairing_scale_left axes G sym,pairing_scale,
     pairing_symm axes G sym y x] at hn
   change 0≤ c*(c*a)-c*(b*b)-(b*(c*b)-b*(b*c)) at hn
   have he : c*(c*a)-c*(b*b)-(b*(c*b)-b*(b*c)) = c*(a*c-b*b) := by grind
