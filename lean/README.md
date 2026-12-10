@@ -680,3 +680,18 @@ candidate counts and cross-residue powers as its cardinality. The geometry
 which selects the candidate lists, exhaustive traversal of admissible index
 tuples, general matrix-to-chart correspondence and Python execution remain
 separate obligations.
+
+## Weighted ordered index enumeration
+
+[WeightedIndexEnumeration.lean](WeightedIndexEnumeration.lean) enumerates all
+positive ordered index tuples at an exact total product using a finite divisor
+filter and supplied Boolean block guards and candidate counts. It proves
+completeness, absence of duplicates, and equality of the weighted suffix
+recurrence with the sum over actual enumerated tuples. A zero count is
+equivalent to absence of feasible tuples in this model. Lower closure in the
+preceding index gives the predicate correspondence to ArithmeticFlagControl,
+and the count at the greedy minimum is precisely the multiplicity of the
+unique minimum tuple. The first-block and integer-cleared strict adjacent
+slope constructors satisfy lower closure. Runtime budgets, actual Python
+divisor traversal, rational denominator clearing and semistability-derived
+candidate counts are external to this reference recurrence.
