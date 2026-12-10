@@ -160,4 +160,142 @@ theorem normalized_decomposition {m n : Nat} (H : Chart (m+n)) (h : Normal H) :
   obtain ⟨ha,hb,hc⟩ := (normal_join p.left p.right p.cross).mp hn
   exact ⟨p,ha,hb,hc,he,he ▸ pivot_join p.left p.right p.cross⟩
 
+/-- Cartesian choices, with no quotienting by isometry. -/
+def pairs {X Y : Type} (ys : List Y) : List X → List (X × Y)
+  | [] => []
+  | x::xs => ys.map (fun y => (x,y)) ++ pairs ys xs
+
+theorem mem_pairs {X Y : Type} (xs : List X) (ys : List Y) (x : X) (y : Y) :
+    (x,y) ∈ pairs ys xs ↔ x ∈ xs ∧ y ∈ ys := by
+  induction xs with
+  | nil => simp [pairs]
+  | cons z zs ih =>
+    change (x,y) ∈ (ys.map (fun v => (z,v)) ++ pairs ys zs) ↔ x ∈ z::zs ∧ y ∈ ys
+    constructor
+    · intro h
+      rcases List.mem_append.mp h with h | h
+      · obtain ⟨v,hv,he⟩ := List.mem_map.mp h
+        have hx : z=x := congrArg Prod.fst he
+        have hy : v=y := congrArg Prod.snd he
+        exact ⟨List.mem_cons.mpr (Or.inl hx.symm),hy ▸ hv⟩
+      · obtain ⟨hx,hy⟩ := ih.mp h
+        exact ⟨List.mem_cons.mpr (Or.inr hx),hy⟩
+    · rintro ⟨hx,hy⟩
+      rcases List.mem_cons.mp hx with hx | hx
+      · exact List.mem_append.mpr (Or.inl (List.mem_map.mpr ⟨y,hy,Prod.ext hx.symm rfl⟩))
+      · exact List.mem_append.mpr (Or.inr (ih.mpr ⟨hx,hy⟩))
+
+theorem pairs_length {X Y : Type} (xs : List X) (ys : List Y) :
+    (pairs ys xs).length=ys.length*xs.length := by
+  induction xs with
+  | nil => simp [pairs]
+  | cons x xs ih => simp [pairs,ih,Nat.mul_succ,Nat.add_comm]
+
+theorem map_injective_nodup {X Y : Type} (f : X → Y) (xs : List X)
+    (inj : ∀ a b, f a=f b → a=b) (h : xs.Nodup) : (xs.map f).Nodup := by
+  change (xs.map f).Pairwise (fun a b => a≠b)
+  rw [List.pairwise_map]
+  change xs.Pairwise (fun a b => a≠b) at h
+  apply List.Pairwise.imp _ h
+  intro a b hab he
+  exact hab (inj a b he)
+
+theorem pairs_nodup {X Y : Type} (xs : List X) (ys : List Y)
+    (hx : xs.Nodup) (hy : ys.Nodup) : (pairs ys xs).Nodup := by
+  induction xs with
+  | nil => simp [pairs]
+  | cons x xs ih =>
+    obtain ⟨hnot,htail⟩ := List.nodup_cons.mp hx
+    change (ys.map (fun y => (x,y)) ++ pairs ys xs).Nodup
+    refine List.nodup_append.mpr ⟨map_injective_nodup _ _ (fun a b h => congrArg Prod.snd h) hy,
+      ih htail,?_⟩
+    intro a ha b hb he
+    subst b
+    obtain ⟨y,hy',rfl⟩ := List.mem_map.mp ha
+    exact hnot ((mem_pairs xs ys x y).mp hb).1
+
+def crossChoices {m : Nat} (A : Chart m) : (n : Nat) → List (Cross m n)
+  | 0 => [()]
+  | n+1 => pairs (labels A) (crossChoices A n)
+
+theorem cross_complete {m : Nat} (A : Chart m) (n : Nat) (C : Cross m n) :
+    C ∈ crossChoices A n ↔ CrossBounded A C := by
+  induction n with
+  | zero =>
+    cases C
+    change () ∈ ([()] : List (Cross m 0)) ↔ True
+    exact ⟨fun _ => trivial,fun _ => List.mem_cons_self⟩
+  | succ n ih =>
+    change (C.1,C.2) ∈ pairs (labels A) (crossChoices A n) ↔
+      CrossBounded A C.1 ∧ bounded A C.2
+    rw [mem_pairs,ih,labels_complete]
+
+theorem cross_nodup {m : Nat} (A : Chart m) (n : Nat) :
+    (crossChoices A n).Nodup := by
+  induction n with
+  | zero =>
+    change ([()] : List (Cross m 0)).Nodup
+    exact List.nodup_cons.mpr ⟨List.not_mem_nil,List.Pairwise.nil⟩
+  | succ n ih =>
+    change (pairs (labels A) (crossChoices A n)).Nodup
+    exact pairs_nodup _ _ ih (labels_nodup A)
+
+theorem cross_count {m : Nat} (A : Chart m) (n : Nat) :
+    (crossChoices A n).length=(pivotProduct A)^n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change (pairs (labels A) (crossChoices A n)).length=(pivotProduct A)^(n+1)
+    rw [pairs_length,quotient_count,ih,Nat.pow_succ,Nat.mul_comm]
+
+def lifts {m n : Nat} (A : Chart m) (B : Chart n) : List (Chart (m+n)) :=
+  (crossChoices A n).map (joinChart A B)
+
+theorem lifts_complete {m n : Nat} (A : Chart m) (B : Chart n) (H : Chart (m+n))
+    (ha : Normal A) (hb : Normal B) :
+    H ∈ lifts A B ↔ Normal H ∧ (splitChart n H).left=A ∧ (splitChart n H).right=B := by
+  constructor
+  · intro hm
+    obtain ⟨C,hC,he⟩ := List.mem_map.mp hm
+    rw [← he]
+    have hn := (normal_join A B C).mpr ⟨ha,hb,(cross_complete A n C).mp hC⟩
+    rw [split_join_chart]
+    exact ⟨hn,rfl,rfl⟩
+  · rintro ⟨hn,hA,hB⟩
+    let p := splitChart (m := m) n H
+    have he := join_split_chart (m := m) n H
+    have hnorm : Normal (joinChart p.left p.right p.cross) := he.symm ▸ hn
+    have hC := (normal_join p.left p.right p.cross).mp hnorm
+    change p.left=A at hA
+    change p.right=B at hB
+    rw [hA] at hC
+    change joinChart p.left p.right p.cross=H at he
+    rw [hA,hB] at he
+    exact List.mem_map.mpr ⟨p.cross,(cross_complete A n p.cross).mpr hC.2.2,he⟩
+
+theorem lifts_nodup {m n : Nat} (A : Chart m) (B : Chart n) :
+    (lifts A B).Nodup := by
+  apply map_injective_nodup
+  · intro C D h
+    exact (join_injective A A B B C D h).2.2
+  · exact cross_nodup A n
+
+theorem lifts_count {m n : Nat} (A : Chart m) (B : Chart n) :
+    (lifts A B).length=(pivotProduct A)^n := by
+  change ((crossChoices A n).map (joinChart A B)).length=(pivotProduct A)^n
+  rw [List.length_map,cross_count]
+
+/-- Fixed actual diagonal blocks give exactly q^n distinct normalized
+lifts, all of index q times the tail index. -/
+theorem fixed_blocks {m n : Nat} (A : Chart m) (B : Chart n)
+    (ha : Normal A) (hb : Normal B) :
+    (lifts A B).Nodup ∧ (lifts A B).length=(pivotProduct A)^n ∧
+      (∀ H, H ∈ lifts A B ↔ Normal H ∧
+        (splitChart n H).left=A ∧ (splitChart n H).right=B) ∧
+      (∀ H, H ∈ lifts A B → pivotProduct H=pivotProduct A*pivotProduct B) := by
+  refine ⟨lifts_nodup A B,lifts_count A B,fun H => lifts_complete A B H ha hb,?_⟩
+  intro H h
+  obtain ⟨C,hC,he⟩ := List.mem_map.mp h
+  rw [← he,pivot_join]
+
 end BlockHermiteCounting
