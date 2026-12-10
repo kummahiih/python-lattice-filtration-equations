@@ -37,8 +37,11 @@ theorem cauchy {I : Type} (axes : List I) (G : I → I → Int)
   simp only [pairing_sub_left axes G sym,pairing_sub,
     pairing_scale_left axes G sym,pairing_scale,
     pairing_symm axes G sym y x] at hn
-  change 0≤ c*(c*a)-c*(b*b)-(b*(c*b)-b*(b*c)) at hn
-  have he : c*(c*a)-c*(b*b)-(b*(c*b)-b*(b*c)) = c*(a*c-b*b) := by grind
+  change 0≤ c*(c*a-b*b)-b*(c*b-b*c) at hn
+  have he : c*(c*a-b*b)-b*(c*b-b*c) = c*(a*c-b*b) := by
+    have h₁ : c*a=a*c := Int.mul_comm _ _
+    have h₂ : c*b=b*c := Int.mul_comm _ _
+    rw [h₁,h₂,Int.sub_self,Int.mul_zero,Int.sub_zero]
   rw [he] at hn
   change b*b≤a*c
   by_cases h : b*b≤a*c
