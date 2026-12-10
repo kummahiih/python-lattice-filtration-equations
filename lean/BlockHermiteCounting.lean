@@ -296,4 +296,199 @@ theorem fixed_blocks {m n : Nat} (A : Chart m) (B : Chart n)
   obtain ⟨C,hC,he⟩ := List.mem_map.mp h
   rw [← he,pivot_join]
 
+/-- Concatenation of fibers indexed by distinct right blocks. -/
+def rightFibers {m n : Nat} (A : Chart m) : List (Chart n) → List (Chart (m+n))
+  | [] => []
+  | B::Bs => lifts A B ++ rightFibers A Bs
+
+theorem rightFibers_mem {m n : Nat} (A : Chart m) (Bs : List (Chart n))
+    (H : Chart (m+n)) :
+    H ∈ rightFibers A Bs ↔ ∃ B, B ∈ Bs ∧ H ∈ lifts A B := by
+  induction Bs with
+  | nil => simp [rightFibers]
+  | cons B Bs ih =>
+    change H ∈ lifts A B ++ rightFibers A Bs ↔
+      ∃ D, D ∈ B::Bs ∧ H ∈ lifts A D
+    constructor
+    · intro h
+      rcases List.mem_append.mp h with h | h
+      · exact ⟨B,List.mem_cons_self,h⟩
+      · obtain ⟨D,hD,h⟩ := ih.mp h
+        exact ⟨D,List.mem_cons.mpr (Or.inr hD),h⟩
+    · rintro ⟨D,hD,h⟩
+      rcases List.mem_cons.mp hD with he | hD
+      · rw [he] at h
+        exact List.mem_append.mpr (Or.inl h)
+      · exact List.mem_append.mpr (Or.inr (ih.mpr ⟨D,hD,h⟩))
+
+theorem lift_parts {m n : Nat} (A : Chart m) (B : Chart n) (H : Chart (m+n))
+    (h : H ∈ lifts A B) :
+    (splitChart n H).left=A ∧ (splitChart n H).right=B := by
+  obtain ⟨C,hC,he⟩ := List.mem_map.mp h
+  rw [← he,split_join_chart]
+  exact ⟨rfl,rfl⟩
+
+theorem rightFibers_length {m n : Nat} (A : Chart m) (Bs : List (Chart n)) :
+    (rightFibers A Bs).length=(pivotProduct A)^n*Bs.length := by
+  induction Bs with
+  | nil => simp [rightFibers]
+  | cons B Bs ih => simp [rightFibers,lifts_count,ih,Nat.mul_succ,Nat.add_comm]
+
+theorem rightFibers_nodup {m n : Nat} (A : Chart m) (Bs : List (Chart n))
+    (h : Bs.Nodup) : (rightFibers A Bs).Nodup := by
+  induction Bs with
+  | nil => simp [rightFibers]
+  | cons B Bs ih =>
+    obtain ⟨hnot,htail⟩ := List.nodup_cons.mp h
+    change (lifts A B ++ rightFibers A Bs).Nodup
+    refine List.nodup_append.mpr ⟨lifts_nodup A B,ih htail,?_⟩
+    intro x hx y hy he
+    subst y
+    obtain ⟨D,hD,hh⟩ := (rightFibers_mem A Bs x).mp hy
+    have e₁ := (lift_parts A B x hx).2
+    have e₂ := (lift_parts A D x hh).2
+    exact hnot (e₁ ▸ (e₂.symm ▸ hD))
+
+def allFibers {m n : Nat} (Bs : List (Chart n)) :
+    List (Chart m) → List (Chart (m+n))
+  | [] => []
+  | A::As => rightFibers A Bs ++ allFibers Bs As
+
+theorem allFibers_mem {m n : Nat} (As : List (Chart m)) (Bs : List (Chart n))
+    (H : Chart (m+n)) :
+    H ∈ allFibers Bs As ↔ ∃ A B, A ∈ As ∧ B ∈ Bs ∧ H ∈ lifts A B := by
+  induction As with
+  | nil => simp [allFibers]
+  | cons A As ih =>
+    change H ∈ rightFibers A Bs ++ allFibers Bs As ↔
+      ∃ D B, D ∈ A::As ∧ B ∈ Bs ∧ H ∈ lifts D B
+    constructor
+    · intro h
+      rcases List.mem_append.mp h with h | h
+      · obtain ⟨B,hB,h⟩ := (rightFibers_mem A Bs H).mp h
+        exact ⟨A,B,List.mem_cons_self,hB,h⟩
+      · obtain ⟨D,B,hD,hB,h⟩ := ih.mp h
+        exact ⟨D,B,List.mem_cons.mpr (Or.inr hD),hB,h⟩
+    · rintro ⟨D,B,hD,hB,h⟩
+      rcases List.mem_cons.mp hD with he | hD
+      · rw [he] at h
+        exact List.mem_append.mpr (Or.inl ((rightFibers_mem A Bs H).mpr ⟨B,hB,h⟩))
+      · exact List.mem_append.mpr (Or.inr (ih.mpr ⟨D,B,hD,hB,h⟩))
+
+theorem allFibers_length {m n : Nat} (As : List (Chart m)) (Bs : List (Chart n))
+    (q : Nat) (hq : ∀ A, A ∈ As → pivotProduct A=q) :
+    (allFibers Bs As).length=As.length*q^n*Bs.length := by
+  induction As with
+  | nil => simp [allFibers]
+  | cons A As ih =>
+    have hA := hq A List.mem_cons_self
+    have ht := ih (fun D hD => hq D (List.mem_cons.mpr (Or.inr hD)))
+    simp only [allFibers,List.length_append,rightFibers_length,hA,ht,
+      List.length_cons,Nat.add_mul,Nat.one_mul]
+    omega
+
+theorem allFibers_nodup {m n : Nat} (As : List (Chart m)) (Bs : List (Chart n))
+    (ha : As.Nodup) (hb : Bs.Nodup) : (allFibers Bs As).Nodup := by
+  induction As with
+  | nil => simp [allFibers]
+  | cons A As ih =>
+    obtain ⟨hnot,htail⟩ := List.nodup_cons.mp ha
+    change (rightFibers A Bs ++ allFibers Bs As).Nodup
+    refine List.nodup_append.mpr ⟨rightFibers_nodup A Bs hb,ih htail,?_⟩
+    intro x hx y hy he
+    subst y
+    obtain ⟨B,hB,hx'⟩ := (rightFibers_mem A Bs x).mp hx
+    obtain ⟨D,E,hD,hE,hy'⟩ := (allFibers_mem As Bs x).mp hy
+    have e₁ := (lift_parts A B x hx').1
+    have e₂ := (lift_parts D E x hy').1
+    exact hnot (e₁ ▸ (e₂.symm ▸ hD))
+
+/-- Each stage supplies a complete finite candidate list of normalized
+diagonal charts at one fixed block index. The geometry producing those
+lists and strict comparisons between block indices are external. -/
+inductive Plan : Nat → Type
+  | empty : Plan 0
+  | step {m n : Nat} (q : Nat) (As : List (Chart m)) (rest : Plan n) : Plan (m+n)
+
+def valid : {n : Nat} → Plan n → Prop
+  | 0, .empty => True
+  | _, .step q As rest =>
+      As.Nodup ∧ (∀ A, A ∈ As → Normal A ∧ pivotProduct A=q) ∧ valid rest
+
+def enumerate : {n : Nat} → Plan n → List (Chart n)
+  | 0, .empty => [.empty]
+  | _, .step _ As rest => allFibers (enumerate rest) As
+
+def weight : {n : Nat} → Plan n → Nat
+  | 0, .empty => 1
+  | _, @Plan.step m n q As rest => As.length*q^n*weight rest
+
+def index : {n : Nat} → Plan n → Nat
+  | 0, .empty => 1
+  | _, .step q _ rest => q*index rest
+
+def realizes : {n : Nat} → Plan n → Chart n → Prop
+  | 0, .empty, _ => True
+  | _, @Plan.step m n _ As rest, H =>
+      Normal H ∧ (splitChart (m := m) n H).left ∈ As ∧
+        realizes rest (splitChart (m := m) n H).right
+
+theorem enumerate_complete {n : Nat} (P : Plan n) (hv : valid P) (H : Chart n) :
+    H ∈ enumerate P ↔ realizes P H := by
+  induction P with
+  | empty => cases H; simp [enumerate,realizes]
+  | @step m n q As rest ih =>
+    change As.Nodup ∧ (∀ A, A ∈ As → Normal A ∧ pivotProduct A=q) ∧ valid rest at hv
+    change H ∈ allFibers (enumerate rest) As ↔
+      Normal H ∧ (splitChart n H).left ∈ As ∧ realizes rest (splitChart n H).right
+    rw [allFibers_mem]
+    constructor
+    · rintro ⟨A,B,hA,hB,hH⟩
+      obtain ⟨hleft,hright⟩ := lift_parts A B H hH
+      have hBnorm : Normal B := by
+        obtain ⟨C,hC,he⟩ := List.mem_map.mp hH
+        -- Normality of the tail is established by its enumerated plan.
+        have hreal := (ih hv.2.2 B).mp hB
+        cases rest with
+        | empty => cases B; trivial
+        | step q' Bs rest' => exact hreal.1
+      have hn := (lifts_complete A B H (hv.2.1 A hA).1 hBnorm).mp hH
+      exact ⟨hn.1,hleft.symm ▸ hA,hright.symm ▸ (ih hv.2.2 B).mp hB⟩
+    · rintro ⟨hn,hA,hB⟩
+      let p := splitChart (m := m) n H
+      have he := join_split_chart (m := m) n H
+      have hj : Normal (joinChart p.left p.right p.cross) := he.symm ▸ hn
+      obtain ⟨ha,hb,hc⟩ := (normal_join p.left p.right p.cross).mp hj
+      refine ⟨p.left,p.right,hA,(ih hv.2.2 p.right).mpr hB,?_⟩
+      exact List.mem_map.mpr ⟨p.cross,(cross_complete p.left n p.cross).mpr hc,he⟩
+
+theorem enumerate_count {n : Nat} (P : Plan n) (hv : valid P) :
+    (enumerate P).length=weight P := by
+  induction P with
+  | empty => rfl
+  | @step m n q As rest ih =>
+    change As.Nodup ∧ (∀ A, A ∈ As → Normal A ∧ pivotProduct A=q) ∧ valid rest at hv
+    change (allFibers (enumerate rest) As).length=As.length*q^n*weight rest
+    rw [allFibers_length As (enumerate rest) q (fun A hA => (hv.2.1 A hA).2),ih hv.2.2]
+
+theorem enumerate_nodup {n : Nat} (P : Plan n) (hv : valid P) :
+    (enumerate P).Nodup := by
+  induction P with
+  | empty => simp [enumerate]
+  | @step m n q As rest ih =>
+    change As.Nodup ∧ (∀ A, A ∈ As → Normal A ∧ pivotProduct A=q) ∧ valid rest at hv
+    exact allFibers_nodup As (enumerate rest) hv.1 (ih hv.2.2)
+
+theorem enumerate_index {n : Nat} (P : Plan n) (hv : valid P) (H : Chart n)
+    (h : H ∈ enumerate P) : pivotProduct H=index P := by
+  induction P with
+  | empty => cases H; rfl
+  | @step m n q As rest ih =>
+    change As.Nodup ∧ (∀ A, A ∈ As → Normal A ∧ pivotProduct A=q) ∧ valid rest at hv
+    change H ∈ allFibers (enumerate rest) As at h
+    obtain ⟨A,B,hA,hB,hH⟩ := (allFibers_mem As (enumerate rest) H).mp h
+    obtain ⟨C,hC,he⟩ := List.mem_map.mp hH
+    change pivotProduct H=q*index rest
+    rw [← he,pivot_join,(hv.2.1 A hA).2,ih hv.2.2 B hB]
+
 end BlockHermiteCounting
