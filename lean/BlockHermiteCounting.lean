@@ -411,27 +411,33 @@ inductive Plan : Nat → Type
   | step {m n : Nat} (q : Nat) (As : List (Chart m)) (rest : Plan n) : Plan (m+n)
 
 def valid : {n : Nat} → Plan n → Prop
-  | 0, .empty => True
+  | _, .empty => True
   | _, .step q As rest =>
       As.Nodup ∧ (∀ A, A ∈ As → Normal A ∧ pivotProduct A=q) ∧ valid rest
 
 def enumerate : {n : Nat} → Plan n → List (Chart n)
-  | 0, .empty => [.empty]
+  | _, .empty => [.empty]
   | _, .step _ As rest => allFibers (enumerate rest) As
 
 def weight : {n : Nat} → Plan n → Nat
-  | 0, .empty => 1
+  | _, .empty => 1
   | _, @Plan.step m n q As rest => As.length*q^n*weight rest
 
 def index : {n : Nat} → Plan n → Nat
-  | 0, .empty => 1
+  | _, .empty => 1
   | _, .step q _ rest => q*index rest
 
 def realizes : {n : Nat} → Plan n → Chart n → Prop
-  | 0, .empty, _ => True
+  | _, .empty, _ => True
   | _, @Plan.step m n _ As rest, H =>
       Normal H ∧ (splitChart (m := m) n H).left ∈ As ∧
         realizes rest (splitChart (m := m) n H).right
+
+theorem realizes_normal {n : Nat} (P : Plan n) (H : Chart n)
+    (h : realizes P H) : Normal H := by
+  cases P with
+  | empty => cases H; trivial
+  | step q As rest => exact h.1
 
 theorem enumerate_complete {n : Nat} (P : Plan n) (hv : valid P) (H : Chart n) :
     H ∈ enumerate P ↔ realizes P H := by
@@ -445,13 +451,7 @@ theorem enumerate_complete {n : Nat} (P : Plan n) (hv : valid P) (H : Chart n) :
     constructor
     · rintro ⟨A,B,hA,hB,hH⟩
       obtain ⟨hleft,hright⟩ := lift_parts A B H hH
-      have hBnorm : Normal B := by
-        obtain ⟨C,hC,he⟩ := List.mem_map.mp hH
-        -- Normality of the tail is established by its enumerated plan.
-        have hreal := (ih hv.2.2 B).mp hB
-        cases rest with
-        | empty => cases B; trivial
-        | step q' Bs rest' => exact hreal.1
+      have hBnorm : Normal B := realizes_normal rest B ((ih hv.2.2 B).mp hB)
       have hn := (lifts_complete A B H (hv.2.1 A hA).1 hBnorm).mp hH
       exact ⟨hn.1,hleft.symm ▸ hA,hright.symm ▸ (ih hv.2.2 B).mp hB⟩
     · rintro ⟨hn,hA,hB⟩
