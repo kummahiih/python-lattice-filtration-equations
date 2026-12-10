@@ -646,3 +646,22 @@ The cross-block independent residue count is the leading block pivot product
 raised to the number of later columns. The general matrix determinant bridge,
 finite-index-to-positive-multiple implication, block Schur metric invariance,
 and Python/SymPy execution are separate obligations.
+
+## Hermite determinant and quotient metric bridge
+
+[HermiteDeterminant.lean](HermiteDeterminant.lean) constructs the actual square
+matrix of a recursive Hermite chart in reversed coordinate order and uses a
+general Laplace expansion to prove that its determinant equals the pivot
+product. The finite transversal then gives the determinant-index equality
+for the represented chart. Determinant invariance under arbitrary integral
+basis changes and the finite-index-to-positive-multiple implication remain
+external.
+
+[BlockQuotientMetric.lean](BlockQuotientMetric.lean) expands the integer Gram
+pairing as finite double sums and proves uniqueness of a denominator-cleared
+orthogonal residual under a supplied definite symmetric form. Prefix shifts
+cancel; linear combinations and changes of clearing factor preserve residuals.
+The resulting projected Gram entries are the diagonal-block congruence sums,
+independently of cross-block lifts. Construction of rational residuals from
+an inverse prefix Gram and the link to the Python projection implementation
+are separate obligations.
