@@ -91,6 +91,19 @@ class CompleteFlagTests(unittest.TestCase):
         self.assertFalse(replace(c,diagonal=(1,2,3,5)).verify())
         self.assertFalse(replace(c,diagonal=(1,2,True,4)).verify())
 
+    def test_fixed_index_suffix_state_reuse(self):
+        # Every index-12 sublattice realizes the strictly separated flag.
+        # The independent prime-power count is [7 choose 2]_2 [6 choose 1]_3.
+        n,m = 6,12
+        g = tuple(tuple(145**i if i==j else 0 for j in range(n))
+                  for i in range(n))
+        l = Lattice("separated",g)
+        expected = ((2**(n+1)-1)*(2**n-1)//3)*((3**n-1)//2)
+        self.assertEqual(expected,970788)
+        self.assertEqual(count_at_index(l,units(n),m,max_states=85),expected)
+        with self.assertRaisesRegex(ValueError,"budget"):
+            count_at_index(l,units(n),m,max_states=84)
+
     def test_actual_guarded_transformations(self):
         d = reversal_example((4,1,1,9),(0,0,0,1))
         basis = tuple(d.kernel.coordinates(v) for v in units(4)[:3])
