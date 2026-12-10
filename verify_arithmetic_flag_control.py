@@ -161,6 +161,26 @@ def plane_checks():
     print("Oblique (1,2) flag: minimum 4, one minimizer")
 
 
+def complete_and_planar_checks():
+    # Complete cubic flag: strict integer slope order, all HNF shears.
+    g = diag(1,1,1)
+    hits = [len(count(g,(0,1,2,3),m)[1]) for m in range(1,7)]
+    require(hits == [0,0,0,0,0,2], "cubic complete flag")
+    # Three primitive target directions in a nonorthogonal metric.
+    # Columns of U are a primitive direction and a unimodular complement.
+    g = ((3,1),(1,5))
+    for u in (((1,0),(0,1)),((0,-1),(1,0)),((2,1),(1,1))):
+        require(det(u) == 1, "adapted basis")
+        a = gram(g,u)
+        d = det(a)
+        for m in range(1,13):
+            expected = sum(k for k in range(1,m+1)
+                           if m%k == 0 and k**4*a[0][0]**2 < m*m*d)
+            require(len(count(a,(0,1,2),m)[1]) == expected,
+                    "planar direction divisor formula")
+    print("Complete cubic flag: minimum 6, two minimizers; 36 planar direction counts")
+
+
 def rank_three_checks():
     g = diag(1,1,2)
     good = []
@@ -220,9 +240,23 @@ def ambient_checks():
     print("Ambient table: 211 kernel HNFs, 804 ambient HNFs; 4 and 16 minima")
     # Nonminimum index: check actual convolution at index 8 including
     # contributions from a proper divisor, not just the minimum.
-    _,kh = count(g,ranks,8)
+    kt,kh = count(g,ranks,8)
     at,ah = count(p,ranks,8,4)
+    require((kt,len(kh),at,len(ah)) == (1395,8,11811,80),
+            "index-eight table")
     require(len(ah) == 4*4+len(kh)*8, "index-eight convolution")
+    # Group lifts by actual kernel HNF and complement index, not just totals.
+    by_kernel = {}
+    for h in ah:
+        a = tuple(row[:4] for row in h[:4])
+        u = int(det(a))
+        require(u*h[4][4] == 8, "ambient index product")
+        key = a,h[4][4]
+        by_kernel[key] = by_kernel.get(key,0)+1
+    _,minimal = count(g,ranks,4)
+    expected_lifts = {(a,2):4 for a in minimal}
+    expected_lifts.update({(a,1):8 for a in kh})
+    require(by_kernel == expected_lifts, "index-eight lift fibres")
     print("Index 8: kernel realizations",len(kh),"ambient realizations",len(ah),
           "ambient HNFs",at)
 
@@ -233,6 +267,17 @@ def stability_checks():
         require(det(t)==n+1 and all(grade_test(t,k)==(False,False)
                                    for k in range(1,n)), "A_n strict stability")
     require(grade_test(diag(1,1,1),1)==(False,True), "semistable equality")
+    # Explicit integer restriction of the cubic lattice with a root bound.
+    h = tuple(tuple(1+3*int(i==j) for j in range(4)) for i in range(4))
+    t = tuple(tuple(1+int(i==j) for j in range(4)) for i in range(4))
+    a = gram(diag(1,1,1,1),h)
+    require(det(h)==189 and det(a)==35721, "root witness index")
+    require(all(a[i][j]-9*t[i][j]==1 for i in range(4) for j in range(4)),
+            "rank-one positive semidefinite root bound")
+    require(all(9**(4*k)*(k+1)**4>det(a)**k for k in range(1,4)),
+            "strict root margin")
+    require(all(grade_test(a,k)==(False,False) for k in range(1,4)),
+            "root witness exterior cross-check")
     g = ((2,1,0,0),(1,2,0,0),(0,0,F(5,2),F(5,4)),(0,0,F(5,4),F(5,2)))
     require(det(g)==F(225,16), "middle-rank determinant")
     require(tuple(grade_test(g,k) for k in (1,2,3)) ==
@@ -243,6 +288,7 @@ def stability_checks():
 
 def main():
     plane_checks()
+    complete_and_planar_checks()
     rank_three_checks()
     ambient_checks()
     stability_checks()
