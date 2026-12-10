@@ -235,4 +235,67 @@ theorem count_nonzero_of_feasible (bs : List Block) (p m : Nat) (qs : List Nat)
   exact positive_sum_member _ _ qs ((enumerate_complete bs p m qs).mpr ⟨h,hm⟩)
     (weight_positive bs p qs h)
 
+theorem count_zero_iff (bs : List Block) (p m : Nat) :
+    count bs p m=0 ↔ ¬ ∃ qs, Feasible bs p qs ∧ productTerms qs=m := by
+  constructor
+  · intro hz h
+    obtain ⟨qs,hf,hm⟩ := h
+    have hp := count_nonzero_of_feasible bs p m qs hf hm
+    omega
+  · intro h
+    have he : enumerate bs p m=[] := by
+      cases hl : enumerate bs p m with
+      | nil => rfl
+      | cons q qs =>
+        have hm : q ∈ enumerate bs p m := by rw [hl]; exact List.mem_cons_self
+        exact False.elim (h ⟨q,(enumerate_complete bs p m q).mp hm⟩)
+    rw [count_exact,he]
+    rfl
+
+/-- At a feasible greedy minimum the only enumerated index tuple is
+the greedy tuple. The lower-closed predicate correspondence is explicit. -/
+theorem minimum_tuple_unique (bs : List Block) (ss : List ArithmeticFlagControl.Step)
+    (bridge : ∀ p qs, Feasible bs p qs ↔ ArithmeticFlagControl.Feasible p ss qs)
+    (p : Nat) (gs : List Nat)
+    (hg : ArithmeticFlagControl.Greedy p ss gs)
+    (qs : List Nat) (hm : qs ∈ enumerate bs p (productTerms gs)) :
+    qs=gs := by
+  have hf := (enumerate_complete bs p (productTerms gs) qs).mp hm
+  have hd := ArithmeticFlagControl.greedy_dominates ss p p qs gs (Nat.le_refl p)
+    ((bridge p qs).mp hf.1) hg
+  have he := (ArithmeticFlagControl.ordered_product gs qs hd).2.2.2
+  exact (he.mp hf.2.symm).symm
+
+theorem minimum_count (bs : List Block) (ss : List ArithmeticFlagControl.Step)
+    (bridge : ∀ p qs, Feasible bs p qs ↔ ArithmeticFlagControl.Feasible p ss qs)
+    (p : Nat) (gs : List Nat) (hg : ArithmeticFlagControl.Greedy p ss gs) :
+    count bs p (productTerms gs)=weight bs gs := by
+  have hm : gs ∈ enumerate bs p (productTerms gs) :=
+    (enumerate_complete bs p (productTerms gs) gs).mpr
+      ⟨(bridge p gs).mpr (ArithmeticFlagControl.greedy_feasible ss p gs hg),rfl⟩
+  have hn := enumerate_nodup bs p (productTerms gs)
+  have he : enumerate bs p (productTerms gs)=[gs] := by
+    cases hl : enumerate bs p (productTerms gs) with
+    | nil => rw [hl] at hm; exact False.elim (List.not_mem_nil hm)
+    | cons x xs =>
+      have hx : x ∈ enumerate bs p (productTerms gs) := by
+        rw [hl]; exact List.mem_cons_self
+      have ex := minimum_tuple_unique bs ss bridge p gs hg x hx
+      rw [hl] at hn
+      have hnot := (List.nodup_cons.mp hn).1
+      have ht : xs=[] := by
+        cases hh : xs with
+        | nil => rfl
+        | cons y ys =>
+          have hy : y ∈ xs := by rw [hh]; exact List.mem_cons_self
+          have hym : y ∈ enumerate bs p (productTerms gs) := by
+            rw [hl]
+            exact List.mem_cons.mpr (Or.inr hy)
+          have ey := minimum_tuple_unique bs ss bridge p gs hg y hym
+          have eq : x=y := ex.trans ey.symm
+          exact False.elim (hnot (eq.symm ▸ hy))
+      rw [ex,ht]
+  rw [count_exact,he]
+  simp [sumBy]
+
 end WeightedIndexEnumeration
