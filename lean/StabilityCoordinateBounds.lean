@@ -42,13 +42,14 @@ theorem cauchy {I : Type} (axes : List I) (G : I → I → Int)
   have he : c*(c*a)-c*(b*b)-(b*(c*b)-b*(b*c)) = c*(a*c-b*b) := by grind
   rw [he] at hn
   change b*b≤a*c
-  by_contra h
-  have hd : 0<b*b-a*c := by omega
-  have hc : 0<c := hy
-  have hh := Int.mul_pos hc hd
-  rw [Int.mul_sub] at hh
-  rw [Int.mul_sub] at hn
-  omega
+  by_cases h : b*b≤a*c
+  · exact h
+  · have hd : 0<b*b-a*c := by omega
+    have hc : 0<c := hy
+    have hh := Int.mul_pos hc hd
+    rw [Int.mul_sub] at hh
+    rw [Int.mul_sub] at hn
+    omega
 
 /-- A cleared dual column y obeys <x,y> = d*x_i and
 s*<y,y> = d²*r. Cancel the common factor d². -/
@@ -71,11 +72,12 @@ theorem dual_coordinate {I : Type} (axes : List I) (G : I → I → Int)
   have hb : pairing axes G x x*(d*d*r)-s*((d*x i)*(d*x i)) =
       (d*d)*(pairing axes G x x*r-s*(x i*x i)) := by grind
   rw [hb] at h
-  by_contra hn
-  have hp := Int.mul_pos (Int.mul_pos hd hd)
-    (show 0<s*(x i*x i)-pairing axes G x x*r by omega)
-  rw [Int.mul_sub] at hp h
-  omega
+  by_cases hn : s*(x i*x i)≤pairing axes G x x*r
+  · exact hn
+  · have hp := Int.mul_pos (Int.mul_pos hd hd)
+      (show 0<s*(x i*x i)-pairing axes G x x*r by omega)
+    rw [Int.mul_sub] at hp h
+    omega
 
 /-- Raise the coordinate bound and combine it with the cleared
 n-th power volume threshold, including equality. Here Q is the
@@ -92,7 +94,7 @@ theorem coordinate_threshold (z s r Q scale Dnum Dden n k : Nat)
   rw [Nat.mul_pow]
   have hz : z^(2*n)=z^n*z^n := by
     rw [Nat.pow_mul]
-    simp [Nat.pow_succ]
+    simp [Nat.pow_succ,Nat.mul_pow]
   rw [hz]
   calc
     z^n*z^n*(s^n*Dden^k) = s^n*(z^n*z^n)*Dden^k := by ac_rfl
@@ -106,13 +108,14 @@ satisfying the threshold. This does not assume strict instability. -/
 theorem radius_complete (z numerator denominator n radius : Nat)
     (necessary : z^(2*n)*denominator≤numerator)
     (next : numerator<(radius+1)^(2*n)*denominator) : z≤radius := by
-  by_contra h
-  have he := ArithmeticGuards.power_mono (radius+1) z (by omega) (2*n)
-  have hh := Nat.mul_le_mul_right denominator he
-  omega
+  by_cases h : z≤radius
+  · exact h
+  · have he := ArithmeticGuards.power_mono (radius+1) z (by omega) (2*n)
+    have hh := Nat.mul_le_mul_right denominator he
+    omega
 
 def interval (r : Nat) : List Int :=
-  (List.range (2*r+1)).map (fun j => (j : Int)-(r : Int))
+  (List.range (2*r+1)).map (fun (j : Nat) => (j : Int)-(r : Int))
 
 theorem interval_mem (r : Nat) (x : Int) :
     x∈interval r ↔ -(r : Int)≤x ∧ x≤(r : Int) := by
