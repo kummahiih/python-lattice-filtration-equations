@@ -19,7 +19,9 @@ FENCE = re.compile(r"^(\x60{3,}|~{3,})\s*(.*?)\s*$")
 
 def documentation_paths():
     return [ROOT / "README.md", ROOT / "neighbors.md",
-            *sorted((ROOT / "doc").rglob("*.md")), ROOT / "lean" / "README.md"]
+            *sorted((ROOT / "doc").rglob("*.md")), ROOT / "lean" / "README.md",
+            ROOT / "paper" / "arithmetic-flag-control-draft.md",
+            ROOT / "paper" / "arithmetic-flag-control-literature.md"]
 
 
 def math_lines(source):
