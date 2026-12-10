@@ -665,3 +665,18 @@ The resulting projected Gram entries are the diagonal-block congruence sums,
 independently of cross-block lifts. Construction of rational residuals from
 an inverse prefix Gram and the link to the Python projection implementation
 are separate obligations.
+
+## Block Hermite decomposition and finite multiplicities
+
+[BlockHermiteCounting.lean](BlockHermiteCounting.lean) splits and joins actual
+recursive Hermite charts across any cut. Normality separates into two normalized
+diagonal charts and independent bounded prefix lifts of every subsequent column.
+The maps are inverse and the pivot index is multiplicative. The fixed-block
+fiber is enumerated without duplicates and has cardinality equal to the leading
+pivot product to the power of the tail rank. Iterating over finite lists of
+normalized diagonal charts with a fixed index for each block yields a complete,
+duplicate-free enumeration of realizing charts, with the product of the block
+candidate counts and cross-residue powers as its cardinality. The geometry
+which selects the candidate lists, exhaustive traversal of admissible index
+tuples, general matrix-to-chart correspondence and Python execution remain
+separate obligations.

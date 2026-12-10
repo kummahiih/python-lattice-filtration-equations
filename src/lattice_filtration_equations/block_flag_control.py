@@ -1,5 +1,6 @@
 """CXLIX: globally optimal arithmetic control of rank-one/two block flags."""
 from dataclasses import dataclass
+from functools import cache
 from math import lcm, prod
 
 from .advanced_examples import projected_gram
@@ -206,6 +207,11 @@ def block_count_at_index(lattice,basis,ranks,m,*,max_candidates=100_000):
 def _count(blocks,r,m,search):
     _limit(m)
 
+    # Distinct earlier factorizations can reach the same suffix state.
+    # Its count depends only on the remaining index and preceding block
+    # index; count each state's work once while retaining each prefix's
+    # multiplicity in its caller. The cache is local to this budgeted search.
+    @cache
     def visit(i,left,p):
         search.tick()
         if i==len(blocks):
