@@ -20,7 +20,7 @@ theorem choose_congr {I : Type} (f g : I → List I → Int)
   induction is generalizing f g with
   | nil => rfl
   | cons i is ih =>
-    simp only [chooseSum,h,ih _ _ (fun j js => h j (i::js))]
+    simp only [chooseSum,h]
 
 theorem choose_sub {I : Type} (f g : I → List I → Int) (is : List I) :
     chooseSum (fun i js => f i js-g i js) is=chooseSum f is-chooseSum g is := by
@@ -71,7 +71,12 @@ theorem twice_cons {I : Type} (f : List I → Int) (x y : I → Int)
     have hh : x j*(y i*f js)=y i*(x j*f js) := by ac_rfl
     rw [hh]
   rw [he,choose_sub,choose_scale]
-  unfold twice
+  change x i*chooseSum (fun j js => y j*f js) is-
+    (y i*chooseSum (fun j js => x j*f js) is-
+      twice (fun js => f (i::js)) x y is) =
+    x i*chooseSum (fun j js => y j*f js) is-
+      y i*chooseSum (fun j js => x j*f js) is+
+      twice (fun js => f (i::js)) x y is
   omega
 
 theorem twice_swap {I : Type} (f : List I → Int) (x y : I → Int) (is : List I) :
