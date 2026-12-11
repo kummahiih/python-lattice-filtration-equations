@@ -15,6 +15,9 @@ def rowAdd : List Int → List Int → List Int
   | _,[] => []
   | x::xs,y::ys => (x+y)::rowAdd xs ys
 
+@[simp] theorem rowAdd_nil_right (xs : List Int) : rowAdd xs []=[] := by
+  cases xs <;> rfl
+
 def rowScale (a : Int) (xs : List Int) : List Int :=
   xs.map (fun x => a*x)
 
