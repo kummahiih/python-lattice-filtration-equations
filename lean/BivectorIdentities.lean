@@ -224,4 +224,60 @@ theorem kernel_iff_cleared_decomposable {I : Type} (w : I → I → Int)
       exact ⟨u,⟨b,hb⟩,hk⟩
     · exact ⟨u,⟨a,ha⟩,hk⟩
 
+/-- Bezout certificate for primitive integral coordinates. The
+conversion from a computed gcd to this certificate is separate. -/
+def Primitive {I : Type} (is : List I) (w : I → Int) : Prop :=
+  ∃ c : I → Int, dot is c w=1
+
+/-- Two primitive integral coordinate vectors on the same rational
+line coincide up to sign, in every grade. This is the recovery step
+after constructing a saturated exterior kernel chart. -/
+theorem primitive_proportional {I : Type} (is : List I) (w v : I → Int)
+    (hw : Primitive is w) (hv : Primitive is v) (d e : Int)
+    (hd : d≠0) (he : e≠0) (prop : ∀ i, d*w i=e*v i) :
+    w=v ∨ w=(fun i => -v i) := by
+  obtain ⟨c,hc⟩ := hw
+  obtain ⟨b,hb⟩ := hv
+  have hf : (fun i => d*w i)=(fun i => e*v i) := funext prop
+  have h₁ := congrArg (dot is c) hf
+  have h₂ := congrArg (dot is b) hf
+  rw [WeightedFlagCertificate.dot_smul_right,WeightedFlagCertificate.dot_smul_right,
+    hc,Int.mul_one] at h₁
+  rw [WeightedFlagCertificate.dot_smul_right,WeightedFlagCertificate.dot_smul_right,
+    hb,Int.mul_one] at h₂
+  let a := dot is c v
+  let t := dot is b w
+  change d=e*a at h₁
+  change d*t=e at h₂
+  have hz : d*(t*a-1)=0 := by
+    rw [Int.mul_sub,← Int.mul_assoc,h₂,← h₁,Int.mul_one,Int.sub_self]
+  have hu : t*a=1 := by
+    have hh := (Int.mul_eq_zero.mp hz).resolve_left hd
+    omega
+  have ht : t=1 ∨ t= -1 := by
+    by_cases hn : 0≤t
+    · exact Or.inl (Int.eq_one_of_mul_eq_one_right hn hu)
+    · have hp : (-t)*(-a)=1 := by
+        simpa only [Int.neg_mul,Int.mul_neg,Int.neg_neg] using hu
+      have hh := Int.eq_one_of_mul_eq_one_right (show 0≤ -t by omega) hp
+      exact Or.inr (by omega)
+  rcases ht with ht | ht
+  · left
+    funext i
+    have hh := prop i
+    have ee : d=e := by rw [ht,Int.mul_one] at h₂; exact h₂
+    rw [← ee] at hh
+    have hzero : d*(w i-v i)=0 := by rw [Int.mul_sub,hh,Int.sub_self]
+    have hdiff := (Int.mul_eq_zero.mp hzero).resolve_left hd
+    omega
+  · right
+    funext i
+    have hh := prop i
+    have ee : e= -d := by rw [ht] at h₂; omega
+    rw [ee,Int.neg_mul] at hh
+    have hzero : d*(w i+v i)=0 := by rw [Int.mul_add,hh]; omega
+    have hdiff := (Int.mul_eq_zero.mp hzero).resolve_left hd
+    change w i= -v i
+    omega
+
 end BivectorIdentities
