@@ -1,0 +1,177 @@
+import DeterminantLinearity
+
+/-! Grade-two Cauchy--Binet and inverse compound identities in finite
+integer coordinates. The sum is over positional pairs in an ordered
+list; when the list is a duplicate-free ambient basis these are exactly
+the usual increasing two-element supports. -/
+
+namespace BivectorIdentities
+
+open OrthogonalComponents (sumTerms sumTerms_zero)
+open WeightedFlagCertificate (sum_add sum_smul dot)
+open BlockQuotientMetric (Vec pairing)
+open StabilityCoordinateBounds (cauchy)
+
+def minor {I : Type} (x y : I → Int) (i j : I) : Int :=
+  x i*y j-x j*y i
+
+def pairSum {I : Type} (f : I → I → Int) : List I → Int
+  | [] => 0
+  | i::is => sumTerms (f i) is+pairSum f is
+
+theorem minor_swap {I : Type} (x y : I → Int) (i j : I) :
+    minor x y j i= -minor x y i j := by
+  unfold minor
+  omega
+
+theorem minor_self {I : Type} (x y : I → Int) (i : I) :
+    minor x y i i=0 := by simp [minor]
+
+theorem minor_laplace (a b c d : Int) :
+    HermiteDeterminant.determinant 2 [[a,b],[c,d]]=a*d-b*c := by
+  simp [HermiteDeterminant.determinant,HermiteDeterminant.cofactorSum,
+    HermiteDeterminant.dropColumn,HermiteDeterminant.removeAt]
+  omega
+
+/-- The cross term in the induction on the ambient coordinate list. -/
+theorem cross_sum {I : Type} (is : List I) (x y u v : I → Int) (i : I) :
+    sumTerms (fun j => minor x y i j*minor u v i j) is =
+      x i*u i*dot is y v + y i*v i*dot is x u -
+      x i*v i*dot is y u - y i*u i*dot is x v := by
+  induction is with
+  | nil => simp [sumTerms,dot]
+  | cons j js ih =>
+    change minor x y i j*minor u v i j+
+      sumTerms (fun j => minor x y i j*minor u v i j) js =
+        x i*u i*(y j*v j+dot js y v)+y i*v i*(x j*u j+dot js x u)-
+        x i*v i*(y j*u j+dot js y u)-y i*u i*(x j*v j+dot js x v)
+    rw [ih]
+    unfold minor
+    grind
+
+/-- Grade-two Cauchy--Binet for a product of a 2-by-n matrix and an
+n-by-2 matrix, with arbitrary finite ambient dimension. -/
+theorem cauchy_binet_two {I : Type} (is : List I) (x y u v : I → Int) :
+    dot is x u*dot is y v-dot is x v*dot is y u =
+      pairSum (fun i j => minor x y i j*minor u v i j) is := by
+  induction is with
+  | nil => rfl
+  | cons i is ih =>
+    change (x i*u i+dot is x u)*(y i*v i+dot is y v)-
+      (x i*v i+dot is x v)*(y i*u i+dot is y u) =
+      sumTerms (fun j => minor x y i j*minor u v i j) is+
+      pairSum (fun i j => minor x y i j*minor u v i j) is
+    rw [← ih,cross_sum]
+    grind
+
+theorem lagrange {I : Type} (is : List I) (x y : I → Int) :
+    dot is x x*dot is y y-dot is x y*dot is x y =
+      pairSum (fun i j => minor x y i j*minor x y i j) is := by
+  have he := cauchy_binet_two is x y x y
+  rw [WeightedFlagCertificate.dot_comm is y x] at he
+  exact he
+
+def mul {I J K : Type} (js : List J) (A : I → J → Int)
+    (B : J → K → Int) (i : I) (k : K) : Int :=
+  sumTerms (fun j => A i j*B j k) js
+
+def compound {I J : Type} (A : I → J → Int) (i i' : I) (j j' : J) : Int :=
+  A i j*A i' j'-A i j'*A i' j
+
+/-- Compound multiplicativity in grade two, without assuming
+Cauchy--Binet or an inverse for either matrix. -/
+theorem compound_mul {I J K : Type} (js : List J)
+    (A : I → J → Int) (B : J → K → Int)
+    (i i' : I) (k k' : K) :
+    compound (mul js A B) i i' k k' =
+      pairSum (fun j j' => compound A i i' j j'*compound B j j' k k') js := by
+  exact cauchy_binet_two js (A i) (A i') (fun j => B j k) (fun j => B j k')
+
+def delta {I : Type} [DecidableEq I] (i j : I) : Int := if i=j then 1 else 0
+
+/-- If AB=dI is a supplied cleared inverse identity, then the
+compound product equals d² times the exterior identity in grade two. -/
+theorem compound_inverse {I J : Type} [DecidableEq I]
+    (js : List J) (A : I → J → Int) (B : J → I → Int) (d : Int)
+    (inverse : ∀ i j, mul js A B i j=d*delta i j)
+    (i i' k k' : I) :
+    pairSum (fun j j' => compound A i i' j j'*compound B j j' k k') js =
+      d*d*(delta i k*delta i' k'-delta i k'*delta i' k) := by
+  rw [← compound_mul]
+  simp only [compound,inverse]
+  grind
+
+/-- On ordered distinct supports, the exterior identity specializes
+to the usual Kronecker delta. -/
+theorem compound_inverse_ordered (js : List Nat)
+    (A B : Nat → Nat → Int) (d : Int)
+    (inverse : ∀ i j, mul js A B i j=d*delta i j)
+    (i i' k k' : Nat) (hi : i<i') (hk : k<k') :
+    pairSum (fun j j' => compound A i i' j j'*compound B j j' k k') js =
+      if i=k ∧ i'=k' then d*d else 0 := by
+  rw [compound_inverse js A B d inverse]
+  by_cases h₁ : i=k <;> by_cases h₂ : i'=k' <;>
+    by_cases h₃ : i=k' <;> by_cases h₄ : i'=k <;>
+    simp [delta,h₁,h₂,h₃,h₄] <;> omega
+
+/-- Exterior kernel equations for a bivector in signed coordinates. -/
+def wedgeZero {I : Type} (w : I → I → Int) (x : I → Int) : Prop :=
+  ∀ i j k, x i*w j k-x j*w i k+x k*w i j=0
+
+def Plucker {I : Type} (w : I → I → Int) : Prop :=
+  ∀ a b i j, w a b*w i j=w a i*w b j-w a j*w b i
+
+/-- Every actual decomposable bivector satisfies the Pluecker identities. -/
+theorem minor_plucker {I : Type} (x y : I → Int) : Plucker (minor x y) := by
+  intro a b i j
+  unfold minor
+  grind
+
+/-- A nonzero pivot gives an explicit denominator-cleared decomposition.
+No rank test, rational division or primitive lattice assumption is used. -/
+theorem plucker_decomposition {I : Type} (w : I → I → Int)
+    (h : Plucker w) (a b : I) :
+    ∀ i j, minor (w a) (w b) i j=w a b*w i j := by
+  intro i j
+  exact (h a b i j).symm
+
+theorem minor_kernel_left {I : Type} (x y : I → Int) :
+    wedgeZero (minor x y) x := by
+  intro i j k
+  unfold minor
+  grind
+
+theorem minor_kernel_right {I : Type} (x y : I → Int) :
+    wedgeZero (minor x y) y := by
+  intro i j k
+  unfold minor
+  grind
+
+/-- The kernel of a nonzero decomposable bivector is exactly its
+two-dimensional rational span, written without division. -/
+theorem bivector_kernel {I : Type} (u v x : I → Int) (a b : I)
+    (hp : minor u v a b≠0) :
+    wedgeZero (minor u v) x ↔
+      ∀ i, minor u v a b*x i =
+        (x a*v b-x b*v a)*u i+(u a*x b-u b*x a)*v i := by
+  constructor
+  · intro h i
+    have hh := h a b i
+    unfold minor at hh ⊢
+    grind
+  · intro h i j k
+    let d := minor u v a b
+    have hi := h i
+    have hj := h j
+    have hk := h k
+    change d*x i=(x a*v b-x b*v a)*u i+(u a*x b-u b*x a)*v i at hi
+    change d*x j=(x a*v b-x b*v a)*u j+(u a*x b-u b*x a)*v j at hj
+    change d*x k=(x a*v b-x b*v a)*u k+(u a*x b-u b*x a)*v k at hk
+    have he : d*(x i*minor u v j k-x j*minor u v i k+x k*minor u v i j)=0 := by
+      rw [Int.mul_add,Int.mul_sub,← Int.mul_assoc,← Int.mul_assoc,← Int.mul_assoc,
+        hi,hj,hk]
+      unfold minor
+      grind
+    exact (Int.mul_eq_zero.mp he).resolve_left hp
+
+end BivectorIdentities
