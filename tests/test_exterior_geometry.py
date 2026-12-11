@@ -27,6 +27,33 @@ class ExteriorGeometryTests(unittest.TestCase):
         self.assertEqual(p.gram_entry((0,2),(1,2)),4)
         self.assertEqual(p.det_squared(),400)
 
+    def test_compound_inverse_and_volume_all_supported_grades(self):
+        # Dense rational SPD Grams and independent exact minors. This
+        # exercises higher grades as well as grade two, with rectangular
+        # row matrices and dependent rows (zero exterior volume).
+        for n in range(2,7):
+            a = Matrix(n,n,lambda i,j: (i+2)*(j+1)*(-1)**(i+j)
+                       if i<j else int(i==j))
+            G = a.T*Matrix.diag(*range(2,n+2))*a/7
+            gram = tuple(tuple(F(int(v.p),int(v.q)) for v in row)
+                         for row in G.tolist())
+            lattice = Lattice("dense",gram)
+            for k in range(1,n):
+                with self.subTest(n=n,k=k):
+                    p = ExteriorPower(lattice,k)
+                    C = Matrix(p.materialize().gram)
+                    inv = Matrix(p.dual().materialize().gram)
+                    self.assertEqual(C*inv,Matrix.eye(p.rank))
+                    rows = tuple(tuple(int(v) for v in row)
+                                 for row in a[:k,:].tolist())
+                    R = Matrix(rows)
+                    self.assertEqual(p.norm_squared(p.wedge(rows)),
+                                     (R*G*R.T).det())
+                    if k>1:
+                        dependent = rows[:-1]+(rows[0],)
+                        self.assertEqual(p.wedge(dependent),{})
+                        self.assertEqual(p.volume_squared(dependent),0)
+
     def test_orientation_area_and_complement(self):
         p = ExteriorPower(self.L,2)
         rows = ((1,1,0),(0,1,1))

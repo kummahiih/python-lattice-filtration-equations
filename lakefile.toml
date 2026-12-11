@@ -2,7 +2,7 @@ name = "lattice_filtration_equations"
 version = "0.1.0"
 srcDir = "lean"
 description = "Formal models of category equations and lattice-guided factorization"
-defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "BlockHermiteCounting", "WeightedIndexEnumeration", "StabilityCoordinateBounds", "RootMinorSupport"]
+defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "BlockHermiteCounting", "WeightedIndexEnumeration", "StabilityCoordinateBounds", "RootMinorSupport", "DeterminantLinearity", "BivectorIdentities", "DeterminantAlternation"]
 
 [[lean_lib]]
 name = "CategoryEquations"
@@ -87,3 +87,12 @@ name = "StabilityCoordinateBounds"
 
 [[lean_lib]]
 name = "RootMinorSupport"
+
+[[lean_lib]]
+name = "DeterminantLinearity"
+
+[[lean_lib]]
+name = "BivectorIdentities"
+
+[[lean_lib]]
+name = "DeterminantAlternation"
