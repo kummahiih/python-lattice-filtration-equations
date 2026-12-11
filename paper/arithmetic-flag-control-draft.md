@@ -2,7 +2,7 @@
 
 **Pauli Rikula — independent researcher**
 
-Working manuscript, 9 December 2026. Unsubmitted draft; not an assertion of priority or independent peer review.
+Working manuscript, revised 11 December 2026. Unsubmitted draft; not an assertion of priority or independent peer review.
 
 ## Abstract
 
@@ -22,7 +22,7 @@ Our proofs use the usual existence and characterization of the canonical filtrat
 
 ## 2. Notation and the inverse problem
 
-A Euclidean lattice L of rank n is a free abelian group of rank n with a positive-definite inner product on its real span. In a specified integral basis, write G for its Gram matrix and D(L)=det G for its squared covolume. For a nonzero lattice of rank r, define the multiplicative slope by
+A Euclidean lattice L of positive rank n is a free abelian group of rank n with a positive-definite inner product on its real span. Here sublattice means any subgroup with its induced metric, not necessarily saturated. In particular a finite-index sublattice of L need not be saturated in L. Some slope-theory references, including [5], reserve the word sublattice for saturated subgroups. In a specified integral basis, write G for its Gram matrix and D(L)=det G for its squared covolume. For a nonzero lattice of rank r, define the multiplicative slope by
 
 ```math
 \mu(L)=D(L)^{1/(2r)}.
@@ -34,7 +34,7 @@ For a subgroup of smaller rank use its induced metric; for a quotient by a satur
 D(U)^n\ge D(L)^{\mathrm{rank}(U)}.
 ```
 
-Strict stability means strict inequality for every such U. Saturation is no restriction for these tests: taking the saturation of a subgroup reduces its covolume by the finite index. Rank one is strictly stable vacuously. Equal slopes are permitted in the semistability criterion.
+Strict stability means strict inequality for every such U. Saturation is no restriction for these tests: if U has index h in its saturation, its squared covolume is h squared times the squared covolume of the saturation. A proper-rank nonsaturated subgroup cannot have a smaller slope than its saturation. Rank one is strictly stable vacuously. Equal slopes are permitted in the semistability criterion.
 
 We invoke the classical canonical-filtration theorem: the canonical filtration is the unique saturated filtration with semistable successive quotients of strictly increasing slopes. In particular no extra stage is inserted between equal slopes. See Grayson [3, Corollary 1.30 and preceding canonical-filtration results] and Coulangeon–Nebe [5, Theorem 1.5 and Definition 1.6].
 
@@ -152,7 +152,7 @@ For rational metrics, the existence construction also has an exact rational vari
 C=L_0^{-T}\mathrm{diag}(\sqrt{E_{jj}/D_{jj}})U_0^T.
 ```
 
-Approximate the square roots by rational dyadic truncations and clear denominators of the resulting matrix C_b by an integer t_b. The resulting integer H_b has normalized Gram tending to T. To certify its strict stability it is sufficient to find a positive rational c with
+Approximate the square roots by rational dyadic truncations and clear denominators of the resulting matrix C_b by an integer t_b. The resulting integer H_b satisfies $t_b^{-2}H_b^TGH_b\to T$; here the normalization is by the denominator-clearing factor, not by the determinant. To certify its strict stability it is sufficient to find a positive rational c with
 
 ```math
 cT\preceq H_b^TGH_b=F,\qquad
@@ -241,6 +241,8 @@ For each candidate compare Q_k(w) to the threshold by testing Q_k(w)^n against D
 
 For nonzero w consider the rational linear map v to v wedge w. If w is a decomposable k-vector its kernel is exactly the k-dimensional span of its factors. Conversely suppose the kernel has dimension k. Extend its basis to a rational basis of the ambient space. The equation that wedging with each of the k kernel basis vectors vanishes forces every nonzero term of w in the exterior basis to contain all those k vectors: terms missing a fixed basis vector would otherwise yield distinct nonzero coefficients. Hence w is a nonzero rational multiple of their wedge. The integral points of this kernel form a saturated subgroup of rank k; an integral basis can be found by integer normal forms. Its wedge is primitive and on the same rational line as w, so it equals w up to sign. This proves the decomposability and recovery criterion, including the need to exclude primitive but nondecomposable candidates. Taking one orientation avoids duplicates. Saturation excludes no possible instability, since saturation only lowers the slope of a proper subgroup. Exhausting the boxes at all proper grades proves the stated decision. □
 
+For reference, the dual annihilator of a saturated rank-k subgroup U is a saturated rank-(n-k) subgroup of the dual L*, of squared covolume D(U)/D(L). Indeed choose an adapted basis; the Gram of L/U is the Schur complement, with determinant D(L)/D(U), and the annihilator is its metric dual, with reciprocal determinant. In rank three this identifies the rank-two stability test with the rank-one test in L*. More generally it transforms the grade-k threshold exactly into the complementary-grade threshold in the dual.
+
 The tests use only exact integer and rational operations, including computation of C_k(G), its inverse (equivalently the compound of G inverse), coordinate bounds, integer kernels and Gram determinants. One may return a violating saturated subgroup as a witness, or an equality witness when all strict violations have been excluded. The finite decision may be very costly as the number of exterior coordinates is binomial in n.
 
 For a rational input, S_i(q) can now be found by enumerating the finite set of column HNFs of determinant q in rank r_i, computing their Gram matrices, and applying Proposition 6.1. In rank one there is no stability test, and in rank two exact Gauss reduction suffices. To compute the optimizer, find the first integer exceeding the strict volume threshold for the previous block; then scan successive integers until the first positive semistable count. The admissible indices are unbounded by Theorem 4.2, so without imposed budgets the procedure terminates at the least indices of Theorem 5.1. The count at the winning index must be complete, not merely a search for the first feasible HNF. The fixed-index formula in Theorem 3.2 uses a finite ordered factorization search. Binary search can locate the monotone volume threshold, but not the possibly nonmonotone predicate S_i(q)>0.
@@ -251,7 +253,7 @@ The companion implementation imposes a rank cap of eight, candidate-box and comp
 
 Let P be a Euclidean lattice of rank N, and suppose a collection of exact typed integral linear maps has specified common agreement conditions. Such conditions can be expressed by an integral detector D from P to a finite-rank free abelian group, whose rows are the equality tests. For successive replacements one can pull each detector back through the appropriate preceding maps and stack the rows. The subgroup K=ker D is saturated, since the codomain is torsion-free. We require positive rank k of K, use its inherited metric, and assume the specified transformations actually agree on K. This common guard kernel need not be the full equalizer of the composite maps. Restricting to any subgroup of K preserves that equality.
 
-Fix a rational target flag in K. Let m_* and N_K(m_*) be the minimum index and count from Theorem 5.1 in K. For a finite-index ambient restriction R inside P, the controlled agreement domain is K intersect R. The optimization here is of the ambient index, not the norm or image index of any map.
+Fix a rational target flag in K. Let m_* and N_K(m_*) be the minimum index and count from Theorem 5.1 in K. For a finite-index ambient restriction R inside P, the controlled agreement domain is K intersect R. The optimization here is of the ambient index, not the norm or image index of any map. The ambient restriction itself is not required to be contained in K: only its intersection with K is the agreement domain. If K has smaller rank than P, a finite-index subgroup of P cannot be contained in K.
 
 **Theorem 7.1 (ambient realization and count).** The least possible ambient index [P:R] making K intersect R a realization is m_*. The number of ambient minimizers is
 
@@ -264,6 +266,14 @@ More generally, let a_d(b) count all index-b subgroups of the free abelian group
 ```math
 \sum_{u\mid m} N_K(u) a_{N-k}(m/u) u^{N-k}.
 ```
+
+For completeness, the classical ordinary subgroup count in the formula can be calculated directly from upper triangular HNFs. For rank d positive, sum over all ordered positive diagonal tuples of product b:
+
+```math
+a_d(b)=\sum_{h_1\cdots h_d=b}\prod_{j=1}^d h_j^{d-j}.
+```
+
+This is because row j has d-j independent residues modulo its diagonal h_j. In particular the ambient formula is effective whenever the kernel counts are effective; no additional metric test on the complement is needed.
 
 *Proof.* The inclusion K into P induces an injection of K/(K intersect R) into P/R. Thus the index of the controlled kernel restriction divides the ambient index and is at least m_* when the target is realized. Since K is saturated, choose an integral split chart P=K direct sum C for a free complement C. For any minimizing M inside K, take R=M direct sum C. Its intersection with K is M, and its index in P equals m_*. This proves attainment of the lower bound.
 
@@ -360,7 +370,7 @@ This is a genuine middle-rank instability, demonstrating why checking only prima
 
 The main mathematical statement is Theorem 5.1, with exact finite counts in Theorem 3.2 and the agreement-domain extension in Theorem 7.1. Its constructive existence proof does not depend on effective Hecke equidistribution or a stability density conjecture. Related results on stability and Hecke points [10,11] provide important prior context, but no unverified asymptotic or complexity theorem is needed here. The full primary-text comparison for Goldstein–Mayer remains a literature-audit task. The precise inverse-design formulation and combined theorem are the focus, not a claim that the underlying ingredients are new.
 
-The research implementation is maintained in [python-lattice-filtration-equations](https://github.com/kummahiih/python-lattice-filtration-equations), with the [general optimizer](../src/lattice_filtration_equations/general_flag_control.py), [stability decision](../src/lattice_filtration_equations/stability_certificates.py), [executable examples](../doc/general-flag-control.md) and [literature audit](arithmetic-flag-control-literature.md). The integrated optimizer passed both Python versions and the existing Lean build at PR #249, exact head f49f9bd00dee7994e463756362be4815a314eae6, CI run 48371241862. That run does not cover subsequent manuscript changes. The implementation and Lean formalizations have separate verification scopes; the latter establish supporting abstract arithmetic and logical lemmas, not the full Euclidean geometry, HNF classification, exterior algorithm or correctness of the Python program. The separate formalization workstream will be reviewed against immutable revisions before a submission. The [standalone finite verifier](../verify_arithmetic_flag_control.py) requires only Python's standard library and runs independently of the research implementation. It enumerates full HNFs for the displayed examples (not just diagonal blocks), uses direct rational minors and primal/dual line tests, checks exterior decomposability in rank four with the Plucker relation, and checks exact counts, witness matrices, parity membership and individual ambient lift families. It includes 36 planar direction counts, the rank-three cubic complete-flag minimum, A2/A3/A4 stability, an explicit index-189 root-bound witness, and the middle-rank obstruction. Run from the repository root with `python -B verify_arithmetic_flag_control.py`. Both Python CI jobs are configured to run it before dependency installation. The exact script passed a local Python 3.13.5 replay; see the [verification record](arithmetic-flag-control-verification.md) for its Git blob, SHA-256, output and finite scope. Its first exact-head Python 3.10/3.12 CI replay and final archived artifact hashes are pending. No claim of an independently machine-checked proof of this entire manuscript is made.
+The research implementation is maintained in [python-lattice-filtration-equations](https://github.com/kummahiih/python-lattice-filtration-equations), with the [general optimizer](../src/lattice_filtration_equations/general_flag_control.py), [stability decision](../src/lattice_filtration_equations/stability_certificates.py), [executable examples](../doc/general-flag-control.md) and [literature audit](arithmetic-flag-control-literature.md). The integrated optimizer passed both Python versions and the existing Lean build at PR #249, exact head f49f9bd00dee7994e463756362be4815a314eae6, CI run 48371241862. That run does not cover subsequent manuscript changes. The implementation and Lean formalizations have separate verification scopes. At the accepted repository snapshot `26c741f51cb68f7a8c47b8dbef584e930edfe3e3`, the Lean development includes global greedy optimality and the equality case for abstract positive index sequences, recursive Hermite classification under a supplied fullness hypothesis, bounded coset transversals, determinant/index equality for the represented chart, and denominator-cleared projected Gram identities under supplied orthogonality and definiteness hypotheses. See the [proof audit](arithmetic-flag-control-proof-audit.md) for precise declarations and remaining bridges. Neither the full Euclidean canonical-filtration theorem, the stable-root existence construction, nor complete exterior decision correctness or Python execution is established by these modules. The separate formalization workstream will be reviewed against immutable revisions before a submission. The [standalone finite verifier](../verify_arithmetic_flag_control.py) requires only Python's standard library and runs independently of the research implementation. It enumerates full HNFs for the displayed examples (not just diagonal blocks), uses direct rational minors and primal/dual line tests, checks exterior decomposability in rank four with the Plucker relation, and checks exact counts, witness matrices, parity membership and individual ambient lift families. It includes 36 planar direction counts, the rank-three cubic complete-flag minimum, A2/A3/A4 stability, an explicit index-189 root-bound witness, and the middle-rank obstruction. Run from the repository root with `python -B verify_arithmetic_flag_control.py`. Both Python CI jobs are configured to run it before dependency installation. The exact script passed a local Python 3.13.5 replay; see the [verification record](arithmetic-flag-control-verification.md) for its Git blob, SHA-256, output and finite scope. Its first exact-head Python 3.10/3.12 CI replay passed in PR #258 (head `b9bdd14888124af0e2df2f14378867d9087984ba`, run 48664795741), merged at `26c741f51cb68f7a8c47b8dbef584e930edfe3e3`. The final archived artifact hashes are pending. No claim of an independently machine-checked proof of this entire manuscript is made.
 
 **AI assistance.** ChatGPT assisted in mathematical exploration, writing, software development and finite checking. The draft and its cited sources require the author's review before external submission.
 
@@ -376,13 +386,13 @@ The research implementation is maintained in [python-lattice-filtration-equation
 
 [5] R. Coulangeon and G. Nebe, Slopes of Euclidean lattices, tensor product and group actions, Israel Journal of Mathematics 235 (2020), 39–61. [Preprint](https://arxiv.org/abs/1806.04984v2). Theorem 1.5, Definition 1.6 and Proposition 1.7 refer to the inspected preprint numbering.
 
-[6] M. Baake and P. Zeiner, Geometric enumeration problems for lattices and embedded Z-modules. [arXiv:1709.07317](https://arxiv.org/abs/1709.07317), Section 3.
+[6] M. Baake and P. Zeiner, Geometric enumeration problems for lattices and embedded Z-modules, in M. Baake and U. Grimm (eds.), *Aperiodic Order*, Cambridge University Press (2017), chapter 3, 73–172. [DOI](https://doi.org/10.1017/9781139033862.005); [preprint](https://arxiv.org/abs/1709.07317), Section 3.
 
 [7] M. Baake, R. Scharlau and P. Zeiner, Well-rounded sublattices of planar lattices, Acta Arithmetica 166 (2014), 301–334. [DOI](https://doi.org/10.4064/aa166-4-1).
 
-[8] M. Forst and L. Fukshansky, On lattice extensions, Monatshefte für Mathematik (2024). [DOI](https://doi.org/10.1007/s00605-023-01935-x).
+[8] M. Forst and L. Fukshansky, On lattice extensions, Monatshefte für Mathematik 203 (2024), 613–634. [DOI](https://doi.org/10.1007/s00605-023-01935-x).
 
-[9] D. Dadush and D. Micciancio, Algorithms for the densest sub-lattice problem, [author manuscript](https://homepages.cwi.nl/~dadush/papers/min-det.pdf), 24 December 2012.
+[9] D. Dadush and D. Micciancio, Algorithms for the densest sub-lattice problem, Proceedings of the 2013 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA), 1103–1122. [DOI](https://doi.org/10.1137/1.9781611973105.79); [author manuscript](https://homepages.cwi.nl/~dadush/papers/min-det.pdf).
 
 [10] U. Shapira and B. Weiss, A volume estimate for the set of stable lattices, Comptes Rendus Mathématique 352 (2014), 875–879. [DOI](https://doi.org/10.1016/j.crma.2014.08.019).
 
