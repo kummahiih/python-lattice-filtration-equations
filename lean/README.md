@@ -716,3 +716,33 @@ zero-sum row replacement identities, then bounds their sum of integral
 squares. The determinant multilinearity/alternation derivation of the
 replacement identities, existence of a nonzero pivot, Cauchy--Binet and
 form-order determinant comparison remain external.
+
+## Determinant linearity, alternation and grade-two exterior identities
+
+[DeterminantLinearity.lean](DeterminantLinearity.lean) proves additivity,
+scaling and finite row sums in an arbitrary row slot of the existing
+Laplace determinant. The zero-sum embedded row replacement equation is
+then derived conditional on the vanishing of the other pivot-row
+replacement terms. [DeterminantAlternation.lean](DeterminantAlternation.lean)
+proves signed adjacent row swaps and repeated-row vanishing using a
+signed column-selection expansion, proves its equality to the actual
+Laplace determinant on a concrete matrix of row functions, and proves
+a uniform sign under row permutations. The complete root-minor argument
+still needs the ambient-support and row-permutation correspondence and
+a nonzero pivot existence theorem.
+
+[BivectorIdentities.lean](BivectorIdentities.lean) proves Cauchy--Binet
+for grade two in arbitrary finite ambient dimension, Lagrange's identity,
+grade-two compound multiplicativity and the cleared compound inverse
+identity under a supplied base inverse identity. It derives the Pluecker
+relations for actual minors, denominator-cleared decomposition from the
+Pluecker identities, and the grade-two exterior kernel/span equivalence.
+A nonzero bivector has a nonzero exterior kernel exactly when it admits
+a nonzero cleared decomposition. Primitive proportional coordinate
+vectors agree up to sign under supplied Bezout witnesses in any grade.
+The generic cleared inverse-column bound derives the dual evaluation and
+diagonal equations directly from the column inverse identity. General-grade
+Cauchy--Binet and compound inverses, construction of the inverse and
+saturated exterior charts, conversion of gcd-one to Bezout certificates,
+and the final stability classification and Python correspondence remain
+separate obligations.
