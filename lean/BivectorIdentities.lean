@@ -303,4 +303,66 @@ theorem primitive_proportional {I : Type} (is : List I) (w v : I → Int)
     change w i= -v i
     omega
 
+/-- Pointwise equality of summands on the actual finite coordinate list. -/
+theorem sum_congr {I : Type} (is : List I) (f g : I → Int)
+    (h : ∀ i, i∈is → f i=g i) : sumTerms f is=sumTerms g is := by
+  induction is with
+  | nil => rfl
+  | cons i is ih =>
+    simp only [sumTerms,h i List.mem_cons_self,
+      ih (fun j hj => h j (List.mem_cons.mpr (Or.inr hj)))]
+
+/-- A cleared inverse column gives the actual coordinate evaluation,
+including the diagonal pairing, rather than assuming either equation. -/
+theorem inverse_column_evaluation {I : Type} [BEq I] [LawfulBEq I] [DecidableEq I]
+    (is : List I) (G : I → I → Int) (x y : I → Int) (i : I) (d : Int)
+    (nodup : is.Nodup) (hi : i∈is)
+    (inverse : ∀ j, j∈is → sumTerms (fun k => G j k*y k) is=d*delta j i) :
+    pairing is G x y=d*x i := by
+  unfold pairing
+  have he : sumTerms (fun j => sumTerms (fun k => x j*G j k*y k) is) is =
+      sumTerms (fun j => x j*(d*delta j i)) is := by
+    apply sum_congr
+    intro j hj
+    have hf : (fun k => x j*G j k*y k)=(fun k => x j*(G j k*y k)) := by
+      funext k
+      ac_rfl
+    rw [hf,sum_smul,inverse j hj]
+  rw [he,RootMinorSupport.sum_erase _ is i hi]
+  have hz : sumTerms (fun j => x j*(d*delta j i)) (is.erase i)=0 := by
+    apply sumTerms_zero
+    intro j hj
+    have hn := (List.Nodup.mem_erase_iff nodup).mp hj
+    simp [delta,hn.1]
+  rw [hz,Int.add_zero]
+  simp [delta,Int.mul_comm]
+
+/-- The diagonal of a cleared inverse column is sufficient for the
+coordinate estimate used in the stability search. No separately
+supplied evaluation or diagonal Gram identity is needed. -/
+theorem inverse_column_bound {I : Type} [BEq I] [LawfulBEq I] [DecidableEq I]
+    (is : List I) (G : I → I → Int) (x y : I → Int) (i : I) (d : Int)
+    (sym : ∀ j k, G j k=G k j)
+    (psd : ∀ v, 0≤pairing is G v v)
+    (definite : ∀ v, pairing is G v v=0 → v=(fun _ => 0))
+    (nodup : is.Nodup) (hi : i∈is) (hd : 0<d)
+    (inverse : ∀ j, j∈is → sumTerms (fun k => G j k*y k) is=d*delta j i) :
+    d*(x i*x i)≤pairing is G x x*y i := by
+  have eval := inverse_column_evaluation is G x y i d nodup hi inverse
+  have diag := inverse_column_evaluation is G y y i d nodup hi inverse
+  have hy : 0<pairing is G y y := by
+    have hnon := psd y
+    by_cases hz : pairing is G y y=0
+    · have hzero := definite y hz
+      have hh := inverse i hi
+      rw [hzero] at hh
+      have he : sumTerms (fun k => G i k*0) is=0 :=
+        sumTerms_zero _ _ (fun k _ => Int.mul_zero _)
+      rw [he] at hh
+      simp [delta] at hh
+      omega
+    · omega
+  apply StabilityCoordinateBounds.dual_coordinate is G sym psd x y i d d (y i) hd hd hy eval
+  rw [diag,Int.mul_assoc]
+
 end BivectorIdentities
