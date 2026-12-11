@@ -219,4 +219,34 @@ theorem zero_sum_replacements (n width : Nat) (pre post : Matrix)
     determinant_row_scale n pre post pivot (-1) slot]
   simp
 
+theorem sum_append {I : Type} (f : I → Int) (xs ys : List I) :
+    sumTerms f (xs++ys)=sumTerms f xs+sumTerms f ys := by
+  induction xs with
+  | nil => simp [sumTerms]
+  | cons x xs ih =>
+    simp only [List.cons_append,sumTerms,ih,Int.add_assoc]
+
+/-- Derive the root row replacement relation from actual zero-sum
+embedded rows. Only the repeated-row vanishing and the conversion
+from ordered row replacement to signed canonical support remain. -/
+theorem root_replacements_from_zero_sum (n width : Nat) (pre post : Matrix)
+    (pivot : List Int) (others outside : List (List Int))
+    (slot : pre.length≤n)
+    (widths : ∀ x, x∈pivot::(others++outside) → x.length=width)
+    (zero : rowSum width (pivot::(others++outside))=List.replicate width 0)
+    (repeat_zero : ∀ x, x∈others → determinant (n+1) (pre++x::post)=0) :
+    sumTerms (fun x => determinant (n+1) (pre++x::post)) outside =
+      -determinant (n+1) (pre++pivot::post) := by
+  have he := determinant_row_sum n width pre post (pivot::(others++outside)) slot widths
+  rw [zero] at he
+  have hz : determinant (n+1) (pre++List.replicate width 0::post)=0 := by
+    have hh := rowScale_zero (List.replicate width (1 : Int))
+    rw [List.length_replicate] at hh
+    rw [← hh,determinant_zero_row n pre post _ slot]
+  rw [hz] at he
+  change 0=determinant (n+1) (pre++pivot::post)+
+    sumTerms (fun x => determinant (n+1) (pre++x::post)) (others++outside) at he
+  rw [sum_append,OrthogonalComponents.sumTerms_zero _ _ repeat_zero] at he
+  omega
+
 end DeterminantLinearity
