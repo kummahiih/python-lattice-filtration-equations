@@ -202,4 +202,56 @@ theorem laplace_repeated_row {I : Type} (pre middle post : List (I → Int))
   rw [← detRows_laplace]
   exact det_repeated_row pre middle post x is
 
+/-- A row permutation has a single sign, independent of the chosen
+column list. This permits sorting a replacement minor into canonical
+support order without changing its nonvanishing or squared value. -/
+theorem permutation_sign {I : Type} {xs ys : List (I → Int)}
+    (p : xs.Perm ys) :
+    ∃ s : Int, (s=1 ∨ s= -1) ∧ ∀ cols, detRows xs cols=s*detRows ys cols := by
+  induction p with
+  | nil => exact ⟨1,Or.inl rfl,fun _ => by simp [detRows]⟩
+  | cons r _ ih =>
+    obtain ⟨s,hs,he⟩ := ih
+    refine ⟨s,hs,?_⟩
+    intro cols
+    change chooseSum (fun i js => r i*detRows _ js) cols=
+      s*chooseSum (fun i js => r i*detRows _ js) cols
+    rw [← choose_scale]
+    apply choose_congr
+    intro i js
+    rw [he js]
+    ac_rfl
+  | swap x y rest =>
+    refine ⟨-1,Or.inr rfl,?_⟩
+    intro cols
+    rw [det_head_swap]
+    simp
+  | trans _ _ ih₁ ih₂ =>
+    obtain ⟨s,hs,he⟩ := ih₁
+    obtain ⟨t,ht,hf⟩ := ih₂
+    refine ⟨s*t,?_,?_⟩
+    · rcases hs with hs | hs <;> rcases ht with ht | ht <;> simp [hs,ht]
+    · intro cols
+      rw [he cols,hf cols,Int.mul_assoc]
+
+theorem permutation_square {I : Type} {xs ys : List (I → Int)}
+    (p : xs.Perm ys) (cols : List I) :
+    detRows xs cols*detRows xs cols=detRows ys cols*detRows ys cols := by
+  obtain ⟨s,hs,h⟩ := permutation_sign p
+  rw [h cols]
+  rcases hs with he | he <;> rw [he] <;> simp [Int.neg_mul,Int.mul_neg]
+
+/-- A repeated row anywhere in the preceding or following slots
+annuls a replacement determinant. -/
+theorem replacement_repeated {I : Type} (pre post : List (I → Int))
+    (x : I → Int) (cols : List I) (h : x∈pre ∨ x∈post) :
+    detRows (pre++x::post) cols=0 := by
+  rcases h with hp | hp
+  · obtain ⟨a,b,he⟩ := List.append_of_mem hp
+    rw [he,List.append_assoc]
+    exact det_repeated_row a b post x cols
+  · obtain ⟨a,b,he⟩ := List.append_of_mem hp
+    rw [he]
+    exact det_repeated_row pre a b x cols
+
 end DeterminantAlternation
