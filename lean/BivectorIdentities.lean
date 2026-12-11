@@ -30,8 +30,7 @@ theorem minor_self {I : Type} (x y : I → Int) (i : I) :
 theorem minor_laplace (a b c d : Int) :
     HermiteDeterminant.determinant 2 [[a,b],[c,d]]=a*d-b*c := by
   simp [HermiteDeterminant.determinant,HermiteDeterminant.cofactorSum,
-    HermiteDeterminant.dropColumn,HermiteDeterminant.removeAt]
-  omega
+    HermiteDeterminant.dropColumn,HermiteDeterminant.removeAt] <;> omega
 
 /-- The cross term in the induction on the ambient coordinate list. -/
 theorem cross_sum {I : Type} (is : List I) (x y u v : I → Int) (i : I) :
@@ -168,10 +167,61 @@ theorem bivector_kernel {I : Type} (u v x : I → Int) (a b : I)
     change d*x j=(x a*v b-x b*v a)*u j+(u a*x b-u b*x a)*v j at hj
     change d*x k=(x a*v b-x b*v a)*u k+(u a*x b-u b*x a)*v k at hk
     have he : d*(x i*minor u v j k-x j*minor u v i k+x k*minor u v i j)=0 := by
-      rw [Int.mul_add,Int.mul_sub,← Int.mul_assoc,← Int.mul_assoc,← Int.mul_assoc,
-        hi,hj,hk]
+      simp only [Int.mul_add,Int.mul_sub,← Int.mul_assoc,hi,hj,hk]
       unfold minor
       grind
     exact (Int.mul_eq_zero.mp he).resolve_left hp
+
+/-- For grade two a nonzero vector in the exterior kernel already
+gives a decomposition after clearing a nonzero pivot coordinate.
+This proves the necessary algebraic implication without a rank oracle. -/
+theorem kernel_gives_decomposition {I : Type} (w : I → I → Int)
+    (x : I → Int) (a : I) (ha : x a≠0) (h : wedgeZero w x) :
+    ∀ i j, x a*w i j=minor x (w a) i j := by
+  intro i j
+  have he := h a i j
+  unfold minor
+  omega
+
+/-- A nonzero cleared decomposition supplies two independent
+kernel vectors at any nonzero pivot. -/
+theorem cleared_decomposition_kernel {I : Type}
+    (w : I → I → Int) (u v : I → Int) (d : Int)
+    (hd : d≠0) (h : ∀ i j, d*w i j=minor u v i j) :
+    wedgeZero w u ∧ wedgeZero w v := by
+  constructor
+  · intro i j k
+    have he : d*(u i*w j k-u j*w i k+u k*w i j)=0 := by
+      calc
+        d*(u i*w j k-u j*w i k+u k*w i j) =
+          u i*(d*w j k)-u j*(d*w i k)+u k*(d*w i j) := by grind
+        _ = 0 := by rw [h j k,h i k,h i j]; exact minor_kernel_left u v i j k
+    exact (Int.mul_eq_zero.mp he).resolve_left hd
+  · intro i j k
+    have he : d*(v i*w j k-v j*w i k+v k*w i j)=0 := by
+      calc
+        d*(v i*w j k-v j*w i k+v k*w i j) =
+          v i*(d*w j k)-v j*(d*w i k)+v k*(d*w i j) := by grind
+        _ = 0 := by rw [h j k,h i k,h i j]; exact minor_kernel_right u v i j k
+    exact (Int.mul_eq_zero.mp he).resolve_left hd
+
+theorem kernel_iff_cleared_decomposable {I : Type} (w : I → I → Int)
+    (a b : I) (hp : w a b≠0) :
+    (∃ x : I → Int, (∃ i, x i≠0) ∧ wedgeZero w x) ↔
+      ∃ (d : Int) (u v : I → Int), d≠0 ∧ ∀ i j, d*w i j=minor u v i j := by
+  constructor
+  · rintro ⟨x,⟨i,hi⟩,hx⟩
+    exact ⟨x i,x,w i,hi,kernel_gives_decomposition w x i hi hx⟩
+  · rintro ⟨d,u,v,hd,h⟩
+    have hk := (cleared_decomposition_kernel w u v d hd h).1
+    have hm : minor u v a b≠0 := by
+      rw [← h]
+      exact fun he => hp ((Int.mul_eq_zero.mp he).resolve_left hd)
+    by_cases ha : u a=0
+    · have hb : u b≠0 := by
+        intro hb
+        exact hm (by simp [minor,ha,hb])
+      exact ⟨u,⟨b,hb⟩,hk⟩
+    · exact ⟨u,⟨a,ha⟩,hk⟩
 
 end BivectorIdentities
