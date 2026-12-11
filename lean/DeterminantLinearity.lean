@@ -11,8 +11,9 @@ open HermiteDeterminant
 open OrthogonalComponents (sumTerms)
 
 def rowAdd : List Int → List Int → List Int
+  | [],_ => []
+  | _,[] => []
   | x::xs,y::ys => (x+y)::rowAdd xs ys
-  | _,_ => []
 
 def rowScale (a : Int) (xs : List Int) : List Int :=
   xs.map (fun x => a*x)
@@ -31,7 +32,7 @@ theorem rowAdd_length (x y : List Int) (h : x.length=y.length) :
 theorem remove_add (j : Nat) (x y : List Int) :
     removeAt j (rowAdd x y)=rowAdd (removeAt j x) (removeAt j y) := by
   induction j generalizing x y with
-  | zero => cases x <;> cases y <;> rfl
+  | zero => cases x <;> cases y <;> simp [rowAdd,removeAt]
   | succ j ih =>
     cases x <;> cases y <;> simp [rowAdd,removeAt,ih]
 
@@ -39,7 +40,12 @@ theorem remove_scale (j : Nat) (a : Int) (x : List Int) :
     removeAt j (rowScale a x)=rowScale a (removeAt j x) := by
   induction j generalizing x with
   | zero => cases x <;> rfl
-  | succ j ih => cases x <;> simp [rowScale,removeAt,← rowScale,ih]
+  | succ j ih =>
+    cases x with
+    | nil => rfl
+    | cons b bs =>
+      change a*b::removeAt j (rowScale a bs)=a*b::rowScale a (removeAt j bs)
+      rw [ih]
 
 theorem drop_slot (j : Nat) (pre post : Matrix) (x : List Int) :
     dropColumn j (pre++x::post)=dropColumn j pre++removeAt j x::dropColumn j post := by
@@ -126,7 +132,7 @@ theorem determinant_row_add (n : Nat) (pre post : Matrix) (x y : List Int)
         induction j generalizing x y with
         | zero => cases x <;> cases y <;> simp_all [removeAt]
         | succ j ihj =>
-          cases x <;> cases y <;> simp_all [removeAt]
+          cases x <;> cases y <;> simp_all [removeAt] <;> exact ihj _ _ width
 
 theorem determinant_row_scale (n : Nat) (pre post : Matrix) (x : List Int)
     (a : Int) (slot : pre.length≤n) :
@@ -175,7 +181,9 @@ theorem rowScale_zero (x : List Int) :
     rowScale 0 x=List.replicate x.length 0 := by
   induction x with
   | nil => rfl
-  | cons x xs ih => simp [rowScale,← rowScale,ih]
+  | cons x xs ih =>
+    change 0*x::rowScale 0 xs=List.replicate (xs.length+1) 0
+    rw [Int.zero_mul,ih,List.replicate_succ]
 
 theorem determinant_row_sum (n width : Nat) (pre post : Matrix)
     (xs : List (List Int)) (slot : pre.length≤n)
