@@ -30,7 +30,7 @@ theorem minor_self {I : Type} (x y : I → Int) (i : I) :
 theorem minor_laplace (a b c d : Int) :
     HermiteDeterminant.determinant 2 [[a,b],[c,d]]=a*d-b*c := by
   simp [HermiteDeterminant.determinant,HermiteDeterminant.cofactorSum,
-    HermiteDeterminant.dropColumn,HermiteDeterminant.removeAt] <;> omega
+    HermiteDeterminant.dropColumn,HermiteDeterminant.removeAt,Int.neg_mul] <;> omega
 
 /-- The cross term in the induction on the ambient coordinate list. -/
 theorem cross_sum {I : Type} (is : List I) (x y u v : I → Int) (i : I) :
@@ -84,7 +84,18 @@ theorem compound_mul {I J K : Type} (js : List J)
     (i i' : I) (k k' : K) :
     compound (mul js A B) i i' k k' =
       pairSum (fun j j' => compound A i i' j j'*compound B j j' k k') js := by
-  exact cauchy_binet_two js (A i) (A i') (fun j => B j k) (fun j => B j k')
+  have h := cauchy_binet_two js (A i) (A i') (fun j => B j k) (fun j => B j k')
+  change compound (mul js A B) i i' k k' =
+    pairSum (fun j j' => minor (A i) (A i') j j'*
+      minor (fun j => B j k) (fun j => B j k') j j') js at h
+  have he : (fun j j' => minor (A i) (A i') j j'*
+      minor (fun j => B j k) (fun j => B j k') j j') =
+      (fun j j' => compound A i i' j j'*compound B j j' k k') := by
+    funext j j'
+    unfold minor compound
+    rw [Int.mul_comm (B j' k) (B j k')]
+  rw [he] at h
+  exact h
 
 def delta {I : Type} [DecidableEq I] (i j : I) : Int := if i=j then 1 else 0
 
@@ -109,9 +120,21 @@ theorem compound_inverse_ordered (js : List Nat)
     pairSum (fun j j' => compound A i i' j j'*compound B j j' k k') js =
       if i=k ∧ i'=k' then d*d else 0 := by
   rw [compound_inverse js A B d inverse]
-  by_cases h₁ : i=k <;> by_cases h₂ : i'=k' <;>
-    by_cases h₃ : i=k' <;> by_cases h₄ : i'=k <;>
-    simp [delta,h₁,h₂,h₃,h₄] <;> omega
+  have hcross : delta i k'*delta i' k=0 := by
+    by_cases h₃ : i=k'
+    · have h₄ : i'≠k := by omega
+      simp [delta,h₃,h₄]
+    · simp [delta,h₃]
+  rw [hcross,Int.sub_zero]
+  by_cases hh : i=k ∧ i'=k'
+  · obtain ⟨h₁,h₂⟩ := hh
+    simp [delta,h₁,h₂]
+  · have hdiag : delta i k*delta i' k'=0 := by
+      by_cases h₁ : i=k
+      · have h₂ : i'≠k' := fun h₂ => hh ⟨h₁,h₂⟩
+        simp [delta,h₁,h₂]
+      · simp [delta,h₁]
+    rw [hdiag,Int.mul_zero,if_neg hh]
 
 /-- Exterior kernel equations for a bivector in signed coordinates. -/
 def wedgeZero {I : Type} (w : I → I → Int) (x : I → Int) : Prop :=
@@ -176,7 +199,7 @@ theorem bivector_kernel {I : Type} (u v x : I → Int) (a b : I)
 gives a decomposition after clearing a nonzero pivot coordinate.
 This proves the necessary algebraic implication without a rank oracle. -/
 theorem kernel_gives_decomposition {I : Type} (w : I → I → Int)
-    (x : I → Int) (a : I) (ha : x a≠0) (h : wedgeZero w x) :
+    (x : I → Int) (a : I) (_ha : x a≠0) (h : wedgeZero w x) :
     ∀ i j, x a*w i j=minor x (w a) i j := by
   intro i j
   have he := h a i j
