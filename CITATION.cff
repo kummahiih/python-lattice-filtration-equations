@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the software by its exact commit. For the arithmetic flag control paper, cite the archived manuscript below."
+title: "Canonical lattice filtration equations"
+type: software
+authors:
+  - name: "python-lattice-filtration-equations contributors"
+repository-code: "https://github.com/kummahiih/python-lattice-filtration-equations"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains"
+  authors:
+    - family-names: Rikula
+      given-names: Pauli
+  year: 2026
+  doi: "10.5281/zenodo.25157487"
+  url: "https://doi.org/10.5281/zenodo.25157487"
