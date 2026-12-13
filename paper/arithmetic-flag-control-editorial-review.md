@@ -11,3 +11,5 @@ This revision implements the author-requested proofreading round. It is an unsub
 - External novelty assessment, referee review, and final author approval remain outstanding.
 
 Original manuscript blob: `8add15058bf3f73f815b0af426c0e8b7e247b0f2`. Original verification snapshot: `26c741f51cb68f7a8c47b8dbef584e930edfe3e3`.
+
+CI follow-up: use GitHub-compatible `\gt` and `\mathrm{diag}` in Markdown math. The LaTeX renderer normalizes the inline spelling without changing the typeset mathematical content. The checked-in LaTeX is the publication candidate source.

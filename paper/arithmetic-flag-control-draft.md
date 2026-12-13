@@ -46,7 +46,7 @@ Fix a rational flag
 
 Rationality means that each subspace is spanned by elements of L. Put A_i=L intersect V_i, s_i=rank A_i, and r_i=s_i-s_(i-1). The successive quotient lattices L_i=A_i/A_(i-1), with the projected metric, have ranks r_i. Denote their squared covolumes by D_i. The A_i are saturated, and an integral basis of L adapted to all of them exists by successive extensions of bases of free abelian quotients.
 
-For a finite-index M inside L put M_i=M intersect V_i. We call M a realization if the chain of the M_i is precisely its canonical filtration. For a positive integer q, let S_i(q) be the number of semistable index-q sublattices of L_i, counted as distinct subgroups. These counts refer to the fixed projected metric. For rank one, S_i(q)=1. In higher rank the predicate $S_i(q)>0$ need not hold for every q and need not be monotone in q.
+For a finite-index M inside L put M_i=M intersect V_i. We call M a realization if the chain of the M_i is precisely its canonical filtration. For a positive integer q, let S_i(q) be the number of semistable index-q sublattices of L_i, counted as distinct subgroups. These counts refer to the fixed projected metric. For rank one, S_i(q)=1. In higher rank the predicate $S_i(q)\gt0$ need not hold for every q and need not be monotone in q.
 
 ## 3. Classification and exact counts
 
@@ -297,7 +297,7 @@ Take the rank-three Gram matrix
 G=\begin{pmatrix}4&2&0\cr2&2&0\cr0&0&4\end{pmatrix}
 ```
 
-and prescribe the first coordinate line. The first squared length is four and the projected plane has Gram matrix $Q=\operatorname{diag}(1,4)$, of determinant four. The volume-only bound of Corollary 5.4 is three. At index three the plane HNFs with diagonal (1,3) retain a vector of squared length one. For diagonal (3,1), the three shear residues give vectors $(0,1)$, $(1,1)$ and $(-1,1)$, respectively, in the projected coefficient lattice; their squared lengths are four, five and five. These are all below the plane covolume six, so none is semistable. At index four the unique semistable HNF is
+and prescribe the first coordinate line. The first squared length is four and the projected plane has Gram matrix $Q=\mathrm{diag}(1,4)$, of determinant four. The volume-only bound of Corollary 5.4 is three. At index three the plane HNFs with diagonal (1,3) retain a vector of squared length one. For diagonal (3,1), the three shear residues give vectors $(0,1)$, $(1,1)$ and $(-1,1)$, respectively, in the projected coefficient lattice; their squared lengths are four, five and five. These are all below the plane covolume six, so none is semistable. At index four the unique semistable HNF is
 
 ```math
 B=\begin{pmatrix}4&2\cr0&1\end{pmatrix},
@@ -308,7 +308,7 @@ Its shortest squared length and covolume both equal eight. To see uniqueness, fo
 
 ### 8.2. Nonmonotone admissibility and a rank-three quotient
 
-For the rank-three Gram matrix $\operatorname{diag}(1,1,2)$, exact semistable counts at indices one through four are as follows.
+For the rank-three Gram matrix $\mathrm{diag}(1,1,2)$, exact semistable counts at indices one through four are as follows.
 
 | Index | All sublattices | Semistable |
 | ---: | ---: | ---: |
@@ -333,9 +333,9 @@ The index-four semistable HNF is
 
 The finite counts can be reproduced by enumerating all HNFs at each index, and testing all candidate short vectors in the primal and dual Gram matrices using the grade-one bounds of Proposition 6.1. In rank three, primitive hyperplanes correspond to primitive dual lines with reciprocal slope comparisons by [5, Proposition 1.7]. This supplies an independent control of the exterior-wedge decision. The table shows directly that admissibility is not monotone in the index.
 
-Now consider a rank-four lattice K with Gram matrix $\operatorname{diag}(1,1,2,1)$ and target ranks 0,3,4 in the coordinate flag. The least index in the first block is two, giving squared covolume eight, normalized squared covolume two and multiplicative slope $\sqrt{2}$. The last line has initial squared length one; its index multiplier must be at least two. The optimal tuple is (2,2) and the minimum is four. Each of the two first-block HNFs gives two choices of the connecting column, so there are four minimizers in K.
+Now consider a rank-four lattice K with Gram matrix $\mathrm{diag}(1,1,2,1)$ and target ranks 0,3,4 in the coordinate flag. The least index in the first block is two, giving squared covolume eight, normalized squared covolume two and multiplicative slope $\sqrt{2}$. The last line has initial squared length one; its index multiplier must be at least two. The optimal tuple is (2,2) and the minimum is four. Each of the two first-block HNFs gives two choices of the connecting column, so there are four minimizers in K.
 
-For an ambient example, take P with Gram matrix $\operatorname{diag}(1,1,2,1,9)$ and the two linear maps to a free group of rank four given by
+For an ambient example, take P with Gram matrix $\mathrm{diag}(1,1,2,1,9)$ and the two linear maps to a free group of rank four given by
 
 ```math
 f(x)=(x_1,x_2,x_3,x_4),\qquad
