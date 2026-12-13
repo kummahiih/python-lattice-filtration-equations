@@ -10,6 +10,8 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 [**Papers and reproducibility artifacts**](paper/README.md) — versioned preprints, PDF downloads, archival records, executable examples and preparation for independent computational replay.
 
+**[Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](paper/arithmetic-flag-control-v2.pdf)** — [Version 2 verification ZIP](paper/arithmetic-flag-control-verification-v2.zip) · [Verification companion](https://github.com/kummahiih/arithmetic-flag-control-verification) · [Zenodo v1](https://doi.org/10.5281/zenodo.25157487).
+
 ## Install and run
 
 Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit. From the repository root, create and activate a local virtual environment (Linux/macOS), then install and run the library:

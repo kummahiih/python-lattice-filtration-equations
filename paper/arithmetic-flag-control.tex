@@ -8,7 +8,7 @@
 \usepackage{booktabs,caption,needspace,fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \captionsetup{hypcap=false}
-\hypersetup{pdftitle={Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains},pdfauthor={Pauli Rikula},pdfsubject={Revised manuscript}}
+\hypersetup{pdftitle={Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains},pdfauthor={Pauli Rikula},pdfsubject={Unsubmitted publication candidate}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.35em}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
@@ -17,12 +17,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small Arithmetic control of canonical filtrations}
-\fancyhead[R]{\small Revised manuscript}
+\fancyhead[R]{\small Publication candidate}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \title{Arithmetic Control of Canonical Filtrations\\in Lattice Agreement Domains}
 \author{Pauli Rikula\\\small Independent researcher}
-\date{13 December 2026\\[3pt]\small Revised manuscript}
+\date{13 December 2026\\[3pt]\small Unsubmitted publication candidate -- not a published preprint}
 \begin{document}
 \maketitle
 
@@ -177,7 +177,7 @@ t^n(1+\epsilon)^n\sqrt{\frac{n+1}{\det G}}.
 t^2(1-\epsilon)^2T\preceq H^TGH\preceq t^2(1+\epsilon)^2T.
 \end{equation*}
 
-In particular \(H\) is invertible. Let \(M\) have coefficient basis \(H\) and Gram matrix \(F=H^TGH\). Fix \(1\le k< n\) and a rank-\(k\) subgroup \(U\) of \(M\). Let \(X\) be the matrix whose columns express a basis of \(U\) in the basis \(H\). Restrict the lower form bound to \(X\) and apply determinant monotonicity and Lemma 4.1. Using the upper bound for the full determinant gives
+In particular \(H\) is invertible. Let \(M\) have coefficient basis \(H\). Restrict the lower form bound to any independent integral \(k\)-column matrix \(X\), and use determinant monotonicity and Lemma 4.1. For the full determinant use the upper bound. With \(F=H^TGH\) the resulting inequality for any rank-\(k\) subgroup \(U\) of \(M\) is
 
 \begin{equation*}
 \frac{D(U)^n}{D(M)^k}\ge
@@ -185,7 +185,7 @@ In particular \(H\) is invertible. Let \(M\) have coefficient basis \(H\) and Gr
 \frac{(k+1)^n}{(n+1)^k}>1.
 \end{equation*}
 
-These are precisely the ranks required for strict stability. For \(U=M\) the ratio is one. In rank one there are no proper positive ranks to test. Thus \(M\) is strictly stable. Since \(\det F=(\det H)^2\det G\), the upper form bound gives the stated index estimate. \hfill\(\square\)
+Thus \(M\) is strictly stable. Since \(\det F=(\det H)^2\det G\), the upper form bound gives the stated index estimate. \hfill\(\square\)
 
 Scaling this subgroup by any positive integer multiplies the slopes of all corresponding subgroups by the same factor and preserves strict stability. Its index is multiplied by the corresponding \(n\)-th power. Hence the set of indices admitting semistable sublattices is unbounded, without requiring that it contain all sufficiently large integers. This construction is not an index minimization method.
 
@@ -425,7 +425,7 @@ The finite counts can be reproduced by enumerating all HNFs at each index, and t
 
 Now consider a rank-four lattice \(K\) with Gram matrix \(\operatorname{diag}(1,1,2,1)\) and target ranks 0,3,4 in the coordinate flag. The least index in the first block is two, giving squared covolume eight, normalized squared covolume two and multiplicative slope \(\sqrt{2}\). The last line has initial squared length one; its index multiplier must be at least two. The optimal tuple is (2,2) and the minimum is four. Each of the two first-block HNFs gives two choices of the connecting column, so there are four minimizers in \(K\).
 
-For an ambient example, take \(P\) with Gram matrix \(\operatorname{diag}(1,1,2,1,9)\) and the two linear maps to the free abelian group \(\mathbb Z^4\) given by
+For an ambient example, take \(P\) with Gram matrix \(\operatorname{diag}(1,1,2,1,9)\) and the two linear maps to a free group of rank four given by
 
 \begin{equation*}
 f(x)=(x_1,x_2,x_3,x_4),\qquad
@@ -434,7 +434,7 @@ g(x)=(x_1+x_5,x_2,x_3,x_4).
 
 Their exact agreement kernel is \(K\) given by \(x_5=0\). One optimal ambient restriction is the system of congruences \(x_1-x_2\equiv0\pmod 2\) and \(x_4\equiv0\pmod 2\). It has index four, retains the coordinate complement, and its intersection with \(K\) has the first displayed semistable HNF and last-line multiplier two. Theorem 7.1 gives 16 ambient minimizers, four for each of the four minimizing kernel subgroups. The maps agree exactly on each intersection domain.
 
-For an independent check, we enumerated all upper triangular HNFs at indices one through four and eight in ranks four and five, computed the actual restricted Gram matrix on the first four HNF columns and its projected rank-three quotient and last line, and tested the strict slope comparison and primal/dual short-vector criterion. The totals and counts were
+An independent small-index enumeration was also performed in preparing this draft: enumerate all upper triangular HNFs at indices one through four and eight in ranks four and five, compute the actual restricted Gram matrix on the first four HNF columns and its projected rank-three quotient and last line, and test the strict slope comparison and primal/dual short-vector criterion. The totals and counts were
 
 \Needspace{10\baselineskip}
 
@@ -492,7 +492,7 @@ The main mathematical statement is Theorem 5.1, with exact finite counts in Theo
 
 The research implementation is maintained in \href{https://github.com/kummahiih/python-lattice-filtration-equations}{python-lattice-filtration-equations}. The \href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/a497aac3b557363cc52b976ebc0c3658be7e4fcc/paper/arithmetic-flag-control-proof-audit.md}{proof audit}, \href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/a497aac3b557363cc52b976ebc0c3658be7e4fcc/paper/arithmetic-flag-control-literature.md}{literature audit} and \href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/a497aac3b557363cc52b976ebc0c3658be7e4fcc/paper/arithmetic-flag-control-verification.md}{verification record} document the accepted revisions, detailed verification scope and remaining bridges. At the pinned accepted snapshot \nolinkurl{26c741f51cb68f7a8c47b8dbef584e930edfe3e3}, complementary Lean formalizations establish selected arithmetic and algebraic components, including abstract greedy optimality and its equality case, with the hypotheses described in the proof audit. Neither the full Euclidean canonical-filtration theorem, the stable-root existence construction, nor complete exterior decision correctness or Python execution is established by those modules. These computational and formal verification results supplement the mathematical proofs presented here; they do not constitute an end-to-end machine-checked proof of the manuscript. Later formalization work is outside this pinned scope.
 
-\textbf{AI assistance.} ChatGPT assisted in mathematical exploration, writing, software development and finite checking. The author is responsible for reviewing the manuscript and its cited sources.
+\textbf{AI assistance.} ChatGPT assisted in mathematical exploration, writing, software development and finite checking. The draft and its cited sources require the author's review before external submission.
 
 \begin{thebibliography}{11}
 

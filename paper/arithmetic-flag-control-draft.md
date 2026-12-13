@@ -2,7 +2,7 @@
 
 **Pauli Rikula — independent researcher**
 
-Revised manuscript, 13 December 2026. No claim of priority or independent peer review.
+Working manuscript, revised 13 December 2026. Unsubmitted publication candidate; not an assertion of priority or independent peer review.
 
 ## Abstract
 
@@ -134,7 +134,7 @@ t^n(1+\epsilon)^n\sqrt{\frac{n+1}{\det G}}.
 t^2(1-\epsilon)^2T\preceq H^TGH\preceq t^2(1+\epsilon)^2T.
 ```
 
-In particular H is invertible. Let M have coefficient basis H and Gram matrix F=H^TGH. Fix $1\le k\lt n$ and a rank-k subgroup U of M. Let X be the matrix whose columns express a basis of U in the basis H. Restrict the lower form bound to X and apply determinant monotonicity and Lemma 4.1. Using the upper bound for the full determinant gives
+In particular H is invertible. Let M have coefficient basis H. Restrict the lower form bound to any independent integral k-column matrix X, and use determinant monotonicity and Lemma 4.1. For the full determinant use the upper bound. With F=H^TGH the resulting inequality for any rank-k subgroup U of M is
 
 ```math
 \frac{D(U)^n}{D(M)^k}\ge
@@ -142,7 +142,7 @@ In particular H is invertible. Let M have coefficient basis H and Gram matrix F=
 \frac{(k+1)^n}{(n+1)^k}\gt1.
 ```
 
-These are precisely the ranks required for strict stability. For $U=M$ the ratio is one. In rank one there are no proper positive ranks to test. Thus M is strictly stable. Since det F=(det H)^2 det G, the upper form bound gives the stated index estimate. □
+Thus M is strictly stable. Since det F=(det H)^2 det G, the upper form bound gives the stated index estimate. □
 
 Scaling this subgroup by any positive integer multiplies the slopes of all corresponding subgroups by the same factor and preserves strict stability. Its index is multiplied by the corresponding n-th power. Hence the set of indices admitting semistable sublattices is unbounded, without requiring that it contain all sufficiently large integers. This construction is not an index minimization method.
 
@@ -335,7 +335,7 @@ The finite counts can be reproduced by enumerating all HNFs at each index, and t
 
 Now consider a rank-four lattice K with Gram matrix $\mathrm{diag}(1,1,2,1)$ and target ranks 0,3,4 in the coordinate flag. The least index in the first block is two, giving squared covolume eight, normalized squared covolume two and multiplicative slope $\sqrt{2}$. The last line has initial squared length one; its index multiplier must be at least two. The optimal tuple is (2,2) and the minimum is four. Each of the two first-block HNFs gives two choices of the connecting column, so there are four minimizers in K.
 
-For an ambient example, take P with Gram matrix $\mathrm{diag}(1,1,2,1,9)$ and the two linear maps to the free abelian group $\mathbb Z^4$ given by
+For an ambient example, take P with Gram matrix $\mathrm{diag}(1,1,2,1,9)$ and the two linear maps to a free group of rank four given by
 
 ```math
 f(x)=(x_1,x_2,x_3,x_4),\qquad
@@ -344,7 +344,7 @@ g(x)=(x_1+x_5,x_2,x_3,x_4).
 
 Their exact agreement kernel is K given by x_5=0. One optimal ambient restriction is the system of congruences x_1-x_2=0 modulo two and x_4=0 modulo two. It has index four, retains the coordinate complement, and its intersection with K has the first displayed semistable HNF and last-line multiplier two. Theorem 7.1 gives 16 ambient minimizers, four for each of the four minimizing kernel subgroups. The maps agree exactly on each intersection domain.
 
-For an independent check, we enumerated all upper triangular HNFs at indices one through four and eight in ranks four and five, computed the actual restricted Gram matrix on the first four HNF columns and its projected rank-three quotient and last line, and tested the strict slope comparison and primal/dual short-vector criterion. The totals and counts were
+An independent small-index enumeration was also performed in preparing this draft: enumerate all upper triangular HNFs at indices one through four and eight in ranks four and five, compute the actual restricted Gram matrix on the first four HNF columns and its projected rank-three quotient and last line, and test the strict slope comparison and primal/dual short-vector criterion. The totals and counts were
 
 | Index | All rank-four HNFs | Kernel realizations | All rank-five HNFs | Ambient realizations |
 | ---: | ---: | ---: | ---: | ---: |
@@ -374,7 +374,7 @@ The main mathematical statement is Theorem 5.1, with exact finite counts in Theo
 
 The research implementation is maintained in [python-lattice-filtration-equations](https://github.com/kummahiih/python-lattice-filtration-equations). The [proof audit](arithmetic-flag-control-proof-audit.md), [literature audit](arithmetic-flag-control-literature.md) and [verification record](arithmetic-flag-control-verification.md) document the accepted revisions, detailed verification scope and remaining bridges. At the pinned accepted snapshot `26c741f51cb68f7a8c47b8dbef584e930edfe3e3`, complementary Lean formalizations establish selected arithmetic and algebraic components, including abstract greedy optimality and its equality case, with the hypotheses described in the proof audit. Neither the full Euclidean canonical-filtration theorem, the stable-root existence construction, nor complete exterior decision correctness or Python execution is established by those modules. These computational and formal verification results supplement the mathematical proofs presented here; they do not constitute an end-to-end machine-checked proof of the manuscript. Later formalization work is outside this pinned scope.
 
-**AI assistance.** ChatGPT assisted in mathematical exploration, writing, software development and finite checking. The author is responsible for reviewing the manuscript and its cited sources.
+**AI assistance.** ChatGPT assisted in mathematical exploration, writing, software development and finite checking. The draft and its cited sources require the author's review before external submission.
 
 ## References
 
