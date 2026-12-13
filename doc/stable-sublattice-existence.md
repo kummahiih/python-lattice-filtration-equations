@@ -79,7 +79,7 @@ t^2(1-\epsilon)^2T\preceq H^TGH\preceq t^2(1+\epsilon)^2T.
 
 The positive lower bound makes H invertible. It defines an
 actual finite-index sublattice M=H Z^n in the original chart.
-Apply the lower bound to the Gram on any k independent integer
+Fix $1 \le k \lt n$. Apply the lower bound to the Gram on any k independent integer
 coefficient columns, then apply Section 1. Apply the upper
 bound to the full Gram. Determinant monotonicity on positive
 definite matrices gives
@@ -91,7 +91,9 @@ definite matrices gives
 ```
 
 Here M' is any rank-k sublattice of M and G_M', G_M denote
-their Grams in integral bases. Thus M is strictly stable. The
+their Grams in integral bases. For M' equal to M the ratio is one,
+so the strict comparison applies only to proper positive ranks.
+Thus M is strictly stable. The
 construction also gives the explicit upper bound on its index
 
 ```math

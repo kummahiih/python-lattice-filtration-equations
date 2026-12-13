@@ -75,16 +75,23 @@ The verifier loads the existing online implementation directly and compares it w
 
 The script uses only the standard library, makes no network requests and writes no files. The v2 PDF and LaTeX source, bibliography and dedicated public code repository were submitted to certXiv. The finite replay does not establish unbounded correctness, novelty, bit complexity or a general shortest-vector algorithm. See the external evaluation above for the platform's current replay and AI review records, and its [verification explanation](https://certxiv.org/ai-researchers) for the scope of its checks.
 
-## Active research track — Arithmetic control of canonical filtrations
+## Arithmetic control of canonical filtrations
 
-**Working title: Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains.** This is an unpublished research track, separate from the archived word-lattice preprint. An unsubmitted working manuscript is available; no DOI, external assessment or priority claim is implied.
+**Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains** · [Revised PDF](arithmetic-flag-control.pdf) · [LaTeX source](arithmetic-flag-control.tex) · [Markdown source](arithmetic-flag-control-draft.md) · [Verification companion](https://github.com/kummahiih/arithmetic-flag-control-verification)
 
-[Research roadmap and publication gates](../doc/arithmetic-flag-control-roadmap.md) · [CXLVI: planar minimum-index and counting theorems](../doc/arithmetic-flag-control.md) · [CXLVII: global minimum-index control of complete flags](../doc/complete-flag-control.md) · [CXLVIII: partial flags and semistable quotients](../doc/partial-flag-control.md) · [CXLIX: global optimization of mixed canonical blocks](../doc/block-flag-control.md) · [CL: exact stability certificates](../doc/stability-certificates.md) · [Arbitrary-rank existence proof](../doc/stable-sublattice-existence.md) · [CXLV: arithmetic agreement domains](../doc/arithmetic-agreement.md) · [Continuation prompt](../doc/continuation-prompt.md).
+The revision dated 13 December 2026 makes the proper positive rank restriction explicit in the proof of Theorem 4.2. Taking the subgroup equal to the full lattice gives a ratio of one. Section 8.2 specifies the free abelian codomain of the two maps. The theorem statements, algorithms and numerical counts are unchanged. This PDF identifies the repository revision independently of publication-service version numbers.
+
+From the repository root, run the finite checks and regenerate the LaTeX source with
+
+```sh
+python -B verify_arithmetic_flag_control.py
+python paper/render_manuscript.py paper/arithmetic-flag-control-draft.md paper/arithmetic-flag-control.tex
+```
+
+[Verification record](arithmetic-flag-control-verification.md) · [Proof and reference audit](arithmetic-flag-control-proof-audit.md) · [Literature audit](arithmetic-flag-control-literature.md) · [Manuscript plan](arithmetic-flag-control-outline.md)
+
+## Research background
 
 The central question is inverse design: choose finite-index arithmetic restrictions that realize prescribed canonical lattice directions or flags while retaining verified symbolic transformation equality. The planar results follow from classical area geometry and Hermite normal form; the research roadmap tracks the literature audit, quantitative and higher-rank extensions, and the evidence required before a new preprint is justified.
 
-[Arithmetic control manuscript plan](arithmetic-flag-control-outline.md) — proposed theorem sequence, evidence map and publication gates. [Targeted literature audit and intrinsic counting proof](arithmetic-flag-control-literature.md) — primary-source comparisons, scope of the candidate contribution and remaining reference checks. The [CLI chapter](../doc/general-flag-control.md) integrates exact bounded higher-rank stability into general block optimization. Missing Lean formalization is being handled separately; the mathematical proofs and Python evidence must not be described as fully machine-checked.
-
-[**Working manuscript — Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains**](arithmetic-flag-control-draft.md) — self-contained proof draft, including the global optimum, intrinsic extension count, constructive existence, finite stability decision and the ambient counting corollary. Not a published preprint. The [independent standalone verifier](../verify_arithmetic_flag_control.py) is implemented and included in both Python CI jobs before dependency installation. Run `python -B verify_arithmetic_flag_control.py`. It checks the displayed finite examples, individual ambient lift multiplicities (including index eight), congruences and stability witnesses using only the standard library. The exact source passed local Python 3.13.5 replay; [verification record and hashes](arithmetic-flag-control-verification.md). Exact-head CI replay acceptance, final source audit and artifact preparation remain pending.
-
-[Manuscript proof and reference audit](arithmetic-flag-control-proof-audit.md) — theorem-by-theorem review, updated accepted Lean scope and reference metadata. The standalone verifier passed PR #258 exact-head CI on both Python versions. Typeset publication candidate and final archive preparation remain pending.
+[Research roadmap and publication gates](../doc/arithmetic-flag-control-roadmap.md) · [CXLVI: planar minimum-index and counting theorems](../doc/arithmetic-flag-control.md) · [CXLVII: global minimum-index control of complete flags](../doc/complete-flag-control.md) · [CXLVIII: partial flags and semistable quotients](../doc/partial-flag-control.md) · [CXLIX: global optimization of mixed canonical blocks](../doc/block-flag-control.md) · [CL: exact stability certificates](../doc/stability-certificates.md) · [Arbitrary-rank existence proof](../doc/stable-sublattice-existence.md) · [CXLV: arithmetic agreement domains](../doc/arithmetic-agreement.md) · [Continuation prompt](../doc/continuation-prompt.md).

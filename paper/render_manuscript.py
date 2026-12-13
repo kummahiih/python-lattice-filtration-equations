@@ -15,7 +15,7 @@ PREAMBLE = r'''\documentclass[11pt,a4paper]{article}
 \usepackage{booktabs,caption,needspace,fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \captionsetup{hypcap=false}
-\hypersetup{pdftitle={Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains},pdfauthor={Pauli Rikula},pdfsubject={Unsubmitted publication candidate}}
+\hypersetup{pdftitle={Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains},pdfauthor={Pauli Rikula},pdfsubject={Revised manuscript}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.35em}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
@@ -24,12 +24,12 @@ PREAMBLE = r'''\documentclass[11pt,a4paper]{article}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small Arithmetic control of canonical filtrations}
-\fancyhead[R]{\small Publication candidate}
+\fancyhead[R]{\small Revised manuscript}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \title{Arithmetic Control of Canonical Filtrations\\in Lattice Agreement Domains}
 \author{Pauli Rikula\\\small Independent researcher}
-\date{13 December 2026\\[3pt]\small Unsubmitted publication candidate -- not a published preprint}
+\date{13 December 2026\\[3pt]\small Revised manuscript}
 \begin{document}
 \maketitle
 '''
