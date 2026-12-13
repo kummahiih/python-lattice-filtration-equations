@@ -57,6 +57,10 @@ A nonintegral column of $H$ gives a quotient basis vector witnessing failure. Th
 
 ```
 
+## A shifted series can conceal a nonsplit extension
+
+Take Gram rows $(2,1),(1,2)$, with $H=1/2$ and $S=3/2$. At zero shift the split coefficient first exceeds the actual one by two at $3/2$. Now shift the first coordinate by $1/4$ and keep the quotient shift zero. Over even $y$ the fiber class is $1/4$, and over odd $y$ it is $3/4$. The latter equals $-1/4$ modulo integers. Reflection preserves the squared norm, so **every** fiber has the same series as the quarter-shifted first line. Consequently the translated ambient series factors in all degrees even though the orthogonal section is nonintegral. The proof uses the reflection bijection at every odd quotient coordinate.
+
 ## Verification and interpretation
 
 The implementation reuses the typed prefix inclusion and the verified quotient projector. The top block of the orthogonal section supplies the sign of the shift. Both search levels use dual-coordinate bounds and exact squared norms. The total candidate budget for a fiber sum charges every point in the quotient box and all visited fiber boxes. The obstruction search charges one quotient box. The finite code supports ranks 1–4 and raises on budget exhaustion. The direct shell implementation and an independent physical-coordinate rank-four enumeration check the answers. Lean proves the binary cleared polynomial identity and finite-list counting with multiplicity. General positive definiteness, the obstruction proof and Python enumeration remain separately justified.

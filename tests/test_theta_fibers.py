@@ -85,3 +85,11 @@ class ThetaFiberTests(unittest.TestCase):
             self.assertIsNone(first_fiber_obstruction(lattice, k))
         self.assertEqual(first_fiber_obstruction(Lattice("binary", ((4, 1), (1, 5))), 1),
                          (F(19, 4), 2))
+
+    def test_quarter_shift_masks_a_nonsplit_extension(self):
+        actual = Lattice("glued", ((2, 1), (1, 2)))
+        split = Lattice("orthogonal", ((2, 0), (0, F(3, 2))))
+        self.assertEqual(first_fiber_obstruction(actual, 1), (F(3, 2), 2))
+        shift = (F(1, 4), 0)
+        self.assertEqual(fiber_shell_counts(actual, 1, shift, 30),
+                         coset_shell_counts(split, shift, 30))
