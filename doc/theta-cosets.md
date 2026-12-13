@@ -51,3 +51,36 @@ For $P(x,y)=x+y$ and $Q(x,y)=0$ on the ordinary square lattice, agreement is the
 The [source map](theta-source-index.md) explains the separate automorphic kernel construction. The elementary coset sum above supplies an exact counting example for testing a future evaluator.
 
 Run `python -m lattice_filtration_equations.theta_cosets`.
+
+## Two filtrations of the same kernel
+
+In the [reversal example](agreement-filtration.md), the ambient Gram is diagonal with entries 1, 4 and 9. The equation $x+3y=0$ cuts out a plane. Its orthogonal integral basis consists of $(-3,1,0)$ and $(0,0,1)$, of squared norms 13 and 9. The ambient flag reaches the longer direction first. Computing the intrinsic flag in the plane selects the shorter direction first. At cutoff 13 the two rank-one stages can therefore be distinguished by one coefficient.
+
+```pycon
+>>> from lattice_filtration_equations.agreement_filtration import agreement_filtration, compare_inherited, reversal_example
+>>> from lattice_filtration_equations.transformations import matmul, transpose
+>>> flag = agreement_filtration(reversal_example())
+>>> inherited = compare_inherited(flag)
+>>> flag.verify(), inherited.verify()
+(True, True)
+>>> def stage_shells(lattice):
+...     return coset_shell_counts(lattice, (0,) * lattice.rank, 13)
+>>> stage_shells(flag.stages[0].inclusion.source)
+{Fraction(0, 1): 1, Fraction(9, 1): 2}
+>>> stage = next(s for s in inherited.stages if s.rank == 1)
+>>> b = stage.kernel.columns
+>>> g = matmul(transpose(b), matmul(flag.domain.inclusion.source.gram, b))
+>>> stage_shells(Lattice("inherited line", g))
+{Fraction(0, 1): 1, Fraction(13, 1): 2}
+>>> stage_shells(flag.stages[-1].inclusion.source)
+{Fraction(0, 1): 1, Fraction(9, 1): 2, Fraction(13, 1): 2}
+
+```
+
+The rank-zero stage contributes the single origin at every nonnegative cutoff. In this example the whole plane splits orthogonally over the integers, so the two line series multiply. A general filtration with its projected quotient can fail this test. For a binary Gram with rows $(4,1)$ and $(1,5)$ the first basis line has squared length four and the projected quotient generator has squared length $19/4$. The whole Gram takes integer values on integers, whereas the product of the line and quotient series has coefficient two at $19/4$. The reason is visible by completing the square:
+
+```math
+4x^2+2xy+5y^2=4(x+y/4)^2+19y^2/4.
+```
+
+The fiber over $y$ carries the shift $y/4$. Discarding that shift changes the coefficients. Recovering a general extension series by summing shifted fiber contributions is a natural next calculation.

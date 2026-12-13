@@ -44,3 +44,11 @@ class CosetThetaTests(unittest.TestCase):
                                      ((0,), 1.0, 3), ((0,), 0, False)]:
             with self.assertRaises(ValueError):
                 coset_shell_counts(line, shift, bound, max_candidates=budget)
+
+    def test_projected_quotient_product_can_fail(self):
+        gram = ((4, 1), (1, 5))
+        bound = F(19, 4)
+        counts = coset_shell_counts(Lattice("extension", gram), (0, 0), bound)
+        self.assertEqual(counts, {0: 1, 4: 2})
+        product = orthogonal_shell_counts(Lattice("split", ((4, 0), (0, bound))), bound)
+        self.assertEqual(product.shell_count(bound), 2)
