@@ -73,7 +73,7 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for all 151 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for all 152 chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library mind map
 
@@ -222,7 +222,7 @@ python3 -m lattice_filtration_equations.symbolic_shortest_vector
 
 #### Music and composition
 
-- [Geometric music and composition](doc/examples/music.md) — LXXXVIII and supplement (MIDI, WAV and fractal lyric examples)
+- [Geometric music and composition](doc/examples/music.md) — LXXXVIII, supplement and CLII (MIDI, WAV, fractal lyrics and quasicrystal music)
 
 ### ML-KEM paper examples
 
