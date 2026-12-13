@@ -1,0 +1,27 @@
+# Category equations, theta lifts and arithmetic correspondences
+
+The organizing question is which equality a diagram certifies and on which domain. Work in the lattice repository unless a graph operation is independently reusable. [Continuation checkpoint](theta-continuation-prompt.md) · [Sources](theta-source-index.md).
+
+| Phase | Result to seek and acceptance criterion |
+| --- | --- |
+| I. Audit | Pin sources and compare definitions and proof bodies. Separate original archive, shorter GRH edition, local Lean and Python. Expand the [initial source map](theta-source-index.md) as each edge is used. |
+| II. Theta series | Exact shells, cosets, orthogonal products, weighted series, inclusion and filtration stages. Prove identities coefficientwise. Compare an isospectral pair with an all-degree proof. |
+| III. Typed maps | Extend existing typed evaluation only where necessary. Specify rational-map endpoints and the integral subdomain before certifying composition, tensors or direct sums. |
+| IV. Equalizers | Certify final-path equalizers, congruences, simultaneous restrictions and induced metrics. Compare pullback, postcomposition, duality and tensor operations, including failures. |
+| V. Finite kernels | Start with finite weighted sums over named sets. Check product measures, stabilizers, common denominator, valuations and rank against independent enumeration. Read an actual finite matched-data square before proposing a translation. |
+| VI. Theta correspondence | Build from finite Fourier transforms to the Weil action and dual pairs. For each local/global example identify representation, intertwining, convergence and normalization hypotheses. |
+| VII. GRH chains | Trace one edge, square, chain expansion, multiplicities and two determinant bounds back to source declarations. Record exactly where height and auxiliary forms enter. |
+| VIII. Independent work | Test whether inverse filtration optimization adds content after restriction to the final equalizer. Compare existing fixed-metric theorem and prior literature. Maintain a ledger of candidate statements and failed conjectures. |
+| IX. Applications | Consider spectral or coincidence-lattice questions only with quantitative examples. Any proposed quantum advantage requires an input model, accuracy, cost and classical baseline. |
+
+## Agreement and its limits
+
+For parallel homomorphisms from a finite-rank lattice to a torsion-free abelian group, write $D=P-Q$. The inclusion of $\ker D$ is an equalizer among abelian groups: any map $h$ with $Ph=Qh$ has image in the kernel and factors uniquely by the same elementwise assignment. For integral matrices its induced metric also gives this universal property in the local category with arbitrary integral linear maps. The zero object must be allowed to cover a trivial kernel; the Python Lattice class requires positive rank.
+
+If $ax$ lies in the kernel for nonzero integer $a$, then $aD(x)=0$, hence $D(x)=0$. Thus the kernel is saturated. If agreement holds on an index-$m$ subgroup, then $mx$ belongs to that subgroup for every $x$ and global equality follows. A proper exact equalizer therefore has smaller rank. Rational matrices into a common rational vector space have the same property on a specified integral source; clearing a common nonzero denominator preserves exact kernels. Modulo $m$ the conclusion changes: the identity and zero on the integers agree on precisely $m\mathbb Z$ for $m\ge2$. Clearing denominators inside a congruence requires a separate modulus calculation.
+
+Precomposing pulls the equalizer back. Postcomposing with $T$ replaces $\ker D$ by $D^{-1}(\ker T)$ and may enlarge it, even to the full lattice if $T=0$. Stacking every intermediate guard can therefore lose agreement by cancellation. Distinguish exact equality on a sublattice, equality modulo an integer, isometry of image lattices and equality after applying theta or another invariant. For instance the identity and negation have isometric images and the same squared norms everywhere, but agree exactly only at zero.
+
+## Open mathematical and publication ledger
+
+The coset and equalizer facts above are classical, with direct proofs and finite regression examples. The parity chart has a standalone local Lean proof. There is no novelty claim. A candidate for review is whether specified theta information on successive equalizer stages constrains the minimizers of the published flag problem beyond their ranks and determinants. First seek counterexamples among equal-volume inequivalent forms. Preserve unsuccessful examples and the source of each obstruction. A publishable claim needs an all-input theorem, prior-art comparison, proof, independently reproducible checks and referee-style objections before a manuscript or submission.

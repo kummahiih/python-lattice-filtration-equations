@@ -263,6 +263,8 @@ for contributors and coding agents.
 
 ## Research directions
 
+[Theta research checkpoint](doc/theta-continuation-prompt.md) · [Research roadmap](doc/theta-research-roadmap.md).
+
 [Continuation prompt](doc/continuation-prompt.md): active easy-first research plan for high-dimensional lattice cells, shell counts, covering and quantization.
 
 [Four-paper geometry salvage — 2026-12-05](doc/four-paper-geometry-salvage-2026-12-05.md): dated selective research TODO list.
