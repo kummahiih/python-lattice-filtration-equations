@@ -746,3 +746,7 @@ Cauchy--Binet and compound inverses, construction of the inverse and
 saturated exterior charts, conversion of gcd-one to Bezout certificates,
 and the final stability classification and Python correspondence remain
 separate obligations.
+
+## CLIII — Theta shells on parity cosets
+
+[ThetaCosets.lean](ThetaCosets.lean) proves coverage and uniqueness for the even/odd shell charts of the integer line. The box enumeration and arbitrary rational Gram matrices are verified separately in Python.
