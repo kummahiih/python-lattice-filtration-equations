@@ -388,7 +388,7 @@ The research implementation is maintained in [python-lattice-filtration-equation
 
 [5] R. Coulangeon and G. Nebe, Slopes of Euclidean lattices, tensor product and group actions, Israel Journal of Mathematics 235 (2020), 39–61. [Preprint](https://arxiv.org/abs/1806.04984v2).
 
-[6] M. Baake and P. Zeiner, Geometric enumeration problems for lattices and embedded Z-modules, in M. Baake and U. Grimm (eds.), *Aperiodic Order*, Cambridge University Press (2017), chapter 3, 73–172. [DOI](https://doi.org/10.1017/9781139033862.005); [preprint](https://arxiv.org/abs/1709.07317).
+[6] M. Baake and P. Zeiner, *Geometric Enumeration Problems for Lattices and Embedded Z-Modules*, in M. Baake and U. Grimm (eds.), Aperiodic Order, Cambridge University Press (2017), chapter 3, 73–172. [DOI](https://doi.org/10.1017/9781139033862.005); [preprint](https://arxiv.org/abs/1709.07317).
 
 [7] M. Baake, R. Scharlau and P. Zeiner, Well-rounded sublattices of planar lattices, Acta Arithmetica 166 (2014), 301–334. [DOI](https://doi.org/10.4064/aa166-4-1).
 
