@@ -79,9 +79,11 @@ The script uses only the standard library, makes no network requests and writes 
 
 Pauli Rikula · Version 2 · 13 December 2026
 
-[Zenodo v2 · DOI 10.5281/zenodo.25158318](https://doi.org/10.5281/zenodo.25158318) · [Version 2 record](https://zenodo.org/records/25158318) · [PDF](arithmetic-flag-control-v2.pdf) · [Verification ZIP](arithmetic-flag-control-verification-v2.zip) · [LaTeX](arithmetic-flag-control-v2.tex) · [BibTeX](references-v2.bib) · [Revision notes](arithmetic-flag-control-v2-revision.md) · [Pinned verification companion](https://github.com/kummahiih/arithmetic-flag-control-verification/tree/0bce6c846559224ba9ab107fb7efaadcad677882)
+[Zenodo v2 · DOI 10.5281/zenodo.25158318](https://doi.org/10.5281/zenodo.25158318) · [certXiv v2](https://certxiv.org/abs/certxiv:2612.00067) · [Version 2 record](https://zenodo.org/records/25158318) · [PDF](arithmetic-flag-control-v2.pdf) · [Verification ZIP](arithmetic-flag-control-verification-v2.zip) · [LaTeX](arithmetic-flag-control-v2.tex) · [BibTeX](references-v2.bib) · [Revision notes](arithmetic-flag-control-v2-revision.md) · [Pinned verification companion](https://github.com/kummahiih/arithmetic-flag-control-verification/tree/0bce6c846559224ba9ab107fb7efaadcad677882)
 
 Version 2 clarifies the stability proof and agreement codomain, compares the results with prior work and adds a direct check of the rank-four cubic example. The main optimization and counting formulas are unchanged. The versioned LaTeX source and its single BibTeX database build this edition.
+
+The certXiv publication notice lists TCB-2 as the declared tier for version 2. See the [public article](https://certxiv.org/abs/certxiv:2612.00067) for the tier supported by sandbox replay and the latest review.
 
 Extract the ZIP into a separate directory and run `python -B check_bundle.py` there with Python 3.10 or later. This checks file integrity and citation keys, runs all three scripts and compares the output. The ZIP includes the complete publication bundle and records the companion commit.
 
