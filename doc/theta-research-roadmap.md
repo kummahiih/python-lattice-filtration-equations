@@ -25,3 +25,5 @@ Precomposing pulls the equalizer back. Postcomposing with $T$ replaces $\ker D$ 
 ## Open mathematical and publication ledger
 
 The coset and equalizer facts above are classical, with direct proofs and finite regression examples. The parity chart has a standalone local Lean proof. There is no novelty claim. A candidate for review is whether specified theta information on successive equalizer stages constrains the minimizers of the published flag problem beyond their ranks and determinants. First seek counterexamples among equal-volume inequivalent forms. Preserve unsuccessful examples and the source of each obstruction. A publishable claim needs an all-input theorem, prior-art comparison, proof, independently reproducible checks and referee-style objections before a manuscript or submission.
+
+CLIV completes the primitive-coordinate fiber identity and unshifted first-discrepancy calculation in [Theta fibers](theta-fibers.md). The [finite square](theta-source-index.md) provides the first exact matched-test example for Phase V. The continuation checkpoint specifies the next weighted-composition increment.

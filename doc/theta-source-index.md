@@ -34,3 +34,34 @@ Under `lean/src/Development/AbelianVarietyTheory/`:
 * Compare the shorter edition's `Data.chainCombination_eq_sum`: the proof establishes trivial class automorphisms at the selected levels below the chain length before applying the class-sum expansion. Inserting a nontrivial stabilizer denominator at each of these steps would change the formula. Its finite square-law lemma `sum_eq_nextDatum` uses group **orders** on the two sides and averaging over the free block in `nextDatum`. Track these normalizations individually.
 
 These are selected source and proof-body inspections. Equivalence of the two developments and a rebuild of either GRH proof remain unverified here.
+
+## Finite square on the smallest field with two nonempty blocks
+
+At the pinned shorter-edition revision, read `New.AreMatched` in [PartnerAlgebra.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean) and `New.Exchange.SquareLaw` in [SquareLaw.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/SquareLaw.lean). Take the full ring of two elements, two one-dimensional blocks in their standard order, and trivial determinant character. A right test function sees the first column $v=(a,c)$ of an invertible matrix. A left test function sees the last row of its inverse, $(c,a)$, since the determinant is one in this field. Each of the three nonzero columns occurs twice among six group elements. Both tests vanish at the zero vector, and their three free values must match under coordinate swap.
+
+```pycon
+>>> from itertools import product
+>>> from collections import Counter
+>>> gl = [(a,b,c,d) for a,b,c,d in product(range(2), repeat=4) if (a*d-b*c)%2]
+>>> incidences = Counter(((a,c),(c,a)) for a,b,c,d in gl)
+>>> len(gl), sorted(incidences.values())
+(6, [2, 2, 2])
+>>> from fractions import Fraction as F
+>>> scalar = F(3, 2)
+>>> left = {(0,0): 17, (0,1): 2, (1,0): 3, (1,1): 5}
+>>> right = {v: scalar*left[row] for v,row in incidences}
+>>> right[(0,0)] = -4
+>>> def evaluations(selected):
+...     lhs = sum(value for v,value in right.items() if v == selected)
+...     rhs = sum(value for row,value in left.items() if row == selected[::-1])
+...     return lhs, scalar*rhs
+>>> all(a == b for a,b in (evaluations(v) for v,row in incidences))
+True
+
+```
+
+These three delta tests span the entire matched test space over the complexes. Covariance on each side is automatic because each one-dimensional general linear group is trivial. The scalar was chosen for this finite model. Values at zero are unconstrained: changing either leaves the square law true. This is a finite instance of the stated predicate, obtained without identifying its two arrays with automorphic lifts. For this predicate the sum is over matrix values, each once. Summing over group representatives would introduce the fiber size two. In the separate `nextDatum` construction the denominator is the cardinality of a free rectangular matrix block. For a one-by-one free block over this field it is two. That agreement of numbers has different counting proofs and does not permit replacing the normalization in one formula by the other.
+
+## Lattice comparison
+
+The Gaussian mass equality criterion and the projected-fiber proof are already in Claim 1.3.1 of Stephens-Davidowitz's thesis. The formal-series calculation in [CLIV](theta-fibers.md) gives an explicit least discrepancy and rules out a coefficientwise inequality. [Original thesis, printed pp. 18–19](https://cs.nyu.edu/media/publications/stephens-davidowitz_noah.pdf).
