@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the software by its exact commit. For the arithmetic flag control paper, cite the archived manuscript below."
+message: "Please cite the software by its exact commit. The preferred citation identifies the archived v1 arithmetic flag control paper. Cite the v2 files by their commit."
 title: "Canonical lattice filtration equations"
 type: software
 authors:
