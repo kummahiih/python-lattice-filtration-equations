@@ -31,3 +31,5 @@
 156. [CLVI — Finite action-groupoid spans](../action-spans.md). Construct weak pullbacks, compare their orbit and stabilizer counts with weighted matrix composition, and exhibit inequivalent apices with identical evaluation. Run [action_spans.py](../../src/lattice_filtration_equations/action_spans.py) with `python -m lattice_filtration_equations.action_spans`.
 
 157. [CLVII — Ternary Fourier square and agreement domains](../ternary-fourier.md). Compare all matched tests with a fixed Fourier chart, recover the exact phase and certify the congruence domains before and after normalization. Run [ternary_fourier.py](../../src/lattice_filtration_equations/ternary_fourier.py) with `python -m lattice_filtration_equations.ternary_fourier`.
+
+158. [CLVIII — Fourier charts and simultaneous recovery](../ternary-charts.md). Prove the minimum of 18 charts, find the six modular obstructions and construct full bases for the congruence domains. Run [ternary_charts.py](../../src/lattice_filtration_equations/ternary_charts.py) with `python -m lattice_filtration_equations.ternary_charts`.

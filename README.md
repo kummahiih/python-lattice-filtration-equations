@@ -263,7 +263,7 @@ for contributors and coding agents.
 
 ## Research directions
 
-[Theta research checkpoint](doc/theta-continuation-prompt.md) · [Research roadmap](doc/theta-research-roadmap.md) · [Theta series along a primitive sublattice](doc/theta-fibers.md) · [Finite weighted kernels](doc/weighted-kernels.md) · [Action-groupoid spans](doc/action-spans.md) · [Ternary Fourier square](doc/ternary-fourier.md)
+[Theta research checkpoint](doc/theta-continuation-prompt.md) · [Research roadmap](doc/theta-research-roadmap.md) · [Theta series along a primitive sublattice](doc/theta-fibers.md) · [Finite weighted kernels](doc/weighted-kernels.md) · [Action-groupoid spans](doc/action-spans.md) · [Ternary Fourier square](doc/ternary-fourier.md) · [Chart recovery](doc/ternary-charts.md)
 
 [Continuation prompt](doc/continuation-prompt.md): active easy-first research plan for high-dimensional lattice cells, shell counts, covering and quantization.
 

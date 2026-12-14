@@ -150,6 +150,7 @@ jobs:
       - run: python -m lattice_filtration_equations.weighted_kernels
       - run: python -m lattice_filtration_equations.action_spans
       - run: python -m lattice_filtration_equations.ternary_fourier
+      - run: python -m lattice_filtration_equations.ternary_charts
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration
