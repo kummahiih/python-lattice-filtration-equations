@@ -20,4 +20,20 @@ theorem parity_chart_unique (k l r s : Int)
     (hr : 0 ≤ r ∧ r ≤ 1) (hs : 0 ≤ s ∧ s ≤ 1)
     (h : 2*k+r = 2*l+s) : k = l ∧ r = s := by omega
 
+/-- Finite shell counts add over disjoint chart labels. Lists count with
+multiplicity. Completeness and uniqueness of the chosen charts are separate
+geometric obligations. -/
+theorem fiber_shell_count {X Y : Type} (ys : List Y) (xs : Y → List X)
+    (onShell : Y → X → Bool) :
+    (ys.flatMap (fun y => (xs y).filter (onShell y))).length =
+      (ys.map (fun y => ((xs y).filter (onShell y)).length)).sum := by
+  induction ys with
+  | nil => rfl
+  | cons y ys ih => simp [ih]
+
+/-- Denominator-cleared completion of the square in a binary Gram chart. -/
+theorem binary_square (a b c x y : Int) :
+    a * (a*x^2 + 2*b*x*y + c*y^2) =
+      (a*x + b*y)^2 + (a*c - b^2)*y^2 := by grind
+
 end ThetaCosets

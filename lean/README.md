@@ -750,3 +750,5 @@ separate obligations.
 ## CLIII — Theta shells on parity cosets
 
 [ThetaCosets.lean](ThetaCosets.lean) proves coverage and uniqueness for the even/odd shell charts of the integer line. The box enumeration and arbitrary rational Gram matrices are verified separately in Python.
+
+CLIV adds `ThetaCosets.binary_square` (the denominator-cleared binary Gram identity) and `ThetaCosets.fiber_shell_count` (finite summation with list multiplicity). The proof of the first obstructed coefficient is in [the mathematical chapter](../doc/theta-fibers.md).
