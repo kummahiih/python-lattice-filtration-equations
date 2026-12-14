@@ -29,3 +29,5 @@
 155. [CLV — Finite weighted kernels and arithmetic domains](../weighted-kernels.md). Compare normalization on orbits, certify rational operators, and distinguish exact agreement from integral output. Run [weighted_kernels.py](../../src/lattice_filtration_equations/weighted_kernels.py) with `python -m lattice_filtration_equations.weighted_kernels`.
 
 156. [CLVI — Finite action-groupoid spans](../action-spans.md). Construct weak pullbacks, compare their orbit and stabilizer counts with weighted matrix composition, and exhibit inequivalent apices with identical evaluation. Run [action_spans.py](../../src/lattice_filtration_equations/action_spans.py) with `python -m lattice_filtration_equations.action_spans`.
+
+157. [CLVII — Ternary Fourier square and agreement domains](../ternary-fourier.md). Compare all matched tests with a fixed Fourier chart, recover the exact phase and certify the congruence domains before and after normalization. Run [ternary_fourier.py](../../src/lattice_filtration_equations/ternary_fourier.py) with `python -m lattice_filtration_equations.ternary_fourier`.

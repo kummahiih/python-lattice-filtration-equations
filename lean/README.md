@@ -758,3 +758,7 @@ CLIV adds `ThetaCosets.binary_square` (the denominator-cleared binary Gram ident
 [WeightedKernel.lean](WeightedKernel.lean) verifies extraction of two integer scales from a finite sum of paired products and cancellation of a common nonzero scale. Rational denominators, measured-set typing, and the Python kernel algorithms are separate from these two lemmas.
 
 CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to WeightedKernel.lean. These Boolean identities verify the commuting square one group coordinate at a time. See [the chapter](../doc/action-spans.md) for the groupoid construction and counting proof.
+
+## CLVII — Ternary Fourier arithmetic
+
+[TernaryFourier.lean](TernaryFourier.lean) works in integer pairs for the basis $1,\omega$. It checks the three-term orthogonality identity, the norm multiplier 27, recovery after clearing nine, exact divisibility versus membership in the image, the opposite phase obstruction and the paired difference in Fourier inversion. [CLVII](../doc/ternary-fourier.md) derives the frame matching, trace sums and Smith factors separately. The Lean model covers neither these full arguments nor the Python implementation.
