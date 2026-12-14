@@ -75,3 +75,5 @@ For the categorical interpretation of stabilizer weights, Baez, Hoffnung and Wal
 ## Finite action spans
 
 Baez, Hoffnung and Walker, *Higher-Dimensional Algebra VII: Groupoidification*, section 2 and Theorem 36, Lemmas 42 and 44, specify the weak pullback, operator normalization, identity and composition. Inspected PDF SHA-256: `bd9f1aa1d9d7a50e7556ee267bf7bebc86c3868dfe7775fb5390f4579a63a79f`. [Primary source](https://math.ucr.edu/home/baez/hda7.pdf). [CLVI](action-spans.md) reconstructs the finite-action counting proof and compares the explicit composite with CLV's weighted kernel product. No realization as an automorphic lift is assumed.
+
+[Finite Fourier boundary case](theta-fourier-boundary.md) reconstructs the primitivity check, shapes, positive trace pairing, conjugation and constant for an explicit input to the pinned Fourier square theorem. The binary fixture fails its multiplicative-character premise.
