@@ -756,3 +756,5 @@ CLIV adds `ThetaCosets.binary_square` (the denominator-cleared binary Gram ident
 ## CLV — Weighted kernel scaling
 
 [WeightedKernel.lean](WeightedKernel.lean) verifies extraction of two integer scales from a finite sum of paired products and cancellation of a common nonzero scale. Rational denominators, measured-set typing, and the Python kernel algorithms are separate from these two lemmas.
+
+CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to WeightedKernel.lean. These Boolean identities verify the commuting square one group coordinate at a time. See [the chapter](../doc/action-spans.md) for the groupoid construction and counting proof.

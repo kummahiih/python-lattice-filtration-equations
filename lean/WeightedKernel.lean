@@ -24,3 +24,19 @@ theorem cancel_scale (d x y : Int) (hd : d ≠ 0) : d*x = d*y ↔ x = y := by
     rfl
 
 end WeightedKernel
+
+namespace ActionSpan
+
+/-- The arrow label transported by a commuting square in C2.
+The Python action groups use this rule independently in every bit. -/
+theorem square_transport (left right alpha beta : Bool) :
+    (beta ^^ left) = (right ^^ alpha) ↔ beta = ((right ^^ alpha) ^^ left) := by
+  cases left <;> cases right <;> cases alpha <;> cases beta <;> decide
+
+/-- Two middle arrows over a fixed point cannot be identified when the
+two apex groups have only identity images in the middle group. -/
+theorem trivial_images (alpha beta : Bool) :
+    (beta ^^ false) = (false ^^ alpha) ↔ beta = alpha := by
+  cases alpha <;> cases beta <;> decide
+
+end ActionSpan
