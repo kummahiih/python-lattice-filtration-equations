@@ -92,3 +92,33 @@ class WeightedKernelTests(unittest.TestCase):
                 average.then(replace(integrate, source=changed))
         with self.assertRaises(ValueError):
             average.agreement(integrate)
+
+    def test_chain_integrality_independent_residues_and_pullback(self):
+        space = MeasuredSet("plane", ("x", "y"), (1, 1))
+        first = WeightedKernel(space, space, ((F(1, 2), F(1, 2)), (0, 1)))
+        second = WeightedKernel(space, space, ((2, -1), (0, F(1, 3))))
+        chain = first.integral_source(second)
+        self.assertTrue(chain.verify())
+        self.assertEqual(chain.index, 6)
+        self.assertEqual(first.then(second).integral_source().index, 3)
+        scale = WeightedKernel(space, space, ((2, 0), (0, 2)))
+        pulled = scale.integral_source(first, second)
+        self.assertEqual(pulled.index, 3)
+        accepted = 0
+        for x, y in product(range(6), repeat=2):
+            good = (x+y) % 2 == 0 and y % 3 == 0
+            self.assertEqual(chain.level.label((x, y)) == (0, 0), good)
+            self.assertEqual(pulled.level.label((x, y)) == (0, 0),
+                             chain.level.label((2*x, 2*y)) == (0, 0))
+            accepted += good
+        self.assertEqual(accepted, 6)
+
+    def test_intermediate_index_can_survive_total_denominator_cancellation(self):
+        line = MeasuredSet("line", ("x",), (1,))
+        for m in (1, 2, 7, 101):
+            divide = WeightedKernel(line, line, ((F(1, m),),))
+            multiply = WeightedKernel(line, line, ((m,),))
+            self.assertEqual(divide.integral_source(multiply).index, m)
+            self.assertEqual(divide.then(multiply).integral_source().index, 1)
+        with self.assertRaises(ValueError):
+            divide.integral_source(orbit_example()[0])

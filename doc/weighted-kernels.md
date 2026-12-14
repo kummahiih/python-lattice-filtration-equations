@@ -56,3 +56,27 @@ Matrices and masses accept integers and fractions. Point labels, order, name and
 The finite-sum calculation and orbit-stabilizer formula are classical. [WeightedKernel.lean](../lean/WeightedKernel.lean) treats integer scaling of finite sums of products and cancellation. The Python implementation is tested separately. The [source example](theta-square-blocks.md) specializes an upstream finite square and identifies its actual normalizations. Automorphic equivariance and convergence require additional hypotheses.
 
 Run `python -m lattice_filtration_equations.weighted_kernels`.
+
+## Integrality throughout a chain
+
+Let $C_j=M_j\cdots M_1$ be each cumulative operator in the common source coordinates. Writing $C_j=N_j/d_j$ gives the full compatibility domain
+
+```math
+D=\bigcap_j\lbrace x\in\mathbb Z^n : N_j x\equiv0\pmod {d_j}\rbrace.
+```
+
+This follows by testing every intermediate output coordinate. A row and its modulus can be divided by their joint gcd. The implementation normalizes and deduplicates these congruences and passes the stack to the same checked constructor. The lcm of all denominators times the source lies in $D$. Prepending a rational map $T$ changes the domain to the integral vectors $x$ with $Tx\in D$; membership in $D$ already requires $Tx$ itself to be integral. This is a pullback condition on the original input coordinates.
+
+For a concrete example take $(x,y)$ first to $((x+y)/2,y)$, then send $(u,v)$ to $(2u-v,v/3)$. The final map sends $(x,y)$ to $(x,y/3)$. Endpoint integrality has index three. For every step to be integral one also needs $x+y$ even, giving index six. Among the 36 residue pairs modulo six, exactly six satisfy both conditions. Prepending multiplication by two eliminates the parity restriction and leaves index three.
+
+```pycon
+>>> from lattice_filtration_equations.weighted_kernels import MeasuredSet
+>>> xy = MeasuredSet("plane", ("x","y"), (1,1))
+>>> a = WeightedKernel(xy, xy, ((F(1,2),F(1,2)),(0,1)))
+>>> b = WeightedKernel(xy, xy, ((2,-1),(0,F(1,3))))
+>>> a.integral_source(b).index, a.then(b).integral_source().index
+(6, 3)
+
+```
+
+The gap can be arbitrarily large, even for final determinant one. Divide a scalar by any positive integer $m$ and then multiply by $m$. The endpoint is the identity, while the complete chain requires the index-$m$ sublattice at input. This is a theorem for every $m$; the bounded certificate backend covers its supported moduli and indices.

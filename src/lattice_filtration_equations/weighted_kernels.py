@@ -109,13 +109,29 @@ class WeightedKernel:
                      for p, q in zip(self.operator, other.operator))
         return integral_kernel(_clear(diff).numerator, len(self.source.labels))
 
-    def integral_source(self):
-        """Full-rank preimage of integer-valued outputs, in the counting basis."""
-        cert = self.cleared()
-        rows = ((cert.denominator, row) for row in cert.numerator
-                if any(n % cert.denominator for n in row))
+    def integral_source(self, *following):
+        """Largest integer source with integer outputs at every supplied step.
+
+        Form each cumulative operator on the original input coordinates. Stack
+        its nontrivial congruences, including the final operator's rows.
+        """
+        cumulative = self
+        conditions = set()
+
+        def add_conditions(kernel):
+            cert = kernel.cleared()
+            for row in cert.numerator:
+                g = gcd(cert.denominator, *row)
+                modulus = cert.denominator // g
+                if modulus > 1:
+                    conditions.add((modulus, tuple((n // g) % modulus for n in row)))
+
+        add_conditions(cumulative)
+        for step in following:
+            cumulative = cumulative.then(step)
+            add_conditions(cumulative)
         rank = len(self.source.labels)
-        return congruence_kernel(Lattice(self.source.name, identity_matrix(rank)), rows)
+        return congruence_kernel(Lattice(self.source.name, identity_matrix(rank)), conditions)
 
 
 def orbit_example():
