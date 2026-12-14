@@ -762,3 +762,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLVII — Ternary Fourier arithmetic
 
 [TernaryFourier.lean](TernaryFourier.lean) works in integer pairs for the basis $1,\omega$. It checks the three-term orthogonality identity, the norm multiplier 27, recovery after clearing nine, exact divisibility versus membership in the image, the opposite phase obstruction and the paired difference in Fourier inversion. [CLVII](../doc/ternary-fourier.md) derives the frame matching, trace sums and Smith factors separately. The Lean model covers neither these full arguments nor the Python implementation.
+
+## CLVIII — Coordinate changes and simultaneous tests
+
+[TernaryCharts.lean](TernaryCharts.lean) checks the recovery of three times a weight from signed sums, the four line tests modulo three, and the conversion from signed totals given the two counting identities. It also checks the final multiplicity arithmetic of the lower bound and the substitution of the two chain block sizes in the Fourier exponent. The [incidence proof, code identification, rank computation and integral lifts](../doc/ternary-charts.md) are separate. No upstream chain theorem is invoked in local Lean.
