@@ -752,3 +752,7 @@ separate obligations.
 [ThetaCosets.lean](ThetaCosets.lean) proves coverage and uniqueness for the even/odd shell charts of the integer line. The box enumeration and arbitrary rational Gram matrices are verified separately in Python.
 
 CLIV adds `ThetaCosets.binary_square` (the denominator-cleared binary Gram identity) and `ThetaCosets.fiber_shell_count` (finite summation with list multiplicity). The proof of the first obstructed coefficient is in [the mathematical chapter](../doc/theta-fibers.md).
+
+## CLV — Weighted kernel scaling
+
+[WeightedKernel.lean](WeightedKernel.lean) verifies extraction of two integer scales from a finite sum of paired products and cancellation of a common nonzero scale. Rational denominators, measured-set typing, and the Python kernel algorithms are separate from these two lemmas.

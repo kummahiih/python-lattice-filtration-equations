@@ -65,3 +65,9 @@ These three delta tests span the entire matched test space over the complexes. C
 ## Lattice comparison
 
 The Gaussian mass equality criterion and the projected-fiber proof are already in Claim 1.3.1 of Stephens-Davidowitz's thesis. The formal-series calculation in [CLIV](theta-fibers.md) gives an explicit least discrepancy and rules out a coefficientwise inequality. [Original thesis, printed pp. 18–19](https://cs.nyu.edu/media/publications/stephens-davidowitz_noah.pdf).
+
+## Weighted composition and the three-block square
+
+[CLV](weighted-kernels.md) constructs two exact paths for an involution with a fixed orbit and a free orbit. [The three-block calculation](theta-square-blocks.md) specializes the finite predicate and the proof of sum_eq_nextDatum with all block dimensions one. Its factor six counts ordered bases and its denominator two averages a free scalar block. The test data and scalar in this example are constructed locally.
+
+For the categorical interpretation of stabilizer weights, Baez, Hoffnung and Walker describe degroupoidification of spans, with weak pullbacks carrying a specified isomorphism at the middle object. This is relevant prior art for turning actual groupoid correspondences into operators. A freely specified rational matrix, in particular one with negative entries, does not itself specify a groupoid span. [Higher-Dimensional Algebra VII: Groupoidification](https://www.tac.mta.ca/tac/volumes/24/18/24-18abs.html)

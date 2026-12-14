@@ -147,6 +147,7 @@ jobs:
       - run: python -m lattice_filtration_equations.shell_counts
       - run: python -m lattice_filtration_equations.theta_cosets
       - run: python -m lattice_filtration_equations.theta_fibers
+      - run: python -m lattice_filtration_equations.weighted_kernels
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration
