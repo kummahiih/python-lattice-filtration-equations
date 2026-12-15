@@ -766,3 +766,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLVIII — Coordinate changes and simultaneous tests
 
 [TernaryCharts.lean](TernaryCharts.lean) checks the recovery of three times a weight from signed sums, the four line tests modulo three, and the conversion from signed totals given the two counting identities. It also checks the final multiplicity arithmetic of the lower bound and the substitution of the two chain block sizes in the Fourier exponent. The [incidence proof, code identification, rank computation and integral lifts](../doc/ternary-charts.md) are separate. No upstream chain theorem is invoked in local Lean.
+
+## CLIX — Matrix Gauss arithmetic
+
+[MatrixGauss.lean](MatrixGauss.lean) checks matched products under two scaling hypotheses, a three-row trace identity, the number of strict upper entries, the raw norm exponent and an image criterion under explicit inverse-up-to-scale identities. The [finite character sums and square proof](../doc/matrix-gauss.md) are written mathematics. The local model has no finite character theory, Lean dependency on the upstream development or certification of the Python evaluator.
