@@ -128,6 +128,7 @@ mindmap
       ML-KEM mathematical foundations
     Arithmetic compatibility
       Rational heights and product formula
+      Shared path bounds and nonzero minors
       Local denominators and indices
       Twists and common kernels
       Coincidence lattices and moire
@@ -193,6 +194,7 @@ and geometric ingredients, not a reconstruction or verification of RH/GRH.
 - [CXVIII — Rational shears and common congruence kernels](doc/arithmetic-deformation.md)
 - [CXIX — Illustrated moiré patterns and coincidence lattices](doc/moire-lattices.md)
 - [CXXI — Filtration by arithmetic compatibility](doc/arithmetic-filtration.md)
+- [CLXVII — Step bounds and nonzero minors](doc/chain-minors.md)
 
 See the [GRH salvage roadmap](doc/grh-geometry-salvage-2026-12-06.md)
 and [research neighbors](neighbors.md) for the source declarations,

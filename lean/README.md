@@ -798,3 +798,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLXVI — Divisor test at all primes
 
 [AllPrimeFlags.lean](AllPrimeFlags.lean) imports the gcd descent of CLXV. Under a strict geometric threshold hypothesis it proves existence of arithmetic candidates exactly when the determinant gcd is zero or at least the threshold. It proves the lower bound and excludes multiplicity greater than one at the least eligible divisor. [CLXVI](../doc/all-prime-flags.md) supplies the matrix interpretation, rational content recurrence, lattice duality and Gauss example. The Lean file does not establish those reductions or verify the Python implementation.
+
+## CLXVII — Sharpness for a nonzero minor
+
+[ChainMinors.lean](ChainMinors.lean) checks that the signed local exponent splits as five nonnegative terms under the stated valuation inequalities and characterizes equality. It also proves divisibility of a two-by-two minor given divisibility of its entries. [CLXVII](../doc/chain-minors.md) derives the hypotheses, global realization and Smith comparison in prose. This model does not formalize the matrix algorithms or the upstream height argument.
