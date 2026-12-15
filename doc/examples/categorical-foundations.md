@@ -45,3 +45,5 @@
 162. [CLXII — Sharp bounds for weighted chains](../chain-gauge.md). Compare cancellation within products and between summands, compute the three local input lattices and follow the change in shortest direction. Run [chain_gauge.py](../../src/lattice_filtration_equations/chain_gauge.py) with `python -m lattice_filtration_equations.chain_gauge`.
 
 163. [CLXIII — Choosing one lattice for several paths](../path-lattices.md). Two identical composites can force a positive common step bound. Compute the optimal exponent, the largest feasible sublattice of the middle plane, and its index as the bound varies. Run [path_lattices.py](../../src/lattice_filtration_equations/path_lattices.py) with `python -m lattice_filtration_equations.path_lattices`.
+
+164. [CLXIV — A prescribed canonical line at one prime](../one-prime-flags.md). Compare the geometric minimum with the least index that keeps the step bound, and see why a restriction to prime-power indices can prevent existence. Run [one_prime_flags.py](../../src/lattice_filtration_equations/one_prime_flags.py) with `python -m lattice_filtration_equations.one_prime_flags`.
