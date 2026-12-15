@@ -157,6 +157,7 @@ jobs:
       - run: python -m lattice_filtration_equations.chain_gauge
       - run: python -m lattice_filtration_equations.path_lattices
       - run: python -m lattice_filtration_equations.one_prime_flags
+      - run: python -m lattice_filtration_equations.simultaneous_flags
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration

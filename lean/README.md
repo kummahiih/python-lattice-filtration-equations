@@ -790,3 +790,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLXIV — A prescribed line at one prime
 
 [OnePrimeFlags.lean](OnePrimeFlags.lean) checks that the cleared strict slope inequality forces multiplicity one at the first two geometric indices when the first is at least two. The file proves that a failed index is followed by a passing one under the coprime-index hypothesis, and combines this with an abstract lower bound and lifting hypotheses. [CLXIV](../doc/one-prime-flags.md) supplies the mathematical argument for these hypotheses. There is no formalization here of the local endomorphisms, slope theory or Python certificates.
+
+## CLXV — Simultaneous local bounds
+
+[SimultaneousFlags.lean](SimultaneousFlags.lean) proves gcd cancellation of the determinant obstruction, preservation of a strict slope inequality under the resulting division, strict decrease for a nontrivial line multiplier and conditional optimality. The generic determinant witness may include a unit clearing other primes. The file also proves coordinate separation for additive subsets stable under the matrix units. [CLXV](../doc/simultaneous-flags.md) supplies the lattice interpretation, local tests, residue counts, metric calculation and comparison with finite Gauss factors. These parts remain outside Lean.

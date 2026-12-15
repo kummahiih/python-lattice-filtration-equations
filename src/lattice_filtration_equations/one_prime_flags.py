@@ -64,6 +64,24 @@ def _precision(p, choice, v):
     return min(values, default=None)
 
 
+def _line_inclusion(ambient, basis, plane, v, m):
+    """Build the primitive-line candidate and check the induced metric."""
+    hnf = hermite_normal_form(Matrix([[v[0], m, 0], [v[1], 0, m]]))
+    relative = tuple(tuple(map(int, row)) for row in hnf.tolist())
+    columns = matmul(basis, relative)
+    chosen = Lattice("controlled middle", _pullback(ambient, columns))
+    inclusion = LatticeMap(chosen, ambient, columns)
+
+    # Recheck the index, line containment and strict metric threshold.
+    coord = matmul(inverse(relative), transpose((v,)))
+    norm = matmul((v,), matmul(plane.gram, transpose((v,))))[0][0]
+    if (any(x.denominator != 1 for x, in coord)
+            or abs(determinant(columns)) != m*abs(determinant(basis))
+            or norm**2 >= chosen.det_squared or not inclusion.is_isometric_embedding):
+        raise ArithmeticError("Incorrect metric or line certificate")
+    return inclusion
+
+
 def control_middle_line(prime, ambient, direction, *paths, limit=None):
     """Minimize the total index with a fixed ambient rational direction.
 
@@ -83,20 +101,8 @@ def control_middle_line(prime, ambient, direction, *paths, limit=None):
     precision = _precision(prime, choice, v)
     repair = precision is not None and _ord(n, prime) > precision
     m = n+1 if repair else n
-    hnf = hermite_normal_form(Matrix([[v[0], m, 0], [v[1], 0, m]]))
-    relative = tuple(tuple(map(int, row)) for row in hnf.tolist())
-    columns = matmul(basis, relative)
-    chosen = Lattice("controlled middle", _pullback(ambient, columns))
-    inclusion = LatticeMap(chosen, ambient, columns)
-
-    # Recheck the actual basis, metric threshold and all path exponents.
-    coord = matmul(inverse(relative), transpose((v,)))
-    norm = matmul((v,), matmul(plane.gram, transpose((v,))))[0][0]
-    if (any(x.denominator != 1 for x, in coord)
-            or abs(determinant(columns)) != m*choice.lattice.index
-            or norm**2 >= chosen.det_squared or not inclusion.is_isometric_embedding):
-        raise ArithmeticError("Incorrect metric or line certificate")
-    bound = _maximum(_path_bound(prime, rebase_path(x, (columns,))) for x in paths)
+    inclusion = _line_inclusion(ambient, basis, plane, v, m)
+    bound = _maximum(_path_bound(prime, rebase_path(x, (inclusion.matrix,))) for x in paths)
     if bound is not None and bound > choice.limit:
         raise ArithmeticError("Chosen lattice exceeds the step limit")
     return MiddleLine(choice, direction, v, n, precision, m, inclusion, bound)
