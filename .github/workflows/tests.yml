@@ -154,6 +154,7 @@ jobs:
       - run: python -m lattice_filtration_equations.matrix_gauss
       - run: python -m lattice_filtration_equations.gauss_domains
       - run: python -m lattice_filtration_equations.nine_fourier
+      - run: python -m lattice_filtration_equations.chain_gauge
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration
