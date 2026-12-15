@@ -73,7 +73,7 @@ n+1 & v_p(n)\gt q.
 
 Multiply $m$ by the ambient index of $\Lambda$ for the answer in the original plane. There is no restriction on prime factors of the total index.
 
-**Geometric lower bound.** By [Corollary 5.3 of the published paper](theta-source-index.md#the-planar-line-with-local-constraints), if the intersection of an index-$m$ sublattice with the line is $\mathbb Z k v$, then $k\mid m$ and the criterion is $k^2a\lt m\Delta$. Recall the argument in [CXLVI](arithmetic-flag-control.md). The line length is $k\sqrt a$ and the orthogonal quotient length is $m\Delta/(k\sqrt a)$. The slopes must increase strictly. Both blocks have rank one. This proves $m\ge n$ and proves that every $M_m$ with $m\ge n$ realizes the line.
+**Geometric lower bound.** By [Corollary 5.3 of the published paper](theta-source-index.md#the-planar-line-with-local-constraints), if a sublattice has index $m$ and its intersection with the line is $\mathbb Z k v$, then $k\mid m$ and the criterion is $k^2a\lt m\Delta$. Recall the argument in [CXLVI](arithmetic-flag-control.md). The line length is $k\sqrt a$ and the orthogonal quotient length is $m\Delta/(k\sqrt a)$. The slopes must increase strictly. Both blocks have rank one. This proves $m\ge n$ and proves that every $M_m$ with $m\ge n$ realizes the line.
 
 For $n\ge2$ and $m\le n+1$, a multiplier $k\ge2$ would give
 
