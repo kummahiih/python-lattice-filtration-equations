@@ -59,3 +59,9 @@
 169. [CLXIX — Volume on successive images](../chain-volumes.md). Follow the mean and contrast through a two-point transform. Separate lattice content from metric volume for rectangular paths. Run [chain_volumes.py](../../src/lattice_filtration_equations/chain_volumes.py) with `python -m lattice_filtration_equations.chain_volumes`.
 
 170. [CLXX — Traces and determinant transfer](../determinant-transfer.md). Check trace multiplicities, the ordered Gram identity and the scalar correction in the height of a ratio. Run [determinant_transfer.py](../../src/lattice_filtration_equations/determinant_transfer.py) with `python -m lattice_filtration_equations.determinant_transfer`.
+
+171. [CLXXI — Joint projectors on integer inputs](../joint-projectors.md). Compare a swap and a sign change with identical spectra and different integral splittings. Run [joint_projectors.py](../../src/lattice_filtration_equations/joint_projectors.py) with `python -m lattice_filtration_equations.joint_projectors`.
+
+172. [CLXXII — Partial averages on the Boolean cube](../cube-filtration.md). Compute all depths in one basis and distinguish arithmetic restrictions from the canonical chain. Run [cube_filtration.py](../../src/lattice_filtration_equations/cube_filtration.py) with `python -m lattice_filtration_equations.cube_filtration`.
+
+173. [CLXXIII — What does the detector keep?](../reference-phase.md) Compare two circuits with the same interfaces and test boundary recovery. Run [reference_phase.py](../../src/lattice_filtration_equations/reference_phase.py) with `python -m lattice_filtration_equations.reference_phase`.
