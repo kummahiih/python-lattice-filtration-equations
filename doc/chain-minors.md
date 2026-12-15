@@ -80,7 +80,7 @@ c_B^r\lvert\Delta\rvert =
 | Factor | Reason it is a positive integer | What equality to one says |
 | --- | --- | --- |
 | Middle lattice | $c_\ast$ divides $c_B$ by Section 2 | This lattice attains every local optimum. |
-| Shared constraints | $c_\astA_i$ is integral for every path by the optimized step estimates | The collective entry bound for the individual products suffices for the shared steps. |
+| Shared constraints | $c_{\ast} A_i$ is integral for every path by the optimized step estimates | The collective entry bound for the individual products suffices for the shared steps. |
 | Addition | Every entry of $A$ belongs to $t\mathbb Z$ | Summing raises no common valuation. |
 | Smith factors | $A/a$ is primitive integral. Its first $r$ Smith factors multiply to $D_r/a^r$. | Those factors are units. |
 | Chosen minor | $\Delta$ belongs to $D_r\mathbb Z$ | The chosen minor generates the whole ideal of minors of this order. |
