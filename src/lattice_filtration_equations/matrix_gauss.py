@@ -1,4 +1,4 @@
-"""CLIX. Exact matrix Gauss factors on products of odd prime fields.
+"""CLIX and CLXI. Gauss factors on products of odd prime fields and F_9.
 
 Coefficients are in increasing power order modulo the cyclotomic polynomial
 of the common order. The free rectangular block multiplies the corner sum.
@@ -25,6 +25,7 @@ class PrimePlace:
     The additive character is x -> exp(2 pi i additive*x/p).
     Both characters are required to be nontrivial.
     """
+    degree = 1
     prime: int
     power: int
     additive: int = 1
@@ -42,6 +43,34 @@ class PrimePlace:
     @property
     def order(self):
         return (self.prime-1) // gcd(self.power, self.prime-1)
+
+
+@dataclass(frozen=True)
+class NinePlace:
+    """On F_3[i] with i^2=-1, chi(1+i) = exp(2 pi i power/8).
+
+    The frequency pair (a,b) represents a+b*i in the trace pairing.
+    """
+    prime = 3
+    degree = 2
+    power: int
+    additive: tuple = (1, 0)
+
+    def __post_init__(self):
+        if type(self.power) is not int or not 1 <= self.power <= 7:
+            raise ValueError("Use a nontrivial character power in 1,...,7")
+        if (type(self.additive) is not tuple or len(self.additive) != 2
+                or any(type(x) is not int or not 0 <= x < 3 for x in self.additive)
+                or self.additive == (0, 0)):
+            raise ValueError("Expected a nonzero pair of canonical residues modulo three")
+
+    @property
+    def order(self):
+        return 8 // gcd(self.power, 8)
+
+    @property
+    def descends_by_norm(self):
+        return self.power == 4
 
 
 def crt_places(characters, additive=1):
@@ -91,6 +120,28 @@ def _characters(place, order):
     return exponents
 
 
+def _scalar_counts(place, order):
+    counts = [0]*order
+    if type(place) is NinePlace:
+        a, b = place.additive
+        x, y = 1, 0
+        for j in range(8):
+            # Character at (1+i)^j. For power four only the sign is needed.
+            tr = 2*(a*x - b*y) % 3
+            if place.descends_by_norm:
+                counts[tr*(order//3)] += (-1)**j
+            else:
+                e = (j*place.power*order)//8
+                counts[(e + tr*(order//3)) % order] += 1
+            x, y = (x-y) % 3, (x+y) % 3
+    else:
+        exponents = _characters(place, order)
+        for x in range(1, place.prime):
+            sign, e = exponents[x]
+            counts[(e + x*place.additive*(order//place.prime)) % order] += sign
+    return counts
+
+
 def _power(base, exponent, modulus):
     result = Poly(1, _Z, domain=ZZ)
     while exponent:
@@ -116,8 +167,8 @@ class GaussScale:
 
     def __post_init__(self):
         places = tuple(self.places)
-        if not places or any(type(v) is not PrimePlace for v in places):
-            raise ValueError("Expected one or more prime-field places")
+        if not places or any(type(v) not in (PrimePlace, NinePlace) for v in places):
+            raise ValueError("Expected one or more PrimePlace or NinePlace factors")
         if any(type(x) is not int or x < 0 for x in (self.t, self.n)):
             raise ValueError("Expected nonnegative integer block sizes")
         if type(self.max_order) is not int or self.max_order < 1:
@@ -126,7 +177,7 @@ class GaussScale:
 
     @property
     def q(self):
-        return prod(v.prime for v in self.places)
+        return prod(v.prime**v.degree for v in self.places)
 
     @property
     def order(self):
@@ -149,11 +200,7 @@ class GaussScale:
         order = self.order
         gauss = Poly(1, _Z, domain=ZZ)
         for v in self.places:
-            counts = [0]*order
-            exponents = _characters(v, order)
-            for x in range(1, v.prime):
-                sign, e = exponents[x]
-                counts[(e + x*v.additive*(order//v.prime)) % order] += sign
+            counts = _scalar_counts(v, order)
             gauss = (gauss*_sum_roots(counts)).rem(modulus)
         power = _power(gauss, self.t, modulus)
         return _coefficients(power * self.q**(self.t*(self.t-1)//2), modulus)

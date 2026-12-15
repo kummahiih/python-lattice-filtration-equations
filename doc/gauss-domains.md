@@ -88,7 +88,7 @@ This is a numerical evaluation of specified paths. The term operations of catego
 
 ## 3. Computing the thresholds without matrices
 
-The following proof reconstructs the prime-field case of the [Stickelberger valuation](theta-source-index.md#valuations-and-cyclotomic-symmetry). We use only odd prime fields in the implementation. A place over $p$ has exponent $k$ relative to the least primitive root $g_p$, with $1\le k\le p-2$. Its multiplicative character has order $(p-1)/\gcd(p-1,k)$.
+The following proof reconstructs the prime-field case of the [Stickelberger valuation](theta-source-index.md#valuations-and-cyclotomic-symmetry). This chapter uses only odd prime fields. [CLXI](nine-fourier.md) extends the implementation to the field with nine elements. A place over $p$ has exponent $k$ relative to the least primitive root $g_p$, with $1\le k\le p-2$. Its multiplicative character has order $(p-1)/\gcd(p-1,k)$.
 
 **Choose the embeddings together.** Fix a rational prime $p$ occurring in the paths. Let $d$ be the least common multiple of the multiplicative orders at $p$ across all steps. Then $d$ divides $e=p-1$. The smaller ring $\mathbb Z[\zeta_{pd}]$ embeds in $\mathcal O$ even if CLIX removed a redundant factor two, since adjoining a primitive root of twice an odd order gives the same ring.
 

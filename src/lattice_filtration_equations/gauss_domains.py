@@ -79,11 +79,22 @@ def _validated(paths, prefixes):
     return paths, order
 
 
+def _weight(place, u):
+    """Digit sum of the negative exponent in the chosen residue embedding."""
+    p = place.prime
+    r = (-u*place.power) % (p**place.degree - 1)
+    total = 0
+    while r:
+        r, digit = divmod(r, p)
+        total += digit
+    return total
+
+
 def _debt(step, p, u):
     """Signed valuation in units of zeta_p - 1 in the smaller local ring."""
     scale = step.scale
     base = (p-1) * (scale.n*scale.t + scale.t*(scale.t-1)//2)
-    valuation = sum(base + scale.t*((-u*v.power) % (p-1))
+    valuation = sum(v.degree*base + scale.t*_weight(v, u)
                     for v in scale.places if v.prime == p)
     return valuation if step.inverse else -valuation
 
@@ -112,6 +123,8 @@ def _profile(paths, order, prefixes):
     for p, d in sorted(orders.items()):
         # Use the SAME u throughout a component. Sorting individual steps
         # first would discard the relative positions of their prime ideals.
+        # For F_9 retain all Frobenius conjugates. A component of residue
+        # degree f contributes each of its elementary exponents f times.
         thresholds = tuple((u, _threshold(paths, p, u, prefixes))
                            for u in range(1, d) if gcd(u, d) == 1)
         local.append(LocalDemand(p, d, thresholds))

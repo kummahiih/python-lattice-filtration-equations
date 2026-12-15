@@ -37,3 +37,5 @@
 159. [CLIX — Matrix Gauss sums](../matrix-gauss.md). Separate the triangular and rectangular counts, check two small matrix ranks exhaustively, and see an additive phase error disappear at even rank. Run [matrix_gauss.py](../../src/lattice_filtration_equations/matrix_gauss.py) with `python -m lattice_filtration_equations.matrix_gauss`.
 
 160. [CLX — Integral domains of Gauss paths](../gauss-domains.md). Compute simultaneous integral inputs, distinguish them from agreement modulo a lattice, and compare isometric ideals with different denominators. Run [gauss_domains.py](../../src/lattice_filtration_equations/gauss_domains.py) with `python -m lattice_filtration_equations.gauss_domains`.
+
+161. [CLXI — A residue field with nine elements](../nine-fourier.md). Compare trace and norm lifts with a split ring, compute digit weights and see why a single changed diagonal entry can separate scalar responses. Run [nine_fourier.py](../../src/lattice_filtration_equations/nine_fourier.py) with `python -m lattice_filtration_equations.nine_fourier`.

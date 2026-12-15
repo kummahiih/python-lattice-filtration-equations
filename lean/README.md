@@ -774,3 +774,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLX — Gauss normalization domains
 
 [GaussDomains.lean](GaussDomains.lean) proves that a scalar threshold is necessary and sufficient for all intermediate valuations to be nonnegative. It treats concatenation, joint paths, endpoint relaxation, arithmetic of conjugate blocks, cleared congruences, cancellation depth and a rank-two norm identity. [CLX](../doc/gauss-domains.md) supplies the local field interpretation, derivation of the Smith factors, metric argument and exact examples. Those proofs, the Hermite computation and the Python implementation are outside the formal model.
+
+## CLXI — A quadratic extension of the three-element field
+
+[NineFourier.lean](NineFourier.lean) checks a finite coordinate model by kernel reduction. It verifies the generator orbit and trace list, Frobenius and norm, nondegeneracy of the trace pairing, the nine trace-norm counts, a congruence for descent, digit weights, and scalar probe arithmetic. The norm calculation for a quadratic factor uses integer algebra. [CLXI](../doc/nine-fourier.md) explains the finite-field model, the Hasse–Davenport lifting sign and the limits of fractional valuation labels. The local Lean file proves no general finite-field, Gauss sum or automorphic theorem.

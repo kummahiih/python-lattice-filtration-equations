@@ -2,7 +2,7 @@ name = "lattice_filtration_equations"
 version = "0.1.0"
 srcDir = "lean"
 description = "Formal models of category equations and lattice-guided factorization"
-defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "BlockHermiteCounting", "WeightedIndexEnumeration", "StabilityCoordinateBounds", "RootMinorSupport", "DeterminantLinearity", "BivectorIdentities", "DeterminantAlternation", "ThetaCosets", "WeightedKernel", "TernaryFourier", "TernaryCharts", "MatrixGauss", "GaussDomains"]
+defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "BlockHermiteCounting", "WeightedIndexEnumeration", "StabilityCoordinateBounds", "RootMinorSupport", "DeterminantLinearity", "BivectorIdentities", "DeterminantAlternation", "ThetaCosets", "WeightedKernel", "TernaryFourier", "TernaryCharts", "MatrixGauss", "GaussDomains", "NineFourier"]
 
 [[lean_lib]]
 name = "CategoryEquations"
@@ -114,3 +114,6 @@ name = "MatrixGauss"
 
 [[lean_lib]]
 name = "GaussDomains"
+
+[[lean_lib]]
+name = "NineFourier"
