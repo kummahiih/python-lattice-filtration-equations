@@ -770,3 +770,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLIX — Matrix Gauss arithmetic
 
 [MatrixGauss.lean](MatrixGauss.lean) checks matched products under two scaling hypotheses, a three-row trace identity, the number of strict upper entries, the raw norm exponent and an image criterion under explicit inverse-up-to-scale identities. The [finite character sums and square proof](../doc/matrix-gauss.md) are written mathematics. The local model has no finite character theory, Lean dependency on the upstream development or certification of the Python evaluator.
+
+## CLX — Gauss normalization domains
+
+[GaussDomains.lean](GaussDomains.lean) proves that a scalar threshold is necessary and sufficient for all intermediate valuations to be nonnegative. It treats concatenation, joint paths, endpoint relaxation, arithmetic of conjugate blocks, cleared congruences, cancellation depth and a rank-two norm identity. [CLX](../doc/gauss-domains.md) supplies the local field interpretation, derivation of the Smith factors, metric argument and exact examples. Those proofs, the Hermite computation and the Python implementation are outside the formal model.

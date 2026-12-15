@@ -35,3 +35,5 @@
 158. [CLVIII — Fourier charts and simultaneous recovery](../ternary-charts.md). Prove the minimum of 18 charts, find the six modular obstructions and construct full bases for the congruence domains. Run [ternary_charts.py](../../src/lattice_filtration_equations/ternary_charts.py) with `python -m lattice_filtration_equations.ternary_charts`.
 
 159. [CLIX — Matrix Gauss sums](../matrix-gauss.md). Separate the triangular and rectangular counts, check two small matrix ranks exhaustively, and see an additive phase error disappear at even rank. Run [matrix_gauss.py](../../src/lattice_filtration_equations/matrix_gauss.py) with `python -m lattice_filtration_equations.matrix_gauss`.
+
+160. [CLX — Integral domains of Gauss paths](../gauss-domains.md). Compute simultaneous integral inputs, distinguish them from agreement modulo a lattice, and compare isometric ideals with different denominators. Run [gauss_domains.py](../../src/lattice_filtration_equations/gauss_domains.py) with `python -m lattice_filtration_equations.gauss_domains`.
