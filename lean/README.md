@@ -806,3 +806,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLXVIII — Signed heights and auxiliary columns
 
 [AuxiliaryHeights.lean](AuxiliaryHeights.lean) proves the local cost identity for integer orders, an equality test for any finite sum with positive integer weights, the common-minimizer criterion for two costs and two planar determinant identities over the integers. The weights in the finite-sum lemma are abstract integers. [CLXVIII](../doc/auxiliary-heights.md) applies the pointwise result using real logarithms in prose. Its use of the upstream height lemmas, higher-dimensional matrix argument, Smith computations and Python verifier remain outside this Lean file.
+
+## CLXIX and CLXX — Volumes and determinant comparisons
+
+[ChainVolumes.lean](ChainVolumes.lean) proves telescoping of a list of rational ratios with nonzero denominators, including a possible final zero, and the factorization of a change in squared volume given the content and primitive changes. It derives the two-by-two determinant from two traces. In arbitrary dimension it proves a cross-multiplied scalar identity given equality of each transported determinant and the chain factorization. [CLXIX](../doc/chain-volumes.md) and [CLXX](../doc/determinant-transfer.md) supply the matrix interpretation, saturation and general trace argument in prose. These proofs do not cover the Python algorithms, the upstream trace identities or the construction of the operators.

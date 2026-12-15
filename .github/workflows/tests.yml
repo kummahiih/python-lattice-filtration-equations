@@ -161,6 +161,8 @@ jobs:
       - run: python -m lattice_filtration_equations.all_prime_flags
       - run: python -m lattice_filtration_equations.chain_minors
       - run: python -m lattice_filtration_equations.auxiliary_heights
+      - run: python -m lattice_filtration_equations.chain_volumes
+      - run: python -m lattice_filtration_equations.determinant_transfer
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration

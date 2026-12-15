@@ -55,3 +55,7 @@
 167. [CLXVII — What a nonzero minor sees in a chain](../chain-minors.md). Attain the shared optimum at all primes, then split the determinant estimate into five integer factors. Run [chain_minors.py](../../src/lattice_filtration_equations/chain_minors.py) with `python -m lattice_filtration_equations.chain_minors`.
 
 168. [CLXVIII — Signed heights and auxiliary columns](../auxiliary-heights.md). Complete a rational basis, compute the common correction index, and see why two separately optimal height factors can give a false bound. Run [auxiliary_heights.py](../../src/lattice_filtration_equations/auxiliary_heights.py) with `python -m lattice_filtration_equations.auxiliary_heights`.
+
+169. [CLXIX — Volume on successive images](../chain-volumes.md). Follow the mean and contrast through a two-point transform. Separate lattice content from metric volume for rectangular paths. Run [chain_volumes.py](../../src/lattice_filtration_equations/chain_volumes.py) with `python -m lattice_filtration_equations.chain_volumes`.
+
+170. [CLXX — Traces and determinant transfer](../determinant-transfer.md). Check trace multiplicities, the ordered Gram identity and the scalar correction in the height of a ratio. Run [determinant_transfer.py](../../src/lattice_filtration_equations/determinant_transfer.py) with `python -m lattice_filtration_equations.determinant_transfer`.

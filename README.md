@@ -130,6 +130,7 @@ mindmap
       Rational heights and product formula
       Shared path bounds and nonzero minors
       Signed heights and auxiliary columns
+      Volumes and traces along paths
       Local denominators and indices
       Twists and common kernels
       Coincidence lattices and moire
@@ -197,6 +198,8 @@ and geometric ingredients, not a reconstruction or verification of RH/GRH.
 - [CXXI — Filtration by arithmetic compatibility](doc/arithmetic-filtration.md)
 - [CLXVII — Step bounds and nonzero minors](doc/chain-minors.md)
 - [CLXVIII — Signed heights and auxiliary columns](doc/auxiliary-heights.md)
+- [CLXIX — Volume on successive images](doc/chain-volumes.md)
+- [CLXX — Traces and determinant transfer](doc/determinant-transfer.md)
 
 See the [GRH salvage roadmap](doc/grh-geometry-salvage-2026-12-06.md)
 and [research neighbors](neighbors.md) for the source declarations,
