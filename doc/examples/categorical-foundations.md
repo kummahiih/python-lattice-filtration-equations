@@ -51,3 +51,5 @@
 165. [CLXV — One canonical line with simultaneous prime constraints](../simultaneous-flags.md). Find the unique optimum, count other realizations by local residues and compare finite sets of primes with all primes for two ternary Gauss normalizations. Run [simultaneous_flags.py](../../src/lattice_filtration_equations/simultaneous_flags.py) with `python -m lattice_filtration_equations.simultaneous_flags`.
 
 166. [CLXVI — A finite test for bounds at every prime](../all-prime-flags.md). Decide whether a full middle lattice exists, then test a prescribed planar line by one gcd. Compare the smallest scale with the smallest attainable index for the ternary Gauss example. Run [all_prime_flags.py](../../src/lattice_filtration_equations/all_prime_flags.py) with `python -m lattice_filtration_equations.all_prime_flags`.
+
+167. [CLXVII — What a nonzero minor sees in a chain](../chain-minors.md). Attain the shared optimum at all primes, then split the determinant estimate into five integer factors. Run [chain_minors.py](../../src/lattice_filtration_equations/chain_minors.py) with `python -m lattice_filtration_equations.chain_minors`.
