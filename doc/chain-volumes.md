@@ -74,7 +74,7 @@ For a chain of length $k$ with independent columns before each step, the **order
 \prod_{i=1}^{k}\frac{D_i}{D_{i-1}}=\frac{D_k}{D_0}.
 ```
 
-Only the endpoint metrics affect the total. Changing the starting coordinates by an invertible $d$-by-$d$ matrix conjugates the product and leaves all ratios unchanged. If a step loses rank its factor is zero. Every later frame also has rank below $d$. Later ratios would divide zero by zero, so the software returns `None` for them. The total $d$-volume factor remains zero. For a full-rank path, the factors compose when we remember the incoming subspace at each node.
+Only the endpoint metrics affect the total. Changing the starting coordinates by an invertible $d\times d$ matrix conjugates the product and leaves all ratios unchanged. If a step loses rank its factor is zero. Every later frame also has rank below $d$. Later ratios would divide zero by zero, so the software returns `None` for them. The total $d$-volume factor remains zero. For a full-rank path, the factors compose when we remember the incoming subspace at each node.
 
 **Failure even with injective arrows.** Take $A(x)=(x,x)$ and $B(u,v)=(2u,3v)$ with standard metrics. The line's squared length changes from 1 to 2 to 13. The correct factors are 2 and $13/2$. Multiplying by the unrestricted squared area factor of $B$ gives $2\cdot36=72$ instead of 13.
 
