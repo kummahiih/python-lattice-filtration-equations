@@ -2,7 +2,7 @@ name = "lattice_filtration_equations"
 version = "0.1.0"
 srcDir = "lean"
 description = "Formal models of category equations and lattice-guided factorization"
-defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "BlockHermiteCounting", "WeightedIndexEnumeration", "StabilityCoordinateBounds", "RootMinorSupport", "DeterminantLinearity", "BivectorIdentities", "DeterminantAlternation", "ThetaCosets", "WeightedKernel", "TernaryFourier", "TernaryCharts", "MatrixGauss", "GaussDomains", "NineFourier", "ChainGauge", "PathLattices", "OnePrimeFlags", "SimultaneousFlags", "AllPrimeFlags", "ChainMinors"]
+defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "BlockHermiteCounting", "WeightedIndexEnumeration", "StabilityCoordinateBounds", "RootMinorSupport", "DeterminantLinearity", "BivectorIdentities", "DeterminantAlternation", "ThetaCosets", "WeightedKernel", "TernaryFourier", "TernaryCharts", "MatrixGauss", "GaussDomains", "NineFourier", "ChainGauge", "PathLattices", "OnePrimeFlags", "SimultaneousFlags", "AllPrimeFlags", "ChainMinors", "AuxiliaryHeights"]
 
 [[lean_lib]]
 name = "CategoryEquations"
@@ -135,3 +135,6 @@ name = "AllPrimeFlags"
 
 [[lean_lib]]
 name = "ChainMinors"
+
+[[lean_lib]]
+name = "AuxiliaryHeights"

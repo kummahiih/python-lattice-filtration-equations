@@ -53,3 +53,5 @@
 166. [CLXVI — A finite test for bounds at every prime](../all-prime-flags.md). Decide whether a full middle lattice exists, then test a prescribed planar line by one gcd. Compare the smallest scale with the smallest attainable index for the ternary Gauss example. Run [all_prime_flags.py](../../src/lattice_filtration_equations/all_prime_flags.py) with `python -m lattice_filtration_equations.all_prime_flags`.
 
 167. [CLXVII — What a nonzero minor sees in a chain](../chain-minors.md). Attain the shared optimum at all primes, then split the determinant estimate into five integer factors. Run [chain_minors.py](../../src/lattice_filtration_equations/chain_minors.py) with `python -m lattice_filtration_equations.chain_minors`.
+
+168. [CLXVIII — Signed heights and auxiliary columns](../auxiliary-heights.md). Complete a rational basis, compute the common correction index, and see why two separately optimal height factors can give a false bound. Run [auxiliary_heights.py](../../src/lattice_filtration_equations/auxiliary_heights.py) with `python -m lattice_filtration_equations.auxiliary_heights`.

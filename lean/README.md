@@ -802,3 +802,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLXVII — Sharpness for a nonzero minor
 
 [ChainMinors.lean](ChainMinors.lean) checks that the signed local exponent splits as five nonnegative terms under the stated valuation inequalities and characterizes equality. It also proves divisibility of a two-by-two minor given divisibility of its entries. [CLXVII](../doc/chain-minors.md) derives the hypotheses, global realization and Smith comparison in prose. This model does not formalize the matrix algorithms or the upstream height argument.
+
+## CLXVIII — Signed heights and auxiliary columns
+
+[AuxiliaryHeights.lean](AuxiliaryHeights.lean) proves the local cost identity for integer orders, an equality test for any finite sum with positive integer weights, the common-minimizer criterion for two costs and two planar determinant identities over the integers. The weights in the finite-sum lemma are abstract integers. [CLXVIII](../doc/auxiliary-heights.md) applies the pointwise result using real logarithms in prose. Its use of the upstream height lemmas, higher-dimensional matrix argument, Smith computations and Python verifier remain outside this Lean file.
