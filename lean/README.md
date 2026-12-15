@@ -794,3 +794,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLXV — Simultaneous local bounds
 
 [SimultaneousFlags.lean](SimultaneousFlags.lean) proves gcd cancellation of the determinant obstruction, preservation of a strict slope inequality under the resulting division, strict decrease for a nontrivial line multiplier and conditional optimality. The generic determinant witness may include a unit clearing other primes. The file also proves coordinate separation for additive subsets stable under the matrix units. [CLXV](../doc/simultaneous-flags.md) supplies the lattice interpretation, local tests, residue counts, metric calculation and comparison with finite Gauss factors. These parts remain outside Lean.
+
+## CLXVI — Divisor test at all primes
+
+[AllPrimeFlags.lean](AllPrimeFlags.lean) imports the gcd descent of CLXV. Under a strict geometric threshold hypothesis it proves existence of arithmetic candidates exactly when the determinant gcd is zero or at least the threshold. It proves the lower bound and excludes multiplicity greater than one at the least eligible divisor. [CLXVI](../doc/all-prime-flags.md) supplies the matrix interpretation, rational content recurrence, lattice duality and Gauss example. The Lean file does not establish those reductions or verify the Python implementation.

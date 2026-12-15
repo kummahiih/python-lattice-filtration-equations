@@ -263,7 +263,12 @@ for contributors and coding agents.
 
 ## Research directions
 
-[Theta research checkpoint](doc/theta-continuation-prompt.md) · [Roadmap](doc/theta-research-roadmap.md) · [Sources](doc/theta-source-index.md) · [Theta fibers](doc/theta-fibers.md) · [Kernel and Fourier examples](doc/examples/categorical-foundations.md#kernel-and-fourier-examples) · [Chain bounds](doc/chain-gauge.md) · [Shared lattices](doc/path-lattices.md) · [Prescribed line](doc/one-prime-flags.md) · [Several primes](doc/simultaneous-flags.md)
+[Theta research checkpoint](doc/theta-continuation-prompt.md) · [Roadmap](doc/theta-research-roadmap.md) · [Sources](doc/theta-source-index.md) · [Theta fibers](doc/theta-fibers.md) · [Kernel and Fourier examples](doc/examples/categorical-foundations.md#kernel-and-fourier-examples)
+
+The [chain bound](doc/chain-gauge.md) depends on the [shared middle lattice](doc/path-lattices.md).
+For a prescribed canonical line, compare the minimum index at
+[one prime](doc/one-prime-flags.md), [several primes](doc/simultaneous-flags.md)
+and [all primes](doc/all-prime-flags.md).
 
 [Continuation prompt](doc/continuation-prompt.md): active easy-first research plan for high-dimensional lattice cells, shell counts, covering and quantization.
 
