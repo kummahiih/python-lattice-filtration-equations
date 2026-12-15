@@ -786,3 +786,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLXIII — Choosing intermediate lattices
 
 [PathLattices.lean](PathLattices.lean) checks cancellation of a middle coordinate change, telescoping along typed walks and a two-path lower bound given the relevant step and cross inequalities. It checks a span bound given closure and generator conditions. It also proves that the points remaining in an ambient subset under all finite words form its greatest invariant subset. [CLXIII](../doc/path-lattices.md) proves the concrete matrix inequalities, cycle criterion, finite cutoff, full rank and greatest admissible sublattice in prose. Neither the local arithmetic nor the implementation has been formalized.
+
+## CLXIV — A prescribed line at one prime
+
+[OnePrimeFlags.lean](OnePrimeFlags.lean) checks that the cleared strict slope inequality forces multiplicity one at the first two geometric indices when the first is at least two. The file proves that a failed index is followed by a passing one under the coprime-index hypothesis, and combines this with an abstract lower bound and lifting hypotheses. [CLXIV](../doc/one-prime-flags.md) supplies the mathematical argument for these hypotheses. There is no formalization here of the local endomorphisms, slope theory or Python certificates.
