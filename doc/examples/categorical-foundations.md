@@ -26,6 +26,8 @@
 
 **Python example sources:** [`categorical_examples.py`](../../src/lattice_filtration_equations/categorical_examples.py) · [`completion_categories_examples.py`](../../src/lattice_filtration_equations/completion_categories_examples.py) · [`passing_categories_examples.py`](../../src/lattice_filtration_equations/passing_categories_examples.py) · [`hom_enrichment_examples.py`](../../src/lattice_filtration_equations/hom_enrichment_examples.py) · [`residuation_examples.py`](../../src/lattice_filtration_equations/residuation_examples.py) · [`simultaneous_equations_examples.py`](../../src/lattice_filtration_equations/simultaneous_equations_examples.py) · [`exact_equations_examples.py`](../../src/lattice_filtration_equations/exact_equations_examples.py) · [`square_closure_examples.py`](../../src/lattice_filtration_equations/square_closure_examples.py)
 
+## Kernel and Fourier examples
+
 155. [CLV — Finite weighted kernels and arithmetic domains](../weighted-kernels.md). Compare normalization on orbits, certify rational operators, and distinguish exact agreement from integral output. Run [weighted_kernels.py](../../src/lattice_filtration_equations/weighted_kernels.py) with `python -m lattice_filtration_equations.weighted_kernels`.
 
 156. [CLVI — Finite action-groupoid spans](../action-spans.md). Construct weak pullbacks, compare their orbit and stabilizer counts with weighted matrix composition, and exhibit inequivalent apices with identical evaluation. Run [action_spans.py](../../src/lattice_filtration_equations/action_spans.py) with `python -m lattice_filtration_equations.action_spans`.
@@ -39,3 +41,5 @@
 160. [CLX — Integral domains of Gauss paths](../gauss-domains.md). Compute simultaneous integral inputs, distinguish them from agreement modulo a lattice, and compare isometric ideals with different denominators. Run [gauss_domains.py](../../src/lattice_filtration_equations/gauss_domains.py) with `python -m lattice_filtration_equations.gauss_domains`.
 
 161. [CLXI — A residue field with nine elements](../nine-fourier.md). Compare trace and norm lifts with a split ring, compute digit weights and see why a single changed diagonal entry can separate scalar responses. Run [nine_fourier.py](../../src/lattice_filtration_equations/nine_fourier.py) with `python -m lattice_filtration_equations.nine_fourier`.
+
+162. [CLXII — Sharp bounds for weighted chains](../chain-gauge.md). Compare cancellation within products and between summands, compute the three local input lattices and follow the change in shortest direction. Run [chain_gauge.py](../../src/lattice_filtration_equations/chain_gauge.py) with `python -m lattice_filtration_equations.chain_gauge`.

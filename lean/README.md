@@ -778,3 +778,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLXI — A quadratic extension of the three-element field
 
 [NineFourier.lean](NineFourier.lean) checks a finite coordinate model by kernel reduction. It verifies the generator orbit and trace list, Frobenius and norm, nondegeneracy of the trace pairing, the nine trace-norm counts, a congruence for descent, digit weights, and scalar probe arithmetic. The norm calculation for a quadratic factor uses integer algebra. [CLXI](../doc/nine-fourier.md) explains the finite-field model, the Hasse–Davenport lifting sign and the limits of fractional valuation labels. The local Lean file proves no general finite-field, Gauss sum or automorphic theorem.
+
+## CLXII — Leading terms and cancellation in paths
+
+[ChainGauge.lean](ChainGauge.lean) proves propagation of certified residues in application order for fixed endomorphisms, and a one-level improvement criterion for a sum, conditional on explicit filtration laws. A separate integer dot-product proof exhibits a carry and verifies the reduction criterion. [CLXII](../doc/chain-gauge.md) derives the concrete matrix interpretation and the local Smith calculation in prose. The file assumes no upstream model and does not formalize the construction of the valued field, rectangular maps, the Hermite bases or the Python implementation.
