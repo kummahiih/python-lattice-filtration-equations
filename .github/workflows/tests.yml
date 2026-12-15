@@ -152,6 +152,7 @@ jobs:
       - run: python -m lattice_filtration_equations.ternary_fourier
       - run: python -m lattice_filtration_equations.ternary_charts
       - run: python -m lattice_filtration_equations.matrix_gauss
+      - run: python -m lattice_filtration_equations.gauss_domains
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration
