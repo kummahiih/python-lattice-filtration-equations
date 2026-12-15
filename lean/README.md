@@ -782,3 +782,7 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLXII — Leading terms and cancellation in paths
 
 [ChainGauge.lean](ChainGauge.lean) proves propagation of certified residues in application order for fixed endomorphisms, and a one-level improvement criterion for a sum, conditional on explicit filtration laws. A separate integer dot-product proof exhibits a carry and verifies the reduction criterion. [CLXII](../doc/chain-gauge.md) derives the concrete matrix interpretation and the local Smith calculation in prose. The file assumes no upstream model and does not formalize the construction of the valued field, rectangular maps, the Hermite bases or the Python implementation.
+
+## CLXIII — Choosing intermediate lattices
+
+[PathLattices.lean](PathLattices.lean) checks cancellation of a middle coordinate change, telescoping along typed walks and a two-path lower bound given the relevant step and cross inequalities. It checks a span bound given closure and generator conditions. It also proves that the points remaining in an ambient subset under all finite words form its greatest invariant subset. [CLXIII](../doc/path-lattices.md) proves the concrete matrix inequalities, cycle criterion, finite cutoff, full rank and greatest admissible sublattice in prose. Neither the local arithmetic nor the implementation has been formalized.
