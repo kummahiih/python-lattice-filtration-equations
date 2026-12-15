@@ -92,7 +92,14 @@ x=\begin{pmatrix}a&b\cr c&d\end{pmatrix},
 \qquad X_x=\begin{pmatrix}I_n&a&b\cr 0&c&d\end{pmatrix}.
 ```
 
-Here $a$ is $n\times m$, $b$ is $n\times t$, $c$ is $t\times m$ and $d$ is $t\times t$. The source datum on the enlarged space is supported on blocks $\begin{pmatrix}\eta&s\cr 0&I_t\end{pmatrix}$ with value $p(-\eta)/q^{mt}$. Summing over $s$ cancels this denominator at $c=0$ and kills the other frequencies. The transformed conjugate at $c=0$ is $Q(-a)\psi(\mathrm{tr}(d))$. The left weight is $\chi(\det d)$. Thus the $b$ choices survive and the remaining corner contributes $G_t$.
+Here $a$ is $n\times m$, $b$ is $n\times t$, $c$ is $t\times m$ and $d$ is $t\times t$. The source datum vanishes outside the following blocks.
+
+```math
+Z=\begin{pmatrix}\eta&s\cr 0&I_t\end{pmatrix},
+\qquad \mathrm{nextDatum}(p)(Z)=\frac{p(-\eta)}{q^{mt}}.
+```
+
+Summing over $s$ cancels this denominator at $c=0$ and kills the other frequencies. The transformed conjugate at $c=0$ is $Q(-a)\psi(\mathrm{tr}(d))$. The left weight is $\chi(\det d)$. Thus the $b$ choices survive and the remaining corner contributes $G_t$.
 
 ```math
 B=wA,\qquad
@@ -108,7 +115,7 @@ In particular $|w|^2=q^D$. The constant datum $p=q^{-mn}$ gives $A=1$ and forces
 
 Over $R=\prod_v k_v$ a product of fields, use the additive character on the $v$-th summand given by inserting $x$ at $v$ and zeros elsewhere. For a multiplicative character on units insert the local unit at $v$ and ones elsewhere. Both global characters factor, and so do the Gauss sums by independent summation. Primitivity of each global character is equivalent to nontriviality of every corresponding local character. For the multiplicative assertion isolate a nonzero component of $a$ and prescribe $1+ca$ to be a suitable unit there and one elsewhere. Conversely a trivial component fails the test on its own idempotent. The additive assertion follows by the same isolation and field multiplication.
 
-Even over the integers one can choose the wrong local additive phase. For squarefree $M$ and $\psi(x)=\exp(2\pi i ax/M)$ with $\gcd(a,M)=1$, the idempotent at $p$ is represented by $(M/p)(M/p)^{-1}_{\bmod p}$. The local frequency is $a(M/p)^{-1}\bmod p$. At $M=21$ and $a=1$ the frequencies are 1 and 5. The latter is a nonsquare modulo seven. With both quadratic characters, replacing it by 1 changes the rank-one sign. The rank-$t$ ratio is $(-1)^t$.
+Even over the integers one can choose the wrong local additive phase. For squarefree $M$ and $\psi(x)=\exp(2\pi i ax/M)$ with $\gcd(a,M)=1$, the idempotent at $p$ is represented by $(M/p)(M/p)^{-1}_{\bmod p}$. The local frequency is $a(M/p)^{-1}\bmod p$. At $M=21$ and $a=1$ the frequencies are 1 and 5. The latter is a nonsquare modulo seven. With both quadratic characters, replacing it by 1 changes the rank-one sign. At rank $t$ the ratio is $(-1)^t$.
 
 ```pycon
 >>> places = crt_places(((3, 1), (7, 3)))
