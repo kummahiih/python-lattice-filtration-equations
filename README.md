@@ -131,6 +131,7 @@ mindmap
       Shared path bounds and nonzero minors
       Signed heights and auxiliary columns
       Volumes and traces along paths
+      Joint projectors and cube lattices
       Local denominators and indices
       Twists and common kernels
       Coincidence lattices and moire
@@ -200,6 +201,9 @@ and geometric ingredients, not a reconstruction or verification of RH/GRH.
 - [CLXVIII — Signed heights and auxiliary columns](doc/auxiliary-heights.md)
 - [CLXIX — Volume on successive images](doc/chain-volumes.md)
 - [CLXX — Traces and determinant transfer](doc/determinant-transfer.md)
+- [CLXXI — Joint projectors on integer inputs](doc/joint-projectors.md)
+- [CLXXII — Partial averages on the Boolean cube](doc/cube-filtration.md)
+- [CLXXIII — What does the detector keep?](doc/reference-phase.md)
 
 See the [GRH salvage roadmap](doc/grh-geometry-salvage-2026-12-06.md)
 and [research neighbors](neighbors.md) for the source declarations,
