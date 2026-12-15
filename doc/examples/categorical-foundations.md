@@ -43,3 +43,5 @@
 161. [CLXI — A residue field with nine elements](../nine-fourier.md). Compare trace and norm lifts with a split ring, compute digit weights and see why a single changed diagonal entry can separate scalar responses. Run [nine_fourier.py](../../src/lattice_filtration_equations/nine_fourier.py) with `python -m lattice_filtration_equations.nine_fourier`.
 
 162. [CLXII — Sharp bounds for weighted chains](../chain-gauge.md). Compare cancellation within products and between summands, compute the three local input lattices and follow the change in shortest direction. Run [chain_gauge.py](../../src/lattice_filtration_equations/chain_gauge.py) with `python -m lattice_filtration_equations.chain_gauge`.
+
+163. [CLXIII — Choosing one lattice for several paths](../path-lattices.md). Two identical composites can force a positive common step bound. Compute the optimal exponent, the largest feasible sublattice of the middle plane, and its index as the bound varies. Run [path_lattices.py](../../src/lattice_filtration_equations/path_lattices.py) with `python -m lattice_filtration_equations.path_lattices`.
