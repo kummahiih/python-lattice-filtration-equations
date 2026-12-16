@@ -415,3 +415,39 @@ still applies. Graph edges specify no numerical detector law.
   For the four-vector witness we count ordered tuples, without
   dividing by automorphisms. No priority claim is made for the
   identities, witness, schedules or classification.
+
+## Correcting one reading
+
+The alphabet in [CLXXXI](shell-correction.md) consists of exact integer
+pairs. One substitution can affect both components at one site.
+[CLXXXII](shell-designs.md) optimizes the number of readings for
+uniqueness. [CLXXXIII](integral-samples.md) also minimizes the index
+after **each** pair of losses. Determinants, saturation and coding
+distance refer to different parts of these arguments.
+
+* J.-F. Chamberland, K. Narayanan and H. Pfister,
+  [A First Course in Digital Communications](https://pfister.ee.duke.edu/courses/ecen455/digicomm.pdf),
+  Proposition 6.3.9, Example 6.3.10 and Section 6.3.3, cover the
+  binary parity-check criterion, Hamming length and decoding.
+  Here the length bound applies to each reduced channel. The actual
+  syndrome uses signed integer arithmetic, even for an error divisible
+  by two. The two-erasure equivalence is the standard minimum-distance
+  argument, proved directly for arbitrary symbols.
+* B. Alexeev, J. Cahill and D. G. Mixon,
+  [Full Spark Frames](https://arxiv.org/pdf/1110.3548), page 4,
+  describe maximal erasure tolerance. In CLXXXII the transposes of
+  the two channels at redundancy two must both have full spark.
+  P. G. Casazza, R. G. Lynch, J. C. Tremain and L. M. Woodland,
+  [Integer Frames](https://arxiv.org/pdf/1307.4328), Theorem 4.2,
+  treat full spark equal-norm tight integer frames in dimension two.
+  Our two-dimensional check columns need distinct directions.
+  We impose no equal-norm or tightness condition on them.
+* [The Smith determinantal divisor formula](#signed-shell-measurements)
+  gives the two channel indices on each surviving list. Passing the
+  binary bound alone does not prove generation over the integers.
+  The signed triangular minors in CLXXXIII certify that extra step.
+
+These sources establish the classical inputs. A priority review of
+the paired-support constructions and of the four-axis enumeration
+remains open. No result here assumes physical holography, a stochastic
+error model, an automorphic lift or an upstream GRH claim.

@@ -90,8 +90,17 @@ in these coordinates. It meets the isospectral comparison objective
 of Phase II and exhibits a four-vector coefficient on the shortest
 shell. The proof of triple agreement here concerns only that shell.
 
-Next distinguish a known erasure from a corrupted reading at an
-unknown position. Compare the rank and index costs of deleting two
-rows, and the role of binary parity checks in attaining them. Before
-any novelty assessment, compare the complementary supports with
-existing work on erasure-robust frames, codes and integral designs.
+[CLXXXI](shell-correction.md) characterizes correction of one unknown
+substitution by two known erasures and supplies checkable outcomes.
+[CLXXXII](shell-designs.md) reaches the sharp length for uniqueness
+in every dimension. At four axes the six-reading optimum has worst
+excess at least four, and the bound is attained. [CLXXXIII](integral-samples.md)
+also preserves the least index after every pair of erasures. The
+two signed channels meet the binary length bound subject to the
+six-reading support minimum. [Classical inputs and limits](theta-source-index.md#correcting-one-reading).
+
+Next study a known erasure together with an unknown substitution
+elsewhere. Test the distance-four requirement in the signed channels,
+including a possible odd-prime obstruction when lifting three check
+columns. Keep the two objectives separate. Another open question is
+the least worst excess at the shortest length beyond four axes.

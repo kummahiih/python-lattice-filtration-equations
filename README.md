@@ -73,7 +73,7 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for chapters I–CLXXX, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for chapters I–CLXXXIII, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library mind map
 
@@ -135,7 +135,7 @@ mindmap
       Integral harmonic extensions
       Two-port laws and determinant minima
       Boundary data and shifted theta series
-      Signed shell measurements and record lattices
+      Signed shell measurements, record lattices and correction
       Local denominators and indices
       Twists and common kernels
       Coincidence lattices and moire
@@ -179,7 +179,7 @@ mindmap
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
-- [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXX
+- [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII, CXXXVI, CXL and CXLI
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII, CXX, CXXII
   - [CXX — Illustrated quasicrystal moiré using the geometric API](doc/quasicrystal-moire.md)
