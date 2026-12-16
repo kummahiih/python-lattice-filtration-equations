@@ -83,3 +83,9 @@
 179. [CLXXIX — Four Fourier samples and the eight-dimensional root lattice](../shell-images.md) Classify the optimal square images, derive their theta series and test semistability. Run [shell_images.py](../../src/lattice_filtration_equations/shell_images.py) with `python -m lattice_filtration_equations.shell_images`.
 
 180. [CLXXX — Which measurements distinguish two rank-sixteen lattices?](../record-grams.md) Prove equality of the ordinary theta series and locate the first distinction among shortest-vector Gram distributions. Run [record_grams.py](../../src/lattice_filtration_equations/record_grams.py) with `python -m lattice_filtration_equations.record_grams`.
+
+181. [CLXXXI — Which Fourier reading was corrupted?](../shell-correction.md) Verify a repair, conflicting inputs or a proof of impossibility. Run [shell_correction.py](../../src/lattice_filtration_equations/shell_correction.py) with `python -m lattice_filtration_equations.shell_correction`.
+
+182. [CLXXXII — The fewest readings for one unknown error](../shell-designs.md) Verify the three families of optimal schedules and count all four-axis index profiles. Run [shell_designs.py](../../src/lattice_filtration_equations/shell_designs.py) with `python -m lattice_filtration_equations.shell_designs`.
+
+183. [CLXXXIII — Correcting one reading with the least integral index](../integral-samples.md) Construct complementary signed checks and locate even-valued errors with integer syndromes. Run [integral_samples.py](../../src/lattice_filtration_equations/integral_samples.py) with `python -m lattice_filtration_equations.integral_samples`.

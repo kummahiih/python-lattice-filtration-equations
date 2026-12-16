@@ -849,3 +849,20 @@ and semistability](../doc/shell-images.md), [formal series substitution
 and root counts](../doc/record-grams.md) are written mathematics.
 The Lean checks do not certify Python execution, a full higher-degree
 theta identity or an automorphic lift.
+
+## CLXXXI–CLXXXIII — Correcting one reading
+
+[ShellCorrection.lean](ShellCorrection.lean) proves that uniqueness
+under one unknown substitution is equivalent to injectivity after
+two erasures, allowing the two positions to coincide. This holds
+for arbitrary functions with a whole symbol at each position. The
+file also proves a rejection criterion for a supplied functional,
+recovery with two signed unit pivots, scalar propagation and
+determinant identities for the three infinite families.
+
+The [decoder certificates](../doc/shell-correction.md), [seed checks
+and matrix induction](../doc/shell-designs.md), [binary bound and
+complementary signed lift](../doc/integral-samples.md) use additional
+written mathematics and executable checks. The Lean proof does not
+enumerate the four-axis census, construct the matrices or certify
+Python execution.
