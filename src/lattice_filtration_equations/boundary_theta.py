@@ -121,7 +121,16 @@ def unbounded_pair(s):
             _branches(4*d, (2*d+a, 2*d-a, 2*d+b, 2*d-b)))
 
 
+def unit_pair():
+    """Smallest simple two-port pair with equal mass responses and distinct periods."""
+    common = [(0, 2), (0, 3), (0, 4), (1, 5), (1, 6),
+              (2, 3), (2, 4), (2, 5), (2, 6), (3, 5)]
+    return tuple(port_lattice(7, (0, 1), [(i, j, 1) for i, j in common + [edge]])
+                 for edge in ((4, 5), (3, 6)))
+
+
 def main():
+    print("unit-edge periods", [net.index for net in unit_pair()])
     for net in matched_pair():
         print("index", net.index, "grounded counts", grounded_counts(net, 10))
     for net in matched_pair(9, extra=(6,)):

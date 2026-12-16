@@ -349,3 +349,15 @@ $qd^2\mid K_0$.
 The construction realizing every compatible law at equality, the
 multiport interpretation, and the examples with equal uniform-mass
 responses are worked results here. No priority claim is made for them.
+
+## Orthogonal switching
+
+A. E. Brouwer and W. H. Haemers, [Spectra of Graphs](https://aeb.win.tue.nl/2WF02/spectra.pdf),
+Section 14.2, printed pp. 198–199, discuss orthogonal switching and
+the extra row-sum condition in the Laplacian setting. This provides
+a comparison for [the seven-vertex pair](boundary-theta.md#the-smallest-simple-two-port-example).
+We check the reflection directly, including its action on the port
+coupling matrix. Cospectrality alone would not ensure matching
+responses. The finite size check concerns the change in the integral
+voltage period under the stronger response identity. It makes no
+priority claim for the graphs, the method or the minimum.

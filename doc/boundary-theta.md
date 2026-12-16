@@ -142,6 +142,91 @@ response.
 
 ```
 
+## The smallest simple two-port example
+
+**Seven vertices suffice and six cannot suffice** for two connected
+simple graphs with unit conductances, two ordered ports, identical
+$R(t)$ at all $t\ge0$ and different admissible voltage periods. The
+upper bound is a reflection identity. The lower bound uses the
+[exhaustive integer check](../tests/test_unit_response.py) below.
+
+Both graphs have ports 0 and 1. Join 0 to vertices 2, 3, 4 and join
+1 to vertices 5, 6. Join 2 to all of 3, 4, 5, 6 and join 3 to 5.
+The first graph adds the edge between 4 and 5. The second adds the
+edge between 3 and 6 instead.
+
+```pycon
+>>> from lattice_filtration_equations.boundary_theta import unit_pair
+>>> left, right = unit_pair()
+>>> left.response[0][0], left.response == right.response
+(Fraction(13, 15), True)
+>>> [(p.interior_factors, p.index, p.gap_factors) for p in (left, right)]
+[((3, 60), 15, ()), ((3, 60), 30, (2,))]
+>>> left.lift((15, 0))
+(15, 0, 10, 11, 11, 8, 5)
+>>> right.lift((15, 0))
+Traceback (most recent call last):
+...
+ValueError: No integral harmonic extension
+>>> right.lift((30, 0))
+(30, 0, 20, 19, 25, 13, 13)
+
+```
+
+On the interior in increasing vertex order put $v=(0,1,-1,1,-1)^T$
+and $S=I-vv^T/2$. Since $v^Tv=4$, this is an orthogonal reflection.
+Direct multiplication gives $SC=C$ and $SA_1S^T=A_2$. The port
+diagonal is unchanged. Conjugation also carries $A_1+tI$ to $A_2+tI$,
+so the two Schur complements agree for every mass. The displayed
+lifts divided by their drops have least denominators 15 and 30.
+In particular, at drop 15 the reflection subtracts $3v/2$ from
+the first interior. The half-integral correction is exactly where
+the two integer problems separate.
+
+More generally, if $E_2=SE_1$ with $S$ rational orthogonal and
+$kS$ integral, then $kX_1\subseteq X_2$ and $kX_2\subseteq X_1$.
+Apply $kS$ in one direction and $kS^T$ in the other. Here $k=2$
+and the ratio of periods attains two.
+
+**Why the search is complete.** The quantity
+$\mathbf 1^T R'(0)\mathbf 1$ counts all vertices since constants lift
+to constants. Therefore matched responses force equal sizes.
+The limit of $R(t)-tI_B$ at infinity gives $D$, which detects the
+direct edge between the ports. Add it to both graphs if absent.
+This preserves response equality and leaves the extension unchanged.
+With this edge present, connectivity is equivalent to nonsingularity
+of $A$. With no interior there is only one possible connected graph.
+
+For $h$ interior vertices, each row of $C$ is one of the four binary
+pairs. Sort these rows by relabelling the interior and try every subset
+of the possible interior edges. For each nonsingular case form the list
+
+```math
+C^T A^j C,\qquad 0\le j\lt 2h .
+```
+
+Equal responses force equal lists by expanding the inverse at infinity.
+In fact the list determines the response. Its first matrix supplies the
+two port degrees after adding one to each diagonal. The difference of
+the two strictly proper terms, written over the product of the two monic
+degree-$h$ determinants, decays as $O(t^{-2h-1})$ for matching lists.
+Its polynomial numerator must vanish. For the period use Cramer's rule
+on the first column of $C$, since the other port is grounded.
+
+| Interior vertices | Connected cases after sorting | Distinct lists | Most periods in one list |
+| ---: | ---: | ---: | ---: |
+| 1 | 3 | 3 | 1 |
+| 2 | 15 | 12 | 1 |
+| 3 | 128 | 68 | 1 |
+| 4 | 1,922 | 573 | 1 |
+
+Run `python -m unittest discover -s tests -p test_unit_response.py`.
+The search uses integer matrix products and a separate determinant
+expansion. The cases can repeat isomorphic graphs. The conclusion
+concerns equality for **all** masses and a difference of periods.
+Static response alone already fails on the smaller weighted examples
+in [CLXXV](two-ports.md). See the [switching comparison](theta-source-index.md#orthogonal-switching).
+
 ## Recovering every energy coefficient
 
 Now count **all** integer potentials by edge energy, allowing
@@ -214,6 +299,7 @@ checks a cleared square identity, equality of the forcing norms, the
 seven witness and the lower bound eight. The all-degree identity,
 filtration argument and unbounded family are written proofs.
 
+The reflection and finite minimality check also lie outside Lean.
 The boundary description of the full series stores extra information
 about the interior. It makes no claim that these tables are smaller
 than the original graph, or that counts decode individual states.
