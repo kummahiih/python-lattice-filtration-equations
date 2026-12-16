@@ -172,6 +172,7 @@ jobs:
       - run: python -m lattice_filtration_equations.quarter_shell
       - run: python -m lattice_filtration_equations.shell_erasures
       - run: python -m lattice_filtration_equations.shell_images
+      - run: python -m lattice_filtration_equations.record_grams
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration

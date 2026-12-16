@@ -831,3 +831,21 @@ the second network. [CLXXIV](../doc/port-lattices.md),
 supply the matrix, pairing, realization, theta and canonical filtration
 arguments separately. No formal verification of Python or physical
 model is asserted.
+
+## CLXXVII–CLXXX — Signed shell measurements
+
+[QuarterShell.lean](QuarterShell.lean) checks a parity criterion for
+attainable pairs of outputs and an injectivity equivalence for any
+two channels respecting doubling. It checks column parity, scalar
+erasure and extension identities, a parity involution, the dimension
+bound given two injective projection bounds, and the even and odd
+recurrence. It verifies polynomial identities on integers for the
+rank-sixteen comparison and the final counting arithmetic under the
+stated hypotheses.
+
+The [Smith and image argument](../doc/quarter-shell.md), [erasure
+constructions](../doc/shell-erasures.md), [isometry classification
+and semistability](../doc/shell-images.md), [formal series substitution
+and root counts](../doc/record-grams.md) are written mathematics.
+The Lean checks do not certify Python execution, a full higher-degree
+theta identity or an automorphic lift.

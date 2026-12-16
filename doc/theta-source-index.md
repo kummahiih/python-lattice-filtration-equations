@@ -361,3 +361,57 @@ coupling matrix. Cospectrality alone would not ensure matching
 responses. The finite size check concerns the change in the integral
 voltage period under the stronger response identity. It makes no
 priority claim for the graphs, the method or the minimum.
+
+## Signed shell measurements
+
+The [first-shell experiment](quarter-shell.md) assigns weights only
+to the signed coordinate vectors. A frequency is an ordered list of
+quarter turns. Observations are exact signed complex amplitudes with
+positive phase on the positive point. The [pinned interface rule](#interference-and-boundaries)
+still applies. Graph edges specify no numerical detector law.
+
+* T. Bendory, R. Beinert and Y. C. Eldar,
+  [Fourier Phase Retrieval, Uniqueness and Algorithms](https://arxiv.org/pdf/1705.09590),
+  Section 3.1, describe conjugate reflection among the standard
+  ambiguities. With real weights it gives the swap of opposite points
+  in CLXXVII. The recovery theorem retains the phase.
+* R. P. Stanley, [Smith normal form in combinatorics](https://math.mit.edu/~rstan/papers/snf_survey.pdf),
+  Theorem 2.4, gives the determinantal divisor formula. The product
+  in CLXXVII follows by taking maximal minors in the two channels
+  and accounting separately for the pair transformation.
+* B. Alexeev, J. Cahill and D. G. Mixon,
+  [Full Spark Frames](https://arxiv.org/pdf/1110.3548), introduction
+  and the discussion of erasures on page 4, give the spanning criterion.
+  At one redundant reading this is full spark for each transposed
+  channel. [CLXXVIII](shell-erasures.md) couples the supports of
+  the two channels. Its divisibility criterion concerns the integral
+  row lattices. It makes no conditioning or noise claim.
+
+## Binary images and root lattices
+
+* J. Henriksson, A. Kakkar and B. McPeak,
+  [Narain CFTs and quantum codes at higher genus](https://doi.org/10.1007/JHEP04(2023)011),
+  equations (2.6) and (2.7), recall binary Construction A and the
+  theta substitution in the weight enumerator. [CLXXIX](shell-images.md)
+  works on the unscaled integer records, so squared lengths are
+  twice those after their normalization. The calculation uses only
+  this classical code and lattice construction. No field theory is
+  needed. The canonical chain uses [the same uniqueness input](#joint-labels-and-integral-splitting)
+  as CLXXII.
+* M. S. Viazovska, [The sphere packing problem in dimension 8](https://arxiv.org/pdf/1603.04246),
+  page 2, gives the coordinate convention for the eight-dimensional
+  lattice. The sign change after halving in CLXXIX ensures even sum
+  for the half-integral coset. A. V. Sutherland,
+  [Arithmetic Equivalence and Isospectrality](https://math.mit.edu/~drew/ArithmeticEquivalenceLectureNotes.pdf),
+  Example 1.14, gives the general even-sum construction and the
+  classical rank-sixteen comparison.
+* C. Poor and D. S. Yuen, [Estimates for dimensions of spaces of
+  Siegel modular cusp forms](https://faculty.fordham.edu/poor/files/Estimates96.pdf),
+  page 4, state the theorem of Witt, Kneser and Igusa. For these two
+  normalized lattices the Siegel theta series agree exactly in degrees
+  one through three. [CLXXX](record-grams.md) gives an elementary
+  all-length proof at degree one. Its direct higher-degree comparison
+  fixes every diagonal entry of the normalized Gram matrix at two.
+  For the four-vector witness we count ordered tuples, without
+  dividing by automorphisms. No priority claim is made for the
+  identities, witness, schedules or classification.

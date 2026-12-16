@@ -73,3 +73,13 @@
 175. [CLXXV — The least interior determinant for a two-port law](../two-ports.md) Compose currents and potentials and realize the minimum for a specified conductance and period. Run [two_ports.py](../../src/lattice_filtration_equations/two_ports.py) with `python -m lattice_filtration_equations.two_ports`.
 
 176. [CLXXVI — Can the boundary determine the lattice?](../boundary-theta.md) Compare harmonic filtrations for identical responses and recover the full energy counts from shifted theta series. Run [boundary_theta.py](../../src/lattice_filtration_equations/boundary_theta.py) with `python -m lattice_filtration_equations.boundary_theta`.
+
+## Signed Fourier samples and record lattices
+
+177. [CLXXVII — How many Fourier readings recover a weighted shell?](../quarter-shell.md) Recover signed weights, certify a full kernel and test which records can occur. Run [quarter_shell.py](../../src/lattice_filtration_equations/quarter_shell.py) with `python -m lattice_filtration_equations.quarter_shell`.
+
+178. [CLXXVIII — Losing one Fourier reading](../shell-erasures.md) Construct shortest schedules for a known erasure and determine the exact divisibility cost. Run [shell_erasures.py](../../src/lattice_filtration_equations/shell_erasures.py) with `python -m lattice_filtration_equations.shell_erasures`.
+
+179. [CLXXIX — Four Fourier samples and the eight-dimensional root lattice](../shell-images.md) Classify the optimal square images, derive their theta series and test semistability. Run [shell_images.py](../../src/lattice_filtration_equations/shell_images.py) with `python -m lattice_filtration_equations.shell_images`.
+
+180. [CLXXX — Which measurements distinguish two rank-sixteen lattices?](../record-grams.md) Prove equality of the ordinary theta series and locate the first distinction among shortest-vector Gram distributions. Run [record_grams.py](../../src/lattice_filtration_equations/record_grams.py) with `python -m lattice_filtration_equations.record_grams`.
