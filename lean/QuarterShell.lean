@@ -56,7 +56,7 @@ theorem recovery (hr : doubles R) (hi : doubles I) :
   have diff (s : ι → Int) :
       contrast s (fun i => -s i) = fun i => 2 * s i := by
     funext i
-    unfold contrast
+    change s i - (-s i) = 2 * s i
     omega
   constructor
   · intro h
@@ -69,7 +69,8 @@ theorem recovery (hr : doubles R) (hi : doubles I) :
     · intro s t e
       have hz : total s (fun i => -s i) = total t (fun i => -t i) := by
         funext i
-        simp [total]
+        change s i + (-s i) = t i + (-t i)
+        omega
       exact (h s (fun i => -s i) t (fun i => -t i)
         (by rw [hz]) (by rw [diff s, diff t, hi s, hi t, e])).1
   · rintro ⟨hs, hd⟩ a b c d e f
@@ -102,5 +103,20 @@ reading is determined. Other terms have been gathered into r. -/
 theorem erased (c x y r : Int) (hc : c = 1 ∨ c = -1)
     (hx : c*x + r = 0) (hy : c*y + r = 0) : x = y := by
   rcases hc with rfl | rfl <;> omega
+
+/-- In the even-dimensional construction two deletions instead
+require an even residual in one channel. -/
+theorem exceptional (r : Int) : (∃ x : Int, 2*x+r = 0) ↔ r % 2 = 0 := by
+  constructor
+  · rintro ⟨x, hx⟩
+    omega
+  · intro h
+    exact ⟨-(r/2), by omega⟩
+
+/-- Extend a linear relation by two coefficients equal to one. The
+two added readings cancel their contributions on all old columns. -/
+theorem extend_relation (r u v w : Int) (h : r = -(v+w)) :
+    r + (u+v) + (-u+w) = 0 := by
+  omega
 
 end QuarterShell
