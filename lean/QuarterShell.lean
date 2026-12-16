@@ -1,6 +1,6 @@
 import Std
 
-/-! CLXXVII–CLXXIX. Opposite weights and complementary observations.
+/-! CLXXVII–CLXXX. Opposite weights and complementary observations.
 The two operators can have any row sets. Injectivity uses only their
 compatibility with doubling. No rank or normal form computations here. -/
 namespace QuarterShell
@@ -152,5 +152,21 @@ theorem three_squares (e o : Int) :
 theorem rank_sixteen (x y : Int) :
     2*((x+y)^4 + x^4 + y^4) = ((x+y)^2 + x^2 + y^2)^2 := by
   grind
+
+/-- In both rank-sixteen root sets the second moment is 60 times
+the identity. Given the counts of collinear and opposite-sign cases,
+the remaining two entries of the positive row are forced. -/
+theorem triple_counts (both mixed : Nat)
+    (moment : 60 + 2 = 8 + 2*both)
+    (marginal : 56 = 1 + 1 + both + mixed) :
+    both = 27 ∧ mixed = 27 := by
+  omega
+
+/-- Given the four ordered leaf types for the split lattice and the
+single type for the joint lattice, the coefficients differ. -/
+theorem ordered_stars :
+    480 * (720 + 5760 + 5760 + 2880) =
+    480 * (2 * 14 * 26 * 6) + 5160960 := by
+  decide
 
 end QuarterShell

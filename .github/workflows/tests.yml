@@ -169,6 +169,9 @@ jobs:
       - run: python -m lattice_filtration_equations.port_lattices
       - run: python -m lattice_filtration_equations.two_ports
       - run: python -m lattice_filtration_equations.boundary_theta
+      - run: python -m lattice_filtration_equations.quarter_shell
+      - run: python -m lattice_filtration_equations.shell_erasures
+      - run: python -m lattice_filtration_equations.shell_images
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration
