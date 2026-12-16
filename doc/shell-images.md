@@ -62,8 +62,11 @@ $n\ge3$ a record of squared norm two has two entries $\pm1$.
 Opposite parity in every pair would require at least $n$ odd entries.
 So both nonzero entries occupy a single unselected pair. Conversely
 all four signs there work. The multiplicity is exactly $4(n-k)$.
-It distinguishes different $k$. For $n=2$ only $k=2$ is possible
-and opposite parities contribute four more records of norm squared two.
+It distinguishes different $k$. For $n=2$ only $k=2$ is possible.
+All records of squared norm two then have opposite parities in both
+pairs. Either real position can be odd, forcing the other position
+to be odd on the imaginary side. The two independent signs give four
+records for each choice, hence eight in total.
 
 ## Every even size occurs
 

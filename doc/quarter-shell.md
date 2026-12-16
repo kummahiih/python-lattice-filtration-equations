@@ -2,9 +2,9 @@
 
 **On the first shell of the cubic lattice in dimension $n\ge2$,
 exactly $n$ complex readings suffice for all $2n$ labelled integer
-weights.** Even an unlimited number of quarter-turn samples leaves
-$n$ independent parity conditions on attainable records. Which
-conditions appear depends on the sample positions.
+weights.** Any schedule that recovers all weights imposes at least
+$n$ independent parity conditions on attainable records in the
+saturated image. Which conditions appear depends on the sample positions.
 
 [Implementation](../src/lattice_filtration_equations/quarter_shell.py) ·
 [Tests](../tests/test_quarter_shell.py) · [Sources](theta-source-index.md#signed-shell-measurements)
@@ -147,6 +147,18 @@ Every maximal minor picks up this factor. For the block diagonal
 map, only selections of exactly $n$ rows from each channel can give
 nonzero maximal minors. The gcd of the pairwise products is the
 product of the two gcds, by taking the minimum valuation at each prime.
+
+There is a separate bound on the number of parity conditions. Modulo
+two, the two halves of the input matrix $M$ have identical columns
+in corresponding positions, so its rank is at most $n$. Unimodular
+changes of basis preserve that rank. Therefore at least $n$ of the
+$2n$ positive Smith factors are even. Each forces a different Smith
+coordinate in the saturation to be even.
+
+The bound can be strict. On two axes use the four rows $(0,0)$,
+$(0,2)$, $(1,1)$ and $(1,3)$. Each channel contains an invertible
+two-row block, but modulo two all four columns of $M$ coincide.
+Three of its four Smith factors are even.
 
 Call $\delta(A)\delta(B)$ the **excess factor**. When it equals one,
 integer row operations on each channel reduce it to an identity

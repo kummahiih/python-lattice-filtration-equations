@@ -67,6 +67,9 @@ class ShellTests(TestCase):
                 fixed = plain + ((1,)+(0,)*(n-1),)
                 self.assertEqual(analyse(fixed).factors, chart.factors)
                 self.assertEqual(excess(fixed), 1)
+        # A redundant injective schedule can have more than n parity checks.
+        extra_parity = analyse(((0, 0), (0, 2), (1, 1), (1, 3)))
+        self.assertEqual(extra_parity.factors, (1, 2, 2, 4))
 
     def test_all_two_axis_pairs(self):
         good = 0

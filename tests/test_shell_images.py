@@ -74,8 +74,8 @@ class ImageTests(TestCase):
                 self.assertEqual(support(p), tuple(range(k)))
                 self.assertEqual(support(p[::-1]), tuple(range(n-k, n)))
                 self.assertEqual(analyse(p).factors, (1,)*n+(2,)*n)
-                if n > 2:
-                    self.assertEqual(record_counts(p, 2).get(2, 0), 4*(n-k))
+                expected = 8 if n == 2 else 4*(n-k)
+                self.assertEqual(record_counts(p, 2).get(2, 0), expected)
                 self.assertEqual(record_counts(p, 0), {0: 1})
 
     def test_all_binary_records(self):
