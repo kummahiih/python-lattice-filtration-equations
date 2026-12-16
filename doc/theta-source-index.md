@@ -277,3 +277,87 @@ flowchart TD
 * I. Yamaguchi and T. Zhang, [Phase-shifting digital holography](https://pubmed.ncbi.nlm.nih.gov/18185816/), Optics Letters 22 (1997), pp. 1268–1270, abstract, describe measuring a complex field and then propagating it numerically. D. A. Barmherzig et al., [Holographic Phase Retrieval and Reference Design](https://arxiv.org/abs/1901.06453), abstract and Section 1, treat a known reference portion in diffraction imaging. Our pointwise reference experiment illustrates interference. It neither implements their imaging algorithms nor assumes an unknown reference.
 * P. G. Doyle and J. L. Snell, [Random Walks and Electric Networks](https://www.stat.yale.edu/~pollard/Courses/251.spring09/Handouts/DoyleSnell.pdf), Section 1.1, discuss uniqueness for prescribed boundary values. The one-interior-site example follows immediately by averaging. Compare J. Maldacena's [large-N proposal](https://arxiv.org/abs/hep-th/9711200), A. Almheiri, X. Dong and D. Harlow on [bulk reconstruction](https://arxiv.org/abs/1411.7041), and F. Pastawski et al. on [explicit quantum code models](https://arxiv.org/abs/1503.06237), abstracts. Their physical settings and encoding structures are absent here. These references delimit the analogy.
 * G. 't Hooft, [Dimensional Reduction in Quantum Gravity](https://arxiv.org/abs/gr-qc/9310026), and L. Susskind, [The World as a Hologram](https://arxiv.org/abs/hep-th/9409089), give early proposals. R. Bousso, [The holographic principle](https://arxiv.org/abs/hep-th/0203101), abstract and discussion of light-sheets, explains how a surface is associated to the relevant spacetime region. The [binary rim experiment](reference-phase.md#a-test-of-the-holographic-principle-analogy) compares record capacity with uniqueness under a local constraint. Its finite bit budget is an explicit modelling choice.
+
+## Integer boundaries and graph Laplacians
+
+[CLXXIV](port-lattices.md) uses positive integral conductances on finite
+connected graphs. The calculations in [CLXXVI](boundary-theta.md) assume
+that the extra mass is uniform and is also added at the ports.
+
+* F. Dörfler and F. Bullo, [Kron reduction of graphs](https://arxiv.org/abs/1102.2950),
+  abstract and Section II. Eliminating vertices by a Laplacian Schur
+  complement is standard. Our extra question is integrality of the
+  solution at the eliminated vertices. For Dirichlet uniqueness see
+  also Doyle and Snell in [the previous notes](#interference-and-boundaries).
+* A. Holroyd et al., [Chip-firing and rotor-routing on directed graphs](https://personal.math.ubc.ca/~holroyd/papers/sand.pdf),
+  Definition 2.7 and Lemma 2.8. For the wired graph identify all ports
+  as one sink, discard resulting loops and realize weights by edge
+  multiplicities. This gives the reduced matrix $A$ and group $K$.
+* D. Jekel, A. Levy, W. Dana, A. Stromme and C. Litterell,
+  [Algebraic properties of generalized graph Laplacians](https://arxiv.org/pdf/1604.07075),
+  Section 2, especially Proposition 2.20. Their module uses the
+  Laplacian from interior vertices to all vertices. In the symmetric
+  nondegenerate integer case, its torsion has the Smith factors of
+  the cokernel of the transposed block $(-C\ \ A)$. Here that cokernel
+  is $K/H$. Three groups must be distinguished in this comparison,
+  namely $K$, the boundary obstruction $H$, and $K/H$.
+* F. Shokrieh, [The monodromy pairing](https://arxiv.org/pdf/0907.4764),
+  Theorem 3.4 and Proposition 3.7. The inverse pairing of CLXXIV is
+  the reduced-coordinate calculation after wiring the ports. That
+  chapter gives its own index proof.
+* J. Baez and B. Fong, [A compositional framework for passive linear networks](https://arxiv.org/abs/1504.05625),
+  abstract and introduction. Their terminal behavior motivates
+  matching a potential and a current. Our additional admissible drop
+  is a discrete lattice constraint. The category expression for the
+  wiring uses the [existing operator convention](#interference-and-boundaries).
+* E. Curtis, D. Ingerman and J. Morrow, [Circular planar graphs and resistor networks](https://doi.org/10.1016/S0024-3795(98)10087-3),
+  abstract. They recover conductances on a given critical circular planar
+  graph. E. Blåsten, H. Isozaki, M. Lassas and J. Lu,
+  [Gel'fand's inverse problem for the graph Laplacian](https://arxiv.org/abs/2101.10026),
+  abstract, give a reconstruction theorem with boundary spectral data
+  under geometric hypotheses including one interior neighbour per
+  boundary vertex and a two-extreme-points condition. Our ports meet
+  several interior vertices. We make no identification of these two
+  measurement schemes with the uniform-mass test.
+* The [shifted fiber formula](theta-fibers.md) already derives the
+  relevant theta decomposition. The graph specialization indexes the
+  shifts by the integral boundary obstruction. See the [earlier
+  source comparison](#interference-and-boundaries) for the distinction
+  between classical reconstruction, holographic quantum codes and
+  gravitational entropy bounds.
+
+## Two-vertex divisors
+
+The lower bound of [CLXXV](two-ports.md) has a specific precedent.
+D. Brandfonbrener et al., [Two-vertex generators of Jacobians of graphs](https://arxiv.org/pdf/1708.03069),
+Theorem 3.5, pp. 9–10 of the preprint, applies after replacing
+conductances by parallel unit edges. Add one edge between the terminals,
+so their coprimality condition on the number of edges changed holds.
+
+Write $K_0=\det A$, the response as $p/q$ in lowest terms, the voltage
+period as $qd$, and $f=K_0/q$. Grounding one terminal and eliminating
+the interior shows that the original and augmented reduced determinants
+are $pf$ and $(p+q)f$. Their integrality and coprimality of $p,q$ imply
+that $f$ is an integer. Their gcd is $f$. The order of the class of the
+terminal difference in the original Jacobian is $pd$. Indeed a multiple
+is principal exactly when an integer potential produces that current at
+the terminals with zero interior current. The least such positive
+current is $pd$. Its subgroup therefore has index $f/d$. Theorem 3.5
+gives $f\mid(f/d)^2$, equivalently $d^2\mid f$. This is precisely
+$qd^2\mid K_0$.
+
+The construction realizing every compatible law at equality, the
+multiport interpretation, and the examples with equal uniform-mass
+responses are worked results here. No priority claim is made for them.
+
+## Orthogonal switching
+
+A. E. Brouwer and W. H. Haemers, [Spectra of Graphs](https://aeb.win.tue.nl/2WF02/spectra.pdf),
+Section 14.2, printed pp. 198–199, discuss orthogonal switching and
+the extra row-sum condition in the Laplacian setting. This provides
+a comparison for [the seven-vertex pair](boundary-theta.md#the-smallest-simple-two-port-example).
+We check the reflection directly, including its action on the port
+coupling matrix. Cospectrality alone would not ensure matching
+responses. The finite size check concerns the change in the integral
+voltage period under the stronger response identity. It makes no
+priority claim for the graphs, the method or the minimum.

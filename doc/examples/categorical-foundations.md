@@ -65,3 +65,11 @@
 172. [CLXXII — Partial averages on the Boolean cube](../cube-filtration.md). Compute all depths in one basis and distinguish arithmetic restrictions from the canonical chain. Run [cube_filtration.py](../../src/lattice_filtration_equations/cube_filtration.py) with `python -m lattice_filtration_equations.cube_filtration`.
 
 173. [CLXXIII — What does the detector keep?](../reference-phase.md) Compare two circuits with the same interfaces and test boundary recovery. Run [reference_phase.py](../../src/lattice_filtration_equations/reference_phase.py) with `python -m lattice_filtration_equations.reference_phase`.
+
+## Boundary values and integer lattices
+
+174. [CLXXIV — Which integer boundaries have an integer interior?](../port-lattices.md) Recover harmonic states, test paired erasures and compare five finite groups. Run [port_lattices.py](../../src/lattice_filtration_equations/port_lattices.py) with `python -m lattice_filtration_equations.port_lattices`.
+
+175. [CLXXV — The least interior determinant for a two-port law](../two-ports.md) Compose currents and potentials and realize the minimum for a specified conductance and period. Run [two_ports.py](../../src/lattice_filtration_equations/two_ports.py) with `python -m lattice_filtration_equations.two_ports`.
+
+176. [CLXXVI — Can the boundary determine the lattice?](../boundary-theta.md) Compare harmonic filtrations for identical responses and recover the full energy counts from shifted theta series. Run [boundary_theta.py](../../src/lattice_filtration_equations/boundary_theta.py) with `python -m lattice_filtration_equations.boundary_theta`.
