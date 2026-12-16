@@ -1,0 +1,106 @@
+import Std
+
+/-! CLXXVII–CLXXVIII. Opposite weights and complementary observations.
+The two operators can have any row sets. Injectivity uses only their
+compatibility with doubling. No rank or normal form computations here. -/
+namespace QuarterShell
+
+variable {ι ρ : Type}
+
+def total (a b : ι → Int) (i : ι) := a i + b i
+def contrast (a b : ι → Int) (i : ι) := a i - b i
+
+variable (R I : (ι → Int) → ρ → Int)
+
+/-- Characterize the records even when either channel is singular. -/
+theorem attainable (x y : ρ → Int) :
+    (∃ a b, R (total a b) = x ∧ I (contrast a b) = y) ↔
+    ∃ s d, R s = x ∧ I d = y ∧ ∀ i, s i % 2 = d i % 2 := by
+  constructor
+  · rintro ⟨a, b, hr, hi⟩
+    refine ⟨total a b, contrast a b, hr, hi, ?_⟩
+    intro i
+    unfold total contrast
+    omega
+  · rintro ⟨s, d, hr, hi, hp⟩
+    let a := fun i => (s i + d i) / 2
+    let b := fun i => (s i - d i) / 2
+    have hs : total a b = s := by
+      funext i
+      have := hp i
+      simp only [total, a, b]
+      omega
+    have hd : contrast a b = d := by
+      funext i
+      have := hp i
+      simp only [contrast, a, b]
+      omega
+    exact ⟨a, b, by rw [hs, hr], by rw [hd, hi]⟩
+
+def separates (T : (ι → Int) → ρ → Int) :=
+  ∀ s t, T s = T t → s = t
+
+def doubles (T : (ι → Int) → ρ → Int) :=
+  ∀ s, T (fun i => 2 * s i) = fun j => 2 * T s j
+
+/-- Restriction to pairs of equal parity cannot hide a failure of
+injectivity. Use symmetric or antisymmetric integer weights. -/
+theorem recovery (hr : doubles R) (hi : doubles I) :
+    (∀ a b c d, R (total a b) = R (total c d) →
+      I (contrast a b) = I (contrast c d) → a = c ∧ b = d) ↔
+    separates R ∧ separates I := by
+  have twice (s : ι → Int) : total s s = fun i => 2 * s i := by
+    funext i
+    unfold total
+    omega
+  have diff (s : ι → Int) :
+      contrast s (fun i => -s i) = fun i => 2 * s i := by
+    funext i
+    unfold contrast
+    omega
+  constructor
+  · intro h
+    constructor
+    · intro s t e
+      have hz : contrast s s = contrast t t := by
+        funext i
+        simp [contrast]
+      exact (h s s t t (by rw [twice s, twice t, hr s, hr t, e]) (by rw [hz])).1
+    · intro s t e
+      have hz : total s (fun i => -s i) = total t (fun i => -t i) := by
+        funext i
+        simp [total]
+      exact (h s (fun i => -s i) t (fun i => -t i)
+        (by rw [hz]) (by rw [diff s, diff t, hi s, hi t, e])).1
+  · rintro ⟨hs, hd⟩ a b c d e f
+    have s := hs _ _ e
+    have t := hd _ _ f
+    have both (i : ι) : a i = c i ∧ b i = d i := by
+      have hsi := congrFun s i
+      have hti := congrFun t i
+      simp only [total, contrast] at hsi hti
+      omega
+    exact ⟨funext (fun i => (both i).1), funext (fun i => (both i).2)⟩
+
+/-- In a complementary column the two signed sums together have the
+parity of the number of entries, including negative signs. -/
+theorem column (xs : List (Int × Int))
+    (h : ∀ p ∈ xs, p.1 + p.2 = 1 ∨ p.1 + p.2 = -1) :
+    ((xs.map Prod.fst).sum + (xs.map Prod.snd).sum) % 2 =
+    (xs.length : Int) % 2 := by
+  induction xs with
+  | nil => simp
+  | cons p xs ih =>
+    simp only [List.forall_mem_cons] at h
+    have hp := h.1
+    have ht := ih h.2
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Int.natCast_succ]
+    omega
+
+/-- Given a signed sum relation with a unit coefficient, one erased
+reading is determined. Other terms have been gathered into r. -/
+theorem erased (c x y r : Int) (hc : c = 1 ∨ c = -1)
+    (hx : c*x + r = 0) (hy : c*y + r = 0) : x = y := by
+  rcases hc with rfl | rfl <;> omega
+
+end QuarterShell
