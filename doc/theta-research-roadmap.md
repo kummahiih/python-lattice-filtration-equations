@@ -78,3 +78,20 @@ information about shifted fibers. This is a finite reconstruction
 question. No physical holographic duality is inferred. Next test which
 signed Fourier observations distinguish integer weights on a prescribed
 shell and compute the image lattice of the measurements.
+
+[CLXXVII](quarter-shell.md) gives the signed quarter-turn map, all
+integral fibers and a sharp index formula. [CLXXVIII](shell-erasures.md)
+separates exact recovery after one lost sample from retaining the
+minimum image index. [CLXXIX](shell-images.md) classifies optimal
+square images up to Euclidean isometry, counts their shells in all
+degrees and proves semistability. [CLXXX](record-grams.md) realizes
+the [classical rank-sixteen comparison](theta-source-index.md#binary-images-and-root-lattices)
+in these coordinates. It meets the isospectral comparison objective
+of Phase II and exhibits a four-vector coefficient on the shortest
+shell. The proof of triple agreement here concerns only that shell.
+
+Next distinguish a known erasure from a corrupted reading at an
+unknown position. Compare the rank and index costs of deleting two
+rows, and the role of binary parity checks in attaining them. Before
+any novelty assessment, compare the complementary supports with
+existing work on erasure-robust frames, codes and integral designs.

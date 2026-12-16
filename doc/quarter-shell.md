@@ -1,0 +1,237 @@
+# CLXXVII — How many Fourier readings recover a weighted shell?
+
+**On the first shell of the cubic lattice in dimension $n\ge2$,
+exactly $n$ complex readings suffice for all $2n$ labelled integer
+weights.** Any schedule that recovers all weights imposes at least
+$n$ independent parity conditions on attainable records in the
+saturated image. Which conditions appear depends on the sample positions.
+
+[Implementation](../src/lattice_filtration_equations/quarter_shell.py) ·
+[Tests](../tests/test_quarter_shell.py) · [Sources](theta-source-index.md#signed-shell-measurements)
+
+Run `python -m lattice_filtration_equations.quarter_shell`.
+
+## A three-axis experiment
+
+Use the points $\pm e_j$ of squared norm one. Write the weights at
+$+e_j$ first, followed by those at $-e_j$. Either list may
+contain signed integers. A sample specifies a number of quarter turns
+$t_j$ for each axis. We read **both signed components** of
+
+```math
+z(t)=\sum_{j=1}^n (a_j i^{t_j}+b_j i^{-t_j}).
+```
+
+At zero frequency this is just the weighted theta coefficient.
+The following three frequencies determine all six weights.
+
+```pycon
+>>> from lattice_filtration_equations.quarter_shell import analyse, channels, excess, minimal, sample
+>>> t = minimal(3)
+>>> t
+((0, 0, 1), (1, 0, 0), (1, 1, 0))
+>>> w = (3, 2, 4, 1, 1, 2)
+>>> readings = sample(t, w)
+>>> readings
+((7, 2), (9, 2), (6, 3))
+>>> chart = analyse(t)
+>>> chart.verify(), chart.factors, chart.index
+(True, (1, 1, 1, 2, 2, 2), 8)
+>>> chart.recover(readings)
+(3, 2, 4, 1, 1, 2)
+
+```
+
+The real readings give the third pair sum 6, then the second
+$9-6=3$ and the first $7-3=4$. The imaginary readings give the third
+and first differences directly, then the second $3-2=1$. Each sum
+has the parity of the corresponding difference. Halving their sum
+and difference gives the two weights.
+
+## Which samples work?
+
+For a list of $m$ frequencies define two $m$ by $n$ matrices $A,B$.
+Their entries come from the same quarter turn.
+
+| Turn modulo four | $A$ | $B$ |
+| ---: | ---: | ---: |
+| 0 | 1 | 0 |
+| 1 | 0 | 1 |
+| 2 | $-1$ | 0 |
+| 3 | 0 | $-1$ |
+
+Every position belongs to exactly one support. Stack the real readings
+$x$ above the imaginary readings $y$. Then
+
+```math
+s=a+b,\quad d=a-b,\qquad
+\begin{pmatrix}x\cr y\end{pmatrix}
+=M\begin{pmatrix}a\cr b\end{pmatrix},\qquad
+M=\begin{pmatrix}A&A\cr B&-B\end{pmatrix}
+=\begin{pmatrix}A&0\cr 0&B\end{pmatrix}
+ \begin{pmatrix}I&I\cr I&-I\end{pmatrix}.
+```
+
+The right factor is invertible over the rationals. Thus the rank is
+the sum of the two channel ranks. Recovery on the entire weight lattice
+is equivalent to **both matrices having column rank $n$**. To see the
+integral obstruction directly, clear denominators in any nonzero rational
+kernel vector $v$. A kernel of $A$ hides $(v,v)$ and a kernel of $B$
+hides $(v,-v)$. Even restricting weights to be nonnegative would not
+remove the ambiguity, since both rival inputs can be translated together.
+
+```pycon
+>>> poor = analyse(((0, 0),))
+>>> len(poor.kernel), poor.index
+(3, 1)
+>>> sample(poor.phases, poor.solve(((5, 0),)))
+((5, 0),)
+>>> poor.recover(((5, 0),))
+Traceback (most recent call last):
+...
+ValueError: Multiple integral weight vectors give this record
+
+```
+
+## Exactly which records occur?
+
+An integer record is attainable if and only if there are integral
+solutions to $As=x$ and $Bd=y$ with $s\equiv d\pmod 2$ coordinatewise.
+The inverse is $a=(s+d)/2$, $b=(s-d)/2$. For deficient channels one
+must allow all possible preimages when checking parity.
+
+For computation, take a Smith decomposition $UMV=D$ with integral
+unimodular $U,V$. Write $r$ for the number of positive diagonal entries
+$f_j$. Apply $U$ to the stacked record. The entries after $r$ must
+vanish. Each of the first $r$ must be divisible by the corresponding
+$f_j$. Divide them, fill the remaining input coordinates with zeros,
+and multiply by $V$. This gives one solution. The last $2n-r$ columns
+of $V$ are a basis for its full integral ambiguity. The product of
+the positive factors is the index of the image in the integer points
+of its rational span, its **saturation**.
+
+```pycon
+>>> repeated = analyse(((0,), (1,), (1,)))
+>>> repeated.solve(((4, 0), (0, 2), (0, 3)))
+Traceback (most recent call last):
+...
+ValueError: Record outside the rational image
+>>> repeated.solve(((3, 0), (0, 2), (0, 2)))
+Traceback (most recent call last):
+...
+ValueError: Record fails an integral divisibility condition
+>>> repeated.recover(((4, 0), (0, 2), (0, 2)))
+(3, 1)
+
+```
+
+The dense solver accepts 1–12 axes and 1–64 readings. It verifies
+both basis determinants, the entire diagonal identity and the divisibility
+chain. It evaluates a solution again by direct summation. The rank and
+index formulas give separate cross-checks. The mathematical statements
+do not have these size limits.
+
+## The exact cost of a schedule
+
+For a full-column-rank integer block $T$ let $\delta(T)$ be the index
+of the lattice generated by its rows in $\mathbb Z^n$. This equals the
+gcd of its maximal minors by the Smith formula. For an injective schedule,
+
+```math
+[\mathrm{sat}(\mathrm{im}(M)):\mathrm{im}(M)]
+=2^n\delta(A)\delta(B).
+```
+
+Indeed the pair transformation has absolute determinant $2^n$.
+Every maximal minor picks up this factor. For the block diagonal
+map, only selections of exactly $n$ rows from each channel can give
+nonzero maximal minors. The gcd of the pairwise products is the
+product of the two gcds, by taking the minimum valuation at each prime.
+
+There is a separate bound on the number of parity conditions. Modulo
+two, the two halves of the input matrix $M$ have identical columns
+in corresponding positions, so its rank is at most $n$. Unimodular
+changes of basis preserve that rank. Therefore at least $n$ of the
+$2n$ positive Smith factors are even. Each forces a different Smith
+coordinate in the saturation to be even.
+
+The bound can be strict. On two axes use the four rows $(0,0)$,
+$(0,2)$, $(1,1)$ and $(1,3)$. Each channel contains an invertible
+two-row block, but modulo two all four columns of $M$ coincide.
+Three of its four Smith factors are even.
+
+Call $\delta(A)\delta(B)$ the **excess factor**. When it equals one,
+integer row operations on each channel reduce it to an identity
+above zeros, allowing a unimodular input change within that channel
+and undoing it on the identity rows. The remaining matrix is $n$
+independent two-point sum and difference maps with possible zero rows.
+Its Smith factors are $n$ ones and $n$ twos. These are intrinsic
+conditions even if more rows are available.
+
+For comparison, [CLXXII](cube-filtration.md) has overlapping Walsh
+projections. Its two-bit full-depth domain has factors $1,2,2,4$.
+Four independent pairs have the same index 16 but exponent two.
+
+**Sharp sample count.** Each channel needs $m\ge n$. For $n\ge2$
+let $A$ be upper triangular with every entry on and above the diagonal
+equal to one except the top right corner, which is zero. Let $B$
+be the complementary zero-one matrix. The first is unit triangular.
+Expanding the second along its first row leaves a unit lower triangular
+matrix. Hence the lower bound is attained with excess one. For $n=1$
+a single reading has one zero channel, so two readings are necessary
+and sufficient.
+
+**A redundant reading can help.** Consider $A=I$, $B=J-I$ with $J$
+all ones and $n\ge2$. The rows of $B$ generate the sum-zero lattice
+by taking differences, and each row has sum $n-1$. Their span over
+the integers is exactly the vectors whose sums are divisible by $n-1$.
+Subtracting $Bx$ from $y$ leaves $-2Bb$. Thus the factors are $n$ ones,
+$n-1$ twos and $2(n-1)$. Adding a frequency whose imaginary row is
+the first coordinate vector makes that row lattice full.
+
+```pycon
+>>> plain = tuple(tuple(int(i != j) for j in range(4)) for i in range(4))
+>>> extra = plain + ((1, 0, 0, 0),)
+>>> excess(plain), excess(extra)
+(3, 1)
+>>> analyse(plain).factors, analyse(extra).factors
+((1, 1, 1, 1, 2, 2, 2, 6), (1, 1, 1, 1, 2, 2, 2, 2))
+
+```
+
+## What the diagram and intensity forget
+
+The two graphs expose the same interfaces. In the pinned category
+library the exposed left set is `.sinks` and the right set `.sources`.
+The direct and factored **typed maps** agree after assigning their
+matrices. Graph equality is a separate question.
+
+```pycon
+>>> from lattice_filtration_equations.quarter_shell import typed_paths, wiring
+>>> from lattice_filtration_equations.semantics import context_equal
+>>> direct, split = wiring()
+>>> sorted(direct.sinks), sorted(direct.sources), context_equal(direct, split)
+(['negative', 'positive'], ['imaginary', 'real'], False)
+>>> f, g = typed_paths(t)
+>>> f == g, f.is_isometric_embedding
+(True, False)
+
+```
+
+Swapping the two lists conjugates every Fourier amplitude. All bare
+intensities agree, even with access to every frequency. This extends
+the [one-axis example](reference-phase.md).
+
+```pycon
+>>> from lattice_filtration_equations.reference_phase import intensity
+>>> mirror = sample(t, w[3:]+w[:3])
+>>> mirror, tuple(map(intensity, readings)) == tuple(map(intensity, mirror))
+(((7, -2), (9, -2), (6, -3)), True)
+
+```
+
+[QuarterShell.lean](../lean/QuarterShell.lean) checks the general
+parity image statement and the injectivity equivalence under doubling.
+The Smith and minor arguments are written proofs. Next, [erase one
+entire reading](shell-erasures.md) or [compare the geometry of optimal
+images](shell-images.md).
