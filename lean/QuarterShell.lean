@@ -1,6 +1,6 @@
 import Std
 
-/-! CLXXVII–CLXXVIII. Opposite weights and complementary observations.
+/-! CLXXVII–CLXXIX. Opposite weights and complementary observations.
 The two operators can have any row sets. Injectivity uses only their
 compatibility with doubling. No rank or normal form computations here. -/
 namespace QuarterShell
@@ -118,5 +118,29 @@ two added readings cancel their contributions on all old columns. -/
 theorem extend_relation (r u v w : Int) (h : r = -(v+w)) :
     r + (u+v) + (-u+w) = 0 := by
   omega
+
+/-- In the optimal square case, modulo two the other half of a record
+is obtained by adding the same bit to each entry. An even number of
+selected coordinates makes this transformation an involution. -/
+theorem flip_twice (x bit count : Int) (h : count % 2 = 0) :
+    (x + bit + (bit + count*bit)) % 2 = x % 2 := by
+  have he : count = 2*(count/2) := by omega
+  have ht : count*bit = 2*((count/2)*bit) := by
+    rw [← Int.mul_assoc, ← he]
+  omega
+
+/-- Shortening to r real and s imaginary coordinates leaves k binary
+dimensions. These two hypotheses follow from injective projections. -/
+theorem half_rate (r s k : Nat) (left : k ≤ r) (right : k ≤ s) :
+    r+s ≤ 2*(r+s-k) := by
+  omega
+
+/-- Split assignments on the selected coordinates by parity.
+Adding a coordinate with two possible weights evolves the even and odd
+parts by the sum and difference rules. -/
+theorem parity_step (a b e o : Int) :
+    (a*e+b*o) + (a*o+b*e) = (a+b)*(e+o) ∧
+    (a*e+b*o) - (a*o+b*e) = (a-b)*(e-o) := by
+  constructor <;> grind
 
 end QuarterShell
