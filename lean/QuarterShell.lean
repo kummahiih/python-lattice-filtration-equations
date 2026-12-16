@@ -143,4 +143,14 @@ theorem parity_step (a b e o : Int) :
     (a*e+b*o) - (a*o+b*e) = (a-b)*(e-o) := by
   constructor <;> grind
 
+/-- Polynomial identities for the rank-sixteen comparison. Substitution
+of formal power series is done separately in the written argument. -/
+theorem three_squares (e o : Int) :
+    (e^2+o^2)^2 = (e^2-o^2)^2 + (2*e*o)^2 := by
+  grind
+
+theorem rank_sixteen (x y : Int) :
+    2*((x+y)^4 + x^4 + y^4) = ((x+y)^2 + x^2 + y^2)^2 := by
+  grind
+
 end QuarterShell
