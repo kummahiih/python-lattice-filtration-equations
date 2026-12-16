@@ -207,10 +207,10 @@ C^T A^j C,\qquad 0\le j\lt 2h .
 
 Equal responses force equal lists by expanding the inverse at infinity.
 In fact the list determines the response. Its first matrix supplies the
-two port degrees after adding one to each diagonal. The difference of
-the two strictly proper terms, written over the product of the two monic
-degree-$h$ determinants, decays as $O(t^{-2h-1})$ for matching lists.
-Its polynomial numerator must vanish. For the period use Cramer's rule
+two port degrees after adding one to each diagonal. For matching lists
+the difference of the strictly proper terms decays as $O(t^{-2h-1})$.
+Multiplying by the two monic determinants of degree $h$ gives a polynomial
+that tends to zero, so it vanishes. For the period use Cramer's rule
 on the first column of $C$, since the other port is grounded.
 
 | Interior vertices | Connected cases after sorting | Distinct lists | Most periods in one list |
