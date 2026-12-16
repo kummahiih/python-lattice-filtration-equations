@@ -814,3 +814,20 @@ CLVI adds `ActionSpan.square_transport` and `ActionSpan.trivial_images` to Weigh
 ## CLXXI–CLXXIII — Joint labels, parity and reference measurements
 
 [JointProjectors.lean](JointProjectors.lean) proves scalar selection and rejection for a list of separating coordinates, the two-point parity criterion, a divisibility intersection when a maximum is attained and an exponent-sum step for arbitrary lists. [CLXXI](../doc/joint-projectors.md) and [CLXXII](../doc/cube-filtration.md) give the additional matrix, tensor, combinatorial and semistability arguments in prose. [ReferencePhase.lean](ReferencePhase.lean) proves the swap gap and its zero set for a quarter-turn measurement, exact reconstruction identities and the midpoint and square extension criteria from [CLXXIII](../doc/reference-phase.md). No Lean claims about Python execution, optical propagation, a physical duality or an automorphic integral structure.
+
+## CLXXIV–CLXXVI — Integral boundary data
+
+[PortLaws.lean](PortLaws.lean) checks uniqueness of an integral lift
+given a residual kernel and injectivity, associativity of relational
+composition, and injectivity of a cross contribution after adding a
+known term with cancellation. It proves the equal-conductance path
+criterion, unit series arithmetic, determinant propagation given the
+Schur relation and Euclidean induction given the two closure laws.
+For the theta comparison it checks a cleared square identity, equal
+squared forcing terms for the three branches, an energy-seven witness
+and a lower bound of eight for every nonzero grounded integer state of
+the second network. [CLXXIV](../doc/port-lattices.md),
+[CLXXV](../doc/two-ports.md) and [CLXXVI](../doc/boundary-theta.md)
+supply the matrix, pairing, realization, theta and canonical filtration
+arguments separately. No formal verification of Python or physical
+model is asserted.

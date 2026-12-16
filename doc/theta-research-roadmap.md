@@ -65,3 +65,16 @@ For CLX the local maxima, extraction of elementary divisors and loss of unit inf
 [CLXXI](joint-projectors.md) computes the largest domain where a rational joint splitting becomes integral. Equal joint multiplicities can leave different integral quotients. The [pinned source reading](theta-source-index.md#joint-labels-and-integral-splitting) separates projection, spanning and trace comparison. [CLXXII](cube-filtration.md) computes the partial Walsh domains, indices and successive quotients in a common basis. Symmetry forces each stage to be semistable in the standard metric. These are elementary deductions. Compare with integral representations, polynomial descriptions of Boolean functions and code lattices before assigning novelty.
 
 [CLXXIII](reference-phase.md) tests a phase-sensitive Fourier measurement and a boundary problem. A known reference can distinguish a reflected weighted shell that every bare intensity misses. Identical exposed endpoints can hide different operations. The parity domain for an integral midpoint recurs. Keep the [physics comparison](theta-source-index.md#interference-and-boundaries) separate from the arithmetic theorems. Next investigate recovery of an integer-valued shell from selected phase samples, including unavoidable ambiguities and integral reconstruction costs.
+
+[CLXXIV](port-lattices.md) and [CLXXV](two-ports.md) close the
+boundary side question with the exact integral harmonic domain and
+a sharp determinant construction. The two-terminal divisibility has
+[prior art](theta-source-index.md#two-vertex-divisors).
+[CLXXVI](boundary-theta.md) returns to phases II, IV and V. Even
+the full uniform-mass response misses the embedded integral domain.
+The resulting canonical filtrations can differ. Adding the domain
+fixes the harmonic metric, but the complete energy series still needs
+information about shifted fibers. This is a finite reconstruction
+question. No physical holographic duality is inferred. Next test which
+signed Fourier observations distinguish integer weights on a prescribed
+shell and compute the image lattice of the measurements.

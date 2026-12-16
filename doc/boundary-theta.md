@@ -1,0 +1,219 @@
+# CLXXVI — Can the boundary determine the lattice?
+
+**For harmonic states of a known graph, yes. For the full set of
+integer states, even the response at every uniform mass can miss the
+first positive energy shell.** The missing information is visible in
+shifted lattice sums.
+
+This is a finite test of the [boundary analogy](reference-phase.md#a-test-of-the-holographic-principle-analogy).
+It concerns classical integer potentials. A gravitational entropy bound
+and a quantum encoding would require additional structures and hypotheses.
+
+| Given | What follows |
+| --- | --- |
+| Known network and admissible port values | The entire harmonic state, including named interior coordinates |
+| Uniform-mass response and the embedded admissible lattice | The harmonic vertex metric, its theta series and its canonical filtration in port coordinates |
+| Uniform-mass response alone | The real harmonic metric, with no bound on the ratio of possible integer indices across examples |
+| Grounded response, embedded lattice and the shifted interior theta series for each labelled coset | All grounded integer energy counts |
+
+Run `python -m lattice_filtration_equations.boundary_theta`.
+[Implementation](../src/lattice_filtration_equations/boundary_theta.py) ·
+[Tests](../tests/test_boundary_theta.py) · [Sources](theta-source-index.md#integer-boundaries-and-graph-laplacians)
+
+## What is actually measured?
+
+Use [CLXXIV](port-lattices.md) and its port-first order. The extension
+is $E=A^{-1}C$ and the admissible boundary lattice is
+$X=\lbrace x\in\mathbb Z^B:Ex\in\mathbb Z^I\rbrace$. As an extra
+observation, add $t$ times the identity to the Laplacian on **all**
+vertices. For each $t\ge0$ minimize this quadratic form over real
+interior values at fixed $x$. Its boundary matrix is
+
+```math
+R(t)=D+tI_B-C^T(A+tI_I)^{-1}C.
+```
+
+At zero the derivative detects the sum of squared values on the original
+harmonic lift. Differentiate the inverse identity to obtain
+
+```math
+R'(0)=I_B+C^TA^{-2}C=I_B+E^TE.
+```
+
+Thus a column basis $U$ of $X$ gives the harmonic vertex Gram
+$U^TR'(0)U$. Changing that basis only changes the integral chart.
+This proves the second row in the table for the entire theta series,
+at every coefficient. Knowing the metric need not identify the lift
+at each named interior vertex.
+
+## A pair that the response cannot distinguish
+
+Each of three interior vertices connects to both ports. At vertex $i$
+take conductance $w_i$ on the left and $k-w_i$ on the right.
+There are no other edges. Use integer $k\ge8$ and either row below.
+
+| Network | Left conductances | Sum | Sum of squares |
+| --- | --- | ---: | ---: |
+| First | 3, 6, 6 | 15 | 81 |
+| Second | 4, 4, 7 | 15 | 81 |
+
+The interior block is $kI_3$. The port diagonal is determined by the
+sum of the weights, and the Gram $C^TC$ by their first two moments.
+Consequently both networks give **the same matrix for every mass**.
+The equality is an identity of rational functions. The following
+evaluations illustrate it.
+
+```pycon
+>>> from fractions import Fraction as F
+>>> from lattice_filtration_equations.boundary_theta import matched_pair, unbounded_pair
+>>> first, second = matched_pair(8)
+>>> first.mass_response(F(1, 3)) == second.mass_response(F(1, 3))
+True
+>>> first.response[0][0], first.basis == second.basis
+(Fraction(39, 8), True)
+>>> first.lift((8, 0)), second.lift((8, 0))
+((8, 0, 3, 6, 6), (8, 0, 4, 4, 7))
+>>> first.harmonic_map().source == second.harmonic_map().source
+True
+
+```
+
+For integer port values $(a,b)$ the lift has entries
+$b+w_i(a-b)/k$. The allowed drops are multiples of
+$k/\gcd(k,w_1,\ldots,w_n)$. Indeed each product $w_i(a-b)$
+must be divisible by $k$, and Bézout's identity combines the tests.
+At $k=8$ both periods are eight. At $k=9$ the periods are three and
+nine, despite the common effective conductance six.
+
+## The canonical filtration changes
+
+Set $k=9$ and add the same fourth branch to each network, of left
+conductance six and right conductance three. The responses still agree.
+For period $m$ take the port basis $(m,0),(1,1)$. The integer harmonic
+lattices with the vertex norm have Grams
+
+```math
+G_1=\begin{pmatrix}22&10\cr10&6\end{pmatrix},
+\qquad G_2=\begin{pmatrix}198&30\cr30&6\end{pmatrix}.
+```
+
+For the first form subtract twice the second basis vector from the
+first. The reduced form is $6u^2-4uv+6v^2$. Both axes have squared
+length six. Since the form equals $4(u^2+v^2)+2(u-v)^2$, no other
+nonzero vectors are shorter. Its determinant is 32 and $6^2\gt32$,
+so there is no destabilizing line. For the second form subtract five
+times the second vector. The resulting Gram is diagonal with entries
+48 and 6. The constant state spans the proper first stage.
+
+```pycon
+>>> from lattice_filtration_equations.dual_examples import rational_filtration
+>>> from lattice_filtration_equations.theta_cosets import coset_shell_counts
+>>> a, b = matched_pair(9, extra=(6,))
+>>> a.index, b.index, a.response == b.response
+(3, 9, True)
+>>> lattices = [p.harmonic_map().source for p in (a, b)]
+>>> [[s.rank for s in rational_filtration(t.gram)] for t in lattices]
+[[0, 2], [0, 1, 2]]
+>>> [coset_shell_counts(t, (0, 0), 6)[6] for t in lattices]
+[4, 2]
+
+```
+
+**No uniform index ratio.** For positive even $s$ put $d=s^2+1$,
+$u=s^2-1$ and $v=2s$. Use four branches and $k=4d$ with left weights
+
+```math
+(d,3d,2d,2d),\qquad(2d+u,2d-u,2d+v,2d-v).
+```
+
+All weights lie strictly between zero and $k$. The sums are $8d$.
+The squared deviations from $2d$ sum to $2d^2$ in both cases since
+$u^2+v^2=d^2$. This gives the same response function within every pair.
+The first gcd is $d$. For the second, $2d+u$ is odd and coprime to
+$d$ because $\gcd(s^2-1,s^2+1)=1$ for even $s$. Thus the second gcd is
+one. The indices are $4$ and $4d$. Their ratio $d$ is also the ratio
+of harmonic covolumes in the common metric. This varies the common
+response with $s$. It does not assert an infinite ratio at one fixed
+response.
+
+```pycon
+>>> [tuple(p.index for p in unbounded_pair(s)) for s in (2, 4, 100)]
+[(4, 20), (4, 68), (4, 40004)]
+
+```
+
+## Recovering every energy coefficient
+
+Now count **all** integer potentials by edge energy, allowing
+nonharmonic interiors. Fix the last port at zero to eliminate the
+constant direction. Denote the free port values by $x$. Delete the
+last port column from $E$ to obtain $E_0$, and its row and column
+from $R(0)$ to obtain $R_0$. Both $A$ and $R_0$ are positive definite
+on their respective spaces by connectivity. Completing the square gives
+
+```math
+Q(x,y)=x^TR_0x+(y-E_0x)^TA(y-E_0x).
+```
+
+Let $X_0$ consist of free port vectors with $E_0x$ integral. The quotient
+by $X_0$ has the same order as the original quotient by $X$, since any
+integer boundary can be grounded by subtracting a liftable constant.
+Choose one representative $x_h$ per coset and write $U_0$ for a basis
+of $X_0$. Define $\Theta(G,z)$ to count the squared norms in
+$\mathbb Z^r+z$ for Gram $G$, including multiplicities. In rank zero
+use the constant series one. Then the grounded energy theta series is
+
+```math
+\Theta_{G}=
+\sum_h
+\Theta(U_0^TR_0U_0,U_0^{-1}x_h)
+\ \Theta(A,-E_0x_h).
+```
+
+To see this, substitute $x=x_h+U_0n$. The integer shift $E_0U_0n$
+reindexes the sum over $y$. Each integer state now occurs once. The
+two exponents may be fractional individually, but their sum is always
+integral. Positive definiteness makes the identity coefficientwise
+finite. This is the [shifted fiber identity](theta-fibers.md) grouped
+by the actual finite boundary obstruction.
+
+The extra data needed by this formula are the interior series attached
+to the cosets. A single unshifted series cannot supply all of them.
+Keeping just the zero coset **and** the zero interior displacement gives
+the smaller harmonic energy series. Retaining all the displacements of
+that coset also counts nonharmonic states.
+
+```pycon
+>>> from lattice_filtration_equations.boundary_theta import boundary_sectors, grounded_counts
+>>> grounded_counts(first, 9), grounded_counts(second, 9)
+({0: 1, 7: 2, 8: 6, 9: 2}, {0: 1, 8: 6, 9: 8})
+>>> sectors = boundary_sectors(first, 7)
+>>> len(sectors), [s.representative for s in sectors if s.counts().get(7)]
+(8, [(1, 0), (7, 0)])
+>>> sectors[1].boundary_shells, sectors[1].interior_shells[0]
+(((Fraction(39, 8), 1),), (Fraction(17, 8), 1))
+
+```
+
+**Hand check at energy seven.** In the first network with $k=8$ and
+ports $(1,0)$ the interior $(0,1,1)$ costs $3+2+2=7$. For a single
+branch with weights $w,8-w$, integer port drop $x$ and interior $y$,
+the cost is at least $\min(w,8-w)|x|$ by $z^2\ge|z|$ for integers.
+For the first network this sums to $7|x|$, with a unique minimizer
+at $x=1$ and its negative at $x=-1$. For the second the lower bound is
+$9|x|$. At $x=0$ the least positive energy in either network is eight.
+This proves the first discrepancy and its multiplicity. Both networks
+even have the same interior block, embedded admissible lattice and
+harmonic vertex Gram. The assignments of fractional shifts differ.
+
+The enumerator supports up to four free ports and four interior
+vertices separately. Its work limit charges the number of cosets, both
+coordinate boxes in each coset and all pairs of occupied exponents.
+A failed budget raises an exception. [PortLaws.lean](../lean/PortLaws.lean)
+checks a cleared square identity, equality of the forcing norms, the
+seven witness and the lower bound eight. The all-degree identity,
+filtration argument and unbounded family are written proofs.
+
+The boundary description of the full series stores extra information
+about the interior. It makes no claim that these tables are smaller
+than the original graph, or that counts decode individual states.

@@ -166,6 +166,9 @@ jobs:
       - run: python -m lattice_filtration_equations.joint_projectors
       - run: python -m lattice_filtration_equations.cube_filtration
       - run: python -m lattice_filtration_equations.reference_phase
+      - run: python -m lattice_filtration_equations.port_lattices
+      - run: python -m lattice_filtration_equations.two_ports
+      - run: python -m lattice_filtration_equations.boundary_theta
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration
