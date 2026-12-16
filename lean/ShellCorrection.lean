@@ -72,4 +72,43 @@ theorem distinct_lines (a b c d x y : Int)
   exact Int.eq_of_mul_eq_mul_left different (by simpa using zero :
     (a*d-b*c)*x = (a*d-b*c)*0)
 
+/-- Each column in a new triple inherits one previous label. -/
+theorem propagate (x y z : Int) (zero : x+y+z = 0) :
+    -(y+z) = x ∧ -(x+z) = y ∧ -(-z) = z ∧ -x-y = z := by
+  omega
+
+def area (x y : Int × Int) := x.1*y.2 - x.2*y.1
+
+def step (p q : Int × Int) (t : Int) : Int × Int :=
+  (p.1 + t*q.1, p.2 + t*q.2)
+
+/-- The determinant test for distinct lines in different families
+has only four coefficients, irrespective of how many triples we add. -/
+theorem area_step (p q r s : Int × Int) (t u : Int) :
+    area (step p q t) (step r s u) =
+    area p r + t * area q r + u * area p s + t*u * area q s := by
+  simp only [area, step]
+  grind
+
+theorem positive_area (a b c d t u : Int)
+    (ha : 0 < a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (ht : 0 ≤ t) (hu : 0 ≤ u) :
+    0 < a + t*b + u*c + t*u*d := by
+  have h₁ := Int.mul_nonneg ht hb
+  have h₂ := Int.mul_nonneg hu hc
+  have h₃ := Int.mul_nonneg (Int.mul_nonneg ht hu) hd
+  omega
+
+theorem same_family (p q : Int × Int) (t u : Int) (h : area p q ≠ 0)
+    (eq : area (step p q t) (step p q u) = 0) : t = u := by
+  have he : area p q * t = area p q * u := by
+    simp only [area, step] at eq ⊢
+    grind
+  exact Int.eq_of_mul_eq_mul_left h he
+
+/-- Recover inputs using the two leading coordinates of the
+complementary top block and the sum of the remaining coordinates. -/
+theorem top_inverse (x y z : Int) : (x+y)-(x+y-z) = z := by
+  omega
+
 end ShellCorrection
