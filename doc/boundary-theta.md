@@ -188,6 +188,51 @@ $kS$ integral, then $kX_1\subseteq X_2$ and $kX_2\subseteq X_1$.
 Apply $kS$ in one direction and $kS^T$ in the other. Here $k=2$
 and the ratio of periods attains two.
 
+**Where the theta series separate.** Write the port values as
+$(15m+b,b)$ with integers $m,b$. The first graph allows every $m$.
+The second requires $m$ even. In the first graph the lift at drop 15
+with $b=0$ has coordinate sum 60 and squared vertex norm 656.
+The reflection fixes constants, so both graphs have the same formula
+for the squared vertex norm $Q$ of the real harmonic lift.
+
+```math
+7Q=992m^2+(60m+7b)^2.
+```
+
+Only odd $m$ can contribute a discrepancy. At $m=1$ the nearest
+multiple of seven to 60 is 63, so $b=-9$ gives $Q=143$.
+Negating gives the other minimizer. Larger absolute values of $m$
+already exceed this norm by the first term. Thus the first different
+harmonic coefficient is at 143.
+
+```pycon
+>>> def shells(p):
+...     return coset_shell_counts(p.harmonic_map().source, (0, 0), 143)
+>>> f, g = shells(left), shells(right)
+>>> [(q, f.get(q, 0), g.get(q, 0)) for q in range(144) if f.get(q) != g.get(q)]
+[(143, 2, 0)]
+
+```
+
+For **all** integer states grounded at vertex 1, use edge energy
+instead. The first difference is already at energy two. Both graphs
+are bridgeless. Across each nonempty level cut of an integer potential
+at least two edges change value. Summing cut sizes counts absolute
+edge differences, bounded above by the energy. Thus at energy two
+only one level cut occurs. Each two-edge cut yields exactly two states
+by taking either sign on the side away from the ground.
+
+| Graph | Smaller sides of all two-edge cuts | States at energy two |
+| --- | --- | ---: |
+| First | {1}, {6}, {1, 6} | 6 |
+| Second | {1}, {4} | 4 |
+
+One can check the table by examining the 63 nonempty subsets avoiding
+vertex 1, recording the smaller side of each cut. The [test](../tests/test_unit_response.py)
+also enumerates potentials directly. This calculation distinguishes
+the two graphs even though the reflection gives their full Laplacians
+the same eigenvalues.
+
 **Why the search is complete.** The quantity
 $\mathbf 1^T R'(0)\mathbf 1$ counts all vertices since constants lift
 to constants. Therefore matched responses force equal sizes.

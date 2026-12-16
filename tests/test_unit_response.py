@@ -1,12 +1,14 @@
 """CLXXVI. Finite minimality check independent of the port lattice algorithm."""
+from collections import Counter
 from fractions import Fraction as F
-from itertools import combinations, combinations_with_replacement
+from itertools import combinations, combinations_with_replacement, product
 from math import gcd
 from unittest import TestCase
 
 from sympy import Matrix, eye
 
 from lattice_filtration_equations.boundary_theta import unit_pair
+from lattice_filtration_equations.theta_cosets import coset_shell_counts
 
 
 def det(a):
@@ -85,3 +87,45 @@ class UnitResponseTests(TestCase):
         with self.assertRaises(ValueError):
             second.lift((15, 0))
         self.assertEqual(second.lift((30, 0)), (30, 0, 20, 19, 25, 13, 13))
+
+    def test_first_different_harmonic_norm(self):
+        first, second = unit_pair()
+        # A squared norm at most 143 forces every coordinate into [-11,11].
+        for net, expected in ((first, 2), (second, 0)):
+            ref = Counter()
+            generator = net.lift((net.index, 0))
+            for a, b in product(range(-11, 12), repeat=2):
+                m, rem = divmod(a-b, net.index)
+                if rem == 0:
+                    q = sum((m*v+b)**2 for v in generator)
+                    if q <= 143:
+                        ref[q] += 1
+            actual = coset_shell_counts(net.harmonic_map().source, (0, 0), 143)
+            self.assertEqual(actual, dict(ref))
+            self.assertEqual(ref[143], expected)
+            self.assertEqual({q: n for q, n in ref.items() if q < 143},
+                             {0: 1, 7: 2, 28: 2, 63: 2, 112: 2})
+
+    def test_first_different_grounded_energy(self):
+        vertices = set(range(7))
+        free = sorted(vertices - {1})
+        first, second = unit_pair()
+        for net, expected in ((first, {(1,), (6,), (1, 6)}), (second, {(1,), (4,)})):
+            edges = [(i, j) for i, j in combinations(range(7), 2) if net.laplacian[i][j]]
+            small = set()
+            for size in range(1, 7):
+                for side in combinations(free, size):
+                    cut = sum((i in side) != (j in side) for i, j in edges)
+                    self.assertGreaterEqual(cut, 2)
+                    if cut == 2:
+                        small.add(side if size <= 3 else tuple(sorted(vertices.difference(side))))
+            self.assertEqual(small, expected)
+            # With vertex 1 grounded, the sum of absolute edge differences
+            # bounds each coordinate and is at most the integer energy.
+            counts = Counter()
+            for values in product(range(-2, 3), repeat=6):
+                x = (values[0], 0) + values[1:]
+                q = sum((x[i]-x[j])**2 for i, j in edges)
+                if q <= 2:
+                    counts[q] += 1
+            self.assertEqual(counts, {0: 1, 2: 2*len(expected)})
