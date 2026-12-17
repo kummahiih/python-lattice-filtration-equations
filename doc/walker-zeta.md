@@ -144,7 +144,7 @@ The usual nonbacktracking Ihara zeta uses a different set of walks.
 On the square the eigenvalues of $P$ are $1,-1,0,0$. Thus
 $Z_P(z)=1/(1-z^2)$. Both poles on the unit circle matter.
 For a finite irreducible chain of period $d$, the eigenvalues
-of modulus one are the $d$th roots of unity, each simple.
+of modulus one are the $d$ solutions of $z^d=1$, each simple.
 Their reciprocals are poles of $Z_P$. A negative eigenvalue
 strictly between $-1$ and zero gives a damped alternation.
 
@@ -157,7 +157,7 @@ extra argument, as in Section 6.
 ## 4. What a deleted determinant measures
 
 For a set $B$ of marked vertices write $I$ for its complement,
-$Q=P_{II}$ and $\Delta_B(z)=\det(I_{\!I}-zQ)$, where $I_{\!I}$ denotes
+$Q=P_{II}$ and $\Delta_B(z)=\det(\mathrm{Id}_I-zQ)$, where $\mathrm{Id}_I$ denotes
 the identity on the interior. Put $\Delta_\varnothing=1/Z_P$.
 A move into $B$ stops the interior walk. **Keep the old transition
 probabilities.** Renormalizing after deletion would describe another walk.
@@ -166,7 +166,7 @@ Block elimination of $I_n-zP$ gives
 
 ```math
 G_{BB}(z)=
-\left(I_B-zP_{BB}-z^2 P_{BI}(I_{\!I}-zQ)^{-1}P_{IB}\right)^{-1}.
+\left(\mathrm{Id}_B-zP_{BB}-z^2 P_{BI}(\mathrm{Id}_I-zQ)^{-1}P_{IB}\right)^{-1}.
 ```
 
 The terms inside count direct steps between marked points and
@@ -243,7 +243,7 @@ the boundary or it leaves another interior walk to finish.
 
 ```math
 E=P_{IB}+QE,\qquad
-E=\sum_{t\ge0}Q^t P_{IB}=(I_{\!I}-Q)^{-1}P_{IB}.
+E=\sum_{t\ge0}Q^t P_{IB}=(\mathrm{Id}_I-Q)^{-1}P_{IB}.
 ```
 
 From each interior point there is a positive probability of reaching
@@ -336,8 +336,8 @@ $n$ relative to 1 tends to $1/n$ for fixed $n$. These limiting ratios
 have a divergent sum.
 
 Now take a snapshot of $k\ge2$ independent walkers at equilibrium.
-Keep it only when all occupy the same number. Independence raises the
-degree to the $k$th power. The conditional location law is
+Keep it only when all occupy the same number. Independence gives a weight proportional
+to the degree raised to the power $k$. The conditional location law is
 
 ```math
 q_{N,k}(n)=\frac{d_N(n)^k}{\sum_{j=1}^N d_N(j)^k}
@@ -360,7 +360,7 @@ Indeed $\tau(n)\le2\sqrt N$ on this range, and counting divisor pairs
 gives $\sum_{n\le N}\tau(n)=\sum_{j\le N}\lfloor N/j\rfloor\le N(1+\log N)$.
 Cauchy–Schwarz applied to $(b_N-b)(b_N+b)$ now gives convergence
 of the squares in $\ell^1$. The function $s\mapsto s^{k/2}$ is
-Lipschitz on $[0,1]$, so the $k$th powers converge in $\ell^1$ too.
+Lipschitz on $[0,1]$, so $b_N^k$ converges to $b^k$ in $\ell^1$ too.
 Normalization gives convergence in total variation.
 
 In the limit the probability of a multiple of $m$ is $m^{-k}$,
@@ -432,7 +432,7 @@ middle karate result means that every single choice can be defeated,
 yet two choices cover all placements. In the next row even knowing
 the working lights in advance would fail for one placement. That
 obstruction persists at later times since $R_{t+1}=P R_t$ and
-$\lVert xP\rVert_*\le\lVert x\rVert_*$.
+$`\lVert xP\rVert_{\ast}\le\lVert x\rVert_{\ast}`$.
 
 ### Certifying a list without enumerating the placements
 
@@ -449,7 +449,8 @@ squared gain is a weighted average of individual squared gains, so
 some start passes individually. This yields the displayed guarantees.
 
 Allowing fractional weights $0\le p_i\le1$ with $\sum_i p_i=m$ gives
-the same minimum. Indeed, for $h$ the $m$th smallest value,
+the same minimum. Indeed, take $h$ to be the value at position $m$ in
+ascending order. Then
 
 ```math
 \sum_i p_i e_i\ge mh-\sum_i\max(h-e_i,0).
@@ -526,7 +527,7 @@ K=(S^2-S^3)/2,\qquad M=400K^2-I_n.
 ```
 
 In coordinates $y=xD^{-1/2}$ the gain is the ordinary length of
-$(yK)_B$ divided by the length of $y$. Write $n_+(C)$ for the number
+$`(yK)_B`$ divided by the length of $y$. Write $`n_+(C)`$ for the number
 of strictly positive eigenvalues of a symmetric matrix, counted with
 multiplicity. The answer for a given $B$ is
 
@@ -595,7 +596,7 @@ $2w_iw_j\le w_i^2+w_j^2$ and symmetry gives
 
 This proves the claim. In the initial walk matrix, $M$ and $M^2$
 are polynomials in $S$ of degrees 6 and 12. Since
-$(S^j)_{ii}=(P^j)_{ii}$, the **initial bound needs only return
+$`(S^j)_{ii}=(P^j)_{ii}`$, the **initial bound needs only return
 probabilities through step 12**. These are precisely coefficients
 of the singleton determinant ratios in Section 4.
 
