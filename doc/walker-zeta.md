@@ -157,8 +157,8 @@ extra argument, as in Section 6.
 ## 4. What a deleted determinant measures
 
 For a set $B$ of marked vertices write $I$ for its complement,
-$Q=P_{II}$ and $\Delta_B(z)=\det(\mathrm{Id}_I-zQ)$, where $\mathrm{Id}_I$ denotes
-the identity on the interior. Put $\Delta_\varnothing=1/Z_P$.
+$Q=P_{II}$ and $\Delta_B(z)=\det(\mathrm{Id}_I-zQ)$, where $`\mathrm{Id}_I`$ denotes
+the identity on the interior. Put $`\Delta_\varnothing=1/Z_P`$.
 A move into $B$ stops the interior walk. **Keep the old transition
 probabilities.** Renormalizing after deletion would describe another walk.
 
