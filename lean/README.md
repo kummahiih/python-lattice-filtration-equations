@@ -866,3 +866,16 @@ complementary signed lift](../doc/integral-samples.md) use additional
 written mathematics and executable checks. The Lean proof does not
 enumerate the four-axis census, construct the matrices or certify
 Python execution.
+
+## CLXXXIV — Return probabilities and integral boundaries
+
+[WalkerZeta.lean](WalkerZeta.lean) checks the two-path divisibility
+criterion, the two square congruences, isolation of a product in a minor,
+a signed scalar moment inequality, a finite weighted lower bound, the
+two-probe implication and an integer four-sector covering identity.
+
+[The chapter](../doc/walker-zeta.md) supplies the matrix, spectral and
+probability arguments, including the use of the sector identity over
+the reals. Positive definiteness, graph data and the two finite searches
+are checked separately in Python. No upstream analytic formalization
+is imported and these arithmetic lemmas do not certify Python execution.
