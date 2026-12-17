@@ -49,6 +49,9 @@ def explicit(n, tau):
     d = {i: sum(a == i for a, _ in arcs) for i in labels}
     for i in labels:
         check(d[i], n//i+tau[i]-2, "degree")
+        # k and zeta(k) cancel in the normalized profile comparison.
+        check(i*d[i]-d[1], i*(tau[i]-2)-n % i+1, "residue comparison")
+        check((i*(tau[i]-2)+1-(i*d[i]-d[1])) % i, n % i, "residue recovery")
         check(sum(F(d[j], len(arcs))*F(1, d[j]) for j in labels if (j, i) in arcs),
               F(d[i], len(arcs)), "stationarity")
     for k in (1, 2, 3):
@@ -102,6 +105,24 @@ def local_factors(tau):
             check(linear, int(n % p == 0)*tau[n], "linear convolution")
 
 
+def residue_profiles(tau):
+    """Finite version of the centered profile and its inverse, using rationals."""
+    for n in (12, 35, 101):
+        labels = range(1, n+1)
+        for k in (3, 5):
+            base = [F(1, i**k) for i in labels]
+            f = [k*F(i*(tau[i]-2)-n % i, i**k) for i in labels]
+            z, total = sum(base), sum(f)
+            g = [(fi-bi*total/z)/z for fi, bi in zip(f, base)]
+            check(sum(g), 0, "centered finite profile")
+            for i in labels:
+                extracted = i*(tau[i]-2)+1-(i**k*g[i-1]-g[0])*z/k
+                check(extracted, n % i, "finite profile inverse")
+        m = lcm(*range(1, 13))
+        for i in range(1, 13):
+            check((m+n % m) % i, n % i, "compatible cutoff")
+
+
 def record(n, tau):
     """Integer sums, with no truncation of the graph or its probabilities."""
     total = moment = two = three = six = 0
@@ -131,6 +152,8 @@ def main():
     print("Checked the arc and filter constructions for N = 2 through 32.")
     local_factors(tau)
     print("Checked the prime-power identity at five primes for labels 1 through 4096.")
+    residue_profiles(tau)
+    print("Checked centered finite profiles and recovered the cutoff residues.")
     print("N W T 10^6*B2 10^6*B3 10^6*Cov 10^6*Cov*W/T")
     for expected in TABLE:
         row = record(expected[0], tau)

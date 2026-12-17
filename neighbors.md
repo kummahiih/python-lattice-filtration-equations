@@ -25,6 +25,49 @@ different question.
   A neighboring use of canonical filtration and lattice geometry, not
   a source for the definition-ranking metric.
 
+## Stationary coincidences on the divisibility graph
+
+The [paper and proof guide](paper/divisibility-walk/README.md) and
+[executable construction](doc/divisibility-walk.md) study two independent
+walkers conditioned to coincide at a single observation time.
+
+- S. M. Shekatkar, C. Bhagwat and G. Ambika,
+  [Divisibility patterns of natural numbers on a complex network](https://doi.org/10.1038/srep14280)
+  (2015), study the same undirected graph. All proper multiples are
+  included, even if an intermediate divisor exists.
+- R. Abiya and G. Ambika,
+  [Patterns of primes and composites on divisibility graph](https://arxiv.org/abs/2010.12153)
+  (2020), describe the degree patterns underlying the dips at primes.
+  The graph, degree formula and prime effect have antecedents.
+- E. Seabrook and L. Wiskott,
+  [A Tutorial on the Spectral Theory of Markov Chains](https://doi.org/10.1162/neco_a_01611)
+  (2023), give context for the stationary law. Conditioning independent
+  draws raises degree weights to a power. First encounters require
+  additional information about paths.
+- S. W. Golomb,
+  [A class of probability distributions on the integers](https://doi.org/10.1016/0022-314X%2870%2990018-1)
+  (1970), treats the classical zeta distribution. Under that law the
+  prime tests are independent and the probability of avoiding every
+  prime gives Euler's product.
+- C. Jia and A. Sankaranarayanan,
+  [The mean square of the divisor function](https://doi.org/10.4064/aa164-2-7)
+  (2014), study the cubic polynomial in the summatory squared divisor
+  count. Only the leading two coefficients are needed here. The draft
+  derives them by elementary hyperbola sums.
+- Z. Kabluchko and A. Marynych,
+  [Divisibility properties of polynomial expressions of random integers](https://arxiv.org/abs/2311.05369)
+  (2023), use compatible residues in probabilistic number theory.
+  The draft recovers residues of a deterministic cutoff from the
+  scaled discrepancy for three or more walkers.
+
+The questions for review concern the finite discrepancy, the covariance
+of fixed prime tests, and the set of possible higher-walker limits. The
+canonical filtration above groups labels of equal degree. Intersections
+with the labelled sublattices of multiples supply the missing information.
+This comparison establishes no priority and uses only the convergent
+zeta series. The [preliminary record](paper/divisibility-walk/preliminary.md)
+and [standalone replay](verify_divisibility_walk.py) give finite checks.
+
 ## Graph expressions, composition, and lazy evaluation
 
 - The project's [pinned python-category-equations dependency](https://github.com/kummahiih/python-category-equations/tree/77fe468c8b05159eb74de25540d649afc9f26395)

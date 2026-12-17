@@ -55,7 +55,9 @@ is imported by the lattice filtration target. It proves reversal of
 divisibility by principal filters, the intersection rule, the two star
 orientations, a power recurrence, the cleared degree-square expansion,
 the covariance identity for a mixture of two products, the sign of a
-local difference and the two parity identities at vertex 2.
+local difference and the two parity identities at vertex 2. It also
+checks the algebra that recovers a remainder by canceling the common
+normalization term in two coordinates of the limiting profile.
 
 The [paper](../paper/divisibility-walk/README.md) gives the analytic
 estimates and the connection with Euclidean lattices. The file assumes

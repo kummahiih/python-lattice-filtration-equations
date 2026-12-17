@@ -2,6 +2,8 @@
 
 [Back to repository README](../README.md)
 
+**[Finite-size bias in stationary coincidences on the divisibility graph](divisibility-walk/README.md)** — research draft for discussion. [PDF](divisibility-walk/divisibility-walk.pdf) · [LaTeX](divisibility-walk/divisibility-walk.tex) · [Executable example](../doc/divisibility-walk.md) · [Independent replay](../verify_divisibility_walk.py).
+
 Independent research preprints, source manuscripts, and reproducibility artifacts. Versioned publications are archived on Zenodo; this repository provides the code and explanatory chapters. These are exploratory research preprints, not claims of independent peer review.
 
 

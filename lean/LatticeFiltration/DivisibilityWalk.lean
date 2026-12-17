@@ -76,4 +76,25 @@ theorem odd_gap (m k : Nat) : 2^k * ((2*m+1)/2)^k = (2*m+1-1)^k := by
   congr 1
   omega
 
+/-- Exact degree comparison before taking powers. -/
+theorem degree_contrast (n N d tau r : Int)
+    (degree : n*d = N + n*(tau-2) - r) :
+    n*d - (N-1) = n*(tau-2) - r + 1 := by
+  omega
+
+/-- In the centered profile, a common normalization term cancels.
+    All values here are integer numerators after clearing denominators. -/
+theorem profile_contrast (n tau k r z : Int) :
+    (k * (n * (tau - 2) - r) - z) - (-k - z) =
+    k * (n * (tau - 2) - r + 1) := by
+  grind
+
+/-- Equal comparisons force equal remainders even for different centers. -/
+theorem remainder_injective {n tau k r s z w : Int} (hk : k ≠ 0)
+    (eq : (k * (n * (tau - 2) - r) - z) - (-k - z) =
+          (k * (n * (tau - 2) - s) - w) - (-k - w)) : r = s := by
+  rw [profile_contrast, profile_contrast] at eq
+  have h := Int.eq_of_mul_eq_mul_left hk eq
+  omega
+
 end DivisibilityWalk

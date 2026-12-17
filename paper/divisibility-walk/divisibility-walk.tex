@@ -1,0 +1,588 @@
+% Standalone source. Run pdflatex twice. The bibliography is embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=23pt,headsep=13pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,booktabs,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{blue}{HTML}{103957}
+\definecolor{teal}{HTML}{006862}
+\definecolor{graytext}{HTML}{4A6372}
+\definecolor{rulegray}{HTML}{A9BFBE}
+\definecolor{pale}{HTML}{EAF5F2}
+\title{Finite-size bias in stationary coincidences on the divisibility graph}
+\author{Pauli Rikula}
+\date{17 December 2026}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdftitle={Finite-size bias in stationary coincidences on the divisibility graph},
+ pdfauthor={Pauli Rikula},
+ pdfsubject={Divisibility, independent random walks and canonical lattice filtrations}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{blue}PROBABILITY\enspace /\enspace NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}Pauli Rikula\enspace /\enspace 17 December 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}Stationary coincidences on the divisibility graph\enspace /\enspace Preprint}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\enspace /\enspace \pageref{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\setlength{\parskip}{6pt plus .6pt minus .4pt}
+\setlength{\parindent}{0pt}
+\linespread{1.095}
+\raggedbottom
+\newcommand{\heading}[2]{\par{\sffamily\bfseries\small\color{teal}#1\par}\vspace{2pt}%
+  {\fontsize{20}{24}\selectfont\bfseries\color{blue}#2\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{blue}#1}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}%
+ \noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+ \setlength{\parskip}{4pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ep}{\varepsilon_N}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsf{doi:\,#1}}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\heading{RESEARCH ARTICLE\enspace /\enspace PRELIMINARY VERSION}{Finite-size bias in stationary coincidences\\on the divisibility graph}
+{\large\textbf{Pauli Rikula}}\enspace\textcolor{graytext}{Independent researcher}
+
+\lead{Abstract.}
+Join distinct integers up to $N$ when one divides the other. Sample independent simple
+random walks at stationarity and condition on their occupying a common vertex. For two
+walkers we give a signed expansion of the common-label law around the zeta distribution
+of exponent two. Its total variation distance is asymptotic to
+$6(\log N)^3/(\pi^4N)$. The leading correction weights integers by the square of their
+divisor count. It makes divisibility by any two fixed distinct primes eventually
+positively correlated. We compute the coefficient and separate the equal leading
+biases at 2 and 3 at the next order. For each fixed number of walkers at least three,
+the distance is of order $1/N$. The possible rescaled errors in the limit
+correspond bijectively to compatible remainders of the cutoff. A lattice
+filtration with labelled intersections recovers the finite probabilities exactly.
+
+\subhead{1\quad What does an even coincidence tell us?}
+On twelve vertices the graph has 23 edges. Give each edge both directions. Draw
+two of the resulting 46 arcs independently and uniformly, with replacement.
+Keep the pair only when both arcs start at the same vertex. Exactly 258 ordered
+pairs survive. Of those, 111 start on an even number, 61 on a multiple of three,
+and 41 on a multiple of six.
+
+\boxnote{\lead{Learning that the common label is even changes the answer.}
+The chance of a multiple of three rises from $61/258$ (23.6\%) to
+$41/111$ (36.9\%). In the limiting distribution both probabilities are $1/9$.
+What makes these divisibility tests depend on one another before the limit?}
+
+Write $\tau(n)$ for the number of positive divisors and $[N]=\{1,\ldots,N\}$,
+where $N\ge2$. The smaller neighbors of $n$ are its proper divisors and the
+larger ones its strict multiples. On this familiar graph \cite{graph,primes} the degree is
+\begin{equation}
+ d_n=d_N(n)=\lfloor N/n\rfloor+\tau(n)-2. \label{eq:degree}
+\end{equation}
+For $n\ge2$ the additive correction $\tau(n)-2$ vanishes precisely at primes.
+In particular, primes above $N/2$ are leaves. This explains a local dip in the
+degree relative to the composite correction, without any monotonicity claim
+about consecutive labels.
+
+A walk chooses a neighbor uniformly. Its stationary mass at $n$ is
+$d_n/\sum_i d_i$ by detailed balance \cite{markov}. Equivalently, every oriented
+edge carries the same stationary flow. For $k$ independent stationary walkers
+observed at one fixed time, the common label $M$ conditional on coincidence has law
+\begin{equation}
+ \mu_{N,k}(n)=d_n^k/W_{N,k},\qquad W_{N,k}=\sum_{i\le N}d_i^k.
+ \label{eq:law}
+\end{equation}
+The conditioning is on a snapshot. First meeting times and their locations
+involve path history and are outside this model.
+
+
+\newpage
+\heading{02\enspace /\enspace THE TWO-WALKER LAW}{Where the missing probability goes}
+Extend finite laws by zero to the positive integers. For $k>1$ set
+$\rho_k(n)=n^{-k}/\zeta(k)$. This classical law satisfies
+$\rho_k(\{n:m\mid n\})=m^{-k}$ by summing over multiples. Thus divisibility by distinct
+primes is independent under $\rho_k$ \cite{golomb}. Avoiding all primes leaves
+only 1, giving $\prod_p(1-p^{-k})=1/\zeta(k)$. These statements use the
+absolutely convergent series alone.
+
+Throughout the two-walker analysis, write $W=W_{N,2}$ and set
+\[
+ L=\log N,\quad Z=\zeta(2)=\pi^2/6,\quad A=1/(6Z)=1/\pi^2,
+ \quad \ep=\frac{A L^3}{ZN}.
+\]
+Define $T(x)=\sum_{n\le x}\tau(n)^2$, $T_N=T(N)$ and
+$\sigma_N(n)=\ind_{n\le N}\tau(n)^2/T_N$. For a signed sequence
+$\nu$ write $\|\nu\|_1=\sum_n|\nu(n)|$. Total variation distance between
+probability laws is half the norm of their difference.
+
+\lead{Theorem 1 (the full distribution).}
+As $N\to\infty$,
+\begin{align}
+ \mu_{N,2}&=(1-\ep)\rho_2+\ep\sigma_N+O_{\ell^1}(L^2/N), \label{eq:mixture}\\
+ d_{\TV}(\mu_{N,2},\rho_2)&=\ep+O(L^2/N). \label{eq:tv}
+\end{align}
+The first error bound controls every event at once, including events that move with $N$.
+
+\begin{proof}
+Put $x_n=N/n$, $c_n=2+\{N/n\}$, so $d_n=x_n+\tau(n)-c_n$ and $2\le c_n<3$.
+Squaring gives, uniformly on $[N]$,
+\begin{equation}
+ d_n^2=x_n^2+\tau(n)^2+2x_n\tau(n)+O(x_n+\tau(n)+1). \label{eq:square}
+\end{equation}
+The last error has absolute sum $O(NL)$, while the cross term sums to
+$O(NL^2)$ by Lemma 2 below. Extending $x_n^2$ to $n>N$ costs $O(N)$.
+The unnormalised measure therefore differs from $ZN^2\rho_2+T_N\sigma_N$
+in $\ell^1$ by $O(NL^2)$. In particular $W=ZN^2+T_N+O(NL^2)$.
+Dividing by total mass changes the normalized approximation by $O(L^2/N)$.
+Lemma 2 gives $T_N/(ZN^2+T_N)=\ep+O(L^2/N)$, since $\ep^2=O(L^2/N)$.
+
+For the sharp constant, $\rho_2(n>\sqrt N)=O(N^{-1/2})$, whereas
+$\sigma_N(n\le\sqrt N)=T(\sqrt N)/T_N=O(N^{-1/2})$.
+The two component laws are thus at distance $1-O(N^{-1/2})$. Apply the
+reverse triangle inequality to \eqref{eq:mixture}.
+\end{proof}
+
+\subhead{Two consequences of the same expansion}
+For fixed $0<u<1$ and the set of primes $\mathcal P$,
+\[
+ \Prob(M>uN)=(1-u)\ep+O_u(L^2/N),\qquad
+ \Prob(M\in\mathcal P)=(1-\ep)\rho_2(\mathcal P)+O(L^2/N).
+\]
+Indeed $T(uN)/T_N=u+O_u(1/L)$, the zeta tail is $O_u(1/N)$, and
+$\sum_{p\le N}\tau(p)^2\le4N$. The finite law moves mass toward large labels,
+but the extra component assigns very little of it to primes.
+
+\newpage
+\heading{03\enspace /\enspace DIVISOR ESTIMATES}{The source of the cubic logarithm}
+\lead{Lemma 2 (classical estimates).}
+For $y\ge1$, let $D(y)=\sum_{n\le y}\tau(n)$ and
+$H(y)=\sum_{n\le y}\tau(n)/n$. With Euler's constant $\gamma$,
+\begin{align}
+ D(y)&=y(\log y+2\gamma-1)+O(\sqrt y),\qquad
+ H(y)=\tfrac12\log^2 y+2\gamma\log y+O(1), \label{eq:h}\\
+ T(y)&=y\{A\log^3 y+B\log^2 y+O(1+\log y)\} \label{eq:t}
+\end{align}
+for an absolute constant $B$. Much sharper estimates for $T$ are known
+\cite{jia}. We include a derivation to specify how much precision is needed.
+
+\begin{proof}
+Counting ordered pairs of product at most $y$ on each side of the
+diagonal gives $D(y)=2\sum_{a\le\sqrt y}\lfloor y/a\rfloor-\lfloor\sqrt y\rfloor^2$.
+The harmonic sum gives the first estimate. Partial summation with weights
+$1/t$ and $(\log t)/t$ gives the second and
+\[
+ J(y):=\sum_{n\le y}\frac{\tau(n)\log n}{n}
+       =\tfrac13\log^3 y+\gamma\log^2 y+O(1).
+\]
+In each case the error integral converges by comparison with
+$\int_1^\infty(1+\log t)t^{-3/2}\,dt$.
+
+Let $\tau_4$ count ordered factorizations into four positive integers.
+Pair the first two factors and the last two. For $u=\sqrt y$, $\ell=\log y$,
+and $c=2\gamma-1$, a second diagonal split gives
+\begin{align*}
+ \sum_{n\le y}\tau_4(n)
+ &=2\sum_{a\le u}\tau(a)D(y/a)-D(u)^2\\
+ &=2y\{(\ell+c)H(u)-J(u)\}-y(\ell/2+c)^2
+    +O\big(y^{3/4}(1+\ell)\big)\\
+ &=y\{\ell^3/6+(2\gamma-\tfrac12)\ell^2+O(1+\ell)\}.
+\end{align*}
+Here the sum of errors from $D(y/a)$ is bounded by a constant times
+$\sqrt y\sum_{a\le u}\tau(a)/\sqrt a=O(y^{3/4}(1+\ell))$ by partial summation.
+
+The local power series for $\tau^2$ is
+\[
+ F(z)=\sum_{r\ge0}(r+1)^2 z^r=\frac{1+z}{(1-z)^3}
+     =\frac{1-z^2}{(1-z)^4}.
+\]
+Comparing prime-power coefficients and using multiplicativity gives
+\[
+ \tau(n)^2=\sum_{q^2\mid n}\mu_{\rm M}(q)\tau_4(n/q^2),
+\]
+where $\mu_{\rm M}$ is the M\"obius function. Sum over $n\le y$ and insert
+the preceding estimate at $y/q^2$.
+The cubic coefficient is $\sum_q\mu_{\rm M}(q)/(6q^2)=1/(6Z)$ and the
+quadratic coefficient is
+\[
+ B=\frac{2\gamma-1/2}{Z}-\sum_{q\ge1}\frac{\mu_{\rm M}(q)\log q}{q^2}.
+\]
+The remaining terms are $O(y(1+\ell))$ since all fixed logarithmic moments
+of $q^{-2}$ converge. Extending the sums in the two coefficients beyond
+$\sqrt y$ costs $O(\sqrt y(1+\ell)^3)$, absorbed in the same bound.
+\end{proof}
+
+
+\newpage
+\heading{04\enspace /\enspace THE FINITE SIEVE}{Why two prime tests become correlated}
+For a prime $p$ set $X_p=\ind_{p\mid M}$ and define
+\[
+ b_p=p^{-2},\qquad h(z)=1-\frac{1}{F(z)}=1-\frac{(1-z)^3}{1+z},
+ \qquad a_p=h(1/p),\qquad
+ \delta_p=a_p-b_p=\frac{4(p-1)}{p(p+1)}.
+\]
+Write $\Bern(t)$ for a Bernoulli law with success probability $t$.
+
+\lead{Theorem 3 (a fixed set of prime tests).}
+For two walkers and every fixed finite set $S$ of primes,
+\begin{equation}
+ \Law((X_p)_{p\in S})=
+ (1-\ep)\bigotimes_{p\in S}\Bern(b_p)+
+ \ep\bigotimes_{p\in S}\Bern(a_p)+O_{\TV,S}(L^2/N).
+ \label{eq:local}
+\end{equation}
+In particular the bias $B_p=\Prob(p\mid M)-b_p$ and the covariance for
+distinct fixed primes $p,q$ satisfy
+\begin{equation}
+ B_p=\ep\delta_p+O_p(L^2/N),\qquad
+ \Cov(X_p,X_q)=\ep\delta_p\delta_q+O_{p,q}(L^2/N). \label{eq:cov}
+\end{equation}
+Both are eventually positive. The constants may depend on the primes.
+
+\begin{proof}
+For $J\subseteq S$ define $T_J(N)=\sum_{n\le N,\,p\mid n\ (\forall p\in J)}\tau(n)^2$.
+Requiring a positive exponent at $p$ replaces $F(z)$ by $F(z)-1$.
+Relative to the unrestricted series the multiplier is $h(z)$. Thus, with
+\[
+ H_J(s)=\prod_{p\in J}h(p^{-s})=\sum_{d\ge1}c_J(d)d^{-s},
+ \qquad T_J(N)=\sum_{d\le N}c_J(d)T(N/d),
+\]
+the second identity follows by coefficient comparison. The series of $h$
+starts $4z-7z^2+8z^3-8z^4+\cdots$, with bounded coefficients. Since $J$
+is finite, $\sum |c_J(d)|d^{-1/2}(1+\log d)^3$ converges. Expand
+\eqref{eq:t} at $N/d$ to obtain
+\begin{equation}
+ \frac{T_J(N)}{N}
+ = A H_J(1)L^3+\big(BH_J(1)+3A H'_J(1)\big)L^2+O_J(1+L).
+ \label{eq:localT}
+\end{equation}
+Indeed, $\sum c_J(d)\log(d)/d=-H'_J(1)$, and replacing the two coefficient
+sums by infinite ones costs $O_J(N^{-1/2}(1+L)^3)$ after division by $N$.
+
+Consequently $T_J(N)/T_N=\prod_{p\in J}a_p+O_J(1/L)$. Inclusion--exclusion
+gives every zero-one pattern under $\sigma_N$. Combining this with
+\eqref{eq:mixture} proves \eqref{eq:local}, since $\ep/L=O(L^2/N)$.
+The covariance of the displayed mixture is
+$\ep(1-\ep)(a_p-b_p)(a_q-b_q)$. A total variation perturbation of size $r$
+changes the covariance of two indicators by at most $3r$.
+\end{proof}
+
+\boxnote{\lead{Interpretation.} Within either product law the two tests are
+independent. The second law raises both success chances. An even answer
+therefore increases the inferred weight of that law, which in turn raises
+the chance of a multiple of three. At $N=3$ the covariance is $-1/36$,
+so the sign requires the large-$N$ qualification.}
+
+\newpage
+\heading{05\enspace /\enspace TWO REFINEMENTS}{A tie at 2 and 3, and a change of rate}
+\lead{Proposition 4 (breaking the tie).}
+The leading coefficients $\delta_2=\delta_3=2/3$ agree. Their biases differ by
+\begin{equation}
+ B_2-B_3=\left(\frac1{18}+\frac{7\log3-5\log2}{6\pi^2}\right)
+             \frac{L^2}{ZN}+O(L/N). \label{eq:tie}
+\end{equation}
+In particular $B_2>B_3$ for all sufficiently large $N$.
+
+\begin{proof}
+Use $g(z)=1-(1-z)^2$. Requiring $p\mid n$ in the sum of $\tau(n)/n$
+has multiplier $g$ since the unrestricted local series for $\tau$ is
+$(1-z)^{-2}$. For fixed $p$ and $N\ge p^2$ this gives
+\[
+ 2\sum_{\substack{n\le N\\ p\mid n}}\frac{\tau(n)}n
+ =\frac4pH(N/p)-\frac2{p^2}H(N/p^2)=g(1/p)L^2+O_p(L).
+\]
+Subtract $b_p$ times the unrestricted sum of \eqref{eq:square} from its
+sum on multiples of $p$. The $x_n^2$ parts cancel up to $O_p(N)$ by
+extending both sums to infinity. By \eqref{eq:localT}, writing $H_p=H_{\{p\}}$,
+\[
+ \frac{W B_p}{N}
+ = A\delta_pL^3+
+ \big[B\delta_p+3A H'_p(1)+g(1/p)-b_p\big]L^2+O_p(L).
+\]
+The two derivatives are $-5\log2/18$ and $-7\log3/18$, respectively.
+The values of $g(1/p)-b_p$ are $1/2$ and $4/9$. Subtracting removes
+$B$ and the cubic term. Now $W=ZN^2(1+O(L^3/N))$ gives \eqref{eq:tie}.
+\end{proof}
+
+\subhead{Adding one more walker}
+\lead{Theorem 5.}
+For each fixed integer $k\ge3$,
+$d_{\TV}(\mu_{N,k},\rho_k)=\Theta_k(1/N)$.
+The signed measures $N(\mu_{N,k}-\rho_k)$ have no single pointwise limit.
+
+\begin{proof}
+Since $|d_n-x_n|\le 4\tau(n)$, the binomial bound gives
+$|d_n^k-x_n^k|\ll_k x_n^{k-1}\tau(n)+\tau(n)^k$.
+The first sum is at most a constant times $N^{k-1}\zeta(k-1)^2$ by
+counting divisor pairs. For the other sum use $\tau(n)\le2\sqrt n$ to get
+\[
+ \sum_{n\le N}\tau(n)^k\le(2\sqrt N)^{k-2}T_N
+       =O_k(N^{k/2}L^3)=o(N^{k-1}).
+\]
+The tail $\sum_{n>N}(N/n)^k$ is $O_k(N)$. Hence
+$W_{N,k}=\zeta(k)N^k+O_k(N^{k-1})$, giving the upper bound after normalization.
+
+For $N\ge4$, $4d_4=4(\lfloor N/4\rfloor+1)\ge N+1$ and $d_1=N-1$.
+Thus $4^k\mu_{N,k}(4)-\mu_{N,k}(1)\ge((N+1)^k-(N-1)^k)/W_{N,k}\gg_k N^{-1}$.
+The same bounded test vanishes on $\rho_k$, proving the lower bound. Finally
+$2d_2$ equals $N$ for even $N$ and $N-1$ for odd $N$. Therefore
+$N(2^k\mu_{N,k}(2)-\mu_{N,k}(1))$ tends to $k/\zeta(k)$ along even cutoffs
+and vanishes along odd ones. This test also vanishes on $\rho_k$.
+\end{proof}
+
+
+\newpage
+\heading{06\enspace /\enspace RESIDUES OF THE CUTOFF}{Which fluctuations can occur?}
+The parity effect has a converse. A first-order fluctuation remembers the
+cutoff modulo \emph{every} fixed label. This gives another role for the
+divisibility order in the problem.
+
+Fix $k\ge3$. A compatible family of remainders is a sequence
+$r=(r_n)_{n\ge1}$ with $0\le r_n<n$ integral and $r_m\equiv r_n\bmod n$
+whenever $n\mid m$. These families form the profinite integers
+$\widehat{\Z}=\varprojlim_n\Z/n\Z$. For an ordinary integer $N$, write
+$r(N)_n=N\bmod n$. Set $Z_k=\zeta(k)$ and define signed sequences
+\[
+ f_r(n)=\frac{k}{n^{k-1}}\left(\tau(n)-2-\frac{r_n}{n}\right),
+ \qquad
+ G_r=\frac{1}{Z_k}\left(f_r-\rho_k\sum_{m\ge1}f_r(m)\right).
+\]
+The series converge absolutely, uniformly in $r$, by the divisor sum
+used in Theorem 5. Each $G_r$ has total mass zero.
+
+\lead{Theorem 6 (all subsequential errors).}
+For each fixed $k\ge3$,
+\begin{equation}
+ \left\|N(\mu_{N,k}-\rho_k)-G_{r(N)}\right\|_1\longrightarrow0.
+ \label{eq:profile}
+\end{equation}
+Along any sequence $N_j\to\infty$ the rescaled errors converge in $\ell^1$
+if and only if $N_j\bmod n$ eventually stabilizes for every fixed $n$.
+Their possible limits are precisely the distinct $G_r$ for $r\in\widehat{\Z}$.
+
+\begin{proof}
+Put $u_N(n)=\ind_{n\le N}d_n^k/N^k$, with the convention that $u_N$
+vanishes off $[N]$. For each fixed $n$, binomial expansion gives
+\[
+ N\big(u_N(n)-n^{-k}\big)=f_{r(N)}(n)+O_{k,n}(1/N).
+\]
+For $K<n\le N$ the sum of absolute values on the left is bounded, up to
+a constant depending on $k$, by
+\[
+ \sum_{n>K}\frac{\tau(n)}{n^{k-1}}+
+ N^{1-k}\sum_{n\le N}\tau(n)^k .
+\]
+The second term tends to zero by Theorem 5. The first also controls the
+tail of $f_{r(N)}$ up to a constant and tends to zero as $K\to\infty$.
+For $n>N$ the extra cost is $O_k(N^{2-k})$. The expansion thus holds
+with $o_{\ell^1}(1)$ remainder. Dividing $u_N$ by its sum gives
+\eqref{eq:profile} because the $f_r$ have uniformly bounded norm.
+
+Stabilization gives convergence by the same uniform tail bound. Conversely
+a single coordinate comparison cancels the normalizing correction. Indeed,
+\begin{equation}
+ n^k G_r(n)-G_r(1)=\frac{k}{Z_k}\big(n(\tau(n)-2)-r_n+1\big).
+ \label{eq:recover}
+\end{equation}
+For fixed $n$ the right side is injective on a finite set of remainders.
+Convergence forces eventual constancy by \eqref{eq:profile}, and the resulting
+family is compatible. Finally let $m_j=\lcm(1,\ldots,j)$. Taking
+$N_j=m_j+r_{m_j}$ realizes every compatible family in the limit.
+\end{proof}
+
+For example, the comparison at label 3 is $3^kG_r(3)-G_r(1)=k(1-r_3)/Z_k$.
+Its sign distinguishes the three residue classes $0,1,2$ in that order.
+
+\newpage
+\heading{07\enspace /\enspace TWO EXACT CONSTRUCTIONS}{From divisibility to a filtered lattice}
+\lead{Proposition 7.}
+The graph is recovered both from strict inclusions of coordinate sublattices
+and from a sum of directed star terms. A weighted canonical filtration with
+labelled intersection ranks recovers the coincidence law for every integer $k\ge1$.
+
+\subhead{All multiples, including nonadjacent levels of the order}
+Let $F_m=\bigoplus_{m\mid i,\,i\le N}\Z e_i$ in $\Z^N$, for positive $m$, and
+let $P_m$ retain just those coordinates. These are saturated direct summands
+and integral projectors. For $1\le i,j\le N$,
+\[
+ F_j\subseteq F_i\ \Longleftrightarrow\ i\mid j,\qquad
+ F_i\cap F_j=F_{\lcm(i,j)},\qquad P_iP_j=P_{\lcm(i,j)}.
+\]
+The witness for necessity is $e_j$. Sufficiency follows by transitivity.
+The last two identities hold also when the least common multiple exceeds $N$,
+in which case the corresponding sublattice and map are zero. Taking both
+orientations of every strict inclusion gives the walk graph. Restricting to
+cover relations would lose, for instance, the edge from 1 to 4.
+
+In the companion category equations let $C(i)$ be a named vertex, $+$ overlay
+terms, and $*$ connect the left outputs to the right inputs. Use
+\[
+ S_i=\sum_{2\le a\le N/i}C(ai),\qquad
+ E_N=\sum_{i\le N/2}\big(C(i)*S_i+S_i*C(i)\big).
+\]
+Each arc occurs once because the smaller endpoint determines its star.
+This proves equality of expanded arc sets. The projector equation above
+gives equality of typed integral maps. If $Ue_i=\sum_{j\sim i} e_{(i,j)}$
+in the Euclidean lattice of arcs and $R$ reverses arcs, the adjacency
+matrix is $U^{\mathsf T}RU$, the degree matrix is $D=U^{\mathsf T}U$, and
+the walk matrix is $D^{-1}U^{\mathsf T}RU$.
+
+\subhead{A metric for the common label}
+Send $e_i$ to $(Ue_i)^{\otimes k}$ in the lattice on ordered arc tuples.
+The supports are disjoint, with $d_i^k$ unit entries each. The induced Gram
+matrix is $\diag(d_i^k)$. For the distinct degrees $s_1<\cdots<s_t$, let
+$L_j$ retain the coordinates with $d_i\le s_j$ and take $L_0=0$.
+This is the canonical filtration in increasing log-covolume per rank
+\cite{grayson}. Each quotient is a cubic lattice scaled by $s_j^{k/2}$.
+A rank-$a$ sublattice has volume at least $s_j^{ka/2}$ by Cauchy--Binet,
+since an integral basis matrix has a nonzero maximal minor. This gives
+semistable quotients with strictly increasing slopes.
+
+Put $r_j(m)=\rk(L_j\cap F_m)$. Counting the selected labels in each block gives
+\begin{equation}
+ \Prob(m\mid M)=\frac{\sum_j s_j^k(r_j(m)-r_{j-1}(m))}
+                       {\sum_j s_j^k(r_j(1)-r_{j-1}(1))}. \label{eq:rank}
+\end{equation}
+Subtracting probabilities of strict multiples in descending order recovers
+every point mass. In particular these ranks and weights suffice for the
+coordinate comparisons in Theorem 6. The chain alone loses information. At $N=12$, labels 5
+and 9 occupy the same degree-two block, although just one is prime.
+
+
+\newpage
+\heading{08\enspace /\enspace FINITE CHECKS}{An exact count and a slow limit}
+At $N=12$, the degree sequence in label order is
+$(11,6,4,4,2,4,1,3,2,3,1,5)$. For the even filter, the block calculation
+in \eqref{eq:rank} is as follows.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Degree $s_j$ & 1 & 2 & 3 & 4 & 5 & 6 & 11\\
+\midrule
+All labels added & 2 & 2 & 2 & 3 & 1 & 1 & 1 \\
+Even labels added & 0 & 0 & 2 & 2 & 1 & 1 & 0\\
+Ordered pairs on even labels & 0 & 0 & 18 & 32 & 25 & 36 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This recovers the 111 pairs on even labels. The same calculation gives
+61 and 41 pairs for filters 3 and 6. With $C=\Cov(X_2,X_3)$, this yields
+$C=41/258-(111/258)(61/258)=423/7396$.
+
+\subhead{A ratio that tests the predicted coefficient}
+By \eqref{eq:cov} and \eqref{eq:t}, $R=CW/T_N$ tends to
+$\delta_2\delta_3=4/9$ with an $O(1/\log N)$ error. This ratio uses the
+exact divisor moment, so its computation requires no estimates of a zeta value.
+The last four columns below are in millionths, rounded from exact fractions.
+
+\begin{center}
+{\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$N$ & $W$ & $T_N$ & $10^6B_2$ & $10^6B_3$ & $10^6 C$ & $10^6 R$\\
+\midrule
+12 & 258 & 123 & 180233 & 125323 & 57193 & 119966\\
+100 & 18648 & 3046 & 89768 & 65744 & 32521 & 199095\\
+1000 & 1720474 & 75083 & 29105 & 24039 & 13295 & 304635\\
+10000 & 166206398 & 1504136 & 6537 & 5693 & 3343 & 369347\\
+100000 & 16480743392 & 26324772 & 1193 & 1066 & 640 & 400822\\
+1000000 & 1645447662100 & 421094344 & 194 & 177 & 107 & 418300\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Even at one million vertices $R$ is about $0.4183$, still below $0.4444$.
+An exact table can expose a wrong coefficient or implementation. The
+asymptotic conclusion rests on the estimates in Sections 2--4.
+
+\subhead{Computational scope}
+The \href{https://github.com/kummahiih/python-lattice-filtration-equations}{companion repository}
+provides \texttt{verify\_divisibility\_walk.py}. Run it with Python 3.12
+and no arguments. A divisor sieve increments all multiples of each index,
+using $O(N\log N)$ operations and $O(N)$ storage. It recomputes the table
+with integer sums and rational rounding. For $2\le N\le32$ an independent
+all-pairs construction checks arcs, stationary flow, tuple counts and
+filter intersections. Further checks cover local coefficient identities
+and the inverse formula for finite centered profiles.
+
+The library example evaluates the actual category terms and canonical
+filtration separately. The Lean file \texttt{DivisibilityWalk.lean}
+verifies divisibility and intersection lemmas, the two star orientations
+and selected algebraic identities. The limit estimates, the lattice
+argument and the correctness of the programs remain outside that formalization.
+
+\newpage
+\heading{09\enspace /\enspace CONTEXT AND LIMITS}{What the calculation uses}
+The graph and its prime patterns have been studied directly
+\cite{graph,primes}. The probability rule for a stationary snapshot follows
+from the elementary reversible walk \cite{markov}. The Euler product and
+the independence of prime tests under the zeta distribution are classical
+\cite{golomb}. The divisor estimate \cite{jia} and lattice semistability
+\cite{grayson} enter in different ways. The former controls the total
+size of the discrepancy, while the latter certifies a finite computation
+of each labelled event.
+
+Compatible residues are standard in probabilistic number theory. For
+example, Kabluchko and Marynych \cite{residues} use integer adeles in the
+study of polynomial values of random integers. Here the cutoff itself is
+deterministic. Equation \eqref{eq:recover} reads its limiting residues
+from the signed error of the coincidence probabilities.
+
+The results proposed for examination are the signed approximation
+\eqref{eq:mixture}, the fixed-prime coefficients \eqref{eq:cov} and
+\eqref{eq:tie}, and the classification \eqref{eq:profile}. No priority
+claim is made. Only real exponents in the convergence range are used.
+
+\subhead{A question left open}
+How far may the primes grow with $N$ while the positive covariance
+asymptotic remains valid? The proof holds each prime fixed. If $p,q\le N$
+are distinct and $pq>N$, the events are disjoint and the covariance is
+strictly negative. Uniform estimates would have to account for this change.
+
+{\small
+\renewcommand{\refname}{\large\sffamily\color{teal}References}
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{graph} S.~M. Shekatkar, C. Bhagwat and G. Ambika.
+Divisibility patterns of natural numbers on a complex network.
+\emph{Scientific Reports} \textbf{5} (2015), 14280.
+\doi{10.1038/srep14280}.
+\bibitem{primes} R. Abiya and G. Ambika.
+Patterns of primes and composites on divisibility graph.
+\href{https://arxiv.org/abs/2010.12153}{arXiv:2010.12153} (2020).
+\bibitem{markov} E. Seabrook and L. Wiskott.
+A tutorial on the spectral theory of Markov chains.
+\emph{Neural Computation} \textbf{35} (2023), 1713--1796.
+\href{https://doi.org/10.1162/neco_a_01611}{\textsf{doi:\,10.1162/neco\_a\_01611}}.
+\bibitem{golomb} S.~W. Golomb.
+A class of probability distributions on the integers.
+\emph{Journal of Number Theory} \textbf{2} (1970), 189--192.
+\doi{10.1016/0022-314X(70)90018-1}.
+\bibitem{jia} C. Jia and A. Sankaranarayanan.
+The mean square of the divisor function.
+\emph{Acta Arithmetica} \textbf{164} (2014), 181--208.
+\doi{10.4064/aa164-2-7}.
+\bibitem{grayson} D.~R. Grayson.
+Reduction theory using semistability.
+\emph{Commentarii Mathematici Helvetici} \textbf{59} (1984), 600--634.
+\doi{10.1007/BF02566369}.
+\bibitem{residues} Z. Kabluchko and A. Marynych.
+Divisibility properties of polynomial expressions of random integers.
+\href{https://arxiv.org/abs/2311.05369}{arXiv:2311.05369} (2023).
+\end{thebibliography}
+\lead{AI assistance.}
+The motivating graph and questions came from the author. OpenAI's ChatGPT
+assisted substantially with the derivations, literature search, writing,
+code and computational checks. This preliminary version is for review.
+}
+\label{last}
+\end{document}
