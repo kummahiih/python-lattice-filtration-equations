@@ -48,6 +48,20 @@ lake build
   formal proof of the Euclidean extension theorem or the symbolic
   checker or the real invariant-subspace exclusion in the equal-family proof.
 
+## Divisibility walk paper
+
+[LatticeFiltration/DivisibilityWalk.lean](LatticeFiltration/DivisibilityWalk.lean)
+is imported by the lattice filtration target. It proves reversal of
+divisibility by principal filters, the intersection rule, the two star
+orientations, a power recurrence, the cleared degree-square expansion,
+the covariance identity for a mixture of two products, the sign of a
+local difference and the two parity identities at vertex 2.
+
+The [paper](../paper/divisibility-walk/README.md) gives the analytic
+estimates and the connection with Euclidean lattices. The file assumes
+the degree relation in the expansion lemma. It does not formalize
+asymptotics, the general canonical filtration theorem or Python execution.
+
 ## Scope
 
 The predicate model generalizes finite sets, but does not formalize Python
