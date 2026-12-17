@@ -3,7 +3,8 @@
 Pauli Rikula · Independent researcher · Draft for discussion · 17 December 2026
 
 [PDF](divisibility-walk.pdf) · [LaTeX](divisibility-walk.tex) ·
-[BibTeX](references.bib) · [Preliminary counts](preliminary.md) ·
+[BibTeX](references.bib) · [Proof coverage](CLAIM_MAP.md) ·
+[Preliminary counts](preliminary.md) ·
 [Research neighbors](../../neighbors.md#stationary-coincidences-on-the-divisibility-graph)
 
 ## The question
@@ -15,6 +16,9 @@ is known to be even. In the limit both probabilities are 1/9.
 
 The draft asks why the finite probabilities differ. For two walkers
 the leading correction weights each label by its squared divisor count.
+Theorem 1A bounds the discrepancy for **every set of labels**. At a
+million labels the worst error of the two-component approximation is
+65.70 parts per million, within the bound of 131 parts per million.
 For three or more, the first correction remembers the cutoff modulo
 every fixed label. The paper separates these questions from the known
 divisibility graph, Euler product and zeta distribution.
@@ -41,9 +45,12 @@ python -m lattice_filtration_equations.divisibility_walk
 python -m doctest doc/divisibility-walk.md
 python -m unittest discover -s tests -p test_divisibility_walk.py
 lake build
+lake env leanchecker -v LatticeFiltration.DivisibilityFinite LatticeFiltration.DivisibilityWalk
 ```
 
-The [Lean lemmas](../../lean/LatticeFiltration/DivisibilityWalk.lean)
+The [finite proof](../../lean/LatticeFiltration/DivisibilityFinite.lean)
+derives Theorem 1A from graph adjacency and proves the weighted count
+by degree blocks. The [additional lemmas](../../lean/LatticeFiltration/DivisibilityWalk.lean)
 include filter intersections, star orientations, the covariance identity
 and cancellation of the normalizing term in a residue comparison.
 The analytic limits, geometric interpretation and Python implementation

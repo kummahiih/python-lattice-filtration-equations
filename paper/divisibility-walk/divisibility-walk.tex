@@ -60,8 +60,9 @@
 \lead{Abstract.}
 Join distinct integers up to $N$ when one divides the other. Sample independent simple
 random walks at stationarity and condition on their occupying a common vertex. For two
-walkers we give a signed expansion of the common-label law around the zeta distribution
-of exponent two. Its total variation distance is asymptotic to
+walkers we prove in Lean a finite error bound for every event. We then derive a
+signed expansion around the zeta distribution of exponent two. The total
+variation distance is asymptotic to
 $6(\log N)^3/(\pi^4N)$. The leading correction weights integers by the square of their
 divisor count. It makes divisibility by any two fixed distinct primes eventually
 positively correlated. We compute the coefficient and separate the equal leading
@@ -106,7 +107,66 @@ involve path history and are outside this model.
 
 
 \newpage
-\heading{02\enspace /\enspace THE TWO-WALKER LAW}{Where the missing probability goes}
+\heading{02A\enspace /\enspace A FINITE THEOREM}{An error bound for every event}
+The first approximation uses integer counts only. Starting with the adjacency
+matrix $A_{ij}$ of the graph, put
+\[
+ w_i=\sum_{j,\ell\le N} A_{ij}A_{i\ell}=d_i^2,\qquad
+ v_i=\lfloor N^2/i^2\rfloor+\tau(i)^2,\qquad
+ Q_N=\sum_{i\le N}\lfloor N/i\rfloor\tau(i).
+\]
+Let $W=\sum w_i$, $V=\sum v_i$ and write $w(E),v(E)$ for sums on a set
+$E\subseteq[N]$. A divisor of $i$ and a multiplier at most $N/i$ specify
+an ordered triple of product at most $N$, so $Q_N$ counts such triples.
+
+\lead{Theorem 1A (finite sieve).}
+For $2\le N\le 2^h$, $h$ an integer, and every event $E$,
+\begin{align}
+ \sum_{i\le N}|w_i-v_i|
+   &\le 2Q_N+2N\le D_{N,h}:=2N\big((h+1)^2+1\big),\label{eq:finite}\\
+ |Vw(E)-Wv(E)|&\le V D_{N,h}.\label{eq:event}
+\end{align}
+Here $W\ge(N-1)^2$ and $V\ge N^2+1$ by the contribution at 1. Dividing
+\eqref{eq:event} by $VW$ bounds the probability error by $D_{N,h}/W$.
+
+\begin{proof}
+Write $a=\lfloor N/i\rfloor$, $t=\tau(i)$ and $f=\lfloor N^2/i^2\rfloor$.
+Then $a^2\le f\le a^2+2a$. For $i>1$ we have $a\ge1,t\ge2$ and
+\[
+ w_i-v_i=a^2-f+2at-4a-4t+4.
+\]
+This lies between $-2at-2$ and $2at+2$ since
+$4at+6-6a-4t=(a-1)(4t-6)\ge0$. At 1 the absolute difference is exactly
+$2N$. Summation proves the first inequality.
+
+For $x\ge1$, the term at 1 and the $h$ blocks $2^j<i\le 2^{j+1}$
+give $\sum_{i\le N}\lfloor x/i\rfloor\le(h+1)x$. Counting by divisors gives
+$\sum_{i\le b}\tau(i)\le(h+1)b$ for $b\le N$. Summation by parts against
+the decreasing weights $\lfloor N/i\rfloor$ yields
+$Q_N\le(h+1)\sum_{i\le N}\lfloor N/i\rfloor\le(h+1)^2N$.
+
+Let $P=\sum_i(w_i-v_i)_+$ and $R=\sum_i(v_i-w_i)_+$, with $x_+=\max(x,0)$.
+Then $-R\le w(E)-v(E)\le P$ and $-P\le V-W\le R$.
+Use $Vw(E)-Wv(E)=V(w(E)-v(E))+(V-W)v(E)$ and $0\le v(E)\le V$.
+The absolute value is at most $V(P+R)$, proving \eqref{eq:event}.
+\end{proof}
+
+\subhead{How accurate is this approximation?}
+For $N=10^6$ the verifier gives $Q_N=106030594$. Using $2Q_N+2N$
+in place of $D_{N,h}$ bounds the error on every event by less than
+131 parts per million. The actual worst error is about 65.70 parts per
+million. To compute it, sum the positive values of $Vw_i-Wv_i$ and divide
+by $VW$. This choice of labels maximizes the signed discrepancy, and its
+complement gives the negative extreme because the total is zero.
+
+\boxnote{\lead{Formal scope.}
+The Lean declarations \texttt{finite\_l1}, \texttt{finite\_sieve} and
+\texttt{totals} prove the integer bounds above starting from adjacency.
+The choice $h=\lceil\log_2N\rceil$ gives the order needed below. The next
+step passes from finite counts to infinite series by written analysis.}
+
+\newpage
+\heading{02B\enspace /\enspace THE TWO-WALKER LAW}{Where the missing probability goes}
 Extend finite laws by zero to the positive integers. For $k>1$ set
 $\rho_k(n)=n^{-k}/\zeta(k)$. This classical law satisfies
 $\rho_k(\{n:m\mid n\})=m^{-k}$ by summing over multiples. Thus divisibility by distinct
@@ -124,7 +184,7 @@ $\sigma_N(n)=\ind_{n\le N}\tau(n)^2/T_N$. For a signed sequence
 $\nu$ write $\|\nu\|_1=\sum_n|\nu(n)|$. Total variation distance between
 probability laws is half the norm of their difference.
 
-\lead{Theorem 1 (the full distribution).}
+\lead{Theorem 1B (the full distribution).}
 As $N\to\infty$,
 \begin{align}
  \mu_{N,2}&=(1-\ep)\rho_2+\ep\sigma_N+O_{\ell^1}(L^2/N), \label{eq:mixture}\\
@@ -138,10 +198,12 @@ Squaring gives, uniformly on $[N]$,
 \begin{equation}
  d_n^2=x_n^2+\tau(n)^2+2x_n\tau(n)+O(x_n+\tau(n)+1). \label{eq:square}
 \end{equation}
-The last error has absolute sum $O(NL)$, while the cross term sums to
-$O(NL^2)$ by Lemma 2 below. Extending $x_n^2$ to $n>N$ costs $O(N)$.
-The unnormalised measure therefore differs from $ZN^2\rho_2+T_N\sigma_N$
-in $\ell^1$ by $O(NL^2)$. In particular $W=ZN^2+T_N+O(NL^2)$.
+The last error has absolute sum $O(NL)$ by Lemma 2. We retain the cross
+term for Section 5. For the full law apply \eqref{eq:finite} with
+$h=\lceil\log_2N\rceil$. Removing the floors in $v_n$ costs at most $N$,
+and extending $x_n^2$ to $n>N$ costs $O(N)$. Thus the unnormalised measure
+differs from $ZN^2\rho_2+T_N\sigma_N$ in $\ell^1$ by $O(NL^2)$.
+In particular $W=ZN^2+T_N+O(NL^2)$.
 Dividing by total mass changes the normalized approximation by $O(L^2/N)$.
 Lemma 2 gives $T_N/(ZN^2+T_N)=\ep+O(L^2/N)$, since $\ep^2=O(L^2/N)$.
 
@@ -516,10 +578,11 @@ filter intersections. Further checks cover local coefficient identities
 and the inverse formula for finite centered profiles.
 
 The library example evaluates the actual category terms and canonical
-filtration separately. The Lean file \texttt{DivisibilityWalk.lean}
-verifies divisibility and intersection lemmas, the two star orientations
-and selected algebraic identities. The limit estimates, the lattice
-argument and the correctness of the programs remain outside that formalization.
+filtration separately. The Lean module \texttt{DivisibilityFinite} proves
+Theorem 1A and the weighted counting identity behind \eqref{eq:rank}.
+The module \texttt{DivisibilityWalk} verifies filter and star lemmas and
+selected algebraic identities. The analytic limits, semistability argument
+and correctness of the programs remain outside that formalization.
 
 \newpage
 \heading{09\enspace /\enspace CONTEXT AND LIMITS}{What the calculation uses}
@@ -538,7 +601,8 @@ study of polynomial values of random integers. Here the cutoff itself is
 deterministic. Equation \eqref{eq:recover} reads its limiting residues
 from the signed error of the coincidence probabilities.
 
-The results proposed for examination are the signed approximation
+The results proposed for examination are the finite bounds
+\eqref{eq:finite}--\eqref{eq:event}, the signed approximation
 \eqref{eq:mixture}, the fixed-prime coefficients \eqref{eq:cov} and
 \eqref{eq:tie}, and the classification \eqref{eq:profile}. No priority
 claim is made. Only real exponents in the convergence range are used.

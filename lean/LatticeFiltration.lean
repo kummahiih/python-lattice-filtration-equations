@@ -1,4 +1,5 @@
 import LatticeFiltration.DivisibilityWalk
+import LatticeFiltration.DivisibilityFinite
 import GraphAlgebra
 import Std.Tactic
 

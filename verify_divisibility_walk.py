@@ -69,6 +69,17 @@ def explicit(n, tau):
         for m in labels:
             by_block = sum(r**k * sum(d[i] == r for i in sets[m]) for r in set(d.values()))
             check(by_block, sum(counts[i] for i in sets[m]), "filtered mass")
+    w = {i: d[i]**2 for i in labels}
+    v = {i: n*n//(i*i)+tau[i]**2 for i in labels}
+    error = sum(abs(w[i]-v[i]) for i in labels)
+    triples = sum(n//i*tau[i] for i in labels)
+    exponent = (n-1).bit_length()
+    bound = 2*n*((exponent+1)**2+1)
+    check(error <= 2*triples+2*n <= bound, True, "finite error bound")
+    total, model = sum(w.values()), sum(v.values())
+    # The set of all positive differences attains the largest event discrepancy.
+    maximum = sum(max(0, model*w[i]-total*v[i]) for i in labels)
+    check(maximum <= model*error, True, "normalized event bound")
     if n == 3:
         weights = [d[i]**2 for i in labels]
         check(-F(weights[1]*weights[2], sum(weights)**2), F(-1, 36),
@@ -145,6 +156,27 @@ def record(n, tau):
     return (n, total, moment, *rounded)
 
 
+def million_label_error(tau):
+    """Reproduce the finite guarantee and its extremal event in Section 2A."""
+    n = 10**6
+    labels = range(1, n+1)
+    total = model = triples = 0
+    for i in labels:
+        total += (n//i+tau[i]-2)**2
+        model += n*n//(i*i)+tau[i]**2
+        triples += n//i*tau[i]
+    check((total, model, triples), (1645447662100, 1645353700974, 106030594),
+          "finite totals")
+    positive = sum(max(0, model*(n//i+tau[i]-2)**2-total*(n*n//(i*i)+tau[i]**2))
+                   for i in labels)
+    check(positive, 177868774432896829644, "extremal discrepancy")
+    actual = F(positive, total*model)
+    guarantee = F(2*triples+2*n, total)
+    check(actual <= guarantee < F(131, 10**6), True, "parts per million bound")
+    check(round(actual*10**8), 6570, "hundredths of a part per million")
+    print("At one million labels the maximum event error is 65.70 ppm, below 131 ppm.")
+
+
 def main():
     tau = divisors(10**6)
     for n in range(2, 33):
@@ -154,6 +186,7 @@ def main():
     print("Checked the prime-power identity at five primes for labels 1 through 4096.")
     residue_profiles(tau)
     print("Checked centered finite profiles and recovered the cutoff residues.")
+    million_label_error(tau)
     print("N W T 10^6*B2 10^6*B3 10^6*Cov 10^6*Cov*W/T")
     for expected in TABLE:
         row = record(expected[0], tau)

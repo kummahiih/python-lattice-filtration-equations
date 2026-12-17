@@ -99,7 +99,10 @@ and the probabilities.
 
 ```
 
-The [Lean lemmas](../lean/LatticeFiltration/DivisibilityWalk.lean)
+The [finite Lean proof](../lean/LatticeFiltration/DivisibilityFinite.lean)
+starts with adjacency, proves the event bound in Theorem 1A and checks
+the weighted sum by degree blocks. The [claim map](../paper/divisibility-walk/CLAIM_MAP.md)
+lists the scope of each declaration. The [other Lean lemmas](../lean/LatticeFiltration/DivisibilityWalk.lean)
 include the filter identities and arithmetic used in the covariance
 and parity arguments. The analytic proofs are in the manuscript.
 The dense worked example accepts 2 to 32 labels. The standalone

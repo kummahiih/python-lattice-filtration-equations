@@ -50,6 +50,14 @@ lake build
 
 ## Divisibility walk paper
 
+[DivisibilityFinite.lean](LatticeFiltration/DivisibilityFinite.lean)
+proves Theorem 1A for every finite cutoff of at least two. It derives
+the degree and arc-pair formulas from adjacency, bounds the total
+absolute discrepancy, then bounds every event after clearing the
+normalizing denominators. It also recovers the selected weight by
+degree blocks. See the [claim map](../paper/divisibility-walk/CLAIM_MAP.md)
+for declarations, hypotheses, scope and kernel replay commands.
+
 [LatticeFiltration/DivisibilityWalk.lean](LatticeFiltration/DivisibilityWalk.lean)
 is imported by the lattice filtration target. It proves reversal of
 divisibility by principal filters, the intersection rule, the two star

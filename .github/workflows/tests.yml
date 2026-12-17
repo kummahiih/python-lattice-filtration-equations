@@ -265,3 +265,5 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build formalization
         run: lake build
+      - name: Replay the two divisibility walk modules in the Lean kernel
+        run: lake env leanchecker -v LatticeFiltration.DivisibilityFinite LatticeFiltration.DivisibilityWalk
