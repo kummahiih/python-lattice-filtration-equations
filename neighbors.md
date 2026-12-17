@@ -60,6 +60,21 @@ walkers conditioned to coincide at a single observation time.
   The draft recovers residues of a deterministic cutoff from the
   scaled discrepancy for three or more walkers.
 
+The [equation minimization study](doc/divisibility-minimum.md) uses
+standard covering methods on the two copies of the vertex set indexing
+the rows and columns of the connection matrix.
+
+- D. O. Theis, [On some lower bounds on the number of bicliques needed to cover a bipartite graph](https://arxiv.org/abs/0708.1174),
+  provides background for incompatible edges and covering lower bounds.
+- S. Iván, Á. D. Lelkes, J. Nagy-György, B. Szörényi and G. Turán,
+  [Biclique coverings, rectifier networks and the cost of epsilon-removal](https://arxiv.org/abs/1406.0017),
+  study covers weighted by the sizes of their sides. The expression
+  metric here also charges operations and restores both exposed port sets.
+- D. Chistikov, S. Iván, A. Lubiw and J. Shallit,
+  [Fractional coverings, greedy coverings, and rectifier networks](https://arxiv.org/abs/1509.07588),
+  give context for the edge prices used as a lower-bound certificate.
+  The finite certificate in this repository uses integer arithmetic.
+
 The questions for review concern the finite discrepancy, the covariance
 of fixed prime tests, and the set of possible higher-walker limits. The
 canonical filtration above groups labels of equal degree. Intersections

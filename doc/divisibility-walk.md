@@ -4,6 +4,9 @@
 [Worked implementation](../src/lattice_filtration_equations/divisibility_walk.py) ·
 [Independent tests](../tests/test_divisibility_walk.py)
 
+The [minimization study](divisibility-minimum.md) reduces the twelve-label
+network to ten connections and preserves both exposed boundaries.
+
 Join two different labels whenever one divides the other. Consider the
 ordinary uniform-neighbor walk in equilibrium. Retain a snapshot of two
 independent walkers only if they have the same label. How much does an

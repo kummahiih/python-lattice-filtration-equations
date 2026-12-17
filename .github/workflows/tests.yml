@@ -58,6 +58,7 @@ jobs:
       - run: python -m doctest -v doc/*.md
       - run: python -m lattice_filtration_equations.examples
       - run: python -m lattice_filtration_equations.divisibility_walk
+      - run: python -m lattice_filtration_equations.divisibility_minimum
       - run: python -m lattice_filtration_equations.advanced_examples
       - run: python -m lattice_filtration_equations.dual_examples
       - run: python -m lattice_filtration_equations.coupled_examples
@@ -265,5 +266,5 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build formalization
         run: lake build
-      - name: Replay the two divisibility walk modules in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.DivisibilityFinite LatticeFiltration.DivisibilityWalk
+      - name: Replay the divisibility walk modules in the Lean kernel
+        run: lake env leanchecker -v LatticeFiltration.DivisibilityFinite LatticeFiltration.DivisibilityWalk LatticeFiltration.DivisibilityMinimum

@@ -30,6 +30,8 @@
 
 [The divisibility network](../divisibility-walk.md) has two exact constructions using category stars and inclusions of coordinate sublattices. Compare its canonical filtration with the filters of multiples and recover weighted probabilities. Run [divisibility_walk.py](../../src/lattice_filtration_equations/divisibility_walk.py) with `python -m lattice_filtration_equations.divisibility_walk`.
 
+[Minimizing the walk equation](../divisibility-minimum.md) uses the unit block of successive canonical filtrations and exact rectangle covers. Run [divisibility_minimum.py](../../src/lattice_filtration_equations/divisibility_minimum.py) with `python -m lattice_filtration_equations.divisibility_minimum`.
+
 ## Kernel and Fourier examples
 
 155. [CLV — Finite weighted kernels and arithmetic domains](../weighted-kernels.md). Compare normalization on orbits, certify rational operators, and distinguish exact agreement from integral output. Run [weighted_kernels.py](../../src/lattice_filtration_equations/weighted_kernels.py) with `python -m lattice_filtration_equations.weighted_kernels`.

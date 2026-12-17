@@ -50,6 +50,14 @@ lake build
 
 ## Divisibility walk paper
 
+The [minimization follow-up](../doc/divisibility-minimum.md) has its own
+[DivisibilityMinimum.lean](LatticeFiltration/DivisibilityMinimum.lean).
+It models positive expressions in the existing GraphAlgebra semantics.
+The one-way lower bound and leaf characterization apply at general
+cutoffs. For twelve labels it proves a lower bound of ten connections,
+the explicit matching expression's ordinary arcs and both exposed port
+sets. The weighted cost certificate is checked separately in Python.
+
 [DivisibilityFinite.lean](LatticeFiltration/DivisibilityFinite.lean)
 proves Theorem 1A for every finite cutoff of at least two. It derives
 the degree and arc-pair formulas from adjacency, bounds the total

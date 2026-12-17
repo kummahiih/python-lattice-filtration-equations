@@ -23,6 +23,15 @@ For three or more, the first correction remembers the cutoff modulo
 every fixed label. The paper separates these questions from the known
 divisibility graph, Euler product and zeta distribution.
 
+## Follow-up study
+
+[Minimizing the walk equation](../../doc/divisibility-minimum.md) extends
+Section 7. A [separate Lean proof](../../lean/LatticeFiltration/DivisibilityMinimum.lean)
+establishes the minimum of ten products for twelve labels in the positive
+language. The [solver](../../src/lattice_filtration_equations/divisibility_minimum.py)
+also optimizes the tree cost in a specified symmetric form. This follow-up
+is separate from the manuscript and its two-module replay.
+
 ## Reading and replay
 
 1. [Count ordered arcs by hand](preliminary.md) at twelve labels.
