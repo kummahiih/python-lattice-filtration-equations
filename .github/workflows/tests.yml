@@ -176,6 +176,7 @@ jobs:
       - run: python -m lattice_filtration_equations.shell_correction
       - run: python -m lattice_filtration_equations.shell_designs
       - run: python -m lattice_filtration_equations.integral_samples
+      - run: python -m lattice_filtration_equations.walker_zeta
       - run: python -m lattice_filtration_equations.packing_covering
       - run: python -m lattice_filtration_equations.quantization
       - run: python -m lattice_filtration_equations.filtration_concentration

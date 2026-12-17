@@ -89,3 +89,7 @@
 182. [CLXXXII — The fewest readings for one unknown error](../shell-designs.md) Verify the three families of optimal schedules and count all four-axis index profiles. Run [shell_designs.py](../../src/lattice_filtration_equations/shell_designs.py) with `python -m lattice_filtration_equations.shell_designs`.
 
 183. [CLXXXIII — Correcting one reading with the least integral index](../integral-samples.md) Construct complementary signed checks and locate even-valued errors with integer syndromes. Run [integral_samples.py](../../src/lattice_filtration_equations/integral_samples.py) with `python -m lattice_filtration_equations.integral_samples`.
+
+## Random walks and port lattices
+
+184. [CLXXXIV — What can a walker tell us about the boundary?](../walker-zeta.md) Recover hitting probabilities and the integral domain from deleted walk determinants. Compare two port placements and check a [partial observation experiment](../../src/lattice_filtration_equations/walker_observations.py). Run [walker_zeta.py](../../src/lattice_filtration_equations/walker_zeta.py) with `python -m lattice_filtration_equations.walker_zeta`.
