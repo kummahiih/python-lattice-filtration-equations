@@ -77,10 +77,11 @@ where every original edge must be kept.
 
 ## A family of normalizers
 
-For real $s\gt1$ let $F_r(s)$ be the limit of the sum of the $s$th
-powers of degrees divided by $N^s$. At $s=k$ this normalizes the
-limiting collision weights. Write $W_0=1$, let $W_r$ be the proportion
-surviving the first $r$ primes and put $b_i=W_{i-1}/p_i$.
+For real $s\gt1$, divide every degree by $N$, raise the results to the
+power $s$, and sum. Let $F_r(s)$ be the limit as $N$ grows. At $s=k$
+this normalizes the limiting collision weights. Write $W_0=1$, let
+$W_r$ be the proportion surviving the first $r$ primes and put
+$b_i=W_{i-1}/p_i$.
 
 ```math
 W_r=\prod_{i\le r}(1-1/p_i),\qquad
