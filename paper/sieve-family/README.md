@@ -9,27 +9,26 @@ of them change where two independent walkers are likely to be found
 together at a fixed time? It does, even when both choices use exactly
 the same number of category products.
 
-- Pages 1–3 define the graph, derive the conditional probability of a shared label and show how the Riemann zeta function arises before pruning.
-- **Page 4, equations (6)–(8)** gives the fully pruned finite sum, the first seven prime terms of its infinite series and the limiting walker probabilities in label order. It also gives the limit as the exponent grows.
-- Page 5 explains why the pole disappears and why the order of the limits matters at one.
-- Pages 6–8 give the minimum product count and characterize the limiting prime weights by coverage inequalities. The construction fixes one parent per composite at every cutoff.
-- Pages 9–11 prove the two-walker distance bound and explain the finite checks. The optimization is restricted to uniform moves with a hub and one active prime parent per composite.
+## Where the zeta function appears
 
-## Reproduce the results
+- Page 2 derives the Riemann zeta function from the full graph. The reciprocal of the limiting fraction of agreements at the hub gives zeta at the number of walkers.
+- Pages 3–4 show how pruning changes the series, starting with the effect of processing 2.
+- **Page 5, equations (6)–(8)** gives the fully pruned sum, its infinite series and the conditional probabilities. Page 6 explains the limits at one.
+- Pages 7–11 give the minimum constructions, characterize attainable weights and compare the two-walker laws. Pages 12–13 describe the checks, references and scope.
 
-The paper cites [the computation and proof sources at revision c8af4c3](https://github.com/kummahiih/python-lattice-filtration-equations/tree/c8af4c3d30e772712641d8d06722119ae59b90d0). The finite replay uses only Python's standard library. Run it from the repository root.
+## Verify the paper
+
+The [standalone verification repository](https://github.com/kummahiih/prime-sieve-functions) contains the complete paper, its numerical replay and the Lean project, including the finite error bound for the unpruned zeta sum. The paper cites [the exact code revision](https://github.com/kummahiih/prime-sieve-functions/tree/a0c860811523dacd2afd2a0fdf91200dd53c0369). In a checkout of that repository run
 
 ```bash
 python3 -I -S -B verify_sieve_family.py
+python3 -I -S -B -m unittest discover -s tests -v
+bash check-lean.sh
 ```
 
-The [verifier](../../verify_sieve_family.py) counts the seven prime weights
-over a full period of 510,510 integers. It checks the finite-stage coefficients,
-the million-label signs and distances, the enclosure of the infinite sum,
-and the limiting root bracket. It also checks all quota vectors in a small
-block. A wrong rounding or an ambiguous sign fails the run. The root
-[replay manifest](../../certxiv.json) includes the four earlier scripts
-because automatic discovery is limited to three Python scripts.
+The Python checks need only the standard library. The Lean project uses the pinned toolchain and no external packages. The [claim map](CLAIM_MAP.md) distinguishes checked finite statements from the analytic proofs.
+
+## Reproduce the library examples here
 
 With the [project installed](../../README.md#install-and-run) and the
 repository's pinned Lean 4.34.0 toolchain available, run
