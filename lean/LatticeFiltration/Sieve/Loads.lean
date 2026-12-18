@@ -149,6 +149,18 @@ theorem dominate (N : Nat) (rows : List (Nat × Nat)) (ord : Ordered rows)
     rw [List.map_cons,List.map_cons,move,move]
     exact Nat.le_trans step last
 
+theorem assigned_le_covered {f : Nat → Nat} {N : Nat}
+    (ok : ∀ n, 1 < n → n ≤ N → ¬ Prime n → 1 < f n ∧ f n < n ∧ f n ∣ n)
+    (T : List Nat) : assignedCount N f T ≤ size N T := by
+  apply mono
+  intro n _ bn
+  unfold flag
+  split
+  next h =>
+    have u := ok n h.1 bn h.2.1
+    rw [ite_eq_left (show Covers T n from ⟨f n,h.2.2,u.2⟩)]; exact Nat.le_refl _
+  next => omega
+
 theorem majorization {N : Nat} {f : Nat → Nat} {rows : List (Nat × Nat)}
     (ok : ∀ n, 1 < n → n ≤ N → ¬ Prime n → 1 < f n ∧ f n < n ∧ f n ∣ n)
     (ord : Ordered rows)
@@ -156,15 +168,7 @@ theorem majorization {N : Nat} {f : Nat → Nat} {rows : List (Nat × Nat)}
     assignedCount N f (rows.map Prod.snd) ≤ assignedCount N root (rows.map Prod.fst) := by
   have t := dominate N rows ord [] (by simp [Primes]) (by simp)
   simp only [List.nil_append] at t
-  apply Nat.le_trans _ (Nat.le_trans t _)
-  · apply mono
-    intro n _ bn
-    unfold flag
-    split
-    next h =>
-      have u := ok n h.1 bn h.2.1
-      rw [ite_eq_left (show Covers _ n from ⟨f n,h.2.2,u.2⟩)]; exact Nat.le_refl _
-    next => omega
+  apply Nat.le_trans (assigned_le_covered ok _) (Nat.le_trans t _)
   apply mono
   intro n _ _
   unfold flag

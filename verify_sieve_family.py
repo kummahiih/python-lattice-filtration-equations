@@ -7,6 +7,7 @@ short calculations. Integer intervals at scale Q handle the million-label sums.
 from array import array
 from collections import Counter
 from fractions import Fraction
+from itertools import product
 from math import isqrt
 
 
@@ -106,6 +107,27 @@ def check_edges():
     print("Selected stages at every N from 2 through 200 passed.")
 
 
+def check_capacity():
+    """All partial allocations versus every row-subset inequality on [25,36)."""
+    rows = (2, 3, 5)
+    block = range(25, 36)
+    possible = {(0, 0, 0)}
+    for n in block:
+        # Keep the option of leaving n unused. Each new tuple assigns it once.
+        extra = {tuple(a + (i == j) for j, a in enumerate(v))
+                 for v in possible for i, p in enumerate(rows) if n % p == 0}
+        possible.update(extra)
+    capacities = {}
+    for mask in range(1, 1 << len(rows)):
+        subset = tuple(i for i in range(len(rows)) if mask & (1 << i))
+        capacities[subset] = sum(any(n % rows[i] == 0 for i in subset) for n in block)
+    bounded = {v for v in product(range(len(block) + 1), repeat=len(rows))
+               if all(sum(v[i] for i in subset) <= count
+                      for subset, count in capacities.items())}
+    check(bounded == possible and len(bounded) == 84, "row inequalities versus explicit partial allocations")
+    print("Feasible quota vectors on [25,36)", len(bounded))
+
+
 def stages(primes):
     # r -> (last prime, F_r(2) rounded to 8 places)
     expected = {0: (0, "1.64493407"), 1: (2, "1.30842514"),
@@ -180,6 +202,7 @@ def limits(primes, n):
 
 def main():
     check_edges()
+    check_capacity()
     n = 1_000_000
     full, thin, least, primes = graph(n)
     active = [p for p in primes if p*p <= n]
