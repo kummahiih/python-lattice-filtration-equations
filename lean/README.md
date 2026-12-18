@@ -911,3 +911,25 @@ probability arguments, including the use of the sector identity over
 the reals. Positive definiteness, graph data and the two finite searches
 are checked separately in Python. No upstream analytic formalization
 is imported and these arithmetic lemmas do not certify Python execution.
+
+## CLXXXV — Recognizing the sieve
+
+[HubEquation.lean](LatticeFiltration/HubEquation.lean) composes the two
+residual bounds in GraphAlgebra. It classifies the possible middle
+states for a loopless target with full ordinary boundaries. It proves
+that restriction preserves union and connection when the identity
+port is kept, and supplies the adjunction with inclusion. The budget
+equivalence concerns arbitrary positive middle expressions with the
+two outer hub factors fixed. A separate theorem recovers a balanced
+ordinary state from the edges observed using one fresh label.
+
+[Switches.lean](LatticeFiltration/Switches.lean) checks two specific
+degree-preserving switches of the twelve-label sieve. It proves equality
+of all positive degree powers, lower bounds of eight and eleven products,
+and matching expressions including their boundaries. It reuses the
+[rectangle argument](LatticeFiltration/DivisibilityMinimum.lean).
+
+[Chapter CLXXXV](../doc/sieve-walk.md) derives the probability formulas.
+The [independent verifier](../verify_sieve_walk.py) checks the finite
+census and the separation results. The Lean files do not certify the
+Python enumeration or an unrestricted minimum tree cost.

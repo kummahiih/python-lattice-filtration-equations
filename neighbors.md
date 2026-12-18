@@ -83,6 +83,25 @@ This comparison establishes no priority and uses only the convergent
 zeta series. The [preliminary record](paper/divisibility-walk/preliminary.md)
 and [standalone replay](verify_divisibility_walk.py) give finite checks.
 
+## Recognizing the sieve
+
+[Chapter CLXXXV](doc/sieve-walk.md) fixes the twelve labeled degrees and
+compares the corresponding canonical filtration, minimum product counts
+and return probabilities. The [356 representatives](doc/data/sieve-census.csv)
+and [independent checks](verify_sieve_walk.py) concern this finite family.
+
+- Emily Riehl, [Yoneda embedding, Corollary 3.15](https://math.jhu.edu/~eriehl/survey.pdf).
+  Full faithfulness specializes to containment of the filters of multiples.
+- [Liftings and extensions in a quantaloid, page 8](https://www-lmpa.univ-littoral.fr/~stubbe/PDF/PGModulesSLHomeos.pdf).
+  These right adjoints motivate the two successive bounds on a middle
+  factor using [categorical residuation](doc/residuation.md).
+- Michael D. Barrus, [On 2-switches and isomorphism classes](https://arxiv.org/abs/1110.4977).
+  A switch preserves every labeled degree. Here the two examples change
+  the minimum number of products for a graph with that same degree vector.
+- The [biclique cover references above](#stationary-coincidences-on-the-divisibility-graph)
+  give context for the covering certificates. [Chapter CLXXXIV](doc/walker-zeta.md)
+  supplies the walk determinant and the relation between traces and returns.
+
 ## Graph expressions, composition, and lazy evaluation
 
 - The project's [pinned python-category-equations dependency](https://github.com/kummahiih/python-category-equations/tree/77fe468c8b05159eb74de25540d649afc9f26395)
