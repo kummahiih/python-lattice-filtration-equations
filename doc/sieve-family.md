@@ -1,6 +1,13 @@
-# CLXXXVI — One prime sieve, a family of zeta functions
+# CLXXXVI — The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning
 
 [Previous chapter](sieve-walk.md) · [Paper and proof guide](../paper/sieve-family/README.md) · [Runnable module](../src/lattice_filtration_equations/sieve_family.py) · [Offline replay](../verify_sieve_family.py)
+
+The paper opens with a reconstruction theorem. When primes act in increasing
+order, the exact limiting probabilities of walker agreement recover the
+processed primes and the original zeta series even after the labels are
+erased. This chapter builds the degree lattice that supplies those
+probabilities. The [reconstruction tests](https://github.com/kummahiih/prime-sieve-functions/blob/03133af32d8eda1e4053cd66fda8486a35d226ea/tests/test_decode.py)
+check the inverse calculation.
 
 The label 6 receives arrows from both 2 and 3. Either arrow proves
 compositeness. Delete one. What can an observer tell from the location

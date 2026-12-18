@@ -2,11 +2,11 @@
 
 [Back to repository README](../README.md)
 
-**[One Prime Sieve, a Family of Zeta Functions](sieve-family/README.md)** — research preprint for review. [PDF](sieve-family/sieve-family.pdf) · [LaTeX](sieve-family/sieve-family.tex) · [Proof map](sieve-family/CLAIM_MAP.md) · [Executable chapter](../doc/sieve-family.md) · [Offline replay](../verify_sieve_family.py).
+**[The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning](sieve-family/README.md)** · [PDF](sieve-family/sieve-family.pdf) · [LaTeX](sieve-family/sieve-family.tex) · [Proof map](sieve-family/CLAIM_MAP.md) · [Executable chapter](../doc/sieve-family.md) · [Offline replay](../verify_sieve_family.py).
 
 **[Finite-size bias in stationary coincidences on the divisibility graph](divisibility-walk/README.md)** — research draft for discussion. [PDF](divisibility-walk/divisibility-walk.pdf) · [LaTeX](divisibility-walk/divisibility-walk.tex) · [Executable example](../doc/divisibility-walk.md) · [Independent replay](../verify_divisibility_walk.py).
 
-Independent research preprints, source manuscripts, and reproducibility artifacts. Versioned publications are archived on Zenodo; this repository provides the code and explanatory chapters. These are exploratory research preprints, not claims of independent peer review.
+The papers below include source manuscripts, executable examples and reproducibility materials. Links to archived versions and verification records are provided where available.
 
 
 **[Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants (preprint v1)](https://zenodo.org/records/24938394)** — exact online lattice invariants, inspired by Esko Ukkonen's online suffix-tree construction. The manuscript includes an AI-assistance disclosure.

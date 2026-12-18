@@ -1,4 +1,4 @@
-"""Reproduce the finite tables in One Prime Sieve, a Family of Zeta Functions.
+"""Reproduce the finite tables in The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning.
 
 Run with Python 3.12, standard library only. No imports from the implementation,
 files, network, floating-point arithmetic or random choices. Fractions handle

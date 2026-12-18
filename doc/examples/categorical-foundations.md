@@ -102,4 +102,4 @@
 
 185. [CLXXXV — Can a walker recognize the sieve?](../sieve-walk.md) Hold the degree lattice fixed, solve the hub equation and compare the return probabilities of [356 graph shapes](../data/sieve-census.csv). Run [sieve_walk.py](../../src/lattice_filtration_equations/sieve_walk.py) with `python -m lattice_filtration_equations.sieve_walk` or [verify the census](../../verify_sieve_walk.py) with the standard library.
 
-186. [CLXXXVI — One prime sieve, a family of zeta functions](../sieve-family.md) Keep the prime test fixed while changing the degree lattice. Run [sieve_family.py](../../src/lattice_filtration_equations/sieve_family.py) with `python -m lattice_filtration_equations.sieve_family` or [replay the paper](../../verify_sieve_family.py) with the standard library.
+186. [CLXXXVI — The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning](../sieve-family.md) Keep the prime test fixed while changing the degree lattice. Run [sieve_family.py](../../src/lattice_filtration_equations/sieve_family.py) with `python -m lattice_filtration_equations.sieve_family` or [replay the paper](../../verify_sieve_family.py) with the standard library.

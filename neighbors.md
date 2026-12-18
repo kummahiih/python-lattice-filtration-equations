@@ -105,7 +105,7 @@ and [independent checks](verify_sieve_walk.py) concern this finite family.
 ## Zeta functions from a prime sieve
 
 [Chapter CLXXXVI](doc/sieve-family.md) fixes the prime test and changes
-the degrees. The [preprint](paper/sieve-family/README.md) uses the graph
+the degrees. The [paper](paper/sieve-family/README.md) uses the graph
 and stationary-law references above. Its [claim map](paper/sieve-family/CLAIM_MAP.md)
 gives the scope of each formal check.
 
