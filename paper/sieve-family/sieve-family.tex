@@ -33,7 +33,7 @@
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\lpf}{\mathrm{lpf}}
-\newcommand{\codeurl}{https://github.com/kummahiih/prime-sieve-functions/tree/037e0570974e4b823ecf96826058234f47b647c8}
+\newcommand{\codeurl}{https://github.com/kummahiih/prime-sieve-functions/tree/6caf8052b6e1219c2b589efc6972b4980d69399e}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsf{#1}}}
 \begin{document}
 \color{ink}
@@ -43,7 +43,7 @@
 {\large\textbf{Pauli Rikula}}\enspace {\sffamily\color{muted}Independent researcher}\par
 \vspace{6pt}
 \begin{abstract}
-Run $k$ independent stationary walkers on a graph with a vertex adjacent to every other vertex. Among observations where all walkers agree, what fraction occur at this hub? The reciprocal is a sum of powers of relative degrees. We use this single experiment to derive a family of functions from graphs. Full divisibility gives the Riemann zeta function. Keeping only the least prime divisor of each composite gives one plus the limiting probability that $k$ independent uniform integers share a least prime divisor. Intermediate graphs interpolate between these counts. We derive the singular behavior at one, characterize the limiting weights for a class of minimum sieves and find the closest two-walker law to the zeta distribution in that class. We also show how integer walker experiments determine the functions at real exponents above one.
+Run $k$ independent stationary walkers on a graph with a universal hub. Among observations where all walkers agree, what fraction occur at the hub? The reciprocal is a sum of powers of relative degrees. The divisibility graph gives the Riemann zeta function. Pruning in increasing prime order changes this sum but preserves enough information to reconstruct the original series. One exact limiting distribution of agreement locations suffices, even with the vertex labels and pruning stage erased. We give a rule that recovers the processed primes and reconstructs every term of the zeta series. In the fully pruned graph the new sum equals one plus the limiting probability that $k$ independent uniform integers share a least prime divisor. We also characterize the weights attainable in a class of minimum sieves and find the closest two-walker law to the zeta distribution in that class.
 \end{abstract}
 
 \sub{1\enspace One experiment on different graphs}
@@ -71,7 +71,7 @@ Draw $U_1,\ldots,U_k$ independently and uniformly from all labels. Write $\Gamma
 \[
  \boxed{\displaystyle Z_{G,N}(k)=\mathbb E\big|\Gamma(U_1)\cap\cdots\cap\Gamma(U_k)\big|.}
 \]
-Thus every graph supplies the same two readings, a conditional probability and an expected count. \hyperref[sec:zeta]{Section 2} computes them on two graphs. \hyperref[sec:pruned]{Section 5} expands the minimum example and \hyperref[sec:general]{Section 13} goes beyond sieves.
+\hyperref[sec:zeta]{Section 2} computes both readings on two graphs. \hyperref[sec:pruned]{Section 5} expands the least-prime series. \hyperref[sec:decode]{Theorem 8 on page 14} reconstructs the original zeta series from the ranked probabilities.
 
 \chapterhead{2}{Two graphs, one calculation}\label{sec:zeta}
 Join each $x$ to its larger multiples up to $N$. Regard the edges as pointing from divisor to multiple for counting, then forget the direction for walking. Keep the hub. An integer above 1 is prime precisely when it has no incoming arrow from a label above 1. This test survives if every composite keeps at least one such parent.
@@ -181,6 +181,9 @@ For fixed $s>1$ the sequence decreases strictly from $\zeta(s)$ to
 The same limit holds if $r=r(N)\to\infty$ as $N\to\infty$.
 
 \lead{Proof.} The Euler product \cite{dlmf} sums $x^{-s}$ over $\mathcal R_r$ and 1. Removing 1 gives \eqref{eq:family}. For instance $F_1(s)=1+2^{-s}(1-2^{-s})\zeta(s)$. Every row shrinks or stays unchanged and row $p_{r+1}^2$ loses positive density when $p_{r+1}$ acts. This proves strict decrease. For either limit each fixed row eventually follows its completed rule. Outgoing powers are bounded by $x^{-s}$, so dominated convergence and the uniform incoming bound of Section 2 apply.\done
+
+\sub{What survives pruning?}
+The raw sum changes. Yet each processed prime removes just one geometric factor from the sum over surviving integers. \hyperref[sec:decode]{Theorem 8} shows how to identify those factors and restore the original series, even at full pruning, from the ranked walker probabilities alone.
 
 \chapterhead{5}{The fully pruned sieve, term by term}\label{sec:pruned}
 Give each composite just its least prime divisor as a parent and retain all hub edges. Write $\pi(y)$ for the number of primes at most $y$ and $\lpf(n)$ for the least prime divisor of $n>1$.
@@ -432,7 +435,7 @@ Degree at 2 & Degree at 3 & $Z(m)$ & Distance to $Q$\\
 \end{tabular}
 \end{center}
 
-\lead{Proof of optimality.} For each candidate take the set on which its law exceeds $Q$. Among the 168 active primes the first set contains none and the second contains only 2. Section 14 specifies the integer checks for these strict signs. All labels outside the active primes have fixed degrees across assignments.
+\lead{Proof of optimality.} For each candidate take the set on which its law exceeds $Q$. Among the 168 active primes the first set contains none and the second contains only 2. Section 16 specifies the integer checks for these strict signs. All labels outside the active primes have fixed degrees across assignments.
 
 If $u_1\le435914$, the numerator on the first set is fixed. By \eqref{eq:cap} the denominator is at most $Z(435914)$. Hence the excess there is at least the first candidate's distance.
 
@@ -512,9 +515,79 @@ Conversely, fix $w_1=1$ and any $w_x\in[0,1]$ for $x>1$ with $\sum_x w_x^s<\inft
 \]
 For $N\ge2^x$ the number of children of $x$ is $\floor{w_xN}-\floor{w_x(2^x-1)}$. Otherwise it is zero. Dividing by $N$ gives a quantity bounded by $w_x$ and converging to it. Each label has at most $1+\log_2N$ smaller neighbors including the hub. Their normalized $s$-power sum is at most $N^{1-s}(1+\log_2N)^s\to0$. The norm argument of Section 2 now proves the claim. In a minimum sieve, divisibility restricts these choices exactly as in Theorem 5 for the stated parent class.
 
-\chapterhead{14}{Evidence and scope}
+\chapterhead{14}{Recovering zeta after pruning}\label{sec:decode}
+Theorem 1 shows that $F_r(s)$ strictly decreases with pruning. What information survives? Suppose the observer knows the rule of Section 3, but receives neither the vertex labels nor the number of primes processed. Even the list of primes need not be supplied.
+
+\lead{Theorem 8.} At any stage $r=0,1,\ldots,\infty$ of the increasing-prime sieve, fix one known integer $k\ge2$. The ranked positive probabilities of the limiting common label, conditional on agreement of $k$ walkers, determine the processed primes and the remaining integers free of those primes. A single procedure reconstructs the unpruned weights $1/n$ with their multiplicities, and hence $\zeta(s)$ for every real $s>1$.
+
+\sub{From the probabilities to a stopping rule}
+Write the ranked probabilities as $u_0>u_1>u_2>\cdots$. The hub is the unique largest. Set $a_i=(u_i/u_0)^{1/k}$ for $i\ge1$. By Section 4, these are the non-hub weights in the order
+\[
+ b_1,\ldots,b_r,\quad W_r/n\quad(n\in\mathcal R_r\text{ in increasing order}).
+\]
+For $r=\infty$ only the $b_i$ occur. This order is strict since $b_{i+1}/b_i=(p_i-1)/p_{i+1}<1$ and the first term after a finite prefix is $W_r/p_{r+1}=b_{r+1}$.
+
+Start with $R=1$ and $i=1$. At each step compute
+\[
+ \boxed{\displaystyle p=\frac{R}{a_i},\qquad T=\frac{R-a_i}{a_{i+1}}.}
+\]
+If $T$ is an integer, record $p$, replace $R$ by $R-a_i$ and advance one place. Otherwise stop, keeping $a_i$ as the first entry of the remaining list.
+
+\lead{Proof.} At a processed prime $p_i$ we have $R=W_{i-1}$ by induction. Then $p=p_i$ and $R-a_i=W_i$. The next weight is $W_i/p_{i+1}$ even at the last processed step, so $T=p_{i+1}$.
+
+At the first unprocessed prime $p=p_{r+1}$ put $q=p_{r+2}$. The first two integers in $\mathcal R_r$ are $p,q$. Indeed a composite there is at least $p^2$, whereas $q<2p\le p^2$ by Bertrand's postulate. Consequently $a_i=R/p$, $a_{i+1}=R/q$ and $T=q(p-1)/p$ is nonintegral since $p\nmid q$. Thus the procedure stops exactly here. At full pruning it records every prime.
+
+At a finite stop the remaining ratios $R/a_j$, $j\ge i$, are precisely the integers in $\mathcal R_r$. Adjoin 1. Multiply each of these integers by every product of powers of the recorded primes, including the empty product. Unique factorization produces each positive integer once. At full pruning use just 1 with all finite products of the recovered prime powers. Taking reciprocals proves the assertion.\done
+
+\sub{Exactly how many ratios are needed?}
+\lead{Corollary.} To recognize a finite stage $r$ from an initial segment of the ordered ratios $u_i/u_0$, the sharp length is $r+2$.
+
+\lead{Proof.} The first $r+1$ weights are $b_1,\ldots,b_{r+1}$, the same as at every later stage. These ratios cannot distinguish the stages. The next weight is $W_r/p_{r+2}$ at stage $r$ and $W_{r+1}/p_{r+2}$ at every later stage. The first failed test uses exactly this extra weight and also distinguishes $r$ from earlier stages.\done
+
+No finite prefix of ratios certifies $r=\infty$. This statement concerns ratios alone. The absolute hub probability $1/F_r(k)$ already distinguishes the stages if their values are known, by strict decrease in Theorem 1.
+
+\chapterhead{15}{What stays the same}
+\sub{Two walkers with the labels erased}
+After 2 and 3 act, divide the four largest non-hub probabilities by the hub probability. The resulting ratios are $1/4$, $1/36$, $1/225$ and $1/441$. Take square roots and apply the rule.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$R$ & $a_i$ & $a_{i+1}$ & $R/a_i$ & $(R-a_i)/a_{i+1}$ & Decision\\
+\midrule
+$1$ & $1/2$ & $1/6$ & $2$ & $3$ & Record 2\\
+$1/2$ & $1/6$ & $1/15$ & $3$ & $5$ & Record 3\\
+$1/3$ & $1/15$ & $1/21$ & $5$ & $28/5$ & Stop before 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining ratios give $5,7,11,13,17,19,23,25,\ldots$. For example, 300 returns exactly once as $25\cdot2^2\cdot3$. In the fully pruned graph the fourth weight is $4/105$ instead of $1/21$. The third test now gives 7, so we record 5 and continue.
+
+\sub{The invariant and the changing normalizer}
+Let $D$ be the set of recorded primes and $U$ the remaining integers including 1. At full pruning take $U=\{1\}$. Theorem 8 gives the same function at every stage,
+\begin{equation}
+ \boxed{\displaystyle \mathcal I(s)=
+ \left(\sum_{n\in U}n^{-s}\right)\prod_{p\in D}(1-p^{-s})^{-1}
+ =\zeta(s),\qquad s>1.}
+ \label{eq:recovered}
+\end{equation}
+Initially the sum supplies the whole series. At full pruning the product supplies it. At intermediate stages each processed prime moves one geometric factor from the sum to the product. For finite $r$, \eqref{eq:family} gives the equivalent formula
+\[
+ \mathcal I(s)=\frac{F_r(s)-1-\sum_{i\le r}b_i^s+W_r^s}
+ {W_r^s\prod_{i\le r}(1-p_i^{-s})}.
+\]
+The denominator tends to zero as $r\to\infty$. The reconstruction in \eqref{eq:recovered} still works at the endpoint.
+
+\sub{What data are needed?}
+One exact ranked law suffices. Alternatively, all scalar observations $F_r(k)$ for $k=2,3,\ldots$ determine the weights. Subtract 1 and any powers already recovered. If $S_k$ is the remaining sum and $a$ its largest weight, then $a^k\le S_k\le a^{k-2}S_2$. Hence $S_k^{1/k}\to a$. Repetition gives the ranked list.
+
+The integer test assumes exact limiting data and can be sensitive to rounding. The \href{https://github.com/kummahiih/prime-sieve-functions/blob/6caf8052b6e1219c2b589efc6972b4980d69399e/tests/test_decode.py}{independent tests} check stages 0 through 53 and recover each integer through 257 exactly once.
+
+\sub{Why the pruning order matters}
+Minimum cost alone does not ensure recovery. Give each multiple of 12 to 3 instead of 2. The first two weights become $5/12,1/4$. The first candidate $R/a_1=12/5$ is no longer a prime. The two-walker sum drops by $(1/2)^2+(1/6)^2-(5/12)^2-(1/4)^2=1/24$ in the limit. In the extreme case $\theta=0$ of Theorem 4, only the hub has positive limiting probability.
+
+\chapterhead{16}{Evidence and scope}
 \sub{Reproducing the numerical statements}
-The verification repository \href{https://github.com/kummahiih/prime-sieve-functions}{\texttt{kummahiih/prime-sieve-functions}} at \href{\codeurl}{revision \texttt{037e057}} includes \href{https://github.com/kummahiih/prime-sieve-functions/blob/037e0570974e4b823ecf96826058234f47b647c8/verify_sieve_family.py}{\texttt{verify\_sieve\_family.py}}. From its root, run \texttt{python3 -I -S -B verify\_sieve\_family.py}. It uses only the Python standard library.
+The verification repository \href{https://github.com/kummahiih/prime-sieve-functions}{\texttt{kummahiih/prime-sieve-functions}} at \href{\codeurl}{revision \texttt{6caf805}} includes \href{https://github.com/kummahiih/prime-sieve-functions/blob/6caf8052b6e1219c2b589efc6972b4980d69399e/verify_sieve_family.py}{\texttt{verify\_sieve\_family.py}}. From its root, run \texttt{python3 -I -S -B verify\_sieve\_family.py}. It uses only the Python standard library.
 
 For the full graph, the exact values of $Z_{N,0}(2)$ at $N=100,1000,10^4,10^6$ are $1.8648$, $1.720474$, $1.66206398$ and $1.6454476621$. The limit is $\zeta(2)\approx1.64493407$ \cite{dlmf}. At $N=15$ the sums of squared degrees are $382,298,290,284,240$ for the full graph, the stage after 2, least prime, least prime with 6 reassigned to 3, and the square rule of Section 13, respectively. At one million labels we obtain
 
@@ -534,23 +607,23 @@ Reciprocal waits & $4N^2\sum_{x\le N}x^{-2}$ & 0.000000607927\\
 The script counts first strikes over $510{,}510$ integers for the seven primes in \eqref{eq:expanded}. It also computes degrees by visiting proper multiples. It encloses $q$ using $\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating series bounds. With $D_2=\sum_x d_x^2$, the active-prime sign at $p$ is the sign of $d_p^2p^2-qD_2$. Both endpoints must agree. Rounding each contribution outwards at scale $10^{28}$ bounds the sum of positive excesses. The tail of $Z$ beyond primes through $N$ is at most $(\prod_{p\le N}(1-1/p))^2/N$ by integral comparison. Bisection with both extreme inputs bounds the root in Theorem 7. The root increases with either $Z$ or $q$. The script rejects any interval crossing a displayed rounding boundary.
 
 \sub{What has been proved in Lean}
-For $k\ge2$, $R=\lceil\sqrt N\rceil$ and $m=\lceil\log_2 N\rceil$, the \href{https://github.com/kummahiih/prime-sieve-functions/blob/037e0570974e4b823ecf96826058234f47b647c8/lean/LatticeFiltration/Sieve/Zeta.lean}{finite comparison} in Lean gives, after division by $N^k$,
+For $k\ge2$, $R=\lceil\sqrt N\rceil$ and $m=\lceil\log_2 N\rceil$, the \href{https://github.com/kummahiih/prime-sieve-functions/blob/6caf8052b6e1219c2b589efc6972b4980d69399e/lean/LatticeFiltration/Sieve/Zeta.lean}{finite comparison} in Lean gives, after division by $N^k$,
 \[
  \frac{1}{N^k}\sum_{x\le N}\left|d_{N,0}(x)^k-\floor{N/x}^k\right|
  \le\frac{3k(2R+2)(m+1)}N.
 \]
-The bound vanishes for fixed $k$. The \href{https://github.com/kummahiih/prime-sieve-functions/blob/037e0570974e4b823ecf96826058234f47b647c8/lean/LatticeFiltration/Sieve/Walk.lean}{walker proofs} count ordered edge samples, verify the reciprocal hub identity \eqref{eq:law} and count tuples with a shared least prime as in Section 6.
+The bound vanishes for fixed $k$. The \href{https://github.com/kummahiih/prime-sieve-functions/blob/6caf8052b6e1219c2b589efc6972b4980d69399e/lean/LatticeFiltration/Sieve/Walk.lean}{walker proofs} count ordered edge samples, verify the reciprocal hub identity \eqref{eq:law} and count tuples with a shared least prime as in Section 6.
 
-The \href{\codeurl/lean/LatticeFiltration/Sieve}{Lean 4 modules} also prove \eqref{eq:cofactor}, the prime test at every stage, finite monotonicity for integer moments, the numerator of \eqref{eq:finite} for integer exponents and the symmetric flow identities. They check the product lower bound given a prime $\ell$ as in Theorem 3 and construct matching terms. The majorization argument uses explicit matched prime lists. The slot reduction and the integer slack estimate in Theorem 5 are checked separately. Hall's theorem and the passage to densities are used on paper. The event bounds for Theorem 6 assume sorted prefix, size and numerator hypotheses. The analytic limits, probabilistic interpretations, application of the finite lemmas and numerical sign checks require separate arguments. The Lean proofs do not certify Python execution.
+The \href{\codeurl/lean/LatticeFiltration/Sieve}{Lean 4 modules} also prove \eqref{eq:cofactor}, the prime test at every stage, finite monotonicity for integer moments, the numerator of \eqref{eq:finite} for integer exponents and the symmetric flow identities. They check the product lower bound given a prime $\ell$ as in Theorem 3 and construct matching terms. The majorization argument uses explicit matched prime lists. The slot reduction and the integer slack estimate in Theorem 5 are checked separately. Hall's theorem and the passage to densities are used on paper. The event bounds for Theorem 6 assume sorted prefix, size and numerator hypotheses. For Theorem 8, \href{https://github.com/kummahiih/prime-sieve-functions/blob/6caf8052b6e1219c2b589efc6972b4980d69399e/lean/LatticeFiltration/Sieve/Decode.lean}{\texttt{Decode.lean}} verifies the finite rule on exact scaled prefixes. The gap bound is assumed. The analytic proofs and Python execution are separate.
 
 \sub{A finite test of the matching argument}
 On $[25,36)$ with rows $2,3,5$, the verifier obtains exactly 84 feasible quota vectors by assigning targets one at a time, allowing them to be skipped. Independently, it tests all $12^3$ vectors against the seven nonempty row subsets. The sets agree exactly.
 
-\chapterhead{15}{References and relation to prior work}
+\chapterhead{17}{References and relation to prior work}
 The divisibility graph and its prime degree patterns are studied in \cite{graph,primes}. The stationary degree law and zeta distribution are classical \cite{markov,golomb}. Sections 1--6 derive the graph functions from a common walker experiment and compare their arithmetic interpretations. The partial sieve counts in \cite{lehmer} enter through individual rows. The coordinate filtration and majorization arguments use \cite{grayson,major}. The Euler product, pole and prime estimates in Sections 2, 4, 6 and 7 are standard \cite{dlmf,mertens}.
 
 \sub{Do these functions share the zeros of zeta?}
-For finite $r$, put $B_r(s)=1+\sum_{i\le r}b_i^s-W_r^s$. The factor multiplying $\zeta(s)$ in \eqref{eq:family} is nonzero in $\Re s>0$. Hence $F_r-B_r$ and $\zeta$ have the same zeros with multiplicity in $0<\Re s<1$. For example, $F_1(s)=1+2^{-s}(1-2^{-s})\zeta(s)$ gives $F_1(\rho)=1$ at every nontrivial zeta zero $\rho$. This identity uses continuation and places no restriction on $\Re\rho$.
+For finite $r$, put $B_r(s)=1+\sum_{i\le r}b_i^s-W_r^s$. The factor multiplying $\zeta(s)$ in \eqref{eq:family} is nonzero in $\Re s>0$. Hence $F_r-B_r$ and $\zeta$ have the same zeros with multiplicity in $0<\Re s<1$. For example, $F_1(s)=1+2^{-s}(1-2^{-s})\zeta(s)$ gives $F_1(\rho)=1$ at every nontrivial zeta zero $\rho$. This identity uses continuation and places no restriction on $\Re\rho$. The recovery in Theorem 8 concerns the series on $s>1$ and requires no continuation of $F_\infty$.
 
 \begingroup
 \renewcommand{\refname}{\vspace{-27pt}}
@@ -600,7 +673,7 @@ Israel Journal of Mathematics \textbf{46} (1983), 313--324.
 \end{thebibliography}
 \endgroup
 \sub{Authorship and tools}
-The author proposed the divisibility walk, the pruning rule and the derivation of the whole family from one graph experiment. OpenAI's ChatGPT and Codex assisted substantially with the mathematical analysis, proofs, literature search, software, checks and writing. This preprint makes no priority claim.
+The author proposed the divisibility walk, the pruning rule and the derivation of the whole family from one graph experiment. OpenAI's ChatGPT and Codex assisted substantially with the mathematical analysis, proofs, literature search, software, checks and writing, including the reconstruction in Theorem 8. This preprint makes no priority claim.
 
 \label{endpage}
 \end{document}
