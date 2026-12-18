@@ -3,6 +3,8 @@ import LatticeFiltration.DivisibilityFinite
 import LatticeFiltration.DivisibilityMinimum
 import LatticeFiltration.HubEquation
 import LatticeFiltration.Switches
+import LatticeFiltration.Sieve.Equation
+import LatticeFiltration.Sieve.Stages
 import GraphAlgebra
 import Std.Tactic
 
