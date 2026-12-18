@@ -8,6 +8,8 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 ## Research papers
 
+[**One Prime Sieve, a Family of Zeta Functions**](paper/sieve-family/README.md) — a preprint on prime-preserving edge deletion and stationary collisions.
+
 [**Stationary coincidences on the divisibility graph**](paper/divisibility-walk/README.md) — draft paper, two lattice and category-equation constructions, and reproducible finite checks.
 
 [**Papers and reproducibility artifacts**](paper/README.md) — versioned preprints, PDF downloads, archival records, executable examples and preparation for independent computational replay.
@@ -75,7 +77,7 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for chapters I–CLXXXV, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for chapters I–CLXXXVI, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library mind map
 
@@ -183,7 +185,7 @@ mindmap
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
-- [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXV
+- [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXVI
 - [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII, CXXXVI, CXL and CXLI
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII, CXX, CXXII
   - [CXX — Illustrated quasicrystal moiré using the geometric API](doc/quasicrystal-moire.md)
