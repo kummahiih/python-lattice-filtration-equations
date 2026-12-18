@@ -26,6 +26,12 @@
 
 **Python example sources:** [`categorical_examples.py`](../../src/lattice_filtration_equations/categorical_examples.py) · [`completion_categories_examples.py`](../../src/lattice_filtration_equations/completion_categories_examples.py) · [`passing_categories_examples.py`](../../src/lattice_filtration_equations/passing_categories_examples.py) · [`hom_enrichment_examples.py`](../../src/lattice_filtration_equations/hom_enrichment_examples.py) · [`residuation_examples.py`](../../src/lattice_filtration_equations/residuation_examples.py) · [`simultaneous_equations_examples.py`](../../src/lattice_filtration_equations/simultaneous_equations_examples.py) · [`exact_equations_examples.py`](../../src/lattice_filtration_equations/exact_equations_examples.py) · [`square_closure_examples.py`](../../src/lattice_filtration_equations/square_closure_examples.py)
 
+## Paper companion on random walks
+
+[The divisibility network](../divisibility-walk.md) has two exact constructions using category stars and inclusions of coordinate sublattices. Compare its canonical filtration with the filters of multiples and recover weighted probabilities. Run [divisibility_walk.py](../../src/lattice_filtration_equations/divisibility_walk.py) with `python -m lattice_filtration_equations.divisibility_walk`.
+
+[Minimizing the walk equation](../divisibility-minimum.md) uses the unit block of successive canonical filtrations and exact rectangle covers. Run [divisibility_minimum.py](../../src/lattice_filtration_equations/divisibility_minimum.py) with `python -m lattice_filtration_equations.divisibility_minimum`.
+
 ## Kernel and Fourier examples
 
 155. [CLV — Finite weighted kernels and arithmetic domains](../weighted-kernels.md). Compare normalization on orbits, certify rational operators, and distinguish exact agreement from integral output. Run [weighted_kernels.py](../../src/lattice_filtration_equations/weighted_kernels.py) with `python -m lattice_filtration_equations.weighted_kernels`.

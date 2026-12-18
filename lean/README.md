@@ -48,6 +48,38 @@ lake build
   formal proof of the Euclidean extension theorem or the symbolic
   checker or the real invariant-subspace exclusion in the equal-family proof.
 
+## Divisibility walk paper
+
+The [minimization follow-up](../doc/divisibility-minimum.md) has its own
+[DivisibilityMinimum.lean](LatticeFiltration/DivisibilityMinimum.lean).
+It models positive expressions in the existing GraphAlgebra semantics.
+The one-way lower bound and leaf characterization apply at general
+cutoffs. For twelve labels it proves a lower bound of ten connections,
+the explicit matching expression's ordinary arcs and both exposed port
+sets. The weighted cost certificate is checked separately in Python.
+
+[DivisibilityFinite.lean](LatticeFiltration/DivisibilityFinite.lean)
+proves Theorem 1A for every finite cutoff of at least two. It derives
+the degree and arc-pair formulas from adjacency, bounds the total
+absolute discrepancy, then bounds every event after clearing the
+normalizing denominators. It also recovers the selected weight by
+degree blocks. See the [claim map](../paper/divisibility-walk/CLAIM_MAP.md)
+for declarations, hypotheses, scope and kernel replay commands.
+
+[LatticeFiltration/DivisibilityWalk.lean](LatticeFiltration/DivisibilityWalk.lean)
+is imported by the lattice filtration target. It proves reversal of
+divisibility by principal filters, the intersection rule, the two star
+orientations, a power recurrence, the cleared degree-square expansion,
+the covariance identity for a mixture of two products, the sign of a
+local difference and the two parity identities at vertex 2. It also
+checks the algebra that recovers a remainder by canceling the common
+normalization term in two coordinates of the limiting profile.
+
+The [paper](../paper/divisibility-walk/README.md) gives the analytic
+estimates and the connection with Euclidean lattices. The file assumes
+the degree relation in the expansion lemma. It does not formalize
+asymptotics, the general canonical filtration theorem or Python execution.
+
 ## Scope
 
 The predicate model generalizes finite sets, but does not formalize Python
