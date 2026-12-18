@@ -1,6 +1,8 @@
 import LatticeFiltration.DivisibilityWalk
 import LatticeFiltration.DivisibilityFinite
 import LatticeFiltration.DivisibilityMinimum
+import LatticeFiltration.HubEquation
+import LatticeFiltration.Switches
 import GraphAlgebra
 import Std.Tactic
 

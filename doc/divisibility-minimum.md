@@ -263,3 +263,7 @@ lake env leanchecker -v LatticeFiltration.DivisibilityMinimum
 The [research neighbors](../neighbors.md#stationary-coincidences-on-the-divisibility-graph)
 give context for biclique covers, weighted lower bounds and the connector
 semantics. No general novelty or speed claim is made.
+
+[Chapter CLXXXV](sieve-walk.md) solves for every possible middle state
+between the two hub factors. It also gives degree-preserving changes
+that lower the minimum to eight products or raise it to eleven.

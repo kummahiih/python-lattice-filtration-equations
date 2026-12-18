@@ -702,3 +702,6 @@ directly with the two recorded graphs.
 
 The examples give reproducible finite results under the stated
 observation rule. Priority for these results has not been established.
+
+[Next, Chapter CLXXXV](sieve-walk.md) uses the return series to recognize
+the twelve-label divisibility graph among graphs with the same degree lattice.
