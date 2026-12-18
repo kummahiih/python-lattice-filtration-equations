@@ -1,24 +1,25 @@
-# One Prime Sieve, a Family of Zeta Functions
+# A Family of Zeta Functions from Random Walks
 
 Pauli Rikula · Independent researcher · Preprint for review · 18 December 2026
 
 [PDF](sieve-family.pdf) · [LaTeX](sieve-family.tex) · [BibTeX](references.bib) · [Proof and evidence map](CLAIM_MAP.md) · [Executable chapter](../../doc/sieve-family.md)
 
-Both 2 and 3 certify that 6 is composite. Does choosing just one
-of them change where two independent walkers are likely to be found
-together at a fixed time? It does, even when both choices use exactly
-the same number of category products.
+Run independent stationary walkers on a graph and look at the times chosen
+in advance when they agree. What fraction of agreements occur at the
+universal hub? On each graph the reciprocal gives a sum of powers of
+relative degrees. Changing the retained edges changes this function.
 
-## Where the zeta function appears
+## Reading the graph derivation
 
-- Page 2 derives the Riemann zeta function from the full graph. The reciprocal of the limiting fraction of agreements at the hub gives zeta at the number of walkers.
-- Pages 3–4 show how pruning changes the series, starting with the effect of processing 2.
-- **Page 5, equations (6)–(8)** gives the fully pruned sum, its infinite series and the conditional probabilities. Page 6 explains the limits at one.
-- Pages 7–11 give the minimum constructions, characterize attainable weights and compare the two-walker laws. Pages 12–13 describe the checks, references and scope.
+- Pages 1–2 derive the same probability law for the full graph and the graph that gives each composite to its least prime divisor. The former gives the Riemann zeta function.
+- Pages 3–4 use the coordinate projections to count the surviving edges at every stage. The series follows directly from those counts. The Euler product then gives a closed formula.
+- Pages 5–6 give the expanded least-prime series and its finite correction. At an integer exponent of at least two, its value is one plus the limiting probability that independent uniform integers share a least prime divisor.
+- Pages 7–12 explain the limits at one, the minimum constructions, the possible weights and the closest two-walker law in the stated class.
+- Page 13 reconstructs real exponents from integer observations and constructs graphs beyond prime sieves. Pages 14–15 give the evidence and scope.
 
 ## Verify the paper
 
-The [standalone verification repository](https://github.com/kummahiih/prime-sieve-functions) contains the complete paper, its numerical replay and the Lean project, including the finite error bound for the unpruned zeta sum. The paper cites [the exact code revision](https://github.com/kummahiih/prime-sieve-functions/tree/a0c860811523dacd2afd2a0fdf91200dd53c0369). In a checkout of that repository run
+The [standalone verification repository](https://github.com/kummahiih/prime-sieve-functions) contains the complete paper, its numerical replay and the Lean project, including the finite walker identities and the error bound for the unpruned zeta sum. The paper cites [the exact code revision](https://github.com/kummahiih/prime-sieve-functions/tree/037e0570974e4b823ecf96826058234f47b647c8). In a checkout of that repository run
 
 ```bash
 python3 -I -S -B verify_sieve_family.py
