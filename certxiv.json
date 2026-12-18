@@ -1,0 +1,9 @@
+{
+  "checks": [
+    {"run": "verify_sieve_family.py", "timeout_seconds": 90},
+    {"run": "verify_arithmetic_flag_control.py"},
+    {"run": "verify_divisibility_walk.py"},
+    {"run": "verify_sieve_walk.py"},
+    {"run": "verify_word_lattice.py"}
+  ]
+}

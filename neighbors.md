@@ -102,6 +102,18 @@ and [independent checks](verify_sieve_walk.py) concern this finite family.
   give context for the covering certificates. [Chapter CLXXXIV](doc/walker-zeta.md)
   supplies the walk determinant and the relation between traces and returns.
 
+## Zeta functions from a prime sieve
+
+[Chapter CLXXXVI](doc/sieve-family.md) fixes the prime test and changes
+the degrees. The [paper](paper/sieve-family/README.md) uses the graph
+and stationary-law references above. Its [claim map](paper/sieve-family/CLAIM_MAP.md)
+gives the scope of each formal check.
+
+- Lagarias, Miller and Odlyzko, [Computing π(x)](https://doi.org/10.1090/S0025-5718-1985-0777285-5), for partial sieving functions. The chapter uses a count of surviving cofactors in a single row.
+- [NIST DLMF 25.2](https://dlmf.nist.gov/25.2) and Tao's account of [Mertens' theorems](https://terrytao.wordpress.com/2013/12/11/mertens-theorems/) supply the analytic ingredients for the residue and endpoint estimates.
+- Marshall, Olkin and Arnold, [Inequalities](https://doi.org/10.1007/978-0-387-68276-1), for convex comparisons under majorization.
+- Hall, [On Representatives of Subsets](https://doi.org/10.1112/jlms/s1-10.37.26), supplies the marriage theorem used on blocks between consecutive squares. Artstein, [Distributions of random sets and random selections](https://doi.org/10.1007/BF02762891), provides related selection inequalities. The construction here assigns an eligible prime deterministically to each composite and keeps it for every larger cutoff.
+
 ## Graph expressions, composition, and lazy evaluation
 
 - The project's [pinned python-category-equations dependency](https://github.com/kummahiih/python-category-equations/tree/77fe468c8b05159eb74de25540d649afc9f26395)
