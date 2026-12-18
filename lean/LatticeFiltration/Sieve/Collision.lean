@@ -74,6 +74,52 @@ def PrefixLE (L : Nat) (u v : Nat → Nat) :=
 
 def moment (L k : Nat) (u : Nat → Nat) := S L (fun i => (u i)^k)
 
+/-- The fully pruned degree sum for an arbitrary function on degrees.
+    The hub contributes once. The prime rows count the integers by least
+    prime, including the prime itself. Every composite contributes f 2. -/
+theorem pruned_sum {N : Nat} (h : 0 < N) (f : Nat → Nat) :
+    S N (fun i => f (count N i)) =
+      f (N-1) +
+      S N (fun p => if Prime p then f (S N (fun j => mark (root j) p)) else 0) +
+      f 2 * (N-1 - S N (fun i => flag (Prime i))) := by
+  let c := fun i => flag (1 < i ∧ ¬ Prime i)
+  have no : ¬ Prime 1 := fun hp => (Nat.lt_irrefl 1) hp.1
+  have one : S N (fun _ => 1) = N := by
+    clear h
+    induction N <;> simp_all [S]
+  have hub : S N (fun i => mark i 1) = 1 := by
+    rw [sumMark,ite_eq_left (by omega)]
+  have total : S N (fun _ => 1) =
+      S N (fun i => mark i 1 + flag (Prime i) + c i) := by
+    apply S_congr
+    intro i hi _
+    by_cases e : i = 1
+    · subst i; simp [c,mark,flag,no]
+    have gt : 1 < i := by omega
+    by_cases hp : Prime i <;> simp [c,mark,flag,e,gt,hp]
+  rw [one,split,split,hub] at total
+  have nc : S N c = N-1 - S N (fun i => flag (Prime i)) := by omega
+  have eq : S N (fun i => f (count N i)) = S N (fun i =>
+      f (N-1) * mark i 1 +
+      (if Prime i then f (S N (fun j => mark (root j) i)) else 0) +
+      f 2 * c i) := by
+    apply S_congr
+    intro i hi bi
+    rw [counted hi bi]
+    by_cases e : i = 1
+    · subst i; simp [c,mark,flag,no]
+    have gt : 1 < i := by omega
+    by_cases hp : Prime i <;> simp [c,mark,flag,e,gt,hp]
+  rw [eq,split,split,scale,scale,hub,nc,Nat.mul_one]
+
+/-- Numerator of the finite power sum before division by N^k. -/
+theorem pruned_moment {N : Nat} (h : 0 < N) (k : Nat) :
+    moment N k (count N) =
+      (N-1)^k +
+      S N (fun p => if Prime p then (S N (fun j => mark (root j) p))^k else 0) +
+      2^k * (N-1 - S N (fun i => flag (Prime i))) :=
+  pruned_sum h (fun d => d^k)
+
 /-- Passage from prefix domination of two descending degree lists
     to domination of every positive integral power sum. -/
 theorem power_sum {u v : Nat → Nat} {L : Nat}

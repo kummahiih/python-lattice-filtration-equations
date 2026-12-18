@@ -115,7 +115,26 @@ class FamilyTests(unittest.TestCase):
         script = Path(__file__).resolve().parents[1] / "verify_sieve_family.py"
         run = subprocess.run([sys.executable, "-I", "-S", "-B", str(script)],
                              check=True, stdout=subprocess.PIPE, text=True)
+        self.assertIn("1/2 1/6 1/15 4/105 8/385 16/1001 192/17017", run.stdout)
         self.assertIn("All enclosures and sign tests passed.", run.stdout)
+
+    def test_completed_degree_sum(self):
+        for n in range(2, 101):
+            degrees = [n-1] + [1]*(n-1)
+            for parent, children in family.stage_rows(n, isqrt(n)).items():
+                degrees[parent-1] += len(children)
+                for child in children:
+                    degrees[child-1] += 1
+            if n in (2, 3, 4, 6, 12, 25, 32):
+                self.assertEqual(tuple(degrees), family.network(n, isqrt(n)).degrees)
+            primes = [p for p in range(2, n+1) if is_prime(p)]
+            labels = [next(p for p in primes if j % p == 0)
+                      for j in range(2, n+1)]
+            for k in (1, 2, 3, 6):
+                by_label = sum(d**k for d in degrees)
+                by_row = sum(labels.count(p)**k for p in primes)
+                self.assertEqual(by_label, (n-1)**k + by_row
+                                 + (n-1-len(primes))*2**k)
 
 
 if __name__ == "__main__":

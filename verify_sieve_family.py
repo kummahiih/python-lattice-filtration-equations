@@ -101,10 +101,43 @@ def check_edges():
         if n == 12:
             check(sum(x*x for x in full) == 258 and sum(x*x for x in thin) == 188,
                   "twelve labels")
+            check(Counter(thin[1:]) == {11: 1, 6: 1, 2: 7, 1: 3},
+                  "finite power sum on twelve labels")
+            check(Fraction(thin[2]**2, 188) == Fraction(9, 47),
+                  "conditional mass at 2 before transfer")
             thin[2] -= 1
             thin[3] += 1
             check(sum(x*x for x in thin) == 182, "transfer at twelve")
+            check(Fraction(thin[2]**2, 182) == Fraction(25, 182),
+                  "conditional mass at 2 after transfer")
     print("Selected stages at every N from 2 through 200 passed.")
+
+
+def check_pruned_series():
+    """Count first strikes in a whole period, independently of the product."""
+    ps = (2, 3, 5, 7, 11, 13, 17)
+    expected = (Fraction(1, 2), Fraction(1, 6), Fraction(1, 15),
+                Fraction(4, 105), Fraction(8, 385), Fraction(16, 1001),
+                Fraction(192, 17017))
+    period = 1
+    for p in ps:
+        period *= p
+    counts = Counter()
+    for n in range(1, period+1):
+        for p in ps:
+            if n % p == 0:
+                counts[p] += 1
+                break
+    fractions = tuple(Fraction(counts[p], period) for p in ps)
+    check(fractions == expected, "printed least-prime series")
+    remaining = Fraction(1)
+    for p, b in zip(ps, fractions):
+        check(b == remaining/p, "survivor density divided by prime")
+        remaining -= b
+    check(remaining == Fraction(period - sum(counts.values()), period),
+          "unassigned residue classes")
+    print("First seven least-prime densities in a period of", period,
+          "integers:", *(str(b) for b in fractions))
 
 
 def check_capacity():
@@ -202,6 +235,7 @@ def limits(primes, n):
 
 def main():
     check_edges()
+    check_pruned_series()
     check_capacity()
     n = 1_000_000
     full, thin, least, primes = graph(n)
