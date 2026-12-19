@@ -104,10 +104,15 @@ and [independent checks](verify_sieve_walk.py) concern this finite family.
 
 ## Quantum error correction on sieve supports
 
-[CLXXXVIII](doc/quantum-sieve.md), [CLXXXIX](doc/sieve-periods.md)
-and [CXC](doc/sieve-radius.md) use the first-divisor classes of the
-[ordered sieve, v3, Section 5](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d)
-as exact supports for two logical states. The most direct precedent is
+[Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v1)
+uses the first-divisor classes of the
+[ordered sieve, v3, Section 5](https://certxiv.org/abs/certxiv:2612.00128v3)
+as exact supports for two logical states. [CLXXXVIII](doc/quantum-sieve.md),
+[CLXXXIX](doc/sieve-periods.md) and [CXC](doc/sieve-radius.md) develop the
+examples and bounds. The [reproduction guide](paper/quantum-sieve/README.md#reproduction)
+links the Python replay and the Lean proofs.
+
+The most direct precedent is
 **the same pair of six-component vectors** in Pirandola and coauthors.
 The restriction to specified arithmetic supports changes the question.
 The comparison below separates the code, the test for correction and

@@ -8,11 +8,11 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 ## Research papers
 
-[**Quantum Error Correction on Least-Prime-Factor Supports**](paper/quantum-sieve/README.md) — sharp period counts for cyclic shifts, a [worked example](doc/sieve-radius.md) and exact checks.
+[**Quantum Error Correction on Least-Prime-Factor Supports**](paper/quantum-sieve/README.md) — [certXiv:2612.00131v1 · TCB-2](https://certxiv.org/abs/certxiv:2612.00131v1) · [Worked example](doc/sieve-radius.md) · [Verification companion](https://github.com/kummahiih/quantum-sieve-verification).
 
 [**Stationary coincidences on the divisibility graph**](paper/divisibility-walk/README.md) — draft paper, two lattice and category-equation constructions, and reproducible finite checks.
 
-[**Papers and reproducibility artifacts**](paper/README.md) — versioned preprints, PDF downloads, archival records, executable examples and preparation for independent computational replay.
+[**Papers and reproducibility artifacts**](paper/README.md) — published articles, drafts, PDF downloads, executable examples and verification instructions.
 
 **[Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](paper/arithmetic-flag-control-v2.pdf)** — [Zenodo v2 · DOI 10.5281/zenodo.25158318](https://doi.org/10.5281/zenodo.25158318) · [certXiv · TCB-2](https://certxiv.org/abs/certxiv:2612.00067/arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) · [Verification ZIP](paper/arithmetic-flag-control-verification-v2.zip) · [Verification companion](https://github.com/kummahiih/arithmetic-flag-control-verification) · [Zenodo v1](https://doi.org/10.5281/zenodo.25157487).
 

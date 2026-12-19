@@ -6,7 +6,9 @@ Change the amplitudes at just five residues. That lets us correct
 shift we cannot add is five steps in either direction. Even if we
 redesign both words, that fifth step needs another 90 levels.
 
-[Paper](../paper/quantum-sieve/quantum-sieve.pdf) ·
+[Published paper, Sections 3–5](https://certxiv.org/abs/certxiv:2612.00131v1) ·
+[Local PDF](../paper/quantum-sieve/quantum-sieve.pdf) ·
+[Verification and replay](../paper/quantum-sieve/README.md#reproduction) ·
 [Python](../src/lattice_filtration_equations/sieve_radius.py) ·
 [Tests](../tests/test_sieve_radius.py) ·
 [Lean](../lean/LatticeFiltration/SieveRadius.lean) ·

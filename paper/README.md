@@ -2,12 +2,11 @@
 
 [Back to repository README](../README.md)
 
-**[Quantum Error Correction on Least-Prime-Factor Supports](quantum-sieve/README.md)** — [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex) · [Chapter CXC](../doc/sieve-radius.md) · [Exact verifier](../verify_quantum_sieve.py).
+This collection includes published articles and research drafts. Each entry links to the available manuscripts, publication records and reproducibility materials.
+
+**[Quantum Error Correction on Least-Prime-Factor Supports](quantum-sieve/README.md)** — [certXiv:2612.00131v1 · TCB-2](https://certxiv.org/abs/certxiv:2612.00131v1) · [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex) · [Chapter CXC](../doc/sieve-radius.md) · [Exact verifier](../verify_quantum_sieve.py) · [Verification companion](https://github.com/kummahiih/quantum-sieve-verification/tree/0b5d03830f61150fe61dc1db9d5adef9e6e79433).
 
 **[Finite-size bias in stationary coincidences on the divisibility graph](divisibility-walk/README.md)** — research draft for discussion. [PDF](divisibility-walk/divisibility-walk.pdf) · [LaTeX](divisibility-walk/divisibility-walk.tex) · [Executable example](../doc/divisibility-walk.md) · [Independent replay](../verify_divisibility_walk.py).
-
-Independent research preprints, source manuscripts, and reproducibility artifacts. Versioned publications are archived on Zenodo; this repository provides the code and explanatory chapters. These are exploratory research preprints, not claims of independent peer review.
-
 
 **[Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants (preprint v1)](https://zenodo.org/records/24938394)** — exact online lattice invariants, inspired by Esko Ukkonen's online suffix-tree construction. The manuscript includes an AI-assistance disclosure.
 
