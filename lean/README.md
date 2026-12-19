@@ -975,3 +975,24 @@ cyclotomic basis, the reduction from the quantum correction criterion
 and the general root lattice argument are proved or cited there.
 The [exact replay](../src/lattice_filtration_equations/sieve_periods.py)
 is tested separately from Lean.
+
+## CXC — Position radii
+
+[SieveRadius.lean](LatticeFiltration/SieveRadius.lean) checks shift
+differences, the occupied pairs, carries, integer autocorrelations,
+the line lattice and the full integer row minimum of 11.
+Over a field of characteristic zero with a root of the indicated
+quadratic, `alternating_iff` solves five polynomial equations.
+Given the two product rows satisfying them, a nonzero common factor
+at every site, a nonzero entry and a nonzero pairing, `forced_overlap`
+proves the other pairing is nonzero. The application uses complex
+conjugation and positivity of a norm.
+
+[SieveBands.lean](LatticeFiltration/SieveBands.lean) checks the general
+first bound given periodicity, a nonzero transform and the tested
+zeros. It proves separation of frequency slots, the interval stabilizer,
+the quadratic phase congruence and the uniqueness and ranges of
+several displacements. The [chapter](../doc/sieve-radius.md) and
+[paper](../paper/quantum-sieve/README.md) supply the quantum criterion,
+Fourier interpretation, orthogonal dimension count, equality
+classification and decoder. Lean does not verify the Python implementation.

@@ -104,8 +104,9 @@ and [independent checks](verify_sieve_walk.py) concern this finite family.
 
 ## Quantum error correction on sieve supports
 
-[CLXXXVIII](doc/quantum-sieve.md) and [CLXXXIX](doc/sieve-periods.md)
-use the first-divisor classes of the [ordered sieve](https://github.com/kummahiih/prime-sieve-functions/tree/4d5c338f062a47a7be0fe90bbe75b97e09a0a480)
+[CLXXXVIII](doc/quantum-sieve.md), [CLXXXIX](doc/sieve-periods.md)
+and [CXC](doc/sieve-radius.md) use the first-divisor classes of the
+[ordered sieve, v3, Section 5](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d)
 as exact supports for two logical states. The most direct precedent is
 **the same pair of six-component vectors** in Pirandola and coauthors.
 The restriction to specified arithmetic supports changes the question.
@@ -164,6 +165,12 @@ the consequences of fixing the supports.
   register separately cancel cross products and squared magnitudes.
 
 ### The same calculations in Fourier analysis
+
+- D. Chu, [Polyphase codes with good periodic correlation properties](https://doi.org/10.1109/TIT.1972.1054840),
+  *IEEE Transactions on Information Theory* **18**, 531–532 (1972).
+  [CXC](doc/sieve-radius.md) uses a length-five quadratic phase to
+  eliminate cyclic self overlaps. The chapter derives its correlation
+  directly and separately proves the limits on the position radius.
 
 - Zhifan Ye et al., [Low Ambiguity Zone](https://arxiv.org/pdf/2202.04793#page=3)
   (2022), Section II, equations (3) and (6). Their periodic
