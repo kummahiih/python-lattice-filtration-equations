@@ -32,7 +32,7 @@ examples use 180, 420 and 2,310 levels. Without these support constraints
 the standard finite GKP example uses 18. The question here is the cost
 of keeping a specified set of sites.
 
-[Published paper, Sections 6–8](https://certxiv.org/abs/certxiv:2612.00131v1) ·
+[Published paper v3, Sections 6–8](https://certxiv.org/abs/certxiv:2612.00131v3) ·
 [Literature survey](../neighbors.md#quantum-error-correction-on-sieve-supports) ·
 [Python](../src/lattice_filtration_equations/sieve_periods.py) ·
 [Tests](../tests/test_sieve_periods.py) ·

@@ -15,6 +15,8 @@ the specified supports and nine errors. Even arbitrary complex weights
 cannot make five blocks work if every prescribed site stays occupied.
 The answer depends on the support constraint. A standard code protects
 the same qubit against the same errors in just 18 levels.
+[Chapter CXCI](sieve-overlap.md) shows how the answer changes when
+some sites can stay empty and the errors can overlap.
 
 The six signs have a direct precedent. [Pirandola and coauthors,
 equations (13)–(15)](https://arxiv.org/pdf/0705.1099#page=2) give
@@ -24,7 +26,7 @@ requirement to occupy every site of those two sets leads to the
 lower bound in Section 3. See the [literature survey](../neighbors.md#quantum-error-correction-on-sieve-supports)
 and the [comparison with other prime classes](sieve-periods.md).
 
-[Published paper, Sections 1–3](https://certxiv.org/abs/certxiv:2612.00131v1) ·
+[Published paper v3, Sections 1–3](https://certxiv.org/abs/certxiv:2612.00131v3) ·
 [Walks on the sieve](sieve-walk.md) · [Runnable example](../src/lattice_filtration_equations/quantum_sieve.py) ·
 [Tests](../tests/test_quantum_sieve.py) · [Lean proofs](../lean/LatticeFiltration/QuantumSieve.lean)
 
