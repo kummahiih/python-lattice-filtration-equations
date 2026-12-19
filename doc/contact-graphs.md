@@ -112,8 +112,8 @@ It therefore fills the parity hyperplane, proving equality over the integers.
 **Why a smaller parent cannot work.** The map $(z,t)\mapsto z+\sqrt{2}Ft$
 is injective on rational vectors. Separate the rational and irrational
 parts, then use the independent columns of $F$. Thus the differences of
-the original centers have rational rank $n$. An affine image of a rank-$r$
-lattice has difference rank at most $r$. This proves minimality and rules
+the original centers have rational rank $n$. An affine image of a lattice of rank $r$
+has difference rank at most $r$. This proves minimality and rules
 out containment of any of the three sets in a translate of a lattice in
 $\mathbb R^{11}$. The finite configurations remain perfectly valid.
 
@@ -124,6 +124,11 @@ $\mathbb R^{11}$. The finite configurations remain perfectly valid.
 ```
 
 ### Canonical stages at the trace metric
+
+For a lattice of positive rank $r$ with squared covolume $D$, the
+multiplicative slope is $D^{1/(2r)}$. Semistability means that no
+positive-rank sublattice has lower slope. A saturated flag with
+semistable projected quotients of strictly increasing slope is canonical.
 
 The [canonical filtration theorem, Theorem 1.5](https://arxiv.org/pdf/1806.04984#page=6)
 makes every stage invariant under lattice automorphisms. Signed coordinate
