@@ -25,6 +25,7 @@ POINT_HASHES = (
     "e669c847d7dcca305decf85b13cba06bd8fd1edb66be1ce57b501868134b2b85",
 )
 
+
 def _validate_case(case: int) -> None:
     if type(case) is not int:
         raise TypeError("Expected an integer construction number")
@@ -99,6 +100,7 @@ def frame(case: int) -> tuple[Row, ...]:
 
 
 def project(row: Row, columns: tuple[Row, ...]) -> Point:
+    """Map a lift to (P, Q) with physical coordinates (P + √2 Q)/6."""
     p = tuple(6 * t for t in row[:11])
     q = tuple(_dot(row[11:], col) for col in zip(*columns, strict=True))
     return p, q
@@ -123,7 +125,7 @@ def check_generation(rows: frozenset[Row], case: int) -> int:
     n = 14 if case == 1 else 12
     d = 11 if case == 1 else 12
     _check(bool(rows) and all(len(x) == n and all(type(t) is int for t in x)
-                             and sum(x[:d]) % 2 == 0 for x in rows), "Parity or dimension")
+                              and sum(x[:d]) % 2 == 0 for x in rows), "Parity or dimension")
     # Find differences 2e_j. In case 3 one coordinate needs a second step.
     missing = [j for j in range(n)
                if not any(x[:j] + (x[j] + 2,) + x[j + 1:] in rows for x in rows)]
@@ -149,8 +151,9 @@ def gram(x: Point, y: Point) -> tuple[int, int]:
 
 def both_embeddings(a: int, b: int) -> bool:
     """Check a +/- b sqrt(2) <= 72. Check the sign before squaring."""
+    if type(a) is not int or type(b) is not int:
+        raise TypeError("Expected integer coefficients of the scaled product")
     return a <= 72 and (72 - a) ** 2 >= 2 * b * b
-
 
 
 @dataclass(frozen=True)
@@ -239,7 +242,7 @@ def canonical_profile(case: int, s: int | Fraction = 0) -> ParentProfile:
     basis = _adapted_basis(case)
     d = 11 if case == 1 else 12
     _check(all(sum(x[:d]) % 2 == 0 for x in basis) and abs(determinant(basis)) == 2,
-          "The proposed basis must span the full parity lattice")
+           "The proposed basis must span the full parity lattice")
     cols = frame(case)
     points = tuple(project(x, cols) for x in basis)
 
@@ -248,7 +251,8 @@ def canonical_profile(case: int, s: int | Fraction = 0) -> ParentProfile:
         return (a + s*b) / 36
 
     g = tuple(tuple(entry(x, y) for y in points) for x in points)
-    parent = Lattice(f"marked parent D{d} at {s}", g)
+    name = "D11 + A1^3" if case == 1 else "D12"
+    parent = Lattice(f"marked parent {name} at {s}", g)
     if not s:
         # Standard parity lattice, with the last three axes weighted in case 1.
         expected = tuple(tuple(_dot(x, y) + _dot(x[d:], y[d:]) for y in basis)
@@ -262,15 +266,17 @@ def canonical_profile(case: int, s: int | Fraction = 0) -> ParentProfile:
         # coordinate summands can be proper canonical stages of the quotient.
         plane = ((2, -1), (-1, 2))
         _check(all(3*g[i][j] == plane[i][j] for i in range(2) for j in range(2)),
-              "Unexpected plane metric")
+               "Unexpected plane metric")
         _check(all(g[i][j] == 0 for i in range(2) for j in range(2, 12)),
-              "Plane is not orthogonal to the quotient lifts")
+               "Plane is not orthogonal to the quotient lifts")
         weights = (1,)*9 + (Fraction(1, 3),)
         for i, j in product(range(10), repeat=2):
             expected_entry = 1 + (i == 0) + (j == 0) + (weights[i] if i == j else 0)
             _check(g[i+2][j+2] == expected_entry, "Unexpected quotient metric")
-        q = Fraction(4, 3)
-        _check(4**10 >= q**9 and q**10 >= q, "Quotient slope comparison")
+        # The invariant sublattices are D9 and the even multiples of h.
+        q = determinant(tuple(row[2:] for row in g[2:]))
+        _check(q == 4 * weights[-1], "Quotient determinant")
+        _check(4**10 >= q**9 and (4 * weights[-1])**10 >= q, "Quotient slopes")
         # The line spanned by u+v detects instability but is not the first stage.
         _check((g[0][0]+2*g[0][1]+g[1][1])**12 < parent.det_squared, "Line test")
 
@@ -283,7 +289,7 @@ def canonical_profile(case: int, s: int | Fraction = 0) -> ParentProfile:
         width = rank - previous.rank
         if previous.quotient_det_squared is not None:
             _check(previous.quotient_det_squared**width < quotient**previous.quotient_rank,
-                  "Non-increasing quotient slopes")
+                   "Non-increasing quotient slopes")
         stages.append(RationalStage(units[:rank], volume2, quotient, width))
     return ParentProfile(parent, basis, tuple(stages))
 
@@ -301,15 +307,15 @@ def explain_gap() -> tuple[int, int, int]:
     def degree(x, subset):
         return sum(_dot(x, y) == 2 for y in subset)
 
+    outside = shared - mirror
     common = sum(_dot(x, y) == 2 for x, y in combinations(shared, 2))
     _check(common == 19096, "Shared contacts")
     for private, extra in ((old, 1), (new, 0)):
         _check(all(degree(x, private) == 27 for x in private), "Internal degree")
-        _check(all(degree(x, shared - mirror) == 45 for x in private), "External degree")
+        _check(all(degree(x, outside) == 45 for x in private), "External degree")
         _check(all(degree(x, mirror) == extra for x in private), "Mirror degree")
         _check(all(degree(y, private) == extra for y in mirror), "Reverse degree")
     return common, len(old) * 27 // 2, len(old)
-
 
 
 def main() -> None:

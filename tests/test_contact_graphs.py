@@ -113,6 +113,8 @@ class ContactGraphsTests(unittest.TestCase):
         self.assertFalse(cg.both_embeddings(*cg.gram(x, y)))
         self.assertFalse(cg.both_embeddings(73, 0))
         self.assertTrue(cg.both_embeddings(72, 0))
+        with self.assertRaises(TypeError):
+            cg.both_embeddings(72.0, 0)
 
     def test_scope_and_exact_inputs(self):
         for f in (cg.contact_graph, cg.canonical_profile):
