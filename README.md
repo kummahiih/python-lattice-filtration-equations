@@ -185,7 +185,7 @@ mindmap
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXV
-- [Quantum error correction on sieve supports](doc/examples/categorical-foundations.md#quantum-error-correction) — CLXXXVIII
+- [Quantum error correction on sieve supports](doc/examples/categorical-foundations.md#quantum-error-correction) — CLXXXVIII–CLXXXIX
 - [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII, CXXXVI, CXL and CXLI
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII, CXX, CXXII
   - [CXX — Illustrated quasicrystal moiré using the geometric API](doc/quasicrystal-moire.md)

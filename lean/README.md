@@ -953,3 +953,25 @@ coordinates after the quantum Fourier transform and explains coherent
 recovery. These analytic steps and the [independent Python Gram
 calculation](../src/lattice_filtration_equations/quantum_sieve.py)
 are outside the Lean model.
+
+## CLXXXIX — Sieve periods
+
+[SievePeriods.lean](LatticeFiltration/SievePeriods.lean) checks both
+directions of crossing for the classes of 3 and 7 over 210 sites.
+It computes the two cubic coefficient lists using integer pairs
+with the relation $\tau^2=1-\tau$. For three periods, it proves
+that the supplied eight remainder equations and the zero-frequency
+condition are equivalent to three identical zero-sum rows. It checks
+the Gram form in the adjacent-difference basis. For any length,
+`full_cost` bounds the squared length of a tripled row of nonzero
+integers and `signs_attain` checks the cost of a sign row. The
+zero-sum requirement is handled separately. The last three
+theorems check frequency exclusions and nonvanishing congruences
+modulo 5 and 7 for the one-period construction.
+
+[Chapter CLXXXIX](../doc/sieve-periods.md) derives the equations and
+the general minimum counts. The Fourier transforms, the squarefree
+cyclotomic basis, the reduction from the quantum correction criterion
+and the general root lattice argument are proved or cited there.
+The [exact replay](../src/lattice_filtration_equations/sieve_periods.py)
+is tested separately from Lean.

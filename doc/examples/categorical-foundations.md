@@ -105,3 +105,5 @@
 ## Quantum error correction
 
 188. [CLXXXVIII — Can a prime sieve protect a qubit?](../quantum-sieve.md) Find the alternating vector in a Fourier kernel, prove the six-block threshold for two fixed sieve supports and recover nine shift and phase errors. Run [quantum_sieve.py](../../src/lattice_filtration_equations/quantum_sieve.py) with `python -m lattice_filtration_equations.quantum_sieve`.
+
+189. [CLXXXIX — How many sieve periods protect a qubit?](../sieve-periods.md) Compare the [known six-level code](../../neighbors.md#quantum-error-correction-on-sieve-supports) with the full supports of 3 and a larger prime. Derive the minimum number of periods and the integer lattice of crossing products. Run [sieve_periods.py](../../src/lattice_filtration_equations/sieve_periods.py) with `python -m lattice_filtration_equations.sieve_periods`.
