@@ -102,6 +102,23 @@ and [independent checks](verify_sieve_walk.py) concern this finite family.
   give context for the covering certificates. [Chapter CLXXXIV](doc/walker-zeta.md)
   supplies the walk determinant and the relation between traces and returns.
 
+## Quantum error correction on sieve supports
+
+[Chapter CLXXXVIII](doc/quantum-sieve.md) takes two residue classes
+from the [ordered sieve](https://github.com/kummahiih/prime-sieve-functions/tree/4d5c338f062a47a7be0fe90bbe75b97e09a0a480)
+and asks how many periods are needed when every site in each support
+must carry a nonzero amplitude.
+
+- Emanuel Knill and Raymond Laflamme, [A Theory of Quantum Error-Correcting
+  Codes](https://arxiv.org/abs/quant-ph/9604034), Theorem 3.2, give the
+  criterion for exact recovery. A single overlap per period turns one
+  off-diagonal condition into five Fourier equations in this example.
+- Daniel Gottesman, Alexei Kitaev and John Preskill,
+  [Encoding a qubit in an oscillator](https://arxiv.org/abs/quant-ph/0008040),
+  Section II, equations (8)–(11), give the 18-level finite reference
+  code. The six-period minimum in this chapter applies only to the
+  two prescribed sieve supports. No general dimension bound is inferred.
+
 ## Graph expressions, composition, and lazy evaluation
 
 - The project's [pinned python-category-equations dependency](https://github.com/kummahiih/python-category-equations/tree/77fe468c8b05159eb74de25540d649afc9f26395)

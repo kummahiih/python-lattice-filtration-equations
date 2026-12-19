@@ -101,3 +101,7 @@
 184. [CLXXXIV — What can a walker tell us about the boundary?](../walker-zeta.md) Recover hitting probabilities and the integral domain from deleted walk determinants. Compare two port placements and check a [partial observation experiment](../../src/lattice_filtration_equations/walker_observations.py). Run [walker_zeta.py](../../src/lattice_filtration_equations/walker_zeta.py) with `python -m lattice_filtration_equations.walker_zeta`.
 
 185. [CLXXXV — Can a walker recognize the sieve?](../sieve-walk.md) Hold the degree lattice fixed, solve the hub equation and compare the return probabilities of [356 graph shapes](../data/sieve-census.csv). Run [sieve_walk.py](../../src/lattice_filtration_equations/sieve_walk.py) with `python -m lattice_filtration_equations.sieve_walk` or [verify the census](../../verify_sieve_walk.py) with the standard library.
+
+## Quantum error correction
+
+188. [CLXXXVIII — Can a prime sieve protect a qubit?](../quantum-sieve.md) Find the alternating vector in a Fourier kernel, prove the six-block threshold for two fixed sieve supports and recover nine shift and phase errors. Run [quantum_sieve.py](../../src/lattice_filtration_equations/quantum_sieve.py) with `python -m lattice_filtration_equations.quantum_sieve`.
