@@ -2,6 +2,16 @@
 
 Pauli Rikula · 19 December 2026 · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109) · [certXiv:2612.00131v1](https://certxiv.org/abs/certxiv:2612.00131v1) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00131v1.pdf) · [Cite this article (BibTeX)](https://certxiv.org/cite/certxiv:2612.00131v1.bib)
 
+## Current published edition
+
+[certXiv:2612.00131v3 · TCB-2](https://certxiv.org/abs/certxiv:2612.00131v3) · [Published v3 PDF](https://certxiv.org/pdf/certxiv:2612.00131v3.pdf) · [Cite v3 (BibTeX)](https://certxiv.org/cite/certxiv:2612.00131v3.bib) · [Pinned v3 manuscript and verification project](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911).
+
+Version 3 was published on 19 December 2026, following v2's extension to optional occupancy of the prescribed supports. At position radii 7–9 and phase radius B ≥ 1, exact recovery needs 3B+2 periods of 30 levels, whereas mutually orthogonal images of the original errors require 4B+2 periods. The revision clarifies the hypotheses and adds Lean corollaries and a 150-level certificate. The article displays TCB-2 and an AI review score of 79/100. It also records a successful Lean 4.34.0 kernel replay meeting TCB-0 requirements at commit `1baefa89b7eceb79ac48fecfc4ed6476cc73d911`; this does not establish full formal coverage of the manuscript or change the displayed article tier.
+
+## Original edition (v1)
+
+The local manuscript, ZIP, Zenodo record and reproduction commands below are preserved for v1. Follow the pinned v3 project's instructions to reproduce the current edition.
+
 [Local PDF](quantum-sieve.pdf) · [LaTeX source](quantum-sieve.tex) · [References](references.bib) · [Verification companion](https://github.com/kummahiih/quantum-sieve-verification) · [Verification-only ZIP](quantum-sieve-validation.zip)
 
 A shift can take 3 to 4, or 5 to 4. How can we tell which shift occurred while keeping an unknown superposition intact? The two logical words use every site whose least prime factor is 3 or the chosen second prime. The occupied sites are prescribed. We can choose their complex amplitudes.
