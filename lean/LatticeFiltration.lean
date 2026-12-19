@@ -1,3 +1,4 @@
+import LatticeFiltration.ContactGraphs
 import LatticeFiltration.DivisibilityWalk
 import LatticeFiltration.DivisibilityFinite
 import LatticeFiltration.DivisibilityMinimum
