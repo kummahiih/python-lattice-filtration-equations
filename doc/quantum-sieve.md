@@ -24,12 +24,13 @@ requirement to occupy every site of those two sets leads to the
 lower bound in Section 3. See the [literature survey](../neighbors.md#quantum-error-correction-on-sieve-supports)
 and the [comparison with other prime classes](sieve-periods.md).
 
+[Published paper, Sections 1–3](https://certxiv.org/abs/certxiv:2612.00131v1) ·
 [Walks on the sieve](sieve-walk.md) · [Runnable example](../src/lattice_filtration_equations/quantum_sieve.py) ·
 [Tests](../tests/test_quantum_sieve.py) · [Lean proofs](../lean/LatticeFiltration/QuantumSieve.lean)
 
 ## 1. What changes when the data are quantum?
 
-In [ordered sieve reconstruction](https://github.com/kummahiih/prime-sieve-functions/tree/4d5c338f062a47a7be0fe90bbe75b97e09a0a480)
+In [ordered sieve reconstruction, v3](https://certxiv.org/abs/certxiv:2612.00128v3)
 the unknown is how far the pruning has gone. Within that ordered family,
 when the number of walkers is known, the first $r+2$ ranked non-hub
 probabilities divided by the hub probability identify finite stage $r$

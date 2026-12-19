@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=23pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,booktabs,xcolor,array,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{muted}{HTML}{465E74}
+\definecolor{line}{HTML}{AEC9CA}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={Quantum Error Correction on Least-Prime-Factor Supports},
+ pdfauthor={Pauli Rikula},pdfsubject={Sharp period counts for cyclic shift and phase errors on prescribed supports}}
+\title{Quantum Error Correction on Least-Prime-Factor Supports}
+\author{Pauli Rikula}
+\date{19 December 2026}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Quantum error correction on least-prime-factor supports}
+\fancyhead[R]{\small\sffamily\color{muted}Pauli Rikula}
+\fancyfoot[L]{\small\sffamily\color{muted}19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage\enspace /\enspace\pageref*{endpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt plus 0.6pt minus 0.4pt}
+\linespread{1.085}\raggedbottom
+\newcommand{\parthead}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{s#1}%
+{\sffamily\bfseries\color{sea}\large #1\hspace{10pt}\color{ink}\fontsize{16}{20}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\supp}{\mathop{\mathrm{supp}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sieveurl}{https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d}
+\newcommand{\baseurl}{https://github.com/kummahiih/python-lattice-filtration-equations/tree/d81ac0227174c435a5ac022e2bb5f63692ff391a}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\phantomsection\pdfbookmark[1]{The problem and the results}{intro}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont Quantum Error Correction on\\Least-Prime-Factor Supports\par}
+\vspace{4pt}
+{\large\textbf{Pauli Rikula}}\enspace {\sffamily\color{muted}Independent researcher}\par
+\vspace{3pt}
+\begin{abstract}
+Encode one qubit in a cyclic register. Require the two logical words to occupy exactly the sites with least prime factors 3 and $q$, respectively. How many complete sieve periods are needed to correct all position shifts of size at most $A$ combined with phase shifts of size at most $B$? For $q=5$ and $w=2B+1$, the minimum is $2w$ for $1\le A\le4$ and $3w$ for $5\le A\le14$. We classify the optimizers for $10\le A\le14$ and show that $3w$ periods fail at $A=15$. For $A=B=1$, the minimum drops from six periods at $q=5$ to two at $q=7$ and one at every prime $q\ge11$. Equal magnitudes or rational amplitude ratios each require three periods for $q\ge7$. The rational obstruction comes from a lattice of crossing products. These bounds measure the cost of prescribed supports.
+\end{abstract}
+
+\sub{1\enspace Two ways to arrive at the same site}
+A shift to the right takes 3 to 4. A shift to the left takes 5 to 4. If 3 and 5 belong to different logical states, measuring the arrival site cannot tell us which shift to undo. Worse, measuring where the state started can destroy the qubit. We need an error record that reveals the displacement while preserving the relative phase of the two states.
+
+In a block of 30 sites the first multiples left for 3 after removing the even sites are $3,9,15,21,27$. Removing those as well leaves $5,25$ for 5. Repeat the block six times. For single steps the first word can be uniform and the second can alternate signs between blocks. The opposite arrivals at 4 then have different Fourier frequencies across blocks. Section 2 explains how to recover the qubit. The two block vectors occur explicitly in the phase code of Pirandola and coauthors \cite[Eq.~(15)]{pir}.
+
+How far can those same 180 levels take us? Changing the amplitudes within the first word extends the position radius from one to four. At the fifth step a new comparison becomes compulsory. It demands a third orthogonal space where there was room for only two.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Position radius, with $B=1$ & Minimum periods & Levels & Errors at upper endpoint\\
+\midrule
+$1$ through $4$ & 6 & 180 & 27\\
+$5$ through $14$ & 9 & 270 & 87\\
+\bottomrule
+\end{tabular}
+\end{center}
+For comparison, the finite code of Gottesman, Kitaev and Preskill \cite{gkp} uses 18 levels at $A=B=1$ when the supports are free. The purpose of the sieve restriction is to isolate what the occupied sites alone force. The error count includes the identity and equals $(2A+1)(2B+1)$.
+\parthead{2}{The support rule and the recovery test}
+Let $q>3$ be prime, $S=\prod_{p<q}p$ over primes, $M=qS$ and $N=LM$, where $L$ is a positive integer. Represent the sites of $\Z/N\Z$ by $0,\ldots,N-1$. Test the primes through $q$ in order. A site receives the first prime dividing it, if one exists. Zero receives 2 and 1 is unmarked. Our normalized logical words $U,V\in\C^N$ satisfy
+\begin{equation}
+ \supp U=A_3=\{x:x\equiv3\pmod6\},\qquad
+ \supp V=A_q=\{qu:0\le u<LS,\ \gcd(u,S)=1\}.
+ \label{eq:supp}
+\end{equation}
+Every listed amplitude is nonzero. We specify unnormalized coefficients in constructions and normalize each word separately. Disjoint supports give orthogonality.
+
+\lead{Connection to the ordered sieve.}
+In version 3 of \cite{rikula}, Sections 1 and 5, a prime claims each as yet unclaimed composite multiple. At full pruning the degree of $p$ counts its claimed composites plus the edge to 1. This equals the count of integers with least prime factor $p$, including $p$ itself. On a whole number of periods the count is exactly $N p^{-1}\prod_{\ell<p}(1-1/\ell)$ for primes $p\le q$, with $\ell$ prime. Replacing the endpoint $N$ by 0 leaves our two classes unchanged. We keep the entire sets behind these counts. Theorems 1A and 1B of that paper concern noisy observations of an unknown pruning stage. Here the sets are known and the unknown is an arbitrary quantum state.
+
+\sub{How to recognize a correctable family}
+Write $\zeta_n=\exp(2\pi i/n)$ and $\omega=\zeta_N$. For nonnegative integers $A,B$ take
+\[
+ X\ket{x}=\ket{x+1\bmod N},\quad Z\ket{x}=\omega^x\ket{x},\qquad
+ E_{a,b}=X^aZ^b,\quad |a|\le A,\ |b|\le B.
+\]
+Every pairwise product $E_{a',b'}^\dagger E_{a,b}$ equals $X^hZ^d$ up to a scalar phase and all differences $|h|\le2A$, $|d|\le2B$ occur. For $f,g\in\{U,V\}$ set
+\begin{equation}
+ C_{fg}(h,d)=\langle g\mid X^hZ^d f\rangle
+   =\sum_{x\bmod N} f_x\,\overline{g_{x+h}}\,\omega^{dx}.
+ \label{eq:overlap}
+\end{equation}
+The Knill--Laflamme criterion \cite[Theorem 3.2]{kl} says exactly that $C_{UV}=C_{VU}=0$ and $C_{UU}=C_{VV}$ throughout this rectangle. Reversing a comparison conjugates the overlap up to a phase. The lower bounds allow a common nonzero diagonal.
+
+All constructions below have $C_{UU}=C_{VV}=0$ off the origin as well. Hence the error images $E_{a,b}U,E_{a,b}V$ form an orthonormal family. Project onto the two-dimensional span for each error and apply $E_{a,b}^\dagger$ on that outcome. Equivalently, the isometry $E_{a,b}\ket{j_L}\mapsto\ket{j_L}\ket{a,b}$ separates the error from the logical state, where $\ket{0_L}=U$ and $\ket{1_L}=V$. Linearity gives recovery for any channel with Kraus operators in the span of the errors, also when a reference system is entangled with the qubit.
+
+\sub{A concrete decoder for the opening example}
+Write $x=30t+r$. For $A=B=1$ and $L\ge6$ use amplitudes $\zeta_L^{3jt}$ on word $j$. No allowed shift crosses a block boundary. An inverse Fourier transform on $t$ gives the bin $k=3j+b\bmod L$ and leaves the residue $r+a$ with phase $\omega^{br}$. The disjoint bands for $(k+1)\bmod L$ identify $j,b$. Within each class the residue identifies $r,a$. Coherently copy only $(a,b)$ to a fresh register, reverse the transform and undo the error. For instance, with no phase error, arrivals at 4 in bins 0 and 3 indicate shifts $+1$ and $-1$, respectively. Reading $k$ itself would reveal the logical value.
+\parthead{3}{Why the fifth position step costs a third band}
+\lead{Theorem 1 (two exact ranges).}
+Take $q=5$ and any $B\ge0$. Put $w=2B+1$. The least $L$ for which the errors are correctable under \eqref{eq:supp} is
+\begin{equation}
+ L_{\min}(A,B)=
+ \begin{cases}
+  2w & 1\le A\le4,\\
+  3w & 5\le A\le14 .
+ \end{cases}
+ \label{eq:ranges}
+\end{equation}
+Both minima hold even if one requires constant magnitude within each word. The first is also attained with rational amplitude ratios. The lower bounds allow arbitrary complex amplitudes with no assumed factorization over blocks.
+
+\sub{A single pair per block}
+For this section and the next two, $N=30L$. Use a length-$L$ vector for each occupied residue. Write $U_r(t)=U_{30t+r}$ and $V_s(t)=V_{30t+s}$, with block indices read cyclically. The notation $V_{-5}(t)$ means $V_{25}(t-1)$. A fixed displacement $h$ from $U$ to $V$ reaches at most one pair of residues. Indeed $r\equiv3\bmod 6$, while 5 and 25 differ modulo 6. Once $s$ is known, $r$ is fixed modulo 30.
+
+At $h=2$ the only pair is $3\to5$. Removing the phase $\omega^{3d}$ from \eqref{eq:overlap} gives
+\[
+  \sum_{t=0}^{L-1} U_3(t)\overline{V_5(t)}\,\zeta_L^{dt}=0
+      \qquad(-2B\le d\le2B).
+\]
+There are $2w-1$ consecutive frequencies. If $L\le2w-1$ they cover the whole transform. Fourier inversion would set every nonzero product to zero. Thus $L\ge2w$. At equality the only missing frequency is $w$, so the product must be a nonzero multiple of $(-1)^t$.
+
+\sub{Three pairs that must cancel separately}
+For a vector $f$ with all entries nonzero let
+\[
+ D(f)=\mathrm{span}\{(\zeta_L^{bt}f(t))_{t\bmod L}:-B\le b\le B\}
+       \ \subseteq\ \C^L .
+\]
+This space has dimension $w$. Multiplication by $f$ is invertible and the $w$ characters are distinct. The phase tests on a single pair $f,g$ say precisely $D(f)\perp D(g)$, since $b-b'$ runs over all tested differences.
+
+For $A\ge5$ three comparisons are mandatory. Here the block index $t$ is the same in both columns, with the offset $-5$ keeping track of the carry.
+\begin{center}\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$h$ & Source & Destination & Why the overlap vanishes\\
+\midrule
+$2$ & $U_3$ & $V_5$ & Different logical words\\
+$-8$ & $U_3$ & $V_{-5}$ & Different logical words\\
+$10$ & $V_{-5}$ & $V_5$ & No pair in $U$ has displacement 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row only $25\to5$ across the boundary contributes to $C_{VV}$. The diagonal equality forces it to vanish. Three pairwise orthogonal spaces of dimension $w$ inside $\C^L$ require $L\ge3w$. This proves both lower bounds.
+
+At six blocks with $B=1$ the obstruction is especially simple. Both cross products in the table must alternate. Dividing them cancels the shared nonzero factor. It makes $V_{-5}$ proportional to $V_5$, contradicting the zero inner product in the last row.
+\parthead{4}{Constructions and the integer cost of a shift}
+For one block write $r=3+6j$ with $0\le j<5$. Use the following unnormalized words, taking $L$ at least the indicated minimum. The parameter $c$ controls whether the two residues of $V$ use the same frequency.
+\begin{equation}
+ U_{3+6j}(t)=a_j=\zeta_5^{j^2},\qquad
+ V_5(t)=\zeta_L^{wt},\qquad V_{25}(t)=\zeta_L^{cwt}.
+ \label{eq:words}
+\end{equation}
+Take $c=1$ for $1\le A\le4$, $L\ge2w$, and $c=2$ for $5\le A\le14$, $L\ge3w$. The quadratic phase is a standard way to obtain zero cyclic autocorrelation at nonzero shifts \cite{chu}. We give the calculation since its length matters here.
+
+\sub{What happens when a shift crosses a block boundary?}
+Suppose an offset $r$ lands at $s$ in block $t+k$. For fixed $r,h$ the carry $k$ is fixed. Frequencies $f,g$ at the two residues give the factor
+\[
+ \zeta_L^{ft}\overline{\zeta_L^{g(t+k)}}\,\omega^{d(30t+r)}
+ =\zeta_L^{-gk}\omega^{dr}\,\zeta_L^{(f-g+d)t}.
+\]
+Thus summing over $t$ kills the term unless $f-g+d\equiv0\bmod L$. The bands of width $w$ centered at the distinct frequencies among $0,w,cw$ are disjoint, since translating them by $B$ gives consecutive blocks starting at those frequencies. All cross terms vanish. Within a single frequency the sum vanishes for $d\ne0$.
+
+For $V$ a nonzero shift below 30 can only join different residues. Their nearest separation is 10, outside $|h|\le8$. In the second range they carry distinct frequencies, so those comparisons vanish as well. For $U$ a nonzero self shift has $h=6k$, with $1\le |k|\le4$. At $d=0$ it leaves $L$ times
+\begin{equation}
+ \sum_{j\bmod5}a_j\overline{a_{j+k}}
+ =\zeta_5^{-k^2}\sum_{j\bmod5}\zeta_5^{-2kj}=0,
+ \label{eq:chirp}
+\end{equation}
+because $5\nmid2k$. This proves the claimed orthogonality in both ranges.
+
+\sub{A short integer solution}
+At $L=2w$ the second word consists of alternating signs. For $A\le4$ the only nonzero self shifts to consider for $U$ are $\pm6$. A repeated integer row with every entry nonzero and $\sum_j a_j a_{j+1}=0$ suffices. For rows $(a,b,b,b,b)$ this equation reads $b(2a+3b)=0$. With $b\ne0$ the solutions are the nonzero points of the line lattice generated by $(-3,2,2,2,2)$, of squared length 25. This completes Theorem 1.\done
+
+\lead{Proposition 1.}
+Among all full integer rows of length five with zero cyclic lag-one correlation the least squared length is 11. Below 11 there can be at most one even entry, as two would cost at least $4+4+1+1+1$. The correlation would have five or three odd summands, so could not vanish. The row $(1,1,-1,-2,2)$ has squared length 11 and correlation $1-1+2-4+2=0$.\done
+
+This is a cost for an integer representative before normalization. Restricting the first word to a constant row would already fail at $h=6$ despite correct behavior at unit shifts.
+\parthead{5}{Classification at the second minimum}
+\lead{Theorem 2 (classification at $L=3w$).}
+Let $q=5$, $w=2B+1$, $L=3w$ and $10\le A\le14$. Up to applying the same $Z^k$ to both words and normalizing, all solutions have the form
+\begin{equation}
+ U_{3+6j}(t)=a_j,\qquad V_5(t)=b\,\zeta_L^{ft},\qquad
+ V_{25}(t)=c\,\zeta_L^{gt},\qquad \{f,g\}=\{w,2w\},
+ \label{eq:class}
+\end{equation}
+where $b,c$ and all $a_j$ are nonzero and $\sum_j a_j\overline{a_{j+k}}=0$ for every nonzero $k\bmod5$. At this period count there is no solution for $A\ge15$.
+
+\sub{When do two vectors give the same band?}
+If $D(f)=D(g)$ for two nowhere-zero vectors, $g/f$ is constant. Indeed pointwise multiplication by $g/f$ preserves the span of the characters indexed by $I=[-B,B]$ modulo $L$. Each frequency $k$ of $g/f$ must satisfy $k+I\subseteq I$, since multiplication by one character translates the entire Fourier support. Translating $I$ to $[0,w-1]$ and testing $0,w-1$ forces $k=0$ modulo $L$. In particular, if a cyclic translate by one has the same band, the vector is a character times a constant.
+
+\sub{The two residues of the second word}
+For each of $r=9,21$ the three spaces $D(U_r),D(V_5),D(V_{25})$ are pairwise orthogonal. Their relative displacements have absolute values $4,16,20$ and all are tested. The comparison at 20 is a single $V$ self term with no $U$ counterpart. Each space has dimension $w$, so the three fill $\C^L$.
+
+Now use $r=9$ and replace $V_{25}$ by $V_{-5}$. The required new distances are 14 and 10. Its band is still orthogonal to the other two, so it equals $D(V_{25})$. With $r=21$, replace $V_5$ by $V_{35}$ using the same two distances. Hence both $V$ vectors are scalar multiples of characters.
+
+\sub{The remaining band and the obstruction at 15}
+Each $U_r$ is within 15 sites of some translate of 5 and some translate of 25. Translation of a character changes only its scalar. Thus every $D(U_r)$ is the same orthogonal complement of the two $V$ bands. This complement is invariant under cyclic translation, being spanned by the remaining Fourier characters. Each $U_r$ is therefore a scalar multiple of the same character. A common $Z^k$ removes its frequency, simply multiplying each comparison by a phase. The three disjoint width-$w$ intervals tile the circle, forcing the other two centers to be $w,2w$.
+
+The $U$ self tests at 6 and 12 have no $V$ counterparts. They give the first two cyclic correlations, and conjugation gives the other two. Conversely the proof of Section 4 works for every row and both assignments in \eqref{eq:class}. At $A=15$ one must also test $h=30,d=0$. In the displayed coordinates the normalized $U$ overlap is 1, whereas the $V$ overlap is a strict convex combination of the two nontrivial cube roots of unity. This violates diagonal equality.\done
+
+In particular, at this minimum the second word cannot have rational ratios in the classified range. Before the common phase shift, consecutive block ratios would be real roots of unity of odd order $L$, hence both 1, contradicting distinct frequencies.
+\parthead{6}{Changing the second prime}
+Return to the nine errors $A=B=1$. Call a word \emph{flat} if its magnitudes are equal throughout its support. Call it \emph{rational up to scale} if dividing all its entries by any one nonzero entry gives rational numbers. The scale may differ between the two words. Flat words may have arbitrary phases.
+
+\lead{Theorem 3 (minimum number of sieve periods).}
+Under \eqref{eq:supp} the minima are as follows. Each of the last two columns imposes its own condition on both words.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Second prime & Sites per period & Unrestricted & Flat & Rational up to scale\\
+\midrule
+$5$ & 30 & 6 & 6 & 6\\
+$7$ & 210 & 2 & 3 & 3\\
+$q\ge11$ & $\prod_{p\le q}p$ & 1 & 3 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The unrestricted examples for $5,7,11$ use 180, 420 and 2,310 levels respectively. The number of periods falls as the first examples grow in dimension.
+
+\sub{Five Fourier tests on each crossing}
+Both supports are odd and within either support no distinct sites differ by one or two. Only $h=\pm2$ can join one support to the other. Call each ordered pair $x\in A_3$, $x+h\in A_q$ a crossing. For either fixed direction, at least six crossings are necessary if any exist. Indeed the five tests at $d=-2,\ldots,2$ give a Vandermonde system on the distinct nodes $\omega^x$. With $k\le5$ crossings the first $k$ rows give an invertible matrix after rescaling each column by a nonzero power of its node. The products would all vanish. The first row of the table already follows from Theorem 1 and the alternating-sign example.
+
+\sub{Four crossings per direction for 7}
+At $q=7$ the eight sites of $A_7$ in one period split into two rows of step 42.
+\begin{center}\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+Shift $h$ & Sources in $A_3$ & Destinations in $A_7$\\
+\midrule
+$+2$ & $75,117,159,201$ & $77,119,161,203$\\
+$-2$ & $9,51,93,135$ & $7,49,91,133$\\
+\bottomrule
+\end{tabular}
+\end{center}
+One period fails the count. For two, take $U$ constant and put $(1,-\tau,-\tau,1)$ on each destination row, where $\tau=(\sqrt5-1)/2$. Negate both rows in the second period. The cross terms cancel for even $d$. For $d=\pm1$ the step of 42 on 420 sites gives $z=\zeta_{10}^{\pm1}$, so $z+z^{-1}=1+\tau$. Each row contributes a multiple of
+\[
+ 1-\tau z-\tau z^2+z^3=(1+z)(1-(1+\tau)z+z^2)=0.
+\]
+For $V$ the squared magnitudes repeat and odd $d$ cancel. At $d=\pm2$, $z=\zeta_5^{\pm1}$ gives $z+z^{-1}=\tau$. Since $\tau^2=1-\tau$ the corresponding polynomial is
+\[
+ 1+\tau^2 z+\tau^2 z^2+z^3=(1+z)(1-\tau z+z^2)=0.
+\]
+The constant $U$ has zero phase sums at $d=\pm1,\pm2$ by the geometric series on its $N/6$ equally spaced sites. This proves the unrestricted minimum at 7.
+\parthead{7}{Why a square root appears, then one period suffices}
+\lead{Proposition 2.}
+For any successful two-period code at $q=7$, the field over $\Q$ generated by ratios of the eight crossing products in the $+2$ direction contains $\sqrt5$.
+
+\lead{Proof.}
+Write $c_{tj}=U_x\overline{V_{x+2}}$ at $x=75+42j+210t$, $j=0,\ldots,3$ and $t=0,1$. Form two polynomials with coefficients $c_{0j}-c_{1j}$ and $c_{0j}+c_{1j}$, respectively. The first vanishes at $\zeta_{10}^{\pm1}$ by the two odd tests, the second at $\zeta_5^{\pm1}$ by the nonzero even tests. Both signs are tested even for complex coefficients. At least one polynomial is nonzero. Choose a nonzero polynomial, divide by $c_{00}$ and call its coefficients $p_j$. Factoring out the two roots gives
+\[
+ \sum_{j=0}^3p_j z^j=(a+bz)(1-\lambda z+z^2),
+ \qquad \lambda\in\{1+\tau,\tau\}.
+\]
+Thus $p_3-p_1=\lambda p_0$ and $p_0-p_2=\lambda p_3$. At least one of $p_0=a,p_3=b$ is nonzero. Division recovers $\lambda$ and hence $\sqrt5$ in the ratio field.\done
+
+This constrains the products. Individual amplitudes need not equal the displayed golden-ratio weights. If both words have rational ratios, all the product ratios are rational, which is impossible here.
+
+\sub{Independent coordinates at 5 and 7}
+For a prime $q\ge11$, take $L=1$ and $U$ constant. Each $qu\in A_q$ is indexed by a unit modulo the squarefree number $S$. Use the coordinates
+\[
+ u_p=u(S/p)^{-1}\pmod p,\qquad
+ \frac{u}{S}\equiv\sum_{p\mid S}\frac{u_p}{p}\pmod1 .
+\]
+Indeed $\sum_p u_p(S/p)$ agrees with $u$ modulo every prime divisor of $S$. Hence the $u_p$ run independently over nonzero residues and the phase $\omega^{dqu}$ factors into local characters. Choose
+\begin{equation}
+ V_{qu}=\sin(2\pi u_5/5)\sin(6\pi u_7/7).
+ \label{eq:sines}
+\end{equation}
+Both factors are nonzero on the prescribed residues. When summing a sine or its square against a local character we can include the zero residue, where the factor vanishes. A sum of a character over all residues modulo $p$ is zero unless its frequency is divisible by $p$.
+
+\lead{Cross terms.}
+The condition $qu-h\equiv3\bmod6$ restricts only the coordinates at 2 and 3. The source phase contributes the fixed factor $\omega^{-dh}$ times the phase at $qu$. Expanding the sine at 7 leaves frequencies $d\pm3$, both nonzero modulo 7 throughout $|d|\le2$.
+
+\lead{Self terms.}
+At $d=\pm1$ the squared sine at 5 leaves frequencies $d,d\pm2$, all nonzero modulo 5. At $d=\pm2$ the squared sine at 7 leaves $d,d\pm6$, all nonzero modulo 7. The constant $U$ again works by uniform spacing. Each required sum therefore has a zero factor. Further primes multiply the number of terms without changing this cancellation. One period suffices.
+
+For example, at $q=11$ we have $S=210$ and $N=2310$. The two coordinates are $u_5=3u\bmod5$ and $u_7=4u\bmod7$. The first support has 385 entries, the second has 48, and 24 pairs contribute in each crossing direction. A single block now contains enough independent residues to cancel each required sum.
+\parthead{8}{The lattice of rational crossing products}
+\lead{Flat words.}
+For $q\ge7$ and $L=1,2$ test $h=0,d=L$. The flat $U$ has zero overlap. All blocks of a flat $V$ reinforce one another and its normalized overlap is
+\[
+ \frac{1}{\varphi(S)}\sum_{\substack{0\le u<S\\(u,S)=1}}\zeta_S^u
+    =\frac{\mu(S)}{\varphi(S)}\ne0 .
+\]
+Here $\varphi$ counts units. In the coordinates of Section 7 the sum factors into one $-1$ per prime, giving the squarefree M\"obius value, a Ramanujan sum \cite{toth}. Phases cannot change it.
+
+For $L=3$ take $U$ constant and assign $V_{qu}=1$ for $u\equiv1,2\bmod5$ and $-1$ for $u\equiv3,4\bmod5$. All nonzero tested $d$ cancel across the three periods. At $d=0$ either crossing condition leaves the four residues at 5 equally frequent. The signs balance. This one construction is both flat and rational.
+
+\sub{One crossing direction as an integer kernel}
+Fix $q\ge7$. Put $T=S/6$ and $m=\varphi(T)$. Choose $a\in\{1,5\}$ with $qa\equiv5\bmod6$. The destinations for $h=2$ in a single period are $q(a+6j)$ with
+\[
+ J=\{0\le j<T:\gcd(a+6j,T)=1\}.
+\]
+Since 6 is invertible modulo $T$, $J$ is a translate of the units and has size $m$. Removing the common phase at $qa-2$ gives the lattice $K_L$ of integer arrays satisfying
+\begin{equation}
+ \sum_{t=0}^{L-1}\sum_{j\in J} c_{tj}\zeta_{LT}^{d(j+Tt)}=0,
+ \qquad -2\le d\le2 .
+ \label{eq:lattice}
+\end{equation}
+\lead{Theorem 4.}
+$K_1=K_2=\{0\}$ and $K_3=\{(v,v,v):v\in\Z^m,\ \sum_j v_j=0\}$.
+
+\lead{Proof.}
+For squarefree $n$ the primitive $n$th roots form a rational basis of $\Q(\zeta_n)$ \cite[Section 3]{conrad}. Indeed every power is a product of local prime-order roots. Replace any local 1 by minus the sum of nontrivial local roots. The remaining products span and are the $\varphi(n)$ primitive roots, matching the cyclotomic degree. Multiplication by one common root preserves independence.
+
+At $L=1$, $d=1$ now forces all entries to vanish. At $L=2$, $d=2$ forces $c_{0j}+c_{1j}=0$ column by column. Since $\zeta_{2T}=-\zeta_T^{(T+1)/2}$ and $(T+1)/2$ is a unit modulo $T$, $d=1$ forces $(-1)^j(c_{0j}-c_{1j})=0$ as well.
+
+At $L=3$ choose $3b\equiv1\bmod T$, $Te\equiv1\bmod3$. Then $\zeta_{3T}^{j+Tt}=\zeta_T^{bj}\zeta_3^{ej+t}$. The products of the rotated $T$-basis with $\zeta_3,\zeta_3^2$ form a rational basis by the same argument for $3T$. Thus $d=1$ gives $\sum_t c_{tj}\zeta_3^t=0$ for every $j$, making the three rational coefficients equal. All nonzero tested frequencies then vanish, and $d=0$ requires precisely a zero row sum.\done
+
+For words rational up to scale, one common rescaling makes every crossing product integral and nonzero. This rules out $L=1,2$ and finishes Theorem 3.\done
+
+\lead{Metric consequence.}
+The repeated zero-sum row is a copy of the root lattice of type $A_{m-1}$ with Gram matrix multiplied by 3. In the adjacent-difference basis the diagonal is 6 and the neighboring entries are $-3$. The determinant is $3^{m-1}m$, since the unscaled leading minors satisfy $D_k=2D_{k-1}-D_{k-2}$ with $D_0=1,D_1=2$. The least nonzero squared length is 6, attained by a repeated coordinate difference. Requiring all products nonzero raises it to $3m$. Each entry then costs at least one, and the balanced signs above attain equality. This lattice tests one direction of crossing, so membership alone does not certify a code.
+\parthead{9}{Precedents, evidence and limits}
+\sub{Which part of the construction is familiar?}
+In the single-step example the block register uses the uniform and alternating vectors of \cite[Section II.B]{pir}. That work also gives the count $4B+2$ for a phase code. In the finite construction of Gottesman, Kitaev and Preskill \cite[Eq.~(17)]{gkp}, set $n=2,r_1=1,r_2=3$. The normalized sum and difference of their even and odd vectors give the same six-level pair. For simultaneous errors, taking $r_1=2A+1$, $r_2=2B+1$ uses $2r_1r_2$ levels. This is 54 levels at $A=4,B=1$, compared with 180 here.
+
+Interference between error images is an established design method \cite{li}. Movassagh and Ouyang \cite[Lemma 1]{mo} use classical separation and a kernel matching phase information. With sieve supports, distinct error images can share a site. This forces equations on products from different logical words. Equation \eqref{eq:overlap} is the periodic cross-ambiguity sum of sequence design \cite{ye}. The block transform of Section 2 is a finite Zak transform up to convention \cite{peng}.
+
+The conclusions here concern the specified occupied sets, including arbitrary nonseparable amplitudes in the lower bounds. They extend the examples in the author's \href{\baseurl/doc/sieve-periods.md}{research chapters CLXXXVIII--CLXXXIX} by determining the two position ranges and the equality cases of Theorem 2. They give no general efficiency advantage, fault-tolerance threshold or hardware noise model. The least period count for $A\ge15$ at $q=5$ is left open.
+
+\sub{What can be checked independently?}
+\begingroup\raggedright The \href{https://github.com/kummahiih/python-lattice-filtration-equations/tree/5b76b8ed9bb0b372ec05fbcd1114051938f7e5fe}{verification snapshot at \texttt{5b76b8e}} includes \href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/5b76b8ed9bb0b372ec05fbcd1114051938f7e5fe/paper/quantum-sieve/quantum-sieve-validation.zip}{\texttt{quantum-sieve-validation.zip}}. Its \texttt{CLAIM\_MAP.md} lists declarations and hypotheses. The SHA-256 digest of \texttt{EVIDENCE.sha256} starts with \texttt{c2f65235b0926999}. After extraction, run both checks from the project root.
+\par\endgroup
+{\small\ttfamily python -I -S -B verify.py\qquad\qquad bash check-lean.sh\par}
+
+\begingroup\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.395\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+Claim & Lean 4.34.0 or finite replay & Written proof\\
+\midrule
+Theorem 1 and Proposition 1 & Lean checks frequency slots, a conditional Fourier bound, six-term polynomial identities and the integer minimum. & Error criterion, dimension argument and the geometric sums for all radii.\\
+Theorem 2 & Lean checks the interval translation lemma. Python tests examples and lag 30. & The classification, its converse and the general impossibility proof.\\
+Theorem 3 and Proposition 2 & Lean checks rows, cubic coefficients and local congruences. Python tests $5,7,11,13$. & Field necessity, character identities and the all-prime construction.\\
+Theorem 4 & Lean checks supplied equations at 7 and row costs. Python checks finite ranks and Grams. & Cyclotomic basis and general kernel calculation.\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+The verifier uses exact integer coordinates. For each prime power $p^v$ exactly dividing $N$, eliminate exponents whose highest digit modulo $p^v$ is $p-1$ using $\sum_{i=0}^{p-1}\omega^{e+iN/p}=0$. This cycles that digit while fixing the other prime-power coordinates. The $\varphi(N)$ remaining powers span and hence form a basis. For $(A,B)=(14,1)$ the verifier checks $4\cdot57\cdot5-2=1{,}138$ required zeros. Independent tests use Ramanujan traces on smaller cases. Neither check formalizes the full quantum argument.
+\parthead{10}{References and provenance}
+\sub{Relationship to the earlier paper}
+The only input from the sieve paper is the first-divisor rule and its interpretation as a count in the fully pruned graph. The present construction starts from those sites and assigns complex amplitudes to them. All support definitions, normalizations and bounds used here are given in Sections 2--8.
+
+\sub{Research and writing assistance}
+The author proposed studying quantum error correction using the reduction of an ordered prime sieve. OpenAI's ChatGPT and Codex contributed substantially to the mathematical development, proof arguments, literature review, code, formalization, checks and writing. The replay scope is set out in Section 9.
+
+\begingroup
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{11}
+\setlength{\itemsep}{5pt}\setlength{\parskip}{1pt}
+\bibitem{rikula}
+P. Rikula. \emph{Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements}. \mbox{certXiv:2612.00128}, version 3, 19 December 2026. \href{\sieveurl/paper}{Manuscript and source at \texttt{99f171f}}. Sections 1 and 5.
+\bibitem{kl}
+E. Knill and R. Laflamme. Theory of quantum error-correcting codes. \emph{Physical Review A} \textbf{55}, 900--911 (1997). \arx{quant-ph/9604034}. Theorem 3.2 in the arXiv text.
+\bibitem{gkp}
+D. Gottesman, A. Kitaev and J. Preskill. Encoding a qubit in an oscillator. \emph{Physical Review A} \textbf{64}, 012310 (2001). \arx{quant-ph/0008040}. Section II.
+\bibitem{pir}
+S. Pirandola, S. Mancini, S. L. Braunstein and D. Vitali. Minimal qudit code for a qubit in the phase-damping channel. \emph{Physical Review A} \textbf{77}, 032309 (2008). \arx{0705.1099}. Sections II.B--C.
+\bibitem{chu}
+D. Chu. Polyphase codes with good periodic correlation properties. \emph{IEEE Transactions on Information Theory} \textbf{18}, 531--532 (1972). \href{https://doi.org/10.1109/TIT.1972.1054840}{doi:10.1109/TIT.1972.1054840}.
+\bibitem{toth}
+L. T\'oth. Sums of products of Ramanujan sums. \emph{Annali dell'Universit\`a di Ferrara} \textbf{58}, 183--197 (2012). \arx{1104.1906}. Equations (1)--(2).
+\bibitem{conrad}
+K. Conrad. \href{https://kconrad.math.uconn.edu/blurbs/galoistheory/linearchar.pdf}{\emph{Linear independence of characters}}. Expository notes, Section 3, p.~2.
+\bibitem{li}
+L. Li, D. J. Young, V. V. Albert, K. Noh, C.-L. Zou and L. Jiang. Designing good bosonic quantum codes via creating destructive interference. \emph{Physical Review A} \textbf{103}, 062427 (2021). \arx{1901.05358}.
+\bibitem{mo}
+R. Movassagh and Y. Ouyang. Constructing quantum codes from any classical code and their embedding in ground space of local Hamiltonians. \emph{Quantum} \textbf{8}, 1541 (2024). \arx{2012.01453}.
+\bibitem{ye}
+Z. Ye, Z. Zhou, P. Fan, Z. Liu, X. Lei and X. Tang. Low ambiguity zone: theoretical bounds and Doppler-resilient sequence design in integrated sensing and communication systems. \arx{2202.04793} (2022). Section II, equations (3) and (6).
+\bibitem{peng}
+X. Peng, C. Wu, Z. Liu, C. Li, J. Zhang, X. Li and P. Fan. Zak-transform-induced optimal sequences and their applications in OTFS. \arx{2502.05853}, version 2 (2026). Definition 6.
+\end{thebibliography}
+\endgroup
+\label{endpage}
+\end{document}

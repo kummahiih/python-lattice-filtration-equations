@@ -78,8 +78,9 @@ def _zero(terms: Counter, trace: list[int]) -> bool:
                for j, b in terms.items()) == 0
 
 
-def failed_moments(n: int, first: Word, second: Word) -> tuple:
-    """Check all 98 required zeros for orthogonal error images.
+def failed_moments(n: int, first: Word, second: Word, *,
+                   position: int = 1, phase: int = 1) -> tuple:
+    """Check orthogonal error images (98 zeros at the default radii).
 
     Return (source, target, position difference, phase difference) failures.
     This is stronger than general Knill–Laflamme. Check occupied amplitudes
@@ -87,6 +88,8 @@ def failed_moments(n: int, first: Word, second: Word) -> tuple:
     """
     if type(n) is not int or n < 1:
         raise ValueError("Expected a positive dimension")
+    if any(type(r) is not int or r < 0 for r in (position, phase)):
+        raise ValueError("Expected nonnegative integer error radii")
     trace = _ramanujan(n)
     words = first, second
     for w in words:
@@ -98,7 +101,9 @@ def failed_moments(n: int, first: Word, second: Word) -> tuple:
                     or _zero(Counter(terms), trace)):
                 raise ValueError("Invalid site or vanishing amplitude")
     bad = []
-    for i, j, h, d in product(range(2), range(2), range(-2, 3), range(-2, 3)):
+    shifts = range(-2*position, 2*position+1)
+    phases = range(-2*phase, 2*phase+1)
+    for i, j, h, d in product(range(2), range(2), shifts, phases):
         if i == j and h == d == 0:
             continue
         terms = Counter((a-b+d*x) % n for x, amps in words[i].items()
