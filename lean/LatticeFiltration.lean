@@ -1,3 +1,4 @@
+import LatticeFiltration.QuantumSieve
 import LatticeFiltration.DivisibilityWalk
 import LatticeFiltration.DivisibilityFinite
 import LatticeFiltration.DivisibilityMinimum

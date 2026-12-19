@@ -933,3 +933,23 @@ and matching expressions including their boundaries. It reuses the
 The [independent verifier](../verify_sieve_walk.py) checks the finite
 census and the separation results. The Lean files do not certify the
 Python enumeration or an unrestricted minimum tree cost.
+
+## CLXXXVIII — Quantum error correction on sieve supports
+
+[QuantumSieve.lean](LatticeFiltration/QuantumSieve.lean) checks the two
+first-divisor classes modulo 30, the single forward crossing by two,
+the shift bounds and the available phase differences. Given a periodic
+transform, a nonzero coefficient in one period and the five vanishing
+measurements, `six_required` proves the lower bound. The integer
+equations in `alternating_iff` give the primitive alternating vector.
+`gram` checks its squared length after scaling. The theorem `separated`
+proves that, for every period count of at least six, a shifted residue
+and reindexed Fourier bin uniquely identify the input site within its
+block, the logical label and the error.
+
+[The chapter](../doc/quantum-sieve.md) derives the hypotheses by
+Fourier inversion and the Knill–Laflamme criterion. It also derives the
+coordinates after the quantum Fourier transform and explains coherent
+recovery. These analytic steps and the [independent Python Gram
+calculation](../src/lattice_filtration_equations/quantum_sieve.py)
+are outside the Lean model.
