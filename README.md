@@ -8,7 +8,7 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 ## Research papers
 
-[**Quantum Error Correction on Least-Prime-Factor Supports**](paper/quantum-sieve/README.md) — [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109) · [certXiv:2612.00131v1 · TCB-2](https://certxiv.org/abs/certxiv:2612.00131v1) · [Worked example](doc/sieve-radius.md) · [Verification companion](https://github.com/kummahiih/quantum-sieve-verification).
+[**Quantum Error Correction on Least-Prime-Factor Supports**](paper/quantum-sieve/README.md) — [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [150 vs 180 levels](doc/sieve-overlap.md) · [Verification companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109).
 
 [**Stationary coincidences on the divisibility graph**](paper/divisibility-walk/README.md) — draft paper, two lattice and category-equation constructions, and reproducible finite checks.
 
@@ -187,7 +187,7 @@ mindmap
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXV
-- [Quantum error correction on sieve supports](doc/examples/categorical-foundations.md#quantum-error-correction) — CLXXXVIII–CXC
+- [Quantum error correction on sieve supports](doc/examples/categorical-foundations.md#quantum-error-correction) — CLXXXVIII–CXCI
 - [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII, CXXXVI, CXL and CXLI
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII, CXX, CXXII
   - [CXX — Illustrated quasicrystal moiré using the geometric API](doc/quasicrystal-moire.md)

@@ -4,7 +4,7 @@
 
 This collection includes published articles and research drafts. Each entry links to the available manuscripts, publication records and reproducibility materials.
 
-**[Quantum Error Correction on Least-Prime-Factor Supports](quantum-sieve/README.md)** — [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109) · [certXiv:2612.00131v1 · TCB-2](https://certxiv.org/abs/certxiv:2612.00131v1) · [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex) · [Chapter CXC](../doc/sieve-radius.md) · [Exact verifier](../verify_quantum_sieve.py) · [Verification companion](https://github.com/kummahiih/quantum-sieve-verification/tree/0b5d03830f61150fe61dc1db9d5adef9e6e79433).
+**[Quantum Error Correction on Least-Prime-Factor Supports](quantum-sieve/README.md)** — [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex) · [Chapter CXCI](../doc/sieve-overlap.md) · [Verification ZIP](quantum-sieve/Quantum-Sieve-v3.zip) · [Verification companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109).
 
 **[Finite-size bias in stationary coincidences on the divisibility graph](divisibility-walk/README.md)** — research draft for discussion. [PDF](divisibility-walk/divisibility-walk.pdf) · [LaTeX](divisibility-walk/divisibility-walk.tex) · [Executable example](../doc/divisibility-walk.md) · [Independent replay](../verify_divisibility_walk.py).
 

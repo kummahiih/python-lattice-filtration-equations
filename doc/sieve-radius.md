@@ -1,12 +1,15 @@
 # CXC — How far can a sieve code correct a shift?
 
 Keep the same 180 sites as in [CLXXXVIII](quantum-sieve.md).
-Change the amplitudes at just five residues. That lets us correct
-**27 errors** where the uniform first word handled nine. The first
-shift we cannot add is five steps in either direction. Even if we
-redesign both words, that fifth step needs another 90 levels.
+With one phase step in either direction, the uniform first word
+already corrects shifts through radius two, giving **15 errors**.
+At radius three, two opposite shifts compare sites six steps apart.
+The uniform first word then overlaps itself while the second word
+does not. Changing the first word extends the radius to four, giving
+**27 errors**. With every prescribed site occupied, even redesigning
+both words requires another 90 levels to reach radius five.
 
-[Published paper, Sections 3–5](https://certxiv.org/abs/certxiv:2612.00131v1) ·
+[Published paper v3, Sections 3–5](https://certxiv.org/abs/certxiv:2612.00131v3) ·
 [Local PDF](../paper/quantum-sieve/quantum-sieve.pdf) ·
 [Verification and replay](../paper/quantum-sieve/README.md#reproduction) ·
 [Python](../src/lattice_filtration_equations/sieve_radius.py) ·
@@ -60,6 +63,10 @@ It cannot vanish. The second row below attains 11.
 0 25 ()
 0 11 ()
 >>> bad = construction(4, 1, row=(1, 1, 1, 1, 1))
+>>> failed_moments(*bad, position=2)
+()
+>>> (0, 0, 6, 0) in failed_moments(*bad, position=3)
+True
 >>> (0, 0, 6, 0) in failed_moments(*bad, position=4)
 True
 
@@ -67,6 +74,8 @@ True
 
 Full occupancy matters. Allowing zeros would change both the integer
 minimum and the proof that another band is necessary.
+[Chapter CXCI](sieve-overlap.md) allows vacancies and works out the
+extra cost of distinguishing the original errors.
 
 ## 2. Why a fifth step needs more space
 

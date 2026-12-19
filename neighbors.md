@@ -104,12 +104,14 @@ and [independent checks](verify_sieve_walk.py) concern this finite family.
 
 ## Quantum error correction on sieve supports
 
-[Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v1)
+[Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v3)
 uses the first-divisor classes of the
 [ordered sieve, v3, Section 5](https://certxiv.org/abs/certxiv:2612.00128v3)
-as exact supports for two logical states. [CLXXXVIII](doc/quantum-sieve.md),
+as allowed sites for two logical states. [CLXXXVIII](doc/quantum-sieve.md),
 [CLXXXIX](doc/sieve-periods.md) and [CXC](doc/sieve-radius.md) develop the
-examples and bounds. The [reproduction guide](paper/quantum-sieve/README.md#reproduction)
+full-occupancy examples and bounds. [CXCI](doc/sieve-overlap.md) allows
+vacancies and asks how much it costs to distinguish the original errors.
+The [reproduction guide](paper/quantum-sieve/README.md#reproduction)
 links the Python replay and the Lean proofs.
 
 The most direct precedent is
@@ -124,9 +126,9 @@ the consequences of fixing the supports.
   Codes](https://arxiv.org/pdf/quant-ph/9604034#page=13), Theorem 3.2,
   equations (19)–(20). For every error pair the two diagonal overlaps
   must agree and the cross overlaps must vanish. A common nonzero
-  diagonal overlap is allowed. The examples here satisfy the stronger
-  condition of mutually orthogonal error images. The impossibility
-  arguments use the general conditions.
+  diagonal overlap is allowed. The full-occupancy constructions in
+  CLXXXVIII–CXC have orthogonal images. CXCI gives a recovery where a
+  nonzero phase overlap is compulsory at the minimum.
 - Daniel Gottesman, Alexei Kitaev and John Preskill,
   [Encoding a qubit in an oscillator](https://arxiv.org/pdf/quant-ph/0008040#page=3)
   (2001), Section II, equations (8)–(17). Their finite 18-level code
@@ -147,27 +149,54 @@ the consequences of fixing the supports.
 
 ### Overlap cancellation and quantum code design
 
-- Linshu Li et al., [Designing good bosonic quantum codes via creating
-  destructive interference](https://arxiv.org/pdf/1901.05358#page=2),
-  *Physical Review A* **103**, 062427 (2021), Figure 1 and equations
-  (1)–(4). Relative phases can suppress overlaps between corrupted
+- Linshu Li et al., [Phase-engineered bosonic quantum codes](https://doi.org/10.1103/PhysRevA.103.062427),
+  *Physical Review A* **103**, 062427 (2021). The [preprint](https://arxiv.org/pdf/1901.05358#page=2)
+  was titled *Designing good bosonic quantum codes via creating destructive
+  interference*. Relative phases can suppress overlaps between corrupted
   logical states. They study bosonic errors including excitation loss.
   The sieve examples require exact cancellations for a finite set of
   cyclic shifts and phases.
 - Ramis Movassagh and Yingkai Ouyang, [Constructing quantum codes from
   any classical code and their embedding in ground space of local
   Hamiltonians](https://arxiv.org/pdf/2012.01453#page=7),
-  *Quantum* **8**, 1541 (2024), Lemma 1 and the preceding construction.
+  *Quantum* **8**, 1541 (2024), Lemmas 1 and 2 in the linked edition.
   Classical distance takes care of bit shifts in their setting. A
   linear kernel matches diagonal phase data on disjoint supports.
-  Here shifted supports intersect, so a second kernel constrains
-  products of amplitudes from different logical states.
+  In the full-occupancy examples shifted supports intersect, so a
+  second kernel constrains products from different logical states.
 - Yingkai Ouyang, [Permutation-invariant qudit codes from
   polynomials](https://arxiv.org/abs/1604.07925), *Linear Algebra and
   its Applications* **532**, 43–59 (2017). Multiple polynomial roots
   at roots of unity enforce conditions for permutation-invariant
   codes on several systems. In CLXXXIX two cubics on one cyclic
   register separately cancel cross products and squared magnitudes.
+
+### When overlap is necessary
+
+- [Gottesman, pp. 2–3](https://arxiv.org/pdf/quant-ph/9604038#page=2)
+  distinguishes linearly independent error images from orthogonal ones.
+  [Choi, Kribs and Życzkowski, p. 4, Theorem 3(ii)(a)](https://arxiv.org/pdf/quant-ph/0511101#page=4)
+  give a precedent for forced overlap. For four distinct eigenvalues
+  of a unitary, the intersection of the spectral diagonals determines
+  its rank-two scalar compression. A nonzero intersection forces
+  overlap for the identity and that unitary.
+- [Du et al.](https://doi.org/10.1038/s41534-025-01155-1) study a norm
+  of off-diagonal Knill–Laflamme coefficients. The sieve paper fixes
+  the original Weyl operators and measures the largest phase moment.
+  For optional occupancy on classes 3 and 5, position radii 7–9 and
+  phase radius $B\ge1$, requiring orthogonal images costs exactly $B$
+  additional periods. [Section 13](https://certxiv.org/abs/certxiv:2612.00131v3)
+  separates this cost from the established recovery criterion.
+- [Knill, Laflamme and Viola, proof of Theorem 4](https://arxiv.org/pdf/quant-ph/9908066#page=3)
+  use convex weights to match diagonal data. [Olarte and Santos,
+  Section 2.3](https://arxiv.org/pdf/1906.05764#page=5) explain the
+  alternating signs of circuits on a trigonometric moment curve.
+  The sieve argument first forces separation on short registers and
+  then builds the weights on alternating sites in prescribed classes.
+  [Peherstorfer, Theorem 3.1](https://arxiv.org/abs/1001.2451) gives
+  context for the positive quadrature argument in Section 11.
+  The [source guide](https://github.com/kummahiih/quantum-sieve-verification/blob/1baefa89b7eceb79ac48fecfc4ed6476cc73d911/SOURCES.md)
+  identifies the editions and the role of each result.
 
 ### The same calculations in Fourier analysis
 
@@ -207,7 +236,7 @@ the consequences of fixing the supports.
   or two periods. The divisor formula also evaluates the exact
   integer trace used by the verifier.
 - Keith Conrad, [Linear independence of characters](https://kconrad.math.uconn.edu/blurbs/galoistheory/linearchar.pdf#page=2),
-  Section 3, page 2. Primitive roots of squarefree order form a
+  Section 3, page 2, footnote 1 to Example 3.2. Primitive roots of squarefree order form a
   rational basis. CLXXXIX uses this to determine the integer lattice
   of crossing products. The argument does not assume independence
   over the complex numbers.
