@@ -101,3 +101,13 @@
 184. [CLXXXIV — What can a walker tell us about the boundary?](../walker-zeta.md) Recover hitting probabilities and the integral domain from deleted walk determinants. Compare two port placements and check a [partial observation experiment](../../src/lattice_filtration_equations/walker_observations.py). Run [walker_zeta.py](../../src/lattice_filtration_equations/walker_zeta.py) with `python -m lattice_filtration_equations.walker_zeta`.
 
 185. [CLXXXV — Can a walker recognize the sieve?](../sieve-walk.md) Hold the degree lattice fixed, solve the hub equation and compare the return probabilities of [356 graph shapes](../data/sieve-census.csv). Run [sieve_walk.py](../../src/lattice_filtration_equations/sieve_walk.py) with `python -m lattice_filtration_equations.sieve_walk` or [verify the census](../../verify_sieve_walk.py) with the standard library.
+
+## Quantum error correction
+
+188. [CLXXXVIII — Can a prime sieve protect a qubit?](../quantum-sieve.md) Find the alternating vector in a Fourier kernel, prove the six-block threshold for two fixed sieve supports and recover nine shift and phase errors. Run [quantum_sieve.py](../../src/lattice_filtration_equations/quantum_sieve.py) with `python -m lattice_filtration_equations.quantum_sieve`.
+
+189. [CLXXXIX — How many sieve periods protect a qubit?](../sieve-periods.md) Compare the [known six-level code](../../neighbors.md#quantum-error-correction-on-sieve-supports) with the full supports of 3 and a larger prime. Derive the minimum number of periods and the integer lattice of crossing products. Run [sieve_periods.py](../../src/lattice_filtration_equations/sieve_periods.py) with `python -m lattice_filtration_equations.sieve_periods`.
+
+190. [CXC — How far can a sieve code correct a shift?](../sieve-radius.md) Derive the two exact ranges, find a shortest integer row and classify the larger optimal codes. Run [sieve_radius.py](../../src/lattice_filtration_equations/sieve_radius.py) with `python -m lattice_filtration_equations.sieve_radius`. Read the [paper](../../paper/quantum-sieve/README.md).
+
+191. [CXCI — Can we recover the qubit without identifying the error?](../sieve-overlap.md) Compute the shared phase overlaps for six occupied sites, then check why 150 levels suffice for recovery and 180 are needed for distinguishable errors. Run [sieve_overlap.py](../../src/lattice_filtration_equations/sieve_overlap.py) with `python -m lattice_filtration_equations.sieve_overlap`. Inspect the [15 exact rank witnesses](../../paper/quantum-sieve/certificate-150.txt).

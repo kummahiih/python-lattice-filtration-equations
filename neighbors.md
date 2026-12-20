@@ -122,6 +122,169 @@ and [independent checks](verify_sieve_walk.py) concern this finite family.
   give context for the covering certificates. [Chapter CLXXXIV](doc/walker-zeta.md)
   supplies the walk determinant and the relation between traces and returns.
 
+## Quantum error correction on sieve supports
+
+[Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v3)
+uses the first-divisor classes of the
+[ordered sieve, v3, Section 5](https://certxiv.org/abs/certxiv:2612.00128v3)
+as allowed sites for two logical states. [CLXXXVIII](doc/quantum-sieve.md),
+[CLXXXIX](doc/sieve-periods.md) and [CXC](doc/sieve-radius.md) develop the
+full-occupancy examples and bounds. [CXCI](doc/sieve-overlap.md) allows
+vacancies and asks how much it costs to distinguish the original errors.
+The [reproduction guide](paper/quantum-sieve/README.md#reproduction)
+links the Python replay and the Lean proofs.
+
+The most direct precedent is
+**the same pair of six-component vectors** in Pirandola and coauthors.
+The restriction to specified arithmetic supports changes the question.
+The comparison below separates the code, the test for correction and
+the consequences of fixing the supports.
+
+### Direct precedents for the code
+
+- Emanuel Knill and Raymond Laflamme, [A Theory of Quantum Error-Correcting
+  Codes](https://arxiv.org/pdf/quant-ph/9604034#page=13), Theorem 3.2,
+  equations (19)–(20). For every error pair the two diagonal overlaps
+  must agree and the cross overlaps must vanish. A common nonzero
+  diagonal overlap is allowed. The full-occupancy constructions in
+  CLXXXVIII–CXC have orthogonal images. CXCI gives a recovery where a
+  nonzero phase overlap is compulsory at the minimum.
+- Daniel Gottesman, Alexei Kitaev and John Preskill,
+  [Encoding a qubit in an oscillator](https://arxiv.org/pdf/quant-ph/0008040#page=3)
+  (2001), Section II, equations (8)–(17). Their finite 18-level code
+  corrects the same nine errors as the sieve examples. Their general
+  family also contains a six-level phase code. Set $n=2,r_1=1,r_2=3$
+  in (17). The logical states occupy the even and odd sites respectively.
+  Their normalized sum and difference are the uniform and alternating
+  vectors. This specialization protects against phase shifts alone.
+- Stefano Pirandola, Stefano Mancini, Samuel L. Braunstein and David
+  Vitali, [Minimal qudit code for a qubit in the phase-damping channel](https://arxiv.org/pdf/0705.1099#page=2),
+  *Physical Review A* **77**, 032309 (2008), Section II.B, equations
+  (13)–(15). They explicitly give the uniform and alternating vectors
+  for a six-level system. Section II.C, equations (16), (23)–(24),
+  gives $4k+2$ levels for their construction with $k$ shifts of one
+  kind. In CLXXXVIII these vectors occur on the block register, each
+  paired with a different residue state. The proof that five blocks
+  fail allows arbitrary amplitudes on the two prescribed supports.
+
+### Overlap cancellation and quantum code design
+
+- Linshu Li et al., [Phase-engineered bosonic quantum codes](https://doi.org/10.1103/PhysRevA.103.062427),
+  *Physical Review A* **103**, 062427 (2021). The [preprint](https://arxiv.org/pdf/1901.05358#page=2)
+  was titled *Designing good bosonic quantum codes via creating destructive
+  interference*. Relative phases can suppress overlaps between corrupted
+  logical states. They study bosonic errors including excitation loss.
+  The sieve examples require exact cancellations for a finite set of
+  cyclic shifts and phases.
+- Ramis Movassagh and Yingkai Ouyang, [Constructing quantum codes from
+  any classical code and their embedding in ground space of local
+  Hamiltonians](https://arxiv.org/pdf/2012.01453#page=7),
+  *Quantum* **8**, 1541 (2024), Lemmas 1 and 2 in the linked edition.
+  Classical distance takes care of bit shifts in their setting. A
+  linear kernel matches diagonal phase data on disjoint supports.
+  In the full-occupancy examples shifted supports intersect, so a
+  second kernel constrains products from different logical states.
+- Yingkai Ouyang, [Permutation-invariant qudit codes from
+  polynomials](https://arxiv.org/abs/1604.07925), *Linear Algebra and
+  its Applications* **532**, 43–59 (2017). Multiple polynomial roots
+  at roots of unity enforce conditions for permutation-invariant
+  codes on several systems. In CLXXXIX two cubics on one cyclic
+  register separately cancel cross products and squared magnitudes.
+
+### When overlap is necessary
+
+- [Gottesman, pp. 2–3](https://arxiv.org/pdf/quant-ph/9604038#page=2)
+  distinguishes linearly independent error images from orthogonal ones.
+  [Choi, Kribs and Życzkowski, p. 4, Theorem 3(ii)(a)](https://arxiv.org/pdf/quant-ph/0511101#page=4)
+  give a precedent for forced overlap. For four distinct eigenvalues
+  of a unitary, the intersection of the spectral diagonals determines
+  its rank-two scalar compression. A nonzero intersection forces
+  overlap for the identity and that unitary.
+- [Du et al.](https://doi.org/10.1038/s41534-025-01155-1) study a norm
+  of off-diagonal Knill–Laflamme coefficients. The sieve paper fixes
+  the original Weyl operators and measures the largest phase moment.
+  For optional occupancy on classes 3 and 5, position radii 7–9 and
+  phase radius $B\ge1$, requiring orthogonal images costs exactly $B$
+  additional periods. [Section 13](https://certxiv.org/abs/certxiv:2612.00131v3)
+  separates this cost from the established recovery criterion.
+- [Knill, Laflamme and Viola, proof of Theorem 4](https://arxiv.org/pdf/quant-ph/9908066#page=3)
+  use convex weights to match diagonal data. [Olarte and Santos,
+  Section 2.3](https://arxiv.org/pdf/1906.05764#page=5) explain the
+  alternating signs of circuits on a trigonometric moment curve.
+  The sieve argument first forces separation on short registers and
+  then builds the weights on alternating sites in prescribed classes.
+  [Peherstorfer, Theorem 3.1](https://arxiv.org/abs/1001.2451) gives
+  context for the positive quadrature argument in Section 11.
+  The [source guide](https://github.com/kummahiih/quantum-sieve-verification/blob/1baefa89b7eceb79ac48fecfc4ed6476cc73d911/SOURCES.md)
+  identifies the editions and the role of each result.
+
+### The same calculations in Fourier analysis
+
+- D. Chu, [Polyphase codes with good periodic correlation properties](https://doi.org/10.1109/TIT.1972.1054840),
+  *IEEE Transactions on Information Theory* **18**, 531–532 (1972).
+  [CXC](doc/sieve-radius.md) uses a length-five quadratic phase to
+  eliminate cyclic self overlaps. The chapter derives its correlation
+  directly and separately proves the limits on the position radius.
+
+- Zhifan Ye et al., [Low Ambiguity Zone](https://arxiv.org/pdf/2202.04793#page=3)
+  (2022), Section II, equations (3) and (6). Their periodic
+  cross-ambiguity function is exactly the overlap of a sequence with
+  a shifted and modulated sequence, with the source as the first
+  argument. Vanishing on the rectangle of error differences, except
+  for each self overlap at the origin, is the orthogonal-image test
+  used here. Bounds assuming constant magnitude at **every** site
+  need separate justification for sparse sequences.
+- Xiuping Peng et al., [Zak-Transform-Induced Optimal Sequences and
+  Their Applications in OTFS](https://arxiv.org/pdf/2502.05853#page=3),
+  Definition 6, equation (3). Holding the residue fixed and taking a
+  Fourier transform along the blocks is the finite Zak transform up
+  to normalization. In quantum recovery the frequency is used
+  coherently, since reading it out can disclose the logical value.
+- James L. Massey, [The Discrete Fourier Transform in Coding and
+  Cryptography](https://www.isiweb.ee.ethz.ch/papers/arch/mass-1998-2.pdf)
+  (1998), Section II, Theorem 1 and the paragraph following it.
+  The consecutive-zero argument behind the BCH bound explains the
+  support count in CLXXXVIII. Five consecutive zeros require at least
+  six nonzero terms. The chapter gives a direct complex Vandermonde
+  proof. This count by itself does not construct a code.
+
+### Arithmetic of the new examples
+
+- László Tóth, [Sums of products of Ramanujan sums](https://arxiv.org/pdf/1104.1906#page=1)
+  (2012), equations (1)–(2). The sum over primitive roots at frequency
+  one is the Möbius function. It obstructs constant magnitudes in one
+  or two periods. The divisor formula also evaluates the exact
+  integer trace used by the verifier.
+- Keith Conrad, [Linear independence of characters](https://kconrad.math.uconn.edu/blurbs/galoistheory/linearchar.pdf#page=2),
+  Section 3, page 2, footnote 1 to Example 3.2. Primitive roots of squarefree order form a
+  rational basis. CLXXXIX uses this to determine the integer lattice
+  of crossing products. The argument does not assume independence
+  over the complex numbers.
+- C. Lei and A. Vourdas, [Fast Fourier transforms and fast Wigner and
+  Weyl functions in large quantum systems](https://arxiv.org/pdf/2405.05163#page=4),
+  Section II.B, equations (9)–(12), give the coprime coordinate
+  arithmetic. CLXXXIX derives the character factorization directly,
+  including the factor 2, and uses the independent coordinates at 5
+  and 7 to choose amplitudes.
+- José I. Latorre and Germán Sierra, [Quantum Computation of Prime
+  Number Functions](https://arxiv.org/pdf/1302.6245#page=1) (2014),
+  Section II, form a superposition of primes to study their distribution.
+  The supports here include composite numbers classified by their
+  **least** prime divisor. A prime-state preparation result does not
+  provide an error-correction theorem.
+
+### Scope of the comparison
+
+This targeted survey on 19 December 2026 covered arXiv full text,
+journal records and author-hosted papers. Search terms included
+single-qudit shift and phase codes, sign-altered codewords, prescribed
+supports, least prime factors, zero ambiguity zones, finite Zak
+transforms and cyclotomic bases. The cited works already supply the
+six-level phase mechanism and the general correction criterion.
+We found no statement in these sources of the minimum period counts
+for the exact pair of first-divisor supports in CLXXXIX. This is a
+limit of the search and gives no priority guarantee.
+
 ## Graph expressions, composition, and lazy evaluation
 
 - The project's [pinned python-category-equations dependency](https://github.com/kummahiih/python-category-equations/tree/77fe468c8b05159eb74de25540d649afc9f26395)
