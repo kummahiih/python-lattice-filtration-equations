@@ -25,6 +25,7 @@ class SieveMeanSquare(unittest.TestCase):
         self.assertEqual(ms.jump_gram(4, 2), (3, -1))
         self.assertEqual(ms.jump_gram(12, 2), (10, -4))
         self.assertEqual(ms.jump_gram(12, 4), (15, -5))
+        self.assertEqual(ms.jump_gram(12, 16), (15, -5))
         with self.assertRaises(ValueError):
             ms.jump_gram(4, 1)
 

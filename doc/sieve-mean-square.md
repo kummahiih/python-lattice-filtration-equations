@@ -7,7 +7,7 @@ Each can tell us whether the arrow they just used survives the first pruning.
 How does this one bit change as the graph grows?
 
 The answer explains a logarithm. A new origin enters every time the cutoff
-passes a multiple of the arrival label. At the $k$th boundary, changing the
+passes a multiple of the arrival label. At boundary $k$, changing the
 cutoff by a small proportion $d$ moves a weight of $d/k$. Summing those
 weights gives the harmonic series. Continuing the count past the first
 overlap also recovers the classical **linear term** in the zeta mean square.
