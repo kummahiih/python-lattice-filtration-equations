@@ -10,9 +10,11 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 [**The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning**](paper/sieve-family/README.md) — recover the original zeta series from ranked walker probabilities after the vertex labels have been erased.
 
+[**Quantum Error Correction on Least-Prime-Factor Supports**](paper/quantum-sieve/README.md) — [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [150 vs 180 levels](doc/sieve-overlap.md) · [Verification companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109).
+
 [**Stationary coincidences on the divisibility graph**](paper/divisibility-walk/README.md) — draft paper, two lattice and category-equation constructions, and reproducible finite checks.
 
-[**Papers and reproducibility artifacts**](paper/README.md) — PDF downloads, archival records, executable examples and preparation for independent computational replay.
+[**Papers and reproducibility artifacts**](paper/README.md) — published articles, drafts, PDF downloads, executable examples and verification instructions.
 
 **[Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](paper/arithmetic-flag-control-v2.pdf)** — [Zenodo v2 · DOI 10.5281/zenodo.25158318](https://doi.org/10.5281/zenodo.25158318) · [certXiv · TCB-2](https://certxiv.org/abs/certxiv:2612.00067/arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) · [Verification ZIP](paper/arithmetic-flag-control-verification-v2.zip) · [Verification companion](https://github.com/kummahiih/arithmetic-flag-control-verification) · [Zenodo v1](https://doi.org/10.5281/zenodo.25157487).
 
@@ -77,7 +79,7 @@ The upstream library names its exposed properties `.sinks` and `.sources` as sho
 
 ## Research and worked examples for human reasoning
 
-Browse the topic indexes below for chapters I–CLXXXVI, executable examples and mathematical derivations. Chapter numbering is preserved.
+Browse the topic indexes below for numbered chapters, executable examples and mathematical derivations. Chapter numbering is preserved.
 
 ### Library mind map
 
@@ -141,6 +143,7 @@ mindmap
       Boundary data and shifted theta series
       Walk probabilities and port lattices
       Signed shell measurements, record lattices and correction
+      Prime sieve supports and quantum error correction
       Local denominators and indices
       Twists and common kernels
       Coincidence lattices and moire
@@ -160,6 +163,7 @@ mindmap
       Squared-distance moments and bounds
       Discrete lattice shell counts
       Packing and covering
+      Contact graphs and canonical filtrations
       Quantization and normalized moments
       Canonical slope-stage concentration
         Effective concentration rank
@@ -177,7 +181,8 @@ mindmap
 
 ### Library application examples
 
-- [High-dimensional lattice cells and concentration](doc/examples/lattice-concentration.md) — CXXIII–CXXVIII
+- [High-dimensional lattice cells and concentration](doc/examples/lattice-concentration.md) — CXXIII–CXXVIII, CLIII–CLIV
+- [Contact graphs and canonical filtrations](doc/examples/lattice-concentration.md#contact-graphs-and-canonical-filtrations) — CLXXXVII
 
 - [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
@@ -186,6 +191,7 @@ mindmap
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXVI
+- [Quantum error correction on sieve supports](doc/examples/categorical-foundations.md#quantum-error-correction) — CLXXXVIII–CXCI
 - [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII, CXXXVI, CXL and CXLI
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII, CXX, CXXII
   - [CXX — Illustrated quasicrystal moiré using the geometric API](doc/quasicrystal-moire.md)

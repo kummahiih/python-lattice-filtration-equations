@@ -1,6 +1,6 @@
 # High-dimensional lattice cells and concentration
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVIII.
+[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVIII, CLIII–CLIV and CLXXXVII.
 
 123. [CXXIII — Fundamental-cell concentration in orthogonal lattices](../cell-concentration.md): Exact fractional central and boundary-layer volumes of orthogonal Voronoi cells, dimension dependence, and independent volume and inclusion–exclusion controls.
      Run `python -m lattice_filtration_equations.cell_concentration`.
@@ -27,3 +27,12 @@ See the [active research plan](../continuation-prompt.md) for subsequent distanc
 153. [CLIII — Theta series of rational cosets](../theta-cosets.md). Exact shell enumeration in skew Gram charts, a parity decomposition and an equalizer line. Run [theta_cosets.py](../../src/lattice_filtration_equations/theta_cosets.py) with `python -m lattice_filtration_equations.theta_cosets`.
 
 154. [CLIV — Theta series along a primitive sublattice](../theta-fibers.md). Shifted fibers, quotient geometry and the first coefficient detecting an obstruction to orthogonal splitting. Run [theta_fibers.py](../../src/lattice_filtration_equations/theta_fibers.py) with `python -m lattice_filtration_equations.theta_fibers`.
+
+## Contact graphs and canonical filtrations
+
+187. [CLXXXVII — Can a contact graph determine a canonical filtration?](../contact-graphs.md)
+     Keep 22,904 contacts fixed while a rank-two stage appears. Then fix
+     the parent lattice and account for a 64-contact difference between
+     two marked subsets of its shell. Run
+     [contact_graphs.py](../../src/lattice_filtration_equations/contact_graphs.py)
+     with `python -m lattice_filtration_equations.contact_graphs`.

@@ -580,6 +580,23 @@ profile now has an explicit exact immutable replay method against
 the supplied lattice, ready for later guided search. It does not
 turn a moment share into a guard or equality certificate.
 
+## CLXXXVII — Contact graphs and canonical filtrations
+
+[ContactGraphs.lean](LatticeFiltration/ContactGraphs.lean) works over
+integers with denominators cleared. Given the two-embedding bound for
+each distinct pair, `interior_slack` and `graph_eq` preserve the entire
+contact relation at any rational interior parameter. `same_contacts`
+specializes to 0 and $4/3$.
+
+The two inverse identities, `parity` and `metric_split` give the integral
+coordinate splitting and scaled quadratic form on the special triple.
+`line_obstruction`, `block_order` and `quotient_test` check the numerical
+slope comparisons for the supplied determinants, ranks and invariant
+candidates. [The chapter](../doc/contact-graphs.md) gives the symmetry
+argument and applies the canonical filtration theorem. The Python
+example checks the pair bounds, the difference lattices and the edge
+counts separately. Lean does not enumerate the points or verify Python.
+
 ## CXXXVII: monotone canonical prefix selection
 
 The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeConcentration.lean) isolates strict growth of both moment numerators on adding a positive block. The finite first-feasible selection model establishes maximal score under supplied descending order and absence of feasible entries when the scan returns none. The geometric moment interpretation, sorting, certificate checks and Python correspondence are separate. No runtime bridge is introduced.
@@ -950,3 +967,100 @@ reduces the slot inequalities to row subsets. The [claim map](../paper/sieve-fam
 details the assumptions and separates the formal results from the
 probability, analysis, Hall matching argument and independent Python
 checks for [the new family](../doc/sieve-family.md).
+
+## CLXXXVIII — Quantum error correction on sieve supports
+
+[QuantumSieve.lean](LatticeFiltration/QuantumSieve.lean) checks the two
+first-divisor classes modulo 30, the single forward crossing by two,
+the shift bounds and the available phase differences. Given a periodic
+transform, a nonzero coefficient in one period and the five vanishing
+measurements, `six_required` proves the lower bound. The integer
+equations in `alternating_iff` give the primitive alternating vector.
+`gram` checks its squared length after scaling. The theorem `separated`
+proves that, for every period count of at least six, a shifted residue
+and reindexed Fourier bin uniquely identify the input site within its
+block, the logical label and the error.
+
+[The chapter](../doc/quantum-sieve.md) derives the hypotheses by
+Fourier inversion and the Knill–Laflamme criterion. It also derives the
+coordinates after the quantum Fourier transform and explains coherent
+recovery. These analytic steps and the [independent Python Gram
+calculation](../src/lattice_filtration_equations/quantum_sieve.py)
+are outside the Lean model.
+
+## CLXXXIX — Sieve periods
+
+[SievePeriods.lean](LatticeFiltration/SievePeriods.lean) checks both
+directions of crossing for the classes of 3 and 7 over 210 sites.
+It computes the two cubic coefficient lists using integer pairs
+with the relation $\tau^2=1-\tau$. For three periods, it proves
+that the supplied eight remainder equations and the zero-frequency
+condition are equivalent to three identical zero-sum rows. It checks
+the Gram form in the adjacent-difference basis. For any length,
+`full_cost` bounds the squared length of a tripled row of nonzero
+integers and `signs_attain` checks the cost of a sign row. The
+zero-sum requirement is handled separately. The last three
+theorems check frequency exclusions and nonvanishing congruences
+modulo 5 and 7 for the one-period construction.
+
+[Chapter CLXXXIX](../doc/sieve-periods.md) derives the equations and
+the general minimum counts. The Fourier transforms, the squarefree
+cyclotomic basis, the reduction from the quantum correction criterion
+and the general root lattice argument are proved or cited there.
+The [exact replay](../src/lattice_filtration_equations/sieve_periods.py)
+is tested separately from Lean.
+
+## CXC — Position radii
+
+[SieveRadius.lean](LatticeFiltration/SieveRadius.lean) checks shift
+differences, the occupied pairs, carries, integer autocorrelations,
+the line lattice and the full integer row minimum of 11.
+Over a field of characteristic zero with a root of the indicated
+quadratic, `alternating_iff` solves five polynomial equations.
+Given the two product rows satisfying them, a nonzero common factor
+at every site, a nonzero entry and a nonzero pairing, `forced_overlap`
+proves the other pairing is nonzero. The application uses complex
+conjugation and positivity of a norm.
+
+[SieveBands.lean](LatticeFiltration/SieveBands.lean) checks the general
+first bound given periodicity, a nonzero transform and the tested
+zeros. It proves separation of frequency slots, the interval stabilizer,
+the quadratic phase congruence and the uniqueness and ranges of
+several displacements. The [chapter](../doc/sieve-radius.md) and
+[paper](../paper/quantum-sieve/README.md) supply the quantum criterion,
+Fourier interpretation, orthogonal dimension count, equality
+classification and decoder. Lean does not verify the Python implementation.
+
+## CXCI — Recovery with overlapping errors
+
+[Chapter CXCI](../doc/sieve-overlap.md) allows vacancies within the
+least-prime-factor classes of 3 and 5. On a circle of $30L$ sites,
+[SupportPrice.Tests](LatticeFiltration/SupportPrice.lean) encodes those
+masks, periodicity and the part of the Knill–Laflamme comparisons used
+in the proof. It requires unit norm for $U$, zero mixed overlaps from
+$U$ to $V$ and equal diagonal overlaps throughout the difference
+rectangle. Equality at the origin gives unit norm for $V$. The paper
+imposes both directions of the mixed comparisons.
+
+[SupportScope.lean](LatticeFiltration/SupportScope.lean) specializes
+two bounds to $7\le A\le9$, $B\ge1$ and $L\ge1$.
+
+- `SupportScope.compulsory_phase_overlap` proves that if $L\lt4B+2$,
+  the two words have the same nonzero self overlap at some phase
+  difference $0\lt |d|\le2B$ with zero position difference.
+- `SupportScope.orthogonal_lower_bound` proves $L\ge4B+2$ if all
+  those nonconstant phase moments of the second word vanish.
+
+The radius matters. At $A=B=1$ and $L=3$,
+`SupportScope.three_period_example` checks orthogonal images on
+residues 21 and 5 modulo 30 given a circle on 90 sites and a common
+amplitude $c$ satisfying $3c\overline{c}=1$.
+
+The two bounds assume a field with a nonnegative ray, conjugation,
+a primitive character and the angular inequalities in `Endpoint`.
+[SupportQuadrature](LatticeFiltration/SupportQuadrature.lean) and
+[SupportObstruction](LatticeFiltration/SupportObstruction.lean)
+derive the gap bound and the forced moment from these inputs.
+The [proof guide](https://github.com/kummahiih/quantum-sieve-verification/blob/1baefa89b7eceb79ac48fecfc4ed6476cc73d911/LEAN_SCOPE.md)
+gives the exact types. The [paper](../paper/quantum-sieve/README.md)
+justifies the complex specialization and explains quantum recovery.

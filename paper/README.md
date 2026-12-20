@@ -2,12 +2,13 @@
 
 [Back to repository README](../README.md)
 
+This collection includes published articles and research drafts. Each entry links to the available manuscripts, publication records and reproducibility materials.
+
+**[Quantum Error Correction on Least-Prime-Factor Supports](quantum-sieve/README.md)** — [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex) · [Chapter CXCI](../doc/sieve-overlap.md) · [Verification ZIP](quantum-sieve/Quantum-Sieve-v3.zip) · [Verification companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109).
+
 **[The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning](sieve-family/README.md)** · [PDF](sieve-family/sieve-family.pdf) · [LaTeX](sieve-family/sieve-family.tex) · [Proof map](sieve-family/CLAIM_MAP.md) · [Executable chapter](../doc/sieve-family.md) · [Offline replay](../verify_sieve_family.py).
 
 **[Finite-size bias in stationary coincidences on the divisibility graph](divisibility-walk/README.md)** — research draft for discussion. [PDF](divisibility-walk/divisibility-walk.pdf) · [LaTeX](divisibility-walk/divisibility-walk.tex) · [Executable example](../doc/divisibility-walk.md) · [Independent replay](../verify_divisibility_walk.py).
-
-The papers below include source manuscripts, executable examples and reproducibility materials. Links to archived versions and verification records are provided where available.
-
 
 **[Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants (preprint v1)](https://zenodo.org/records/24938394)** — exact online lattice invariants, inspired by Esko Ukkonen's online suffix-tree construction. The manuscript includes an AI-assistance disclosure.
 
