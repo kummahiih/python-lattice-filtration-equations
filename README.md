@@ -8,15 +8,21 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 ## Research papers
 
-[**The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning**](paper/sieve-family/README.md) — recover the original zeta series from ranked walker probabilities after the vertex labels have been erased.
+Four published certXiv articles are listed at TCB-2 as of 19 December 2026. The journal's verification tiers describe the recorded evidence, not formal proofs of every manuscript claim.
 
-[**Quantum Error Correction on Least-Prime-Factor Supports**](paper/quantum-sieve/README.md) — [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [150 vs 180 levels](doc/sieve-overlap.md) · [Verification companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109).
+[**Quantum Error Correction on Least-Prime-Factor Supports**](paper/quantum-sieve/README.md) — [certXiv:2612.00131v3 · TCB-2](https://certxiv.org/abs/certxiv:2612.00131v3) · [150 vs 180 levels](doc/sieve-overlap.md) · [Verification companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109).
+
+**[Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d)** — [certXiv:2612.00128v3 · TCB-2](https://certxiv.org/abs/certxiv:2612.00128v3) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00128v3.pdf) · [Verification companion (v3)](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d). The journal records a successful network-isolated Python replay on 19 December 2026; the AI review score is 75/100.
+
+**Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants** — [certXiv:2612.00054v2 · TCB-2](https://certxiv.org/abs/certxiv:2612.00054v2) · [Zenodo preprint v3](https://doi.org/10.5281/zenodo.24988676) · [Verification companion](https://github.com/kummahiih/online-word-lattice-verification).
+
+[**The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning**](paper/sieve-family/README.md) — recover the original zeta series from ranked walker probabilities after the vertex labels have been erased.
 
 [**Stationary coincidences on the divisibility graph**](paper/divisibility-walk/README.md) — draft paper, two lattice and category-equation constructions, and reproducible finite checks.
 
 [**Papers and reproducibility artifacts**](paper/README.md) — published articles, drafts, PDF downloads, executable examples and verification instructions.
 
-**[Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](paper/arithmetic-flag-control-v2.pdf)** — [Zenodo v2 · DOI 10.5281/zenodo.25158318](https://doi.org/10.5281/zenodo.25158318) · [certXiv · TCB-2](https://certxiv.org/abs/certxiv:2612.00067/arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) · [Verification ZIP](paper/arithmetic-flag-control-verification-v2.zip) · [Verification companion](https://github.com/kummahiih/arithmetic-flag-control-verification) · [Zenodo v1](https://doi.org/10.5281/zenodo.25157487).
+**[Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](paper/arithmetic-flag-control-v2.pdf)** — [Zenodo v2 · DOI 10.5281/zenodo.25158318](https://doi.org/10.5281/zenodo.25158318) · [certXiv:2612.00067v2 · TCB-2](https://certxiv.org/abs/certxiv:2612.00067v2) · [Verification ZIP](paper/arithmetic-flag-control-verification-v2.zip) · [Verification companion](https://github.com/kummahiih/arithmetic-flag-control-verification) · [Zenodo v1](https://doi.org/10.5281/zenodo.25157487).
 
 ## Install and run
 

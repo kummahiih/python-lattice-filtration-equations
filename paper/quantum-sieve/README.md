@@ -4,6 +4,8 @@ Pauli Rikula · 19 December 2026 · [certXiv:2612.00131v3](https://certxiv.org/a
 
 [Local PDF](quantum-sieve.pdf) · [LaTeX](quantum-sieve.tex) · [References](references.bib) · [Complete v3 ZIP](Quantum-Sieve-v3.zip) · [Verification repository at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911)
 
+Version 3 was published on 19 December 2026, following v2's extension to optional occupancy of the prescribed supports. At position radii 7–9 and phase radius B ≥ 1, exact recovery needs 3B+2 periods of 30 levels, whereas mutually orthogonal images of the original errors require 4B+2 periods. The revision clarifies the hypotheses and adds Lean corollaries and a 150-level certificate. The article displays TCB-2 and an AI review score of 79/100. It also records a successful Lean 4.34.0 kernel replay meeting TCB-0 requirements at commit `1baefa89b7eceb79ac48fecfc4ed6476cc73d911`; this does not establish full formal coverage of the manuscript or change the displayed article tier.
+
 **Can we recover a qubit without knowing precisely which error occurred?**
 For a seven-step position radius and a one-step phase radius there are 45 possible
 errors. With vacancies allowed in the least-prime-factor classes of 3 and 5,
