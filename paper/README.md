@@ -4,6 +4,8 @@
 
 This collection includes published articles and research drafts. Each entry links to the available manuscripts, publication records and reproducibility materials.
 
+**[Moving sieve boundaries and the mean square of the Riemann zeta function](sieve-mean-square/README.md)** — research draft · [PDF](sieve-mean-square/sieve-mean-square.pdf) · [LaTeX](sieve-mean-square/sieve-mean-square.tex) · [Chapter CXCIII](../doc/sieve-mean-square.md) · [Literature study](sieve-mean-square/literature.md) · [Verification ZIP](sieve-mean-square/sieve-mean-square-verification.zip).
+
 **[Quantum Error Correction on Least-Prime-Factor Supports](quantum-sieve/README.md)** — [certXiv:2612.00131v3 · TCB-2](https://certxiv.org/abs/certxiv:2612.00131v3) · [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex) · [Chapter CXCI](../doc/sieve-overlap.md) · [Verification ZIP](quantum-sieve/Quantum-Sieve-v3.zip) · [Verification companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109).
 
 **[Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d)** — [certXiv:2612.00128v3 · TCB-2](https://certxiv.org/abs/certxiv:2612.00128v3) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00128v3.pdf) · [Verification companion (v3)](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d). The journal records a successful network-isolated Python replay on 19 December 2026; the AI review score is 75/100.

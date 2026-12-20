@@ -113,3 +113,7 @@
 190. [CXC — How far can a sieve code correct a shift?](../sieve-radius.md) Derive the two exact ranges, find a shortest integer row and classify the larger optimal codes. Run [sieve_radius.py](../../src/lattice_filtration_equations/sieve_radius.py) with `python -m lattice_filtration_equations.sieve_radius`. Read the [paper](../../paper/quantum-sieve/README.md).
 
 191. [CXCI — Can we recover the qubit without identifying the error?](../sieve-overlap.md) Compute the shared phase overlaps for six occupied sites, then check why 150 levels suffice for recovery and 180 are needed for distinguishable errors. Run [sieve_overlap.py](../../src/lattice_filtration_equations/sieve_overlap.py) with `python -m lattice_filtration_equations.sieve_overlap`. Inspect the [15 exact rank witnesses](../../paper/quantum-sieve/certificate-150.txt).
+
+## From moving sieve boundaries to the critical line
+
+193. [CXCIII — Why does the zeta mean square grow like T log T?](../sieve-mean-square.md) Count how often possible walker origins change as the graph grows. Run [verify_sieve_mean_square.py](../../verify_sieve_mean_square.py) with `python -I -S -B verify_sieve_mean_square.py`. Read the [paper and literature study](../../paper/sieve-mean-square/README.md).

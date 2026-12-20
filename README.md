@@ -16,6 +16,8 @@ Four published certXiv articles are listed at TCB-2 as of 19 December 2026. The 
 
 **Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants** — [certXiv:2612.00054v2 · TCB-2](https://certxiv.org/abs/certxiv:2612.00054v2) · [Zenodo preprint v3](https://doi.org/10.5281/zenodo.24988676) · [Verification companion](https://github.com/kummahiih/online-word-lattice-verification).
 
+[**Moving sieve boundaries and the mean square of the Riemann zeta function**](paper/sieve-mean-square/README.md) — draft · [Chapter CXCIII](doc/sieve-mean-square.md) · [Literature study](paper/sieve-mean-square/literature.md).
+
 [**The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning**](paper/sieve-family/README.md) — recover the original zeta series from ranked walker probabilities after the vertex labels have been erased.
 
 [**Stationary coincidences on the divisibility graph**](paper/divisibility-walk/README.md) — draft paper, two lattice and category-equation constructions, and reproducible finite checks.
