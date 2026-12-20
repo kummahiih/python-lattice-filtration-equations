@@ -8,6 +8,8 @@ The detector says **6**. On the divisibility graph with twelve labels the walker
 
 Here *origin* means the label immediately before the observation. We will count the hidden possibilities, take probability roots and follow the counts as the sieve deletes edges. The sum of squared mean visit counts will give $\zeta(2)$ directly.
 
+**Can the sieve itself determine a cancellation?** The [origin experiment](sieve-origin-spectrum.md) starts with the first prime's actual keep/delete decisions. It derives the critical line from comparisons of positive probability roots across graph sizes. It also shows why the ordinary arrival histogram alone cannot cancel. Sections 11–13 below explore a different measurement with an explicitly chosen test vector.
+
 ## 1. What an arrival leaves unknown
 
 For $N\ge2$, join distinct labels in $1,\ldots,N$ if one divides the other. The walker chooses a neighbor uniformly at each step. Write $\Gamma(n)$ for the neighbors of $n$, $d_n$ for their number and $D=\sum_n d_n$. At equilibrium $\pi_n=d_n/D$ because every oriented edge carries probability $1/D$. Thus for the origin $Y$ and arrival $X$,

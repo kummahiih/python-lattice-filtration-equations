@@ -1075,6 +1075,12 @@ from one nonnegative Gram value. `incompatible` checks the resulting
 order comparison with bounded errors in integer units. `disk_margin`
 checks the boundary comparison in millionths given its three bounds.
 
+For the [origin experiment](../doc/sieve-origin-spectrum.md),
+`row_residual` and `minimum_imbalance` give the binary count and its
+optimality. `unique_payoffs` solves the two coefficient constraints
+for integer scores. The deduction of those constraints from boundedness
+and the analysis across graph sizes are on paper.
+
 These implications assume the indicated inputs. The Euler logarithm,
 analytic continuation, derivative estimates, fixed-point argument and
 reflection are written proofs. The [rational certificate](../src/lattice_filtration_equations/sieve_zero_certificate.py)

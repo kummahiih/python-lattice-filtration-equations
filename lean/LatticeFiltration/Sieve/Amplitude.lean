@@ -1,10 +1,29 @@
 import Std.Tactic
 
-/-! Finite integer certificates for the two length-three filters.
+/-! Finite integer certificates for the two length-three filters and the
+first-prime split of possible origins.
 The complex Hilbert space, logarithmic Euler product and analytic estimates
 are arguments in the accompanying chapter. -/
 
 namespace Sieve.Amplitude
+
+/-- The first-prime row, including its hub origin, is balanced to within
+    one. Its signed length counts the unpaired origin. -/
+theorem row_residual (L : Nat) :
+    (L + 1) / 2 - L / 2 = L % 2 := by
+  omega
+
+/-- Every binary partition has at least this much imbalance. -/
+theorem minimum_imbalance (r d : Nat) :
+    (r + d) % 2 ≤ (r - d) + (d - r) := by
+  omega
+
+/-- Given cancellation of the quadratic and linear terms in the two
+    parity cases, the integer payoffs are fixed by the one-origin case. -/
+theorem unique_payoffs (a b c : Int)
+    (quad : a + 2*b + c = 0) (lin : 2*a + 2*b = 0) (one : a = 1) :
+    b = -1 ∧ c = 1 := by
+  omega
 
 /-- An integral row killing constants and a linear ramp is a multiple of
     the second difference. The offset of the ramp is immaterial. -/

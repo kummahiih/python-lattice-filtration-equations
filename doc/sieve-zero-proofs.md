@@ -13,6 +13,11 @@ from the walk and which extra information each argument needs. The disk
 proof counts no zeros outside the disk. In particular it neither establishes
 that this is the lowest zero nor proves the Riemann hypothesis.
 
+For a derivation starting with the actual retained and deleted origins,
+see the [binary report and scale comparison](sieve-origin-spectrum.md).
+Its final section recovers the triangles below by integrating the
+difference of the first-prime residual at two scales.
+
 ## From meeting probabilities to a question about cancellation
 
 On the unpruned divisibility graph let $q_n$ be the limiting conditional
