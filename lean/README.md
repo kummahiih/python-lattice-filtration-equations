@@ -580,6 +580,23 @@ profile now has an explicit exact immutable replay method against
 the supplied lattice, ready for later guided search. It does not
 turn a moment share into a guard or equality certificate.
 
+## CLXXXVII — Contact graphs and canonical filtrations
+
+[ContactGraphs.lean](LatticeFiltration/ContactGraphs.lean) works over
+integers with denominators cleared. Given the two-embedding bound for
+each distinct pair, `interior_slack` and `graph_eq` preserve the entire
+contact relation at any rational interior parameter. `same_contacts`
+specializes to 0 and $4/3$.
+
+The two inverse identities, `parity` and `metric_split` give the integral
+coordinate splitting and scaled quadratic form on the special triple.
+`line_obstruction`, `block_order` and `quotient_test` check the numerical
+slope comparisons for the supplied determinants, ranks and invariant
+candidates. [The chapter](../doc/contact-graphs.md) gives the symmetry
+argument and applies the canonical filtration theorem. The Python
+example checks the pair bounds, the difference lattices and the edge
+counts separately. Lean does not enumerate the points or verify Python.
+
 ## CXXXVII: monotone canonical prefix selection
 
 The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeConcentration.lean) isolates strict growth of both moment numerators on adding a positive block. The finite first-feasible selection model establishes maximal score under supplied descending order and absence of feasible entries when the scan returns none. The geometric moment interpretation, sorting, certificate checks and Python correspondence are separate. No runtime bridge is introduced.
@@ -934,6 +951,23 @@ The [independent verifier](../verify_sieve_walk.py) checks the finite
 census and the separation results. The Lean files do not certify the
 Python enumeration or an unrestricted minimum tree cost.
 
+## CLXXXVI — Prime-preserving projections and stationary laws
+
+[Stages.lean](LatticeFiltration/Sieve/Stages.lean) counts surviving
+multiples at every stage and proves that the prime test is invariant.
+[Equation.lean](LatticeFiltration/Sieve/Equation.lean) constructs the
+framed term from principal filter ranks. Its lower bound assumes a prime
+above the square root through the cutoff. The order by original degree
+agrees on the divisor sets from 56 labels onward.
+
+[Collision.lean](LatticeFiltration/Sieve/Collision.lean) proves integral
+power bounds for sorted lists with dominated prefixes, and conditional
+event bounds after clearing denominators. [Capacity.lean](LatticeFiltration/Sieve/Capacity.lean)
+reduces the slot inequalities to row subsets. The [claim map](../paper/sieve-family/CLAIM_MAP.md)
+details the assumptions and separates the formal results from the
+probability, analysis, Hall matching argument and independent Python
+checks for [the new family](../doc/sieve-family.md).
+
 ## CLXXXVIII — Quantum error correction on sieve supports
 
 [QuantumSieve.lean](LatticeFiltration/QuantumSieve.lean) checks the two
@@ -996,3 +1030,37 @@ several displacements. The [chapter](../doc/sieve-radius.md) and
 [paper](../paper/quantum-sieve/README.md) supply the quantum criterion,
 Fourier interpretation, orthogonal dimension count, equality
 classification and decoder. Lean does not verify the Python implementation.
+
+## CXCI — Recovery with overlapping errors
+
+[Chapter CXCI](../doc/sieve-overlap.md) allows vacancies within the
+least-prime-factor classes of 3 and 5. On a circle of $30L$ sites,
+[SupportPrice.Tests](LatticeFiltration/SupportPrice.lean) encodes those
+masks, periodicity and the part of the Knill–Laflamme comparisons used
+in the proof. It requires unit norm for $U$, zero mixed overlaps from
+$U$ to $V$ and equal diagonal overlaps throughout the difference
+rectangle. Equality at the origin gives unit norm for $V$. The paper
+imposes both directions of the mixed comparisons.
+
+[SupportScope.lean](LatticeFiltration/SupportScope.lean) specializes
+two bounds to $7\le A\le9$, $B\ge1$ and $L\ge1$.
+
+- `SupportScope.compulsory_phase_overlap` proves that if $L\lt4B+2$,
+  the two words have the same nonzero self overlap at some phase
+  difference $0\lt |d|\le2B$ with zero position difference.
+- `SupportScope.orthogonal_lower_bound` proves $L\ge4B+2$ if all
+  those nonconstant phase moments of the second word vanish.
+
+The radius matters. At $A=B=1$ and $L=3$,
+`SupportScope.three_period_example` checks orthogonal images on
+residues 21 and 5 modulo 30 given a circle on 90 sites and a common
+amplitude $c$ satisfying $3c\overline{c}=1$.
+
+The two bounds assume a field with a nonnegative ray, conjugation,
+a primitive character and the angular inequalities in `Endpoint`.
+[SupportQuadrature](LatticeFiltration/SupportQuadrature.lean) and
+[SupportObstruction](LatticeFiltration/SupportObstruction.lean)
+derive the gap bound and the forced moment from these inputs.
+The [proof guide](https://github.com/kummahiih/quantum-sieve-verification/blob/1baefa89b7eceb79ac48fecfc4ed6476cc73d911/LEAN_SCOPE.md)
+gives the exact types. The [paper](../paper/quantum-sieve/README.md)
+justifies the complex specialization and explains quantum recovery.

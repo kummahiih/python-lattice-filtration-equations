@@ -1,0 +1,26 @@
+N=150, B=1, L=5. Counts of U supports passing necessary tests only.
+Rows d as listed, columns x in increasing order. Entry 6^(d*x) mod 151.
+t    V sites x         A=7  A=8  A=9   rows d        det mod 151
+0    5,55,95           465   45   45   -2,-1,1          73
+1    35,85,125         465   45   45   -2,-1,1          28
+2    5,65,115          465   45   45   -2,-1,1          79
+3    35,95,145         465   45   45   -2,-1,1         142
+4    25,65,125         465   45   45   -2,-1,1         131
+0    5,55,115          465   45   45   -2,-1,1          10
+1    35,85,145         465   45   45   -2,-1,1          39
+2    25,65,115         465   45   45   -2,-1,1         137
+3    55,95,145         465   45   45   -2,-1,1          36
+4    25,85,125         465   45   45   -2,-1,1          80
+0    5,25,65,115        15    3    3   -2,-1,1,2       140
+1    35,55,95,145       15    3    3   -2,-1,1,2       140
+2    25,65,85,125       15    3    3   -2,-1,1,2        11
+3    5,55,95,115        15    3    3   -2,-1,1,2       140
+4    35,85,125,145      15    3    3   -2,-1,1,2       140
+Total U,V pairs      4725  465  465
+All 15 V supports have a nonzero maximal minor.
+Thus the complex moment matrix has full column rank in every case.
+Only the matrix entries were reduced. No unknown masses were reduced.
+
+N=90, A=B=1, L=3. Uniform U on 21,51,81 and V on 5,35,65.
+All 98 required zeros for orthogonal error images and both norms passed.
+Here L=3 < 4B+2=6. The position-radius hypothesis is essential.
