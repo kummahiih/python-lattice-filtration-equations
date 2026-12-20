@@ -951,6 +951,23 @@ The [independent verifier](../verify_sieve_walk.py) checks the finite
 census and the separation results. The Lean files do not certify the
 Python enumeration or an unrestricted minimum tree cost.
 
+## CLXXXVI — Prime-preserving projections and stationary laws
+
+[Stages.lean](LatticeFiltration/Sieve/Stages.lean) counts surviving
+multiples at every stage and proves that the prime test is invariant.
+[Equation.lean](LatticeFiltration/Sieve/Equation.lean) constructs the
+framed term from principal filter ranks. Its lower bound assumes a prime
+above the square root through the cutoff. The order by original degree
+agrees on the divisor sets from 56 labels onward.
+
+[Collision.lean](LatticeFiltration/Sieve/Collision.lean) proves integral
+power bounds for sorted lists with dominated prefixes, and conditional
+event bounds after clearing denominators. [Capacity.lean](LatticeFiltration/Sieve/Capacity.lean)
+reduces the slot inequalities to row subsets. The [claim map](../paper/sieve-family/CLAIM_MAP.md)
+details the assumptions and separates the formal results from the
+probability, analysis, Hall matching argument and independent Python
+checks for [the new family](../doc/sieve-family.md).
+
 ## CLXXXVIII — Quantum error correction on sieve supports
 
 [QuantumSieve.lean](LatticeFiltration/QuantumSieve.lean) checks the two
