@@ -34,6 +34,7 @@ class TestWalkerAmplitudes(unittest.TestCase):
         t, r = bounds["center_imag"], bounds["radius"]
         self.assertEqual((t-r, t+r), (F(14125, 1000), F(14145, 1000)))
         self.assertEqual(bounds["contraction_upper"], F(41, 100))
+        self.assertEqual(2 * bounds["quadratic_lower"], F(1, 3000))
         self.assertLess(bounds["value_upper"] / bounds["slope_lower"]
                         + bounds["contraction_upper"] * r, r)
         self.assertLess(bounds["value_upper"] + bounds["remainder_upper"],

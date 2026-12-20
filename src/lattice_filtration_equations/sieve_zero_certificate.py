@@ -124,13 +124,18 @@ def certify() -> dict[str, F]:
     _check(2 / (1 + sigma - r)**3 < curvature, "second derivative")
     _check(curvature * r < lower * contraction, "contraction bound")
     _check(upper / lower + contraction * r < r, "disk invariance")
+    # M(1/2) <= 2/3. Integrating M' - M'(c) from the zero to s yields
+    # |M(s)| >= (lower - curvature * r) times the distance to the zero.
+    quadratic = F(1, 6000)
+    _check((lower - curvature * r)**2 > quadratic * F(2, 3)**2,
+           "probability lower bound")
     # Also check the alternative linear comparison on the boundary.
     remainder = F(31, 10**6)
     _check(r**2 / (1 + sigma - r)**3 < remainder, "Taylor remainder")
     _check(upper + remainder < lower * r, "Rouche inequality")
     return dict(center_real=sigma, center_imag=t, radius=r,
                 value_upper=upper, slope_lower=lower, remainder_upper=remainder,
-                contraction_upper=contraction)
+                contraction_upper=contraction, quadratic_lower=quadratic)
 
 
 def main() -> None:
@@ -141,6 +146,7 @@ def main() -> None:
     print(f"Boundary error < {proof['value_upper'] + proof['remainder_upper']} "
           f"< {proof['slope_lower'] * proof['radius']} < |M'(c)| r")
     print("One simple zero on the critical line in this disk, 14.125 < t < 14.145.")
+    print(f"Projection probability curvature at the zero > {2 * proof['quadratic_lower']}.")
 
 
 if __name__ == "__main__":

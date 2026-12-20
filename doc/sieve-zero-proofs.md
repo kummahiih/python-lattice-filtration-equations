@@ -224,6 +224,48 @@ replacing $M(s)$ by $M'(c)(s-c)$ is at most
 $\lvert M(c)\rvert+0.61r^2/2\lt61\cdot10^{-6}$, while the
 linear term has magnitude greater than $150\cdot10^{-6}$.
 
+### Reading multiplicity from a probability
+
+Fix $0\lt\sigma\lt1$ and denote the projection probability above by
+$P_\sigma(t)$. Suppose $\rho=\sigma+i\gamma$ is a zero of order $m$.
+Write $M(s)=(s-\rho)^m G(s)$ locally, with $G(\rho)\ne0$. Then
+
+```math
+P_\sigma(\gamma+h)
+=h^{2m}\frac{\lvert G(\rho+ih)\rvert^2}{M(\sigma)^2}.
+```
+
+In particular a zero of the probability comes from a simple zeta zero
+exactly when the second derivative of the probability is positive there.
+The order doubles because the detector squares the modulus. Equivalently,
+with $X,Y$ independent accepted meetings and $D_X=\log X-\log Y$,
+
+```math
+P_\sigma''(\gamma)
+=-\mathbb E[D_X^2\cos(\gamma D_X)]
+=\frac{2\lvert M'(\rho)\rvert^2}{M(\sigma)^2}.
+```
+
+The log moments are finite by the same integral comparison used for
+the curvature. The last equality uses $M(\rho)=0$.
+
+For the certified zero, the constants even give a bound throughout
+the vertical diameter. Along a segment from $\rho$ to $s$ in the disk,
+$\lvert M'(z)-M'(c)\rvert\le0.61r$. Subtract the linear term
+$M'(c)(s-\rho)$ before taking absolute values. This gives
+$\lvert M(s)\rvert\ge(0.015-0.0061)\lvert s-\rho\rvert$.
+Since $M(1/2)\le\int_1^\infty x^{-5/2}\;dx=2/3$, we get
+
+```math
+P_{1/2}(t)\ge\frac{(t-\gamma)^2}{6000}
+\quad\text{for }\lvert t-14.135\rvert\le0.01,
+\qquad P_{1/2}''(\gamma)\gt1/3000.
+```
+
+The strict curvature bound follows from $(0.0089\cdot3/2)^2\gt1/6000$.
+This inference uses the exact amplitude law. Finite samples can only
+estimate the expectation.
+
 ### Checking the two input bounds
 
 Run the [certificate](../src/lattice_filtration_equations/sieve_zero_certificate.py)
