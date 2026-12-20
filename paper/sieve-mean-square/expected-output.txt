@@ -1,0 +1,13 @@
+Graphs N=3..64: 992 odd rows, pair roots and no-hub controls passed.
+Dyadic sums: 310 graph prefixes and the rational digit checks passed.
+Finite windows: 145 jump Gram comparisons passed.
+Overlapping region: 430 rational identities passed.
+Jump integral through K (strict rational bounds)
+  d=    1  K=  1   0.613705638880 < J_K < 0.613705638881
+  d=  2/3  K=  1   0.430010279423 < J_K < 0.430010279424
+  d=  1/2  K=  2   0.439069783783 < J_K < 0.439069783784
+  d=  2/7  K=  3   0.337882748797 < J_K < 0.337882748798
+  d= 1/10  K= 10   0.202276465788 < J_K < 0.202276465789
+  d=1/100  K=100   0.041973113470 < J_K < 0.041973113471
+Controls rejected the missing cross term and extending K=10 to 11.
+All checks passed.

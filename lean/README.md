@@ -1031,6 +1031,10 @@ several displacements. The [chapter](../doc/sieve-radius.md) and
 Fourier interpretation, orthogonal dimension count, equality
 classification and decoder. Lean does not verify the Python implementation.
 
+## CXCIII — Finite row reconstruction
+
+[MeanSquare](LatticeFiltration/Sieve/MeanSquare.lean) proves that the difference between the two cofactor counts equals the low bit, that halving the cutoff halves the integer row length with rounding down, and that enough successive bits reconstruct that length. The input is an integer row length. The graph interpretation, Fourier estimates and zeta mean square are proved in the [paper](../paper/sieve-mean-square/README.md). The [replay](../verify_sieve_mean_square.py) checks concrete graphs independently.
+
 ## CXCI — Recovery with overlapping errors
 
 [Chapter CXCI](../doc/sieve-overlap.md) allows vacancies within the
