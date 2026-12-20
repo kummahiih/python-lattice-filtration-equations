@@ -25,6 +25,26 @@ different question.
   A neighboring use of canonical filtration and lattice geometry, not
   a source for the definition-ranking metric.
 
+## Contact graphs and canonical filtrations
+
+[Chapter CLXXXVII](doc/contact-graphs.md) compares contact relations
+on finite marked shells with the canonical stages of their parents.
+
+- S. Chung, W. Du and W. J. Wesley, [Autonomous Mathematical Discovery
+  in an Open-World Multi-Agent Environment](https://arxiv.org/abs/2608.23691v2),
+  §6.3, and the [pinned verification notebook and coordinates](https://github.com/dualverse-ai/station_data_v2/tree/606e325fa7b0f408adbf2ae4df6d58c257acf7b2/artifacts/kissing_number).
+  The authors report all three contact counts. Proposition 5.2 of the
+  [verification companion](https://dualverse.ai/station/math/kissing-number-dimension-11/)
+  gives the integral lift of Construction 3. The chapter compares all
+  three difference lattices and deforms their trace metrics.
+- F. Bianchi, Y. Kwon, A. Pappu and J. Zou, [Harnessing the Collective
+  Intelligence of AI Agents in the Wild for New Discoveries](https://arxiv.org/abs/2606.10402).
+  The first configuration was also found on EinsteinArena.
+- R. Coulangeon and G. Nebe, [Slopes of Hermitian lattices, tensor product
+  and group actions](https://arxiv.org/pdf/1806.04984#page=6), Theorem 1.5.
+  Invariance of the canonical filtration and the criterion by semistable
+  quotients give the passage from the finite arithmetic to the claimed flags.
+
 ## Stationary coincidences on the divisibility graph
 
 The [paper and proof guide](paper/divisibility-walk/README.md) and

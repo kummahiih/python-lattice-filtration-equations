@@ -161,6 +161,7 @@ mindmap
       Squared-distance moments and bounds
       Discrete lattice shell counts
       Packing and covering
+      Contact graphs and canonical filtrations
       Quantization and normalized moments
       Canonical slope-stage concentration
         Effective concentration rank
@@ -178,7 +179,8 @@ mindmap
 
 ### Library application examples
 
-- [High-dimensional lattice cells and concentration](doc/examples/lattice-concentration.md) — CXXIII–CXXVIII
+- [High-dimensional lattice cells and concentration](doc/examples/lattice-concentration.md) — CXXIII–CXXVIII, CLIII–CLIV
+- [Contact graphs and canonical filtrations](doc/examples/lattice-concentration.md#contact-graphs-and-canonical-filtrations) — CLXXXVII
 
 - [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII

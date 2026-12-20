@@ -580,6 +580,23 @@ profile now has an explicit exact immutable replay method against
 the supplied lattice, ready for later guided search. It does not
 turn a moment share into a guard or equality certificate.
 
+## CLXXXVII — Contact graphs and canonical filtrations
+
+[ContactGraphs.lean](LatticeFiltration/ContactGraphs.lean) works over
+integers with denominators cleared. Given the two-embedding bound for
+each distinct pair, `interior_slack` and `graph_eq` preserve the entire
+contact relation at any rational interior parameter. `same_contacts`
+specializes to 0 and $4/3$.
+
+The two inverse identities, `parity` and `metric_split` give the integral
+coordinate splitting and scaled quadratic form on the special triple.
+`line_obstruction`, `block_order` and `quotient_test` check the numerical
+slope comparisons for the supplied determinants, ranks and invariant
+candidates. [The chapter](../doc/contact-graphs.md) gives the symmetry
+argument and applies the canonical filtration theorem. The Python
+example checks the pair bounds, the difference lattices and the edge
+counts separately. Lean does not enumerate the points or verify Python.
+
 ## CXXXVII: monotone canonical prefix selection
 
 The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeConcentration.lean) isolates strict growth of both moment numerators on adding a positive block. The finite first-feasible selection model establishes maximal score under supplied descending order and absence of feasible entries when the scan returns none. The geometric moment interpretation, sorting, certificate checks and Python correspondence are separate. No runtime bridge is introduced.
