@@ -42,7 +42,7 @@ V_n=\sum_{0\le t\lt\tau}\mathbf 1_{\lbrace X_t=n\rbrace},
 \qquad v_N(n)=\mathbb E_1 V_n=\frac{d_n}{d_1}.
 ```
 
-**Why the ratio is exact.** For $n\ne1$, reverse each length-$t$ path from 1 to $n$ with no intervening 1. All interior degrees cancel in the ratio of the two path probabilities. Thus, writing $T_1$ for the hitting time of 1,
+**Why the ratio is exact.** For $n\ne1$, reverse each path of length $t$ from 1 to $n$ with no intervening 1. All interior degrees cancel in the ratio of the two path probabilities. Thus, writing $T_1$ for the hitting time of 1,
 
 ```math
 \Pr_1(X_t=n,\tau\gt t)=\frac{d_n}{d_1}\Pr_n(T_1=t).
@@ -330,7 +330,14 @@ The corrected two-walker vector is $\phi_r(2,0)$. Raising its positive coordinat
 \ \phi_{r+1}(u,t)_m.
 ```
 
-**Proof.** The geometric series gives $\sum_j\lvert g_q(u,t)_j\rvert^2=1$ and $Z_{r+1}(u)=(1-q^{-u})Z_r(u)$. Substitution gives the identity. Reindexing preserves the inner product, so the two factors form a tensor product.
+**Proof.** The geometric series gives
+
+```math
+\sum_j\lvert g_q(u,t)_j\rvert^2=1,\qquad
+Z_{r+1}(u)=(1-q^{-u})Z_r(u).
+```
+
+Substitution gives the identity. Reindexing preserves the inner product, so the two factors form a tensor product.
 
 The projection $I-P_q$ keeps precisely $j=0$. Consequently
 
@@ -532,7 +539,7 @@ Each row uses about 100,000 labels. Later stages have longer periods and a large
 
 ### Near the first zero
 
-Take $t_*=14.134725141734694$, a rounded ordinate of the first nontrivial zeta zero of positive height. At $s=1/2+it_*$ the complete four-term blocks give the following magnitudes. Bounds in both tables are rounded upward.
+Take $t_{0}=14.134725141734694$, a rounded ordinate of the first nontrivial zeta zero of positive height. At $s=1/2+it_{0}$ the complete four-term blocks give the following magnitudes. Bounds in both tables are rounded upward.
 
 | Blocks $J$ | Largest label | $\lvert H_{0,J}(s)\rvert$ | Tail bound |
 |--:|--:|--:|--:|
@@ -563,7 +570,7 @@ The script uses Python 3.10 or later and the standard library. It solves the twe
 
 1. **Pauli Rikula.** [Research index](../paper/README.md), [divisibility walk](divisibility-walk.md), [walker observations, §6](walker-zeta.md), [sieve recognition](sieve-walk.md) and [ordered pruning](sieve-family.md). These supply the lattice construction and distinguish degree data from graph recognition.
 2. **Pauli Rikula.** [The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning](../paper/sieve-family/sieve-family.tex), §§1–4, 7, 10 and 18. The stage decoder, normalizer, residue and continued zero relation for $F_r-(1+\sum_{i\le r}b_i^s-W_r^s)$ are prior results. The [later reconstruction paper](https://github.com/kummahiih/prime-sieve-functions/blob/99f171f802abaf054b9f870d349d0d259cf5821d/paper/sieve-family.tex#L904-L918), Appendix E.5, uses square roots to quantify statistical separation.
-3. **R. Mack et al.** [Riemann zeta function from wave-packet dynamics](https://doi.org/10.1103/PhysRevA.82.032119), *Physical Review A* **82**, 032119 (2010), §II. Logarithmic phases and zeta autocorrelations. See also T. Aoyama and T. Nakamura, [Zeros of zeta functions and zeta distributions on $\mathbb R^d$](https://www.kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B34/pdf/B34_003.pdf), *RIMS Kôkyûroku Bessatsu* **B34** (2012), 39–48.
+3. **R. Mack et al.** [Riemann zeta function from wave-packet dynamics](https://doi.org/10.1103/PhysRevA.82.032119), *Physical Review A* **82**, 032119 (2010), §II. Logarithmic phases and zeta autocorrelations. See also T. Aoyama and T. Nakamura, [Zeros of zeta functions and zeta distributions on ℝᵈ](https://www.kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B34/pdf/B34_003.pdf), *RIMS Kôkyûroku Bessatsu* **B34** (2012), 39–48.
 4. **NIST Digital Library of Mathematical Functions.** [§25.2](https://dlmf.nist.gov/25.2), [§25.4](https://dlmf.nist.gov/25.4), [§25.6](https://dlmf.nist.gov/25.6) and [§25.10](https://dlmf.nist.gov/25.10) cover the Euler product, continuation, reflection, integer values and zeros. [LMFDB](https://www.lmfdb.org/zeros/zeta/) provides tabulated zero ordinates.
 5. **D. Aldous and J. Fill.** [Reversible Markov Chains and Random Walks on Graphs](https://www.stat.berkeley.edu/users/aldous/RWG/book.pdf#page=30), Lemma 2.6, gives the excursion identity. **IBM Quantum Learning**, [Multiple systems and reduced states](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/multiple-systems), describes the partial trace used in Section 4.
 
