@@ -229,6 +229,27 @@ def _check_windows(excess):
     return cases
 
 
+def _check_worked_example(excess):
+    """Check Section 3 on each graph before grouping the interior changes."""
+    for n, events, counts, mixed in (
+        (3, (12, 15, 18, 21), ((2, 2), (3, 2), (3, 3), (4, 3)), -1),
+        (5, (12, 15, 20), ((1, 1), (2, 1), (2, 2)), 0),
+    ):
+        changes = tuple(N for N in range(13, 24)
+                        if excess[N, n] != excess[N-1, n])
+        _check(changes == events[1:], "interior changes")
+        _check(tuple(row_counts(N, n)[:2] for N in events) == counts, "origin classes")
+        jumps = [excess[N, n] - excess[N-1, n] for N in changes]
+        # At a multiple the continuous fractional-part signal jumps down by one.
+        _check(all(N % n == 0 for N in changes), "fractional resets")
+        _check(-sum(jumps) == mixed, "signed jump products")
+        print(f"  n={n}  sizes={events}  bits={tuple(excess[N, n] for N in events)}"
+              f"  interior jumps={len(changes)}  mixed={mixed}")
+    table = tuple(jump_gram(12, T) for T in (2, 4, 16))
+    _check(table == ((10, -4), (15, -5), (15, -5)), "Section 3 table")
+    print(f"  (squares, mixed) at T=2,4,16: {table}")
+
+
 def _check_rescaled_tail():
     # The residual identity for the overlapping region u >= 1 in the paper.
     cases = 0
@@ -246,6 +267,8 @@ def main():
     prefixes = _check_digits(excess)
     print(f"Graphs N=3..64: {len(excess)} odd rows, pair roots and no-hub controls passed.")
     print(f"Dyadic sums: {prefixes} graph prefixes and the rational digit checks passed.")
+    print("Section 3, 12 <= x < 24")
+    _check_worked_example(excess)
     print(f"Finite windows: {_check_windows(excess)} jump Gram comparisons passed.")
     print(f"Overlapping region: {_check_rescaled_tail()} rational identities passed.")
     print("Jump integral through K (strict rational bounds)")
