@@ -104,6 +104,8 @@
 
 186. [CLXXXVI — The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning](../sieve-family.md) Keep the prime test fixed while changing the degree lattice. Run [sieve_family.py](../../src/lattice_filtration_equations/sieve_family.py) with `python -m lattice_filtration_equations.sieve_family` or [replay the paper](../../verify_sieve_family.py) with the standard library.
 
+192. [CXCII — The walker’s hidden origin and the Riemann zeta function](../sieve-amplitudes.md) Derive the [critical-line spectrum from retained and deleted origins](../sieve-origin-spectrum.md) and follow the [proofs about zeros](../sieve-zero-proofs.md). Run the [rational certificate](../../src/lattice_filtration_equations/sieve_zero_certificate.py) with `python -m lattice_filtration_equations.sieve_zero_certificate` or [replay the walk](../../verify_sieve_amplitudes.py) without dependencies.
+
 ## Quantum error correction
 
 188. [CLXXXVIII — Can a prime sieve protect a qubit?](../quantum-sieve.md) Find the alternating vector in a Fourier kernel, prove the six-block threshold for two fixed sieve supports and recover nine shift and phase errors. Run [quantum_sieve.py](../../src/lattice_filtration_equations/quantum_sieve.py) with `python -m lattice_filtration_equations.quantum_sieve`.

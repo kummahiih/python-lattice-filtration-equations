@@ -21,6 +21,7 @@ import LatticeFiltration.Switches
 import LatticeFiltration.Sieve.Equation
 import LatticeFiltration.Sieve.Capacity
 import LatticeFiltration.Sieve.Stages
+import LatticeFiltration.Sieve.Amplitude
 import GraphAlgebra
 import Std.Tactic
 
