@@ -10,6 +10,8 @@ This collection includes published articles and research drafts. Each entry link
 
 **[The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning](sieve-family/README.md)** · [PDF](sieve-family/sieve-family.pdf) · [LaTeX](sieve-family/sieve-family.tex) · [Proof map](sieve-family/CLAIM_MAP.md) · [Executable chapter](../doc/sieve-family.md) · [Offline replay](../verify_sieve_family.py).
 
+[Chapter CXCII](../doc/sieve-amplitudes.md) follows the sieve from hidden walker origins to probability amplitudes. The [companion proofs](../doc/sieve-zero-proofs.md) give a short zero-free line argument and a [rational certificate](../src/lattice_filtration_equations/sieve_zero_certificate.py) for one simple critical-line zero.
+
 **[Finite-size bias in stationary coincidences on the divisibility graph](divisibility-walk/README.md)** — research draft for discussion. [PDF](divisibility-walk/divisibility-walk.pdf) · [LaTeX](divisibility-walk/divisibility-walk.tex) · [Executable example](../doc/divisibility-walk.md) · [Independent replay](../verify_divisibility_walk.py).
 
 **[Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants (preprint v1)](https://zenodo.org/records/24938394)** — exact online lattice invariants, inspired by Esko Ukkonen's online suffix-tree construction. The manuscript includes an AI-assistance disclosure.

@@ -1064,3 +1064,19 @@ derive the gap bound and the forced moment from these inputs.
 The [proof guide](https://github.com/kummahiih/quantum-sieve-verification/blob/1baefa89b7eceb79ac48fecfc4ed6476cc73d911/LEAN_SCOPE.md)
 gives the exact types. The [paper](../paper/quantum-sieve/README.md)
 justifies the complex specialization and explains quantum recovery.
+
+## CXCII — Walker amplitudes
+
+[Amplitude.lean](LatticeFiltration/Sieve/Amplitude.lean) treats the
+integer part of [the zero proofs](../doc/sieve-zero-proofs.md).
+`second_difference` characterizes the rows killing constants and a
+linear ramp. `three_four_one` extracts the coefficient inequality
+from one nonnegative Gram value. `incompatible` checks the resulting
+order comparison with bounded errors in integer units. `disk_margin`
+checks the boundary comparison in millionths given its three bounds.
+
+These implications assume the indicated inputs. The Euler logarithm,
+analytic continuation, derivative estimates, fixed-point argument and
+reflection are written proofs. The [rational certificate](../src/lattice_filtration_equations/sieve_zero_certificate.py)
+checks the finite inequalities separately. No Lean theorem certifies
+the Python implementation or a zeta zero.

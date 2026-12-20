@@ -151,3 +151,7 @@ python -m lattice_filtration_equations.sieve_family
 python -m doctest doc/sieve-family.md
 python -I -S -B verify_sieve_family.py
 ```
+
+[Chapter CXCII](sieve-amplitudes.md) follows the possible origins of
+the walkers. Its [proof companion](sieve-zero-proofs.md) uses the first
+prime filter to certify one simple zero on the critical line.
