@@ -22,7 +22,7 @@ def main():
     ).read_bytes()
     files["README.md"] = b"""# Moving sieve boundaries and the mean square of the Riemann zeta function
 
-This is a research draft and independent finite replay. Read CLAIM_MAP.md for scope.
+This is the second draft and its independent finite replay. Read CLAIM_MAP.md for scope.
 From the unpacked directory with Python 3.10 or later, run
 
 ```bash
@@ -33,7 +33,7 @@ diff -u expected-output.txt actual.txt
 
 With the Lean version in lean-toolchain installed, run `lean MeanSquare.lean`.
 The Python replay needs no Lean installation or third-party packages.
-Run `pdflatex sieve-mean-square.tex` twice to typeset the manuscript.
+Run `pdflatex sieve-mean-square.tex` three times to typeset the manuscript.
 The repository contains the rendered PDF, literature study and executable chapter.
 """
     files["SHA256SUMS"] = "".join(
@@ -42,7 +42,7 @@ The repository contains the rendered PDF, literature study and executable chapte
     with ZipFile(HERE / NAME, "w") as archive:
         for name, data in sorted(files.items()):
             # Stored entries, fixed metadata and sorted paths keep the bytes stable.
-            entry = ZipInfo(name, date_time=(2026, 12, 20, 0, 0, 0))
+            entry = ZipInfo(name, date_time=(2026, 12, 21, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, data)

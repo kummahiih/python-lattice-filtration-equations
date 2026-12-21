@@ -1,12 +1,33 @@
 # Moving sieve boundaries and the mean square of the Riemann zeta function
 
-**Research draft for author review** · Pauli Rikula · 20 December 2026
+**Second draft · 21 December 2026** · Pauli Rikula · Independent researcher
 
-[Manuscript PDF](sieve-mean-square.pdf) · [LaTeX source](sieve-mean-square.tex) · [BibTeX](references.bib) · [Chapter CXCIII](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [Claim map](CLAIM_MAP.md) · [Verification ZIP](sieve-mean-square-verification.zip)
+[Read the paper](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [LaTeX](sieve-mean-square.tex) · [BibTeX](references.bib) · [Claim map](CLAIM_MAP.md) · [Verification ZIP](sieve-mean-square-verification.zip)
 
-A walker arrives at an odd label. The first pruning step splits possible origins into two classes. The difference of their joint meeting probability roots, measured in units of one edge, is the parity of the row length. Reading this bit across cutoffs recovers the fractional part.
+## What changes when the graph grows?
 
-The first theorem asks how much of the leading critical-line mean square a finite lattice of these observations can reproduce. The logarithm grows with the smaller of the graph scale and the frequency cutoff. The mixed term for the two signals loses its leading logarithm. The second theorem gives a direct derivation of the classical two-term zeta estimate by counting disjoint crossings and then controlling the overlaps. The paper does not claim a sharper zeta estimate or a result on zero locations.
+Two walkers arrive at 3. At size 12 their eligible origins are 1, 6, 9 and 12. The sieve keeps two and deletes two. At size 15 another retained origin appears. The balance changes from zero to one. At size 18 it returns to zero.
+
+Each arrival has its own schedule. When the graph doubles, arrival 3 gains about a third of the original graph size in new origins, arrival 5 gains a fifth, and so on. Adding these fractions gives a harmonic sum. That is the source of the logarithm in both calculations.
+
+## What the paper proves
+
+1. **A finite graph captures a predictable share of the leading term.** The binary signal and the fractional signal reconstructed from it have the same leading weighted energy, T log min(X,T). Here X is the starting graph size and T is the frequency cutoff. If X grows like the square root of T, the limiting share of T log T is one half. The product of the two signals’ jumps alternates in sign, so their mixed integral loses the logarithm.
+2. **The continuous calculation recovers a classical mean square.** Preserving squared length when changing to logarithmic size supplies the exponent one half. Fourier analysis of the fractional signal then gives the Riemann zeta function on the critical line divided by its argument, with a minus sign. Counting the crossings and controlling their overlaps gives the classical two-term mean square with Ingham’s error bound.
+
+These are results about averages. They do not determine the locations of individual zeros. The paper claims no improvement to the classical zeta bound.
+
+## How to read version 2
+
+| Pages | What to look for |
+|---|---|
+| 1–2 | Where the probability roots come from and how they give binary digits |
+| 3–5 | Two rows followed through a doubling, the meaning of each factor in the energy and the count from 10 to 15 |
+| 6–7 | Proof of the finite estimate and the change of variables that gives the critical line |
+| 8–11 | Disjoint crossings, overlapping crossings and the return to a sharp frequency interval |
+| 12–13 | What graph size suffices, verification scope, authorship and linked references |
+
+The [first draft](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/paper/sieve-mean-square/sieve-mean-square.pdf) and [original chapter](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/doc/sieve-mean-square.md) remain available. This revision expands the explanation and the finite checks. The two theorem statements and their scope are unchanged.
 
 ## Relation to the project
 
@@ -22,12 +43,12 @@ python -B -m doctest verify_sieve_mean_square.py doc/sieve-mean-square.md
 python -B -m unittest discover -s tests -p test_sieve_mean_square.py -v
 ```
 
-Compare with [expected-output.txt](expected-output.txt). The [verifier](../../verify_sieve_mean_square.py) uses integers and rational arithmetic. The [Lean module](../../lean/LatticeFiltration/Sieve/MeanSquare.lean) builds as part of `lake build`. The [pinned code snapshot](https://github.com/kummahiih/python-lattice-filtration-equations/tree/daf6852baf3d1faae0fe3d830a013f6f18aaf6b1) contains the code cited in the paper. Neither replay formalizes the two analytic theorems.
+Compare with [expected-output.txt](expected-output.txt). The [verifier](../../verify_sieve_mean_square.py) uses integers and rational arithmetic. The [Lean module](../../lean/LatticeFiltration/Sieve/MeanSquare.lean) builds as part of `lake build`. The [pinned code snapshot](https://github.com/kummahiih/Probability-root-prime-sieve/tree/19b1a7071dc4aa542197787511c8ec9dc003402d) contains the code cited in the paper. Neither replay formalizes the two analytic theorems.
 
 The [archive builder](build_bundle.py) uses only the standard library. Run `python -B paper/sieve-mean-square/build_bundle.py` from the root. The ZIP includes the manuscript source, bibliography, replay script, a single-check manifest, Lean arithmetic file, pinned toolchain, expected output, claim map and internal checksums. Extract into a fresh directory and follow its README. Run `sha256sum -c SHA256SUMS` here to check the repository copies of the artifacts.
 
 ## Manuscript and submission notes
 
-The PDF is built from the single LaTeX source including its references and figure. In this directory run `pdflatex -halt-on-error sieve-mean-square.tex` twice with a full TeX Live installation. The BibTeX file separately lists the ten manuscript references. The literature study includes further reading.
+The PDF is built from the single LaTeX source including its references and diagrams. In this directory run `pdflatex -halt-on-error sieve-mean-square.tex` three times with a full TeX Live installation. The BibTeX file separately lists the ten manuscript references. The literature study includes further reading.
 
-The intended subject is number theory (math.NT). Before submitting to [certXiv](https://certxiv.org/submit), review the proof, byline, authorship disclosure and bibliography. Provide the matching PDF and source, the references and a public repository root containing the replay. Use the project root once the changes are on its default branch, or a separately published copy of the extracted verification bundle. The repository manifest includes other papers as well. The ZIP isolates this paper's finite test. This draft has no publication identifier or assigned verification tier.
+The dedicated [Probability-root-prime-sieve repository](https://github.com/kummahiih/Probability-root-prime-sieve) contains the matching PDF and source, the worked chapter and a standalone certXiv replay. Use that repository root as the public code address. The subject is number theory (math.NT). The proposed check is reproducible code (TCB-2) for the finite results. Version 2 identifies the manuscript draft. A public audit and journal publication are separate steps.
