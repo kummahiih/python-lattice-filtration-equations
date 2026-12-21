@@ -387,4 +387,7 @@ python -m unittest discover -s tests -p test_filter_arrows.py -v
 lake build LatticeFiltration.FilterArrows
 ```
 
+[Next chapter](filtration-words.md) Write these two filters as five-letter
+words and reconstruct a probability experiment from the solutions.
+
 [What to try next](../research/questions.md#how-much-of-the-metric-must-we-keep) · [Example index](examples/categorical-foundations.md#subtraction-and-roots)

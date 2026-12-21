@@ -1223,3 +1223,17 @@ The [chapter](../doc/filter-arrows.md) supplies the count arguments,
 the link to the marked sieve experiments and the reading of numerical
 roots. This model assumes the entries and counts. It does not construct
 the canonical flag or verify the Python implementation.
+
+## CC — A filtration as the solutions of one equation
+
+[FiltrationWords.lean](LatticeFiltration/FiltrationWords.lean)
+proves that the selections closed under predecessors determine
+reflexive reachability. For adjacent edges of a word, the selected
+positions form an initial interval exactly when the selection is
+a root. A separate count shows that unit-offset absence counts
+preserve the supplied entry order.
+
+[Chapter CC](../doc/filtration-words.md) gives the word construction,
+minimality argument, disjoint ticket model and weighted inverse.
+These are written proofs. The Lean file does not verify the category
+operators or the diagonal filtration solver.

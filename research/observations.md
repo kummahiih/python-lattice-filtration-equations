@@ -5,6 +5,19 @@
 Record the smallest example that shows the effect. Say which part is
 proved and which part was checked on examples.
 
+## Seven tickets from three solutions
+
+The solutions of the word `abcdb` are the empty choice, a and abcd.
+Counting how often each label is absent gives 1, 2, 2, 2. Draw one
+of the seven absent cells uniformly. The probability that two independent
+draws both give b is 4/49. Its root is 2/7.
+
+The unit-offset diagonal Gram has entries 2, 3, 3, 3. It gives the
+same three stages. To reproduce the earlier sieve values we need
+the original counts 0, 1, 1, 1 and population 46.
+
+[Derivation](../doc/filtration-words.md) · [What the short word loses](failures.md#subtracting-short-words)
+
 ## When a tie splits
 
 At cutoff 12 with arrivals 5 and 7, changing from one draw to two

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-labelledby="title description">
+  <title id="title">Changing the last letter opens a new cut</title>
+  <desc id="description">At cutoff 12 the labels a, b, c and d stand for D₇, R₇, R₅ and D₅. In a b c d b the two b positions block the three cuts between them. The legal cuts are 0, 1 and 5, with ranks 0, 1 and 4. In a b c d c the two c positions leave cut 2 open. The legal cuts are 0, 1, 2 and 5, with ranks 0, 1, 2 and 4.</desc>
+  <defs>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; fill: #112F47 }
+      .title { font-size: 34px; font-weight: bold }
+      .intro { font-size: 23px; fill: #36556B }
+      .key { font-size: 23px; font-weight: bold; text-anchor: end }
+      .heading { font-size: 31px; font-weight: bold }
+      .ranks { font-size: 25px; fill: #36556B }
+      .note { font-size: 22px; fill: #36556B }
+      .card { fill: white; stroke: #CBD9E3; stroke-width: 2 }
+      .node { fill: white; stroke: #204766; stroke-width: 3 }
+      .repeat { fill: #DDF4EE; stroke: #237566; stroke-width: 3 }
+      .tie { stroke: #237566; stroke-width: 4; fill: none }
+      .letter { font-size: 40px; font-weight: bold; text-anchor: middle }
+      .cut { stroke: #204766; stroke-width: 4; stroke-dasharray: 9 6; fill: none }
+      .new { stroke: #BC431B; stroke-width: 5; stroke-dasharray: 9 6; fill: none }
+      .num { font-size: 26px; font-weight: bold; text-anchor: middle }
+      .quiet text { font-size: 24px; text-anchor: middle; fill: #798D9E }
+      .accent { fill: #BC431B }
+      .legend { font-size: 23px; fill: #21475B }
+    </style>
+  </defs>
+  <rect width="1280" height="700" fill="#F3F7FA"/>
+  <text class="title" x="30" y="52">Changing the last letter opens a new cut</text>
+  <text class="key" x="1248" y="50">a = D₇   ·   b = R₇   ·   c = R₅   ·   d = D₅</text>
+  <text class="intro" x="32" y="95">A cut is legal if no letter appears on both sides. Its rank counts distinct letters on the left.</text>
+
+  <g transform="translate(30 125)">
+    <rect class="card" width="1220" height="230" rx="22"/>
+    <text class="heading" x="30" y="72">One draw</text>
+    <text class="ranks" x="30" y="119">Ranks  0 → 1 → 4</text>
+    <path d="M325 26V204" stroke="#D7E3EB" stroke-width="2"/>
+    <text class="note" x="30" y="201">Cut position</text>
+    <path class="tie" d="M610 78C610 8 1090 8 1090 78"/>
+    <path class="cut" d="M370 63V162 M530 63V162 M1170 63V162"/>
+    <g class="node">
+      <circle cx="450" cy="114" r="36"/>
+      <circle cx="770" cy="114" r="36"/>
+      <circle cx="930" cy="114" r="36"/>
+    </g>
+    <g class="repeat">
+      <circle cx="610" cy="114" r="36"/>
+      <circle cx="1090" cy="114" r="36"/>
+    </g>
+    <g class="letter">
+      <text x="450" y="126">a</text>
+      <text x="610" y="129">b</text>
+      <text x="770" y="126">c</text>
+      <text x="930" y="129">d</text>
+      <text x="1090" y="129">b</text>
+    </g>
+    <g class="num">
+      <text x="370" y="202">0</text>
+      <text x="530" y="202">1</text>
+      <text x="1170" y="202">5</text>
+    </g>
+    <g class="quiet">
+      <text x="690" y="202">2</text>
+      <text x="850" y="202">3</text>
+      <text x="1010" y="202">4</text>
+    </g>
+  </g>
+
+  <g transform="translate(30 375)">
+    <rect class="card" width="1220" height="230" rx="22"/>
+    <text class="heading" x="30" y="72">Two draws</text>
+    <text class="ranks" x="30" y="119">Ranks  0 → 1 → <tspan class="accent" font-weight="bold">2</tspan> → 4</text>
+    <path d="M325 26V204" stroke="#D7E3EB" stroke-width="2"/>
+    <text class="note" x="30" y="201">Cut position</text>
+    <path class="tie" d="M770 78C770 8 1090 8 1090 78"/>
+    <path class="cut" d="M370 63V162 M530 63V162 M1170 63V162"/>
+    <path class="new" d="M690 63V162"/>
+    <g class="node">
+      <circle cx="450" cy="114" r="36"/>
+      <circle cx="610" cy="114" r="36"/>
+      <circle cx="930" cy="114" r="36"/>
+    </g>
+    <g class="repeat">
+      <circle cx="770" cy="114" r="36"/>
+      <circle cx="1090" cy="114" r="36"/>
+    </g>
+    <g class="letter">
+      <text x="450" y="126">a</text>
+      <text x="610" y="129">b</text>
+      <text x="770" y="126">c</text>
+      <text x="930" y="129">d</text>
+      <text x="1090" y="126">c</text>
+    </g>
+    <g class="num">
+      <text x="370" y="202">0</text>
+      <text x="530" y="202">1</text>
+      <text class="accent" x="690" y="202">2</text>
+      <text x="1170" y="202">5</text>
+    </g>
+    <g class="quiet">
+      <text x="850" y="202">3</text>
+      <text x="1010" y="202">4</text>
+    </g>
+  </g>
+
+  <path class="cut" d="M55 633V674"/>
+  <text class="legend" x="80" y="662">Legal cut</text>
+  <path class="new" d="M310 633V674"/>
+  <text class="legend" x="335" y="662">New cut after b</text>
+  <path class="tie" d="M620 663C620 636 694 636 694 663"/>
+  <text class="legend" x="715" y="662">Repeated letters must stay on the same side.</text>
+</svg>
