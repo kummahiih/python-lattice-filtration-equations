@@ -128,7 +128,8 @@ def bareiss(matrix):
             for j in range(k+1,len(a)):
                 numerator = pivot*a[i][j]-a[i][k]*a[k][j]
                 q,r = divmod(numerator,prev)
-                assert r == 0
+                if r:
+                    raise AssertionError("Inexact division in the Bareiss determinant")
                 a[i][j] = q
         prev = pivot
     return a[-1][-1]
@@ -149,19 +150,25 @@ def shortest_dense(gram):
 
 
 def verify(alphabet_size=4,max_length=8):
+    """Count verified prefixes and distinct Grams, even under python -O."""
     cache = {}
     count = 0
     for n in range(1,max_length+1):
         for w in product(range(alphabet_size),repeat=n):
             online = OnlineWordLattice()
-            assert (online.determinant,online.minimum_squared)==(1,None)
+            if (online.determinant, online.minimum_squared) != (1, None):
+                raise AssertionError("Incorrect invariants for the empty word")
             for i,a in enumerate(w):
                 got = online.append(a)
                 gram,h = reference_gram(w[:i+1])
                 key = tuple(map(tuple,gram))
                 if key not in cache:
                     cache[key] = bareiss(gram), shortest_dense(gram)
-                assert (got,online.tridiagonal)==(cache[key],h), (w,i,got,h)
+                actual = got, online.tridiagonal
+                expected = cache[key], h
+                if actual != expected:
+                    raise AssertionError(
+                        f"Prefix {w[:i+1]} gave {actual}, expected {expected}")
                 count += 1
     return count,len(cache)
 

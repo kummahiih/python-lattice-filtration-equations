@@ -1,4 +1,7 @@
 """Regression controls for the online word-lattice example."""
+from inspect import getfile
+import subprocess
+import sys
 import unittest
 
 from lattice_filtration_equations.online_word_lattice import OnlineWordLattice, verify
@@ -28,6 +31,25 @@ class OnlineWordLatticeTests(unittest.TestCase):
     def test_exhaustive_small(self):
         count, _ = verify(alphabet_size=3, max_length=5)
         self.assertEqual(count, sum(n * 3**n for n in range(1, 6)))
+
+    def test_verifier_rejects_mismatch_with_and_without_optimization(self):
+        script = """
+import runpy
+import sys
+module = runpy.run_path(sys.argv[1])
+verify = module["verify"]
+print(verify(2, 2))
+module["OnlineWordLattice"].append = lambda self, letter: (-1, -1)
+verify(2, 2)
+"""
+        for flags in ([], ["-O"]):
+            with self.subTest(flags=flags):
+                run = subprocess.run(
+                    [sys.executable, "-I", "-S", *flags, "-c", script, getfile(verify)],
+                    capture_output=True, text=True)
+                self.assertEqual(run.stdout.strip(), "(10, 3)")
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn("AssertionError: Prefix (0,)", run.stderr)
 
     def test_preallocated_and_repeated_letter(self):
         lattice = OnlineWordLattice(capacity=8)
