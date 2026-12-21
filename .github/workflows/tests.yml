@@ -5,6 +5,10 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      PIP_CONFIG_FILE: /dev/null
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PIP_NO_CACHE_DIR: '1'
     strategy:
       matrix:
         python-version: ['3.10', '3.12']
@@ -12,7 +16,30 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Fetch and verify the sole pip wheel available to setup-python
+        run: |
+          mkdir "$RUNNER_TEMP/pip-bootstrap"
+          wheel="$RUNNER_TEMP/pip-bootstrap/pip-26.3.1-py3-none-any.whl"
+          curl --fail --silent --show-error --retry 3 --max-time 90 \
+            "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/${wheel##*/}" -o "$wheel"
+          pin=$(awk '$1 == "pip==26.3.1" {print $2}' requirements-audit.txt)
+          printf '%s  %s\n' "${pin#--hash=sha256:}" "$wheel" | sha256sum --check
+          echo "PIP_WHEEL=$wheel" >> "$GITHUB_ENV"
+      # On a cache miss the action upgrades pip before returning control.
+      - name: Set up Python for the scanner and the 3.12 tests
+        id: scanner
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        env:
+          PIP_NO_INDEX: '1'
+          PIP_FIND_LINKS: ${{ runner.temp }}/pip-bootstrap
+        with:
+          python-version: '3.12.16'
+      - name: Select the 3.10 compatibility interpreter
+        if: matrix.python-version == '3.10'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        env:
+          PIP_NO_INDEX: '1'
+          PIP_FIND_LINKS: ${{ runner.temp }}/pip-bootstrap
         with:
           python-version: ${{ matrix.python-version }}
       - name: Replay current word-lattice paper without dependencies
@@ -23,6 +50,26 @@ jobs:
         run: python -I -S -B verify_divisibility_walk.py
       - name: Verify the sieve census without dependencies
         run: python -I -S -B verify_sieve_walk.py
+      - name: Check scanner pins and install verified pip offline
+        env:
+          SCANNER_PYTHON: ${{ steps.scanner.outputs.python-path }}
+        run: |
+          "$SCANNER_PYTHON" -I -S ci/audit.py preflight
+          python -I -m pip install --no-index --no-deps --force-reinstall "$PIP_WHEEL"
+          python -I -c 'import pip, sys; print(sys.version, pip.__version__); sys.exit(pip.__version__ != "26.3.1")'
+          "$SCANNER_PYTHON" -I -m venv --without-pip "$RUNNER_TEMP/audit-venv"
+          audit_python="$RUNNER_TEMP/audit-venv/bin/python"
+          python -I -m pip --python "$audit_python" install --require-hashes --only-binary=:all: -r requirements-audit.txt
+          "$audit_python" -I -m pip check
+          "$audit_python" -I -m pip --version
+      - name: Audit the scanner environment and reviewed project wheels
+        shell: bash
+        run: |
+          audit_python="$RUNNER_TEMP/audit-venv/bin/python"
+          site=$("$audit_python" -I -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+          "$audit_python" -I -m pip_audit --strict --format json --path "$site" \
+            | python -I -S ci/audit.py scanner "$site"
+          "$audit_python" -I -m pip_audit --strict --no-deps --disable-pip -r requirements-ci.txt
       - name: Install reviewed PyPI wheels
         run: |
           python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt
@@ -46,13 +93,12 @@ jobs:
               raise SystemExit(f"Unexpected upstream source: {source}")
           print("Verified pinned upstream source:", source)
           PY
-      - name: Audit reviewed and installed Python dependencies
+      - name: Audit all installed project packages and check skips
+        shell: bash
         run: |
-          python -m venv "$RUNNER_TEMP/audit-venv"
-          audit_python="$RUNNER_TEMP/audit-venv/bin/python"
-          "$audit_python" -m pip install pip-audit==2.10.1
-          "$audit_python" -m pip_audit --strict --no-deps --disable-pip -r requirements-ci.txt
-          "$audit_python" -m pip_audit --path "$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+          site=$(python -I -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+          "$RUNNER_TEMP/audit-venv/bin/python" -I -m pip_audit --format json --path "$site" \
+            | python -I -S ci/audit.py project "$site"
 
       - name: Measure toy geometric SVP benchmark
         run: python -m lattice_filtration_equations.svp_benchmark --repeat 3 --json

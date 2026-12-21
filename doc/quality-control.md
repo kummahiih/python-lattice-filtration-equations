@@ -4,6 +4,8 @@
 
 Three items deserve attention before relying on new results or cutting a release. An accepted fraction can change the computed Gram matrix, a typed rewrite can pass verification yet fail in a surrounding expression, and the CI audit misses its own installer. The [dependency assessment](vulnerability-assessment.md) gives the advisory evidence and exposure limits. No implementation, tests, pins or workflows changed in this review.
 
+**Follow-up.** The [CI audit changes](vulnerability-assessment.md#current-controls) address SEC-01 and SEC-02. The ordering below records the original review. SEC-03 and the correctness findings remain open.
+
 ## Recommended order of work
 
 P1 covers incorrect results, false assurance at a core verification boundary and the dependency bootstrap. P2 covers narrower failures and gaps in coverage. P3 covers ambiguity and missing regression checks. Priority reflects this project's use of the feature, independent of upstream CVSS scores.
@@ -150,7 +152,7 @@ The sum wins a tie with the composition, then fails the inverse constructor's ad
 
 ### QC-11
 
-**A passing workflow has a defined scope.** The [workflow](../.github/workflows/tests.yml#L57-L242) runs the unit suite, top-level chapter doctests and a named list of modules. For example, the [population chapter](population-counts.md) is doctested, but its `python -m lattice_filtration_equations.population_counts` entry point has no dedicated workflow step. The [Lean job](../.github/workflows/tests.yml#L271-L276) builds the project and separately replays five named modules. PopulationCounts is in the build. Its Python implementation is outside the proof.
+**A passing workflow has a defined scope.** The [workflow](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c9e98f8aa6254c57444e19ddc300ebbc699039ae/.github/workflows/tests.yml#L57-L242) runs the unit suite, top-level chapter doctests and a named list of modules. For example, the [population chapter](population-counts.md) is doctested, but its `python -m lattice_filtration_equations.population_counts` entry point has no dedicated workflow step. The [Lean job](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c9e98f8aa6254c57444e19ddc300ebbc699039ae/.github/workflows/tests.yml#L271-L276) builds the project and separately replays five named modules. PopulationCounts is in the build. Its Python implementation is outside the proof.
 
 **Next change.** Maintain a list of supported command-line examples and test those commands or document exclusions. Keep build, independent kernel replay, Python tests and evidence from finite experiments separately identifiable.
 
