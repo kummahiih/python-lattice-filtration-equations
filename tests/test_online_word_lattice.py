@@ -14,6 +14,16 @@ class OnlineWordLatticeTests(unittest.TestCase):
             self.assertEqual(lattice.append(letter), expected)
         self.assertEqual(lattice.tridiagonal, (2, 2, 4))
 
+    def test_reference_gram_accepts_single_pass_words(self):
+        from lattice_filtration_equations.online_word_lattice import reference_gram
+
+        self.assertEqual(reference_gram(iter("ab")), ([[2, 0], [0, 1]], (3, 1)))
+        for word in ("", "a", "aa", "ab", "abcabc"):
+            with self.subTest(word=word):
+                expected = reference_gram(word)
+                self.assertEqual(reference_gram(tuple(word)), expected)
+                self.assertEqual(reference_gram(iter(word)), expected)
+
     def test_worked_svp(self):
         result = worked_svp()
         self.assertEqual(result["adjacency"], ((1, 1, 1), (1, 1, 1), (1, 1, 0)))

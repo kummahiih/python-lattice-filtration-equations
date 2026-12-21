@@ -105,6 +105,8 @@ class OnlineWordLattice:
 
 
 def reference_gram(word):
+    """Build the dense reference Gram and diagonal from a finite iterable."""
+    word = tuple(word)
     labels = tuple(dict.fromkeys(word))
     edges = {(a,b) for i,a in enumerate(word) for b in word[i+1:]}
     matrix = [[int((a,b) in edges) for b in labels] for a in labels]

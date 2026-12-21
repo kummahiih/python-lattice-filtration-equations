@@ -28,6 +28,16 @@ class ExactEquationsTests(unittest.TestCase):
         self.assertIsNotNone(f.propagate(no={(0,edge),(1,edge)})[3])
         self.assertEqual(len(f.search(negative={(1,edge)}).solutions),1)
 
+    def test_decode_single_pass_selection(self):
+        f, _, lo, h = shared_cover()
+        for selection, expected in ((f.atoms, (h, h, h)),
+                                    (f.required | {(1, ("edge", "x", "x"))}, (lo, h, lo))):
+            with self.subTest(selection=selection):
+                self.assertEqual(f.decode(tuple(selection)), expected)
+                values = f.decode(iter(selection))
+                self.assertEqual(values, expected)
+                self.assertTrue(f.system.check(values))
+
     def test_square_conflict_and_observations(self):
         f,r,h = square_obstruction()
         self.assertEqual(len(r.extrema()),2)
