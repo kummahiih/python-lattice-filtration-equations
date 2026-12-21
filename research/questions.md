@@ -56,7 +56,11 @@ Will it be short enough to create an extra stage?
 suffice for eight labels if we see the output graphs. Now hide all
 endpoints. Return just the number of arrows, counting loops once.
 
-Try replacing one input by its complement. Can a short list of
+For the [two-root product](../doc/discard-roots.md#can-we-find-the-roots-just-by-counting-arrows)
+two passes suffice to recover both roots. How few counts suffice
+in the worst case? Can the inputs all be chosen in advance?
+
+For an arbitrary expression in the same grammar, can a short list of
 counts determine the count on every input? Which different equations
 give the same counts forever? Start with three labels.
 

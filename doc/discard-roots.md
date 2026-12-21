@@ -132,6 +132,81 @@ Fraction(5, 1)
 
 ```
 
+## Can we find the roots just by counting arrows?
+
+Someone hides A and B. We may choose X and ask for the number of
+arrows in `two_roots`. We never see their endpoints.
+
+1. Start anywhere. Read the count.
+2. Try changing membership of the first label. Keep the change only
+   if the count falls. Do this once for each label, stopping at zero.
+3. Start again with the complement of the root just found.
+
+**Two passes find both roots in at most $2n+2$ counts on $n$ labels.**
+The roots may coincide. The same method works if the observer gives
+the Gram determinant, after subtracting one.
+
+Here the hidden answers are ab and bc. We let the observer record
+each question and answer so we can follow the calculation.
+
+```pycon
+>>> from lattice_filtration_equations.discard_roots import recover_two_roots
+>>> history = []
+>>> def count(s):
+...     value = len(two_roots(f, C(*s), A+B, B+D).operations)
+...     history.append(("".join(sorted(s)), value))
+...     return value
+>>> ["".join(sorted(r)) for r in recover_two_roots(f, count)]
+['ab', 'bc']
+>>> history
+[('', 4), ('a', 3), ('ab', 0), ('c', 3), ('ac', 4), ('bc', 0)]
+
+```
+
+The second pass starts at c. Trying ac raises the count from three
+to four. We keep c, try bc and get zero.
+
+### Why one pass reaches a nearest root
+
+A change at a label where both roots agree corrects two errors or
+introduces two errors. The test always leaves that label correct.
+
+Where the roots disagree, call the distances to the two roots $p$
+and $q$. A flip toward the first changes the count by
+
+```math
+(p-1)(q+1)-pq=p-q-1.
+```
+
+So the flip helps exactly when the first root is at least as close
+as the second. Once one root is closer, every later step keeps it
+closer. At an initial tie the first label where the roots differ
+chooses a side. Earlier labels agreed with both. Each label needs
+only one visit.
+
+The complement of the first answer is as far as possible from it.
+Any distinct second root is closer, so the second pass finds it.
+
+**Keep ties unchanged.** Take roots empty and abc. Start at b.
+Accepting ties would let us visit ab, a, ac in order. All four
+counts are two. Neither root was reached.
+
+**Why the formula matters.** Here is an equation with roots ab and
+abc. The count stays at two on the empty selection and all three
+singletons. Strict descent from empty gets stuck.
+
+```pycon
+>>> def plateau(x):
+...     return ((A+B)-x) * (D + meet(x, A+B))
+>>> [len(arrows(plateau(x))) for x in (Z, A, B, D, A+B, A+B+D)]
+[2, 2, 2, 2, 0, 0]
+
+```
+
+Here we test only for zero arrows. Closing the ports gives the same
+counts. The first factor is empty exactly when a and b are present.
+The second always contains c.
+
 ## Five useful ways to subtract
 
 Use ordinary terms with a single connector and no identity ports.
@@ -475,12 +550,14 @@ other is invisible to every cut, yet changes $[ab]$.
 
 - [DiscardRoots.lean](../lean/LatticeFiltration/DiscardRoots.lean)
   proves the product criteria, closing the ports, the two exact flat
-  roots and the tagged comparison for ordinary graph triples.
+  roots and the tagged comparison for ordinary graph triples. It also
+  checks the arithmetic for both types of label flip.
 - [LocalExpressions.lean](../lean/LatticeFiltration/LocalExpressions.lean)
   proves the endpoint rule and the necessary majority rule for empty
   arrows and for empty graphs. Both files model the rules directly.
 - [Equation tests](../tests/test_discard_roots.py) cover all 512 ordered
-  triples of selections on three labels. Of the 256 possible root lists
+  triples of selections on three labels, including recovery from every
+  starting point. Of the 256 possible root lists
   on those labels, 166 are representable. The tests compare the compiler
   with repeated voting and check the whole output of an eight-label
   example on all 256 inputs.
@@ -488,8 +565,8 @@ other is invisible to every cut, yet changes $[ab]$.
   of a word and a selection through word length six. They check the
   actual arrows, maximal roots, root counts, Gram entry and reconstruction.
 
-The converse by voting, probe bound, determinant and word arguments
-are written mathematics. The examples materialize their graphs.
+The converse by voting, the two-pass argument, the probe bound,
+the determinant and the word arguments are written mathematics. The examples materialize their graphs.
 Checking triples of requested roots is intended for small explicit
 lists. The probe count describes observations, not runtime.
 

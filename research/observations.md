@@ -12,6 +12,12 @@ To make exactly A and B roots, count missing labels as exceptions too
 and close both outer ports. The determinant of the resulting unit-regularized
 incidence Gram equals one plus the arrow count.
 
+For this particular two-root expression we can hide the endpoints.
+Try each label once. Keep a change only if the arrow count drops.
+Start the second pass at the complement of the first answer.
+[Both roots can be recovered](../doc/discard-roots.md#can-we-find-the-roots-just-by-counting-arrows)
+in at most two counts per label plus two starting counts.
+
 On a fixed ordinary frame, a root family for a flat X must include
 the majority vote of every three of its members. That test also
 suffices. Of the 256 possible lists of selections on three labels,

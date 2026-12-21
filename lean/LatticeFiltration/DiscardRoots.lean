@@ -175,4 +175,17 @@ theorem tagged_test_iff (x a b : Graph α) :
       x = a ∨ x = b := by
   rw [flat_test_iff, observe_eq_iff, observe_eq_iff]
 
+/-- Correcting a label that is wrong for both choices always helps. -/
+theorem flip_toward_both (s t : Nat) :
+    s * t < (s+1) * (t+1) := by
+  rw [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]
+  omega
+
+/-- If the roots disagree on a label, a flip toward the first helps
+exactly when its original distance s+1 is at most the second distance t. -/
+theorem flip_toward_first (s t : Nat) :
+    s * (t+1) < (s+1) * t ↔ s+1 ≤ t := by
+  rw [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]
+  omega
+
 end LatticeFiltration.DiscardRoots

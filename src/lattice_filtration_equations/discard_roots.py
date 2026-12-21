@@ -2,7 +2,8 @@
 
 All outputs are ordinary category expressions on one connector. The
 variable is a flat selection unless an operation explicitly accepts graphs.
-No expression parsing, new operators or callbacks at evaluation time.
+Recovery queries an external observer. The terms themselves use only
+the existing operations.
 """
 from dataclasses import dataclass
 from itertools import combinations, product
@@ -136,6 +137,36 @@ def _selection(frame, values):
     return s
 
 
+def recover_two_roots(frame, count, start=()):
+    """Find both selections given exact two_roots arrow counts alone.
+
+    count takes a frozenset of labels. Try each label once per pass,
+    starting the second pass at the complement of the first answer.
+    This promise on count cannot be verified from the probes alone.
+    """
+    def read(selection):
+        value = count(selection)
+        if type(value) is not int or not 0 <= value <= len(frame.labels)**2:
+            raise ValueError("Expected an exact arrow count on the frame")
+        return value
+
+    def descend(x):
+        score = read(x)
+        for label in frame.labels:
+            if score == 0:
+                break
+            candidate = x ^ {label}
+            trial = read(candidate)
+            if trial < score:
+                x, score = candidate, trial
+        if score:
+            raise ValueError("These counts cannot come from two_roots")
+        return x
+
+    first = descend(_selection(frame, start))
+    return first, descend(frame.universe - first)
+
+
 def compile_roots(frame, roots):
     """Require exactly the listed selections, or raise ForcedRoot.
 
@@ -209,6 +240,10 @@ def main():
         raw = raw_product(f, x, a, b)
         exact = two_roots(f, x, a, b)
         print(x, "raw arrows", len(raw.operations), "exact arrows", len(exact.operations))
+    def count(s):
+        return len(two_roots(f, c(*s), a, b).operations)
+
+    print("From counts alone", [sorted(r) for r in recover_two_roots(f, count)])
     program = compile_roots(f, ["", "a", "ab", "abc"])
     print("Unexpected choices in ac:", sorted(f.state(program(c("a", "c"))).edges))
 

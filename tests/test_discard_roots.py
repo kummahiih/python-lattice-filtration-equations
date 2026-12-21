@@ -5,7 +5,7 @@ import unittest
 from lattice_filtration_equations.categorical_foundations import Frame, State
 from lattice_filtration_equations.discard_roots import (
     ForcedRoot, compile_roots, delta, from_probes, meet, missing_arrows,
-    probe_sets, raw_product, seal, tagged_test, two_roots,
+    probe_sets, raw_product, recover_two_roots, seal, tagged_test, two_roots,
 )
 from lattice_filtration_equations.graph_completion import framed_gram
 from lattice_filtration_equations.semantics import context_equal
@@ -43,6 +43,39 @@ class DiscardRootsTests(unittest.TestCase):
             self.assertEqual(f.state(exact).edges, frozenset(product(x ^ a, x ^ b)))
             gram = framed_gram(exact, f.labels, f.labels)
             self.assertEqual(Lattice("test", gram).det_squared, 1 + len(x ^ a)*len(x ^ b))
+
+    def test_recover_two_roots_by_counts(self):
+        f = Frame("abc")
+        for start, a, b in product(subsets(f.labels), repeat=3):
+            reads = []
+            left, right = f.C(*a), f.C(*b)
+
+            def count(s):
+                reads.append(s)
+                return len(two_roots(f, f.C(*s), left, right).operations)
+
+            x, y = recover_two_roots(f, count, start)
+            self.assertEqual({x, y}, {a, b})
+            self.assertEqual(len(start ^ x), min(len(start ^ a), len(start ^ b)))
+            self.assertLessEqual(len(reads), 2*len(f.labels)+2)
+
+        # The same two roots can come from a different count function.
+        # At zero and at every singleton this expression gives two.
+        ab, c = f.C("a", "b"), f.C("c")
+
+        def plateau(s):
+            x = f.C(*s)
+            return len(((ab-x)*(c+meet(x, ab))).operations)
+
+        self.assertEqual({s for s in subsets(f.labels) if not plateau(s)},
+                         {frozenset("ab"), frozenset("abc")})
+        with self.assertRaises(ValueError):
+            recover_two_roots(f, plateau)
+        for invalid in (False, -1, 0.5, 10):
+            with self.assertRaises(ValueError):
+                recover_two_roots(f, lambda s: invalid)
+        with self.assertRaises(ValueError):
+            recover_two_roots(f, lambda s: 0, "z")
 
     def test_whole_graphs(self):
         f = Frame("u")

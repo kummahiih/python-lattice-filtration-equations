@@ -1195,6 +1195,8 @@ category library or Python code.
 triples with two ordinary boundaries and a directed edge relation.
 It proves the raw product criteria, closing the ports, the two exact
 roots on flat inputs and a tagged comparison of whole triples.
+It checks the two arithmetic comparisons for a one-label change.
+The argument that each label needs only one visit is in the chapter.
 
 [LocalExpressions.lean](LatticeFiltration/LocalExpressions.lean)
 uses a Boolean expression grammar with one flat variable, ordinary
