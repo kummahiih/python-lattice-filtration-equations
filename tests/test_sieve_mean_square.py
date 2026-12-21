@@ -1,5 +1,7 @@
 """Independent small cases and isolated replay of the Chapter CXCIII checks."""
 from fractions import Fraction
+from itertools import product
+from math import prod
 from pathlib import Path
 import subprocess
 import sys
@@ -9,6 +11,29 @@ import verify_sieve_mean_square as ms
 
 
 class SieveMeanSquare(unittest.TestCase):
+    def test_signed_meetings_for_k_walkers(self):
+        # Every ordered k-tuple has the same stationary mass 1/L_N**k.
+        # Work in units of that mass, allowing repeated origins.
+        for n in (3, 9):
+            for m in range(1, 7):
+                _, rows = ms._graph(n*m)
+                row = rows[n]
+                self.assertEqual(len(row), m)
+                leftover = row[-1:] if row[-1][1] else []
+                for k in range(1, 6):
+                    with self.subTest(n=n, m=m, k=k):
+                        signed = unpaired = positive = 0
+                        for steps in product(row, repeat=k):
+                            signed += prod(1 if kept else -1 for _, kept in steps)
+                            unpaired += all(step in leftover for step in steps)
+                            positive += 1
+                        self.assertEqual(unpaired, m % 2)
+                        self.assertEqual(signed, unpaired)
+                        # Giving every tuple score +1 loses the uniform bound.
+                        self.assertEqual(positive, m**k)
+                        if m in (3, 5):
+                            self.assertGreater(positive, 1)
+
     def test_arrival_filter(self):
         self.assertEqual(ms.row_counts(12, 3), (2, 2, 8, 8))
         self.assertEqual(ms.row_counts(12, 3, hub=False), (1, 2, 5, 4))

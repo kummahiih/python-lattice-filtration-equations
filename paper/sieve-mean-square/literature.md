@@ -2,6 +2,24 @@
 
 [Published article, v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Worked chapter](../../doc/sieve-mean-square.md) · [Revised PDF](sieve-mean-square.pdf)
 
+## Which part of the construction is being claimed?
+
+| Starting point | What changes here |
+| --- | --- |
+| [Earlier sieve reconstruction paper](https://certxiv.org/abs/certxiv:2612.00128v3) | There the walks sample a graph after pruning and meeting locations reveal the pruning stage. Here the walk stays on the original graph. The sieve classifies a selected set of steps into each odd arrival. |
+| [Chapter CXCII, §§2 and 4](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) | That chapter already has the two-walker subtraction, the positive unpaired-origin event and the limiting root transform. Section 2.1 extends the score characterization to any fixed number of walkers. Section 5.1 controls the error of a finite histogram uniformly in frequency. |
+| Classical step functions and transforms | The sieve experiment produces their coefficients from survival reports. Sections 3–4 control both signals on the same finite window, including their mixed integral. |
+| Classical mean square and fractional-part autocorrelation | Sections 6–8 give a crossing argument and a quantitative smoothing lemma that recover the known precision. |
+
+The product of signs is the ordinary parity function, as in Ryan
+O’Donnell, [*Analysis of Boolean Functions*, §1.3](https://arxiv.org/abs/2105.10386).
+The question here is what forces that score. With fixed symmetric scores,
+one point for a single origin and bounded totals over ordered histories,
+the odd sieve rows give a polynomial constant on an entire line.
+Homogeneity determines its coefficients. This characterizes the score
+once the origin filter is chosen. It gives no uniqueness claim for the filter
+itself and no claim of historical priority for parity.
+
 ## What the first prime contributes
 
 The [ordered sieve](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/doc/sieve-family.md) lets the first prime claim

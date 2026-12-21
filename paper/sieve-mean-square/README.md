@@ -2,9 +2,15 @@
 
 **Revision for v2 · 21 December 2026** · Pauli Rikula · Independent researcher
 
-[Published v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Public review](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review) · [Revised PDF, 17 pages](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [Ten references](#references)
+[Published v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Public review](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review) · [Revised PDF, 18 pages](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [Twelve references](#references)
 
 [Proof and computation map](CLAIM_MAP.md) · [Lean proof](../../lean/LatticeFiltration/Sieve/MeanSquare.lean) · [Verification ZIP](sieve-mean-square-verification.zip) · [LaTeX](sieve-mean-square.tex) · [BibTeX](references.bib)
+
+## What does the setup contribute?
+
+The [earlier paper](https://certxiv.org/abs/certxiv:2612.00128v3) asks how far pruning has progressed, given the meeting locations. Here the walkers stay on the original graph. A recorder selects eligible steps and reports which would survive the first sieve step. The observer sees the arrival and reports, while the origin labels remain hidden.
+
+[Chapter CXCII](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) established the two-walker rule and the limiting transform. This paper shows why the rule extends to any fixed number of walkers. Require a symmetric score that gives one point for a single possible origin and keeps the total over all ordered histories bounded as the row grows. The only such score is $(-1)^i$ when $i$ reports are deleted. For two walkers this means adding agreements and subtracting disagreements. Section 5.1 gives a uniform error for the complex transform obtained from a single graph size.
 
 ## What can two walkers tell us?
 
@@ -30,12 +36,13 @@ The order of operations matters. Squaring each row before adding gives a strictl
 | PDF pages | Main question |
 | --- | --- |
 | 1–2 | Which reports are eligible and what does a probability root count? |
-| 3–5 | How do two rows change, and what does each factor in the energy integral measure? |
-| 6–7 | How do the one-row errors add up? Why do the endpoints matter at size 12? |
-| 8–10 | Why does taking a square root produce the exponent one half? Where can cancellation occur? |
-| 11–14 | How are overlapping crossings counted and the sharp cutoff recovered? |
-| 15–16 | Which results were known already? What can be checked independently? |
-| 17 | Where are the ten cited works? |
+| 3 | Why is there only one symmetric scoring rule with bounded totals and the given normalization? |
+| 4–6 | How do two rows change, and what does each factor in the energy integral measure? |
+| 7–8 | How do the one-row errors add up? Why do the endpoints matter at size 12? |
+| 9–11 | Why does taking a square root produce the exponent one half? Where can cancellation occur? |
+| 12–15 | How are overlapping crossings counted and the sharp cutoff recovered? |
+| 16–17 | Which results were known already? What can be checked independently? |
+| 18 | Where are the twelve cited works? |
 
 The [first local draft](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/paper/sieve-mean-square/sieve-mean-square.pdf), [original chapter](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/doc/sieve-mean-square.md) and [published v1 source](https://github.com/kummahiih/Probability-root-prime-sieve/tree/836aa8ec2e570f52679bc5c7260406986146afca) are preserved separately. The earlier label “second draft” predates the first certXiv release.
 
@@ -64,7 +71,7 @@ This directory mirrors the manuscript in the publication repository. The journal
 
 ## References
 
-The numbers below match the citations in the paper. In the downloaded PDF, select **References on page 17** on the first page or select any citation number to go to its entry.
+The numbers below match the citations in the paper. In the downloaded PDF, select **References on page 18** on the first page or select any citation number to go to its entry.
 
 1. Hardy and Littlewood (1916). [Contributions to the theory of the Riemann zeta-function and the theory of the distribution of primes](https://doi.org/10.1007/BF02422942).
 2. Ingham (1928). [Mean-value theorems in the theory of the Riemann zeta-function](https://doi.org/10.1112/plms/s2-27.1.273).
@@ -76,3 +83,5 @@ The numbers below match the citations in the paper. In the downloaded PDF, selec
 8. Báez-Duarte, Balazard, Landreau and Saias (2003). [Sur l’autocorrélation multiplicative de la fonction « partie fractionnaire »](https://arxiv.org/abs/math/0306251). This version contains Propositions 84–87 and 98.
 9. Rikula (2026). [Reconstructing ordered prime sieves from stationary random-walk agreements](https://certxiv.org/abs/certxiv:2612.00128v3).
 10. Pitman (1968). [On the behaviour of the characteristic function of a probability distribution in the neighbourhood of the origin](https://doi.org/10.1017/S1446788700006121).
+11. Rikula (2026). [Can a sieve measurement produce the critical line?](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) Chapter CXCII, Sections 2 and 4.
+12. O’Donnell (2021). [Analysis of Boolean Functions](https://arxiv.org/abs/2105.10386), Section 1.3.

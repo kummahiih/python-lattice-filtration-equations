@@ -16,7 +16,17 @@ graph grows by $X$ labels, arrival 3 gains about $X/3$ origins, arrival
 5 about $X/5$, and so on. Adding those rates gives a harmonic sum.
 That is where the logarithm first appears.
 
-**The two main results.** Over a single doubling of the graph, two
+**Contribution of the setup.** The [earlier sieve paper](https://certxiv.org/abs/certxiv:2612.00128v3)
+inferred the pruning stage from where walks on the pruned graph met.
+Here the walks stay on the original graph. A recorder filters steps
+and classifies them by the sieve. We can then ask what the reports
+determine even if the observer never sees the previous vertices.
+[Chapter CXCII](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) answered the question for two walkers.
+Section 2.1 shows why the same rule works for any fixed number.
+Section 5.1 quantifies how closely a finite graph approximates the
+complex transform of the limiting probability root.
+
+**The two main energy results.** Over a single doubling of the graph, two
 signals extracted from selected origins each have leading weighted
 energy $T\log\min(X,T)$. Their mixed term loses the logarithm.
 A separate calculation across all scales recovers the classical zeta
@@ -121,6 +131,53 @@ Fraction(3, 8)
 Fraction(1, 40)
 
 ```
+
+### 2.1 Why subtract disagreements?
+
+Give a retained report the sign $+1$ and a deleted report the sign $-1$.
+Multiply the signs for each ordered meeting. For two walkers the product
+is positive on agreements and negative on disagreements. Try three
+walkers at arrival 3 with nine labels. The eligible origins 1 and 9
+are retained and 6 is deleted. There are 27 triples.
+
+```pycon
+>>> from itertools import product
+>>> from math import prod
+>>> scores = [prod(triple) for triple in product((1, -1, 1), repeat=3)]
+>>> len(scores), scores.count(1), scores.count(-1), sum(scores)
+(27, 14, 13, 1)
+
+```
+
+The total is one. There is also exactly one triple in which all three
+walkers used the leftover origin 9. These two counts agree even though
+a negative score cannot be the indicator of an event.
+
+**Why is this rule forced?** Fix $k\ge1$ independent walkers. A symmetric
+rule gives the same real score $a_i$ whenever $i$ reports are deleted.
+Use the same scores for every row and size. Give a row with one eligible
+origin one point. Require the total over ordered histories to stay
+bounded as the number of eligible origins grows. Applying this bound to
+the expectation alone would impose no restriction.
+
+```math
+P(R,D)=\sum_{i=0}^k\binom{k}{i}a_iR^{k-i}D^i.
+```
+
+Every odd row length $2j+1$ gives $P(j+1,j)$. This polynomial in $j$
+is bounded on the nonnegative integers, so it is constant. At $j=0$ it
+equals one. If $x\ne y$, substitute $j=y/(x-y)$ into the polynomial
+identity and multiply by $(x-y)^k$. Each term has total degree $k$,
+so this gives $P(x,y)=(x-y)^k$. Continuity gives the same result at
+$x=y$. The binomial coefficients now force $a_i=(-1)^i$.
+
+Thus every fixed number of walkers gives the same total, since
+$(R-D)^k=R-D$ for the selected sieve rows. The expected signed score
+at arrival $n$ is $b(N/n)/L_N^k$, which also equals the probability
+that all walkers used the one unpaired origin. The factor $L_N^{-k}$
+cancels when we normalize over arrivals. We can recover this distribution
+from the exact report probabilities without knowing which particular
+meetings came from that origin.
 
 ## 3. What can we measure during one doubling?
 

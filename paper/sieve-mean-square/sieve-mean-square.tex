@@ -22,7 +22,7 @@
 \newcommand{\smallhdr}{\color{ash}\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont}
 \fancyhead[L]{\smallhdr\textcolor{green}{\textls[125]{ORDERED PRIME SIEVES}}\hspace{9pt}\textcolor{soft}{\textbar}\hspace{9pt}\textls[105]{CHAPTER CXCIII}}
 \fancyhead[R]{\smallhdr\textls[95]{\rightmark}}
-\fancyfoot[L]{\smallhdr\mdseries Pauli Rikula \hspace{8pt}/\hspace{8pt} Revision for v2\hspace{8pt}/\hspace{8pt}21 December 2026}
+\fancyfoot[L]{\smallhdr\mdseries Pauli Rikula \hspace{8pt}/\hspace{8pt} Version 2\hspace{8pt}/\hspace{8pt}21 December 2026}
 \fancyfoot[R]{\smallhdr\color{green}\thepage\ \color{ash}/\ \pageref{last}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height .6pt\hfill}}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height .45pt\hfill}\vskip5pt}
@@ -63,10 +63,10 @@
 Moving sieve boundaries and the mean square of the Riemann zeta function\par}
 {\large\textbf{Pauli Rikula}}\enspace {\sffamily\color{ash}Independent researcher}\hfill
 {\sffamily\small\bfseries\hyperref[last]{References on page~\pageref*{last}}}
-\hspace{10pt}{\smallhdr\color{soft}\textbar}\hspace{10pt}{\smallhdr\color{green}V2 DRAFT}\par
+\hspace{10pt}{\smallhdr\color{soft}\textbar}\hspace{10pt}{\smallhdr\color{green}VERSION 2}\par
 \medskip
 \key{Abstract.}
-We prove a uniform estimate for two signals on a divisibility graph as its size ranges from $X$ to $2X$. Each has weighted Fourier energy $T\log\min(X,T)+O(T)$, and their mixed term is $O(T)$. Two independent stationary walkers on the original graph report whether selected incoming edges survive the first sieve step. We select the hub and reverse traversals of each odd row. Subtract the square roots of the unconditional probabilities of two retained and two deleted reports at that arrival. In edge units the difference is a parity bit. Rescaling recovers the fractional part. Separately, a histogram of meetings at unpaired origins gives a probability density whose square root recovers a critical-line transform with uniform error $O(N^{-1/4})$ for graph size $N$. On the full scale axis, counting fractional-part crossings and controlling their overlaps yields the classical two-term zeta mean square with error $O(\sqrt T\log T)$, without the functional equation or a prior mean-square estimate.
+We construct a measurement on a divisibility graph that turns sieve decisions into a signal on the critical line. Independent stationary walkers use the original graph. At each odd arrival we select the hub and reverse traversals of that row. For two walkers, subtracting the square roots of the unconditional probabilities of two retained and two deleted reports gives a parity bit in edge units. For any fixed number of walkers we characterize the unique normalized symmetric score with bounded row totals. It gives the same bit. Conditioning on the unpaired origin and spreading each label over its cell yields a density whose square root has Fourier transform $(1-2^{1-s})\zeta(s)/(s\sqrt{\log 2})+O(N^{-1/4})$, uniformly on $\Re s=1/2$ at graph size $N$. Separately, over one doubling from $X$ to $2X$, the bit and reconstructed fractional part each have weighted row energy $T\log\min(X,T)+O(T)$, with mixed term $O(T)$. Counting crossings on the full scale axis recovers the classical two-term zeta mean square with error $O(\sqrt T\log T)$, without the functional equation or a prior mean-square estimate.
 
 \firstheading{1}{What changes when the graph grows?}
 A walker arrives at 3. With twelve labels the origins we count are $1,6,9,12$. At fifteen labels we add $15$. At eighteen we add $18$. The new edges alternately survive and fail the first sieve step. Watching that balance change is enough to produce the first signal in this paper.
@@ -92,7 +92,10 @@ We can also count by the index $k$ of the new origin. The same boundary $x=kn$ a
 \end{picture}\par
 {\small\color{ash}Crossings at $d=1/4$. The intervals widen while their weights decrease.}
 \end{center}
-\key{What the results say.} Theorem 1 sums the power of separate rows. Theorem 2 transforms a single continuous profile. They share a leading logarithm. Section 5.1 proves convergence for a different measurement. The leading zeta law is due to Hardy and Littlewood~\cite{HardyLittlewood1916}, and the precision here is classical~\cite{Ingham1928,Atkinson1949}.
+\subhead{Contribution of the observation rule}
+Earlier work decoded pruning stages from meeting locations~\cite{Rikula2026}. Here the walks stay on the original graph. We ask which incoming steps would survive pruning. Chapter CXCII~\cite{Origins} treated two walkers. Section 2.1 characterizes the score for any fixed number of walkers. Section 5.1 gives a finite approximation to the complex transform with a uniform error.
+
+Theorem 1 sums separate row powers. Theorem 2 concerns one continuous profile. Their leading logarithms have the same counting explanation. The zeta law and the precision recovered here are classical~\cite{HardyLittlewood1916,Ingham1928,Atkinson1949}.
 
 \pagehead{2}{THE MEASUREMENT}{A digit from the possible origins}
 On labels $1,\ldots,N$, draw an arrow $i\to j$ for every strict divisor $i$ of $j$. For the walk, forget directions. For the sieve, retain them. Keep every hub arrow from 1. Row 2 claims its targets, deleting arrows from later rows to those targets~\cite{Rikula2026}. Stop the pruning here.
@@ -129,6 +132,30 @@ For example, $f(12/5)=2/5$. Doubling the cutoff to 24, 48 and 96 gives bits $0,1
 
 The first sum terminates. The second through $J$ equals $2^{-J}\lfloor2^Jy\rfloor-\lfloor y\rfloor$, including dyadic endpoints. At $y=x/n$ the first formula needs only the graphs of sizes $\lfloor x/2^j\rfloor$, with a zero bit before $n$ enters. Thus the finite experiment uses $x/n$ and observed bits to recover $f$. Only $b$ itself is the direct root in edge units.
 
+
+\nextpart{2.1}{THE OBSERVATION RULE}{Why score a disagreement negatively?}
+Suppose a recorder selects the eligible steps and reports only whether each survives. The observer sees the arrival and these reports, but no origin labels. A large row contains many complete retained--deleted pairs. Can a fixed rule remove their contribution and keep just the leftover origin?
+
+\subhead{A characterization for any number of walkers}
+Fix $k\ge1$ independent stationary walkers. For an eligible meeting at a specified row give score $a_i\in\R$ when $i$ reports are deleted. The rule is symmetric because the identities of the $i$ walkers do not matter. Use the same scores at all sizes and rows. All other outcomes score zero. With $m=R+D$, the expected score multiplied by $L_N^k$ is the total over ordered histories,
+\[
+ P(R,D)=\sum_{i=0}^k \binom{k}{i}a_iR^{k-i}D^i,\qquad
+ R=\lceil m/2\rceil,\quad D=\lfloor m/2\rfloor.
+\]
+\key{Theorem. Uniqueness of the score.} Require a row with one eligible origin to score one, so $a_0=1$. Suppose the total $P(R,D)$ stays bounded as $m$ grows. Then the only possible rule is
+\tint{a_i=(-1)^i,\qquad P(R,D)=(R-D)^k=b(N/n).}
+Boundedness concerns the sum in units of one ordered history. The expectation alone would be bounded for every fixed choice of scores.
+
+\key{Proof.} For $m=2j+1$, the polynomial $P(j+1,j)$ is bounded on the nonnegative integers. It is constant, and $j=0$ gives the value one. Therefore $P(z+1,z)=1$ for every real $z$. For $x\ne y$, homogeneity of degree $k$ gives
+\[
+ P(x,y)=(x-y)^k P\left(1+\frac{y}{x-y},\frac{y}{x-y}\right)=(x-y)^k.
+\]
+The identity extends to $x=y$ by continuity. Comparing coefficients gives the scores. Conversely the binomial theorem gives this total for the stated scores, and $R-D$ is zero or one.\proofend
+
+\subhead{What the observer can recover}
+For two walkers the scores are $+1,-1,+1$. With three walkers and $R=2,D=1$, the signed total is $8-12+6-1=1$ after grouping the $27$ ordered triples by their number of deleted reports. The product of report signs is the usual parity function~\cite[Section 1.3]{ODonnell}. The result here characterizes it by cancellation on the selected sieve rows. The choice of rows and the boundedness requirement are part of the experiment.
+
+There is also a positive event with this total. Require all $k$ walkers to use the single unpaired origin, if it exists. Its probability at $n$ is $b(N/n)/L_N^k$. Individual scores can be negative, but their expectation equals this probability. Normalizing across arrivals removes the common factor $L_N^{-k}$. Thus the exact report law recovers the same conditional distribution for every $k$, even when the observer cannot identify that event on a particular trial. Section 5.1 uses this distribution for $k=2$.
 
 \pagehead{3}{FINITE GRAPHS}{Follow one arrival as the graph doubles}
 \key{The question.} If the graph can only grow to a finite size, how much of the logarithm can we measure? First keep track of the arrivals one at a time. Then add their contributions.
@@ -583,7 +610,7 @@ Set $r=|a|$ and $d=e^r-1$. Expanding the norm gives $D(a)=2A_0-2e^{-r/2}A(1+d)$.
  D(a)=r(\log(1/r)+1-A_0)+(1-A_0/4)r^2+
        \frac{r^3}{24}\log(1/r)+O(r^3).
 \]
-The cubic logarithm comes from the factor multiplying $\log d$. This yields exactly the remainder order needed in Section 7 when terms after the quadratic are grouped together. Sections 6--7 derive that estimate independently in this special case. We claim no priority for the step function, transform, local expansion or zeta bound.
+The term of order $r^3\log(1/r)$ comes from the factor multiplying $\log d$. This yields exactly the remainder order needed in Section 7 when terms after the quadratic are grouped together. Sections 6--7 derive that estimate independently in this special case. We claim no priority for the step function, transform, local expansion or zeta bound.
 
 \nextpart{9.1}{COMPARISONS AND EVIDENCE}{What can be checked independently?}
 \subhead{A separate comparison with a probability tail}
@@ -607,7 +634,7 @@ For odd $n\ge3$ put $m=\lfloor N/n\rfloor$. Read zero at a missing row. Then
  m<2^j\quad\Longrightarrow\quad
  m=\sum_{k=0}^{j-1}2^k b\big(\lfloor N/2^k\rfloor/n\big).
 \]
-The \href{https://github.com/kummahiih/Probability-root-prime-sieve/tree/030d89896b246a3d94a23a2975e74e39d0cee950/lean}{Lean 4 project} checks the eligible origins, sieve reports, ordered pair counts and binary reconstruction. Its declaration \texttt{Sieve.MeanSquare.walker\_reconstruction} proves the recursive form of this identity. The stationary sampling argument and analytical results, including the histogram limit, remain written proofs.
+The \href{https://github.com/kummahiih/Probability-root-prime-sieve/tree/030d89896b246a3d94a23a2975e74e39d0cee950/lean}{Lean 4 project} checks the eligible origins, sieve reports, ordered pair counts and binary reconstruction. Its declaration \texttt{Sieve.MeanSquare.walker\_reconstruction} proves the recursive form of this identity. The characterization for general $k$, the stationary sampling argument and the analytic results, including the histogram limit, remain written proofs.
 
 \pdfbookmark[2]{Authorship and tools}{authorship}\subhead{Authorship and tools}
 Pauli Rikula proposed the probability-root interpretation in Section 2, proofread parts of the manuscript and checked whether the references appeared in the PDF. OpenAI's ChatGPT and Codex developed the remaining mathematical arguments, wrote the proofs, reviewed the literature, drafted the manuscript, wrote the software and ran the computational checks.
@@ -617,7 +644,7 @@ Pauli Rikula proposed the probability-root interpretation in Section 2, proofrea
 \label{last}
 \begingroup\fontsize{10.5}{13.5}\selectfont
 \renewcommand{\refname}{\sffamily\color{ink}References}
-\begin{thebibliography}{10}
+\begin{thebibliography}{12}
 \raggedright\setlength{\itemsep}{6pt}
 \bibitem{HardyLittlewood1916} G. H. Hardy and J. E. Littlewood.
 Contributions to the theory of the Riemann zeta-function and the theory of the distribution of primes. \emph{Acta Mathematica} \textbf{41} (1916), 119--196.\newline
@@ -653,6 +680,10 @@ Sur l'autocorr\'elation multiplicative de la fonction ``partie fractionnaire''.\
 On the behaviour of the characteristic function of a probability distribution in the neighbourhood of the origin.
 \emph{Journal of the Australian Mathematical Society} \textbf{8} (1968), 423--443.\newline
 \doi{10.1017/S1446788700006121}.
+\bibitem{Origins} P. Rikula. Can a sieve measurement produce the critical line? Research repository, Chapter CXCII, Sections 2 and 4 (2026).\newline
+\href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md}{Archived chapter at e3229f30fbb5}.
+\bibitem{ODonnell} R. O'Donnell. \emph{Analysis of Boolean Functions}. 2021 edition, Section 1.3.\newline
+\href{https://arxiv.org/abs/2105.10386}{arXiv:2105.10386}.
 \end{thebibliography}
 \endgroup
 \subhead{Project context}
