@@ -28,6 +28,29 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(embed_equation(self.example(), 3).gram, ((10,6),(6,10)))
         self.assertFalse(self.edges)
 
+    def test_pair_gram_uses_distinct_row_positions(self):
+        C = self.C
+        one = embed_equation(C("a") * C(1))
+        with self.assertRaises(ValueError):
+            one.pair_gram(0, -1)
+        term = C("a") * C(1) + C("b") * C(1, 2) + C("c") * C(2, 3, 4)
+        embedding = embed_equation(term, regularizer=3)
+        dense = embedding.gram
+        n = len(dense)
+        for i, j in product(range(-n, n), repeat=2):
+            with self.subTest(i=i, j=j):
+                if i % n == j % n:
+                    with self.assertRaises(ValueError):
+                        embedding.pair_gram(i, j)
+                else:
+                    block = tuple(tuple(dense[r][c] for c in (i, j)) for r in (i, j))
+                    self.assertEqual(embedding.pair_gram(i, j), block)
+        for i, j in ((-n-1, 0), (0, n), (n, n)):
+            with self.assertRaises(IndexError):
+                embedding.pair_gram(i, j)
+        with self.assertRaises(TypeError):
+            embedding.pair_gram(slice(1), 0)
+
     def test_candidate_certificate_and_actual_edges(self):
         term = self.example()
         candidate, = lattice_candidates(term)

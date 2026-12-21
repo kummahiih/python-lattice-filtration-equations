@@ -5,6 +5,7 @@ vertices with incoming edges. The lattice is on integer row coefficients.
 No graph callbacks are executed.
 """
 from dataclasses import dataclass
+from operator import index
 from typing import Hashable
 
 
@@ -37,7 +38,13 @@ class GraphEmbedding:
                      for i, a in enumerate(self.neighborhoods))
 
     def pair_gram(self, i: int, j: int):
-        """Principal rank-two Gram matrix, without building the full G."""
+        """Principal block for distinct rows in the given order.
+
+        Accept ordinary Python indices, including negative positions.
+        Normalize and bounds-check both before testing for aliases.
+        """
+        positions = range(len(self.neighborhoods))
+        i, j = positions[index(i)], positions[index(j)]
         if i == j:
             raise ValueError("A pair requires distinct rows")
         a, b = self.neighborhoods[i], self.neighborhoods[j]
