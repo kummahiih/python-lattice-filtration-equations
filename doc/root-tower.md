@@ -2,16 +2,25 @@
 
 [Previous chapter](probability-root.md) · [Paper draft](../paper/root-tower/root-tower.pdf) · [Proof guide](../paper/root-tower/README.md) · [Example module](../src/lattice_filtration_equations/root_tower.py) · [Tests](../tests/test_root_tower.py)
 
-At graph size 24, start recording changes in the sieve. Stop just before
-48. Read each arrival at the current size, half that size and a quarter
-of that size. The quarter-size signal enters the canonical filtration
-first. The half-size signal follows. The original signal and the
-fractional-part jump then enter together.
+How can two probabilities tell us when a binary counter resets?
+The square roots recover the last digit of a count. Halve the graph
+size and the same experiment recovers the next digit. Every time the
+count increases by one, the digits that change tell us which powers
+of two divide the new count.
 
-That order can change. If only one recorded event reaches the last
-class, a multiple of that class alone can enter first. To see which
-outcome occurs we need both the event counts and the integer combinations
-that the measurements allow.
+We will see a Mersenne number twice, as the reading just before a
+reset and as the size of the drop. The lattice records the drop even
+when that number is composite. We will also see why a single extra
+digit can split a two-dimensional block, and exactly when it leaves
+the test for that block unchanged.
+
+For a first example use graph sizes strictly between 24 and 48 and
+take $T=8$, so every odd row from 3 onward is eligible. The quarter-size
+signal enters the canonical filtration first. The half-size signal
+follows. The original signal and the fractional-part jump enter
+together. The filtration is the sequence of blocks selected by the
+geometry of the integer combinations. We will calculate this sequence
+from just four counts.
 
 ```bash
 python -m lattice_filtration_equations.root_tower
@@ -53,6 +62,45 @@ arrival 3 as the graph grows from 35 to 36.
 The three jumps are $(-1,-1,1)$. The cofactor $36/3=12$ is divisible
 by four but not by eight. Its two trailing zero bits tell us which
 lower bits were reset when 11 became 12.
+
+### Why a Mersenne number appears
+
+Think of the lowest $d$ digits as a counter with $P=2^d$ readings.
+Its reading after step $k$ is $k$ modulo $P$. The largest reading
+is $P-1$, a [Mersenne number](https://mathworld.wolfram.com/MersenneNumber.html).
+Its binary expansion has $d$ ones. When all the digits drop to zero,
+their combined change is $-(P-1)$. At every other step their combined
+change is 1, even when several individual bits flip.
+
+Use $J_j$ for the change in digit $j$, starting at the units digit.
+The signed sum with the binary place values is
+
+```math
+S_d(k)=\sum_{j=0}^{d-1}2^jJ_j(k)
+=(k\bmod P)-((k-1)\bmod P)
+=1-P\mathbf{1}_{P\mid k}.
+```
+
+```pycon
+>>> def jumps(k, d):
+...     def digit(m, j):
+...         return (m >> j) % 2
+...     return tuple(digit(k, j) - digit(k-1, j) for j in range(d))
+>>> def change(k, d):
+...     return sum((1 << j)*v for j, v in enumerate(jumps(k, d)))
+>>> [change(k, 3) for k in range(1, 9)]
+[1, 1, 1, 1, 1, 1, 1, -7]
+>>> [(k, jumps(k, 3), change(k, 4)) for k in (8, 16)]
+[(8, (-1, -1, -1), 1), (16, (-1, -1, -1), -15)]
+
+```
+
+Both $7\to8$ and $15\to16$ give the three-bit reset `111` to `000`.
+The fourth bit separates them. At 8 it turns on, contributing $+8$
+to the previous $-7$. At 16 it turns off, contributing $-8$.
+Seven is a [Mersenne prime](https://mathworld.wolfram.com/MersennePrime.html)
+and $15=3\cdot5$ is composite. The reset rule asks only about the
+low digits of the predecessor.
 
 ## 2. Count events before taking inner products
 
@@ -106,12 +154,43 @@ $(a-z)(1,-1)$ on the final two coordinates. Starting with an arbitrary
 integer constant proves sufficiency as well as necessity. At depth $d$
 the quotient is cyclic of order $2^d$ whenever every class occurs.
 
+### Read the congruence as an average
+
+Take one complete period with cofactors 1 through 8. The class labels
+are 0, 1, 0, 2, 0, 1, 0, 3. Count them.
+
+```pycon
+>>> classes = [jumps(k, 3).count(-1) for k in range(1, 9)]
+>>> classes
+[0, 1, 0, 2, 0, 1, 0, 3]
+>>> tuple(classes.count(i) for i in range(4))
+(4, 2, 1, 1)
+
+```
+
+These four counts are exactly the coefficients of the congruence.
+For integer class values, membership means that the **average over a
+complete period is an integer**. Each digit returns to its starting
+value, so its jumps sum to zero. The fractional-part jump contributes
+$-1$ each time. The compression argument above proves the converse.
+
+At depth $d$, there are $2^{d-1-i}$ occurrences of class $i\lt d$ and
+one full reset in a complete period. The last indicator has mean
+$1/2^d$. Its multiples give every possible fractional part of a mean.
+The quotient of the saturation by the measured lattice is therefore
+the cyclic group of order $2^d$. Its only prime divisor is 2. The
+$2^d-1$ nonzero elements do not form a subgroup, since they omit zero.
+
+Keep the two lists of counts separate. The period counts $(4,2,1,1)$
+tell us which vectors are allowed. The observed counts $(25,10,4,1)$
+tell us how long those vectors are.
+
 ## 3. What remains after the first direction?
 
 The canonical filtration orders semistable quotient lattices by
 increasing covolume per dimension, using the geometric mean. A quotient
 uses orthogonal projection. It is tempting to replace the last
-weights 4 and 1 by their sum. That would give the norm of the
+weights 4 and 1 by their sum. That would give the squared norm of the
 unchanged lift, before projection.
 
 Instead hold $(a+b)/2=z$ fixed and minimize $4a^2+b^2$ over real
@@ -183,13 +262,70 @@ the first example is $J_1$. In the last example it is
 $-F-J_0-2J_1=(0,0,4)$ in class coordinates. Its squared length is 16,
 below the contrast cost of 18. Ranks alone hide this change.
 
-## 5. How close to the last class can we go?
+## 5. Does one more digit change the final pair?
+
+Fix $X$ and $T$. Observe exactly the same events at depths $d$ and
+$d+1$, assuming all classes occur at both depths. Only the last class
+splits. Write $a$ for the number of its cofactors divisible by $2^d$
+but not $2^{d+1}$, and $b$ for those divisible by $2^{d+1}$.
+
+Consider $X=25$ and $T=9$. Among the 41 events, the only multiples
+of eight occur at size 40 in row 5 and size 48 in row 3. Their
+cofactors are 8 and 16. The fourth digit divides the two events evenly.
+
+```pycon
+>>> for depth in range(1, 5):
+...     u = root_tower(25, 9, depth)
+...     print(depth, u.weights, u.ratio, ranks(u.stages))
+1 (25, 16) 25/16 (0, 2)
+2 (25, 10, 6) 5/3 (0, 1, 3)
+3 (25, 10, 4, 2) 115/64 (0, 1, 2, 4)
+4 (25, 10, 4, 1, 1) 115/64 (0, 1, 2, 3, 5)
+
+```
+
+The index doubles from 8 to 16. A new direction enters first, but the
+ratio for the original pair stays at $115/64$. The reason is that
+compressing two weights of 1 gives back their sum of 2.
+
+There is an exact rule. Write $R(d)=w_0/r_1$ at depth $d$. Taking
+reciprocals in the projection formula gives
+$1/r_j=(1/w_j+1/r_{j+1})/4$. The new split replaces $1/(a+b)$
+by $(1/a+1/b)/4$. Each of the $d-1$ preceding steps divides the
+difference by four. Thus
+
+```math
+R(d+1)-R(d)=\frac{w_0(a-b)^2}{4^d ab(a+b)}.
+```
+
+The ratio can only increase or stay fixed. It stays fixed exactly
+when $a=b$. Once the ratio exceeds 4, reading more bits cannot bring
+the original pair back as the last block while the window stays fixed
+and all classes occur.
+
+For an unequal split, use $X=23$ with smallest row 11. The six even
+events split into five and one. The additional bit takes the ratio
+across the boundary.
+
+```pycon
+>>> old, new = (root_tower(23, Fraction(23, 11), d) for d in (1, 2))
+>>> old.weights, new.weights, old.ratio, new.ratio
+((14, 6), (14, 5, 1), Fraction(7, 3), Fraction(21, 5))
+>>> new.ratio - old.ratio == Fraction(14*(5-1)**2, 4*5*1*6)
+True
+
+```
+
+## 6. How close to the last class can we go?
 
 Put $M=2^{d-1}$. A cofactor divisible by $2^d$ can occur only
 when $T\gt M$. Let $d$ increase with $T=M+c\log M$ for fixed $c\gt0$,
 and suppose $X\log M/M^2$ tends to infinity. The original pair
 survives eventually for $c\gt1/6$ and fails eventually for $c\lt1/6$.
-At equality the integer endpoints can decide the outcome. The
+The reason is that the ratio approaches
+$1+1/(2c)$. The contribution from the rare full resets is $1/(2c)$.
+Equating the limit to 4 gives $c=1/6$. At equality the integer
+endpoints can decide the outcome. The
 [paper](../paper/root-tower/root-tower.pdf) derives the constant and
 exhibits both possibilities at equality.
 
@@ -197,8 +333,284 @@ The jump columns are classical normalized Ramanujan sums. The question
 here is how their **integer span**, with multiplicities from the sieve,
 changes with the window. No inference about zeta zeros is needed.
 
+## 7. Why five to one changes the answer
+
+Imagine keeping every even event but hiding which even class it
+belongs to. The ratio of odd to even counts is then all we see.
+Revealing the classes adds a second piece of information. How far
+do their proportions depart from a complete binary cycle?
+
+Assume every class occurs. Among the $E=w_1+\cdots+w_d$ even
+events, the observed proportions are $q_i=w_i/E$. In a full
+cycle the corresponding proportions are $p_i=2^{-i}$ for
+$1\le i\lt d$ and $p_d=2^{1-d}$. The final class includes every
+higher power of two. Expanding the reciprocal recursion in Section 5
+gives $R(d)=w_0\sum_{i=1}^d p_i^2/w_i$. Since both sets of
+proportions sum to one, we can rewrite this as
+
+```math
+R(d)=\frac{w_0}{E}\left(1+\chi^2(p\Vert q)\right),
+\qquad \chi^2(p\Vert q)=\sum_{i=1}^d\frac{(p_i-q_i)^2}{q_i}.
+```
+
+This is Pearson's divergence with the **observed** proportion in
+the denominator. A scarce class can therefore have a large effect.
+The loss of information when classes are merged is studied by
+[Sason](https://doi.org/10.3390/e21101022).
+
+In the window with 14 odd and six even events, a complete cycle
+predicts an even split within the six. We see five and one.
+
+```pycon
+>>> from fractions import Fraction
+>>> cycle = (Fraction(1, 2), Fraction(1, 2))
+>>> observed = (Fraction(5, 6), Fraction(1, 6))
+>>> chi2 = sum((p-q)**2/q for p, q in zip(cycle, observed))
+>>> before = Fraction(14, 6)
+>>> before, chi2, before * (1 + chi2)
+(Fraction(7, 3), Fraction(4, 5), Fraction(21, 5))
+
+```
+
+The imbalance alone pushes the ratio past 4 and splits the final pair.
+
+## 8. Prepare a walker row by measuring one flag
+
+Return to one walker. At graph size 35, condition on arrival at 5
+along an eligible edge. The possible origins are
+$1,10,15,20,25,30,35$. Every edge had equal probability, so each
+origin now has probability $1/7$. Label the hub by 1 and each larger
+multiple $hn$ by $h$. The labels are precisely the three-bit words
+except `000`.
+
+More generally let $P=2^d$ and choose a row with
+$m=\lfloor N/n\rfloor=P-1$. We can encode its labels in a quantum
+state. The symbol $\lvert h\rangle$ denotes the binary label $h$.
+Choose all amplitudes positive, giving
+
+```math
+\lvert\psi_d\rangle=\frac{1}{\sqrt m}\sum_{h=1}^m\lvert h\rangle.
+```
+
+The squared amplitudes reproduce the walker probabilities. Their
+relative phases are a choice we make when preparing the state.
+Ordinary walker samples leave those phases unspecified.
+
+1. Start with $d$ data qubits and one extra qubit called a flag, all set to zero.
+2. Apply a Hadamard gate to each data qubit. Every word has amplitude $1/\sqrt P$.
+3. Reversibly flip the flag when the data word is nonzero.
+4. Measure only the flag. Keep the data on outcome 1 and restart on 0.
+
+The accepted words keep their relative amplitudes. Renormalizing
+gives the state above by the [measurement rule in de Wolf's notes](https://arxiv.org/pdf/1907.09415v6#page=20).
+The success probability is $m/P$.
+
+```pycon
+>>> def success(d):
+...     return Fraction(2**d - 1, 2**d)
+>>> success(3), 1 / success(3), success(4)
+(Fraction(7, 8), Fraction(8, 7), Fraction(15, 16))
+
+```
+
+The seven-label case needs $8/7$ attempts on average. The same
+procedure works for 15 labels even though 15 is composite.
+
+## 9. Prepare the same state without retries
+
+[Shukla and Vedula, Algorithm 1](https://arxiv.org/pdf/2306.11747v2#page=4)
+prepares a uniform state on labels 0 through $m-1$. Here is its
+specialization to $m=2^d-1$. Number the qubits from $q_0$ at the
+units bit. Starting with zeros, flip $q_1$ through $q_{d-1}$ with
+Pauli $X$ gates. This gives label $P-2$.
+
+At stage $r$, each label still to be split carries $2^{d-r}-1$ units of
+probability, one unit being $1/m$. The rotation leaves one unit
+in place and the Hadamard divides the rest equally between two
+new labels. For $r=0,\ldots,d-2$ use two gates in order.
+
+1. Rotate $q_{r+1}$ about the $y$ axis by $\theta_r=-2\arccos(1/\sqrt{2^{d-r}-1})$. At $r=0$ always rotate. Later rotate only when $q_r=0$.
+2. Apply a Hadamard to $q_r$ only when $q_{r+1}=0$.
+
+For seven labels, start at `110`. The angles are
+$-2\arccos(1/\sqrt{7})$ and $-2\arccos(1/\sqrt{3})$.
+Track probabilities in units of $1/7$.
+
+| After | Labels with nonzero mass | Units per label, in order |
+| --- | --- | --- |
+| Initial flips | 6 | 7 |
+| Rotation on $q_1$ | 4, 6 | 6, 1 |
+| Hadamard on $q_0$ | 4, 5, 6 | 3, 3, 1 |
+| Controlled rotation on $q_2$ | 0, 1, 4, 5, 6 | 2, 2, 1, 1, 1 |
+| Hadamard on $q_1$ | 0 through 6 | 1 each |
+
+Whenever the rotation is enabled its input bit is 1. The output
+amplitudes for 0 and 1 are $-\sin(\theta_r/2)$ and $\cos(\theta_r/2)$, both
+positive. Each enabled Hadamard splits a zero bit into two positive
+terms. Thus all seven final amplitudes have the same phase.
+
+**Switch to the walker labels.** Flip all $d$ bits.
+This sends $j$ to $P-1-j$, reversing the order and giving exactly
+1 through $m$. For $d=1$ the two-gate loop is empty.
+
+For the converse, keep the width $d$ fixed and take any
+$1\le m\lt P$. Flipping all $d$ bits sends labels 0 through $m-1$
+to labels $P-m$ through $P-1$. The lowest output is 1 exactly when
+$m=P-1$. With three bits we can see the difference between six
+labels and seven.
+
+```pycon
+>>> def complement(m, d):
+...     return [(2**d - 1) ^ j for j in range(m)]
+>>> complement(6, 3), complement(7, 3)
+([7, 6, 5, 4, 3, 2], [7, 6, 5, 4, 3, 2, 1])
+>>> all((sorted(complement(m, d)) == list(range(1, m+1)))
+...     == (m == 2**d - 1) for d in range(1, 7) for m in range(1, 2**d))
+True
+
+```
+
+This restriction concerns the final full complement. The original
+preparation algorithm also handles lengths outside this family.
+
+### Why the gates work for any positive length
+
+The input is one basis state, $\lvert 0\rangle$ on the whole
+register. How do the gates create equal amplitudes when the binary
+expansion of $m$ has gaps? Write down the positions of its one
+bits in increasing order. Flip all those bits except the lowest,
+at position $\ell$. Apply Hadamards below $\ell$ to create the
+first block of $2^\ell$ labels.
+
+**Ten labels.** For $10=2^1+2^3$, flip $q_3$ and apply a Hadamard
+to $q_0$. Labels 8 and 9 now each have probability $1/2$. Rotate
+$q_3$ by $-2\arccos\sqrt{2/10}$. Each label keeps a fifth of
+its probability. The rest goes to labels 0 and 1. When $q_3=0$,
+apply Hadamards to $q_1$ and $q_2$. Each of the two lower labels
+now contributes to four labels. The gap between positions 1 and 3
+explains why this step needs two Hadamards.
+
+```pycon
+>>> kept = Fraction(1, 2) * Fraction(2, 10)
+>>> moved = Fraction(1, 2) - kept
+>>> kept, moved, moved / 4
+(Fraction(1, 10), Fraction(2, 5), Fraction(1, 10))
+>>> [moved / 4] * 8 + [kept] * 2 == [Fraction(1, 10)] * 10
+True
+
+```
+
+**The same step repeats.** Suppress the common factor $1/\sqrt m$,
+so the desired amplitude on each label is 1. At position $\ell$
+write $a=2^\ell$, let $b$ be the sum of the higher powers in $m$
+and let $e$ be the sum of the lower ones. Thus $m=b+a+e$.
+
+The proof tracks $a$ labels starting at $b$, each with amplitude
+$\sqrt{(a+b)/a}$. The next $e$ labels already have amplitude 1.
+All other amplitudes vanish. The initial flips and Hadamards give
+this pattern with $e=0$.
+
+If the next set bit is $k$, rotate $q_k$ with
+$c=\sqrt{a/(a+b)}$ and $s=\sqrt{b/(a+b)}$. The angle is
+$\theta=-2\arccos c$. The first rotation is unconditional. Later
+rotations require $q_\ell=0$. The $a$ labels starting at $b$ have
+this bit clear. The next $e$ have it set, since $e\lt a$, so the
+finished labels stay put. In order of target bit 0 then 1, the
+rotation and Hadamard act on amplitude pairs by
+
+```math
+R_y(\theta)(x,y)=(cx+sy,-sx+cy),
+\qquad H(x,y)=\frac{1}{\sqrt{2}}(x+y,x-y).
+```
+
+At each of the $a$ positions, only the input with $q_k=1$ is
+occupied. Putting $x=0$ and $y=\sqrt{(a+b)/a}$ in the rotation
+leaves amplitude 1 there and gives amplitude $\sqrt{b/a}$ to
+the label $2^k$ places lower.
+When $q_k=0$, Hadamards from $q_\ell$ through $q_{k-1}$ spread that
+lower block over $2^k$ labels starting at $b-2^k$. Each now has
+amplitude $\sqrt{b/2^k}$. This is the same pattern with $k$ as
+the new position and $e+a$ finished labels. At the highest set bit
+$b=0$, so all $m$ amplitudes are 1. Restoring the common factor
+gives the desired state.
+
+### What the formal proof checks
+
+The Lean model represents each unnormalized amplitude by a list
+of signed square roots of nonnegative rational numbers. The list means their
+sum. An empty list means zero. The initial list at label zero
+represents $\sqrt m$, and every other list starts empty. The $X$ gate
+swaps lists. Each rotation or Hadamard scales terms, keeps or
+reverses their signs according to the matrix entries above, and
+concatenates lists to add amplitudes.
+
+In `ShuklaVedula.lean`,
+[`prepare_uniform`](../lean/LatticeFiltration/Sieve/ShuklaVedula.lean#L500) proves that each
+output list on labels 0 through $m-1$ contains exactly one positive
+unit term and every other list is empty. The proof derives the
+uniform state from the gates.
+For $m=2^d-1$, [`from_gates`](../lean/LatticeFiltration/Sieve/ShuklaVedula.lean#L558) checks that
+after all $d$ flips, each signed amplitude numerator agrees with
+the accepted branch in [Preparation.lean](../lean/LatticeFiltration/Sieve/Preparation.lean).
+In `Complement.lean`, [`same_state`](../lean/LatticeFiltration/Sieve/Complement.lean#L87)
+compares the two normalized states. The equality includes the entries
+of the density matrix between different labels, which record their
+coherence.
+
+## 10. Read the sieve sign through interference
+
+Return to the row with $m=P-1$ and labels 1 through $m$.
+Apply a Hadamard to each prepared data qubit. For an output mask $s$,
+take the parity $s\cdot h$ of the bits that are 1 in both words.
+The amplitude is the [Walsh sum of Bouyukliev and coauthors, equation (3)](https://arxiv.org/pdf/1809.07090#page=5)
+divided by $\sqrt{mP}$.
+
+```math
+W(s)=\sum_{h=1}^{P-1}(-1)^{s\cdot h},
+\qquad \Pr(s)=\frac{W(s)^2}{mP}.
+```
+
+At zero every contribution is positive, giving probability $m/P$.
+For any other mask, temporarily include label zero. Flipping one selected bit pairs
+opposite signs. Removing zero then takes away a single $+1$.
+Every nonzero mask therefore has probability $1/(mP)$.
+
+```pycon
+>>> def walsh(s, d):
+...     return sum((-1)**((s & h).bit_count()) for h in range(1, 2**d))
+>>> coefficients = [walsh(s, 3) for s in range(8)]
+>>> coefficients
+[7, -1, -1, -1, -1, -1, -1, -1]
+>>> law = [Fraction(x*x, 7*8) for x in coefficients]
+>>> law[0], law[1], sum(law)
+(Fraction(7, 8), Fraction(1, 56), Fraction(1, 1))
+
+```
+
+The units mask counts even labels positively and odd labels negatively.
+Since $n$ is odd, each label has its origin's parity. This recovers
+the signed count from the original two walkers.
+
+```math
+W(1)=D-R=-L_N(\sqrt{q_{RR}}-\sqrt{q_{DD}})=-1.
+```
+
+The measurement gives the squared magnitude. The sign follows from
+our phase choice and the counts. A random mixture of the same seven
+basis labels would give probability $1/8$ at every mask. Observing
+$7/8$ at zero instead shows what the shared phase contributes.
+
+### Further checks and reading
+
 [Lean](../lean/LatticeFiltration/Sieve/RootTower.lean) checks the
-recursive congruence, the local pair test and the metric identity.
+binary reset, the full-period mean test, the recursive congruence,
+the local pair test, the metric identity and the change in the ratio.
 The global filtration and limiting arguments are written proofs.
 Run the finite part of the window estimate separately with
 `python -I -S -B verify_root_tower.py`. See the [verification record](../paper/root-tower/README.md).
+
+The [observable checks](../verify_observables.py) repeat the Pearson
+and Walsh calculations and test the gates using exact arithmetic. Run
+`python -I -S -B verify_observables.py` from the directory containing
+the script. The [literature guide](../paper/root-tower/literature.md) connects these calculations
+to the original papers.

@@ -1,12 +1,60 @@
 import Std.Tactic
 
 /-!
-Arithmetic of the last two classes in a dyadic jump lattice. Weights are
-integers after a common denominator is cleared. The window count bounds
+Binary resets, the period mean and the last two classes in a dyadic lattice.
+The local pair tests use scaled integer weights. The refinement law uses
+exact rational weights. The window count bounds
 and the passage from these local identities to the canonical filtration
 are separate mathematical arguments.
 -/
 namespace Sieve.RootTower
+
+/-- Change in digit j of the cofactor on the step m → m+1, in signed units. -/
+def bitJump (m j : Nat) : Int :=
+  (((m+1) / 2^j % 2 : Nat) : Int) - ((m / 2^j % 2 : Nat) : Int)
+
+/-- Sum of the first d changes, each multiplied by its binary place value. -/
+def weightedJump (m : Nat) : Nat → Int
+  | 0 => 0
+  | d+1 => weightedJump m d + 2^d * bitJump m d
+
+/-- Reading the lowest d bits is reduction modulo 2^d. -/
+theorem weightedJump_mod (m d : Nat) :
+    weightedJump m d = (((m+1) % 2^d : Nat) : Int) - ((m % 2^d : Nat) : Int) := by
+  induction d with
+  | zero => simp [weightedJump]
+  | succ d ih =>
+    rw [weightedJump, ih, Nat.mod_pow_succ, Nat.mod_pow_succ (x := m)]
+    simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_pow,
+      show ((2 : Nat) : Int) = 2 by rfl, bitJump, Int.mul_sub]
+    omega
+
+/-- Exactly the all-ones reading precedes a full reset. -/
+theorem mersenne_before_reset (m d : Nat) :
+    m % 2^d = 2^d - 1 ↔ 2^d ∣ m + 1 := by
+  rw [Nat.dvd_iff_mod_eq_zero, ← Nat.mod_add_mod m (2^d) 1]
+  have lt := Nat.mod_lt m (Nat.two_pow_pos d)
+  by_cases h : m % 2^d + 1 = 2^d
+  · rw [h, Nat.mod_self]
+    omega
+  · rw [Nat.mod_eq_of_lt (by omega : m % 2^d + 1 < 2^d)]
+    omega
+
+/-- The measured counter rises by one except at a multiple of 2^d.
+There the drop has magnitude 2^d−1, irrespective of primality. -/
+theorem weightedJump_reset (m d : Nat) :
+    weightedJump m d = if 2^d ∣ m+1 then 1 - (2 : Int)^d else 1 := by
+  rw [weightedJump_mod]
+  have lt := Nat.mod_lt m (Nat.two_pow_pos d)
+  split
+  next h =>
+    rw [Nat.mod_eq_zero_of_dvd h, (mersenne_before_reset m d).mpr h,
+      show (2 : Int)^d = ((2^d : Nat) : Int) from (Int.natCast_pow 2 d).symm]
+    omega
+  next h =>
+    have below := mt (mersenne_before_reset m d).mp h
+    rw [← Nat.mod_add_mod m (2^d) 1, Nat.mod_eq_of_lt (by omega : m % 2^d + 1 < 2^d)]
+    omega
 
 /-- A terminal pair with all earlier coordinates zero. -/
 def admissible (m a b : Int) : Prop := m ∣ a + b
@@ -202,5 +250,137 @@ theorem schur_identity (w r a b z : Int) (hz : a + b = 2 * z) :
   have he : b = 2*z - a := by omega
   rw [he]
   grind
+
+/-- Compression gives the original sum of the two weights exactly for
+an equal split. Clear the denominator w+r, positive for class weights. -/
+theorem compression_equal_iff (w r : Int) :
+    4*w*r = (w+r)*(w+r) ↔ w = r := by
+  have he : (w+r)*(w+r) = 4*w*r + (w-r)*(w-r) := by grind
+  constructor
+  · intro h
+    have hz : (w-r)*(w-r) = 0 := by omega
+    rw [Int.mul_eq_zero] at hz
+    omega
+  · intro h
+    simp [h] at he ⊢
+    exact he.symm
+
+/-- On a positive cofactor take the value of its first odd quotient.
+The final value b covers all multiples of 2^xs.length. -/
+def classReading : List Int → Int → Nat → Int
+  | [], b, _ => b
+  | x :: xs, b, k => if k % 2 = 1 then x else classReading xs b (k / 2)
+
+/-- Sum the readings at cofactors 1 through n, including both endpoints. -/
+def cofactorSum (xs : List Int) (b : Int) : Nat → Int
+  | 0 => 0
+  | n+1 => cofactorSum xs b n + classReading xs b (n+1)
+
+private theorem sum_pairs (x : Int) (xs : List Int) (b : Int) (n : Nat) :
+    cofactorSum (x :: xs) b (n*2) = (n : Int)*x + cofactorSum xs b n := by
+  induction n with
+  | zero => simp [cofactorSum]
+  | succ n ih =>
+    rw [show (n+1)*2 = n*2+1+1 by omega, cofactorSum, cofactorSum, ih,
+        cofactorSum]
+    simp only [classReading, show (n*2+1)%2 = 1 by omega,
+      show (n*2+1+1)%2 = 0 by omega, Nat.zero_ne_one, ↓reduceIte, show (n*2+1+1)/2 = n+1 by omega,
+      Int.natCast_succ, Int.add_mul, Int.one_mul]
+    omega
+
+private theorem weighted_cons (x : Int) (xs : List Int) :
+    weighted (x :: xs) = (2 : Int)^xs.length * x + weighted xs := by
+  suffices h : ∀ ys : List Int, weighted (x :: ys.reverse) =
+      (2 : Int)^ys.reverse.length * x + weighted ys.reverse by
+    simpa using h xs.reverse
+  intro ys
+  induction ys with
+  | nil => simp [weighted]
+  | cons y ys ih =>
+    rw [List.reverse_cons, ← List.cons_append, List.length_append, List.length_singleton, Int.pow_succ]
+    have step (zs : List Int) : weighted (zs ++ [y]) = 2*weighted zs + y := by
+      simp [weighted, List.foldl_append]
+    rw [step, step, ih]
+    grind
+
+/-- A complete cofactor period gives exactly the sum in the congruence. -/
+theorem period_sum (xs : List Int) (b : Int) :
+    cofactorSum xs b (2^xs.length) = weighted xs + b := by
+  induction xs with
+  | nil => simp [cofactorSum, classReading, weighted]
+  | cons x xs ih =>
+    rw [List.length_cons, Nat.pow_succ, sum_pairs, ih, weighted_cons]
+    simp [Int.add_assoc]
+
+/-- Class values lie in the jump span precisely when their mean over
+one complete cofactor period is integral. -/
+theorem integral_period_mean_iff (xs : List Int) (b : Int) :
+    JumpSpan xs b ↔ (2 : Int)^xs.length ∣ cofactorSum xs b (2^xs.length) := by
+  rw [period_sum, jump_span_iff]
+
+/-- The multiples of the final class indicator in the span are exactly
+those divisible by the period. Its class has order 2^d in the quotient. -/
+theorem final_indicator_iff (d : Nat) (t : Int) :
+    JumpSpan (List.replicate d 0) t ↔ (2 : Int)^d ∣ t := by
+  have hz : weighted (List.replicate d 0) = 0 := by
+    induction d with
+    | zero => rfl
+    | succ d ih => simp [List.replicate_succ, weighted_cons, ih]
+  rw [jump_span_iff, hz, Int.zero_add, List.length_replicate]
+
+/-- Reciprocal of the effective weight. The list stores w₁,...,w_{d-1}
+in order and the last argument is the uncompressed terminal weight. -/
+def inverseTail : List Rat → Rat → Rat
+  | [], t => 1/t
+  | x :: xs, t => (1/x + inverseTail xs t)/4
+
+/-- Final parity ratio, including hypothetical projections. -/
+def pairRatio (w : Rat) (xs : List Rat) (t : Rat) := w * inverseTail xs t
+
+theorem refinement_difference (w : Rat) (xs : List Rat) (a b : Rat)
+    (ha : 0 < a) (hb : 0 < b) :
+    4^(xs.length + 1) * a * b * (a+b) *
+      (pairRatio w (xs ++ [a]) b - pairRatio w xs (a+b)) = w * (a-b)^2 := by
+  induction xs with
+  | nil =>
+    simp only [pairRatio, inverseTail, List.nil_append, List.length_nil, Nat.zero_add, Rat.pow_one]
+    have h₁ := Rat.div_mul_cancel (a := 1) (b := a) (by grind)
+    have h₂ := Rat.div_mul_cancel (a := 1) (b := b) (by grind)
+    have h₃ := Rat.div_mul_cancel (a := 1) (b := a+b) (by grind)
+    have h₄ := Rat.div_mul_cancel (a := 1/a+1/b) (b := 4) (by decide)
+    grind
+  | cons x xs ih =>
+    simp only [pairRatio, List.cons_append, List.length_cons, inverseTail] at *
+    rw [Rat.pow_succ]
+    have hl := Rat.div_mul_cancel (a := 1/x + inverseTail (xs ++ [a]) b) (b := 4) (by decide)
+    have hr := Rat.div_mul_cancel (a := 1/x + inverseTail xs (a+b)) (b := 4) (by decide)
+    grind
+
+/-- For positive counts the ratio cannot decrease under a refinement.
+It stays fixed exactly for a balanced split. -/
+theorem refinement_order (w : Rat) (xs : List Rat) (a b : Rat)
+    (hw : 0 < w) (ha : 0 < a) (hb : 0 < b) :
+    pairRatio w xs (a+b) ≤ pairRatio w (xs ++ [a]) b ∧
+    (pairRatio w xs (a+b) = pairRatio w (xs ++ [a]) b ↔ a = b) := by
+  have h := refinement_difference w xs a b ha hb
+  have hp : 0 < (4 : Rat)^(xs.length + 1) * a * b * (a+b) :=
+    Rat.mul_pos (Rat.mul_pos (Rat.mul_pos (Rat.pow_pos (by decide)) ha) hb) (by grind)
+  have he : (a-b)^2 = (a-b)*(a-b) := by grind
+  by_cases hab : a = b
+  · have eq : pairRatio w (xs ++ [a]) b - pairRatio w xs (a+b) = 0 := by
+      rw [he, show a-b = 0 by grind] at h
+      rw [Rat.mul_zero, Rat.mul_zero, Rat.mul_eq_zero] at h
+      exact h.resolve_left (fun hzero => by rw [hzero] at hp; exact (by grind))
+    grind
+  · have hs : 0 < (a-b)^2 := by
+      by_cases hlt : a < b
+      · rw [show (a-b)^2 = (b-a)*(b-a) by grind]
+        exact Rat.mul_pos (by grind) (by grind)
+      · rw [he]
+        exact Rat.mul_pos (by grind) (by grind)
+    have hpos := (Rat.mul_pos_iff_of_pos_left hp).mp (h.symm ▸ Rat.mul_pos hw hs :
+        0 < (4 : Rat)^(xs.length + 1) * a * b * (a+b) *
+        (pairRatio w (xs ++ [a]) b - pairRatio w xs (a+b)))
+    grind
 
 end Sieve.RootTower
