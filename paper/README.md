@@ -2,6 +2,19 @@
 
 [Repository home](../README.md) · [Sieve papers](#sieve-papers) · [Related manuscripts](#related-manuscripts) · [Word lattices](#online-lattice-geometry-of-words) · [Arithmetic control](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains)
 
+## Zenodo archives
+
+| Paper | Zenodo versions, newest first |
+| --- | --- |
+| [Dyadic sieve probability roots](#canonical-filtrations-of-dyadic-sieve-probability-roots) | **To do** |
+| [Moving sieve boundaries](#moving-sieve-boundaries-and-the-mean-square-of-the-riemann-zeta-function) | **To do** |
+| [Quantum error correction](#quantum-error-correction-on-least-prime-factor-supports) | [v1](https://doi.org/10.5281/zenodo.25420109) |
+| [Reconstructing ordered prime sieves](#reconstructing-ordered-prime-sieves-from-stationary-random-walk-agreements) | [v1](https://doi.org/10.5281/zenodo.25419852) |
+| [Arithmetic control of canonical filtrations](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) | [v2](https://doi.org/10.5281/zenodo.25158318) · [v1](https://doi.org/10.5281/zenodo.25157487) |
+| [Online lattice geometry of words](#online-lattice-geometry-of-words) | [v3](https://doi.org/10.5281/zenodo.24988676) · [v2](https://doi.org/10.5281/zenodo.24966040) · [v1](https://doi.org/10.5281/zenodo.24938394) |
+
+**To do** marks papers awaiting a Zenodo link. Zenodo and certXiv number versions independently. For the quantum error correction paper, Zenodo v1 contains certXiv v1. For the ordered prime sieve reconstruction paper, Zenodo v1 contains certXiv v3.
+
 ## Sieve papers
 
 ### Canonical filtrations of dyadic sieve probability roots
@@ -31,7 +44,7 @@ Two walkers reveal one binary digit at each halving. The lattice distinguishes a
 
 ### Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements
 
-- **Published** · [certXiv:2612.00128v3](https://certxiv.org/abs/certxiv:2612.00128v3) · [v3 PDF](https://certxiv.org/pdf/certxiv:2612.00128v3.pdf)
+- **Published** · [certXiv:2612.00128v3](https://certxiv.org/abs/certxiv:2612.00128v3) · [v3 PDF](https://certxiv.org/pdf/certxiv:2612.00128v3.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.25419852)
 - **Verify** · [Python companion at `99f171f802`](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d). The journal recorded a successful offline replay on 19 December 2026.
 
 ## Related manuscripts
