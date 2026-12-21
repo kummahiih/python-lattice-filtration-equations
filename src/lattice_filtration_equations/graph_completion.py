@@ -16,6 +16,18 @@ from .semantics import check_atom, context_equal
 from .transformations import Lattice, LatticeMap
 
 
+_REPLAY_LIMIT = 4096
+
+
+class PatternBudgetExceeded(ValueError):
+    """The allowed number of binary patterns per column is too small."""
+
+
+def _check_limit(max_patterns):
+    if type(max_patterns) is not int or max_patterns<1:
+        raise ValueError("Expected a positive pattern budget")
+
+
 def _edges(term):
     return frozenset((edge.source,edge.sink) for edge in term.operations)
 
@@ -94,12 +106,20 @@ class Completion:
     raw: object = None
     result: object = None
 
-    def verify(self,*,max_patterns=4096):
+    def verify(self,*,max_patterns=_REPLAY_LIMIT):
         """Replay the finite column count and the unique graph, if any.
 
-        Infeasible and ambiguous records are intentionally not successful
-        unique certificates. The caller supplies the replay budget.
+        Return False for invalid, infeasible or ambiguous records and
+        when the caller's budget is insufficient to establish uniqueness.
         """
+        try:
+            return self._replay(max_patterns=max_patterns)
+        except ValueError:
+            return False
+
+    def _replay(self,*,max_patterns):
+        """Keep budget errors distinct for callers that require a certificate."""
+        _check_limit(max_patterns)
         try:
             if (self.status!="unique" or type(self.count) is not int or self.count!=1
                     or self.result is None or self.raw is None
@@ -121,6 +141,8 @@ class Completion:
                     and self.predicted==replay.predicted
                     and context_equal(self.raw,replay.raw)
                     and context_equal(self.result,replay.result))
+        except PatternBudgetExceeded:
+            raise
         except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
             return False
 
@@ -156,10 +178,9 @@ def _complete_relations(term,rows,columns,unknown,relations,*,residuals=None,
             any(len(r)!=len(columns) or any(type(x) is not int for x in r)
                 for r in residuals)):
         raise ValueError("Expected an integral residual for each relation and column")
-    if type(max_patterns) is not int or max_patterns<1:
-        raise ValueError("Expected a positive pattern budget")
-    if len(unknown)>=max_patterns.bit_length() or 2**len(unknown)>max_patterns:
-        raise ValueError("Per-column pattern budget exceeded")
+    _check_limit(max_patterns)
+    if len(unknown)>=max_patterns.bit_length():
+        raise PatternBudgetExceeded("Per-column pattern budget exceeded")
     positions = tuple(rows.index(u) for u in unknown)
     known = tuple(i for i,u in enumerate(rows) if u not in unknown)
     weights = tuple(tuple(c[i] for i in positions) for c in relations)
@@ -302,9 +323,13 @@ def complete_from_gram(term,rows,columns,unknown,gram,regularizer=1,*,max_patter
                          relations,comp,actual,ranks)
 
 
-def relation_pullback(completion,index=0,regularizer=1):
-    """Independent typed metric certificate for a completed relation line."""
-    if type(completion) is not Completion or not completion.verify():
+def relation_pullback(completion,index=0,regularizer=1,*,max_patterns=_REPLAY_LIMIT):
+    """Independent typed metric certificate for a completed relation line.
+
+    Pass the per-column replay budget explicitly for wider completions.
+    PatternBudgetExceeded means replay could not establish validity.
+    """
+    if type(completion) is not Completion or not completion._replay(max_patterns=max_patterns):
         raise ValueError("Expected a verified unique completion")
     if type(index) is not int or not 0<=index<len(completion.relations):
         raise ValueError("Expected an in-range relation index")

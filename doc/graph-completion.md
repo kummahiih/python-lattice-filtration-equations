@@ -114,6 +114,22 @@ I/O at exposed ports are preserved, and other residual graph edges
 are unchanged. Unknown rows cannot contain already observed outgoing
 edges. A pattern budget bounds the per-column enumeration.
 
+The solver allows 256 patterns per column by default. Replay through
+`verify` or `relation_pullback` allows 4096. For wider problems, pass
+the chosen limit to each call. If the limit is too small, `verify`
+returns false and `relation_pullback` raises `PatternBudgetExceeded`.
+An inconsistent record still fails even with enough budget. In the
+next example all 13 bits must vanish because they sum to zero. The
+solver and replay each check 8192 patterns to establish uniqueness.
+
+    >>> wide = tuple(range(13))
+    >>> limit = 2**len(wide)
+    >>> record = complete_relations(C(), wide, ("x",), wide, ((1,)*13,), max_patterns=limit)
+    >>> record.verify(), record.verify(max_patterns=limit)
+    (False, True)
+    >>> relation_pullback(record, max_patterns=limit).pullback()
+    ((Fraction(13, 1),),)
+
 ## What geometry can and cannot determine
 
 The Gram alone does not generally identify named columns. When its
