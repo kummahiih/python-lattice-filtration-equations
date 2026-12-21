@@ -173,6 +173,8 @@ class Formula:
                 return frozenset(y),frozenset(n),tuple(trace),None
 
     def decode(self,selected):
+        """Decode a finite iterable of selected atoms across all variables."""
+        selected = tuple(selected)
         values = []
         for i,v in enumerate(self.system.variables):
             ks = frozenset(k for j,k in selected if j==i)
