@@ -21,18 +21,20 @@ chosen `b`.
 [See the counts](observations.md#one-hidden-position) ·
 [Run the experiment](../doc/word-origins.md)
 
-## Open in this project
-
-### What is the smallest change that creates a new lattice stage?
+## Does the same disagreement rate always give the same stages?
 
 Start with `abaaba`. The two sides are equally likely and disagreement is
 exactly at the point where the filter can change. Move one `b` across
 one `a`. The sides are now unequal.
 
-Can the chance of disagreement still predict the first direction?
-Try finding two words with the same letter totals and disagreement but
-different filter ranks. Record the first direction as well as the ranks.
-[Starting calculation](../doc/word-origins.md#when-does-a-new-stage-appear)
+Compare `aabaabba` with `abaababa`. Both have five a’s, three b’s and
+the same chance of disagreement. Which word has a shorter right column?
+Will it be short enough to create an extra stage?
+
+[See the result](observations.md#when-one-side-is-more-likely) ·
+[Check the calculation](../doc/word-origins.md#what-if-one-side-is-more-likely)
+
+## Open in this project
 
 ### What can we learn by watching a word grow?
 

@@ -29,6 +29,23 @@ def reports_by_position(w, anchor):
                  for u in (0, 1))
 
 
+def first_line(table):
+    """Independent check using the variance at a random anchor."""
+    mu = sum(table[0])
+    variance = mu*(1-mu) - table[0][1]
+    if not variance:
+        return None  # The image has rank one.
+    k = 1
+    while k**4 * variance < 1:
+        h = round(k*mu)
+        norm = k*k*variance + (k*mu-h)**2
+        if norm**2 < variance:
+            # First success is primitive. A proper divisor would pass earlier.
+            return (k-h, -h) if k != h else (0, 1)
+        k += 1
+    return None
+
+
 class WordOriginsTests(unittest.TestCase):
     def test_examples(self):
         exp = experiment("ababa")
@@ -74,11 +91,21 @@ class WordOriginsTests(unittest.TestCase):
                 # Independent area from the two-column minors.
                 minors = sum((l*v-r*u)**2 for (l, r), (u, v) in combinations(exp.rows, 2))
                 self.assertEqual(q*s-m*m, minors)
+                line = f.stages[1].basis[0] if len(f.stages) == 3 else None
+                self.assertEqual(first_line(table), line, (w, y))
                 if q == s and minors:
                     split = f.stages[1].rank == 1
                     self.assertEqual(split, exp.disagreement > F(3, 8), w)
                     if split:
                         self.assertEqual(f.stages[1].basis, ((1, -1),))
+
+    def test_unequal_sides(self):
+        for word, left, line in (("aabaabba", F(2, 3), (0, 1)),
+                                 ("abaababa", F(8, 15), None)):
+            e = experiment(word)
+            self.assertEqual(e.disagreement, F(28, 75))
+            self.assertEqual(sum(e.reports[0]), left)
+            self.assertEqual(first_line(e.reports), line)
 
     def test_information_losses(self):
         u, v = "abbaabab", "baaabbba"

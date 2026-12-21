@@ -7,7 +7,7 @@
 Predict what a measurement will miss. Look for an example that can be
 checked by hand and test it independently. Record the [observation](../research/observations.md),
 the [connection](../research/connections.md) or the [failed idea](../research/failures.md).
-The next question concerns unequal left and right probabilities.
+The next question asks what survives when we keep ranks as a word grows.
 Keep the exact tables separate from their coarser filtration ranks.
 
 ## Earlier checkpoint

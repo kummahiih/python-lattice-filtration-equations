@@ -209,6 +209,64 @@ The two disagreeing cells have total count $2m$ out of $2(q+m)$.
 This gives the claimed threshold. At disagreement $1/2$ the columns
 coincide, so use the dependent case above.
 
+## What if one side is more likely?
+
+A word can have the same disagreement rate as another word and still
+produce a different filter. Here both words have five a’s and three b’s.
+
+| Word | Left counts at the three b’s | Chance of left | Disagreement | Ranks |
+| --- | --- | --- | --- | --- |
+| `aabaabba` | 2, 4, 4 | 2/3 | 28/75 | 0 → 1 → 2 |
+| `abaababa` | 1, 3, 4 | 8/15 | 28/75 | 0 → 2 |
+
+The first word has a short right column $(3,1,1)$. The second
+has a longer one, $(4,2,1)$. The mixed entry alone missed this.
+
+```pycon
+>>> for word in ("aabaabba", "abaababa"):
+...     e = experiment(word)
+...     g = e.filtration()
+...     print(e.disagreement, g.gram, g.stages[1].basis)
+28/75 ((36, 14), (14, 11)) ((0, 1),)
+28/75 ((26, 14), (14, 21)) ((1, 0), (0, 1))
+
+```
+
+**What else do we need to measure?** Just the chance of left.
+Call it $\mu$ and call the disagreement rate $p$. Each off-diagonal
+cell is $p/2$. Subtract that from the two row totals $\mu$ and
+$1-\mu$ to get the diagonals. This recovers the whole table.
+
+Here is an independent way to check which line enters first. Write
+$X=l_i/A$ for the left fraction at a random hidden position. Its
+mean is $\mu$. Its variance $v$ also equals the determinant of $P$.
+
+```math
+v=\mu(1-\mu)-p/2.
+```
+
+If $v=0$ use the dependent case. Otherwise, divide all squared
+lengths by $BA^2$. The strict comparison is unchanged. Every integer
+combination can be written as $kL-h(L+R)$. Its scaled squared length
+is the mean of $(kX-h)^2$, which equals
+
+```math
+k^2 v + (k\mu-h)^2.
+```
+
+This number must be strictly below $\sqrt v$ for a line to enter
+first. When $k=0$ every nonzero choice has length squared at least
+one, while $v\le 1/4$. We can change the sign to take $k$ positive.
+The first term alone requires $k^4v\lt 1$. For each such integer
+choose the nearest integer $h$ to $k\mu$. This minimizes the second
+term. A tie cannot give a strict solution since $v+1/4\ge\sqrt v$.
+
+Any successful vector gives the first line. Two independent successes
+would span a parallelogram of area smaller than $\sqrt v$, the area
+of one scaled lattice cell. Integer combinations cannot do that.
+The [tests](../tests/test_word_origins.py) compare this check with
+the library’s canonical filtration.
+
 ## Three letters
 
 Write $[w]$ for the number of ways to read $w$ in the input word.

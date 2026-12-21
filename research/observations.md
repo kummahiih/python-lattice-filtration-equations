@@ -41,6 +41,18 @@ The last row has two identical columns. Its lattice has only one direction.
 [Proof and category equations](../doc/word-origins.md#when-does-a-new-stage-appear) ·
 [Finite Lean results](../lean/LatticeFiltration/WordOrigins.lean)
 
+## When one side is more likely
+
+The [equal-side rule](#a-change-in-the-filter) needs its assumption.
+In `aabaabba` and `abaababa`, the chance of disagreement is 28/75.
+The first filter picks out the right column first. The second keeps
+both columns together.
+
+A single extra number explains the difference. One observer says
+left with probability 2/3 in the first word and 8/15 in the second.
+Together with the disagreement rate that fixes every entry of the
+report table. [Derivation and examples](../doc/word-origins.md#what-if-one-side-is-more-likely)
+
 ## What the two tables retain
 
 **Written result.** With both letter totals known, hiding `b` and then
