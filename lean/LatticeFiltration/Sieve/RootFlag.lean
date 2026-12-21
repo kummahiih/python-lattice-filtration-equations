@@ -19,7 +19,7 @@ theorem entry_gap (lengths : List Nat) (a b : Nat)
   · simp [e]
   have e' : a = b + 1 := by omega
   subst a
-  rw [entry, if_pos ha]
+  rw [entry, ite_eq_left ha]
   omega
 
 /-- For the retained and deleted origins, the common offset can be arbitrary.
