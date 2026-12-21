@@ -1,3 +1,4 @@
+import LatticeFiltration.FiltrationWords
 import LatticeFiltration.FilterArrows
 import LatticeFiltration.DiscardRoots
 import LatticeFiltration.LocalExpressions
