@@ -1,0 +1,4 @@
+Pearson: 13 full-rank cases in four windows. X=23, d=2 gives 4/5.
+Shukla and Vedula: lengths 1 through 255, forward and inverse gates, complement and converse through eight bits checked.
+Walsh: depths 1 through 11, reversible flag, acceptance, density samples, all masks, parity and mixture checked.
+Shukla and Vedula: depths 1 through 11, positive interval states agree with flag preparation after bitwise complement.

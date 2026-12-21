@@ -13,15 +13,42 @@ window a plane enters together. In the second the pure final axis
 enters first. Section 7 explains how to produce all three possible
 first decisions at every depth from two onwards.
 
+## How Mersenne lengths emerge
+
+At arrival 5 the graph sizes 35, 17 and 8 give readings of one.
+At size 4 the row disappears. Starting there with zero and reversing
+each step gives 1, 3 and 7. The [Lean proof](../../lean/LatticeFiltration/Sieve/Walker.lean)
+starts from ordered pair probabilities. It proves that the disappearance
+condition distinguishes an exact Mersenne length from a prefix of ones.
+
+## Two preparations of the same walker row
+
+In a row with seven eligible origins, preparing all three-bit labels
+and rejecting zero succeeds with probability 7/8. A second circuit
+prepares labels 0 through 6 deterministically. Flipping every bit
+then gives labels 1 through 7 with the same positive amplitudes.
+
+The [gate proof](../../lean/LatticeFiltration/Sieve/ShuklaVedula.lean)
+starts at the zero register. It derives the uniform interval at every
+positive length from [Shukla and Vedula's Algorithm 1](https://arxiv.org/pdf/2306.11747v2#page=4).
+The [full complement](../../lean/LatticeFiltration/Sieve/Complement.lean)
+takes that interval to the required labels exactly for Mersenne lengths
+at the chosen width. The [flag proof](../../lean/LatticeFiltration/Sieve/Preparation.lean)
+includes the off-diagonal entries and the Walsh readout. Neither method
+uses primality.
+
 ## Claims and checks
 
 | Paper | Result | Evidence |
 | --- | --- | --- |
 | §1, Proposition 1 | The integral span is the kernel of one dyadic congruence. | Written graph and index proof. Lean proves the recursive integer span in both directions. |
+| §§1a and 3a | Mersenne resets, membership by period average and change under refinement. | Lean proves the binary and rational identities. The paper relates them to the window. |
 | §§2–3, Lemma 2 and Theorem 3 | Injection of rows and classification for all weights satisfying the tail inequalities. | Written proof. Lean verifies the local kernel, lift, norm and pair comparisons. |
 | §§3–4, Corollary 4 and Proposition 5 | Criterion for the final pair and recovery of class sizes from the total and ordered quotient volumes in that regime. | Written proofs and a forty-event example. |
 | §5, Theorem 6 | Uniform finite guarantee for windows with all classes present and T at least two to the power d. | Written reduction and an exhaustive rational check of 1,113 mesh points in the replay. |
 | §§6–7, Theorem 7 and Proposition 8 | Logarithmic transition, two outcomes at equality and finite families realizing each initial decision. | Written proofs, independent of the mesh calculation. |
+| §§8–9 | Ramanujan identity and Pearson divergence in the parity test. | Written proofs and 13 rational examples. |
+| §§10–11 | Two preparations, exact bit-flip criterion, correspondence with graph origins and interference. | Lean model of ideal gates, plus independent finite calculations. |
 
 [Lean source](../../lean/LatticeFiltration/Sieve/RootTower.lean) · [Scope](../../lean/README.md) · [Python implementation](../../src/lattice_filtration_equations/root_tower.py) · [Unit tests](../../tests/test_root_tower.py)
 
@@ -39,6 +66,8 @@ From the repository root, using Python 3.10 or later, the
 ```bash
 python -I -S -B verify_root_tower.py > /tmp/root-tower-output.txt
 diff -u paper/root-tower/expected-output.txt /tmp/root-tower-output.txt
+python -I -S -B verify_observables.py > /tmp/observables.txt
+diff -u paper/root-tower/expected-observables.txt /tmp/observables.txt
 ```
 
 Compare the [recorded output](expected-output.txt). The replay differences
@@ -53,6 +82,8 @@ python -m doctest -v doc/root-tower.md
 python -m unittest discover -s tests -p test_root_tower.py -v
 lake build
 lake env leanchecker -v LatticeFiltration.Sieve.RootTower
+lake env leanchecker -v LatticeFiltration.Sieve.ShuklaVedula
+lake env leanchecker -v LatticeFiltration.Sieve.Walker
 ```
 
 Build the paper in this directory with three passes of
@@ -60,6 +91,10 @@ Build the paper in this directory with three passes of
 are in the source.
 
 ## Relation to the literature
+
+The [literature study](literature.md) compares the derivations and
+gives pinpoint references. See also the [BibTeX records](references.bib)
+and the [standalone paper repository](https://github.com/kummahiih/lattice-root-probability-prime-sieve).
 
 - [Bellemare, Langlois and Ransford, equation (1)](https://arxiv.org/pdf/2011.02847#page=1) give the step function underlying the bit, with a factor of two and an inverted argument.
 - [Fowler, Garcia and Karaali, §3.1](https://arxiv.org/pdf/1201.1060#page=7) give the prime-power Ramanujan sums. At powers of two the jump contrasts are their negatives after division by the corresponding power of two. [Yadav, Kuldeep and Joshi](https://arxiv.org/abs/1707.06283) discuss Ramanujan sums in multiresolution analysis.

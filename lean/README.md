@@ -1109,3 +1109,37 @@ weights are integers after common scaling. The [paper](../paper/root-tower/READM
 connects this model to actual sieve events and proves the global
 filtration and asymptotic statements. These proofs, the finite window
 enumeration and Python correctness are outside this module.
+
+The same module proves the Mersenne reset, complete-period mean test,
+order of the final indicator and exact refinement gain. The proof
+uses the reciprocal recursion with positive rational weights.
+
+[ShuklaVedula.lean](LatticeFiltration/Sieve/ShuklaVedula.lean) starts
+from a single basis state. `Sieve.Circuit.prepare_uniform` checks
+the gates of [Algorithm 1](https://arxiv.org/pdf/2306.11747v2#page=4)
+on every increasing list of set bits. `arbitrary_length` covers every
+positive target size. The model expands signed square roots of exact
+rational numbers, suppressing the common normalization.
+`from_gates`, `gate_density` and `gate_origins` compose the circuit
+with the final bit flips and identify the state on the eligible origins.
+
+[Complement.lean](LatticeFiltration/Sieve/Complement.lean) proves when
+the full bit complement carries one interval onto the other.
+[Preparation.lean](LatticeFiltration/Sieve/Preparation.lean) proves
+the success probability, density and readout of the measured-flag route.
+[Origins.lean](LatticeFiltration/Sieve/Origins.lean) and
+[Walsh.lean](LatticeFiltration/Sieve/Walsh.lean) supply the binary
+bijections and sign sums. The proofs concern ideal gates. Physical
+implementation and the interpretation of the signed roots over the
+reals are outside this model.
+
+[Walker.lean](LatticeFiltration/Sieve/Walker.lean) starts with
+the actual ordered report pairs in [MeanSquare.lean](LatticeFiltration/Sieve/MeanSquare.lean).
+For a fixed odd arrival, `probability_run_iff` proves that one unmatched
+survivor at every halving until the row disappears characterizes a
+Mersenne length. `all_ones_iff` shows exactly what a shorter prefix
+determines. `reconstruct` verifies the reverse recurrence and
+`observed_gate_origins` connects the complete run to the circuit.
+The model assumes independent choices and uses the positive degree
+sum at each live size. It checks the degree cancellation and the
+nonnegative roots of the rational probabilities.

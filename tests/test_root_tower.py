@@ -115,6 +115,23 @@ class TowerTests(unittest.TestCase):
         self.assertEqual(ranks(root_tower(14, 8, 3).saturated_stages), (0, 2, 3, 4))
         self.assertEqual(root_tower(6, 2, 1).ratio, 4)
 
+    def test_refinement_difference(self):
+        def compare(X, T, d):
+            coarse = root_tower(X, T, d)
+            fine = root_tower(X, T, d+1)
+            a, b = fine.weights[-2:]
+            self.assertEqual(coarse.weights, fine.weights[:-2] + (a+b,))
+            delta = F(fine.weights[0]*(a-b)**2, 4**d*a*b*(a+b))
+            self.assertEqual(fine.ratio - coarse.ratio, delta)
+            return coarse.ratio, fine.ratio
+
+        self.assertEqual(compare(25, 9, 3), (F(115, 64), F(115, 64)))
+        self.assertEqual(compare(23, F(23, 11), 1), (F(7, 3), F(21, 5)))
+        for X in range(13, 35):
+            for d in range(1, 4):
+                if 3 * 2**(d+1) < 2*X:
+                    compare(X, X, d)
+
     def test_artificial_weights(self):
         for w in ((1, 1), (5, 1), (6, 3, 3), (50, 20, 10, 4, 1),
                   (500, 300, 100, 19, 1), (1000, 500, 260, 140, 1)):

@@ -81,10 +81,35 @@ def bit(x, n):
     return (x // n) % 2
 
 
+def period_checks():
+    """Read the low bits through one complete counter cycle at each depth."""
+    steps = 0
+    for d in range(1, 13):
+        period = 2**d
+        counts = [0] * (d + 1)
+        totals = [0] * d
+        for k in range(1, period + 1):
+            jumps = [bit(k, 2**j) - bit(k - 1, 2**j) for j in range(d)]
+            change = sum(2**j * jump for j, jump in enumerate(jumps))
+            check(change == (1 if k < period else 1 - period), ("carry", d, k))
+            counts[jumps.count(-1)] += 1
+            for j, jump in enumerate(jumps):
+                totals[j] += jump
+        # These multiplicities give the numerator of the period mean.
+        # Each bit jump has mean zero and the constant jump has mean -1.
+        coefficients = [2**(d - 1 - i) for i in range(d)] + [1]
+        check(counts == coefficients, ("period classes", d, counts))
+        check(totals == [0] * d, ("period sums", d, totals))
+        steps += period
+    print(f"Depths 1 through 12: {steps} increments, "
+          "period counts and zero bit sums checked.")
+
+
 def event_gram(X, T, d):
     """Difference the bits on consecutive cutoffs and append the -1 jump."""
     weights = [0] * (d + 1)
     rows = []
+    resets = []
     for n in range(3, 2*X, 2):
         if n*T < X:
             continue
@@ -100,15 +125,19 @@ def event_gram(X, T, d):
             jumps = [bit(x, n << j) - bit(x - 1, n << j) for j in range(d)]
             expected = [-1 if j < r else int(j == r) for j in range(d)]
             check(jumps == expected, ("jump", X, n, x, r, jumps))
+            if jumps == [-1] * d:
+                resets.append((n, x // n))
             rows.append(jumps + [-1])
     columns = list(zip(*rows))
     gram = [[sum(a*b for a, b in zip(u, v)) for v in columns] for u in columns]
-    return tuple(weights), gram
+    return tuple(weights), gram, tuple(resets)
 
 
-def quotient_checks(X, T, d, expected, ratio):
-    weights, gram = event_gram(X, T, d)
+def quotient_checks(X, T, d, expected, ratio, expected_resets=None):
+    weights, gram, resets = event_gram(X, T, d)
     check(weights == expected, ("weights", X, T, d, weights))
+    if expected_resets is not None:
+        check(resets == expected_resets, ("reset events", X, T, d, resets))
     # Eliminate J_{d-1},...,J_1 from the raw Gram by Schur complements.
     # The two remaining axes are J_0 and the negative constant.
     r = F(weights[-1])
@@ -127,17 +156,32 @@ def quotient_checks(X, T, d, expected, ratio):
     determinant = gram[0][0]*gram[1][1] - gram[0][1]**2
     check(prod(pivots)*determinant == 4**d * prod(weights), ("determinant", X))
     check(w / r == ratio, ("ratio", X, T, d, w / r))
-    if T >= 2**d:
+    # A wide window guarantees the pair. A narrower one can also pass.
+    if T >= 2**d or ratio <= 4:
         check(1 <= ratio <= 4, ("semistability", X, T, d))
         check(not pivots or pivots[-1]**2 < determinant, ("last block", X))
     else:
         check((4*r)**2 < determinant, ("short tail", X))
-    print(f"X={X}, T={T}, d={d}: weights={weights}, w0/r1={ratio}")
+    detail = f", resets={resets}" if expected_resets is not None else ""
+    print(f"X={X}, T={T}, d={d}: weights={weights}, w0/r1={ratio}{detail}")
+    return weights, w / r
+
+
+def refinement_check(coarse, fine):
+    weights, old = coarse
+    split, new = fine
+    d = len(weights) - 1
+    a, b = split[-2:]
+    check(weights == split[:-2] + (a+b,), ("refinement", weights, split))
+    gain = F(weights[0]*(a-b)**2, 4**d*a*b*(a+b))
+    check(new - old == gain, ("ratio difference", d, old, new, gain))
+    print(f"Depth {d} to {d+1}: split ({a}, {b}), ratio gain={gain}")
 
 
 def main():
     window_bounds()
     recursion_bounds()
+    period_checks()
     # X=14 is the only integer exceptional mesh location. At T>=4 the
     # least eligible odd label is either 5 or 3. At T>=8 it must be 3.
     quotient_checks(14, 4, 2, (11, 3, 1), F(11, 3))
@@ -147,7 +191,14 @@ def main():
     quotient_checks(12, 4, 2, (10, 4, 1), F(25, 8))
     quotient_checks(24, 8, 3, (25, 10, 4, 1), F(165, 64))
     quotient_checks(48, 16, 4, (58, 25, 10, 4, 1), F(6641, 3200))
-    quotient_checks(23, F(23, 11), 2, (14, 5, 1), F(21, 5))
+    refinement_check(
+        quotient_checks(23, F(23, 11), 1, (14, 6), F(7, 3)),
+        quotient_checks(23, F(23, 11), 2, (14, 5, 1), F(21, 5)),
+    )
+    refinement_check(
+        quotient_checks(25, 9, 3, (25, 10, 4, 2), F(115, 64), ((3, 16), (5, 8))),
+        quotient_checks(25, 9, 4, (25, 10, 4, 1, 1), F(115, 64), ((3, 16),)),
+    )
     print("All checks passed.")
 
 
