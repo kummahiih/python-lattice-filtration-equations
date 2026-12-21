@@ -60,7 +60,7 @@ q_{RR}=(R/L_N)^2,\qquad q_{DD}=(D/L_N)^2,
 where $b(y)=\lfloor y\rfloor-2\lfloor y/2\rfloor$. The normalization is
 essential: on halving $N$ we use the degree sum **of the halved graph**,
 not the old one; before the arrival exists the digit is zero. This
-recovers the $j$th binary digit $b_j(y)=b(y/2^j)$, for $j\ge0$.
+recovers binary digit $j$ $b_j(y)=b(y/2^j)$, for $j\ge0$.
 Merely taking a difference of raw joint probabilities does not recover
 this digit, and using all divisors instead of the declared origins
 changes the experiment.
@@ -217,6 +217,10 @@ $\widehat h(t)=\int h(u)e^{-itu}du$, gives
 =\frac1{2\pi}\int_{-\infty}^{\infty}
 \lvert M_g(1/2+it)\rvert^2dt.
 ```
+
+For a general finite-energy profile, the Mellin transform on
+the critical line is understood in the Plancherel $L^2$ sense
+when the integral is not absolutely convergent.
 
 On the critical line the unitary dilation is multiplication by a
 unit-modulus phase $a^{-it}$. For a real $\sigma$ the multiplier has
@@ -376,9 +380,10 @@ Walsh matrix and inner product conjugate-linear in its first entry,
 \langle f,g_s\rangle=\langle Wf,Wg_s\rangle.
 ```
 
-For example $g_s$ can be the conjugates appropriate to the
-cell integrals in Section 7, so this is a finite Mellin evaluation in
-Walsh coordinates. All masks generally contribute; a single mask's
+For a real amplitude $f$, take $g_s$ to be the complex cell
+weights of Section 7. The inner product then evaluates the finite
+Mellin sum in Walsh coordinates. For complex amplitudes use
+their conjugates as the first entry. All masks generally contribute; a single mask's
 probability is not the absolute square of zeta. In the origin
 preparation, a diagonal uniform mixture over the nonzero words has
 the same position probabilities as the positive coherent state.
@@ -583,13 +588,13 @@ exclusion would actually require: density or target approximation
 by the appropriate **arithmetic** family of functions, not just
 the Hilbert-space norm. In $r$ coordinates the Báez-Duarte target
 is $1_{(0,1]}(r)$, and the generators are fractional parts
-$\lbrace 1/(ar)\rbrace $ for positive integers $a$. After $y=1/r$, use
+$`\lbrace 1/(ar)\rbrace`$ for positive integers $a$. After $y=1/r$, use
 $\mathcal H=L^2((0,\infty),dy/y^2)$ and target
 $\chi(y)=1_{[1,\infty)}(y)$.
 
 **Theorem 5 (dyadic-only approximation obstruction).**
 The closed span in $\mathcal H$ of all $b(y/2^j)$ and
-$\lbrace y/2^j\rbrace $, $j\ge0$, cannot contain $\chi$.
+$`\lbrace y/2^j\rbrace`$, $j\ge0$, cannot contain $\chi$.
 Its distance from $\chi$ is at least $\sqrt3/8$.
 
 **Proof.** For $0\lt u\lt1$, examine the four cells $y=u,u+1,u+2,u+3$.
@@ -620,7 +625,7 @@ coefficients and any number of dyadic scales.
 This is a finite lattice relation (an integral annihilator of the
 four-cell readings) turned into a continuous lower bound.
 It is a negative link to the classical criterion, not a refutation
-of it: the generator $\lbrace y/3\rbrace $ has defect $-1$ at every $u$ in
+of it: the generator $`\lbrace y/3\rbrace`$ has defect $-1$ at every $u$ in
 the first interval, and hence removes this particular obstruction.
 The full integer family, which sees odd prime factors and their
 products, is not confined to the dyadic relation. The proof
@@ -735,7 +740,7 @@ Sources inspected:
 - W. D. Banks, [The Alpöge–Claude proof of the Riemann hypothesis](https://arxiv.org/abs/2612.09198),
   5 December 2026, exposition; OpenAI's 11 December ERH
   manuscript, verification scope and independent logs, plus
-  the two Rubinstein guides linked in Section 9. These support
+  the Rubinstein reading guide linked in Section 9. These support
   the comparison of proof mechanisms, not claims of new proofs.
 - See CXCV's [literature study](../paper/root-tower/literature.md)
   for Ramanujan sums, canonical slope filtrations, Pearson divergence
