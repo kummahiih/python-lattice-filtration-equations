@@ -11,7 +11,7 @@ from math import lcm
 
 from sympy import Matrix
 
-from .crystal_filtration import GramFiltration, _rational, _units, _vertices
+from .crystal_filtration import GramFiltration, _paired_minima, _rational, _units, _vertices
 from .dual_examples import RationalStage
 from .quasicrystal import CutProject, _oct_coords, _pent_norm, _add, _neg, _abs, _le
 from .geometry import Vector, geometric_from_operator, l
@@ -35,12 +35,6 @@ def paired_parent_filtration(correlations, *, unpaired=0):
     units = _units(n)
     g = [list(map(F, row)) for row in units]
     pieces = []  # (basis rows, squared covolume)
-    minima = (F(1),)
-
-    def convolve(left, right):
-        return tuple(min(left[i]*right[r-i]
-                         for i in range(len(left)) if 0 <= r-i < len(right))
-                     for r in range(len(left)+len(right)-1))
 
     for k,t in enumerate(ts):
         i,j = 2*k,2*k+1
@@ -48,16 +42,14 @@ def paired_parent_filtration(correlations, *, unpaired=0):
         u,v = units[i],units[j]
         a = abs(t)
         d = 1-t*t
-        m = min(F(1),2*(1-a))
-        minima = convolve(minima,(F(1),m,d))
         if a > F(3,5):
+            m = 2*(1-a)
             sign = 1 if t > 0 else -1
             w = tuple(x-sign*y for x,y in zip(u,v))
             pieces.extend([((w,),m),((v,),d/m)])
         else:
             pieces.append(((u,v),d))
     for k in range(2*len(ts),n):
-        minima = convolve(minima,(F(1),F(1)))
         pieces.append(((units[k],),F(1)))
 
     def compare(a,b):
@@ -74,6 +66,10 @@ def paired_parent_filtration(correlations, *, unpaired=0):
         else:
             grouped.append((basis,d))
 
+    gram = tuple(map(tuple,g))
+    minima = _paired_minima(gram)
+    if minima is None:
+        raise ArithmeticError("invalid paired parent Gram")
     stages = [RationalStage((),F(1),None,0)]
     prefix = ()
     volume = F(1)
@@ -83,7 +79,7 @@ def paired_parent_filtration(correlations, *, unpaired=0):
         if minima[len(prefix)] != volume:
             raise ArithmeticError("stage does not attain the rank minimum")
         stages.append(RationalStage(prefix,volume,d,len(basis)))
-    result = GramFiltration(tuple(map(tuple,g)),minima,tuple(stages))
+    result = GramFiltration(gram,minima,tuple(stages))
     if result.vertices != _vertices(minima):
         raise ArithmeticError("semistable pieces disagree with polygon")
     return result

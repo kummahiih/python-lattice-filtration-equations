@@ -1,4 +1,4 @@
-"""Exact canonical filtrations of rational Euclidean period lattices of rank <= 3.
+"""Exact period filtrations in ranks 1-3 and replay of paired parent flags.
 
 The algorithm uses all-rank minimum squared covolumes and the strict
 canonical polygon criterion (XLI, XXXVI). Rank two in rank three is
@@ -130,6 +130,32 @@ def _vertices(minima):
     return tuple(hull)
 
 
+def _paired_minima(g):
+    """All rank minima for adjacent unit-diagonal pairs, or None off this family.
+
+    Two trailing unit lines are a pair of correlation zero. An odd last
+    coordinate is a single unit line. See LXXXVII for the product formula.
+    """
+    n = len(g)
+    if not n or any(len(row) != n or row[i] != 1
+                    or any(x != 0 and i//2 != j//2 for j,x in enumerate(row))
+                    for i,row in enumerate(g)):
+        return None
+    minima = (F(1),)
+    for i in range(0,n,2):
+        if i+1 == n:
+            block = (F(1),F(1))
+        else:
+            t = g[i][i+1]
+            if t != g[i+1][i] or abs(t) >= 1:
+                return None
+            block = (F(1),min(F(1),2*(1-abs(t))),1-t*t)
+        minima = tuple(min(minima[r-j]*d for j,d in enumerate(block)
+                           if 0 <= r-j < len(minima))
+                       for r in range(len(minima)+len(block)-1))
+    return minima
+
+
 @dataclass(frozen=True)
 class GramFiltration:
     gram: tuple
@@ -143,7 +169,8 @@ class GramFiltration:
     def verify(self,*,max_candidates=1_000_000):
         """Replay the rank minima, strict hull and complete saturated flag."""
         try:
-            if (type(self.gram) is not tuple
+            if (type(max_candidates) is not int or max_candidates < 1
+                    or type(self.gram) is not tuple
                     or any(type(row) is not tuple or any(type(x) not in (int,F) for x in row)
                            for row in self.gram)
                     or type(self.rank_minima) is not tuple
@@ -158,7 +185,27 @@ class GramFiltration:
                                and type(s.quotient_det_squared) not in (int,F))
                            for s in self.stages)):
                 return False
-            return self==canonical_small_filtration(self.gram,max_candidates=max_candidates)
+            minima = _paired_minima(self.gram)
+            if minima is None:
+                return len(self.gram) <= 3 and self == canonical_small_filtration(
+                    self.gram,max_candidates=max_candidates)
+
+            # At strict vertices the saturated minimizer is unique. Check
+            # attainment by the supplied prefixes, allowing any complement.
+            if (self.rank_minima != minima or self.vertices != _vertices(minima)
+                    or self.stages[0] != RationalStage((),F(1),None,0)):
+                return False
+            basis = self.stages[-1].basis
+            if abs(determinant(basis)) != 1:
+                return False
+            for previous,stage in zip(self.stages,self.stages[1:]):
+                if (stage.basis != basis[:stage.rank]
+                        or stage.det_squared != minima[stage.rank]
+                        or determinant(restricted_gram(self.gram,stage.basis)) != stage.det_squared
+                        or stage.quotient_rank != stage.rank-previous.rank
+                        or stage.quotient_det_squared != minima[stage.rank]/minima[previous.rank]):
+                    return False
+            return True
         except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError,NotImplementedError):
             return False
 
