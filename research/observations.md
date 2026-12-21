@@ -1,0 +1,69 @@
+# Observations
+
+[Questions](questions.md) · [Connections](connections.md) · [Failed ideas](failures.md)
+
+Record the smallest example that shows the effect. Say which part is
+proved and which part was checked on examples.
+
+## One hidden position
+
+Both words have three copies of `a`, two of `b`, three pairs `ab` and
+three pairs `ba`. Count a pair by choosing positions in increasing order.
+
+| Word | Number of a’s before each b | Ways to read aba | Chance of disagreement |
+| --- | --- | --- | --- |
+| `ababa` | 1, 2 | 4 | 4/9 |
+| `baaab` | 0, 3 | 0 | 0 |
+
+In `ababa`, the first `b` has one `a` on the left and two on the right.
+That gives two ways to put it in the middle of `aba`. The next `b`
+gives two more. In `baaab`, each `b` has an empty side.
+
+If the observers pick their hidden positions independently, the chance
+of disagreement is 1/2 for **both** words. Sharing the same position is
+what makes the first measurement useful.
+
+## A change in the filter
+
+With equally likely sides and two independent lattice directions,
+the difference of the two columns enters first exactly when the chance
+of disagreement exceeds **3/8**. Equality keeps the two directions together.
+
+| Word | Disagreement | Ranks of the stages |
+| --- | --- | --- |
+| `baaab` | 0 | 0 → 2 |
+| `abaaba` | 3/8 | 0 → 2 |
+| `ababa` | 4/9 | 0 → 1 → 2 |
+| `aba` | 1/2 | 0 → 1 |
+
+The last row has two identical columns. Its lattice has only one direction.
+
+[Proof and category equations](../doc/word-origins.md#when-does-a-new-stage-appear) ·
+[Finite Lean results](../lean/LatticeFiltration/WordOrigins.lean)
+
+## When one side is more likely
+
+The [equal-side rule](#a-change-in-the-filter) needs its assumption.
+In `aabaabba` and `abaababa`, the chance of disagreement is 28/75.
+The first filter picks out the right column first. The second keeps
+both columns together.
+
+A single extra number explains the difference. One observer says
+left with probability 2/3 in the first word and 8/15 in the second.
+Together with the disagreement rate that fixes every entry of the
+report table. [Derivation and examples](../doc/word-origins.md#what-if-one-side-is-more-likely)
+
+## What the two tables retain
+
+**Written result.** With both letter totals known, hiding `b` and then
+hiding `a` gives enough information to count every three-letter
+subsequence. Three extra probabilities suffice for all four-letter counts.
+The [chapter](../doc/word-origins.md#four-letters) explains the extra questions.
+
+**Finite check.** The [tests](../tests/test_word_origins.py) independently
+enumerate positions in all 494 words of length at most eight containing
+both letters. Run them from the repository root after installation.
+
+```bash
+python -m unittest discover -s tests -p test_word_origins.py -v
+```

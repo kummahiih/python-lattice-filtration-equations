@@ -1,6 +1,6 @@
 # Factored metrics and symbolic lattice geometry
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters LXXVIII–LXXXII, CVIII, CXXXVI, CXL and CXLI.
+[Back to example categories](../../README.md#library-application-examples) · Chapters LXXVIII–LXXXII, CVIII, CXXXVI, CXL, CXLI and CXCVII.
 
 78. [LXXVIII — Local quotients of factored lattices](../factored-lattice-d.md): Read a quotient from a factored block or graph without expanding unrelated rows. Run `python -m lattice_filtration_equations.factored_lattice`.
 
@@ -24,5 +24,7 @@
      Run `python -m lattice_filtration_equations.optional_factor_examples`.
 
 141. [CXLI — Efficiently testing Simon’s congruence with the lattice API](../simon-congruence.md): Compare the published general algorithm with the exact level-two API, paired incidence Grams, distinguishing subsequences and online lattice invariants.
+
+197. [CXCVII — Can two observers see a third letter?](../word-origins.md) Turn the reports about a hidden letter into a lattice and generate category equations from its canonical filtration. Run [the example](../../src/lattice_filtration_equations/word_origins.py) with `python -m lattice_filtration_equations.word_origins`.
 
 **Python example sources:** [`factored_lattice.py`](../../src/lattice_filtration_equations/factored_lattice.py) · [`lazy_lattice_examples.py`](../../src/lattice_filtration_equations/lazy_lattice_examples.py) · [`symbolic_group_examples.py`](../../src/lattice_filtration_equations/symbolic_group_examples.py) · [`symbolic_shortest_path.py`](../../src/lattice_filtration_equations/symbolic_shortest_path.py) · [`optional_factor_examples.py`](../../src/lattice_filtration_equations/optional_factor_examples.py)

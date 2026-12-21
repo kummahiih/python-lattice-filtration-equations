@@ -1,3 +1,4 @@
+import LatticeFiltration.WordOrigins
 import LatticeFiltration.ContactGraphs
 import LatticeFiltration.SieveBands
 import LatticeFiltration.SieveRadius
