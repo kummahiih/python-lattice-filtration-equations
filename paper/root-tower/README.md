@@ -1,6 +1,6 @@
 # Canonical filtrations of dyadic sieve probability roots
 
-[Paper draft](root-tower.pdf) · [LaTeX source](root-tower.tex) · [Chapter CXCV](../../doc/root-tower.md) · [Earlier lattice experiment](../../doc/probability-root.md)
+[Paper](root-tower.pdf) · [LaTeX source](root-tower.tex) · [Chapter CXCV](../../doc/root-tower.md) · [Earlier lattice experiment](../../doc/probability-root.md)
 
 What changes when the same probability root is observed at several
 halved cutoffs? Each extra bit refines the last cofactor class. At full
@@ -20,6 +20,28 @@ At size 4 the row disappears. Starting there with zero and reversing
 each step gives 1, 3 and 7. The [Lean proof](../../lean/LatticeFiltration/Sieve/Walker.lean)
 starts from ordered pair probabilities. It proves that the disappearance
 condition distinguishes an exact Mersenne length from a prefix of ones.
+
+## How the square and cube enter
+
+A first reading of one requires an odd length. Every positive power of
+an integer has the same parity as the integer. In the family with a
+power term, a linear term and an odd constant, the two coefficients
+must therefore sum to an even number. This is the depth-one lattice
+condition. Taking both coefficients equal to one gives the following
+examples. The degree is a choice.
+
+| Length | Inputs giving a complete run | Prime lengths among them |
+| --- | --- | --- |
+| $t^2+t+1$ | 0, 1, 2, 5, 90 | 3, 7, 31, 8191 |
+| $t^2+t+41$ | None | None |
+| $t^3+t+1$ | 0, 1, 3 | 3, 31 |
+
+For a complete run of depth $d$, adding one to the length has to give
+the first positive point on the last lattice axis, at $2^d$.
+Euler’s quadratic can produce as many initial ones as we ask for by
+changing the input. It never reaches that first point. Sections 1b–1c
+give the proofs for all nonnegative inputs. The [Lean statements](../../lean/LatticeFiltration/Claims.lean)
+include the full Ramanujan–Nagell theorem used for the first row.
 
 ## Two preparations of the same walker row
 
@@ -43,6 +65,7 @@ uses primality.
 | --- | --- | --- |
 | §1, Proposition 1 | The integral span is the kernel of one dyadic congruence. | Written graph and index proof. Lean proves the recursive integer span in both directions. |
 | §§1a and 3a | Mersenne resets, membership by period average and change under refinement. | Lean proves the binary and rational identities. The paper relates them to the window. |
+| §§1b–1c | Coefficient parity, axis test, lifting and complete runs for the three polynomials. | Lean proves the classifications, including the classical equation at all exponents. |
 | §§2–3, Lemma 2 and Theorem 3 | Injection of rows and classification for all weights satisfying the tail inequalities. | Written proof. Lean verifies the local kernel, lift, norm and pair comparisons. |
 | §§3–4, Corollary 4 and Proposition 5 | Criterion for the final pair and recovery of class sizes from the total and ordered quotient volumes in that regime. | Written proofs and a forty-event example. |
 | §5, Theorem 6 | Uniform finite guarantee for windows with all classes present and T at least two to the power d. | Written reduction and an exhaustive rational check of 1,113 mesh points in the replay. |
@@ -84,6 +107,7 @@ lake build
 lake env leanchecker -v LatticeFiltration.Sieve.RootTower
 lake env leanchecker -v LatticeFiltration.Sieve.ShuklaVedula
 lake env leanchecker -v LatticeFiltration.Sieve.Walker
+lake env leanchecker -v LatticeFiltration.Claims
 ```
 
 Build the paper in this directory with three passes of
@@ -101,6 +125,6 @@ and the [standalone paper repository](https://github.com/kummahiih/lattice-root-
 - [Grayson, Corollary 1.30](https://doi.org/10.1007/BF02566369) and [Coulangeon and Nebe, Theorem 1.5](https://arxiv.org/pdf/1806.04984#page=6) provide the filtration criterion. [Chapter CXCIV](../../doc/probability-root.md) treats the first pair for the sieve.
 
 The proposed contribution is the classification with finite sieve
-multiplicities and its consequences. This draft makes no priority
+multiplicities and its consequences. This paper makes no priority
 claim. It concerns interior jumps and makes no assertion about the
 zeros of the zeta function.

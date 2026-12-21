@@ -1144,6 +1144,23 @@ The model assumes independent choices and uses the positive degree
 sum at each live size. It checks the degree cancellation and the
 nonnegative roots of the rational probabilities.
 
+### Polynomial row lengths in Sections 1b–1c
+
+[Lines.lean](LatticeFiltration/Sieve/Lines.lean) connects the coefficient
+parity test to the depth-one lattice. The first positive point of the
+last axis characterizes a complete run. [Polynomial.lean](LatticeFiltration/Sieve/Polynomial.lean)
+proves the lifting step for quadratic prefixes and the obstruction for
+Euler’s quadratic. [Cubic.lean](LatticeFiltration/Sieve/Cubic.lean)
+gives the three complete runs for the cubic with no square term.
+
+[Descent.lean](LatticeFiltration/Sieve/Descent.lean) and
+[Seven.lean](LatticeFiltration/Sieve/Seven.lean) supply the integer-pair
+descent and lifting argument in [Nagell.lean](LatticeFiltration/Sieve/Nagell.lean).
+[Repunit.lean](LatticeFiltration/Sieve/Repunit.lean) uses that theorem
+to classify the quadratic runs and verify the four prime lengths.
+[Claims.lean](LatticeFiltration/Claims.lean) states the article’s
+formal claims with their hypotheses. It imports the proofs.
+
 ## CXCVI — Dyadic scale energy and cancellation controls
 
 [CriticalScale.lean](LatticeFiltration/Sieve/CriticalScale.lean) proves
