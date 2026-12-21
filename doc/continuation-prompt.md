@@ -1,5 +1,13 @@
 # Research continuation prompt
 
+## Recovering counts · 21 December 2026
+
+[CCI](population-counts.md) recovers the smallest compatible population
+from exact roots and checks one marked block to determine the scale.
+At cutoff 12 and arrival 3, the least population is 23 and the squared
+quotient covolume selects 46. The [next question](../research/questions.md#what-if-the-probability-roots-are-rounded)
+asks which possibilities survive rounding under a known population bound.
+
 ## A filtration in one word · 21 December 2026
 
 [CC](filtration-words.md) starts with two five-letter words. Find

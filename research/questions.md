@@ -5,6 +5,16 @@
 Start with one small example. Guess what will happen before opening the calculation.
 A useful answer can be a pair of objects that look the same to the current test.
 
+## Can we read the counts without the denominator?
+
+Keep the marked order and the exact nonnegative probability roots.
+In a uniform experiment with disjoint label supports, which population
+sizes and integer counts can give those observations? Start with
+1/7, 2/7, 2/7, 2/7. Now allow outcomes that carry no label and try
+0, 1/46, 1/46, 1/46. What changes if we also know one block length?
+
+[How the experiment is built](../doc/filtration-words.md#4-turn-the-solutions-into-probability-roots) · [Recover the counts](../doc/population-counts.md)
+
 ## Can one letter create a stage?
 
 Write `abcdb`. Cut it so that no letter occurs on both sides.
@@ -74,15 +84,14 @@ Will it be short enough to create an extra stage?
 
 ## Open in this project
 
-### Can we read the counts without the denominator?
+### What if the probability roots are rounded?
 
-Keep the marked order and the exact nonnegative probability roots.
-In a uniform experiment with disjoint label supports, which population
-sizes and integer counts can give those observations? Start with
-1/7, 2/7, 2/7, 2/7. Now allow outcomes that carry no label and try
-0, 1/46, 1/46, 1/46. What changes if we also know one block length?
+Two labels enter together and both roots round to 0.04 to the nearest
+hundredth, with halfway cases rounded up. Allow unlabelled outcomes
+and at most 50 outcomes in all. Which populations still work? What
+if the squared quotient covolume is nine?
 
-[How the experiment is built](../doc/filtration-words.md#4-turn-the-solutions-into-probability-roots)
+[Compare with exact roots](../doc/population-counts.md#recover-the-original-sieve-population)
 
 ### How much of the metric must we keep?
 

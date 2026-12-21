@@ -146,3 +146,9 @@
      lattice from the solutions. Run
      [filtration_words.py](../../src/lattice_filtration_equations/filtration_words.py)
      with `python -m lattice_filtration_equations.filtration_words`.
+
+201. [CCI — Can we recover the counts without the denominator?](../population-counts.md)
+     Find the smallest compatible population and use a marked block
+     to distinguish its multiples. Run
+     [population_counts.py](../../src/lattice_filtration_equations/population_counts.py)
+     with `python -m lattice_filtration_equations.population_counts`.

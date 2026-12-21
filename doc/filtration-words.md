@@ -382,4 +382,7 @@ python -m unittest discover -s tests -p test_filtration_words.py -v
 lake build LatticeFiltration.FiltrationWords
 ```
 
-[Next question](../research/questions.md#can-we-read-the-counts-without-the-denominator) · [Example index](examples/categorical-foundations.md#subtraction-and-roots)
+[Next chapter](population-counts.md) Recover the possible populations
+when only the marked stages and probability roots survive.
+
+[Try the question](../research/questions.md#can-we-read-the-counts-without-the-denominator) · [Example index](examples/categorical-foundations.md#subtraction-and-roots)
