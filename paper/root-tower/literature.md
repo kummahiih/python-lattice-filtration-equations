@@ -54,6 +54,39 @@ size of the reset. Both 7 and 15 end in three ones, although only 7 is
 prime. At full rank the cyclic quotient has as many elements as the
 cycle has readings, one more than the size of the drop.
 
+## Polynomial lengths and the stopping rule
+
+There are two arithmetic questions in Sections 1b–1c. Does the length
+plus one land on the final lattice axis at depth $d$? Is it the first
+positive point there? The first question asks for divisibility by
+$2^d$. The second asks for equality.
+
+For $t^2+t+c$ with odd $c$, the derivative $2t+1$ is odd.
+Each root after adding one lifts uniquely from one depth to the next.
+This is the simple-root case of [Hensel lifting](https://doi.org/10.1515/crll.1904.127.51).
+[Conrad, Theorem 2.1](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf#page=1)
+gives a modern statement. The two starting parities yield exactly
+two input classes at each depth. [Heffernan, Lord and MacHale](https://doi.org/10.1017/mag.2024.11)
+discuss the prime values of Euler’s quadratic. Its long prime streak
+is compatible with an obstruction to equality modulo 63 for $c=41$.
+
+For $c=1$, the equality becomes the classical equation
+$(2t+1)^2+7=2^{d+2}$. [Nagell](https://doi.org/10.1007/BF02592006)
+and [Mordell, p. 455](https://doi.org/10.1007/BF02591625) give
+the five solutions. [Nesterenko and Shorey, p. 381](https://doi.org/10.4064/aa-83-4-381-389)
+place 31 and 8191 in the distinct-base repunit problem. Here the
+input may also be 0, 1 or 2. [Banwait](https://arxiv.org/abs/2604.09808v2)
+previously formalized Ramanujan–Nagell in Lean with Mathlib. The proof
+in this article uses pairs of integers, a recurrence and congruences
+modulo powers of seven. Its Lean implementation uses the standard library.
+
+The parity condition permits many choices of degree. Keeping the linear
+and constant terms gives $t^3+t+1$. Adding one makes it factor, which
+limits the complete runs to three inputs. Extending the geometric sum
+instead gives $t^3+t^2+t+1$, already composite for every positive input.
+These comparisons concern the stopping rule. They establish no claim
+of priority for the underlying number theory.
+
 ## What selects the first block?
 
 [Grayson, Corollary 1.30](https://doi.org/10.1007/BF02566369),

@@ -1,11 +1,12 @@
-"""Exact finite examples for Pearson, Walsh and two state preparations.
+"""Exact finite checks for Pearson, Walsh, state preparation and polynomial rows.
 
 Run with python -I -S -B verify_observables.py. No project imports.
-The Walsh examples include m = 7, 31, 15, 2047. Their arithmetic
-classification is not used or tested. These checks cover finite cases only.
+The Walsh examples do not depend on primality. The polynomial checks
+include separate trial divisions and a bounded search by exponent.
 """
 
 from fractions import Fraction as F
+from math import isqrt
 
 
 def check(ok, detail):
@@ -199,7 +200,95 @@ def walsh_checks():
           "with flag preparation after bitwise complement.")
 
 
+def row_prefix(m, d):
+    """Halve a graph with arrival 3 and the largest possible remainder."""
+    size = 3*m + 2
+    for _ in range(d):
+        count = size // 3
+        retained, deleted = (count+1)//2, count//2
+        if isqrt(retained**2) - isqrt(deleted**2) != 1:
+            return False, False
+        size //= 2
+    return True, size < 3
+
+
+def complete_pairs(r, c):
+    """Bracket each target using strict increase in t, with no cutoff on t."""
+    pairs = []
+    for d in range(257):
+        power = 2**d
+        lo, hi = 0, 1 << ((d+r-1)//r)
+        while lo < hi:
+            mid = (lo+hi)//2
+            if mid**r + mid + c + 1 < power:
+                lo = mid+1
+            else:
+                hi = mid
+        t = lo
+        m = t**r + t + c
+        check(m+1 >= power and (t == 0 or (t-1)**r + t + c < power),
+              ("integer bracket", r, c, t, d))
+        if m+1 == power:
+            check(row_prefix(m, d) == (True, True), ("complete", r, c, t, d))
+            pairs.append((t, d))
+    return pairs
+
+
+def polynomial_checks():
+    for a in range(5):
+        for b in range(5):
+            for c in range(5):
+                for r in range(1, 7):
+                    rows = [a*t**r + b*t + c for t in range(16)]
+                    check(all(row_prefix(m, 1)[0] == ((c + (a+b)*(t % 2)) % 2 == 1)
+                              for t, m in enumerate(rows)), ("parity", a, b, c, r))
+                    check(all(m % 2 for m in rows) == (c % 2 == 1 and a % 2 == b % 2),
+                          ("always odd", a, b, c, r))
+
+    for c in (1, 41):
+        previous = None
+        for d in range(1, 13):
+            roots = []
+            for t in range(2**d):
+                m = t*t + t + c
+                prefix, complete = row_prefix(m, d)
+                check(prefix == ((m+1) % 2**d == 0), ("prefix", c, t, d))
+                check(complete == (m+1 == 2**d), ("termination", c, t, d))
+                if prefix:
+                    roots.append(t)
+            check(sorted(t % 2 for t in roots) == [0, 1], ("uniqueness", c, d))
+            if previous is not None:
+                check(sorted(t % 2**(d-1) for t in roots) == previous, ("lift", c, d))
+            previous = roots
+    cycle = {pow(2, d, 63) for d in range(6)}
+    check(len(cycle) == 6 and pow(2, 6, 63) == 1, "power cycle")
+    check(cycle.isdisjoint((t*t+t+42) % 63 for t in range(63)), "Euler obstruction")
+
+    quadratic = complete_pairs(2, 1)
+    cubic = complete_pairs(3, 1)
+    check(quadratic == [(0, 1), (1, 2), (2, 3), (5, 5), (90, 13)], "quadratic")
+    check(complete_pairs(2, 41) == [], "Euler")
+    check(cubic == [(0, 1), (1, 2), (3, 5)], "cubic")
+    values = [t*t+t+1 for t, d in quadratic if t]
+    check(values == [3, 7, 31, 8191], "prime candidates")
+    for p in values:
+        check(all(p % k for k in range(2, isqrt(p)+1)), ("trial division", p))
+
+    # Iterate theta^2 = theta - 2, reducing each coefficient modulo 7^(k+1).
+    for k in range(5):
+        q = 7**k
+        modulus = 7*q
+        a, b = 1, 0
+        for t in range(7):
+            check((a, b) == ((1+q*t) % modulus, 5*q*t % modulus), ("lift mod 7", k, t))
+            for _ in range(6*q):
+                a, b = (-2*b) % modulus, (a+b) % modulus
+    print("Polynomial rows: parity, prefixes through 12, mod 63, complete pairs through "
+          "depth 256 (5 quadratic, 0 Euler, 3 cubic), four primes and 7-adic lifts checked.")
+
+
 if __name__ == "__main__":
     pearson_checks()
     interval_checks()
     walsh_checks()
+    polynomial_checks()

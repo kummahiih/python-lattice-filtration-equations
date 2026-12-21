@@ -1,6 +1,6 @@
 # CXCV — Which sieve probability roots enter the lattice first?
 
-[Previous chapter](probability-root.md) · [Paper draft](../paper/root-tower/root-tower.pdf) · [Proof guide](../paper/root-tower/README.md) · [Example module](../src/lattice_filtration_equations/root_tower.py) · [Tests](../tests/test_root_tower.py)
+[Previous chapter](probability-root.md) · [Paper](../paper/root-tower/root-tower.pdf) · [Proof guide](../paper/root-tower/README.md) · [Example module](../src/lattice_filtration_equations/root_tower.py) · [Tests](../tests/test_root_tower.py)
 
 How can two probabilities tell us when a binary counter resets?
 The square roots recover the last digit of a count. Halve the graph
@@ -205,6 +205,185 @@ to the previous $-7$. At 16 it turns off, contributing $-8$.
 Seven is a [Mersenne prime](https://mathworld.wolfram.com/MersennePrime.html)
 and $15=3\cdot5$ is composite. The reset rule asks only about the
 low digits of the predecessor.
+
+### Which polynomial row lengths give a complete run?
+
+Try two rows of lengths 7 and 47. Both are prime. Both give three
+initial ones. After three halvings the first row disappears and the
+second still has length 5. We can see that difference on a single
+axis of the lattice.
+
+Write $\mathcal L_d$ for the integer combinations of the digit
+jumps and the constant signal over a full period of $2^d$ steps,
+with $d\ge1$. Class $i\lt d$ consists of steps divisible by $2^i$
+but not by $2^{i+1}$. Class $d$ is the full reset. Each signal
+has a single value $z_i$ on each class. [Section 2](#2-count-events-before-taking-inner-products)
+derives the membership test
+
+```math
+\sum_{i=0}^{d-1}2^{d-1-i}z_i+z_d\equiv0\pmod{2^d}.
+```
+
+Let $e_d$ be the unit vector on the last axis. The positive points
+of $\mathcal L_d$ on that axis are $2^d e_d,2\cdot2^d e_d,\ldots$.
+For a row of length $m$, the first $d$ readings are ones exactly
+when $(m+1)e_d$ belongs to this lattice. Given those ones, the row
+disappears at that step exactly when this is the **first positive
+point**. At depth three, 8 is the first positive multiple of 8
+and 48 is the sixth.
+
+#### Choose the coefficients at depth one
+
+Fix an odd arrival $n\ge3$. At graph size $N=nF(t)$ the row has
+length $m=F(t)$. The same length persists at $N=nF(t)+s$ for
+$0\le s\lt n$. Choose nonnegative integers $a,b,t$, a positive
+integer $c$ and an integer $r\ge2$. Use the family
+
+```math
+F(t)=at^r+bt+c.
+```
+
+The first reading is one for **every** input exactly when $c$ is
+odd and $(a,b)\in\mathcal L_1$, meaning $2\mid a+b$. Test $t=0$
+and $t=1$ to see why both conditions are necessary. They suffice
+because $t^r\equiv t\pmod2$. The lattice tests the coefficients.
+We choose the powers. Take $c$ odd and use the smallest positive
+pair $a=b=1$. The first nonlinear degree gives $Q_c(t)=t^2+t+c$.
+At $t=2$, $Q_1(2)=7$ and $Q_{41}(2)=47$.
+
+Count the retained and deleted origins at each size directly.
+Their counts are the integer square roots of the ordered pair
+counts. This avoids listing the edges even for large inputs.
+
+```pycon
+>>> def row_digits(m, n=5):
+...     size = n*m
+...     while size >= n:
+...         length = size // n
+...         retained, deleted = (length + 1) // 2, length // 2
+...         yield retained - deleted
+...         size //= 2
+>>> def quadratic(t, c=1):
+...     return t*t + t + c
+>>> [list(row_digits(quadratic(2, c))) for c in (1, 41)]
+[[1, 1, 1], [1, 1, 1, 1, 0, 1]]
+
+```
+
+#### Extend the prefix one bit at a time
+
+For the quadratic, put $g(t)=Q_c(t)+1$. Both residues modulo 2
+solve $g(t)\equiv0\pmod2$. Each solution modulo $2^d$ has two
+possible lifts, $t$ and $t+2^d$. Their values differ by
+
+```math
+g(t+2^d)-g(t)=2^d(2t+1)+2^{2d}\equiv2^d\pmod{2^{d+1}}.
+```
+
+Exactly one lift works, and it keeps the same parity. Thus at
+every depth there is one even and one odd input class giving that
+many initial ones. This is [Hensel lifting for a simple root](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf#page=1).
+The input can change as we extend the prefix.
+
+```pycon
+>>> def prefix_classes(c, depth):
+...     roots = (0, 1)
+...     for d in range(1, depth):
+...         step = 2**d
+...         roots = tuple(t for x in roots for t in (x, x + step)
+...                       if (quadratic(t, c) + 1) % (2*step) == 0)
+...     return sorted(roots)
+>>> [(prefix_classes(1, d), prefix_classes(41, d)) for d in (3, 4, 5)]
+[([2, 5], [2, 5]), ([5, 10], [2, 13]), ([5, 26], [13, 18])]
+
+```
+
+#### Which prefixes end exactly on time?
+
+For $c=1$, completing the square gives
+
+```math
+Q_1(t)=2^d-1\quad\Longleftrightarrow\quad (2t+1)^2+7=2^{d+2}.
+```
+
+In his [proof of the Ramanujan–Nagell theorem](https://doi.org/10.1007/BF02592006),
+Nagell determines all positive solutions.
+[Mordell, p. 455, equations (1)–(2)](https://doi.org/10.1007/BF02591625)
+lists the pairs $(2t+1,d+2)$ as $(1,3),(3,4),(5,5),(11,7),(181,15)$.
+So the only inputs are $0,1,2,5,90$. Check the readings at each
+one, recording the input, depth and row length.
+
+```pycon
+>>> def complete_runs(polynomial, inputs):
+...     for t in inputs:
+...         m = polynomial(t)
+...         digits = list(row_digits(m))
+...         if digits and all(digits):
+...             yield t, len(digits), m
+>>> list(complete_runs(quadratic, (0, 1, 2, 5, 90)))
+[(0, 1, 1), (1, 2, 3), (2, 3, 7), (5, 5, 31), (90, 13, 8191)]
+>>> from math import isqrt
+>>> all(p % k for p in (3, 7, 31, 8191) for k in range(2, isqrt(p) + 1))
+True
+
+```
+
+Trial division confirms that all four lengths above 1 are prime.
+[Nesterenko and Shorey, §1](https://matwbn.icm.edu.pl/ksiazki/aa/aa83/aa8345.pdf#page=1)
+derive 31 and 8191 as numbers written with all ones in base 2 and
+with three ones in a different base $t\gt1$. Their conditions
+exclude $t=1$ and $t=2$. [Banwait](https://arxiv.org/abs/2604.09808)
+previously formalized the Ramanujan–Nagell theorem in Lean.
+The paper gives an elementary proof following Theorem 1c.
+
+[Euler’s quadratic](https://www.math.uni-bielefeld.de/~sieben/Rechnen/Bernoulli.pdf#page=69)
+$Q_{41}$ gives primes for $t=0,\ldots,39$ after shifting Euler’s
+input by one. Yet **no input gives a complete run**. That would
+require $x^2+167=2^k$ with $x=2t+1$ and $k=d+2$. Modulo 7,
+$x^2\equiv2^k+1$. Of the possibilities $2,3,5$ only 2 is a
+square modulo 7, so $3\mid k$. Then $2^k\equiv\pm1\pmod9$.
+Subtracting $167\equiv5\pmod9$ leaves 3 or 5, neither a square
+modulo 9. So at any chosen depth either parity can give the
+requested initial ones, yet the row must still be present.
+
+#### What changes in degree three?
+
+Keep $a=b=c=1$ and raise $r$ to 3. For $C(t)=t^3+t+1$ a
+complete run requires
+
+```math
+C(t)+1=(t+1)(t^2-t+2)=2^d.
+```
+
+Both positive factors must be powers of two. If $t+1\ge8$, then
+$t\equiv7\pmod8$, so the second factor is 4 modulo 8 and exceeds
+4. No power of two does that. The remaining possibilities
+$t+1=1,2,4$ all work.
+
+```pycon
+>>> def cubic(t):
+...     return t**3 + t + 1
+>>> list(complete_runs(cubic, (0, 1, 3)))
+[(0, 1, 1), (1, 2, 3), (3, 5, 31)]
+
+```
+
+Adding the missing square term gives the geometric sum
+$1+t+t^2+t^3=(t+1)(t^2+1)$. Both factors exceed 1 for $t\ge1$.
+At $t=2$ this gives 15, a composite length with four ones and a
+complete run. The prime length 47 fails the stopping test. Neither
+property implies the other.
+
+#### Where Lean checks the argument
+
+[Lines.lean](../lean/LatticeFiltration/Sieve/Lines.lean) proves the coefficient and axis tests.
+[Polynomial.lean](../lean/LatticeFiltration/Sieve/Polynomial.lean) checks the lifting rule
+and rules out Euler’s quadratic modulo 63. For the three-term sum,
+[Repunit.lean](../lean/LatticeFiltration/Sieve/Repunit.lean) proves the list and the four
+primality claims using [Nagell.lean](../lean/LatticeFiltration/Sieve/Nagell.lean). That proof
+combines [descent on integer pairs](../lean/LatticeFiltration/Sieve/Descent.lean) with
+[lifting modulo powers of seven](../lean/LatticeFiltration/Sieve/Seven.lean).
+[Cubic.lean](../lean/LatticeFiltration/Sieve/Cubic.lean) proves the cubic classification.
 
 ## 2. Count events before taking inner products
 
