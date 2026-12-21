@@ -1143,3 +1143,19 @@ determines. `reconstruct` verifies the reverse recurrence and
 The model assumes independent choices and uses the positive degree
 sum at each live size. It checks the degree cancellation and the
 nonnegative roots of the rational probabilities.
+
+## CXCVI — Dyadic scale energy and cancellation controls
+
+[CriticalScale.lean](LatticeFiltration/Sieve/CriticalScale.lean) proves
+the finite multiple count (`eventCount_eq`), its complete-cycle halving
+(`periodEnergy_halves`), the cleared butterfly identity, the two-factor
+square defect and rational positive-amplitude uniqueness. Its exact
+rational polynomial has two zeros at dilation moduli different from
+the energy-matching value. The `four_cell_floor` and `four_cell_bit`
+relations annihilate every dyadic floor/bit on four consecutive
+unit-cell labels; `four_cell_target` rejects the step target.
+The [chapter](../doc/critical-scale.md) lifts this finite relation to
+a bounded continuous functional, and derives the analytic estimates
+and Mellin identities on paper. This file does not use or prove
+any zeta theorem, formalize complex Mellin analysis, or certify
+the independent Python implementation.
