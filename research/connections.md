@@ -5,6 +5,21 @@
 For each connection, name the operation that transfers between examples.
 Write down one thing that changes and a test that could expose the change.
 
+## From axes to probabilities
+
+[The origin lattice](../doc/probability-root.md) keeps the two groups
+on separate axes. A directed comparison says that one enters no later
+than the other. Subtract the comparison graph from the requested
+R to D arrows. Each surviving request marks one excess retained origin.
+
+To get numerical roots use the rank of the entry stage to look up
+its quotient volume. Equal orthogonal lengths let us recover the
+common count in that block. The walk supplies the normalization.
+The [word lattice](../doc/word-origins.md) can have overlapping columns,
+so its first direction can be a combination such as L − 2R.
+
+[See the two graphs](../doc/filter-arrows.md) · [A failed shortcut](failures.md#one-pass-through-a-filter)
+
 ## From subtraction to the gaps in a word
 
 Use one b to divide the a’s into left and right sets. For a selection

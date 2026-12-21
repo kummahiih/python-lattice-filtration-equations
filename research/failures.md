@@ -6,6 +6,29 @@ Keep the claim that failed, the exact observation allowed and the
 smallest counterexample found so far. Where possible, change one rule
 and try again. Word counts below allow gaps between letters.
 
+## One pass through a filter
+
+**Guess.** As in the two-root product, visit each axis once and keep
+a flip only if it reduces the number of violations.
+
+**Counterexample.** At cutoff 9 the one-draw filter has blocks of
+sizes 3, 4 and 1. Call the middle labels a, b, c, d and the last
+label e. Choose the first block plus c, d, e. There are six violations.
+Try c, e, d, a, b in that order. Dropping c would keep six, so
+leave it. Dropping e leaves four and dropping d leaves three. Neither
+a nor b helps. The first block is already correct. A second visit
+to c removes all three violations.
+
+**Change.** Repeat until no improvement is possible. This always
+reaches a stage for the [directed order graph](../doc/filter-arrows.md).
+For a choice with a violation, pick an earliest missing axis and a
+latest selected axis. Let p count missing axes in the first of their
+blocks and q count selected axes in the second. Adding the missing
+axis creates at most p − 1 violations and removes at least q.
+Dropping the selected axis creates at most q − 1 and removes at
+least p. At least one move strictly improves the integer count.
+This works even when both axes belong to one block.
+
 ## Adding a third factor
 
 **Guess.** Add a third symmetric difference factor to get three roots.

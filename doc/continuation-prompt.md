@@ -1,5 +1,14 @@
 # Research continuation prompt
 
+## Directed arrows · 21 December 2026
+
+[CXCIX](filter-arrows.md) compares marked stages on a shared frame.
+Try [the four-axis question](../research/questions.md#which-two-arrows-disappear)
+before reading the proof. A change in the comparison graph identifies
+the old requirements a new stage violates. For numerical probability
+roots keep the quotient volumes and the normalization. Next test how
+much metric information a marked word filter needs.
+
 ## Category equations · 21 December 2026
 
 [CXCVIII](discard-roots.md) uses subtraction to test selections.

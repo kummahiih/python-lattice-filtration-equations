@@ -134,3 +134,9 @@
      with `python -m lattice_filtration_equations.discard_roots` and
      [word_cuts.py](../../src/lattice_filtration_equations/word_cuts.py)
      with `python -m lattice_filtration_equations.word_cuts`.
+
+199. [CXCIX — Which arrows does a lattice filtration give us?](../filter-arrows.md)
+     Draw the directed order on the marked axes. Subtract two networks
+     to find the requirements lost when a tie splits. Run
+     [filter_arrows.py](../../src/lattice_filtration_equations/filter_arrows.py)
+     with `python -m lattice_filtration_equations.filter_arrows`.

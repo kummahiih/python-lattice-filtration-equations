@@ -5,6 +5,19 @@
 Record the smallest example that shows the effect. Say which part is
 proved and which part was checked on examples.
 
+## When a tie splits
+
+At cutoff 12 with arrivals 5 and 7, changing from one draw to two
+removes R₅ → R₇ and D₅ → R₇. These are precisely the missing
+requirements for the new rank-two stage in the old filter.
+
+With independent draws grouped by deletion parity, the comparison
+graph stays fixed from draw two onward. The probabilities can keep
+changing. At arrival 3 and cutoffs 12 and 18, one-draw comparisons
+also agree, but the roots are 1/23 and 3/80 respectively.
+
+[Derivation](../doc/filter-arrows.md) · [Read the order and lengths separately](connections.md#from-axes-to-probabilities)
+
 ## Which selections can be roots?
 
 The product `(X-A)*(X-B)` draws one arrow per pair of exceptions.

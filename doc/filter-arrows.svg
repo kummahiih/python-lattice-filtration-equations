@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title description">
+  <title id="title">Two arrows disappear when the tie splits</title>
+  <desc id="description">At cutoff 12 with arrivals 5 and 7 only, an arrow points from u to v when u enters the filtration no later than v. Self-loops are hidden. With one draw D7 enters first and R7, R5 and D5 enter together. With two draws R7 enters before R5 and D5. The reverse arrows R5 to R7 and D5 to R7 disappear. Shading groups tied axes.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto" viewBox="0 0 16 16">
+      <path d="M1 1L15 8L1 15L4 8Z" fill="#204766"/>
+    </marker>
+    <marker id="loss" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto" viewBox="0 0 16 16">
+      <path d="M1 1L15 8L1 15L4 8Z" fill="#BC431B"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; fill: #112F47 }
+      .title { font-size: 34px; font-weight: bold }
+      .intro { font-size: 21px; fill: #36556B }
+      .heading { font-size: 27px; font-weight: bold }
+      .ranks { font-size: 22px; text-anchor: end; fill: #36556B }
+      .key { font-size: 20px; text-anchor: middle; fill: #36556B }
+      .card { fill: white; stroke: #CBD9E3; stroke-width: 2 }
+      .group { fill: #DDF4EE; stroke: #78B8AC; stroke-width: 2 }
+      .edge { stroke: #204766; stroke-width: 3.6; marker-end: url(#arrow); fill: none }
+      .lost { stroke: #BC431B; stroke-width: 4; stroke-dasharray: 9 5; marker-end: url(#loss); fill: none }
+      .node { fill: white; stroke: #204766; stroke-width: 3 }
+      .name { font-size: 29px; font-weight: bold; text-anchor: middle }
+      .legend { font-size: 21px; fill: #21475B }
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#F3F7FA"/>
+  <text class="title" x="30" y="52">Two arrows disappear when the tie splits</text>
+  <text x="1248" y="50" text-anchor="end" font-size="21" font-weight="bold">N = 12  ·  Arrivals 5 and 7</text>
+  <text class="intro" x="32" y="95">An arrow u → v means u enters no later than v. Ties give arrows both ways. Self-loops are hidden.</text>
+
+  <g transform="translate(30 125)">
+    <rect class="card" width="600" height="540" rx="22"/>
+    <text class="heading" x="26" y="45">One draw</text>
+    <text class="ranks" x="574" y="44">Ranks  0 → 1 → 4</text>
+    <path d="M26 66H574M26 480H574" stroke="#D7E3EB" stroke-width="2"/>
+    <path class="group" d="M264 218Q300 190 336 218L506 366C548 401 523 463 470 463H130C77 463 52 401 94 366Z"/>
+    <g class="edge">
+      <path d="M300 161V217"/>
+      <path d="M266 139C162 191 130 263 130 365"/>
+      <path d="M334 139C438 191 470 263 470 365"/>
+      <path d="M283 294L169 389"/>
+      <path d="M317 294L431 389"/>
+      <path d="M167 397H428"/>
+      <path d="M433 419H172"/>
+    </g>
+    <g class="lost">
+      <path d="M145 373L261 280"/>
+      <path d="M455 373L339 280"/>
+    </g>
+    <g class="node">
+      <circle cx="300" cy="122" r="34"/>
+      <circle cx="300" cy="260" r="34"/>
+      <circle cx="130" cy="408" r="34"/>
+      <circle cx="470" cy="408" r="34"/>
+    </g>
+    <g class="name">
+      <text x="300" y="131">D₇</text>
+      <text x="300" y="269">R₇</text>
+      <text x="130" y="417">R₅</text>
+      <text x="470" y="417">D₅</text>
+    </g>
+    <text class="key" x="300" y="518">R means retained. D means deleted.</text>
+  </g>
+
+  <g transform="translate(650 125)">
+    <rect class="card" width="600" height="540" rx="22"/>
+    <text class="heading" x="26" y="45">Two draws</text>
+    <text class="ranks" x="574" y="44">Ranks  0 → 1 → 2 → 4</text>
+    <path d="M26 66H574M26 480H574" stroke="#D7E3EB" stroke-width="2"/>
+    <rect class="group" x="75" y="353" width="450" height="110" rx="55"/>
+    <g class="edge">
+      <path d="M300 161V217"/>
+      <path d="M266 139C162 191 130 263 130 365"/>
+      <path d="M334 139C438 191 470 263 470 365"/>
+      <path d="M283 294L169 389"/>
+      <path d="M317 294L431 389"/>
+      <path d="M167 397H428"/>
+      <path d="M433 419H172"/>
+    </g>
+    <g class="node">
+      <circle cx="300" cy="122" r="34"/>
+      <circle cx="300" cy="260" r="34"/>
+      <circle cx="130" cy="408" r="34"/>
+      <circle cx="470" cy="408" r="34"/>
+    </g>
+    <g class="name">
+      <text x="300" y="131">D₇</text>
+      <text x="300" y="269">R₇</text>
+      <text x="130" y="417">R₅</text>
+      <text x="470" y="417">D₅</text>
+    </g>
+    <text class="key" x="300" y="518">R means even deletions. D means odd deletions.</text>
+  </g>
+
+  <rect class="group" x="55" y="698" width="52" height="24" rx="12"/>
+  <text class="legend" x="125" y="718">Shading groups axes that enter together.</text>
+  <path class="lost" d="M671 710H729"/>
+  <text class="legend" x="750" y="718">Only R₅ → R₇ and D₅ → R₇ disappear.</text>
+</svg>

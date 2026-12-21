@@ -5,6 +5,19 @@
 Start with one small example. Guess what will happen before opening the calculation.
 A useful answer can be a pair of objects that look the same to the current test.
 
+## Which two arrows disappear?
+
+At cutoff 12 use arrivals 5 and 7. Draw one arrow from every axis
+to each axis entering at the same time or later. Skip the loops.
+
+- First D₇ enters alone. Then R₇, D₅ and R₅ enter together.
+- Now let R₇ enter after D₇ and before the other two.
+
+Which arrows disappeared? Try selecting just D₇ and R₇. Which
+omitted axes point into this selection before and after the change?
+
+[See the diagram](../doc/filter-arrows.md) · [Check the result](observations.md#when-a-tie-splits)
+
 ## Can you choose the roots?
 
 There are three labels, a, b and c. Take a selection X and build an
@@ -49,6 +62,14 @@ Will it be short enough to create an extra stage?
 [Check the calculation](../doc/word-origins.md#what-if-one-side-is-more-likely)
 
 ## Open in this project
+
+### How much of the metric must we keep?
+
+In the [word experiment](../doc/filter-arrows.md#word-probabilities-can-need-a-mixed-direction)
+keep both letter totals, the first direction if there is a split,
+and the squared covolume of every stage. Can two different pooled
+report tables still give the same data? Try words with two a’s.
+What extra measurement would distinguish the tables?
 
 ### How much does an arrow count tell us?
 
