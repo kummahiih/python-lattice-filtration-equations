@@ -265,8 +265,8 @@ Every strictly increasing list of nonnegative integer block counts
 comes from one such choice. Put $w_0=h_1$ and
 $w_i=h_{i+1}-h_i$ for $1\le i\lt k$. Only the initial multiplicity
 may be zero. If all labels must have positive counts, one copy of
-each ticket gives the smallest possible population. Indeed the
-$j$th distinct positive integer count is at least $j$.
+each ticket gives the smallest possible population. The first count
+is at least one, and each step adds at least one. So $h_j\ge j$.
 
 The total population may also include outcomes with no reported
 label. It must be positive and cover all the labelled tickets.
