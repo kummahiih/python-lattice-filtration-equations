@@ -8,14 +8,16 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 ## Research papers
 
-| Paper | certXiv | Companion code |
-| --- | --- | --- |
-| [Canonical filtrations of dyadic sieve probability roots](paper/root-tower/README.md) | [2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) | [Lean and Python](https://github.com/kummahiih/lattice-root-probability-prime-sieve) |
-| [Moving sieve boundaries and the mean square of the Riemann zeta function](paper/sieve-mean-square/README.md) | [2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) | [Lean and Python](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5) |
-| [Quantum Error Correction on Least-Prime-Factor Supports](paper/quantum-sieve/README.md) | [2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) | [Lean and Python](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) |
-| [Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](paper/README.md#reconstructing-ordered-prime-sieves-from-stationary-random-walk-agreements) | [2612.00128v3](https://certxiv.org/abs/certxiv:2612.00128v3) | [Lean and Python](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d) |
-| [Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](paper/README.md#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) | [2612.00067v2](https://certxiv.org/abs/certxiv:2612.00067v2) | [Python](https://github.com/kummahiih/arithmetic-flag-control-verification) |
-| [Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants](paper/README.md#online-lattice-geometry-of-words) | [2612.00054v2](https://certxiv.org/abs/certxiv:2612.00054v2) | [Python](https://github.com/kummahiih/online-word-lattice-verification) |
+| Paper | certXiv | Zenodo | Companion code |
+| --- | --- | --- | --- |
+| [Canonical filtrations of dyadic sieve probability roots](paper/root-tower/README.md) | [2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) | **To do** | [Lean and Python](https://github.com/kummahiih/lattice-root-probability-prime-sieve) |
+| [Moving sieve boundaries and the mean square of the Riemann zeta function](paper/sieve-mean-square/README.md) | [2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) | **To do** | [Lean and Python](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5) |
+| [Quantum Error Correction on Least-Prime-Factor Supports](paper/quantum-sieve/README.md) | [2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) | [25420109](https://doi.org/10.5281/zenodo.25420109) | [Lean and Python](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) |
+| [Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](paper/README.md#reconstructing-ordered-prime-sieves-from-stationary-random-walk-agreements) | [2612.00128v3](https://certxiv.org/abs/certxiv:2612.00128v3) | [25419852](https://doi.org/10.5281/zenodo.25419852) | [Lean and Python](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d) |
+| [Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](paper/README.md#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) | [2612.00067v2](https://certxiv.org/abs/certxiv:2612.00067v2) | [25158318](https://doi.org/10.5281/zenodo.25158318) | [Python](https://github.com/kummahiih/arithmetic-flag-control-verification) |
+| [Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants](paper/README.md#online-lattice-geometry-of-words) | [2612.00054v2](https://certxiv.org/abs/certxiv:2612.00054v2) | [24988676](https://doi.org/10.5281/zenodo.24988676) | [Python](https://github.com/kummahiih/online-word-lattice-verification) |
+
+**To do** marks papers awaiting a Zenodo link. See the [archived versions](paper/README.md#zenodo-archives) for earlier deposits and differences in version numbering.
 
 The [paper index](paper/README.md) collects PDFs, worked chapters, earlier editions and verification instructions.
 It also covers the manuscripts on [ordered sieve pruning](paper/sieve-family/README.md) and [stationary coincidences](paper/divisibility-walk/README.md).
