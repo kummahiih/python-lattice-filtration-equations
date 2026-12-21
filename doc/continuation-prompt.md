@@ -1,5 +1,14 @@
 # Research continuation prompt
 
+## A filtration in one word · 21 December 2026
+
+[CC](filtration-words.md) starts with two five-letter words. Find
+their legal cuts. Treat each missing label in a solution as a separate
+outcome. This gives a diagonal probability lattice with exactly the
+marked stages we started with. Use the complete comparison graph for
+subtraction between filters. Keep the support sizes and the population
+to recover the original probabilities. [Next question](../research/questions.md#can-we-read-the-counts-without-the-denominator)
+
 ## Directed arrows · 21 December 2026
 
 [CXCIX](filter-arrows.md) compares marked stages on a shared frame.

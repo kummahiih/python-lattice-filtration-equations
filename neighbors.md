@@ -461,3 +461,21 @@ Compare the [ordinary state law](doc/categorical-foundations.md),
 The chapter translates these results to an ordinary category expression
 with one flat input. Its observations include all directed arrows and
 both ports. The bound counts probes and makes no running time claim.
+
+## Words for filtrations
+
+[Chapter CC](doc/filtration-words.md) uses the graph of prerequisites
+from [CXCIX](doc/filter-arrows.md). For the underlying graph problem
+see A. V. Aho, M. R. Garey and J. D. Ullman,
+[The Transitive Reduction of a Directed Graph](https://doi.org/10.1137/0201008),
+SIAM Journal on Computing 1 (1972), Theorem 2
+([reading copy](https://www.cs.tufts.edu/comp/150FP/archive/al-aho/transitive-reduction.pdf)).
+Their reduction replaces each nonsingleton strongly connected component
+by a cycle and uses a reduced graph between components. They consider
+positive-length paths. For our prerequisite test a vertex always
+requires itself, so loops have no effect.
+
+The chapter specializes to ordered blocks, spells the cycles and
+connecting arrows as one word, and uses the missing labels of each
+solution to construct a finite probability experiment. No priority
+claim is made.

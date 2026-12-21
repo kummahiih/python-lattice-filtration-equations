@@ -5,6 +5,19 @@
 For each connection, name the operation that transfers between examples.
 Write down one thing that changes and a test that could expose the change.
 
+## From solutions to a probability lattice
+
+The [directed filter](../doc/filter-arrows.md) tests a selection by
+looking for missing prerequisites. A [short word](../doc/filtration-words.md)
+keeps the solutions. The solutions recover reachability. A label
+entering in stage j is absent from exactly j solutions. Give each
+absence a distinct coordinate and the unit-offset Gram has diagonal
+entry j + 1. The original order follows.
+
+Distinguish a missing label in a solution from a missing arrow in a
+graph. The first builds the probability experiment. The second can
+tell us which ties have split.
+
 ## From axes to probabilities
 
 [The origin lattice](../doc/probability-root.md) keeps the two groups

@@ -6,6 +6,21 @@ Keep the claim that failed, the exact observation allowed and the
 smallest counterexample found so far. Where possible, change one rule
 and try again. Word counts below allow gaps between letters.
 
+## Subtracting short words
+
+**Guess.** If the words give the right stages, subtracting their
+graphs will tell us which dependencies changed.
+
+**Counterexample.** Replace `abcdb` by `abcdc`. The second word has
+a direct arrow d → c. The first word already has the path d → b → c.
+The complete graphs gain no comparison and lose c → b and d → b.
+
+**Change.** Restore all comparisons from the solutions before
+subtracting. Keep the short word for testing whether a selection
+is a stage.
+
+[Run the example](../doc/filtration-words.md#5-return-to-the-sieve)
+
 ## One pass through a filter
 
 **Guess.** As in the two-root product, visit each axis once and keep

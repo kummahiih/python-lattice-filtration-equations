@@ -5,6 +5,17 @@
 Start with one small example. Guess what will happen before opening the calculation.
 A useful answer can be a pair of objects that look the same to the current test.
 
+## Can one letter create a stage?
+
+Write `abcdb`. Cut it so that no letter occurs on both sides.
+Write down the distinct letters on the left of each legal cut,
+including the two ends. Now repeat with `abcdc`.
+
+What new choice became possible? How many letters do you need
+to make exactly the same choices if every label must occur?
+
+[See the cuts](../doc/filtration-words.md) · [Check the counts](observations.md#seven-tickets-from-three-solutions)
+
 ## Which two arrows disappear?
 
 At cutoff 12 use arrivals 5 and 7. Draw one arrow from every axis
@@ -62,6 +73,16 @@ Will it be short enough to create an extra stage?
 [Check the calculation](../doc/word-origins.md#what-if-one-side-is-more-likely)
 
 ## Open in this project
+
+### Can we read the counts without the denominator?
+
+Keep the marked order and the exact nonnegative probability roots.
+In a uniform experiment with disjoint label supports, which population
+sizes and integer counts can give those observations? Start with
+1/7, 2/7, 2/7, 2/7. Now allow outcomes that carry no label and try
+0, 1/46, 1/46, 1/46. What changes if we also know one block length?
+
+[How the experiment is built](../doc/filtration-words.md#4-turn-the-solutions-into-probability-roots)
 
 ### How much of the metric must we keep?
 

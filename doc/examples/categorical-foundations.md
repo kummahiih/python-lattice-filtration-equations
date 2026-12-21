@@ -140,3 +140,9 @@
      to find the requirements lost when a tie splits. Run
      [filter_arrows.py](../../src/lattice_filtration_equations/filter_arrows.py)
      with `python -m lattice_filtration_equations.filter_arrows`.
+
+200. [CC — A lattice filtration as the solutions of one equation](../filtration-words.md)
+     Read the legal cuts of a shortest word. Rebuild a probability
+     lattice from the solutions. Run
+     [filtration_words.py](../../src/lattice_filtration_equations/filtration_words.py)
+     with `python -m lattice_filtration_equations.filtration_words`.
