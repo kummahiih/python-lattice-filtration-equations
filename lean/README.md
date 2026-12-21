@@ -1035,6 +1035,10 @@ classification and decoder. Lean does not verify the Python implementation.
 
 [MeanSquare](LatticeFiltration/Sieve/MeanSquare.lean) selects the hub and reverse traversals, checks the first sieve step and counts ordered pairs of reports with replacement. For an odd arrival of at least three, `Sieve.MeanSquare.walker_reconstruction` proves that enough successive differences of integer roots recover the row length. The [paper](../paper/sieve-mean-square/README.md) supplies the stationary sampling argument and the analytic estimates. See the [standalone project and replay record](https://github.com/kummahiih/Probability-root-prime-sieve/tree/030d89896b246a3d94a23a2975e74e39d0cee950/lean), [claim map](../paper/sieve-mean-square/CLAIM_MAP.md) and [independent Python checks](../verify_sieve_mean_square.py).
 
+## CXCIV — Marked axes in the probability-root example
+
+[RootFlag](LatticeFiltration/Sieve/RootFlag.lean) counts distinct positive integer squared lengths up to a threshold. Given the upper length in the list, `entry_gap` proves that the difference in entry counts equals the gap for equal or consecutive lengths. `origin_bit` and `history_bit` specialize this to the two origin counts and ordered-pair counts, with a common offset. The [example](../doc/probability-root.md) constructs the diagonal metric in Python. Its graph interpretation, the canonical filtration algorithm and the jump-lattice argument are outside these declarations.
+
 ## CXCI — Recovery with overlapping errors
 
 [Chapter CXCI](../doc/sieve-overlap.md) allows vacancies within the
