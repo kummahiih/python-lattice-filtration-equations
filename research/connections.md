@@ -5,6 +5,15 @@
 For each connection, name the operation that transfers between examples.
 Write down one thing that changes and a test that could expose the change.
 
+## From a block measurement to the population
+
+[CXCIX](../doc/filter-arrows.md#how-to-keep-the-numerical-values)
+reads a count from a squared quotient covolume. [CC](../doc/filtration-words.md#which-numbers-were-lost)
+turns differences of counts into ticket weights. [CCI](../doc/population-counts.md)
+connects the two. A positive count and its exact probability root
+give the population by division. Multiplying every root by that
+population recovers the counts for every block.
+
 ## From solutions to a probability lattice
 
 The [directed filter](../doc/filter-arrows.md) tests a selection by

@@ -1,3 +1,4 @@
+import LatticeFiltration.PopulationCounts
 import LatticeFiltration.FiltrationWords
 import LatticeFiltration.FilterArrows
 import LatticeFiltration.DiscardRoots

@@ -1237,3 +1237,19 @@ preserve the supplied entry order.
 minimality argument, disjoint ticket model and weighted inverse.
 These are written proofs. The Lean file does not verify the category
 operators or the diagonal filtration solver.
+
+## CCI — Can we recover the counts without the denominator?
+
+[PopulationCounts.lean](LatticeFiltration/PopulationCounts.lean) takes
+one reduced nonnegative fraction per label. `fits_iff` characterizes
+integer counts by divisibility by the least common multiple of the
+denominators. `count_iff` forces each scaled count. `population_iff`
+checks the disjoint support bound at the smallest population and
+classifies all positive populations, allowing unlabelled outcomes.
+`exhaustive_iff` covers the case where every outcome carries a label.
+
+`order_iff` gives invariance of the unit-offset comparisons.
+`block_iff` characterizes when two scales give the same squared quotient
+covolume under the equal orthogonal length formula. [Chapter CCI](../doc/population-counts.md)
+justifies the probability and lattice interpretations. Lean does not
+construct the supports or verify the Python implementation.

@@ -5,6 +5,16 @@
 Record the smallest example that shows the effect. Say which part is
 proved and which part was checked on examples.
 
+## Two bags with the same roots
+
+Double every ticket in the seven-ticket experiment. The counts
+become 2, 4, 4, 4 and the population becomes 14. The probability
+roots and the legal cuts of `abcdb` stay the same. The squared
+length of b changes from three to five. That one reading identifies
+the second bag if we know which axis we measured.
+
+[Why every multiple works](../doc/population-counts.md#which-populations-work)
+
 ## Seven tickets from three solutions
 
 The solutions of the word `abcdb` are the empty choice, a and abcd.

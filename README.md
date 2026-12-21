@@ -123,6 +123,7 @@ mindmap
       Word positions and probability root filtrations
       Categorical equation solving
       Subtraction and exact roots for selections
+      Recovering counts from marked probability roots
       Factored and lazy metrics
       Certified rewrites
     Euclidean lattice arithmetic
@@ -193,7 +194,7 @@ mindmap
 - [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
-- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CC
+- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCI
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXVI, CXCII
@@ -300,6 +301,10 @@ for contributors and coding agents.
 ## Research directions
 
 [Questions to try](research/questions.md) · [Observations](research/observations.md) · [Connections](research/connections.md) · [Failed ideas](research/failures.md)
+
+[Can we recover the counts without the denominator?](doc/population-counts.md)
+Find every population consistent with the probability roots and see
+when one lattice measurement determines the original counts.
 
 [A filtration as the solutions of one equation](doc/filtration-words.md)
 Change the last letter of a word to create a stage. Build a probability

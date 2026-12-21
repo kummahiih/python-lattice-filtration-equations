@@ -6,6 +6,20 @@ Keep the claim that failed, the exact observation allowed and the
 smallest counterexample found so far. Where possible, change one rule
 and try again. Word counts below allow gaps between letters.
 
+## Mistaking the least population for the original one
+
+**Guess.** The least common multiple of the reduced denominators
+gives the population that generated the observations.
+
+**Counterexample.** At cutoff 12, keep arrival 3 alone. Both
+roots are 1/23. The two counts are actually 2 and 2 out of 46.
+The reduced fractions have lost a common factor of two.
+
+**Change.** Keep all positive multiples until a measurement
+distinguishes them. The squared quotient covolume is nine here.
+
+[Run the reconstruction](../doc/population-counts.md#recover-the-original-sieve-population)
+
 ## Subtracting short words
 
 **Guess.** If the words give the right stages, subtracting their
