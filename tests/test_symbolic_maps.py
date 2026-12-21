@@ -58,6 +58,39 @@ class SymbolicMapTests(unittest.TestCase):
         self.assertTrue(any("inverse-" in w.rule for w in r.witnesses))
         self.assertEqual(str(r.expression),"(inv(b) ; q)")
 
+    def test_inverse_extraction_preserves_both_representatives(self):
+        x,a,y,z=(Lattice(label,((1,),)) for label in "XAYZ")
+
+        def m(source,target,k):
+            return atom("m",LatticeMap(source,target,((k,),)))
+
+        total=m(x,y,2)+m(x,y,-1)
+        path=m(x,a,1).then(m(a,y,1))
+        tail=m(y,z,1)
+        self.assertTrue(prove_equal(total,path))
+        with self.assertRaises(ValueError):
+            total.inverse()
+        for objective in ("compact","factored"):
+            for terms in ((total,path.inverse()),(path.inverse(),total),
+                          (total.then(tail).dual(),path.then(tail).dual().inverse())):
+                with self.subTest(objective=objective,first=str(terms[0])):
+                    graph=TransformationEGraph()
+                    keys=[graph.add(t) for t in terms]
+                    extracted=graph.extract_all(objective)
+                    self.assertEqual(set(extracted),set(range(len(graph.values))))
+                    for key,term in zip(keys,terms):
+                        self.assertTrue(prove_equal(graph.extract(key,objective),term))
+                    for key,value in enumerate(graph.values):
+                        self.assertEqual(extracted[key].value,value)
+
+            # The sum is cheapest (tied for compact), but only the path
+            # can replace the longer certified child of the inverse.
+            expr=total.then(path.then(identity(y)).inverse())
+            result=solve_maps(expr,objective=objective,max_rounds=0)
+            self.assertTrue(result.verify())
+            self.assertEqual(result.expression,total.then(path.inverse()))
+            self.assertLess(result.cost,result.original_cost)
+
     def test_factorization_and_budget(self):
         f,g=self.f,self.g
         expr=linear_sum(f.then(f),g.then(f))
