@@ -87,6 +87,10 @@ jobs:
               print(f"{name}=={actual}")
               if actual != wanted:
                   raise SystemExit(f"Unexpected version: {name}=={actual}, expected {wanted}")
+          # The CI lock already supplies mpmath, so check the wheel's own requirement too.
+          requirements = distribution("python-lattice-filtration-equations").requires or []
+          if "mpmath>=1.3.0" not in requirements:
+              raise SystemExit(f"Missing mpmath>=1.3.0 in project metadata: {requirements}")
           source = json.loads(distribution("python-category-equations").read_text("direct_url.json"))
           if (source["url"] != "https://github.com/kummahiih/python-category-equations.git"
                   or source["vcs_info"]["commit_id"] != "77fe468c8b05159eb74de25540d649afc9f26395"):

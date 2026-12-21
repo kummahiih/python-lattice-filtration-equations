@@ -4,7 +4,7 @@
 
 Three items deserve attention before relying on new results or cutting a release. An accepted fraction can change the computed Gram matrix, a typed rewrite can pass verification yet fail in a surrounding expression, and the CI audit misses its own installer. The [dependency assessment](vulnerability-assessment.md) gives the advisory evidence and exposure limits. No implementation, tests, pins or workflows changed in this review.
 
-**Follow-up.** The [CI audit changes](vulnerability-assessment.md#current-controls) address SEC-01 and SEC-02. The ordering below records the original review. SEC-03 and the correctness findings remain open.
+**Follow-up · 22 December 2026.** The [CI audit changes](vulnerability-assessment.md#current-controls) address SEC-01 and SEC-02. The [mpmath minimum](vulnerability-assessment.md#sec-03) addresses SEC-03 for normal installations. The ordering below records the original review. The correctness findings remain open.
 
 ## Recommended order of work
 
