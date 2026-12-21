@@ -1,10 +1,16 @@
 # Moving sieve boundaries and the mean square of the Riemann zeta function
 
-**Revision for v2 · 21 December 2026** · Pauli Rikula · Independent researcher
+**Published version 2 · 21 December 2026** · Pauli Rikula · Independent researcher
 
-[Published v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Public review](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review) · [Revised PDF, 18 pages](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [Twelve references](#references)
+[certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Source at publication](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5)
+
+[Local PDF, 18 pages](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [Twelve references](#references)
 
 [Proof and computation map](CLAIM_MAP.md) · [Lean proof](../../lean/LatticeFiltration/Sieve/MeanSquare.lean) · [Verification ZIP](sieve-mean-square-verification.zip) · [LaTeX](sieve-mean-square.tex) · [BibTeX](references.bib)
+
+**Cite this version.** Pauli Rikula (2026). “Moving sieve boundaries and the mean square of the Riemann zeta function.” *certXiv Journal of Certified and Reproducible Science*, vol. 1, article [certxiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2).
+
+[Finite reconstruction claim](https://certxiv.org/abs/certxiv:2612.00135v2#claim-walker-reconstruction) · [Score characterization](https://certxiv.org/abs/certxiv:2612.00135v2#claim-unique-report-score) · [Root transform](https://certxiv.org/abs/certxiv:2612.00135v2#claim-conditional-root-transform) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Review of v1](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review)
 
 ## What does the setup contribute?
 

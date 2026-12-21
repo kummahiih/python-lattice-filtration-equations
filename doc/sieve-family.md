@@ -2,7 +2,7 @@
 
 [Previous chapter](sieve-walk.md) · [Paper and proof guide](../paper/sieve-family/README.md) · [Runnable module](../src/lattice_filtration_equations/sieve_family.py) · [Offline replay](../verify_sieve_family.py)
 
-[Chapter CXCIII on meeting probabilities and the zeta mean square](sieve-mean-square.md) · [Revised paper](../paper/sieve-mean-square/README.md) · [Published v1](https://certxiv.org/abs/certxiv:2612.00135v1)
+[Chapter CXCIII on meeting probabilities and the zeta mean square](sieve-mean-square.md) · [Paper and proof guide for CXCIII](../paper/sieve-mean-square/README.md) · [certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2)
 
 The paper opens with a reconstruction theorem. When primes act in increasing
 order, the exact limiting probabilities of walker agreement recover the
