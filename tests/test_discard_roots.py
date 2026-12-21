@@ -81,6 +81,7 @@ class DiscardRootsTests(unittest.TestCase):
     def test_all_root_lists_on_three_labels(self):
         f = Frame("abc")
         candidates = tuple(subsets(f.labels))
+        representable = 0
         for family in subsets(candidates):
             closure = majority_closure(family)
             if closure != family:
@@ -89,9 +90,12 @@ class DiscardRootsTests(unittest.TestCase):
                 err = caught.exception
                 self.assertTrue(set(err.witnesses) <= family)
                 self.assertIn(err.forced, closure - family)
+            else:
+                representable += 1
             p = compile_roots(f, closure)
             actual = {s for s in candidates if context_equal(p(f.C(*s)), f.C())}
             self.assertEqual(actual, closure)
+        self.assertEqual(representable, 166)
 
     def test_probe_coverage_and_recovery(self):
         for n, k in [(1, 2), (2, 4), (3, 4), (4, 5), (8, 6), (32, 8)]:
