@@ -1208,3 +1208,18 @@ Neither model uses identity ports or literal dispatch. The
 [chapter](../doc/discard-roots.md) gives written arguments for the
 converse, covering array probes, determinant and word reconstruction.
 These files do not certify the Python compiler.
+
+## CXCIX — Directed arrows from a filtration
+
+[FilterArrows.lean](LatticeFiltration/FilterArrows.lean) starts with
+bounded positive entry indices. It proves that zero violations pick
+out exactly the stage sets. It gives the rectangle between neighbouring
+stages and identifies each lost arrow by a stage of the second order.
+It proves the reverse comparison for a unit gap, the parity recurrence
+for the difference, and separation of the two rounded half powers for
+different positive totals from exponent two on.
+
+The [chapter](../doc/filter-arrows.md) supplies the count arguments,
+the link to the marked sieve experiments and the reading of numerical
+roots. This model assumes the entries and counts. It does not construct
+the canonical flag or verify the Python implementation.
