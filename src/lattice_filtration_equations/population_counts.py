@@ -32,6 +32,13 @@ def _positive_integer(value):
     return value
 
 
+def _block_length_squared(quotient_det_squared, width):
+    length, exact = integer_nthroot(_positive_integer(quotient_det_squared), width)
+    if not exact:
+        raise ValueError("Squared quotient covolume is not a perfect block power")
+    return int(length)
+
+
 @dataclass(frozen=True)
 class CountFamily:
     """All positive integer multiples of the smallest compatible experiment."""
@@ -73,10 +80,7 @@ class CountFamily:
         """
         base = self.minimum.counts[self.labels.index(label)]
         width = self.minimum.counts.count(base)
-        length, exact = integer_nthroot(_positive_integer(quotient_det_squared), width)
-        if not exact:
-            raise ValueError("Squared quotient covolume is not a perfect block power")
-        return self.with_squared_length(label, int(length))
+        return self.with_squared_length(label, _block_length_squared(quotient_det_squared, width))
 
 
 def recover_counts(frame: Frame, stages, probability_roots, *, exhaustive=False) -> CountFamily:

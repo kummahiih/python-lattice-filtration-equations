@@ -1253,3 +1253,34 @@ classifies all positive populations, allowing unlabelled outcomes.
 covolume under the equal orthogonal length formula. [Chapter CCI](../doc/population-counts.md)
 justifies the probability and lattice interpretations. Lean does not
 construct the supports or verify the Python implementation.
+
+## CCII — What if the probability roots are rounded?
+
+[RoundedRoots.lean](LatticeFiltration/RoundedRoots.lean) proves that
+rounding halfway up is equivalent to a lower-inclusive, upper-exclusive
+test (`round_iff`) and derives the inclusive integer count bounds
+(`bounds_iff`). For ordered blocks with supplied count intervals and
+widths, `greedy_iff` proves that choosing the smallest permitted count
+at each step decides feasibility when unlabelled outcomes are allowed.
+
+`pair_iff` classifies every population through 50 for two tied labels
+reported as 0.04. `quotient_iff` adds the squared quotient covolume
+nine under the unit-offset formula. [Chapter CCII](../doc/rounded-roots.md)
+gives the lattice interpretation. The greedy proof allows unused
+capacity and does not verify exact-fill enumeration or Python execution.
+
+## CCIII — Can the possible counts be roots of a category equation?
+
+In [CountEquations.lean](LatticeFiltration/CountEquations.lean),
+`threshold_obstruction` applies majority closure from
+[LocalExpressions](LatticeFiltration/LocalExpressions.lean). Any
+expression in that model accepting all the exact-fill triples for the
+eight-outcome example on direct threshold bits also accepts (1, 3, 5).
+
+`prefix_iff` uses the ordinary graph operations and the word cut theorem
+to characterize the step selections. For a supplied nonempty table,
+`decoded_roots` proves that adding the selected signed differences to
+the first vector yields exactly the table rows. Lean numbers steps
+from zero. [Chapter CCIII](../doc/count-equations.md) describes the
+encoding and handles empty families. These proofs do not verify the
+Python compiler or the construction of the table.

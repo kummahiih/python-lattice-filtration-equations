@@ -5,6 +5,15 @@
 Record the smallest example that shows the effect. Say which part is
 proved and which part was checked on examples.
 
+## Twelve bags and two answers
+
+For two tied labels displayed as 0.04, the population can be
+23 through 28 or 45 through 50 under a cap of 50. The first six
+bags give one outcome per label and the other six give two.
+The [two-root equation](../doc/count-equations.md) sees the two
+count vectors. The [rounding intervals](../doc/rounded-roots.md)
+retain all twelve populations.
+
 ## Two bags with the same roots
 
 Double every ticket in the seven-ticket experiment. The counts

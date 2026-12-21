@@ -242,4 +242,4 @@ python -m unittest discover -s tests -p test_population_counts.py -v
 lake build LatticeFiltration.PopulationCounts
 ```
 
-[Next question](../research/questions.md#what-if-the-probability-roots-are-rounded) · [Example index](examples/categorical-foundations.md#subtraction-and-roots)
+[Next question](../research/questions.md#what-if-the-probability-roots-are-rounded) · [Rounded roots](rounded-roots.md) · [Example index](examples/categorical-foundations.md#subtraction-and-roots)

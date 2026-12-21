@@ -1,5 +1,14 @@
 # Research continuation prompt
 
+## Rounded counts as category roots · 21 December 2026
+
+[CCII](rounded-roots.md) lists all bounded populations and counts
+consistent with marked stages and rounded probability roots.
+[CCIII](count-equations.md) turns the distinct vectors into category
+roots. Direct threshold bits work for up to two blocks. Three blocks
+can force an impossible median. Signed changes along a word handle
+every finite list. [Next question](../research/questions.md#can-we-build-the-equation-before-listing-the-counts)
+
 ## Recovering counts · 21 December 2026
 
 [CCI](population-counts.md) recovers the smallest compatible population

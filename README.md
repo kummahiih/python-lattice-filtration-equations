@@ -124,6 +124,7 @@ mindmap
       Categorical equation solving
       Subtraction and exact roots for selections
       Recovering counts from marked probability roots
+      Rounded counts as roots of category equations
       Factored and lazy metrics
       Certified rewrites
     Euclidean lattice arithmetic
@@ -194,7 +195,7 @@ mindmap
 - [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
-- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCI
+- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCIII
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXVI, CXCII
@@ -301,6 +302,10 @@ for contributors and coding agents.
 ## Research directions
 
 [Questions to try](research/questions.md) · [Observations](research/observations.md) · [Connections](research/connections.md) · [Failed ideas](research/failures.md)
+
+[Can counts be roots of a category equation?](doc/count-equations.md)
+Start with [two rounded readings](doc/rounded-roots.md). Find the
+possible counts and see when the two-root equation works.
 
 [Can we recover the counts without the denominator?](doc/population-counts.md)
 Find every population consistent with the probability roots and see

@@ -6,6 +6,18 @@ Keep the claim that failed, the exact observation allowed and the
 smallest counterexample found so far. Where possible, change one rule
 and try again. Word counts below allow gaps between letters.
 
+## A vote that exceeds the budget
+
+**Guess.** Give each label a box for every count threshold. An
+ordinary equation can always accept exactly the possible counts.
+
+**Counterexample.** The bags (0, 3, 5), (1, 2, 5) and (1, 3, 4)
+have eight outcomes each. All display 0, 0, 1 to the nearest unit.
+The boxes vote for (1, 3, 5), which needs nine outcomes.
+
+**Change.** [Record signed steps between answers](../doc/count-equations.md#a-word-that-always-works)
+and ask which prefixes are legal.
+
 ## Mistaking the least population for the original one
 
 **Guess.** The least common multiple of the reduced denominators

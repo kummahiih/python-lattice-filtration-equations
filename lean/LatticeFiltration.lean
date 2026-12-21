@@ -1,3 +1,5 @@
+import LatticeFiltration.CountEquations
+import LatticeFiltration.RoundedRoots
 import LatticeFiltration.PopulationCounts
 import LatticeFiltration.FiltrationWords
 import LatticeFiltration.FilterArrows
