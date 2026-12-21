@@ -1,10 +1,11 @@
 import unittest
+from dataclasses import replace
 from itertools import product
 
 from category_equations import from_operator
 from lattice_filtration_equations.graph_completion import (
     example, balanced_deduction, complete_relations, complete_from_gram,
-    relation_pullback, framed_gram, carry_deduction, carry_example,
+    relation_pullback, framed_gram, carry_deduction, carry_example, PatternBudgetExceeded,
 )
 from lattice_filtration_equations.semantics import context_equal
 
@@ -63,6 +64,8 @@ class GraphCompletionTests(unittest.TestCase):
         self.assertTrue(context_equal(gd.result,d.result))
         for i in range(2):
             self.assertTrue(relation_pullback(d,i).is_isometric_embedding)
+            # Four patterns per column suffice even though 12 were tested.
+            self.assertTrue(relation_pullback(d,i,max_patterns=4).is_isometric_embedding)
         # Drop the second constraint: each column permits two e bits.
         amb = complete_relations(term,rows,cols,("d","e"),rel[:1])
         self.assertEqual((amb.status,amb.count),("ambiguous",8))
@@ -81,6 +84,31 @@ class GraphCompletionTests(unittest.TestCase):
                         for bits in product((0,1),repeat=4))
             self.assertEqual(d.count,brute)
             self.assertEqual(d.column_counts,tuple(2 if a else 1 for a in observed))
+
+    def test_pullback_replays_with_caller_budget(self):
+        _,_,C = from_operator(lambda a,b: None)
+        rows = tuple(range(13))
+        args = (C(),rows,("x",),rows,((1,)*13,))
+        with self.assertRaises(PatternBudgetExceeded):
+            complete_relations(*args,max_patterns=8191)
+        unique = complete_relations(*args,max_patterns=8192)
+        self.assertFalse(unique.verify())
+        self.assertTrue(unique.verify(max_patterns=8192))
+        with self.assertRaises(PatternBudgetExceeded):
+            relation_pullback(unique)
+        with self.assertRaises(PatternBudgetExceeded):
+            relation_pullback(unique,max_patterns=8191)
+        self.assertEqual(relation_pullback(unique,max_patterns=8192).pullback(),((13,),))
+        for limit in (0,-1,True,8192.0):
+            with self.subTest(limit=limit), self.assertRaisesRegex(ValueError,"positive pattern budget"):
+                relation_pullback(unique,max_patterns=limit)
+
+        # A small recorded test count cannot authorize a cheaper replay.
+        forged = replace(unique,pattern_tests=1)
+        with self.assertRaises(PatternBudgetExceeded):
+            relation_pullback(forged)
+        with self.assertRaisesRegex(ValueError,"verified unique completion"):
+            relation_pullback(forged,max_patterns=8192)
 
     def test_weighted_and_residual(self):
         I,O,C = from_operator(lambda a,b: None)
