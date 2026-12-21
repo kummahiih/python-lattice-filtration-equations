@@ -15,6 +15,9 @@ from sympy import floor, Rational
 from .geometry import Site, generator_labels, _scalar, _normal, geometric_from_operator
 
 
+_DEFAULT_VOICE = "default"
+
+
 def _number(value):
     value = _scalar(value)
     if value.is_number is not True:
@@ -42,7 +45,7 @@ class Note:
     onset: object
     pitch: object
     duration: object
-    voice: str = "default"
+    voice: str = _DEFAULT_VOICE
 
     def __post_init__(self):
         onset, pitch, duration = map(_number, (self.onset, self.pitch, self.duration))
@@ -57,19 +60,27 @@ class Note:
 def music_notes(term, *, origin=60, duration=Rational(1, 2)):
     """Compile exact finite endpoints into notes; no connector is executed.
 
-    Distinct labels are distinct voices. Absolute pitch is in MIDI
-    semitones (possibly fractional); origin=60 means middle C.
+    Explicit labels keep their voice names. Unlabeled endpoints share
+    the first unused name in "default", "default#1", "default#2", ...
+    Absolute pitch is in MIDI semitones. Origin 60 means middle C.
     Coordinates of different dimensions cannot be mixed in one term.
     """
     origin, duration = _number(origin), _positive(duration)
+    labels = generator_labels(term)
+    voices = {label.label for label in labels if isinstance(label, Site)}
+    implicit = _DEFAULT_VOICE
+    suffix = 1
+    while implicit in voices:
+        implicit = f"{_DEFAULT_VOICE}#{suffix}"
+        suffix += 1
     notes = []
-    for label in generator_labels(term):
+    for label in labels:
         v = label.coordinates if isinstance(label, Site) else label
         if len(v) not in (2, 3):
             raise ValueError("music needs two or three coordinates")
         notes.append(Note(v[0], _normal(v[1] + origin),
                           v[2] if len(v)==3 else duration,
-                          label.label if isinstance(label, Site) else "default"))
+                          label.label if isinstance(label, Site) else implicit))
     return tuple(sorted(notes, key=lambda n: (n.onset, n.pitch, n.duration, n.voice)))
 
 

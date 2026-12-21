@@ -29,6 +29,23 @@ class MusicTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             music_notes(C((0,0,0)))
 
+    def test_explicit_and_implicit_voices_at_one_site(self):
+        _,_,C = geometric_from_operator(2)
+        v = C((1,2))
+        tagged = l(v,"default")
+        self.assertEqual(music_notes(tagged)[0].voice,"default")
+        notes = music_notes(v+tagged)
+        self.assertEqual(tuple(n.voice for n in notes),("default","default#1"))
+        data = midi_bytes(notes,programs={"default":1,"default#1":2})
+        self.assertIn(bytes.fromhex("903e4c"),data)
+        self.assertIn(bytes.fromhex("913e4c"),data)
+        # Reserve explicit names throughout the term, including later beats.
+        other = l(C((2,3)),"default#1")
+        score = v+tagged+other+C((3,4))
+        self.assertEqual(tuple(n.voice for n in music_notes(score)),
+                         ("default","default#2","default#1","default#2"))
+        self.assertEqual(music_notes(score),music_notes(other+tagged+v+C((3,4))))
+
     def test_rhythm_exact(self):
         notes=music_notes(fibonacci_rhythm(24))
         phi=(1+sqrt(5))/2

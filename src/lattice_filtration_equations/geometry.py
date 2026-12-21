@@ -271,7 +271,11 @@ def l(term, label):
 
 
 def generator_gram(term):
-    """Exact Gram of all distinct geometric labels, including dependent ones."""
+    """Exact Gram indexed by generator_vectors(term), in that order.
+
+    Coincident sites share one coordinate vector even when their labels
+    differ. Distinct but linearly dependent vectors still get separate rows.
+    """
     basis = generator_vectors(term)
     return Matrix(len(basis), len(basis),
                   lambda i, j: _normal(sum(x*y for x, y in zip(basis[i], basis[j]))))
