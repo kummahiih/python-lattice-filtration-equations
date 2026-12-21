@@ -36,6 +36,10 @@ experiment. A b with no a on its left gives a legitimate zero.
 
 ## From a category equation to two columns
 
+A category term is a way to write a graph. Here `C` names a vertex,
+`*` connects vertices and `+` combines alternatives. The identity `I`
+lets us skip a position. This is how we allow gaps in a word.
+
 The [optional product](optional-factor-lattices.md) has one factor
 `C(label) + I` per letter. Give each occurrence its own label, the
 pair of its position and its letter. The edges now record **every**
@@ -50,8 +54,9 @@ C(I) * (C((0, 'a')) + I) * (C((1, 'b')) + I) * (C((2, 'a')) + I) * (C((3, 'b')) 
 
 ```
 
-At the $i$th b, count incoming edges from a’s and outgoing edges
-to a’s. Call the counts $l_i$ and $r_i$. Let $A$ count the a’s and
+Number the b’s from left to right. At each b, count incoming edges
+from a’s and outgoing edges to a’s. In row $i$ call these counts
+$l_i$ and $r_i$. Let $A$ count the a’s and
 $B$ count the b’s. Every row sums to $A$.
 
 Why call these **probability roots**? Fix the b for a moment. The
@@ -138,6 +143,11 @@ C(L0) * C(L1)
 [0, 2]
 
 ```
+
+Read the first equation from left to right. Start at the zero lattice
+`L0`. Add the integer multiples of the difference at `L1`. Include
+the full two-dimensional lattice at `L2`. For `baaab`, the full
+lattice is already `L1`.
 
 The chain expresses successive inclusions. The adjacent sum exposes
 the intermediate stage as a port. The last sum also connects the
@@ -304,8 +314,9 @@ the two orders, the right diagonal and the final arithmetic comparison.
 The shortest-direction argument and the four-letter recovery are
 written proofs. The [Python tests](../tests/test_word_origins.py) use
 independent position choices for both tables and direct subsequence
-counts through length eight. The explicit product stores all earlier
-and later pairs. Use it for small examples.
+counts through length eight on words containing both letters. The
+explicit product stores all earlier and later pairs. Use it for small
+examples.
 
 ```bash
 python -m lattice_filtration_equations.word_origins
