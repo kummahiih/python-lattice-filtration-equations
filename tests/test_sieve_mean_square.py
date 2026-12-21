@@ -12,9 +12,25 @@ class SieveMeanSquare(unittest.TestCase):
     def test_arrival_filter(self):
         self.assertEqual(ms.row_counts(12, 3), (2, 2, 8, 8))
         self.assertEqual(ms.row_counts(12, 3, hub=False), (1, 2, 5, 4))
+        self.assertEqual(ms.row_counts(12, 9), (1, 0, 1, 0))
         for n in (1, 2, 4, 13):
             with self.assertRaises(ValueError):
                 ms.row_counts(12, n)
+
+    def test_histogram(self):
+        # Three equally likely labels. Every bin has density 2 and width 1/6.
+        self.assertEqual(ms.meeting_histogram(12), {
+            7: (Fraction(1, 2), Fraction(2, 3), 2),
+            9: (Fraction(2, 3), Fraction(5, 6), 2),
+            11: (Fraction(5, 6), 1, 2),
+        })
+        # Retain the last cell in full even when the ratio exceeds one.
+        self.assertEqual(ms.meeting_histogram(3), {
+            3: (Fraction(2, 3), Fraction(4, 3), Fraction(3, 2)),
+        })
+        for bad in (2, 3.5):
+            with self.assertRaises(ValueError):
+                ms.meeting_histogram(bad)
 
     def test_dyadic_endpoints(self):
         self.assertEqual(ms.digit_sum(Fraction(15, 8), 3), Fraction(7, 8))
@@ -28,6 +44,13 @@ class SieveMeanSquare(unittest.TestCase):
         self.assertEqual(ms.jump_gram(12, 16), (15, -5))
         with self.assertRaises(ValueError):
             ms.jump_gram(4, 1)
+
+    def test_window_endpoints(self):
+        # At X=4 each of the rows 3,5,7 contributes one interior jump.
+        # Row 3 starts active. Only rows 5 and 7 end active.
+        excess = {(N, n): ms.row_counts(N, n)[2] - ms.row_counts(N, n)[3]
+                  for N in range(4, 8) for n in range(3, N+1, 2)}
+        self.assertEqual(ms._bit_jumps(excess, 4), (3, 1, 2))
 
     def test_integral(self):
         K, lo, hi = ms.jump_bounds(Fraction(1, 10))
@@ -48,5 +71,8 @@ class SieveMeanSquare(unittest.TestCase):
             )
             self.assertTrue(replay.stdout.endswith("All checks passed.\n"))
             self.assertIn("145 jump Gram comparisons", replay.stdout)
+            self.assertIn("144 distinct pairs", replay.stdout)
+            self.assertIn("62 conditional laws", replay.stdout)
+            self.assertIn("15 interior, 3 left and 8 right jumps", replay.stdout)
             outputs.append(replay.stdout)
         self.assertEqual(*outputs)

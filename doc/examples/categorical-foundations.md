@@ -118,4 +118,4 @@
 
 ## From moving sieve boundaries to the critical line
 
-193. [CXCIII — Why does the zeta mean square grow like T log T?](../sieve-mean-square.md) Count how often possible walker origins change as the graph grows. Run [verify_sieve_mean_square.py](../../verify_sieve_mean_square.py) with `python -I -S -B verify_sieve_mean_square.py`. Read the [paper and literature study](../../paper/sieve-mean-square/README.md).
+193. [CXCIII — Why does the zeta mean square grow like T log T?](../sieve-mean-square.md) Count how often possible walker origins change as the graph grows. Run [verify_sieve_mean_square.py](../../verify_sieve_mean_square.py) with `python -I -S -B verify_sieve_mean_square.py`. Read the [paper and literature study](../../paper/sieve-mean-square/README.md). Compare the [published v1](https://certxiv.org/abs/certxiv:2612.00135v1) and [revised PDF](../../paper/sieve-mean-square/sieve-mean-square.pdf). The [Lean proof](../../lean/LatticeFiltration/Sieve/MeanSquare.lean) checks the finite reconstruction.

@@ -1,54 +1,78 @@
 # Moving sieve boundaries and the mean square of the Riemann zeta function
 
-**Second draft · 21 December 2026** · Pauli Rikula · Independent researcher
+**Revision for v2 · 21 December 2026** · Pauli Rikula · Independent researcher
 
-[Read the paper](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [LaTeX](sieve-mean-square.tex) · [BibTeX](references.bib) · [Claim map](CLAIM_MAP.md) · [Verification ZIP](sieve-mean-square-verification.zip)
+[Published v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Public review](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review) · [Revised PDF, 17 pages](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [Ten references](#references)
 
-## What changes when the graph grows?
+[Proof and computation map](CLAIM_MAP.md) · [Lean proof](../../lean/LatticeFiltration/Sieve/MeanSquare.lean) · [Verification ZIP](sieve-mean-square-verification.zip) · [LaTeX](sieve-mean-square.tex) · [BibTeX](references.bib)
 
-Two walkers arrive at 3. At size 12 their eligible origins are 1, 6, 9 and 12. The sieve keeps two and deletes two. At size 15 another retained origin appears. The balance changes from zero to one. At size 18 it returns to zero.
+## What can two walkers tell us?
 
-Each arrival has its own schedule. When the graph doubles, arrival 3 gains about a third of the original graph size in new origins, arrival 5 gains a fifth, and so on. Adding these fractions gives a harmonic sum. That is the source of the logarithm in both calculations.
+At graph size 12, the eligible origins for arrival 3 are 1, 6, 9 and 12. Two survive the sieve and two are deleted. At size 15 a new origin survives. At size 18 a new one is deleted. The difference changes from zero to one and back to zero.
 
-## What the paper proves
+With independent stationary walks, the probability of two retained reports at a given arrival is the square of a single-walker probability. Taking its root, subtracting the analogous root for deleted reports and multiplying by the total degree gives the difference in counts. Halving the graph size reads the next binary digit. This is the finite result checked in Lean.
 
-1. **A finite graph captures a predictable share of the leading term.** The binary signal and the fractional signal reconstructed from it have the same leading weighted energy, T log min(X,T). Here X is the starting graph size and T is the frequency cutoff. If X grows like the square root of T, the limiting share of T log T is one half. The product of the two signals’ jumps alternates in sign, so their mixed integral loses the logarithm.
-2. **The continuous calculation recovers a classical mean square.** Preserving squared length when changing to logarithmic size supplies the exponent one half. Fourier analysis of the fractional signal then gives the Riemann zeta function on the critical line divided by its argument, with a minus sign. Counting the crossings and controlling their overlaps gives the classical two-term mean square with Ingham’s error bound.
+## How does zeta enter?
 
-These are results about averages. They do not determine the locations of individual zeros. The paper claims no improvement to the classical zeta bound.
+* **One doubling of the graph.** Arrival 3 gains about $X/3$ origins, arrival 5 gains about $X/5$, and so on. Adding these rates explains the logarithm in the weighted Fourier energy $T\log\min(X,T)+O(T)$. Here $X$ is the initial graph size and $T$ is the frequency cutoff. The bit and fractional part have the same leading energy. Their mixed term is $O(T)$.
+* **Meetings at an unpaired origin.** Pair consecutive retained and deleted origins. Where one remains, condition on both walkers using it. Spread each selected label uniformly over its cell and change to a logarithmic scale. The Fourier transform of the square root of this density converges uniformly, with error $O(N^{-1/4})$, to the following expression.
 
-## How to read version 2
+```math
+\frac{(1-2^{1-s})\zeta(s)}{s\sqrt{\log 2}},\qquad s=\tfrac12+it.
+```
 
-| Pages | What to look for |
-|---|---|
-| 1–2 | Where the probability roots come from and how they give binary digits |
-| 3–5 | Two rows followed through a doubling, the meaning of each factor in the energy and the count from 10 to 15 |
-| 6–7 | Proof of the finite estimate and the change of variables that gives the critical line |
-| 8–11 | Disjoint crossings, overlapping crossings and the return to a sharp frequency interval |
-| 12–13 | What graph size suffices, verification scope, authorship and linked references |
+* **All scales.** Counting crossings of the fractional part and controlling their overlaps gives the classical two-term zeta mean square with error $O(\sqrt T\log T)$. Section 8.2 isolates the step from a small displacement to a sharp frequency interval.
 
-The [first draft](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/paper/sieve-mean-square/sieve-mean-square.pdf) and [original chapter](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/doc/sieve-mean-square.md) remain available. This revision expands the explanation and the finite checks. The two theorem statements and their scope are unchanged.
+The order of operations matters. Squaring each row before adding gives a strictly positive sum at every real frequency. Adding phases before taking the magnitude allows cancellation. The limiting transform vanishes precisely at critical-line zeta zeros, since its other factors are nonzero there. This does not locate unknown zeros or rule out zeros elsewhere.
 
-## Relation to the project
+## Reading the revision
 
-The [ordered sieve](../../doc/sieve-family.md) supplies the graph rule. The [preceding experiment](https://github.com/kummahiih/python-lattice-filtration-equations/blob/cb4ebc39f2782a7c7591a8946c84aaddb6109d81/doc/sieve-origin-spectrum.md) introduces the selected origins and a leading-term argument. This paper includes its own derivation and has no code dependency on the earlier branch. The [published reconstruction paper](https://certxiv.org/abs/certxiv:2612.00128v3) asks which sieve can be reconstructed from walker agreements. Here the sieve is given and the graph size varies.
+| PDF pages | Main question |
+| --- | --- |
+| 1–2 | Which reports are eligible and what does a probability root count? |
+| 3–5 | How do two rows change, and what does each factor in the energy integral measure? |
+| 6–7 | How do the one-row errors add up? Why do the endpoints matter at size 12? |
+| 8–10 | Why does taking a square root produce the exponent one half? Where can cancellation occur? |
+| 11–14 | How are overlapping crossings counted and the sharp cutoff recovered? |
+| 15–16 | Which results were known already? What can be checked independently? |
+| 17 | Where are the ten cited works? |
 
-## Reproduce the checks
+The [first local draft](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/paper/sieve-mean-square/sieve-mean-square.pdf), [original chapter](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/doc/sieve-mean-square.md) and [published v1 source](https://github.com/kummahiih/Probability-root-prime-sieve/tree/836aa8ec2e570f52679bc5c7260406986146afca) are preserved separately. The earlier label “second draft” predates the first certXiv release.
 
-From the repository root with Python 3.10 or later, run
+## Reproduce the results
+
+Run from the repository root with Python 3.10 or later. Both scripts use only the standard library.
 
 ```bash
 python -I -S -B verify_sieve_mean_square.py
-python -B -m doctest verify_sieve_mean_square.py doc/sieve-mean-square.md
-python -B -m unittest discover -s tests -p test_sieve_mean_square.py -v
+python -I -S -B check_sieve_revision.py
+python -B -m doctest doc/sieve-mean-square.md verify_sieve_mean_square.py
+(cd paper/sieve-mean-square && sha256sum -c SHA256SUMS)
 ```
 
-Compare with [expected-output.txt](expected-output.txt). The [verifier](../../verify_sieve_mean_square.py) uses integers and rational arithmetic. The [Lean module](../../lean/LatticeFiltration/Sieve/MeanSquare.lean) builds as part of `lake build`. The [pinned code snapshot](https://github.com/kummahiih/Probability-root-prime-sieve/tree/19b1a7071dc4aa542197787511c8ec9dc003402d) contains the code cited in the paper. Neither replay formalizes the two analytic theorems.
+Compare the [exact replay](../../verify_sieve_mean_square.py) with [expected-output.txt](expected-output.txt). It checks 992 odd rows, 62 histograms, 310 doubling prefixes and 145 window evaluations covering 144 distinct pairs. The [numerical script](../../check_sieve_revision.py) checks the finite energy and the histogram transform at a supplied frequency. Neither script proves a limit.
 
-The [archive builder](build_bundle.py) uses only the standard library. Run `python -B paper/sieve-mean-square/build_bundle.py` from the root. The ZIP includes the manuscript source, bibliography, replay script, a single-check manifest, Lean arithmetic file, pinned toolchain, expected output, claim map and internal checksums. Extract into a fresh directory and follow its README. Run `sha256sum -c SHA256SUMS` here to check the repository copies of the artifacts.
+The [standalone Lean project](https://github.com/kummahiih/Probability-root-prime-sieve/tree/030d89896b246a3d94a23a2975e74e39d0cee950/lean) checks `Sieve.MeanSquare.walker_reconstruction` and its supporting theorems with Lean 4.34.0. The stationary interpretation, convergence rate and analytic theorems have written proofs. See the [claim map](CLAIM_MAP.md) for the exact scope.
 
-## Manuscript and submission notes
+To typeset the paper, run `pdflatex -halt-on-error sieve-mean-square.tex` three times in the paper directory. The source includes the figures and linked bibliography. To rebuild the verification archive, run `python -B build_bundle.py` in that directory.
 
-The PDF is built from the single LaTeX source including its references and diagrams. In this directory run `pdflatex -halt-on-error sieve-mean-square.tex` three times with a full TeX Live installation. The BibTeX file separately lists the ten manuscript references. The literature study includes further reading.
+## Related work and publication files
 
-The dedicated [Probability-root-prime-sieve repository](https://github.com/kummahiih/Probability-root-prime-sieve) contains the matching PDF and source, the worked chapter and a standalone certXiv replay. Use that repository root as the public code address. The subject is number theory (math.NT). The proposed check is reproducible code (TCB-2) for the finite results. Version 2 identifies the manuscript draft. A public audit and journal publication are separate steps.
+[Ordered sieve](../../doc/sieve-family.md) · [Earlier origin experiment](../../doc/sieve-origin-spectrum.md) · [Paper index](../README.md) · [Publication and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve)
+
+This directory mirrors the manuscript in the publication repository. The journal replay uses that repository's dedicated manifest. The research project has its own Lean build and tests.
+
+## References
+
+The numbers below match the citations in the paper. In the downloaded PDF, select **References on page 17** on the first page or select any citation number to go to its entry.
+
+1. Hardy and Littlewood (1916). [Contributions to the theory of the Riemann zeta-function and the theory of the distribution of primes](https://doi.org/10.1007/BF02422942).
+2. Ingham (1928). [Mean-value theorems in the theory of the Riemann zeta-function](https://doi.org/10.1112/plms/s2-27.1.273).
+3. Atkinson (1949). [The mean-value of the Riemann zeta function](https://doi.org/10.1007/BF02395027).
+4. Montgomery and Vaughan (1974). [Hilbert’s inequality](https://doi.org/10.1112/jlms/s2-8.1.73).
+5. Bellemare, Langlois and Ransford (2019). [A positivity conjecture related to the Riemann zeta function](https://doi.org/10.1080/00029890.2019.1651165). [arXiv version](https://arxiv.org/abs/2011.02847).
+6. Van der Pol (1947). [An electro-mechanical investigation of the Riemann zeta function in the critical strip](https://doi.org/10.1090/S0002-9904-1947-08920-5).
+7. Báez-Duarte, Balazard, Landreau and Saias (2005). [Étude de l’autocorrélation multiplicative de la fonction « partie fractionnaire »](https://doi.org/10.1007/s11139-005-0834-4).
+8. Báez-Duarte, Balazard, Landreau and Saias (2003). [Sur l’autocorrélation multiplicative de la fonction « partie fractionnaire »](https://arxiv.org/abs/math/0306251). This version contains Propositions 84–87 and 98.
+9. Rikula (2026). [Reconstructing ordered prime sieves from stationary random-walk agreements](https://certxiv.org/abs/certxiv:2612.00128v3).
+10. Pitman (1968). [On the behaviour of the characteristic function of a probability distribution in the neighbourhood of the origin](https://doi.org/10.1017/S1446788700006121).

@@ -1,12 +1,14 @@
 # CXCIII — Why does the zeta mean square grow like T log T?
 
-[Ordered sieve](sieve-family.md) · [Paper](../paper/sieve-mean-square/sieve-mean-square.pdf) · [Literature study](../paper/sieve-mean-square/literature.md) · [Exact checks](../verify_sieve_mean_square.py)
+[Ordered sieve](sieve-family.md) · [Paper and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [Revised PDF](../paper/sieve-mean-square/sieve-mean-square.pdf) · [Literature study](../paper/sieve-mean-square/literature.md)
 
-**Version 2 · 21 December 2026** · [Paper and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve)
+[Published certXiv v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Public review of v1](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review) · [Research repository](https://github.com/kummahiih/python-lattice-filtration-equations)
 
-Two walkers arrive at 3. The graph has twelve labels. Their origins are hidden.
-Each can tell us whether the arrow they just used survives the first pruning.
-How does this one bit change as the graph grows?
+## 1. What changes when the graph grows?
+
+Two walkers arrive at 3. The graph has twelve labels. Their origins are
+hidden. Each reports whether the edge just crossed survives the first
+step of a prime sieve. What can we learn from those reports?
 
 At 15 labels there is one more possible origin for arrival 3. At 18
 there is another. Each arrival label has its own schedule. When the
@@ -14,20 +16,30 @@ graph grows by $X$ labels, arrival 3 gains about $X/3$ origins, arrival
 5 about $X/5$, and so on. Adding those rates gives a harmonic sum.
 That is where the logarithm first appears.
 
-**What we learn.** The finite graph reproduces a predictable share of the
-leading growth in the zeta mean square. We can measure that share by
-watching the graph double. A second calculation uses all scales to
-derive the classical formula, including the term proportional to $T$.
-It also explains why the real part $1/2$ occurs in this measurement.
+**The two main results.** Over a single doubling of the graph, two
+signals extracted from selected origins each have leading weighted
+energy $T\log\min(X,T)$. Their mixed term loses the logarithm.
+A separate calculation across all scales recovers the classical zeta
+mean square, including the term proportional to $T$. The two calculations
+count the same boundaries in different ways.
 
-The experiment and the finite result are in Sections 1–3 below.
-Sections 4–6 follow the connection to zeta. The paper gives the proofs.
+**Where probability enters.** Section 2 derives the signals from joint
+probabilities. Section 5.1 asks a second question. If we keep only
+meetings at the one origin left over after pairing, how are the arrival
+labels distributed? On a logarithmic scale, taking the square root of
+the limiting density produces the exponent $1/2$ in the critical line.
+This gives a direct link between the walker and a zeta transform.
 
-## 1. Which probability has this root?
+## 2. Which probability has this root?
 
-Draw every strict divisor arrow on the labels through $N$. Forget directions
-for the original stationary walk. Retain them for the sieve. The hub 1 keeps
-its arrows, and 2 claims the even targets of its arrows before later rows act.
+On the labels 1 through $N$, draw an arrow $i\to j$ if $i$ is a proper
+divisor of $j$. Forget directions for the walks. Each walker starts
+independently, with probability proportional to the vertex degree,
+and takes one step to a uniformly chosen neighbour.
+
+For the sieve keep the directions. The hub 1 retains its arrows.
+The first prime, 2, claims the even targets of its arrows. This
+deletes arrows from later rows to those same targets. Stop here.
 
 At an odd arrival $n\ge3$ keep only the hub and the larger multiples of $n$
 as eligible origins. The hub and odd multiples survive. The even multiples
@@ -46,15 +58,30 @@ are 1, 6, 9 and 12.
 
 The entries count retained origins, deleted origins, matching ordered
 pairs and differing ordered pairs. Dropping the hub changes the answer.
-Seeing just the arrival leaves the origin unknown. Independence and uniform
-stationary edge flux supply the square roots. The walkers are sampled
-on the original graph. We ask whether each traversed edge would
-survive the sieve.
+The walkers take their steps on the original graph. We then ask whether
+each traversed edge would survive the sieve.
 
-Write $L_N$ for the original degree sum. A prescribed oriented edge has
-probability $1/L_N$. If $q_{RR}$ and $q_{DD}$ count the joint meeting
-probabilities with both eligible reports retained or both deleted, then
-$q_{RR}=(R/L_N)^2$ and $q_{DD}=(D/L_N)^2$ by independence. Thus
+**The filter matters at a composite label.** Take $n=9$ and $N=12$.
+There are two incoming origins on the original graph, 1 and 3. Both
+arrows survive the first sieve step. Only the hub 1 is eligible because
+3 is a proper divisor other than 1. Including it would give a retained
+count of 2. The selected count is 1.
+
+```pycon
+>>> row_counts(12, 9)
+(1, 0, 1, 0)
+
+```
+
+Write $L_N$ for the original degree sum. A prescribed oriented step from
+$i$ has probability $(\deg i/L_N)/\deg i=1/L_N$. Write $R$ and $D$
+for the retained and deleted counts among eligible origins.
+Let $q_{RR}$ be the probability that both walkers arrive at this $n$
+on eligible retained edges. Define $q_{DD}$ in the same way for deleted
+edges. These are **unconditional joint probabilities**. The denominator
+counts all ordered pairs of oriented steps on the original graph, including
+pairs that arrive at different labels. Independence gives $q_{RR}=(R/L_N)^2$ and
+$q_{DD}=(D/L_N)^2$. Thus
 
 ```math
 L_N(\sqrt{q_{RR}}-\sqrt{q_{DD}})=R-D
@@ -67,7 +94,12 @@ $b(N/n)^2/L_N^2$. The bit is its nonnegative root in edge units. The same
 quantity is the excess of matches since $(R-D)^2=R-D$ here. A zero of
 this bit means the origin list paired off completely.
 
-## 2. Reading a fractional part
+The same bit can also be found by counting. If $m=\lfloor N/n\rfloor$,
+the $m$ eligible origins alternate between retained and deleted, starting
+with a retained edge. Thus $R-D$ is 1 for odd $m$ and 0 for even $m$.
+The square roots recover those counts from measured probabilities.
+
+### Reading a fractional part
 
 Halving the cutoff reads successive bits of the integer part. Doubling
 reads the fractional digits. With a zero bit while a label is absent,
@@ -90,7 +122,7 @@ Fraction(1, 40)
 
 ```
 
-## 3. How much does a finite graph capture?
+## 3. What can we measure during one doubling?
 
 ### 3.1 Follow one arrival through a doubling
 
@@ -243,7 +275,42 @@ $\mu=|\alpha|^2+|\beta|^2$, the result is
 The mixed integral is only $O(T)$ even though the same origins determine
 both signals. The alternating jump products explain the cancellation.
 
-### 3.5 How much of the leading term survives?
+### 3.5 From a jump count to the full energy
+
+Take the bit row before multiplying by $\sqrt{2/X}$. List its signed
+jumps $d_j$ at clock readings $v_j$, including the two ends of the window
+whenever the signal switches on or off there. For row 3 at $X=12$, the
+bit starts at zero, changes three times and finishes at one. Switching
+it off when the observation ends gives a fourth jump.
+
+For each row, squaring the sum of jump contributions gives a constant
+term and cosine terms from pairs of jumps. Integrating gives
+
+```math
+\mathcal E_b(X,T)=\frac2X\sum_n\left[
+T\sum_j d_j^2+2\sum_{i\lt j}d_i d_j
+\frac{\sin(T(v_j-v_i))}{v_j-v_i}\right].
+```
+
+Across all rows, there are 15 interior jumps and 11 endpoint jumps,
+3 at the start and 8 at the end.
+At $T=16$ the first term alone would give $16\times26/6$. The pair
+terms reduce this value. Here is the full calculation in the
+[numerical examples](../check_sieve_revision.py).
+
+```pycon
+>>> from check_sieve_revision import bit_energy
+>>> interior, endpoints, energy = bit_energy(12, 16)
+>>> interior, endpoints, round(energy, 8)
+(15, 11, 55.53786555)
+
+```
+
+For fixed $X=12$ the pair terms stay bounded as $T$ grows. Thus
+$\mathcal E_b(12,T)/T$ tends to $26/6=13/3$. This illustrates why
+we keep the $O(T)$ error in Theorem 1 when the graph size is fixed.
+
+### 3.6 How much of the leading term survives?
 
 Divide the single-signal result by $T\log T$ and let $T$ grow.
 Rounding graph sizes up to integers gives the following limits.
@@ -256,34 +323,205 @@ Rounding graph sizes up to integers gives the following limits.
 | $T/\log T$ | 100% |
 | $T$ | 100% |
 
-These are limits of ratios of integrated energies. They give no estimate
-of the value of zeta at a particular frequency. The next calculation
-works over all scales and derives the zeta formula separately.
+These ratios compare integrated growth rates. Theorem 1 does not
+give pointwise values of zeta or prove that its finite spectra converge
+to the full-scale zeta spectrum.
 
-## 4. Where the half comes from
+### 3.7 Can this sum of squared transforms vanish?
 
-Over all odd labels, the Riemann sum in $n/X$ gives measure $dy/y^2$
-after substituting $y=X/n$. In $u=\log y$ the square root of the
-Jacobian preserves the squared norm. In detail, $dy/y^2=e^{-u}du$.
-Putting half the exponent in the signal gives $h(u)=e^{-u/2}f(e^u)$,
-so squaring the signal restores exactly the required weight.
-Summing the occupied intervals of the binary signal and then the
-geometric series of doubled signals gives
+For every integer $X\ge4$ and every real $t$, the sum
+$\sum_n|\widehat H_{b,n}(t)|^2$ is strictly positive.
+To see this, choose two distinct odd labels $m,n$ strictly between
+$X$ and $2X$. There are always at least two. A label in that range
+first enters during the doubling and never gains a second eligible origin.
+Its bit is a single pulse of length $L_n=\log(2X/n)$.
+
+At zero frequency the integral of each pulse is positive. At any other
+frequency integrating the exponential over the pulse gives a factor
+$1-e^{-itL_n}$. This vanishes only when $tL_n$ is an integer multiple
+of $2\pi$. A simultaneous zero would force the ratio of the two pulse
+lengths to be rational. Exponentiating gives
+$(2X/n)^p=(2X/m)^q$ for some positive integers $p,q$. Count the factors
+of two on each side after clearing denominators. Since $m,n$ are odd,
+we must have $p=q$, which forces $m=n$. That contradicts our choice.
+
+Squaring the rows separately prevents cancellation between arrivals.
+The weight $t^2$ in the energy integral does vanish at $t=0$.
+In Section 5 we add contributions with their phases before taking
+a magnitude. That order of operations allows a different kind of zero.
+
+## 4. How does the error stay uniform?
+
+Set $Y=X/n$. Two successive crossings at indices $k$ and $k+1$
+are $\log(1+1/k)$ apart on the clock. When $Y$ is large, many
+crossings occur in a short time. This is why the proof treats
+$Y\gt T$ separately, bounding those rows by their total squared length.
+
+For $Y\le T$, integration by parts separates the interior jumps, the
+two ends of the observation and the smooth change between multiples.
+The sum of squared jumps is $Y+O(1)$ for weights satisfying
+$|\alpha|^2+|\beta|^2=1$. The products of the jumps of the two
+signals alternate, so the constant in this estimate is uniform over
+those weights. A finite Hilbert inequality bounds the interaction of
+different interior jumps.
+
+The proof then sums the error terms over the rows with $Y\le T$.
+For example, the normalized sum of $Y^2$ is bounded by
 
 ```math
-s=\tfrac12+it,\qquad
-\int_0^\infty b(y)y^{-s-1} dy=\frac{(1-2^{1-s})\zeta(s)}{s},
-\qquad \widehat h(t)=-\frac{\zeta(s)}{s}.
+\frac{2}{X}\sum_{n\ge\max(1,X/T)}\left(\frac Xn\right)^2
+\ll \frac{X}{\max(1,X/T)}\le T.
 ```
 
-The half belongs to the norm. The complex phase enters with comparison
-across scales. The zeros of the transform record cancellation over those
-scales. An individual row can still have a positive meeting probability.
+Allowing all positive integers in this bound only increases the sum.
+The remaining powers are handled by the same integral comparison.
+This is how a single constant covers all graph sizes and cutoffs.
 
-## 5. Counting the crossings
+## 5. Where does the half come from?
 
-Take $a\gt0$, $d=e^a-1$ small and $K=\lfloor1/d\rfloor$. Up to $K$ the
-difference $f((1+d)y)-f(y)$ equals $dy$ minus the indicators of disjoint
+Use all odd labels and put $y=X/n$. In the limit, equally spaced
+samples of $n/X$ give measure $dy/y^2$. The substitution $u=\log y$
+turns this into $e^{-u}du$. To preserve the integral of a squared
+signal, include the square root of that weight in the signal itself.
+
+```math
+h_g(u)=e^{-u/2}g(e^u),\qquad
+\widehat h_g(t)=\int_0^\infty g(y)y^{-s-1} dy,\qquad s=\tfrac12+it.
+```
+
+The bit $b$ equals one on $[1,2),[3,4),[5,6),\ldots$. Integrate
+over each occupied interval and add the contributions in order.
+
+```math
+s\widehat h_b(t)
+=\sum_{j\ge1}\left[(2j-1)^{-s}-(2j)^{-s}\right]
+=\eta(s)=(1-2^{1-s})\zeta(s).
+```
+
+Here $\eta$ is the alternating Dirichlet series. The identity with
+zeta follows first by separating the series for $\Re s\gt 1$ and then
+by analytic continuation. Applying the binary expansion of Section 2
+and summing a geometric series yields $\widehat h_f(t)=-\zeta(s)/s$.
+Since $|2^{1-s}|=\sqrt2$ on the critical line, both transforms vanish
+exactly at its zeta zeros.
+
+### 5.1 From a distribution of meetings to a zeta transform
+
+**Condition on a specific meeting.** Fix a single graph size $N\ge3$.
+Keep a pair of walker steps if the two arrive together at an eligible
+odd label, both using that label's leftover origin from Section 2.
+Each label with $b(N/n)=1$ contributes exactly one such pair, with
+probability $1/L_N^2$. The events for different labels are disjoint.
+Conditional on keeping the meeting, each of those labels is equally likely.
+
+For instance, when $N=12$, the only possibilities are 7, 9 and 11,
+each with conditional probability $1/3$.
+
+```pycon
+>>> [n for n in range(3, 13, 2) if bit(12, n)]
+[7, 9, 11]
+
+```
+
+**Make a histogram.** The data are discrete. Give each arrival an interval
+centred on the ratio $n/N$ and spread its probability uniformly across
+that interval. Odd labels are spaced by 2, so the intervals have width
+$2/N$ and consecutive ones meet at their ends. For odd $N$, keep the
+last interval intact even though it extends slightly beyond 1. This
+smoothing is a choice we make when interpreting the observations.
+
+Use $r$ for the ratio coordinate. With the sum over odd $3\le n\le N$,
+the occupied intervals and their total length are
+
+```math
+I_n=[(n-1)/N,(n+1)/N),\qquad
+B_N(r)=\sum_n b(N/n)\mathbf 1_{I_n}(r),\qquad
+M_N=\frac{2}{N}\sum_n b(N/n).
+```
+
+At $N=12$ the three occupied intervals together cover $[1/2,1)$, so
+$M_{12}=1/2$. The histogram density there is $1/M_{12}=2$.
+
+Now set $u=-\log r$. The density of $u$ and its nonnegative square root
+are especially simple because $B_N$ only takes the values zero and one.
+
+```math
+p_N(u)=\frac{e^{-u}B_N(e^{-u})}{M_N},
+\qquad
+\sqrt{p_N(u)}=\frac{e^{-u/2}B_N(e^{-u})}{\sqrt{M_N}}.
+```
+
+**The histogram limit.** Let $B_\infty(r)=b(1/r)$ for $r\gt 0$. Its occupied
+intervals are $(1/(2j),1/(2j-1)]$ for $j=1,2,\ldots$. Adding their
+lengths gives the alternating harmonic sum $\log 2$. The limiting
+density is $p(u)=e^{-u}b(e^u)/\log 2$. Its square root is exactly
+$h_b(u)/\sqrt{\log 2}$.
+
+To see how fast the finite picture approaches this limit, let $S$ be
+the set on which $B_N$ and $B_\infty$ differ. For $N\ge4$, split the
+length of this set into two parts.
+
+- Below $1/\sqrt N$, even a complete mismatch costs at most $1/\sqrt N$
+  in length.
+- Above this cutoff, a mismatch requires a jump of $B_\infty$ between a cell
+  centre and the observed ratio. The distance is at most $1/N$.
+  Any relevant jump $1/k$ is therefore at least $1/(2\sqrt N)$.
+  There are at most $2\sqrt N$ such jumps, each with a neighbourhood
+  of length $2/N$.
+
+Consequently $|M_N-\log 2|\le |S|\le5/\sqrt N$. Before normalization,
+the square of the $L^2$ error of the roots equals $|S|$. Their $L^1$
+error is $\int_S r^{-1/2} dr$, at most $2\sqrt{|S|}$ because the
+weight decreases. Normalization preserves the resulting $O(N^{-1/4})$
+bound in each norm. The $L^1$ bound also controls the Fourier error
+at every frequency, since the phase has magnitude one.
+
+**What cancels?** Integrating over the occupied cells gives a finite
+sum and a uniform approximation for all real $t$, with $s=1/2+it$.
+
+```math
+\begin{aligned}
+A_N(t)&=\int_{\mathbb R}\sqrt{p_N(u)} e^{-itu} du \\
+&=\frac{N^{-s}}{s\sqrt{M_N}}\sum_n b(N/n)\big[(n+1)^s-(n-1)^s\big] \\
+&=\frac{\eta(s)}{s\sqrt{\log 2}}+O(N^{-1/4}).
+\end{aligned}
+```
+
+Taking the transform of $p$ itself would give
+$\eta(1+it)/[(1+it)\log 2]$, with value 1 at $t=0$. The square root
+moves the real part from 1 to $1/2$. The walkers supply the probabilities.
+The Fourier transform supplies the phases that can cancel.
+
+Try the known first positive critical-line zero at $t\approx14.134725$.
+The calculation takes its height as input.
+
+```pycon
+>>> from check_sieve_revision import FIRST_ORDINATE, occupied_cells, root_transform
+>>> def magnitude(N):
+...     return abs(root_transform(N, FIRST_ORDINATE, occupied_cells(N)))
+>>> [round(magnitude(N), 6) for N in (1200, 12000, 120000)]
+[0.033313, 0.010844, 0.001271]
+
+```
+
+At every fixed critical-line zero these magnitudes tend to zero.
+The bound does not require the finite values to vanish or decrease at
+every step. It controls the **weighted** transform. Solving for zeta
+introduces a factor of order $|s|$ in the error. This is a result about
+the histogram at one graph size at a time. The sum of squared bit transforms in
+Section 3 remains strictly positive.
+
+## 6. Counting the crossings
+
+The mean-square calculation uses the full fractional signal $h=h_f$.
+Write $D(a)=\lVert h(\cdot+a)-h\rVert_2^2$. It measures how much the
+signal changes under a shift in log size. An integer boundary produces
+a large change even when the shift is small.
+
+For a small positive shift put $d=e^a-1$ and $K=\lfloor1/d\rfloor$.
+First measure the change in the fractional part alone. Call the resulting
+integral $J(d)$. Write $J_K$ for its part up to $K$. Below $K$ the
+difference $f((1+d)y)-f(y)$ equals $d\cdot y$ minus the indicators of disjoint
 intervals from $k/(1+d)$ to $k$. Each interval has weight $d/k$. Squaring
 also counts a drift and a cross term. In the next formula $d$ is a scalar
 and the integration variable is $y$.
@@ -300,34 +538,83 @@ J_K=\int_0^K (f((1+d)y)-f(y))^2\frac{dy}{y^2}
 
 ```
 
-Bounding the remaining integral by $1/K$ already gives the leading
-term. To recover the next one, rescale by $u=d\cdot y$ and put $x=1/d$,
-$z=f(u)$, $p=f(xu)$ and $q=f((x+1)u)$. The two possible carries give
+Take the upper limit to infinity in the integral defining $J_K$ to
+obtain $J(d)$. The extra part is at most $1/K$, since the difference
+of two fractional parts has magnitude at most one. To restore the
+weight in $h$, expand both squares and change variables. With
+$A_0=\lVert h\rVert_2^2=\log(2\pi)-\gamma$ and Euler's constant
+$\gamma$, this gives
+
+```math
+D(a)=e^{-a/2}J(d)-(e^{a/2}+e^{-a/2}-2)A_0.
+```
+
+The harmonic sum in $J_K$ already explains the leading term
+$a\log(1/a)$ in $D(a)$. Getting the linear term in the zeta mean
+square requires a more accurate calculation of what lies beyond $K$.
+
+## 7. What changes when crossings overlap?
+
+Rescale by $u=d\cdot y$ and put $x=1/d$, $z=f(u)$, $p=f(xu)$ and
+$q=f((x+1)u)$. The interval now starts at $\varepsilon=dK$, which is
+close to 1. Adding $z$ to $p$ either crosses an integer or stays below
+one. The two possible carries give
 
 ```math
 (q-p)^2=z(1-z)+(1-2z)(p-q).
 ```
 
-The first part sums by Stirling's formula. In the second part the two
-periodic primitives have matching phases at every integer endpoint,
-because the two frequencies differ by exactly one. Section 7 proves
-the extra order of cancellation this gives. For $r=|a|$ near zero and
-$A_0=\log(2\pi)-\gamma$, the resulting squared distance is
+The first part sums by Stirling's formula. For the oscillating part,
+let $B(v)=(f(v)^2-f(v)+1/6)/2$ denote the periodic polynomial here.
+An antiderivative of $p-q$ is
+$P(u)=B(xu)/x-B((x+1)u)/(x+1)$. At every integer $n$ the two arguments
+of $B$ differ by an integer. Also $x\varepsilon=K$ is an integer.
+Consequently
+
+```math
+P(n)=\frac{B(xn)}{x(x+1)},\qquad
+P(\varepsilon)=\frac{1}{12x(x+1)}
++\frac{\varepsilon(1-\varepsilon)}{2(x+1)}.
+```
+
+Each summand in the definition of $P$ can be of order $1/x$.
+Their difference at these endpoints is only $O(1/x^2)$ because
+$1-\varepsilon\le1/x$. The paper integrates by parts twice to show
+that this extra power survives summation. With $r=|a|$ near zero,
+the resulting squared distance is
 
 ```math
 \lVert h(\cdot+a)-h\rVert_2^2
 =r(\log(1/r)+1-A_0)+(1-A_0/4)r^2+O(r^3\log(2/r)).
 ```
 
-## 6. Returning to the critical line
+## 8. Returning to the critical line
 
-Plancherel turns the distance into a cosine integral with density
-$|\zeta(1/2+it)|^2/(1/4+t^2)$ and factor $1/\pi$. The leading cusp
-matches the cosine integral with density
-$(\log|t|+2\gamma-\log(2\pi))/t^2$. Test the difference against two smooth
-bounds on the frequency interval. The quadratic term costs a bounded
-amount by integration by parts. A transition of width $\sqrt T$ balances
-the two error estimates. Section 8 proves
+### 8.1 Matching the singular term
+
+Plancherel expresses $D(a)$ as an integral of $1-\cos(at)$ against
+$|\widehat h(t)|^2/\pi$. The comparison function
+$G(t)=\log|t|+2\gamma-\log(2\pi)$ gives exactly the first term of
+the expansion when we replace $|\widehat h(t)|^2$ by $G(t)/t^2$.
+This identifies the constant that will accompany the logarithm.
+
+### 8.2 Quantitative smoothing lemma
+
+The goal is to integrate $F(t)=t^2|\widehat h(t)|^2$ up to a sharp
+cutoff $T$. The paper's smoothing lemma uses the expansion in Section 7
+to compare this integral with that of $G$. The key observation is that
+$F$ is nonnegative. It lets us bound its integral between two smoothly
+weighted integrals, one ending a little earlier and one a little later.
+The function $G$ can be negative near zero. We use it only after
+forming the bounds.
+
+Integration by parts twice keeps the quadratic term's contribution
+bounded. The remaining error grows if the transition becomes too
+narrow. Widening the transition increases the error at the edge of
+the interval. A width of order $\sqrt T$ balances these two costs.
+
+Finally $|\zeta(1/2+it)|^2=F(t)+|\widehat h(t)|^2/4$. The last term
+has bounded integral by Plancherel. Integrating $G$ gives Theorem 2.
 
 ```math
 \int_0^T|\zeta(1/2+it)|^2 dt
@@ -339,16 +626,38 @@ The term proportional to $T$ in the integral depends on the continuous
 change between jumps and on the overlap calculation. Counting jumps
 alone already explains the logarithm.
 
-This is a classical theorem. The derivation shows which part of the
-answer the origin measurement supplies and where Fourier analysis
-enters. Average energy cannot locate individual zeros or establish the
-Riemann hypothesis. The [literature study](../paper/sieve-mean-square/literature.md)
-traces earlier proofs and the [claim map](../paper/sieve-mean-square/CLAIM_MAP.md)
-separates the paper arguments from the finite checks.
+## 9. What the calculation establishes
 
-Run the chapter and replay from the repository root.
+The finite theorem controls the energy of two signals during one
+doubling. The histogram result explains how selected meetings produce
+a transform on the critical line. The crossing calculation recovers a
+classical mean square by a separate argument. All three use the same
+sieve boundaries. None locates an unknown zero or proves the Riemann
+hypothesis.
+
+The [literature study](../paper/sieve-mean-square/literature.md)
+traces earlier proofs. The [claim map](../paper/sieve-mean-square/CLAIM_MAP.md)
+sets out what the written argument, formal proofs and computational
+checks establish.
+
+The [Lean proof](../lean/LatticeFiltration/Sieve/MeanSquare.lean) checks the finite reconstruction in Section 2. The stationary sampling argument and the analytic estimates remain written proofs.
+
+### Reproduce the examples
+
+From the [paper repository](https://github.com/kummahiih/Probability-root-prime-sieve) run `python -B -m doctest chapter.md`.
+From the research repository use
+`python -B -m doctest doc/sieve-mean-square.md`.
+From either repository root, run the exact checks and numerical examples
+separately with Python 3.10 or later.
 
 ```bash
-python -B -m doctest doc/sieve-mean-square.md
 python -I -S -B verify_sieve_mean_square.py
+python -I -S -B check_sieve_revision.py
 ```
+
+The published v1 [verifier snapshot](https://github.com/kummahiih/Probability-root-prime-sieve/blob/19b1a7071dc4aa542197787511c8ec9dc003402d/verify_sieve_mean_square.py)
+and [journal replay](https://github.com/kummahiih/Probability-root-prime-sieve/blob/836aa8ec2e570f52679bc5c7260406986146afca/verify_sieve_mean_square.py)
+used identical Python verifier files. The 145 window evaluations cover
+144 distinct parameter pairs because the loop visits $(5,5)$ twice.
+The v1 replay covers selected finite calculations. The estimates for
+all graph sizes and the limiting integrals require the proofs.

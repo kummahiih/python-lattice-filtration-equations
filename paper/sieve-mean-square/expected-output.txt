@@ -1,10 +1,13 @@
 Graphs N=3..64: 992 odd rows, pair roots and no-hub controls passed.
+At N=12, n=9 the extra divisor 3 changes the retained count from 1 to 2.
+Meeting histograms: 62 conditional laws passed.
 Dyadic sums: 310 graph prefixes and the rational digit checks passed.
 Section 3, 12 <= x < 24
   n=3  sizes=(12, 15, 18, 21)  bits=(0, 1, 0, 1)  interior jumps=3  mixed=-1
   n=5  sizes=(12, 15, 20)  bits=(0, 1, 0)  interior jumps=2  mixed=0
   (squares, mixed) at T=2,4,16: ((10, -4), (15, -5), (15, -5))
-Finite windows: 145 jump Gram comparisons passed.
+  All bit rows: 15 interior, 3 left and 8 right jumps.
+Finite windows: 145 jump Gram comparisons passed (144 distinct pairs, X=5 and T=5 repeated).
 Overlapping region: 430 rational identities passed.
 Jump integral through K (strict rational bounds)
   d=    1  K=  1   0.613705638880 < J_K < 0.613705638881
