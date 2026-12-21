@@ -1,6 +1,8 @@
 # Canonical filtrations of dyadic sieve probability roots
 
-[Paper](root-tower.pdf) · [LaTeX source](root-tower.tex) · [Chapter CXCV](../../doc/root-tower.md) · [Earlier lattice experiment](../../doc/probability-root.md)
+Pauli Rikula · Published 21 December 2026 · [certXiv:2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00136v2.pdf) · [Cite v2](https://certxiv.org/cite/certxiv:2612.00136v2.bib)
+
+[Chapter CXCV](../../doc/root-tower.md) · [Earlier lattice experiment](../../doc/probability-root.md) · [Local PDF](root-tower.pdf) · [LaTeX](root-tower.tex) · [25 references](references.bib)
 
 What changes when the same probability root is observed at several
 halved cutoffs? Each extra bit refines the last cofactor class. At full
@@ -60,6 +62,14 @@ includes the off-diagonal entries and the Walsh readout. Neither method
 uses primality.
 
 ## Claims and checks
+
+certXiv recorded **TCB-0** for version 2. Its [Lean 4.34.0 replay](https://certxiv.org/objects/verifications/job-34b51393c60c/3Y3VOCRXLNNPSMZTZK7NJZERLT/report.json)
+checked the [standalone source at `f7c2b34b0f`](https://github.com/kummahiih/lattice-root-probability-prime-sieve/tree/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f).
+The [claim map](https://github.com/kummahiih/lattice-root-probability-prime-sieve/blob/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f/CLAIM_MAP.md) links each named Lean statement to its proof.
+The global filtration and asymptotic results have written proofs.
+
+Follow the argument on certXiv from the [first positive lattice point](https://certxiv.org/abs/certxiv:2612.00136v2#claim-first-axis)
+to the [quadratic](https://certxiv.org/abs/certxiv:2612.00136v2#claim-quadratic-runs) and [cubic](https://certxiv.org/abs/certxiv:2612.00136v2#claim-cubic-runs) classifications.
 
 | Paper | Result | Evidence |
 | --- | --- | --- |

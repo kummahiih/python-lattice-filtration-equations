@@ -1,6 +1,6 @@
 # CXCV — Which sieve probability roots enter the lattice first?
 
-[Previous chapter](probability-root.md) · [Paper](../paper/root-tower/root-tower.pdf) · [Proof guide](../paper/root-tower/README.md) · [Example module](../src/lattice_filtration_equations/root_tower.py) · [Tests](../tests/test_root_tower.py)
+[Previous chapter](probability-root.md) · [Published article](https://certxiv.org/abs/certxiv:2612.00136v2) · [PDF](../paper/root-tower/root-tower.pdf) · [Proof guide](../paper/root-tower/README.md) · [Example module](../src/lattice_filtration_equations/root_tower.py) · [Tests](../tests/test_root_tower.py)
 
 How can two probabilities tell us when a binary counter resets?
 The square roots recover the last digit of a count. Halve the graph

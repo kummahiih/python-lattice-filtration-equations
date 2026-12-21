@@ -1,24 +1,62 @@
 # Research papers
 
-[Back to repository README](../README.md)
+[Repository home](../README.md) · [Sieve papers](#sieve-papers) · [Related manuscripts](#related-manuscripts) · [Word lattices](#online-lattice-geometry-of-words) · [Arithmetic control](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains)
 
-This collection includes published articles and research drafts. Each entry links to the available manuscripts, publication records and reproducibility materials.
+## Sieve papers
 
-**[Canonical filtrations of dyadic sieve probability roots](root-tower/README.md)** — [Paper draft](root-tower/root-tower.pdf) · [LaTeX](root-tower/root-tower.tex) · [Chapter CXCV](../doc/root-tower.md) · [Exact replay](../verify_root_tower.py).
+### Canonical filtrations of dyadic sieve probability roots
 
-**[Moving sieve boundaries and the mean square of the Riemann zeta function](sieve-mean-square/README.md)** — [certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published v2 PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Proof and computation map](sieve-mean-square/CLAIM_MAP.md) · [Publication repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [v3 manuscript](sieve-mean-square/sieve-mean-square.pdf) · [LaTeX](sieve-mean-square/sieve-mean-square.tex) · [Chapter CXCIII](../doc/sieve-mean-square.md) · [Literature study](sieve-mean-square/literature.md) · [Verification ZIP](sieve-mean-square/sieve-mean-square-verification.zip).
+Two walkers reveal one binary digit at each halving. The lattice distinguishes a run of ones from a run that ends exactly when the row disappears.
 
-**Research follow-up (not a new paper):** [CXCVI — Dyadic probability roots and the critical line](../doc/critical-scale.md) derives the half-power in its precise energy regime, tests prime/composite Mersenne controls, extends the histogram to asymmetric powers, and gives counterexamples and a quantitative dyadic-only approximation obstruction. [Independent example](../src/lattice_filtration_equations/critical_scale.py) · [Finite Lean model](../lean/LatticeFiltration/Sieve/CriticalScale.lean). Neither existing manuscript is revised.
+- **Published** · [certXiv:2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) · [PDF](https://certxiv.org/pdf/certxiv:2612.00136v2.pdf) · [Cite v2](https://certxiv.org/cite/certxiv:2612.00136v2.bib)
+- **Read** · [Chapter CXCV](../doc/root-tower.md) · [Proof guide](root-tower/README.md) · [Literature](root-tower/literature.md) · [References](root-tower/references.bib)
+- **Verify** · [Standalone repository](https://github.com/kummahiih/lattice-root-probability-prime-sieve) · [Claim map](https://github.com/kummahiih/lattice-root-probability-prime-sieve/blob/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f/CLAIM_MAP.md) · [Lean statements](../lean/LatticeFiltration/Claims.lean) · [Lattice replay](../verify_root_tower.py) · [Walker replay](../verify_observables.py)
+- **Local files** · [PDF](root-tower/root-tower.pdf) · [LaTeX](root-tower/root-tower.tex)
 
-**[Quantum Error Correction on Least-Prime-Factor Supports](quantum-sieve/README.md)** — [certXiv:2612.00131v3 · TCB-2](https://certxiv.org/abs/certxiv:2612.00131v3) · [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex) · [Chapter CXCI](../doc/sieve-overlap.md) · [Verification ZIP](quantum-sieve/Quantum-Sieve-v3.zip) · [Verification companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109).
+### Moving sieve boundaries and the mean square of the Riemann zeta function
 
-**[Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d)** — [certXiv:2612.00128v3 · TCB-2](https://certxiv.org/abs/certxiv:2612.00128v3) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00128v3.pdf) · [Verification companion (v3)](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d). The journal records a successful network-isolated Python replay on 19 December 2026; the AI review score is 75/100.
+- **Published** · [certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [v2 PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review)
+- **Read** · [Chapter CXCIII](../doc/sieve-mean-square.md) · [Paper guide](sieve-mean-square/README.md) · [Literature](sieve-mean-square/literature.md)
+- **Verify** · [Publication repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [Proof and computation map](sieve-mean-square/CLAIM_MAP.md) · [Verification ZIP](sieve-mean-square/sieve-mean-square-verification.zip)
+- **Local v3 manuscript** · [PDF](sieve-mean-square/sieve-mean-square.pdf) · [LaTeX](sieve-mean-square/sieve-mean-square.tex)
 
-**[The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning](sieve-family/README.md)** · [PDF](sieve-family/sieve-family.pdf) · [LaTeX](sieve-family/sieve-family.tex) · [Proof map](sieve-family/CLAIM_MAP.md) · [Executable chapter](../doc/sieve-family.md) · [Offline replay](../verify_sieve_family.py).
+**Follow-up to both papers.** [Chapter CXCVI](../doc/critical-scale.md) derives the half-power in its energy regime and compares prime and composite Mersenne lengths. It extends the histogram to asymmetric powers and gives counterexamples and a quantitative obstruction to dyadic approximation. The [Python example](../src/lattice_filtration_equations/critical_scale.py) and [finite Lean model](../lean/LatticeFiltration/Sieve/CriticalScale.lean) belong to this separate chapter.
+
+### Quantum Error Correction on Least-Prime-Factor Supports
+
+- **Published** · [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [v3 PDF](https://certxiv.org/pdf/certxiv:2612.00131v3.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.25420109)
+- **Read** · [Chapter CXCI on 150 versus 180 levels](../doc/sieve-overlap.md) · [Paper guide](quantum-sieve/README.md)
+- **Verify** · [Companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Verification ZIP](quantum-sieve/Quantum-Sieve-v3.zip)
+- **Local files** · [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex)
+
+### Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements
+
+- **Published** · [certXiv:2612.00128v3](https://certxiv.org/abs/certxiv:2612.00128v3) · [v3 PDF](https://certxiv.org/pdf/certxiv:2612.00128v3.pdf)
+- **Verify** · [Python companion at `99f171f802`](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d). The journal recorded a successful offline replay on 19 December 2026.
+
+## Related manuscripts
+
+### The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning
+
+Recover the original zeta series from ranked walker probabilities after the vertex labels have been erased.
+
+- **Read** · [Paper guide](sieve-family/README.md) · [PDF](sieve-family/sieve-family.pdf) · [LaTeX](sieve-family/sieve-family.tex) · [Executable chapter](../doc/sieve-family.md)
+- **Verify** · [Proof map](sieve-family/CLAIM_MAP.md) · [Offline replay](../verify_sieve_family.py)
 
 [Chapter CXCII](../doc/sieve-amplitudes.md) follows the sieve from hidden walker origins to probability amplitudes. The [companion proofs](../doc/sieve-zero-proofs.md) give a short zero-free line argument and a [rational certificate](../src/lattice_filtration_equations/sieve_zero_certificate.py) for one simple critical-line zero.
 
-**[Finite-size bias in stationary coincidences on the divisibility graph](divisibility-walk/README.md)** — research draft for discussion. [PDF](divisibility-walk/divisibility-walk.pdf) · [LaTeX](divisibility-walk/divisibility-walk.tex) · [Executable example](../doc/divisibility-walk.md) · [Independent replay](../verify_divisibility_walk.py).
+### Finite-size bias in stationary coincidences on the divisibility graph
+
+- **Read** · [Discussion draft](divisibility-walk/README.md) · [PDF](divisibility-walk/divisibility-walk.pdf) · [LaTeX](divisibility-walk/divisibility-walk.tex)
+- **Verify** · [Executable example](../doc/divisibility-walk.md) · [Independent replay](../verify_divisibility_walk.py)
+
+## Online lattice geometry of words
+
+[certXiv:2612.00054v2](https://certxiv.org/abs/certxiv:2612.00054v2) · [Zenodo preprint v3](https://doi.org/10.5281/zenodo.24988676) · [Verification companion](https://github.com/kummahiih/online-word-lattice-verification)
+
+The journal and Zenodo number their editions separately. The examples below use the online algorithm, which is unchanged in the revised preprint.
+
+### Version 1 and worked examples
 
 **[Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants (preprint v1)](https://zenodo.org/records/24938394)** — exact online lattice invariants, inspired by Esko Ukkonen's online suffix-tree construction. The manuscript includes an AI-assistance disclosure.
 
@@ -40,7 +78,7 @@ For the word `abcab`, the outgoing degrees are `(3, 3, 2)`, the compressed Gram 
 
 [**CXLI — Efficiently testing Simon’s congruence with the lattice API**](../doc/simon-congruence.md) — a worked companion to the [STACS 2021 paper](https://doi.org/10.4230/LIPIcs.STACS.2021.34), including exact compressed level-two testing, paired incidence Grams and online examples.
 
-## Version 3 — revised after external assessment
+### Version 3 — revised after external assessment
 
 **[Online lattice geometry of words (preprint v3)](https://doi.org/10.5281/zenodo.24988676)** — [Zenodo record and reproducibility ZIP](https://zenodo.org/records/24988676) · [Read/download v3 PDF](online-word-lattices-v3.pdf) · [v3 LaTeX source](online-word-lattices-v3.tex) · [v3 BibTeX references](references-v3.bib).
 
@@ -56,7 +94,7 @@ Archived SHA-256 checksums (Zenodo record 24988676):
 
 The ZIP provenance note records a different PDF byte hash; a fresh local build from its LaTeX source matched the supplied PDF on all seven rendered pages. The published PDF is preserved unchanged.
 
-## Version 2 — 8 December 2026
+### Version 2 — 8 December 2026
 
 **[Online lattice geometry of words (preprint v2)](https://doi.org/10.5281/zenodo.24966040)** — [Zenodo record and reproducibility ZIP](https://zenodo.org/records/24966040) · [Read/download v2 PDF](online-word-lattices-v2.pdf) · [v2 LaTeX source](online-word-lattices-v2.tex).
 
