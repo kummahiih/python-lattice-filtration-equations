@@ -1160,3 +1160,19 @@ descent and lifting argument in [Nagell.lean](LatticeFiltration/Sieve/Nagell.lea
 to classify the quadratic runs and verify the four prime lengths.
 [Claims.lean](LatticeFiltration/Claims.lean) states the article’s
 formal claims with their hypotheses. It imports the proofs.
+
+## CXCVI — Dyadic scale energy and cancellation controls
+
+[CriticalScale.lean](LatticeFiltration/Sieve/CriticalScale.lean) proves
+the finite multiple count (`eventCount_eq`), its complete-cycle halving
+(`periodEnergy_halves`), the cleared butterfly identity, the two-factor
+square defect and rational positive-amplitude uniqueness. Its exact
+rational polynomial has two zeros at dilation moduli different from
+the energy-matching value. The `four_cell_floor` and `four_cell_bit`
+relations annihilate every dyadic floor/bit on four consecutive
+unit-cell labels; `four_cell_target` rejects the step target.
+The [chapter](../doc/critical-scale.md) lifts this finite relation to
+a bounded continuous functional, and derives the analytic estimates
+and Mellin identities on paper. This file does not use or prove
+any zeta theorem, formalize complex Mellin analysis, or certify
+the independent Python implementation.

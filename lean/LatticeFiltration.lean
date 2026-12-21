@@ -21,6 +21,7 @@ import LatticeFiltration.Switches
 import LatticeFiltration.Sieve.MeanSquare
 import LatticeFiltration.Sieve.RootFlag
 import LatticeFiltration.Sieve.RootTower
+import LatticeFiltration.Sieve.CriticalScale
 import LatticeFiltration.Sieve.ShuklaVedula
 import LatticeFiltration.Sieve.Walker
 import LatticeFiltration.Claims
