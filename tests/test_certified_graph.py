@@ -70,6 +70,8 @@ class CertifiedGraphTests(unittest.TestCase):
         with self.assertRaises(ValueError): graph_ledger(f,d.C("Z")*d.C("X"))
         other = TransformationDiagram(tuple(d.maps.values()))
         with self.assertRaises(ValueError): graph_ledger(f,other.C("X"))
+        with self.assertRaisesRegex(ValueError,"Foreign graph connector"):
+            graph_ledger(f,other.C()*d.C("X"))
         L = d.nodes["X"]
         cyc = TransformationDiagram((LatticeMap.identity(L),))
         with self.assertRaisesRegex(ValueError,"Cyclic"):

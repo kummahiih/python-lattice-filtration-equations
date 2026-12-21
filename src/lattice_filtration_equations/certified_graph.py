@@ -82,7 +82,7 @@ def graph_ledger(frame,term,*,max_compositions=100_000):
     if type(frame) is not TypedGraphFrame:
         raise TypeError("Expected a typed graph frame")
     _budget(max_compositions)
-    if term.operator is not frame.connector:
+    if term.operator is not frame.connector or term.operations.operator is not frame.connector:
         raise ValueError("Foreign graph connector")
     if term.is_identity():
         raise ValueError("Generic identity does not specify a typed boundary")

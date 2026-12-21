@@ -10,13 +10,15 @@ from category_equations import Category, Identity, Zero
 def context_key(term):
     """Graph equality plus the flags/dispatch used by upstream multiplication.
 
-    Sets and operation objects are the upstream ones. Identity and Zero have
-    specialized left multiplication, while their flags select right-hand
-    multiplication shortcuts. Do not equate literal I/O with generic terms
-    having the same exposed sets and edges.
+    A product can inherit the right term's operator and the left operation
+    set's operator, even for an empty set. Compare connectors by identity
+    throughout, including on edges whose callbacks may compare equal.
+    Literal Identity and Zero also have special multiplication dispatch.
     """
-    return (id(term.operator), frozenset(term.sinks), frozenset(term.sources),
-            frozenset(term.operations), term.is_identity(), term.is_zero(),
+    edges = frozenset((id(e.operator), e.source, e.sink) for e in term.operations)
+    return (id(term.operator), id(term.operations.operator),
+            frozenset(term.sinks), frozenset(term.sources), edges,
+            term.is_identity(), term.is_zero(),
             type(term) if type(term) in (Identity, Zero) else None)
 
 

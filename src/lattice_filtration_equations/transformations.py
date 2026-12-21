@@ -14,7 +14,7 @@ from operator import mul, add
 from sympy import Matrix, ZZ
 from sympy.matrices.normalforms import smith_normal_form
 
-from category_equations import from_operator
+from category_equations import Category, from_operator
 from .advanced_examples import matmul, transpose, projected_gram, projection
 from .dual_examples import _rational_matrix, determinant, inverse
 from .semantics import context_equal
@@ -280,10 +280,12 @@ class TransformationDiagram:
         self.I,self.O,self.C=from_operator(self.connector)
 
     def check_term(self,term):
-        """Every frozen edge and exposed ordinary label must be typed."""
-        return (term.operator is self.connector
+        """Check connector identity before interpreting labels and frozen edges."""
+        return (isinstance(term,Category) and term.operator is self.connector
+                and term.operations.operator is self.connector
                 and (term.sinks|term.sources)<=self.nodes.keys()
-                and all((e.source,e.sink) in self.maps for e in term.operations))
+                and all(e.operator is self.connector and (e.source,e.sink) in self.maps
+                        for e in term.operations))
 
     def path(self,*labels):
         if not labels or any(label not in self.nodes for label in labels):
