@@ -8,7 +8,7 @@ from fractions import Fraction as F
 from math import prod
 
 from .filtration import Stage, canonical_filtration
-from .probability_root import ranks
+from .probability_root import _window_start, ranks
 from .transformations import Lattice, LatticeMap
 
 
@@ -18,11 +18,9 @@ def window_weights(X, T, d):
     For each k count odd n >= 3 in the intersection with n*T >= X.
     The final class must occur. Missing levels are not regularized.
     """
-    if (type(X) is not int or X < 4 or type(T) not in (int, F) or T < 2
-            or type(d) is not int or d < 1):
-        raise ValueError("use integer X >= 4, integer or Fraction T >= 2, integer d >= 1")
-    low = max(3, -(-X // T))
-    low += 1 - low % 2
+    if type(d) is not int or d < 1:
+        raise ValueError("use integer d >= 1")
+    low = _window_start(X, T)
     last = (2*X - 1) // low
     if d >= last.bit_length():
         raise ValueError("no event in the final class")

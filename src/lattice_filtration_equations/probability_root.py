@@ -126,21 +126,30 @@ class JumpFlag:
         return tuple(tuple(int(x) for x in row) for row in self.inclusion.source.gram)
 
 
+def _window_start(X, T):
+    """First odd n >= 3 satisfying n*T >= X, using unbounded integers."""
+    if type(X) is not int or X < 4 or type(T) not in (int, Fraction):
+        raise ValueError("use integer X >= 4 and integer or Fraction T >= 2")
+    a, b = int(T.numerator), int(T.denominator)
+    if a < 2*b:
+        raise ValueError("use integer X >= 4 and integer or Fraction T >= 2")
+    low = max(3, (X*b + a - 1) // a)
+    return low if low % 2 else low + 1
+
+
 def jump_filter(X, T):
     """Interior discontinuities on X < kn < 2X, restricted to n*T >= X.
 
     Return the actual two-signal lattice, its saturation and the embedding.
     No continuous drift, endpoint terms, normalization or frequency integrals.
     """
-    if type(X) is not int or X < 4 or type(T) not in (int, Fraction) or T < 2:
-        raise ValueError("use integer X >= 4 and integer or Fraction T >= 2")
+    low = _window_start(X, T)
     top = 2*X - 1
     even_targets = support(top, 2)
     odd, even = set(), set()
-    for n in range(3, 2*X, 2):
-        if n*T >= X:
-            for t in support(top, n) - support(X, n):
-                (even if t in even_targets else odd).add((n, t))
+    for n in range(low, 2*X, 2):
+        for t in support(top, n) - support(X, n):
+            (even if t in even_targets else odd).add((n, t))
     o, e = len(odd), len(even)
     diag = ((o, 0), (0, e))
     gram = ((o+e, e-o), (e-o, o+e))
