@@ -1,6 +1,6 @@
 # CXCIV — Read a probability root from a lattice filtration
 
-[Paper, Sections 2–3](https://certxiv.org/abs/certxiv:2612.00135v1) · [Graph experiment](sieve-mean-square.md) · [Example module](../src/lattice_filtration_equations/probability_root.py) · [Tests](../tests/test_probability_root.py)
+[Paper v2, Sections 2–3](https://certxiv.org/abs/certxiv:2612.00135v2) · [Graph experiment](sieve-mean-square.md) · [Example module](../src/lattice_filtration_equations/probability_root.py) · [Tests](../tests/test_probability_root.py)
 
 At arrival 3 the first sieve step keeps origins 1 and 9 and deletes 6 and
 12. Add origin 15 and the retained row becomes longer. Add 18 and the
