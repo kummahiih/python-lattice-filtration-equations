@@ -33,11 +33,11 @@ def connect (x y : Graph α) : Graph α :=
 
 def noEdges (x : Graph α) : Prop := ∀ u v, ¬ x.edge u v
 
-def seal (x : Graph α) : Graph α := connect (connect empty x) empty
+def closePorts (x : Graph α) : Graph α := connect (connect empty x) empty
 
 theorem seal_data (x : Graph α) :
-    seal x = ⟨fun _ => False, fun _ => False, x.edge⟩ := by
-  simp [seal, connect, empty]
+    closePorts x = ⟨fun _ => False, fun _ => False, x.edge⟩ := by
+  simp [closePorts, connect, empty]
 
 private theorem same_graph {x y : Graph α}
     (l : x.left = y.left) (r : x.right = y.right) (e : x.edge = y.edge) :
@@ -58,7 +58,7 @@ theorem empty_iff (x : Graph α) :
     · exact funext fun i => propext ⟨r i, False.elim⟩
     · exact funext fun i => funext fun j => propext ⟨e i j, False.elim⟩
 
-theorem seal_empty_iff (x : Graph α) : seal x = empty ↔ noEdges x := by
+theorem seal_empty_iff (x : Graph α) : closePorts x = empty ↔ noEdges x := by
   rw [empty_iff, seal_data]
   simp [noEdges]
 
@@ -114,7 +114,7 @@ theorem raw_empty_iff (x a b : Graph α) :
 
 def delta (x a : Graph α) := merge (discard x a) (discard a x)
 
-def test (x a b : Graph α) := seal (connect (delta x a) (delta x b))
+def test (x a b : Graph α) := closePorts (connect (delta x a) (delta x b))
 
 private theorem cross_empty_iff (p q : α → Prop) :
     (∀ u v, ¬ (p u ∧ q v)) ↔ (∀ u, ¬ p u) ∨ (∀ v, ¬ q v) := by
