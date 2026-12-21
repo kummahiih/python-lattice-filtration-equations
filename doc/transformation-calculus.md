@@ -209,6 +209,23 @@ it compares alternatives without enumerating all paths. It refuses
 cyclic diagrams, and distinct parallel maps with the same endpoint
 labels require additional labels rather than silent merging.
 
+The term, its operation set and every frozen edge must use the
+diagram's connector. A product can inherit the right term's connector
+while keeping the left operation set. Even an empty set matters here.
+
+    >>> from lattice_filtration_equations.categorical_foundations import Frame
+    >>> other = Frame("XYZ")
+    >>> mixed, local = other.C()*d.C("X"), d.C()*d.C("X")
+    >>> mixed == local, context_equal(mixed, local)
+    (True, False)
+    >>> d.check_term(mixed), d.verify_rewrite(mixed, local)
+    (False, False)
+    >>> d.check_term(other.C("X")*d.C("Y"))
+    False
+
+Appending `d.C("Y")` succeeds for `local` and raises `ValueError` for
+`mixed` because its operation set rejects the new edge.
+
 ## 36. Automatic symbolic rewriting of typed diagrams
 
     >>> from lattice_filtration_equations import saturate

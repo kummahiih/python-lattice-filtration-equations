@@ -15,8 +15,10 @@ Ordinary hashable vertices and literal same-connector I/O are supported;
 arbitrary category expressions as opaque vertices are not yet supported
 because an endpoint equal to I can have different runtime dispatch.
 
-The contextual key is (connector identity, sinks, sources, operations,
-is_identity, is_zero, literal dispatch type). Upstream graph equality
+The contextual key records connector identity on the term, the operation
+set and each frozen edge, together with sinks, sources, edge endpoints,
+identity and zero flags, and literal dispatch type. An empty operation
+set still carries a connector used by later products. Upstream graph equality
 alone is not a congruence: literal Identity and Zero override multiplication
 and have special right-operand flags. Generic expressions can be graph
 equal to those literals without having the same behavior in a context.

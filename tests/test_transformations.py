@@ -2,7 +2,8 @@ import unittest
 from dataclasses import replace
 from types import SimpleNamespace
 from fractions import Fraction as F
-from lattice_filtration_equations import context_equal,saturate
+from lattice_filtration_equations import context_equal,context_key,saturate
+from lattice_filtration_equations.categorical_foundations import Frame
 from lattice_filtration_equations.transformations import (
     Lattice,LatticeMap,Quotient,PathIdentity,TransformationDiagram,identity_matrix,change_basis,
     prefix_inclusion,prefix_quotient,map_sum,adapted_quotient_example,
@@ -105,6 +106,46 @@ class TransformationTests(unittest.TestCase):
         self.assertEqual(e.sum.dual(),map_sum(*(m.dual() for m in e.terms)))
         with self.assertRaises(ValueError):
             map_sum(e.terms[0],e.inclusion)
+
+    def test_mixed_connectors_cannot_certify_a_rewrite(self):
+        d,_,_=noncommuting_example()
+        f=Frame("XYZ")
+        mixed=f.C()*d.C("X")
+        local=d.C()*d.C("X")
+        self.assertEqual(mixed,local)  # Upstream equality ignores the empty set's operator.
+        self.assertNotEqual(context_key(mixed),context_key(local))
+        self.assertFalse(context_equal(mixed,local))
+        self.assertFalse(d.verify_rewrite(mixed,local))
+        self.assertFalse(d.verify_rewrite(local,mixed))
+        with self.assertRaises(ValueError):
+            mixed*d.C("Y")
+        self.assertTrue(d.check_term(local*d.C("Y")))
+
+        edge=f.C("X")*d.C("Y")
+        # Isolate the per-edge check even when both enclosing operators match.
+        altered=d.C("X")*d.C("Y")
+        altered.operations.update(edge.operations)
+        for term in (mixed,edge,altered):
+            self.assertIs(term.operator,d.connector)
+            self.assertFalse(d.check_term(term))
+            self.assertFalse(d.check_commutes(term))
+            self.assertFalse(d.verify_rewrite(term,term))
+
+    def test_context_key_distinguishes_equal_but_distinct_edge_connectors(self):
+        # Repeated access to a bound method gives equal, distinct callbacks.
+        a=Frame("XY",self.assertEqual)
+        b=Frame("XY",self.assertEqual)
+        mixed=a.C()+b.C("X")*b.C("Y")
+        local=a.C("X")*a.C("Y")
+        self.assertIs(mixed.operations.operator,a.connector)
+        self.assertEqual(mixed,local)
+        self.assertFalse(context_equal(mixed,local))
+
+    def test_accepted_rewrite_composes_on_both_sides(self):
+        d,_,_=noncommuting_example()
+        x,y,z=(d.C(label) for label in "XYZ")
+        for a,b in ((y,y+y),(x*y,x*(y+y)),(y*z,(y+y)*z),(x*y*z,x*(y+y)*z)):
+            self.assertTrue(d.verify_rewrite(a,b))
 
     def test_graph_equality_not_path_equality(self):
         d,a,b=noncommuting_example()
