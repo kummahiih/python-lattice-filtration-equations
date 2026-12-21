@@ -24,7 +24,7 @@ It also covers the manuscripts on [ordered sieve pruning](paper/sieve-family/REA
 
 ## Install and run
 
-Python 3.10+ and Git are required. The dependency is pinned to a specific upstream commit. From the repository root, create and activate a local virtual environment (Linux/macOS), then install and run the library:
+Python 3.10+ and Git are required. Installation uses a pinned commit of `python-category-equations`, SymPy 1.14.0 and `mpmath>=1.3.0` within SymPy’s supported range. On Linux or macOS, run these commands from the repository root.
 
 ```sh
 python3 -m venv .venv

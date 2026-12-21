@@ -10,7 +10,11 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "lean/UPSTREAM-LICENSE"]
 requires-python = ">=3.10"
-dependencies = ["sympy==1.14.0", "python-category-equations @ git+https://github.com/kummahiih/python-category-equations.git@77fe468c8b05159eb74de25540d649afc9f26395"]
+dependencies = [
+    "sympy==1.14.0",
+    "mpmath>=1.3.0",  # SymPy also allows releases affected by CVE-2021-29063.
+    "python-category-equations @ git+https://github.com/kummahiih/python-category-equations.git@77fe468c8b05159eb74de25540d649afc9f26395",
+]
 
 [project.scripts]
 lattice-filtration = "lattice_filtration_equations.__main__:main"
