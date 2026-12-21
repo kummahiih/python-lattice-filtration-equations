@@ -2,7 +2,7 @@
 
 [Walker amplitudes](sieve-amplitudes.md) · [Ordered sieve](sieve-family.md) · [Zero certificate](sieve-zero-proofs.md) · [Replay](../verify_sieve_amplitudes.py)
 
-[Chapter CXCIII on meeting probabilities and the zeta mean square](sieve-mean-square.md) · [Revised paper](../paper/sieve-mean-square/README.md) · [Published v1](https://certxiv.org/abs/certxiv:2612.00135v1)
+[Chapter CXCIII on meeting probabilities and the zeta mean square](sieve-mean-square.md) · [Paper and proof guide for CXCIII](../paper/sieve-mean-square/README.md) · [certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2)
 
 Two walkers meet. Each can report **one bit** about the edge just
 traversed. How often must those bits agree, even when the origins are

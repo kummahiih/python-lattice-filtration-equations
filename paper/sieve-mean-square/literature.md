@@ -1,6 +1,6 @@
 # From walker origins to the critical-line mean square
 
-[Published article, v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Worked chapter](../../doc/sieve-mean-square.md) · [Revised PDF](sieve-mean-square.pdf)
+[Published article, v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Earlier edition](https://certxiv.org/abs/certxiv:2612.00135v1) · [Worked chapter](../../doc/sieve-mean-square.md) · [Local PDF](sieve-mean-square.pdf)
 
 ## Which part of the construction is being claimed?
 
