@@ -1,6 +1,6 @@
 # CXCIII — Why does the zeta mean square grow like T log T?
 
-[Ordered sieve](sieve-family.md) · [Paper](../paper/sieve-mean-square/sieve-mean-square.pdf) · [Literature study](../paper/sieve-mean-square/literature.md) · [Exact checks](../verify_sieve_mean_square.py)
+[Ordered sieve](sieve-family.md) · [Lattice API example](probability-root.md) · [Paper](../paper/sieve-mean-square/sieve-mean-square.pdf) · [Literature study](../paper/sieve-mean-square/literature.md) · [Exact checks](../verify_sieve_mean_square.py)
 
 **Version 2 · 21 December 2026** · [Paper and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve)
 

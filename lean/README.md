@@ -1035,6 +1035,10 @@ classification and decoder. Lean does not verify the Python implementation.
 
 [MeanSquare](LatticeFiltration/Sieve/MeanSquare.lean) proves that the difference between the two cofactor counts equals the low bit, that halving the cutoff halves the integer row length with rounding down, and that enough successive bits reconstruct that length. The input is an integer row length. The graph interpretation, Fourier estimates and zeta mean square are proved in the [paper](../paper/sieve-mean-square/README.md). The [replay](../verify_sieve_mean_square.py) checks concrete graphs independently.
 
+## CXCIV — Marked axes in the probability-root example
+
+[RootFlag](LatticeFiltration/Sieve/RootFlag.lean) counts distinct positive integer squared lengths up to a threshold. Given the upper length in the list, `entry_gap` proves that the difference in entry counts equals the gap for equal or consecutive lengths. `origin_bit` and `history_bit` specialize this to the two origin counts and ordered-pair counts, with a common offset. The [example](../doc/probability-root.md) constructs the diagonal metric in Python. Its graph interpretation, the canonical filtration algorithm and the jump-lattice argument are outside these declarations.
+
 ## CXCI — Recovery with overlapping errors
 
 [Chapter CXCI](../doc/sieve-overlap.md) allows vacancies within the
