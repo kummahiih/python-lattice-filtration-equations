@@ -63,6 +63,110 @@ The three jumps are $(-1,-1,1)$. The cofactor $36/3=12$ is divisible
 by four but not by eight. Its two trailing zero bits tell us which
 lower bits were reset when 11 became 12.
 
+### Discover the row length from two walkers
+
+Can the walker observations themselves tell us when the row has
+Mersenne length? Fix the destination at 5 and start at graph size
+35. The eligible steps come from $1,10,15,20,25,30,35$. The four
+retained origins are $1,15,25,35$. The other three are deleted.
+
+The walkers are distinguishable. Each of the four retained steps
+can be paired with any of the four, including itself. This gives
+16 ordered pairs. The deleted steps give nine. There are 192 directed
+steps in the graph, so the two probabilities are $16/192^2$ and
+$9/192^2$. Taking the square roots and multiplying their difference
+by 192 gives $4-3=1$.
+
+Halve the graph size, round down and repeat at the same destination.
+Each graph has its own degree sum $L_N$. In the table $RR$ and $DD$
+count ordered pairs of steps, and the reading is
+$\sqrt{RR}-\sqrt{DD}$ in edge units.
+
+| Graph size | Row length | Retained | Deleted | $RR$ | $DD$ | Reading |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 35 | 7 | 4 | 3 | 16 | 9 | 1 |
+| 17 | 3 | 2 | 1 | 4 | 1 | 1 |
+| 8 | 1 | 1 | 0 | 1 | 0 | 1 |
+| 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Here is the forward calculation directly from the directed edges.
+The two pair counts are perfect squares, so integer square roots
+give the exact reading.
+
+```pycon
+>>> from itertools import product
+>>> from math import isqrt
+>>> def walker_row(N, n):
+...     vertices = range(1, N+1)
+...     edges = [(u, v) for u, v in product(vertices, repeat=2)
+...              if u != v and (u % v == 0 or v % u == 0)]
+...     origins = [u for u, v in edges if v == n and (u == 1 or u > n)]
+...     pairs = list(product(origins, repeat=2))
+...     rr = sum(u % 2 == v % 2 == 1 for u, v in pairs)
+...     dd = sum(u % 2 == v % 2 == 0 for u, v in pairs)
+...     return len(edges), origins, rr, dd, isqrt(rr) - isqrt(dd)
+>>> walker_row(35, 5)
+(192, [1, 10, 15, 20, 25, 30, 35], 16, 9, 1)
+>>> for size in (35, 17, 8, 4):
+...     _, row, rr, dd, reading = walker_row(size, 5)
+...     print(size, len(row), isqrt(rr), isqrt(dd), rr, dd, reading)
+35 7 4 3 16 9 1
+17 3 2 1 4 1 1
+8 1 1 0 1 0 1
+4 0 0 0 0 0 0
+>>> def observe(N, n):
+...     digits = []
+...     while N >= n:
+...         digits.append(walker_row(N, n)[-1])
+...         N //= 2
+...     return digits
+>>> observe(35, 5), observe(75, 5)
+([1, 1, 1], [1, 1, 1, 1])
+
+```
+
+**Read the process backwards.** Write $m_j$ for the row length
+after $j$ halvings and $b_j$ for the reading there. Halving the
+graph halves the row length, rounded down. The reading supplies
+the discarded remainder, so
+
+```math
+m_j=2m_{j+1}+b_j.
+```
+
+When the row disappears, its length is zero. Start there and
+work backwards through the three ones. The lengths run
+$0\to1\to3\to7$. Each step doubles the previous length and
+adds one. After $d$ ones the length is $2^d-1$. Conversely, starting
+from $2^d-1$, each halving gives the next shorter string of ones
+until the row disappears. This proves the equivalence in both
+directions.
+
+```pycon
+>>> def recover(digits):
+...     length = 0
+...     for b in reversed(digits):
+...         length = 2*length + b
+...     return length
+>>> [recover(observe(N, 5)) for N in (35, 75, 115)]
+[7, 15, 23]
+>>> observe(115, 5)
+[1, 1, 1, 0, 1]
+
+```
+
+**The stopping condition matters.** Seven is prime and fifteen
+is composite. Both give three initial ones. At size 75, after three
+halvings the size is still 9 and row 5 is present. Even a zero
+reading can come from a nonempty row, as the length 23 example
+shows. Stopping after $d$ ones tells us only that the original
+length is congruent to $2^d-1$ modulo $2^d$. Observing that the row
+has disappeared at that point fixes the length exactly.
+
+In [Walker.lean](../lean/LatticeFiltration/Sieve/Walker.lean), `all_ones_iff` gives the
+fixed-prefix result and `walker_iff_mersenne` includes the stopping
+condition.
+
 ### Why a Mersenne number appears
 
 Think of the lowest $d$ digits as a counter with $P=2^d$ readings.

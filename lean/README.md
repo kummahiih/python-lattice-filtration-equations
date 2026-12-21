@@ -1132,3 +1132,14 @@ the success probability, density and readout of the measured-flag route.
 bijections and sign sums. The proofs concern ideal gates. Physical
 implementation and the interpretation of the signed roots over the
 reals are outside this model.
+
+[Walker.lean](LatticeFiltration/Sieve/Walker.lean) starts with
+the actual ordered report pairs in [MeanSquare.lean](LatticeFiltration/Sieve/MeanSquare.lean).
+For a fixed odd arrival, `probability_run_iff` proves that one unmatched
+survivor at every halving until the row disappears characterizes a
+Mersenne length. `all_ones_iff` shows exactly what a shorter prefix
+determines. `reconstruct` verifies the reverse recurrence and
+`observed_gate_origins` connects the complete run to the circuit.
+The model assumes independent choices and uses the positive degree
+sum at each live size. It checks the degree cancellation and the
+nonnegative roots of the rational probabilities.

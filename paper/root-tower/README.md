@@ -13,6 +13,14 @@ window a plane enters together. In the second the pure final axis
 enters first. Section 7 explains how to produce all three possible
 first decisions at every depth from two onwards.
 
+## How Mersenne lengths emerge
+
+At arrival 5 the graph sizes 35, 17 and 8 give readings of one.
+At size 4 the row disappears. Starting there with zero and reversing
+each step gives 1, 3 and 7. The [Lean proof](../../lean/LatticeFiltration/Sieve/Walker.lean)
+starts from ordered pair probabilities. It proves that the disappearance
+condition distinguishes an exact Mersenne length from a prefix of ones.
+
 ## Two preparations of the same walker row
 
 In a row with seven eligible origins, preparing all three-bit labels
@@ -75,6 +83,7 @@ python -m unittest discover -s tests -p test_root_tower.py -v
 lake build
 lake env leanchecker -v LatticeFiltration.Sieve.RootTower
 lake env leanchecker -v LatticeFiltration.Sieve.ShuklaVedula
+lake env leanchecker -v LatticeFiltration.Sieve.Walker
 ```
 
 Build the paper in this directory with three passes of
