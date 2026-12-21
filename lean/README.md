@@ -1176,3 +1176,15 @@ a bounded continuous functional, and derives the analytic estimates
 and Mellin identities on paper. This file does not use or prove
 any zeta theorem, formalize complex Mellin analysis, or certify
 the independent Python implementation.
+
+## CXCVII — Shared positions in words
+
+[WordOrigins.lean](LatticeFiltration/WordOrigins.lean) proves that the
+mixed entry of two integer root columns counts scattered triples
+(`mixed_eq_triples`). The outside letters may coincide. It proves
+the factor of two for disagreement, the right diagonal correction
+and the arithmetic inequality used for the balanced threshold.
+[The chapter](../doc/word-origins.md) gives the probability model,
+the shortest-direction proof, the dependent case and the four-letter
+reconstruction. The file does not formalize these steps or verify the
+category library or Python code.

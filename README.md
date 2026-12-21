@@ -120,6 +120,7 @@ mindmap
       Exact higher-rank stability certificates
       General canonical-flag optimization
       Incidence deduction
+      Word positions and probability root filtrations
       Categorical equation solving
       Factored and lazy metrics
       Certified rewrites
@@ -197,7 +198,7 @@ mindmap
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXVI, CXCII
 - [Moving sieve boundaries and probability roots](doc/examples/categorical-foundations.md#from-moving-sieve-boundaries-to-the-critical-line) — CXCIII–CXCVI
 - [Quantum error correction on sieve supports](doc/examples/categorical-foundations.md#quantum-error-correction) — CLXXXVIII–CXCI
-- [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII, CXXXVI, CXL and CXLI
+- [Factored metrics and symbolic lattice geometry](doc/examples/symbolic-lattice-geometry.md) — LXXVIII–LXXXII, CVIII, CXXXVI, CXL, CXLI and CXCVII
 - [Geometric operations, crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) — LXXXIII–LXXXVII, CXX, CXXII
   - [CXX — Illustrated quasicrystal moiré using the geometric API](doc/quasicrystal-moire.md)
   - [CXXII — Illustrated arithmetic filtrations of quasicrystal parents](doc/quasicrystal-arithmetic.md)
@@ -296,6 +297,12 @@ residual risks. [AGENTS.md](AGENTS.md) links the research and security guidance
 for contributors and coding agents.
 
 ## Research directions
+
+[Questions to try](research/questions.md) · [Observations](research/observations.md) · [Connections](research/connections.md) · [Failed ideas](research/failures.md)
+
+[Can two observers see a third letter?](doc/word-origins.md) Start with
+two words that agree on every pair count. Follow the probability roots
+through a lattice filtration to the category equations it generates.
 
 [Theta research checkpoint](doc/theta-continuation-prompt.md) · [Roadmap](doc/theta-research-roadmap.md) · [Sources](doc/theta-source-index.md) · [Theta fibers](doc/theta-fibers.md) · [Kernel and Fourier examples](doc/examples/categorical-foundations.md#kernel-and-fourier-examples)
 

@@ -1,5 +1,17 @@
 # Research continuation prompt
 
+## Word experiments · 21 December 2026
+
+[CXCVII](word-origins.md) connects [CXLI](simon-congruence.md) and
+[CXCIV](probability-root.md). Start with a [small question](../research/questions.md).
+Predict what a measurement will miss. Look for an example that can be
+checked by hand and test it independently. Record the [observation](../research/observations.md),
+the [connection](../research/connections.md) or the [failed idea](../research/failures.md).
+The next question concerns unequal left and right probabilities.
+Keep the exact tables separate from their coarser filtration ranks.
+
+## Earlier checkpoint
+
 Updated 2026-12-07. This is the active research handoff, not a proof
 record. Completed derivations and executable examples live in their
 chapter pages; performance data live in the [benchmark subpage](benchmarks.md).

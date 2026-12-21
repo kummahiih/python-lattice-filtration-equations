@@ -408,3 +408,31 @@ It is separate from the four cryptographic papers. No RH/GRH result,
 automorphic lift, full height formalization or general Harder–Narasimhan
 construction is claimed as reproduced here. Specific slope-related source
 claims beyond the inspected files require their own pinned declaration audit.
+
+## Hidden positions in words
+
+[CXCVII](doc/word-origins.md) studies exact counts of scattered
+subsequences. It translates a shared hidden position into a Gram
+matrix of probability roots and studies the resulting filtration.
+
+- Michel Rigo and Pavel Salimov, [Another generalization of abelian
+  equivalence](https://doi.org/10.1016/j.tcs.2015.07.025), 2015.
+  Their binomial equivalence compares multiplicities through a given
+  length. The earlier [Simon chapter](doc/simon-congruence.md)
+  compares which subsequences occur.
+- Johan Chrisnata and coauthors, [On the Number of Distinct k-Decks.
+  Enumeration and Bounds](https://par.nsf.gov/servlets/purl/10191056),
+  Section V, Lemma 12, restating Manvel and coauthors, [Reconstruction
+  of sequences](https://doi.org/10.1016/0012-365X(91)90026-X), Lemma 13.
+  Grouping each b by the number of earlier a’s gives the classical
+  count for a single b between runs of a’s. The mixed entry for
+  `aba` is a special case.
+- Pamela Fleischmann, Marie Lejeune, Florin Manea, Dirk Nowotka and
+  Michel Rigo, [Reconstructing Words from Right-Bounded-Block Words](https://arxiv.org/abs/2001.11218),
+  Section 3, equation (2). Their counts of a run of a’s followed by b
+  sum binomial coefficients over hidden positions. Our independent
+  samples allow repeated positions, which produces powers instead.
+  Removing repeats explains the diagonal correction in the chapter.
+
+These references establish context for the counting identities. We
+make no claim of priority for the observer model or for the threshold.

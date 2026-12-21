@@ -1,0 +1,53 @@
+# Connections between chapters
+
+[Questions](questions.md) · [Observations](observations.md) · [Failed ideas](failures.md)
+
+For each connection, name the operation that transfers between examples.
+Write down one thing that changes and a test that could expose the change.
+
+## From walkers to words
+
+[Probability roots](../doc/probability-root.md) count origins of a
+walker. [Word lattices](../doc/simon-congruence.md) record which ordered
+pairs occur. What happens if a position in a word plays the role of the
+hidden origin?
+
+| Walker experiment | Word experiment |
+| --- | --- |
+| Fix a row where two walkers arrive. | Fix one hidden occurrence of `b`. |
+| Sort the eligible edges into two groups. | Sort the `a` positions into left and right. |
+| Take the roots of same-group probabilities. | Read the fractions of positions on each side. |
+| Compare the groups across rows. | Take inner products of the two columns across hidden positions. |
+
+The word experiment gives every hidden occurrence the same weight.
+It uses independent draws with replacement. These are choices in the
+word model. They do not follow from a walk on a graph.
+
+**Try it.** Replace every letter label by its position and letter
+before forming the optional product. Two identical letters now leave
+different edges. Count incoming and outgoing edges from the other
+letter. These counts give the columns used by the filter.
+
+[From category terms to a lattice and back](../doc/word-origins.md) ·
+[Python](../src/lattice_filtration_equations/word_origins.py)
+
+## From a reset to a missing reading
+
+In the [dyadic tower](../doc/root-tower.md), lengths 7 and 15 both
+start with three ones. Only the first row disappears after three
+halvings. A zero reading and an absent row mean different things.
+
+The same distinction matters here. In `aabb` the observers never
+disagree. In `aaaa` there is no `b` to choose. The program returns zero
+for the first experiment and rejects the second.
+
+[Try recording the filter as the word grows](questions.md#what-can-we-learn-by-watching-a-word-grow)
+
+## A question to carry to other chapters
+
+The [overlapping error example](../doc/sieve-overlap.md) separates
+recovering a state from identifying which error occurred. For words,
+separate recovering a count from identifying the whole word.
+[Two different words](failures.md#both-choices-of-hidden-letter) give
+identical tables for both hidden letters. They agree on all triple
+counts, so the smaller goal is still possible.
