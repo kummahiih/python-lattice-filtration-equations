@@ -1,8 +1,8 @@
 """Finite checks for Chapter CXCIII, using only integers and rational numbers.
 
 Run with python -I -S -B verify_sieve_mean_square.py on Python 3.10+.
-These checks cover the graph counts, finite digit identities and integrals
-up to K. The infinite tails, Fourier arguments and asymptotic are on paper.
+These checks cover graph counts, finite digits, meeting histograms, jumps
+and integrals up to K. The limits and Fourier arguments are on paper.
 """
 
 from collections import Counter
@@ -16,11 +16,16 @@ def _check(condition, message):
         raise ArithmeticError(message)
 
 
-def _graph(N):
+def _sieve_edges(N):
     """Direct strict divisibility edges and let row 2 claim its targets."""
     edges = {(a, b) for a in range(1, N) for b in range(2*a, N+1, a)}
     claimed = {b for a, b in edges if a == 2}
     kept = {(a, b) for a, b in edges if a <= 2 or b not in claimed}
+    return edges, kept
+
+
+def _graph(N):
+    edges, kept = _sieve_edges(N)
     degrees = Counter(v for edge in edges for v in edge)
     rows = {n: [] for n in range(3, N+1, 2)}
     for a, b in sorted(edges):
@@ -80,6 +85,66 @@ def _check_histories():
             excess[N, n] = B
     _check([excess[12, n] for n in range(3, 12, 2)] == [0, 0, 1, 1, 1], "N=12")
     return excess
+
+
+def _check_filter_control():
+    """Including all neighbors at composite arrival 9 destroys the bit."""
+    edges, kept = _sieve_edges(12)
+    all_origins = [(b if a == 9 else a, (a, b) in kept)
+                   for a, b in sorted(edges) if 9 in (a, b)]
+    _check(all_origins == [(1, True), (3, True)], "neighbors of 9")
+    _check(row_counts(12, 9) == (1, 0, 1, 0), "selected origins of 9")
+    _check(_counts(all_origins) == (2, 0, 4, 0), "extra divisor control")
+
+
+def meeting_histogram(N):
+    """Conditional distribution in the arrival ratio, spread over equal cells.
+
+    Both walkers must use the leftover origin of the same selected row.
+    Return {label: (left, right, density)} for occupied half-open cells.
+
+    >>> meeting_histogram(12)[9]
+    (Fraction(2, 3), Fraction(5, 6), Fraction(2, 1))
+    """
+    if not isinstance(N, int) or N < 3:
+        raise ValueError("use an integer N >= 3")
+    degrees, rows = _graph(N)
+    H = sum(degrees.values())
+    mass = {}
+    for n, row in rows.items():
+        # In origin order each deleted edge pairs with its retained predecessor.
+        for j in range(1, len(row), 2):
+            _check(row[j-1][1] and not row[j][1], "retained/deleted pair")
+        if len(row) % 2:
+            i, retained = row[-1]
+            _check(retained, "leftover origin")
+            flux = F(degrees[i], H) / degrees[i]
+            mass[n] = flux**2
+    total = sum(mass.values())
+    _check(total == F(len(mass), H**2) > 0, "unconditional meeting mass")
+    width = F(2, N)
+    return {n: (F(n-1, N), F(n+1, N), p / total / width)
+            for n, p in mass.items()}
+
+
+def _check_histograms(excess):
+    cases = 0
+    for N in range(3, 65):
+        cells = meeting_histogram(N)
+        occupied = {n for n in range(3, N+1, 2) if excess[N, n]}
+        _check(cells.keys() == occupied, "histogram support from ordered pairs")
+        M = F(2*len(occupied), N)
+        previous = mass = F(0)
+        for n, (left, right, density) in cells.items():
+            _check(previous <= left and (left + right)/2 == F(n, N), "cell position")
+            _check(right - left == F(2, N) and density*M == 1, "cell density")
+            mass += (right - left)*density
+            previous = right
+        # The largest odd label is occupied. Its full cell can extend past one.
+        _check(previous == 1 + F(N % 2, N), "upper histogram endpoint")
+        _check(mass == 1, "conditional histogram mass")
+        cases += 1
+    return cases
 
 
 def digit_sum(y, depth):
@@ -200,7 +265,7 @@ def jump_gram(X, T):
 
 
 def _check_windows(excess):
-    cases = 0
+    visits = Counter()
     for X in range(4, 33):
         for T in (2, F(5, 2), 3, 5, X):
             bb = ff = bf = 0
@@ -225,8 +290,21 @@ def _check_windows(excess):
                     bf += db*df
             count, mixed = jump_gram(X, T)
             _check((bb, ff, bf) == (count, count, mixed), "window Gram entries")
-            cases += 1
-    return cases
+            visits[X, T] += 1
+    repeated = {pair: count for pair, count in visits.items() if count > 1}
+    _check(len(visits) == 144 and repeated == {(5, 5): 2}, "window coverage")
+    return visits.total(), len(visits)
+
+
+def _bit_jumps(excess, X):
+    """Count interior, left and right jumps over all zero-extended bit rows."""
+    interior = left = right = 0
+    for n in range(3, 2*X, 2):
+        bits = [excess[N, n] if N >= n else 0 for N in range(X, 2*X)]
+        left += bits[0]
+        right += bits[-1]
+        interior += sum(a != b for a, b in pairwise(bits))
+    return interior, left, right
 
 
 def _check_worked_example(excess):
@@ -248,6 +326,9 @@ def _check_worked_example(excess):
     table = tuple(jump_gram(12, T) for T in (2, 4, 16))
     _check(table == ((10, -4), (15, -5), (15, -5)), "Section 3 table")
     print(f"  (squares, mixed) at T=2,4,16: {table}")
+    interior, left, right = _bit_jumps(excess, 12)
+    _check((interior, left, right) == (15, 3, 8), "full bit jump counts")
+    print(f"  All bit rows: {interior} interior, {left} left and {right} right jumps.")
 
 
 def _check_rescaled_tail():
@@ -266,10 +347,15 @@ def main():
     excess = _check_histories()
     prefixes = _check_digits(excess)
     print(f"Graphs N=3..64: {len(excess)} odd rows, pair roots and no-hub controls passed.")
+    _check_filter_control()
+    print("At N=12, n=9 the extra divisor 3 changes the retained count from 1 to 2.")
+    print(f"Meeting histograms: {_check_histograms(excess)} conditional laws passed.")
     print(f"Dyadic sums: {prefixes} graph prefixes and the rational digit checks passed.")
     print("Section 3, 12 <= x < 24")
     _check_worked_example(excess)
-    print(f"Finite windows: {_check_windows(excess)} jump Gram comparisons passed.")
+    cases, distinct = _check_windows(excess)
+    print(f"Finite windows: {cases} jump Gram comparisons passed "
+          f"({distinct} distinct pairs, X=5 and T=5 repeated).")
     print(f"Overlapping region: {_check_rescaled_tail()} rational identities passed.")
     print("Jump integral through K (strict rational bounds)")
     for d in (F(1), F(2, 3), F(1, 2), F(2, 7), F(1, 10), F(1, 100)):

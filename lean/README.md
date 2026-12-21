@@ -1033,7 +1033,7 @@ classification and decoder. Lean does not verify the Python implementation.
 
 ## CXCIII — Finite row reconstruction
 
-[MeanSquare](LatticeFiltration/Sieve/MeanSquare.lean) proves that the difference between the two cofactor counts equals the low bit, that halving the cutoff halves the integer row length with rounding down, and that enough successive bits reconstruct that length. The input is an integer row length. The graph interpretation, Fourier estimates and zeta mean square are proved in the [paper](../paper/sieve-mean-square/README.md). The [replay](../verify_sieve_mean_square.py) checks concrete graphs independently.
+[MeanSquare](LatticeFiltration/Sieve/MeanSquare.lean) selects the hub and reverse traversals, checks the first sieve step and counts ordered pairs of reports with replacement. For an odd arrival of at least three, `Sieve.MeanSquare.walker_reconstruction` proves that enough successive differences of integer roots recover the row length. The [paper](../paper/sieve-mean-square/README.md) supplies the stationary sampling argument and the analytic estimates. See the [standalone project and replay record](https://github.com/kummahiih/Probability-root-prime-sieve/tree/030d89896b246a3d94a23a2975e74e39d0cee950/lean), [claim map](../paper/sieve-mean-square/CLAIM_MAP.md) and [independent Python checks](../verify_sieve_mean_square.py).
 
 ## CXCIV — Marked axes in the probability-root example
 
