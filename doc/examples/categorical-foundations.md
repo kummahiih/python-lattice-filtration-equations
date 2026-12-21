@@ -152,3 +152,15 @@
      to distinguish its multiples. Run
      [population_counts.py](../../src/lattice_filtration_equations/population_counts.py)
      with `python -m lattice_filtration_equations.population_counts`.
+
+202. [CCII — What if the probability roots are rounded?](../rounded-roots.md)
+     Recover every bounded experiment consistent with the marked stages
+     and the displays. Run
+     [rounded_roots.py](../../src/lattice_filtration_equations/rounded_roots.py)
+     with `python -m lattice_filtration_equations.rounded_roots`.
+
+203. [CCIII — Can the possible counts be roots of a category equation?](../count-equations.md)
+     Test two answers with a rectangle, find a forced extra root
+     and encode every answer as a word cut. Run
+     [count_equations.py](../../src/lattice_filtration_equations/count_equations.py)
+     with `python -m lattice_filtration_equations.count_equations`.

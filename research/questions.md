@@ -5,6 +5,23 @@
 Start with one small example. Guess what will happen before opening the calculation.
 A useful answer can be a pair of objects that look the same to the current test.
 
+## Can the possible counts be roots of a category equation?
+
+Two labels can have one outcome each or two each. Tick a box for
+every threshold reached. Can the old two-root equation reject the
+mixed case? What happens with three labels when the total is capped?
+
+[Try the boxes](../doc/count-equations.md) · [Review the product](../doc/discard-roots.md#how-to-get-exactly-two-roots)
+
+## What if the probability roots are rounded?
+
+Two labels enter together and both roots round to 0.04 to the nearest
+hundredth, with halfway cases rounded up. Allow unlabelled outcomes
+and at most 50 outcomes in all. Which populations still work? What
+if the squared quotient covolume is nine?
+
+[Compare with exact roots](../doc/population-counts.md#recover-the-original-sieve-population) · [Check the intervals](../doc/rounded-roots.md)
+
 ## Can we read the counts without the denominator?
 
 Keep the marked order and the exact nonnegative probability roots.
@@ -84,14 +101,13 @@ Will it be short enough to create an extra stage?
 
 ## Open in this project
 
-### What if the probability roots are rounded?
+### Can we build the equation before listing the counts?
 
-Two labels enter together and both roots round to 0.04 to the nearest
-hundredth, with halfway cases rounded up. Allow unlabelled outcomes
-and at most 50 outcomes in all. Which populations still work? What
-if the squared quotient covolume is nine?
+Take two entry blocks of known widths. Can we turn the rounded
+readings and population cap directly into forbidden pairs of boxes?
+Try eliminating the population first. How many arrows are needed?
 
-[Compare with exact roots](../doc/population-counts.md#recover-the-original-sieve-population)
+[Why an equation exists](../doc/count-equations.md#why-two-entry-blocks-always-work)
 
 ### How much of the metric must we keep?
 

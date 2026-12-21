@@ -5,6 +5,15 @@
 For each connection, name the operation that transfers between examples.
 Write down one thing that changes and a test that could expose the change.
 
+## From a median to a majority
+
+Tick a box when a count reaches its threshold. A majority of three
+bags ticks it exactly when the median count reaches it. This turns
+the [rule for selection roots](../doc/discard-roots.md#why-the-vote-is-necessary)
+into a [test on possible counts](../doc/count-equations.md#when-do-the-boxes-work).
+If the test fails, the [word equation](../doc/filtration-words.md)
+can still record successive changes between the answers.
+
 ## From a block measurement to the population
 
 [CXCIX](../doc/filter-arrows.md#how-to-keep-the-numerical-values)
