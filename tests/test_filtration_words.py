@@ -138,6 +138,19 @@ class FiltrationWordTests(unittest.TestCase):
         self.assertEqual(m.gram, ((1,),))
         self.assertEqual(m.probability_roots, (0,))
 
+    def test_graph_requires_one_connector(self):
+        f = Frame("ab")
+        other = Frame("ab")
+        # Multiplication takes the term's connector from the right, but
+        # freezes the new arrow with the connector on the left.
+        mixed = other.C("a") * f.C("b")
+        self.assertIs(mixed.operator, f.connector)
+        with self.assertRaises(ValueError):
+            from_graph(f, mixed)
+
+        shared = Frame("ba", connector=f.connector)
+        self.assertEqual(from_graph(f, shared.C("a") * f.C("b")).letters, ("a", "b"))
+
     def test_invalid_claims(self):
         f = Frame("ab")
         for roots in ((), ("",), ("a", "ab"), ("", "a", "b", "ab"), ("", "z", "ab")):

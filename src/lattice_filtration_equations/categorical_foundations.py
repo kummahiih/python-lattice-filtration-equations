@@ -57,6 +57,11 @@ class Frame:
                 or term.is_identity() or term.is_zero()
                 or type(term) in (Identity,Zero)):
             raise ValueError("Expected ordinary term on fixed connector")
+        # A product can inherit its outer operator from the right and its
+        # frozen arrows from the left. Check before reducing them to pairs.
+        if (term.operations.operator is not self.connector
+                or any(edge.operator is not self.connector for edge in term.operations)):
+            raise ValueError("Expected all operations on the frame connector")
         def split(ports):
             ordinary = set()
             flag = False

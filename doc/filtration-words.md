@@ -68,6 +68,14 @@ The restriction matters. For `C("a", "c")` the arrow b to c reports
 the missing b. The product `C("a") * C("c")` gives an empty result
 under W, but it already contains an arrow and has different ports.
 
+```pycon
+>>> arrows(W(C("a", "c")))
+[('b', 'c')]
+>>> context_equal(W(C("a") * C("c")), Z)
+True
+
+```
+
 **Solve `W(X) = Z`.** Write 1 under every selected letter and 0
 under every other letter. An arrow violates the equation exactly
 where a 0 is immediately followed by a 1. For the selection ab the
@@ -137,7 +145,8 @@ Let $n$ count the labels and $t$ count the blocks with at least two
 labels. The construction uses **$n+t$ singleton factors** and
 **$n+t-1$ distinct arrows**. We exclude the fixed outer Z terms.
 
-Here is a lower bound for any graph used in this same test.
+Consider any prerequisite graph on U whose flat solutions are exactly
+the given stages. Three requirements give the lower bound.
 
 1. An arrow cannot point back to an earlier block. That earlier
    stage would fail its own test.
@@ -169,7 +178,8 @@ itself. This selection is a solution because every predecessor also
 reaches v. If u cannot reach v, this solution excludes u.
 
 This gives a way to read a general prerequisite graph without trying
-every selection. Compute each vertex's set of predecessors along
+every selection. The term and all its arrows must use the frame's
+connector. Compute each vertex's set of predecessors along
 paths, including the vertex. If two such sets are incomparable, they
 are already two solutions that cannot belong to a single chain.
 Otherwise these sets together with the empty set are all solutions.
