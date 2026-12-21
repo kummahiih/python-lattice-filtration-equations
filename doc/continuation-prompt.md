@@ -1,5 +1,14 @@
 # Research continuation prompt
 
+## Category equations · 21 December 2026
+
+[CXCVIII](discard-roots.md) uses subtraction to test selections.
+Try [the three-root puzzle](../research/questions.md#can-you-choose-the-roots)
+before reading the answer. Full observations determine the action on
+the fixed frame. The next experiment asks how much survives when
+we retain only the number of arrows. In the word example, distinguish
+a choice of indexed positions from the pooled observations of CXCVII.
+
 ## Word experiments · 21 December 2026
 
 [CXCVII](word-origins.md) connects [CXLI](simon-congruence.md) and

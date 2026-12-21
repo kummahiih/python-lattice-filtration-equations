@@ -5,6 +5,22 @@
 Record the smallest example that shows the effect. Say which part is
 proved and which part was checked on examples.
 
+## Which selections can be roots?
+
+The product `(X-A)*(X-B)` draws one arrow per pair of exceptions.
+To make exactly A and B roots, count missing labels as exceptions too
+and close both outer ports. The determinant of the resulting unit-regularized
+incidence Gram equals one plus the arrow count.
+
+On a fixed ordinary frame, a root family for a flat X must include
+the majority vote of every three of its members. That test also
+suffices. Of the 256 possible lists of selections on three labels,
+166 pass. The [tests](../tests/test_discard_roots.py) compare the
+compiler with repeated voting.
+
+[Read the derivation](../doc/discard-roots.md) ·
+[Change what the observer sees](questions.md#how-much-does-an-arrow-count-tell-us)
+
 ## One hidden position
 
 Both words have three copies of `a`, two of `b`, three pairs `ab` and

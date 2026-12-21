@@ -4,7 +4,24 @@
 
 Keep the claim that failed, the exact observation allowed and the
 smallest counterexample found so far. Where possible, change one rule
-and try again. All counts below allow gaps between letters.
+and try again. Word counts below allow gaps between letters.
+
+## Adding a third factor
+
+**Guess.** Add a third symmetric difference factor to get three roots.
+
+**Counterexample.** Use the three singleton labels. When X equals the
+first choice the first difference is empty. The next two factors can
+still connect to each other. Closing the outer ports leaves those arrows.
+
+There is a stronger obstruction. Every expression in the
+[fixed grammar](../doc/discard-roots.md#can-we-prescribe-any-list-of-roots)
+that accepts all three singletons must accept their majority, the
+empty selection. This is a limit of the available observations.
+
+**Change.** Allow the empty selection too. Then draw all arrows
+between the selected vertices and subtract the diagonal. The graph
+is empty exactly when the selection has at most one label.
 
 ## One choice of hidden letter
 

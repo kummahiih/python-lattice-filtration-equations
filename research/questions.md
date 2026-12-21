@@ -5,6 +5,20 @@
 Start with one small example. Guess what will happen before opening the calculation.
 A useful answer can be a pair of objects that look the same to the current test.
 
+## Can you choose the roots?
+
+There are three labels, a, b and c. Take a selection X and build an
+expression from X, fixed ordinary graphs, addition, subtraction and
+multiplication. Keep the labels fixed. A root gives an empty graph.
+
+Can you make the roots exactly the singletons a and b? Now require
+exactly the three singletons a, b and c. The empty selection must fail
+both times. Before trying more factors, draw the surviving ports after
+each subtraction.
+
+[Try two roots](../doc/discard-roots.md#how-to-get-exactly-two-roots) ·
+[Why three can fail](failures.md#adding-a-third-factor)
+
 ## Can you tell these words apart?
 
 `ababa` and `baaab` have the same letter counts. They also have the same
@@ -35,6 +49,16 @@ Will it be short enough to create an extra stage?
 [Check the calculation](../doc/word-origins.md#what-if-one-side-is-more-likely)
 
 ## Open in this project
+
+### How much does an arrow count tell us?
+
+[Six probes](../doc/discard-roots.md#can-we-recover-the-equation-from-a-few-inputs)
+suffice for eight labels if we see the output graphs. Now hide all
+endpoints. Return just the number of arrows, counting loops once.
+
+Try replacing one input by its complement. Can a short list of
+counts determine the count on every input? Which different equations
+give the same counts forever? Start with three labels.
 
 ### What can we learn by watching a word grow?
 

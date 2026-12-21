@@ -1188,3 +1188,21 @@ and the arithmetic inequality used for the balanced threshold.
 the shortest-direction proof, the dependent case and the four-letter
 reconstruction. The file does not formalize these steps or verify the
 category library or Python code.
+
+## CXCVIII — Subtraction and selection roots
+
+[DiscardRoots.lean](LatticeFiltration/DiscardRoots.lean) treats graph
+triples with two ordinary boundaries and a directed edge relation.
+It proves the raw product criteria, closing the ports, the two exact
+roots on flat inputs and a tagged comparison of whole triples.
+
+[LocalExpressions.lean](LatticeFiltration/LocalExpressions.lean)
+uses a Boolean expression grammar with one flat variable, ordinary
+graph constants, union, discard and connection. It proves that a
+port depends on one input bit and an arrow on at most two. It derives
+majority closure for edge roots and for fully empty graphs.
+
+Neither model uses identity ports or literal dispatch. The
+[chapter](../doc/discard-roots.md) gives written arguments for the
+converse, covering array probes, determinant and word reconstruction.
+These files do not certify the Python compiler.

@@ -5,6 +5,21 @@
 For each connection, name the operation that transfers between examples.
 Write down one thing that changes and a test that could expose the change.
 
+## From subtraction to the gaps in a word
+
+Use one b to divide the a’s into left and right sets. For a selection
+X of a’s, the product `(X-left)*(X-right)` draws an arrow across that
+b for every pair on opposite sides. Label each copy with the b that
+produced it. In `abba` the two b’s otherwise draw the same arrow.
+
+With all a’s selected, the arrow count equals the mixed Gram entry
+in [CXCVII](../doc/word-origins.md). With just two consecutive a’s
+selected, it counts the intervening b’s. This extra choice separates
+`abbaaab` from `baaabba`, whose pooled probability tables agreed.
+
+[Recover the word](../doc/discard-roots.md#arrow-counts-recover-the-gaps) ·
+[Python](../src/lattice_filtration_equations/word_cuts.py)
+
 ## From walkers to words
 
 [Probability roots](../doc/probability-root.md) count origins of a
