@@ -1,6 +1,6 @@
 # From walker origins to the critical-line mean square
 
-[Published article, v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Earlier edition](https://certxiv.org/abs/certxiv:2612.00135v1) · [Worked chapter](../../doc/sieve-mean-square.md) · [Local PDF](sieve-mean-square.pdf)
+[Published article, v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Earlier edition](https://certxiv.org/abs/certxiv:2612.00135v1) · [Worked chapter](../../doc/sieve-mean-square.md) · [Local v3 manuscript](sieve-mean-square.pdf)
 
 ## Which part of the construction is being claimed?
 
@@ -11,11 +11,26 @@
 | Classical step functions and transforms | The sieve experiment produces their coefficients from survival reports. Sections 3–4 control both signals on the same finite window, including their mixed integral. |
 | Classical mean square and fractional-part autocorrelation | Sections 6–8 give a crossing argument and a quantitative smoothing lemma that recover the known precision. |
 
+### How far did the earlier chapter go?
+
+The source for this comparison is P. Rikula, *Can a sieve measurement
+produce the critical line?*, Chapter CXCII, [archived text at
+e3229f30fbb5](https://raw.githubusercontent.com/kummahiih/python-lattice-filtration-equations/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md).
+Its numbering refers to a research chapter in the same project.
+The following links point to that fixed revision.
+
+- [Section 2, lines 45–128](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md?plain=1#L45-L128) already gives the filter, the conditional mass on labels and the uniqueness argument for two reports.
+- [Section 4, lines 165–245](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md?plain=1#L165-L245) takes a fixed log shift, passes to the limit of the affinity and transforms the limiting root. Section 5.1 of this paper estimates the error of transforming a particular finite histogram, uniformly in frequency.
+- [Section 6, lines 352–448](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md?plain=1#L352-L448) already reconstructs the fractional part by doubling and uses crossings for the leading term. The present proof keeps the next orders to recover the linear term with an explicit error bound.
+
 The product of signs is the ordinary parity function, as in Ryan
 O’Donnell, [*Analysis of Boolean Functions*, §1.3](https://arxiv.org/abs/2105.10386).
 The question here is what forces that score. With fixed symmetric scores,
 one point for a single origin and bounded totals over ordered histories,
-the odd sieve rows give a polynomial constant on an entire line.
+rows with an odd number of eligible origins force the polynomial
+$P(j+1,j)$ to stay bounded at every nonnegative integer $j$. A nonconstant
+polynomial would grow without bound there, so $P(z+1,z)=1$ on the entire
+real line.
 Homogeneity determines its coefficients. This characterizes the score
 once the origin filter is chosen. It gives no uniqueness claim for the filter
 itself and no claim of historical priority for parity.
@@ -113,38 +128,82 @@ their journal article gives the leading cusp at every positive rational
 in equation (2), p. 217. At one this reads
 $A(1+d)-A_0\sim \tfrac12|d|\log|d|$ as $d\to 0$.
 
-The authors' [detailed calculations from 2003](https://arxiv.org/pdf/math/0306251#page=38)
-give the Mellin transform and the value at one in Propositions 86–87,
-p. 38. [Proposition 98, p. 44](https://arxiv.org/pdf/math/0306251#page=44)
-of that document gives the finer expansion. Set $p=q=1$ in the
-proposition and take $t=d\gt 0$. Both cotangent sums $V(1,1)$ are
-empty. Combining the two linear terms gives
+### Reading the sign in Proposition 98
+
+The four authors give the full calculation in the separate working
+paper [*Sur l’autocorrélation multiplicative de la fonction « partie
+fractionnaire »*, arXiv:math/0306251v1, 17 June 2003](https://arxiv.org/abs/math/0306251v1).
+[Propositions 86–87, p. 38](https://arxiv.org/pdf/math/0306251v1#page=38)
+give the Mellin transform and the value at one.
+[Proposition 98, p. 44](https://arxiv.org/pdf/math/0306251v1#page=44)
+uses the sign of the increment $t$ in **both** the linear coefficient
+$D_\pm(p,q)$ and the quadratic coefficient
+$-q(p+q\pm1)/(4p^2)$. Here $D_\pm$ is the authors’ notation for a
+coefficient, distinct from the squared distance $D(a)$ below.
+
+Take $p=q=1$ and $t=d$ with $0\lt d\le 1/2$. The logarithms of
+$p/q$ and $q$ vanish, the cotangent sum $V(1,1)$ is empty and the
+error $O(q^4p^{-1}d^3)$ reduces to $O(d^3)$. The upper sign gives
 
 ```math
-A(1+d)=A_0+\tfrac12d\log d+(A_0-\tfrac12)d
--\tfrac14 d^2+O(d^3).
+D_+(1,1)=\frac{A_0}{2}+\frac{A_0-1}{2}=A_0-\frac12,
+\qquad -\frac{1(1+1+1)}{4\cdot1^2}=-\frac34.
 ```
 
-To compare with the manuscript, let $r=|a|$ and $d=e^r-1$. The log
-translation of the weighted fractional part gives exactly
+Thus the right-hand expansion is
 
 ```math
-D(a)=2A_0-2e^{-r/2}A(1+d).
+A(1+d)=A_0+\tfrac12 d\log d+(A_0-\tfrac12)d
+-\tfrac34 d^2+O(d^3).
 ```
 
-Here $e^{-r/2}d=2\sinh(r/2)=r+r^3/24+O(r^5)$ and
-$\log d=\log r+r/2+O(r^2)$. Substitution yields
+The v2 comparison used the left-hand coefficient $-1/4$ for a
+positive increment. This corrects our substitution. The independent
+crossing calculation in Sections 6–7 and the resulting mean square
+are unchanged.
+
+### From the autocorrelation to the translation distance
+
+Write $f(y)=y-\lfloor y\rfloor$. On expanding the square in $J$,
+the contribution from $f((1+d)y)^2$ is $(1+d)A_0$ by substitution.
+The cross term is $-2A(1+d)$. Hence
+
+```math
+J(d)=\int_0^\infty \frac{(f((1+d)y)-f(y))^2}{y^2}dy
+=(2+d)A_0-2A(1+d).
+```
+
+```math
+J(d)=d\big(\log(1/d)+1-A_0\big)+\tfrac32 d^2+O(d^3).
+```
+
+For $r=|a|$ and $d=e^r-1$, the normalized log translation gives
+
+```math
+D(a)=2A_0-2e^{-r/2}A(1+d)
+=e^{-r/2}J(d)-(e^{r/2}+e^{-r/2}-2)A_0.
+```
+
+Use $e^{-r/2}d=2\sinh(r/2)=r+r^3/24+O(r^5)$,
+$\log d=\log r+r/2+O(r^2)$ and $e^{-r/2}d^2=r^2+O(r^3)$.
+The quadratic coefficient is $-1/2+3/2-A_0/4$. The three terms
+come respectively from the logarithm, the quadratic term of $J$ and
+the normalization. This gives
 
 ```math
 D(a)=r\big(\log(1/r)+1-A_0\big)
 +(1-A_0/4)r^2+\frac{r^3}{24}\log(1/r)+O(r^3).
 ```
 
-Thus the $O(d^3)$ remainder in Proposition 98 is consistent with the
-$O(r^3\log(2/r))$ remainder used after the quadratic term in the paper.
-The logarithm in that error comes from changing variables in the
-leading term. The calculation in Sections 6 and 7 derives the needed
-precision independently by counting crossings.
+The cubic logarithm comes from multiplying $\log(1/d)$ by the
+$r^3/24$ term of $2\sinh(r/2)$. Grouping terms after the quadratic
+therefore gives the $O(r^3\log(2/r))$ remainder in the paper.
+
+The [source guide](EVIDENCE.md) identifies the PDF and the exact passage.
+The independent integral check in §9.1 of the paper splits rational
+dilations into periods and bounds the infinite tail. At $d=1/1000$
+it puts the residual divided by $d^2$ between $-0.749530$ and
+$-0.749529$. That finite test uses neither expansion as an input.
 
 Why work through this special case again? It lets us identify the
 source of each term. For a small positive relative dilation d, stop
@@ -161,11 +220,13 @@ order of accuracy. This estimate matters when removing a smooth cutoff.
 
 ## From local behaviour to a sharp integral
 
-G. H. Hardy and J. E. Littlewood proved the leading term T log T in
+G. H. Hardy and J. E. Littlewood proved the leading asymptotic in
 [Contributions to the theory of the Riemann zeta-function and the theory
 of the distribution of primes](https://doi.org/10.1007/BF02422942),
-*Acta Mathematica* 41 (1916), 119–196, §§2.41–2.44. Their
-argument passes from an exponentially weighted integral to a sharp
+*Acta Mathematica* 41 (1916), 119–196. Their
+[Theorem 2.41, p. 151](https://personal.math.ubc.ca/~gerg/teaching/592-Fall2018/papers/1916.Hardy.pdf#page=33)
+integrates over $[-T,T]$ and gives $2T\log T$. Evenness gives
+$T\log T$ on $[0,T]$. Their argument passes from an exponentially weighted integral to a sharp
 limit using positivity and Lemma 2.413. E. C. Titchmarsh gives a
 different proof using the approximate functional equation in [The
 Theory of the Riemann Zeta-Function](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf#page=75),
@@ -234,17 +295,21 @@ The resulting error O(√T log T) matches the classical bound of
 A. E. Ingham, [Mean-value theorems in the theory of the Riemann
 zeta-function](https://doi.org/10.1112/plms/s2-27.1.273), *Proceedings
 of the London Mathematical Society* (2) 27 (1928), 273–300, Theorem A′,
-p. 294. M. Balazard and B. Martin [use this bound](https://arxiv.org/pdf/1305.4395#page=52)
-in the opposite direction, as an input to their analysis of Wilton’s
-function, Proposition 43.
+p. 294. M. Balazard and B. Martin [state the bound and cite this theorem](https://arxiv.org/pdf/1305.4395#page=52)
+in the proof of Proposition 43, p. 52. They use the mean square as an
+input to their analysis of Wilton’s function.
 
 F. V. Atkinson’s [The mean-value of the Riemann zeta
 function](https://doi.org/10.1007/BF02395027), *Acta Mathematica* 81
-(1949), pp. 353–354, credits Littlewood with the linear term and records
-Titchmarsh’s subsequent improvement on Ingham’s exponent. Atkinson’s
-theorem resolves the remainder into two oscillatory divisor sums up to
-a smaller error. The present argument sacrifices that information when
-it bounds the tail in absolute value.
+(1949), 353–376, separates these contributions in
+[equations (1.1)–(1.2), p. 353](https://projecteuclid.org/journals/acta-mathematica/volume-81/issue-none/The-mean-value-of-the-Riemann-zeta-function/10.1007/BF02395027.pdf#page=1).
+He credits Hardy and Littlewood with the leading asymptotic and
+Littlewood with the linear term and an $O(T^{3/4+\varepsilon})$ error.
+He records Ingham’s and Titchmarsh’s improvements of the exponent to
+$1/2$ and $5/12$ respectively. Atkinson’s own theorem on p. 354
+expresses the remainder as two oscillatory divisor sums plus an
+$O(\log^2 T)$ error. The smoothing proof in Section 8 reproduces
+Ingham’s bound and gives no such description of the oscillations.
 
 ## What survives at finite graph size
 

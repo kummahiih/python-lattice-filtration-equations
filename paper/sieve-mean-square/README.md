@@ -1,14 +1,16 @@
 # Moving sieve boundaries and the mean square of the Riemann zeta function
 
-**Published version 2 · 21 December 2026** · Pauli Rikula · Independent researcher
+**Version 3 manuscript · 21 December 2026** · Pauli Rikula · Independent researcher
 
-[certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Source at publication](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5)
+[certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published v2 PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Source of v2](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5)
 
-[Local PDF, 18 pages](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [Twelve references](#references)
+[v3 PDF, 19 pages](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [Twelve references](#references)
 
 [Proof and computation map](CLAIM_MAP.md) · [Lean proof](../../lean/LatticeFiltration/Sieve/MeanSquare.lean) · [Verification ZIP](sieve-mean-square-verification.zip) · [LaTeX](sieve-mean-square.tex) · [BibTeX](references.bib)
 
-**Cite this version.** Pauli Rikula (2026). “Moving sieve boundaries and the mean square of the Riemann zeta function.” *certXiv Journal of Certified and Reproducible Science*, vol. 1, article [certxiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2).
+**What changed in v3?** At a positive increment the quadratic coefficient of the fractional-part autocorrelation is $-3/4$. We used the other sign in v2. Pages 16–17 derive the correction from the crossing count and from the original formula, then check it against the full integral. The two main theorems are unchanged. The [source guide](EVIDENCE.md) links to the cited passages and gives reproducible comparisons of earlier files.
+
+**Published citation for v2.** Pauli Rikula (2026). “Moving sieve boundaries and the mean square of the Riemann zeta function.” *certXiv Journal of Certified and Reproducible Science*, vol. 1, article [certxiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2).
 
 [Finite reconstruction claim](https://certxiv.org/abs/certxiv:2612.00135v2#claim-walker-reconstruction) · [Score characterization](https://certxiv.org/abs/certxiv:2612.00135v2#claim-unique-report-score) · [Root transform](https://certxiv.org/abs/certxiv:2612.00135v2#claim-conditional-root-transform) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Review of v1](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review)
 
@@ -16,7 +18,7 @@
 
 The [earlier paper](https://certxiv.org/abs/certxiv:2612.00128v3) asks how far pruning has progressed, given the meeting locations. Here the walkers stay on the original graph. A recorder selects eligible steps and reports which would survive the first sieve step. The observer sees the arrival and reports, while the origin labels remain hidden.
 
-[Chapter CXCII](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) established the two-walker rule and the limiting transform. This paper shows why the rule extends to any fixed number of walkers. Require a symmetric score that gives one point for a single possible origin and keeps the total over all ordered histories bounded as the row grows. The only such score is $(-1)^i$ when $i$ reports are deleted. For two walkers this means adding agreements and subtracting disagreements. Section 5.1 gives a uniform error for the complex transform obtained from a single graph size.
+[Chapter CXCII](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) established the two-walker rule, the limiting transform and the leading crossing count. This paper shows why the rule extends to any fixed number of walkers. Require a symmetric score that gives one point for a single possible origin and keeps the total over all ordered histories bounded as the row grows. The only such score is $(-1)^i$ when $i$ reports are deleted. For two walkers this means adding agreements and subtracting disagreements. Section 5.1 gives a uniform error for the complex transform obtained from a single graph size.
 
 ## What can two walkers tell us?
 
@@ -47,25 +49,31 @@ The order of operations matters. Squaring each row before adding gives a strictl
 | 7–8 | How do the one-row errors add up? Why do the endpoints matter at size 12? |
 | 9–11 | Why does taking a square root produce the exponent one half? Where can cancellation occur? |
 | 12–15 | How are overlapping crossings counted and the sharp cutoff recovered? |
-| 16–17 | Which results were known already? What can be checked independently? |
-| 18 | Where are the twelve cited works? |
+| 16 | How do two calculations give the same quadratic coefficient? |
+| 17 | How does the coefficient change on a log scale? Can we check the infinite tail? |
+| 18 | What does the v2 replay cover? Who contributed to this work? |
+| 19 | Where are the twelve cited works? |
 
 The [first local draft](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/paper/sieve-mean-square/sieve-mean-square.pdf), [original chapter](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/doc/sieve-mean-square.md) and [published v1 source](https://github.com/kummahiih/Probability-root-prime-sieve/tree/836aa8ec2e570f52679bc5c7260406986146afca) are preserved separately. The earlier label “second draft” predates the first certXiv release.
 
 ## Reproduce the results
 
-Run from the repository root with Python 3.10 or later. Both scripts use only the standard library.
+Run from the repository root with Python 3.10 or later. All three scripts use only the standard library.
 
 ```bash
 python -I -S -B verify_sieve_mean_square.py
 python -I -S -B check_sieve_revision.py
+python -I -S -B check_autocorrelation.py
+python -B -m unittest discover -s tests -p test_autocorrelation.py
 python -B -m doctest doc/sieve-mean-square.md verify_sieve_mean_square.py
 (cd paper/sieve-mean-square && sha256sum -c SHA256SUMS)
 ```
 
-Compare the [exact replay](../../verify_sieve_mean_square.py) with [expected-output.txt](expected-output.txt). It checks 992 odd rows, 62 histograms, 310 doubling prefixes and 145 window evaluations covering 144 distinct pairs. The [numerical script](../../check_sieve_revision.py) checks the finite energy and the histogram transform at a supplied frequency. Neither script proves a limit.
+Compare the [exact replay](../../verify_sieve_mean_square.py) with [expected-output.txt](expected-output.txt). It checks 992 odd rows, 62 histograms, 310 doubling prefixes and 145 window evaluations covering 144 distinct pairs. The [numerical script](../../check_sieve_revision.py) checks the finite energy and the histogram transform at a supplied frequency.
 
-The [standalone Lean project](https://github.com/kummahiih/Probability-root-prime-sieve/tree/030d89896b246a3d94a23a2975e74e39d0cee950/lean) checks `Sieve.MeanSquare.walker_reconstruction` and its supporting theorems with Lean 4.34.0. The stationary interpretation, convergence rate and analytic theorems have written proofs. See the [claim map](CLAIM_MAP.md) for the exact scope.
+The new [full-integral check](../../check_autocorrelation.py) integrates both autocorrelations by periods with rational error bounds. After subtracting the constant, logarithmic and linear terms and dividing by the squared increment, the value at one thousandth lies between −0.749530 and −0.749529. The limit requires the written proof.
+
+The [standalone Lean project](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5/lean) checks `Sieve.MeanSquare.walker_reconstruction` and its supporting theorems with Lean 4.34.0. The stationary interpretation, convergence rate and analytic theorems have written proofs. See the [claim map](CLAIM_MAP.md) for the exact scope.
 
 To typeset the paper, run `pdflatex -halt-on-error sieve-mean-square.tex` three times in the paper directory. The source includes the figures and linked bibliography. To rebuild the verification archive, run `python -B build_bundle.py` in that directory.
 
@@ -73,11 +81,11 @@ To typeset the paper, run `pdflatex -halt-on-error sieve-mean-square.tex` three 
 
 [Ordered sieve](../../doc/sieve-family.md) · [Earlier origin experiment](../../doc/sieve-origin-spectrum.md) · [Paper index](../README.md) · [Publication and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve)
 
-This directory mirrors the manuscript in the publication repository. The journal replay uses that repository's dedicated manifest. The research project has its own Lean build and tests.
+This directory mirrors the manuscript in the publication repository. The [journal replay of v2](https://certxiv.org/objects/verifications/job-02e2a0f6b1ba/FYKODVEZEEMGTO2RGHS4YF2MG2/report.json) used that repository's dedicated manifest. The v3 manuscript and third script are separate from that record. The research project has its own Lean build and tests.
 
 ## References
 
-The numbers below match the citations in the paper. In the downloaded PDF, select **References on page 18** on the first page or select any citation number to go to its entry.
+The numbers below match the citations in the paper. In the downloaded PDF, select **References on page 19** on the first page or select any citation number to go to its entry.
 
 1. Hardy and Littlewood (1916). [Contributions to the theory of the Riemann zeta-function and the theory of the distribution of primes](https://doi.org/10.1007/BF02422942).
 2. Ingham (1928). [Mean-value theorems in the theory of the Riemann zeta-function](https://doi.org/10.1112/plms/s2-27.1.273).
@@ -89,5 +97,5 @@ The numbers below match the citations in the paper. In the downloaded PDF, selec
 8. Báez-Duarte, Balazard, Landreau and Saias (2003). [Sur l’autocorrélation multiplicative de la fonction « partie fractionnaire »](https://arxiv.org/abs/math/0306251). This version contains Propositions 84–87 and 98.
 9. Rikula (2026). [Reconstructing ordered prime sieves from stationary random-walk agreements](https://certxiv.org/abs/certxiv:2612.00128v3).
 10. Pitman (1968). [On the behaviour of the characteristic function of a probability distribution in the neighbourhood of the origin](https://doi.org/10.1017/S1446788700006121).
-11. Rikula (2026). [Can a sieve measurement produce the critical line?](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) Chapter CXCII, Sections 2 and 4.
+11. Rikula (2026). [Can a sieve measurement produce the critical line?](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) Chapter CXCII, Sections 2, 4 and 6.
 12. O’Donnell (2021). [Analysis of Boolean Functions](https://arxiv.org/abs/2105.10386), Section 1.3.
