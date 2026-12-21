@@ -4,6 +4,8 @@
 
 This collection includes published articles and research drafts. Each entry links to the available manuscripts, publication records and reproducibility materials.
 
+**[Canonical filtrations of dyadic sieve probability roots](root-tower/README.md)** — [Paper draft](root-tower/root-tower.pdf) · [LaTeX](root-tower/root-tower.tex) · [Chapter CXCV](../doc/root-tower.md) · [Exact replay](../verify_root_tower.py).
+
 **[Moving sieve boundaries and the mean square of the Riemann zeta function](sieve-mean-square/README.md)** — [certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Proof and computation map](sieve-mean-square/CLAIM_MAP.md) · [Publication repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [Local PDF](sieve-mean-square/sieve-mean-square.pdf) · [LaTeX](sieve-mean-square/sieve-mean-square.tex) · [Chapter CXCIII](../doc/sieve-mean-square.md) · [Literature study](sieve-mean-square/literature.md) · [Verification ZIP](sieve-mean-square/sieve-mean-square-verification.zip).
 
 **[Quantum Error Correction on Least-Prime-Factor Supports](quantum-sieve/README.md)** — [certXiv:2612.00131v3 · TCB-2](https://certxiv.org/abs/certxiv:2612.00131v3) · [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex) · [Chapter CXCI](../doc/sieve-overlap.md) · [Verification ZIP](quantum-sieve/Quantum-Sieve-v3.zip) · [Verification companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Zenodo v1 · DOI 10.5281/zenodo.25420109](https://doi.org/10.5281/zenodo.25420109).

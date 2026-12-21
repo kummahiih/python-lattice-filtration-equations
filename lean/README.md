@@ -1094,3 +1094,18 @@ analytic continuation, derivative estimates, fixed-point argument and
 reflection are written proofs. The [rational certificate](../src/lattice_filtration_equations/sieve_zero_certificate.py)
 checks the finite inequalities separately. No Lean theorem certifies
 the Python implementation or a zeta zero.
+
+## CXCV — Dyadic probability-root jumps
+
+[RootTower.lean](LatticeFiltration/Sieve/RootTower.lean) describes the
+integral jump span by duplicating a final coordinate and adding an
+arbitrary integral contrast. `jump_span_iff` proves equivalence to one
+dyadic congruence at every depth. `dyadic_compress`, `diagonal_lift`
+and `contrast_kernel` check the quotient coordinates.
+`pair_lower_bound`, `pair_witnesses`, `pair_test_iff` and
+`parity_test_iff` give the minimum and the comparison with the squared
+area. `schur_identity` checks the cleared projection formula. The local
+weights are integers after common scaling. The [paper](../paper/root-tower/README.md)
+connects this model to actual sieve events and proves the global
+filtration and asymptotic statements. These proofs, the finite window
+enumeration and Python correctness are outside this module.
