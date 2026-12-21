@@ -1,8 +1,12 @@
 # CXCIII — Why does the zeta mean square grow like T log T?
 
-[Ordered sieve](sieve-family.md) · [Lattice API example](probability-root.md) · [Exact checks](../verify_sieve_mean_square.py) · [Paper and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [Local PDF](../paper/sieve-mean-square/sieve-mean-square.pdf) · [Literature study](../paper/sieve-mean-square/literature.md)
+[Ordered sieve](sieve-family.md) · [Lattice API example](probability-root.md) · [Exact checks](../verify_sieve_mean_square.py) · [Paper and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [v3 manuscript](../paper/sieve-mean-square/sieve-mean-square.pdf) · [Literature study](../paper/sieve-mean-square/literature.md)
 
 [certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Research repository](https://github.com/kummahiih/python-lattice-filtration-equations)
+
+**Version 3.** The local paper and this chapter correct the quadratic
+coefficient in the comparison with earlier work. Section 9 derives it
+in two ways. The published paper and review linked above are for v2.
 
 ## 1. What changes when the graph grows?
 
@@ -16,12 +20,27 @@ graph grows by $X$ labels, arrival 3 gains about $X/3$ origins, arrival
 5 about $X/5$, and so on. Adding those rates gives a harmonic sum.
 That is where the logarithm first appears.
 
+**What has been formally proved?** For two walkers, the
+[Lean proof](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5/lean)
+counts the eligible origins and their report pairs. It proves that
+reading the resulting bits at successively halved graph sizes recovers
+the length of the origin list at every odd arrival $n\ge3$. The
+probability model, the rule for an arbitrary number of walkers, the
+limit of the meeting histogram and both energy estimates have written
+proofs. The [certXiv replay report](https://certxiv.org/objects/verifications/job-02e2a0f6b1ba/FYKODVEZEEMGTO2RGHS4YF2MG2/report.json)
+records the Lean check and Python runs for v2 only. The two steps
+[readBits_eq](https://certxiv.org/abs/certxiv:2612.00135v2#claim-readBits_eq)
+and [unpack_eq](https://certxiv.org/abs/certxiv:2612.00135v2#claim-unpack_eq)
+have individual verification records. The
+[combined claim](https://certxiv.org/abs/certxiv:2612.00135v2#claim-walker-reconstruction)
+is listed separately with paper-level evidence.
+
 **Contribution of the setup.** The [earlier sieve paper](https://certxiv.org/abs/certxiv:2612.00128v3)
 inferred the pruning stage from where walks on the pruned graph met.
 Here the walks stay on the original graph. A recorder filters steps
 and classifies them by the sieve. We can then ask what the reports
 determine even if the observer never sees the previous vertices.
-[Chapter CXCII](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) answered the question for two walkers.
+[Chapter CXCII](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md) (Sections 2, 4 and 6) gave the two-walker rule, the limiting transform and the leading crossing count.
 Section 2.1 shows why the same rule works for any fixed number.
 Section 5.1 quantifies how closely a finite graph approximates the
 complex transform of the limiting probability root.
@@ -118,6 +137,11 @@ reads the fractional digits. With a zero bit while a label is absent,
 \lfloor y\rfloor=\sum_{j\ge0}2^j b(y/2^j),
 \qquad f(y)=y-\lfloor y\rfloor=\sum_{j\ge1}2^{-j}b(2^j y).
 ```
+
+For example, at arrival 3 the cutoffs 12, 6 and 3 give list lengths
+4, 2 and 1. Their bits are 0, 0 and 1, so we recover
+$0+2\cdot0+4\cdot1=4$. This is the finite identity proved by
+`Sieve.MeanSquare.walker_reconstruction`.
 
 The first sum terminates, so $y=x/n$ and the smaller graphs suffice to
 compute $f(y)$. The second gives increasing precision even when the data
@@ -683,6 +707,15 @@ The term proportional to $T$ in the integral depends on the continuous
 change between jumps and on the overlap calculation. Counting jumps
 alone already explains the logarithm.
 
+[Hardy and Littlewood (1916), §§2.41–2.44](https://doi.org/10.1007/BF02422942)
+proved the leading $T\log T$ asymptotic.
+[Ingham (1928), Theorem A′, p. 294](https://doi.org/10.1112/plms/s2-27.1.273)
+gives the two terms with the error bound displayed above.
+[Atkinson (1949), pp. 353–354](https://doi.org/10.1007/BF02395027)
+credits Littlewood with the linear term and describes Titchmarsh's
+later improvement to the error bound. Atkinson's own formula expresses
+the error using oscillating sums involving the divisor function.
+
 ## 9. What the calculation establishes
 
 The finite theorem controls the energy of two signals during one
@@ -692,12 +725,193 @@ classical mean square by a separate argument. All three use the same
 sieve boundaries. None locates an unknown zero or proves the Riemann
 hypothesis.
 
-The [literature study](../paper/sieve-mean-square/literature.md)
-traces earlier proofs. The [claim map](../paper/sieve-mean-square/CLAIM_MAP.md)
-sets out what the written argument, formal proofs and computational
-checks establish.
+### 9.1 Why is the quadratic coefficient −3/4?
 
-The [Lean proof](../lean/LatticeFiltration/Sieve/MeanSquare.lean) checks the finite reconstruction in Section 2. The stationary sampling argument and the analytic estimates remain written proofs.
+The same shift has three useful descriptions. $J$ measures the squared
+change in the fractional part. $A$ measures the overlap of the two
+fractional parts. $D$ includes the changing weight of the signal on
+the logarithmic scale. Keeping these separate lets us check the
+coefficient before we change scales.
+
+**From the crossing count to the overlap.** Write
+
+```math
+A(\lambda)=\int_0^\infty f(y)f(\lambda y)\frac{dy}{y^2},
+\qquad A(1)=A_0.
+```
+
+Expand the square in $J(d)$ from Section 6. The unshifted square
+integrates to $A_0$. Substituting $u=(1+d)y$ in the shifted square
+gives $(1+d)A_0$. The product contributes $-2A(1+d)$. Hence
+
+```math
+J(d)=(2+d)A_0-2A(1+d).
+```
+
+Before changing scales, the overlap estimate in Section 7 of the paper
+gives, for small $d\gt0$,
+
+```math
+J(d)=d\bigl(\log(1/d)+1-A_0\bigr)+\frac32 d^2+O(d^3).
+```
+
+Solve for the product integral by subtracting $J(d)/2$ from
+$(1+d/2)A_0$. The $3/2$ becomes $-3/4$.
+
+```math
+A(1+d)=A_0+\frac d2\log d+
+\left(A_0-\frac12\right)d-\frac34d^2+O(d^3).
+```
+
+**Check against the original formula.** In
+[Báez-Duarte, Balazard, Landreau and Saias (2003), Proposition 98, p. 44](https://arxiv.org/pdf/math/0306251v1#page=44),
+the expansion at $p/q$ contains the term
+
+```math
+-\frac{q(p+q\pm1)}{4p^2}t^2.
+```
+
+Here $p$ and $q$ denote the numerator and denominator. Take $p=q=1$
+and $t=d\gt0$. The plus sign applies, so the numerator is
+$1(1+1+1)=3$. The cotangent sums are empty, and the linear
+coefficient is $A_0/2+(A_0-1)/2=A_0-1/2$. This gives the same expansion
+as the crossing calculation. The comparison in Section 9 of the v2
+paper used $-1/4$ for the quadratic coefficient. The correction leaves
+the independent calculation in Sections 6–7 and the mean square unchanged.
+
+**From the overlap to the weighted distance.** By symmetry of the
+distance take $r=|a|$ and put $d=e^r-1$. Substituting the identity for
+$J$ into the distance gives
+
+```math
+D(a)=2A_0-2e^{-r/2}A(1+d)
+=e^{-r/2}J(d)-(e^{r/2}+e^{-r/2}-2)A_0.
+```
+
+Keep the cubic term in the first factor because it multiplies a logarithm.
+
+```math
+e^{-r/2}d=e^{r/2}-e^{-r/2}=r+\frac{r^3}{24}+O(r^5),
+\qquad \log d=\log r+\frac r2+O(r^2).
+```
+
+Since $e^{-r/2}d^2=r^2+O(r^3)$, the quadratic term in $J$ contributes
+$3r^2/2$. Expanding $\log(1/d)$ subtracts $r^2/2$. The weight subtracts
+$A_0r^2/4$. Together these give $(1-A_0/4)r^2$. The logarithm also
+produces a term of order $r^3\log(1/r)$.
+
+```math
+D(a)=r\bigl(\log(1/r)+1-A_0\bigr)
++\left(1-\frac{A_0}{4}\right)r^2
++\frac{r^3}{24}\log(1/r)+O(r^3).
+```
+
+Grouping the last two terms gives the remainder used in Section 7.
+Here is the arithmetic for $A$, $J$ and the rational part of the
+quadratic coefficient in $D$, in that order.
+
+```pycon
+>>> from fractions import Fraction as F
+>>> p = q = 1
+>>> c_A = -F(q * (p + q + 1), 4 * p**2)
+>>> c_J = -2 * c_A
+>>> c_A, c_J, c_J - F(1, 2)
+(Fraction(-3, 4), Fraction(3, 2), Fraction(1, 1))
+
+```
+
+### 9.2 Does the full integral give the same coefficient?
+
+The six examples in Section 6 stop at the last disjoint crossing.
+Here we keep the infinite tail. Subtract the known lower-order
+terms and divide by the scale of the term we want to measure.
+
+```math
+C(d)=\frac{A(1+d)-(1+d)A(1)-\tfrac12 d\log d+\tfrac12 d}{d^2}.
+```
+
+If the expansion above holds, then $C(d)=-3/4+O(d)$. Using the old
+coefficient would predict a limit of $-1/4$. The
+[independent check](../check_autocorrelation.py) integrates both
+$A(1+d)$ and $A(1)$ from the definition. It uses no value of Euler’s
+constant, no crossing formula and no asymptotic expansion for $A$.
+
+**One period at a time.** For positive integers $p,q$, put
+$y=q(k+u)$ with $k$ a nonnegative integer and $0\le u\lt1$.
+Adding a period leaves both fractional parts unchanged. Write
+$h(u)=\lbrace qu\rbrace\lbrace pu\rbrace$. The denominator is the
+only part that changes from one period to the next.
+
+```math
+q A(p/q)=\int_0^1\frac{h(u)}{u^2} du
++\sum_{k\ge1}\int_0^1\frac{h(u)}{(k+u)^2} du .
+```
+
+Split the unit interval at the multiples of $1/p$ and $1/q$. On each
+piece the two floors $i=\lfloor qu\rfloor$ and $j=\lfloor pu\rfloor$
+are constant. The first integrand becomes
+$pq-(pi+qj)/u+ij/u^2$. Both floors vanish next to zero. Elsewhere we
+only need rational arithmetic and logarithms of endpoint ratios.
+
+**How to keep the tail.** For $k\ge1$, expand the reciprocal square
+about the midpoint. The expansion parameter $(2u-1)/(2k+1)$ has
+absolute value at most $1/3$. With the first 40 powers this gives
+
+```math
+H_m=\int_0^1 h(u)(2u-1)^m du,\qquad
+S_s=\sum_{k\ge1}(2k+1)^{-s},
+```
+
+```math
+q A(p/q)=\int_0^1\frac{h(u)}{u^2} du
++4\sum_{m=0}^{39}(-1)^m(m+1)H_m S_{m+2}+R .
+```
+
+The moments are exact integrals of polynomials on the same pieces.
+Odd powers matter. For example, when $p=q=1$, $h(u)=u^2$ and
+$H_1=1/6$. Since $0\le h\le1$, we have $|H_m|\le1/(m+1)$.
+A decreasing integral bound gives $S_s\le(5/2)3^{-s}$ for $s\ge2$.
+The sum of absolute bounds converges, so we may integrate and sum
+term by term. The omitted terms satisfy
+
+```math
+|R|\le\sum_{m\ge40}\frac{10}{3^{m+2}}=\frac5{3^{41}} .
+```
+
+For $S_2$ use $(2k+1)^{-2}=(1-(2k+1)^{-2})/(4k(k+1))$.
+Bounding the numerator leaves a telescoping sum. For higher powers
+the integral bounds differ by just the first omitted term. To bound
+$\log x$ for $1\le x\le2$, put $z=(x-1)/(x+1)$ and sum 32 terms of
+$2\sum_{j\ge0}z^{2j+1}/(2j+1)$. Since $z\le1/3$, a geometric tail
+bound applies. The code includes the rounding error of every division
+that uses a fixed denominator.
+
+**What the numbers show.** Each row gives outward bounds, rounded
+to six decimal places.
+
+```pycon
+>>> from check_autocorrelation import coefficient
+>>> for n in (10, 100, 1000):
+...     lo, hi = coefficient(n)
+...     assert 0 <= hi - lo < F(4, 10**11)
+...     lower = (lo * 10**6) // 1
+...     upper = -((-hi * 10**6) // 1)
+...     print(f"{lower/10**6:.6f} < C(1/{n}) < {upper/10**6:.6f}")
+-0.706172 < C(1/10) < -0.706171
+-0.745331 < C(1/100) < -0.745330
+-0.749530 < C(1/1000) < -0.749529
+
+```
+
+At the smallest step the value is within $0.000471$ of $-3/4$
+and more than $0.49$ from $-1/4$. These three finite intervals
+are a useful check on the substitution. The proof in Section 7
+controls the limit for all sufficiently small positive steps.
+
+The [literature study](../paper/sieve-mean-square/literature.md) traces earlier proofs. The
+[source guide](../paper/sieve-mean-square/EVIDENCE.md) links to the relevant passages and replay records.
+The [claim map](../paper/sieve-mean-square/CLAIM_MAP.md) sets out what the written argument,
+formal proofs and computational checks establish.
 
 ### Reproduce the examples
 
@@ -710,6 +924,7 @@ separately with Python 3.10 or later.
 ```bash
 python -I -S -B verify_sieve_mean_square.py
 python -I -S -B check_sieve_revision.py
+python -I -S -B check_autocorrelation.py
 ```
 
 The published v1 [verifier snapshot](https://github.com/kummahiih/Probability-root-prime-sieve/blob/19b1a7071dc4aa542197787511c8ec9dc003402d/verify_sieve_mean_square.py)

@@ -22,7 +22,7 @@
 \newcommand{\smallhdr}{\color{ash}\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont}
 \fancyhead[L]{\smallhdr\textcolor{green}{\textls[125]{ORDERED PRIME SIEVES}}\hspace{9pt}\textcolor{soft}{\textbar}\hspace{9pt}\textls[105]{CHAPTER CXCIII}}
 \fancyhead[R]{\smallhdr\textls[95]{\rightmark}}
-\fancyfoot[L]{\smallhdr\mdseries Pauli Rikula \hspace{8pt}/\hspace{8pt} Version 2\hspace{8pt}/\hspace{8pt}21 December 2026}
+\fancyfoot[L]{\smallhdr\mdseries Pauli Rikula \hspace{8pt}/\hspace{8pt} Version 3\hspace{8pt}/\hspace{8pt}21 December 2026}
 \fancyfoot[R]{\smallhdr\color{green}\thepage\ \color{ash}/\ \pageref{last}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height .6pt\hfill}}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height .45pt\hfill}\vskip5pt}
@@ -63,10 +63,10 @@
 Moving sieve boundaries and the mean square of the Riemann zeta function\par}
 {\large\textbf{Pauli Rikula}}\enspace {\sffamily\color{ash}Independent researcher}\hfill
 {\sffamily\small\bfseries\hyperref[last]{References on page~\pageref*{last}}}
-\hspace{10pt}{\smallhdr\color{soft}\textbar}\hspace{10pt}{\smallhdr\color{green}VERSION 2}\par
+\hspace{10pt}{\smallhdr\color{soft}\textbar}\hspace{10pt}{\smallhdr\color{green}VERSION 3}\par
 \medskip
 \key{Abstract.}
-We construct a measurement on a divisibility graph that turns sieve decisions into a signal on the critical line. Independent stationary walkers use the original graph. At each odd arrival we select the hub and reverse traversals of that row. For two walkers, subtracting the square roots of the unconditional probabilities of two retained and two deleted reports gives a parity bit in edge units. For any fixed number of walkers we characterize the unique normalized symmetric score with bounded row totals. It gives the same bit. Conditioning on the unpaired origin and spreading each label over its cell yields a density whose square root has Fourier transform $(1-2^{1-s})\zeta(s)/(s\sqrt{\log 2})+O(N^{-1/4})$, uniformly on $\Re s=1/2$ at graph size $N$. Separately, over one doubling from $X$ to $2X$, the bit and reconstructed fractional part each have weighted row energy $T\log\min(X,T)+O(T)$, with mixed term $O(T)$. Counting crossings on the full scale axis recovers the classical two-term zeta mean square with error $O(\sqrt T\log T)$, without the functional equation or a prior mean-square estimate.
+Independent stationary walkers use a divisibility graph. At each odd arrival we select the hub and reverse traversals and ask which steps survive the first sieve. For two walkers, subtracting the square roots of the unconditional probabilities of two retained and two deleted reports gives a parity bit in edge units. Lean checks the finite counts and binary reconstruction. We give written proofs of the score characterization for any fixed number of walkers, the histogram limit and both energy estimates. Conditioning on the unpaired origin gives a log-scale histogram whose square root has Fourier transform $(1-2^{1-s})\zeta(s)/(s\sqrt{\log 2})+O(N^{-1/4})$, uniformly on $\Re s=1/2$ at graph size $N$. Over a doubling from $X$ to $2X$, the bit and reconstructed fractional part each have weighted row energy $T\log\min(X,T)+O(T)$, with mixed term $O(T)$. Counting crossings at all scales recovers the classical two-term zeta mean square with error $O(\sqrt T\log T)$ without the functional equation or a prior mean-square estimate.
 
 \firstheading{1}{What changes when the graph grows?}
 A walker arrives at 3. With twelve labels the origins we count are $1,6,9,12$. At fifteen labels we add $15$. At eighteen we add $18$. The new edges alternately survive and fail the first sieve step. Watching that balance change is enough to produce the first signal in this paper.
@@ -93,9 +93,9 @@ We can also count by the index $k$ of the new origin. The same boundary $x=kn$ a
 {\small\color{ash}Crossings at $d=1/4$. The intervals widen while their weights decrease.}
 \end{center}
 \subhead{Contribution of the observation rule}
-Earlier work decoded pruning stages from meeting locations~\cite{Rikula2026}. Here the walks stay on the original graph. We ask which incoming steps would survive pruning. Chapter CXCII~\cite{Origins} treated two walkers. Section 2.1 characterizes the score for any fixed number of walkers. Section 5.1 gives a finite approximation to the complex transform with a uniform error.
+Earlier work inferred pruning stages from meeting locations~\cite{Rikula2026}. Here walks stay on the original graph. Chapter CXCII~\cite{Origins} introduced the two-walker rule, its limiting transform and the leading crossing count. We characterize the unique normalized symmetric score with bounded row totals and bound the transform error for one finite graph.
 
-Theorem 1 sums separate row powers. Theorem 2 concerns one continuous profile. Their leading logarithms have the same counting explanation. The zeta law and the precision recovered here are classical~\cite{HardyLittlewood1916,Ingham1928,Atkinson1949}.
+Hardy and Littlewood~\cite{HardyLittlewood1916} proved the leading law. Theorem 2 recovers Ingham's precision~\cite{Ingham1928}. Atkinson~\cite{Atkinson1949} later described the oscillations of the error.
 
 \pagehead{2}{THE MEASUREMENT}{A digit from the possible origins}
 On labels $1,\ldots,N$, draw an arrow $i\to j$ for every strict divisor $i$ of $j$. For the walk, forget directions. For the sieve, retain them. Keep every hub arrow from 1. Row 2 claims its targets, deleting arrows from later rows to those targets~\cite{Rikula2026}. Stop the pruning here.
@@ -601,18 +601,65 @@ The leading term records the jump sizes. The linear term also uses the continuou
 \subhead{Which terms were known?}
 The finite estimate uses the Dirichlet polynomial method of Montgomery and Vaughan~\cite[Corollaries 2--3]{MontgomeryVaughan1974}. Their equations (1.13)--(1.14) give the leading zeta law with $O(T)$ error directly. Here the common window lets us compare two signals, including their mixed term.
 
-For the continuum put $A(\lambda)=\int_0^\infty f(y)f(\lambda y)\dy/y^2$, so $A(1)=A_0$. The leading cusp at one appears in~\cite[eq.~(2)]{BBLS2005}. For the precise comparison take $p=q=1$ and positive increment $d$ in the detailed calculations~\cite[Prop.~98, p.~44]{BBLS2003}. The finite cotangent sums are empty. In our notation this gives
-\[
- A(1+d)=A_0+\tfrac12 d\log d+(A_0-\tfrac12)d-\tfrac14 d^2+O(d^3).
-\]
-Set $r=|a|$ and $d=e^r-1$. Expanding the norm gives $D(a)=2A_0-2e^{-r/2}A(1+d)$. Since $e^{-r/2}d=r+r^3/24+O(r^5)$ and $\log d=\log r+r/2+O(r^2)$,
-\[
- D(a)=r(\log(1/r)+1-A_0)+(1-A_0/4)r^2+
-       \frac{r^3}{24}\log(1/r)+O(r^3).
-\]
-The term of order $r^3\log(1/r)$ comes from the factor multiplying $\log d$. This yields exactly the remainder order needed in Section 7 when terms after the quadratic are grouped together. Sections 6--7 derive that estimate independently in this special case. We claim no priority for the step function, transform, local expansion or zeta bound.
+Hardy and Littlewood~\cite[Theorem 2.41]{HardyLittlewood1916} give the leading $T\log T$ on the positive half by symmetry. Atkinson~\cite[pp.~353--354]{Atkinson1949} credits the linear term to Littlewood and gives an oscillatory formula. The benchmark is Ingham's $O(\sqrt T\log T)$ error~\cite[Theorem A$'$, p.~294]{Ingham1928}. We claim neither a sharper bound nor a result on the distribution of primes.
 
-\nextpart{9.1}{COMPARISONS AND EVIDENCE}{What can be checked independently?}
+\subhead{Correction to the comparison in version 2}
+Let $A(\lambda)=\int_0^\infty f(y)f(\lambda y)\dy/y^2$ and $A_0=A(1)=\log(2\pi)-\gamma$. Expand the square defining $J$ in Section 6. The substitution $u=(1+d)y$ gives $(1+d)A_0$ for the shifted square. Thus Section 7 gives, for $d\downarrow0$,
+\[
+ (2+d)A_0-2A(1+d)=J(d)=d\big(\log(1/d)+1-A_0\big)+\tfrac32d^2+O(d^3).
+\]
+Subtracting half of $J$ from $(1+d/2)A_0$ gives
+\tint{A(1+d)=A_0+\tfrac12 d\log d+(A_0-\tfrac12)d-\tfrac34 d^2+O(d^3).}
+
+The leading cusp appears in~\cite[eq.~(2)]{BBLS2005}. The detailed expansion at $p/q$ in \href{https://arxiv.org/pdf/math/0306251v1\#page=44}{Proposition 98, page 44} of~\cite{BBLS2003} uses the sign of the increment $t$. Taking the positive branch gives
+\[
+ -\frac{q(p+q\pm1)}{4p^2}t^2
+ \quad\xrightarrow{\ p=q=1,\ t=d>0\ }\quad -\frac{1+1+1}{4}d^2=-\tfrac34 d^2.
+\]
+The cotangent sums are empty, leaving $A_0/2+(A_0-1)/2$ for the linear coefficient. Version 2 used $-1/4$ in this comparison. The error was ours. Sections 6--8 derive the mean square independently of the cited expansion.
+
+\nextpart{9.1}{THE QUADRATIC TERM}{How can we check the coefficient?}
+\subhead{From the overlap to the distance}
+Set $r=|a|$ and $d=e^r-1$. Translation preserves the norm. Substituting the expansion on page 16 into $D(a)=2A_0-2e^{-r/2}A(1+d)$ gives
+\[
+ D(a)=2A_0(1-e^{-r/2})-e^{-r/2}d(\log d+2A_0-1)+\tfrac32e^{-r/2}d^2+O(d^3).
+\]
+Use $e^{-r/2}d=r+r^3/24+O(r^5)$, $\log d=\log r+r/2+O(r^2)$ and $e^{-r/2}d^2=r^2+O(r^3)$. The three terms contribute $-A_0/4$, $-1/2$ and $3/2$ to the quadratic coefficient. Only the middle term contributes a cubic logarithm. Hence
+\tint{D(a)=r\big(\log(1/r)+1-A_0\big)+(1-A_0/4)r^2+
+       \frac{r^3}{24}\log(1/r)+O(r^3).}
+Grouping the last two terms gives the remainder used in Section 7. The old coefficient would have lost exactly $r^2$.
+
+\subhead{An independent test of the full integral}
+Remove the constant, logarithmic and linear terms. If the expansion is correct,
+\[
+ C(d)=\frac{A(1+d)-(1+d)A(1)-\tfrac12 d\log d+\tfrac12d}{d^2}
+      =-\tfrac34+O(d).
+\]
+The script \href{https://github.com/kummahiih/Probability-root-prime-sieve/blob/main/check_autocorrelation.py}{\texttt{check\_autocorrelation.py}} integrates both $A$ values from their definition. It uses neither the crossing calculation nor a supplied value of $A(1)$. For positive integers $p,q$, write $y=q(k+u)$ with $k\ge0$ and $0\le u<1$. Put $h(u)=\fr{qu}\fr{pu}$. Then
+\[
+ qA(p/q)=\int_0^1\frac{h(u)}{u^2}\du+
+ 4\sum_{j=0}^{39}(-1)^j(j+1)H_j S_{j+2}+R,\quad
+ H_j=\int_0^1h(u)(2u-1)^j\du ,
+\]
+where $S_s=\sum_{k\ge1}(2k+1)^{-s}$. Indeed for $k\ge1$ expand $(k+u)^{-2}$ about $u=1/2$. The ratio has magnitude at most $1/3$. Since $|H_j|\le1/(j+1)$ and integral comparison gives $S_s\le(5/2)3^{-s}$ for $s\ge2$, the omitted terms have total magnitude at most $\sum_{j\ge40}10/3^{j+2}=5/3^{41}$.
+
+Splitting at both sets of jumps gives exact polynomial moments and a first integral with logarithms. We enclose logs by 32 terms of the series for $2\,\mathrm{arctanh}((x-1)/(x+1))$ after reducing $x$ to $[1,2]$. For $S_2$ use
+\[
+ (2k+1)^{-2}=\frac{1-(2k+1)^{-2}}{4k(k+1)}.
+\]
+The denominator gives a telescoping tail after bounding the numerator. For $s>2$ use integral comparison. Rational intervals include the series errors and rounding. The table rounds outwards.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$d$ & $1/10$ & $1/100$ & $1/1000$ \\\midrule
+Lower bound for $C(d)$ & $-0.706172$ & $-0.745331$ & $-0.749530$ \\
+Upper bound for $C(d)$ & $-0.706171$ & $-0.745330$ & $-0.749529$ \\\bottomrule
+\end{tabular}
+\end{center}
+At the smallest step the value is within $0.000471$ of $-3/4$. The limit and its error bound require the proof.
+
+\nextpart{9.2}{COMPARISONS AND EVIDENCE}{What does the verification cover?}
+
 \subhead{A separate comparison with a probability tail}
 Here the probability variable is frequency. For $h=h_f$, Plancherel makes $\rho(t)=|\widehat h(t)|^2/(2\pi A_0)$ an even probability density with real characteristic function $U(a)=1-D(a)/(2A_0)$. As $a\downarrow0$, $1-U(a)\sim a\log(1/a)/(2A_0)$. Hence $(1-U(ca))/(1-U(a))\to c$ for every $c>0$. This is regular variation of index one.
 
@@ -626,7 +673,7 @@ Thus the one-sided integral of $|\zeta(1/2+\ii t)|^2/(t^2+1/4)$ from $T$ to infi
 \subhead{Reproducibility and limits}
 The \href{https://certxiv.org/abs/certxiv:2612.00135v1}{published first edition} cited a \href{https://github.com/kummahiih/Probability-root-prime-sieve/tree/19b1a7071dc4aa542197787511c8ec9dc003402d}{snapshot at 19b1a7071dc4}. The journal replayed \href{https://github.com/kummahiih/Probability-root-prime-sieve/tree/836aa8ec2e570f52679bc5c7260406986146afca}{836aa8ec2e57}. Both contain the same Python verifier byte for byte. Its SHA-256 digest is
 \shout{3152e5c09ee82169b8a9a4de4b3d9c3dd17c209cf4092dac3c1eecf1eb954faf}
-In the \href{https://github.com/kummahiih/Probability-root-prime-sieve}{revision repository}, the extended verifier checks 992 odd rows through $N=64$, 310 doubling prefixes and 62 conditional histograms. The 145 window evaluations cover 144 distinct pairs because $(X,T)=(5,5)$ occurs twice. They check jump counts. For six truncated integrals the verifier partitions at both sets of discontinuities and encloses $\log q$ by 24 odd powers of $(q-1)/(q+1)$ with a geometric tail. A separate numerical script reproduces the energy and transform examples.
+The \href{https://github.com/kummahiih/Probability-root-prime-sieve/blob/main/EVIDENCE.md}{evidence guide} gives source locations and file comparisons. The extended verifier checks 992 odd rows through $N=64$, 310 doubling prefixes and 62 conditional histograms. The 145 window evaluations cover 144 distinct pairs because $(X,T)=(5,5)$ occurs twice. They check jump counts. For six truncated integrals the verifier partitions at both sets of discontinuities and encloses $\log q$ by 24 odd powers of $(q-1)/(q+1)$ with a geometric tail. A separate numerical script reproduces the energy and transform examples.
 
 \subhead{Finite reconstruction in Section 2}
 For odd $n\ge3$ put $m=\lfloor N/n\rfloor$. Read zero at a missing row. Then
@@ -634,7 +681,7 @@ For odd $n\ge3$ put $m=\lfloor N/n\rfloor$. Read zero at a missing row. Then
  m<2^j\quad\Longrightarrow\quad
  m=\sum_{k=0}^{j-1}2^k b\big(\lfloor N/2^k\rfloor/n\big).
 \]
-The \href{https://github.com/kummahiih/Probability-root-prime-sieve/tree/030d89896b246a3d94a23a2975e74e39d0cee950/lean}{Lean 4 project} checks the eligible origins, sieve reports, ordered pair counts and binary reconstruction. Its declaration \texttt{Sieve.MeanSquare.walker\_reconstruction} proves the recursive form of this identity. The characterization for general $k$, the stationary sampling argument and the analytic results, including the histogram limit, remain written proofs.
+The \href{https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5/lean}{Lean project at 99c90872e7ed} is the one in the \href{https://certxiv.org/objects/verifications/job-02e2a0f6b1ba/FYKODVEZEEMGTO2RGHS4YF2MG2/report.json}{certXiv replay of version 2}. Its unchanged module \texttt{LatticeFiltration.Sieve.MeanSquare} proves this identity recursively. The theorem \texttt{Sieve.MeanSquare.walker\_reconstruction} combines \texttt{readBits\_eq} and \texttt{unpack\_eq}. Those steps have individual checks. The \href{https://certxiv.org/abs/certxiv:2612.00135v2\#claim-walker-reconstruction}{author's combined claim} has paper-level evidence. Stationarity, the general score theorem and all limits and energy estimates have written proofs.
 
 \pdfbookmark[2]{Authorship and tools}{authorship}\subhead{Authorship and tools}
 Pauli Rikula proposed the probability-root interpretation in Section 2, proofread parts of the manuscript and checked whether the references appeared in the PDF. OpenAI's ChatGPT and Codex developed the remaining mathematical arguments, wrote the proofs, reviewed the literature, drafted the manuscript, wrote the software and ran the computational checks.
@@ -680,7 +727,7 @@ Sur l'autocorr\'elation multiplicative de la fonction ``partie fractionnaire''.\
 On the behaviour of the characteristic function of a probability distribution in the neighbourhood of the origin.
 \emph{Journal of the Australian Mathematical Society} \textbf{8} (1968), 423--443.\newline
 \doi{10.1017/S1446788700006121}.
-\bibitem{Origins} P. Rikula. Can a sieve measurement produce the critical line? Research repository, Chapter CXCII, Sections 2 and 4 (2026).\newline
+\bibitem{Origins} P. Rikula. Can a sieve measurement produce the critical line? Research repository, Chapter CXCII, Sections 2, 4 and 6 (2026).\newline
 \href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md}{Archived chapter at e3229f30fbb5}.
 \bibitem{ODonnell} R. O'Donnell. \emph{Analysis of Boolean Functions}. 2021 edition, Section 1.3.\newline
 \href{https://arxiv.org/abs/2105.10386}{arXiv:2105.10386}.
