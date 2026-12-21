@@ -104,6 +104,17 @@ pairs and lines, but not arbitrary dense positive definite matrices.
     >>> result.rank_minima
     (Fraction(1, 1), Fraction(1, 2), Fraction(1, 4), Fraction(7, 32), Fraction(49, 256))
 
+For this family, `verify()` checks the Gram block structure and recomputes
+the rank minima by convolution without enumerating vectors. It checks
+the strict vertices, the determinant of each prefix in the supplied
+metric and the ranks and squared covolumes of the quotients. The full
+integer basis must be unimodular, so its prefixes are saturated.
+At each strict vertex, attaining the minimum identifies the canonical
+sublattice. The choice of completing vectors can differ between solvers.
+
+    >>> result.verify(), paired_parent_filtration((F(3,4),)).verify()
+    (True, True)
+
 The regression tests compare ranks and minima against the earlier
 independent rank-one-to-three solver, compare small dual filtrations,
 and enumerate bounded integer pairs as an independent rank-four plane

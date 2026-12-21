@@ -1,5 +1,6 @@
 """Regression and independent small-rank controls for chapter LXXXVII."""
 import unittest
+from dataclasses import replace
 from fractions import Fraction as F
 from itertools import product, combinations
 from pathlib import Path
@@ -21,6 +22,7 @@ class ParentTransitions(unittest.TestCase):
         for t,ranks in [(0,(0,4)),(F(1,2),(0,4)),(F(3,5),(0,4)),
                         (F(3,4),(0,2,4)),(-F(3,4),(0,2,4))]:
             result = paired_parent_filtration((t,t))
+            self.assertTrue(result.verify())
             self.assertEqual(result.vertices,ranks)
             G = Matrix(result.gram)
             self.assertEqual(U.T*G*U == G,t == 0)
@@ -38,11 +40,52 @@ class ParentTransitions(unittest.TestCase):
             for extra in (0,1):
                 a = paired_parent_filtration((t,),unpaired=extra)
                 b = canonical_small_filtration(a.gram)
+                self.assertTrue(a.verify())
+                self.assertTrue(b.verify())
                 self.assertEqual(a.vertices,b.vertices)
                 self.assertEqual(a.rank_minima,b.rank_minima)
                 dual = canonical_small_filtration(Matrix(a.gram).inv().tolist())
                 n = len(a.gram)
                 self.assertEqual(dual.vertices,tuple(n-r for r in reversed(a.vertices)))
+
+    def test_paired_replay_accepts_different_complements(self):
+        a = paired_parent_filtration((F(3,4),))
+        b = canonical_small_filtration(a.gram)
+        self.assertNotEqual(a.stages[-1].basis,b.stages[-1].basis)
+        r = paired_parent_filtration((F(3,4),)*2)
+        x,y,u,v = r.stages[-1].basis
+        shear = tuple(i+2*j for i,j in zip(u,x))
+        full = replace(r.stages[-1],basis=(x,y,v,shear))
+        self.assertTrue(replace(r,stages=(*r.stages[:-1],full)).verify())
+        for ts,extra in (((),5), ((F(3,4),)*4,3), ((-F(4,5),F(1,2),F(3,4)),2),
+                         ((1-F(1,10**9),),0)):
+            self.assertTrue(paired_parent_filtration(ts,unpaired=extra).verify())
+
+    def test_paired_replay_rejects_inconsistent_evidence(self):
+        r = paired_parent_filtration((F(3,4),)*2)
+        zero,plane,full = r.stages
+        x,y,u,v = full.basis
+        for stages in (
+                (zero,full),
+                (replace(zero,quotient_det_squared=1),plane,full),
+                (zero,replace(plane,det_squared=F(1,2)),full),
+                (zero,plane,replace(full,quotient_det_squared=1)),
+                (zero,replace(plane,quotient_rank=1),full),
+                (zero,plane,replace(full,basis=(x,y,u,tuple(2*i for i in v)))),
+                # The plane attains the minimum but is no longer a prefix.
+                (zero,plane,replace(full,basis=(x,u,y,v))),
+                # A unimodular adapted basis whose plane misses the minimum.
+                (zero,replace(plane,basis=(x,u)),replace(full,basis=(x,u,y,v)))):
+            with self.subTest(stages=stages):
+                self.assertFalse(replace(r,stages=stages).verify())
+        self.assertFalse(replace(r,rank_minima=(1,1,*r.rank_minima[2:])).verify())
+        for i,j in ((0,0),(0,1),(0,2)):
+            g = [list(row) for row in r.gram]
+            g[i][j] += F(1,10)
+            self.assertFalse(replace(r,gram=tuple(map(tuple,g))).verify())
+        self.assertFalse(r.verify(max_candidates=0))
+        ordinary = canonical_small_filtration(((1,0),(0,4)))
+        self.assertFalse(ordinary.verify(max_candidates=1))
 
     def test_rank_four_plane_control(self):
         # Independent bounded integer-pair enumeration: exact fixture control,
