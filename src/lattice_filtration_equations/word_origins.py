@@ -34,12 +34,17 @@ def report_filter(probes, anchors, table):
     rows = tuple(tuple(row) for row in table)
     if len(rows) != 2 or any(len(row) != 2 for row in rows):
         raise ValueError("Expected a two by two probability table")
-    if any(type(p) not in (int, Fraction) or p < 0 for row in rows for p in row):
+    if any(type(p) not in (int, Fraction) for row in rows for p in row):
+        raise ValueError("Use exact nonnegative integers or fractions")
+    # Fraction can retain fixed-width components even during validation.
+    rows = tuple(tuple(Fraction(int(p.numerator), int(p.denominator)) for p in row)
+                 for row in rows)
+    if any(p < 0 for row in rows for p in row):
         raise ValueError("Use exact nonnegative integers or fractions")
     if sum(map(sum, rows)) != 1 or rows[0][1] != rows[1][0]:
         raise ValueError("Reports must be symmetric and sum to one")
     total = anchors * probes**2
-    if any(total % Fraction(p).denominator for row in rows for p in row):
+    if any(total % p.denominator for row in rows for p in row):
         raise ValueError("Probabilities do not yield whole counts")
     gram = tuple(tuple(int(total * p) for p in row) for row in rows)
     (q, m), (_, s) = gram
