@@ -16,8 +16,9 @@ At cutoff 12 we used arrivals 5 and 7. The letters name the same
 four marked axes as in that example. The extra cut gives the new
 rank-two stage.
 
-**Every finite filtration written in an adapted basis has such a word.**
-Every label occurs in the word. Its legal cuts solve one category
+**One word can encode all the distinct stages of a finite filtration**
+from zero to the full lattice in a nonempty adapted basis.
+Every basis label occurs in the word. Its legal cuts solve one category
 equation. From the solutions we can construct a probability experiment
 whose lattice has exactly those marked stages. Different experiments
 can give the same stages.
@@ -45,9 +46,11 @@ The word abcdb draws four arrows.
 Here Z is the ordinary empty term. It closes the ends of the word.
 An arrow from u to v means that selecting v requires u.
 
-Let U contain every label and let X be the selection being tested.
-The product P draws all arrows from missing to selected labels. Two
-subtractions intersect those arrows with H.
+Let U contain every label. As in the [previous chapter](filter-arrows.md#how-to-build-the-equation),
+test only **flat selections** `X = C(*S)` for subsets S of the frame.
+Both ports expose exactly S and X has no arrows. The product P draws
+all arrows from missing to selected labels. Two subtractions intersect
+those arrows with H.
 
 ```pycon
 >>> U = C(*f.labels)
@@ -60,6 +63,10 @@ subtractions intersect those arrows with H.
 [True, True, False, True]
 
 ```
+
+The restriction matters. For `C("a", "c")` the arrow b to c reports
+the missing b. The product `C("a") * C("c")` gives an empty result
+under W, but it already contains an arrow and has different ports.
 
 **Solve `W(X) = Z`.** Write 1 under every selected letter and 0
 under every other letter. An arrow violates the equation exactly

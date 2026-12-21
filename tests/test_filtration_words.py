@@ -62,6 +62,7 @@ class FiltrationWordTests(unittest.TestCase):
                                      x in roots)
 
     def test_legal_positions_and_shortest_lengths(self):
+        f = Frame("abcd")
         best = {}
         for length in (4, 5, 6):
             for word in product("abcd", repeat=length):
@@ -70,12 +71,18 @@ class FiltrationWordTests(unittest.TestCase):
                 cuts = tuple(i for i in range(length+1)
                              if set(word[:i]).isdisjoint(word[i:]))
                 self.assertEqual(legal_cuts(word), cuts)
-                roots = zeros("abcd", set(zip(word, word[1:])))
+                edges = set(zip(word, word[1:]))
+                roots = zeros("abcd", edges)
                 self.assertEqual(roots, tuple(frozenset(word[:i]) for i in cuts))
+                compiled = read_word(f, word)
+                state = f.state(compiled.term)
+                self.assertEqual(state.edges, edges)
+                self.assertFalse(state.sinks or state.sources or state.passes)
+                self.assertEqual(compiled.stages, roots)
                 best.setdefault(roots, length)
         self.assertEqual(Counter(best.values()), {4: 24, 5: 45, 6: 6})
         for roots, length in best.items():
-            self.assertEqual(len(from_roots(Frame("abcd"), roots).letters), length)
+            self.assertEqual(len(from_roots(f, roots).letters), length)
 
     def test_private_outcomes_and_weight_changes(self):
         f = Frame("cadb")
