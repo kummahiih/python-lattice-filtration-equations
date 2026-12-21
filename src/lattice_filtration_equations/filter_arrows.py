@@ -91,15 +91,23 @@ class SieveArrows(FilterNetwork):
                             for n, side in self.frame.labels if side == "R")
 
     def roots(self, n):
-        """Recover the two nonnegative roots from order, volumes and mass.
+        """Return arrival n's roots in (R, D) order, regardless of the frame.
 
         Only for equal-length orthogonal blocks with a unit offset. The
         denominators are for unconditional events on the original walk.
         """
+        return self._read_roots(((n, "R"), (n, "D")))
+
+    @property
+    def probability_roots(self):
+        """Return all roots in frame.labels order for population recovery."""
+        return self._read_roots(self.frame.labels)
+
+    def _read_roots(self, labels):
         stages = {s.rank: s for s in self.equations.stages.values()}
 
-        def read(side):
-            stage = stages[self.entry_rank((n, side))]
+        def read(label):
+            stage = stages[self.entry_rank(label)]
             det = stage.quotient_det_squared
             if det.denominator != 1:
                 raise ValueError("Expected an integral diagonal block")
@@ -108,7 +116,7 @@ class SieveArrows(FilterNetwork):
                 raise ValueError("Expected equal squared lengths in this block")
             return Fraction(int(length)-1, self.mass**self.draws)
 
-        return read("R"), read("D")
+        return tuple(read(label) for label in labels)
 
 
 def sieve_network(cutoff, arrivals=None, *, draws=1, frame=None):

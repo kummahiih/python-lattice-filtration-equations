@@ -199,7 +199,7 @@ two and squared quotient covolume four. The actual quotient gives nine.
 >>> sieve = sieve_network(12, [3])
 >>> sieve.frame.labels, sieve.roots(3)
 (((3, 'R'), (3, 'D')), (Fraction(1, 23), Fraction(1, 23)))
->>> pair = recover_counts(sieve.frame, sieve.prefixes, sieve.roots(3))
+>>> pair = recover_counts(sieve.frame, sieve.prefixes, sieve.probability_roots)
 >>> pair.minimum
 PopulationCounts(population=23, counts=(1, 1), weights=(1,))
 >>> Q = sieve.equations.stages["L1"].quotient_det_squared
@@ -213,9 +213,33 @@ PopulationCounts(population=46, counts=(2, 2), weights=(2,))
 
 ```
 
-The order and roots give the whole family without reading the
-original mass. The quotient selects the original counts. Recovering
-them does not identify which two origins supplied either label.
+This is a round trip. The sieve uses the original mass and the
+quotients to compute the roots. Given the roots separately,
+`recover_counts` needs only the marked stages and the roots to find
+the whole family. The quotient selects the original counts. It
+does not identify which two origins supplied either label.
+
+### Match the roots to their labels
+
+Equal roots can hide an ordering mistake. At arrival 7, `roots(7)`
+still gives R then D, but D enters first in the adapted basis.
+`probability_roots` reads each marked axis in `frame.labels` order,
+as in the [labelled lookup](filtration-words.md#5-return-to-the-sieve).
+
+```pycon
+>>> other = sieve_network(12, [7])
+>>> other.frame.labels, other.roots(7)
+(((7, 'D'), (7, 'R')), (Fraction(1, 46), Fraction(0, 1)))
+>>> other.probability_roots
+(Fraction(0, 1), Fraction(1, 46))
+>>> family = recover_counts(other.frame, other.prefixes, other.probability_roots)
+>>> family.at_population(46).counts
+(0, 1)
+
+```
+
+The same rule applies when labels from several arrivals interleave
+or when the caller supplies a different frame order.
 
 ## Scope and checks
 

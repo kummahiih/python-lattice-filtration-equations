@@ -82,13 +82,37 @@ class PopulationCountTests(unittest.TestCase):
         sieve = sieve_network(12, [3])
         roots = sieve.roots(3)
         self.assertEqual(roots, (Fraction(1, 23),) * 2)
-        family = recover_counts(sieve.frame, sieve.prefixes, roots)
+        self.assertEqual(sieve.probability_roots, roots)
+        family = recover_counts(sieve.frame, sieve.prefixes, sieve.probability_roots)
         self.assertEqual(family.minimum.population, 23)
         q = sieve.equations.stages["L1"].quotient_det_squared
         self.assertEqual(q, 9)
         actual = family.with_quotient((3, "R"), q)
         self.assertEqual((actual.population, actual.counts), (sieve.mass, (2, 2)))
         self.assertEqual(actual.unlabelled, 42)
+
+    def test_sieve_counts_follow_the_frame(self):
+        for cutoff, arrivals, draws, population, counts in (
+            (12, [7], 1, 46, {7: (1, 0)}),
+            (15, [3, 5, 7], 1, 60, {3: (3, 2), 5: (2, 1), 7: (1, 1)}),
+            (12, [5, 7], 2, 46**2, {5: (2, 2), 7: (1, 0)}),
+        ):
+            first = sieve_network(cutoff, arrivals, draws=draws)
+            reverse = Frame(reversed(first.frame.labels))
+            for net in (first, sieve_network(cutoff, arrivals, draws=draws, frame=reverse)):
+                with self.subTest(labels=net.frame.labels, draws=draws):
+                    for n, pair in counts.items():
+                        self.assertEqual(net.roots(n), tuple(Fraction(h, population) for h in pair))
+                    expected = tuple(counts[n][int(side == "D")] for n, side in net.frame.labels)
+                    family = recover_counts(net.frame, net.prefixes, net.probability_roots)
+                    self.assertEqual(family.at_population(population).counts, expected)
+
+    def test_external_roots_and_quotient_without_sieve(self):
+        frame = Frame(((3, "R"), (3, "D")))
+        family = recover_counts(frame, ((), frame.labels), (Fraction(1, 23),) * 2)
+        self.assertEqual(family.minimum.population, 23)
+        recovered = family.with_quotient((3, "R"), 9)
+        self.assertEqual((recovered.population, recovered.counts), (46, (2, 2)))
 
     def test_joint_denominators_and_incompatible_measurements(self):
         f = Frame("cab")
