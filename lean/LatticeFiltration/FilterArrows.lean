@@ -22,7 +22,7 @@ theorem no_bad_iff (top : Nat) (pos : ∀ v, 0 < j v) (bound : ∀ v, j v ≤ to
       induction n with
       | zero =>
         intro cap
-        refine ⟨0, le_rfl, ?_⟩
+        refine ⟨0, Nat.le_refl _, ?_⟩
         intro v
         refine ⟨cap v, ?_⟩
         intro hv
@@ -32,7 +32,7 @@ theorem no_bad_iff (top : Nat) (pos : ∀ v, 0 < j v) (bound : ∀ v, j v ≤ to
         intro cap
         by_cases hit : ∃ v, X v ∧ j v = n+1
         · obtain ⟨v, xv, ev⟩ := hit
-          refine ⟨n+1, le_rfl, fun u => ⟨cap u, ?_⟩⟩
+          refine ⟨n+1, Nat.le_refl _, fun u => ⟨cap u, ?_⟩⟩
           intro hu
           exact Classical.byContradiction fun xu =>
             h u v ⟨by omega, xu, xv⟩
@@ -44,8 +44,8 @@ theorem no_bad_iff (top : Nat) (pos : ∀ v, 0 < j v) (bound : ∀ v, j v ≤ to
           obtain ⟨i, hi, ok⟩ := ih smaller
           exact ⟨i, by omega, ok⟩
     exact find top (fun v _ => bound v)
-  · rintro ⟨i, _, prefix⟩ u v ⟨huv, xu, xv⟩
-    exact xu ((prefix u).mpr (Nat.le_trans huv ((prefix v).mp xv)))
+  · rintro ⟨i, _, initial⟩ u v ⟨huv, xu, xv⟩
+    exact xu ((initial u).mpr (Nat.le_trans huv ((initial v).mp xv)))
 
 /-- Every missing point of the upper stage points to every selected
 point outside the lower stage, even for an arbitrary selection. -/
@@ -65,6 +65,16 @@ theorem between (i : Nat) (lo : ∀ u, j u ≤ i → X u)
   · rintro ⟨hu, hv⟩
     exact rectangle_in j X i u v hu hv
 
+/-- Subtracting a new order leaves the old violations of the new stages. -/
+theorem removed (newEntry : V → Nat) (u v : V) :
+    (j u ≤ j v ∧ ¬ newEntry u ≤ newEntry v) ↔
+    ∃ i, bad j (fun w => newEntry w ≤ i) u v := by
+  constructor
+  · rintro ⟨le, missing⟩
+    exact ⟨newEntry v, le, missing, Nat.le_refl _⟩
+  · rintro ⟨i, le, hu, hv⟩
+    exact ⟨le, fun h => hu (Nat.le_trans h hv)⟩
+
 /-- A missing reverse arrow reads a zero-or-one gap. -/
 theorem missing_reverse (r d : Nat) (lo : d ≤ r) (hi : r ≤ d+1) :
     (¬ r ≤ d) ↔ r - d = 1 := by omega
@@ -74,6 +84,7 @@ theorem parity_step (a b r d : Nat) (ha : b ≤ a) (hr : d ≤ r) :
     (a*r + b*d) - (a*d + b*r) = (a-b)*(r-d) := by
   obtain ⟨x, rfl⟩ := Nat.exists_eq_add_of_le ha
   obtain ⟨y, rfl⟩ := Nat.exists_eq_add_of_le hr
+  rw [show b+x-b = x by omega, show d+y-d = y by omega]
   simp only [Nat.add_mul, Nat.mul_add]
   omega
 
