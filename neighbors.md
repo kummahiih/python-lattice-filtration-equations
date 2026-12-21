@@ -436,3 +436,28 @@ matrix of probability roots and studies the resulting filtration.
 
 These references establish context for the counting identities. We
 make no claim of priority for the observer model or for the threshold.
+
+## Subtraction and selection roots
+
+[CXCVIII](doc/discard-roots.md) works with the actual
+[operator implementation](https://github.com/kummahiih/python-category-equations/blob/77fe468c8b05159eb74de25540d649afc9f26395/category_equations/term.py).
+Compare the [ordinary state law](doc/categorical-foundations.md),
+[formula synthesis](doc/formula-synthesis.md) and
+[repeated variables](doc/exact-equations.md).
+
+- Peter Jeavons, David Cohen and Marc Gyssens,
+  [Closure Properties of Constraints](https://www.lix.polytechnique.fr/~richoux/teaching/Jeavons-Cohen-Gyssens-97%20-%20Closure%20Properties%20of%20Contraints.pdf),
+  Proposition 5.4. Majority closure lets one reconstruct a relation
+  from binary projections. The chapter gives the induction explicitly.
+- Parikshit Gopalan, Phokion G. Kolaitis, Elitza Maneva and
+  Christos H. Papadimitriou, [The Connectivity of Boolean Satisfiability](https://users.soe.ucsc.edu/~kolaitis/bio11/papers11/siamjc09.pdf),
+  page 2334. Boolean majority closure characterizes relations definable
+  by conjunctions of clauses with at most two literals.
+- Soohak Choi, Hyun Kwang Kim and Dong Yeol Oh,
+  [Structures and lower bounds for binary covering arrays](https://arxiv.org/abs/1111.0587),
+  Definition 2.5 and Theorem 3.6. The probe schedule uses the standard
+  construction and the classical bound of Katona and of Kleitman and Spencer.
+
+The chapter translates these results to an ordinary category expression
+with one flat input. Its observations include all directed arrows and
+both ports. The bound counts probes and makes no running time claim.

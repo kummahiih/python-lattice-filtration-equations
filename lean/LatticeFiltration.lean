@@ -1,3 +1,5 @@
+import LatticeFiltration.DiscardRoots
+import LatticeFiltration.LocalExpressions
 import LatticeFiltration.WordOrigins
 import LatticeFiltration.ContactGraphs
 import LatticeFiltration.SieveBands

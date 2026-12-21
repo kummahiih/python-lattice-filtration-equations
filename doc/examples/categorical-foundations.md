@@ -1,6 +1,6 @@
 # Categorical foundations and equation solving
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters XXII–XXIX.
+[Back to example categories](../../README.md#library-application-examples) · Chapters XXII–XXIX and [later applications](#subtraction-and-roots).
 
 22. [XXII — Categorical foundations](../categorical-foundations.md): Prove a balanced ordinary fragment is an ordered monoid, realize a strict monoidal refinement category and a typed Karoubi subcategory, and identify an exact Gram functor on relabelings and its limits.
     Run `python -m lattice_filtration_equations.categorical_examples`.
@@ -125,3 +125,12 @@
 195. [CXCV — Which sieve probability roots enter the lattice first?](../root-tower.md) Follow the jumps at halved cutoffs, compute the canonical flag and test when the original pair splits. Run [root_tower.py](../../src/lattice_filtration_equations/root_tower.py) with `python -m lattice_filtration_equations.root_tower`. Read [certXiv v2](https://certxiv.org/abs/certxiv:2612.00136v2) and the [verification guide](../../paper/root-tower/README.md).
 
 196. [CXCVI — Why do dyadic sieve probability roots select the critical line?](../critical-scale.md) Derive the exact and bulk jump-energy ratios, compare Mersenne primes with composite controls, extend the conditional histogram to all powers, and test the limits of energy matching by off-line Mellin cancellations and a four-cell dyadic approximation obstruction. Run [critical_scale.py](../../src/lattice_filtration_equations/critical_scale.py) with `python -m lattice_filtration_equations.critical_scale`. The [finite Lean model](../../lean/LatticeFiltration/Sieve/CriticalScale.lean) is separate from the analytic arguments.
+
+## Subtraction and roots
+
+198. [CXCVIII — What are the roots of (X − A) * (X − B)?](../discard-roots.md)
+     Use subtraction to build exact root tests, recover a graph rule from
+     probes and find the gaps in a word. Run [discard_roots.py](../../src/lattice_filtration_equations/discard_roots.py)
+     with `python -m lattice_filtration_equations.discard_roots` and
+     [word_cuts.py](../../src/lattice_filtration_equations/word_cuts.py)
+     with `python -m lattice_filtration_equations.word_cuts`.
