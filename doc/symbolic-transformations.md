@@ -58,15 +58,17 @@ congruence extraction can combine local alternatives.
 
 The exact typed matrix (including named source and target metrics)
 is the e-class key, and enodes are interned by operation and child
-class IDs. This uses an equality oracle rather than relying solely on
-syntactic rules and union-find. Insertion checks exact matrices; equal
-child classes imply equal parent maps for admitted operations. The
-extractor relaxes positive additive costs over the enodes. It skips
-inverse reconstructions that lack the conservative syntactic certificate
-of invertibility. It is not complete e-matching or a global optimum
-guarantee. The witnesses are individual checked equalities, not a
-linear derivation path; the final extraction has an exact equality
-witness too.
+class IDs. Insertion checks exact matrices. Equal child classes imply
+equal parent maps for admitted operations. The extractor relaxes
+positive additive costs over the enodes. Each class keeps its cheapest
+expression and, when available, its cheapest expression with a
+structural certificate of invertibility. Composition and duality
+propagate these certificates. An inverse always uses a certified child.
+
+The costs refer to the current graph. The solver matches concrete
+representatives, so it can miss rewrites outside that search. Each
+witness checks one equality, including a final check between the input
+and the extracted expression.
 
 The initial syntax is added before saturation, so an input larger
 than the node budget raises MapBudgetExceeded. Later exhaustion stops
@@ -116,6 +118,25 @@ Compact counts leaf and operation occurrences (a sum of n terms has
 n-1 addition costs). Factored doubles the composition cost to favor
 common factors. These are heuristics, not validated human-readability
 metrics. Neither objective replaces the user's choice of explanation.
+
+For example, consider two descriptions of the same map between
+rank-one lattices. The sum has coefficient 2 + (−1) = 1. The path
+through A has coefficient 1 × 1 = 1. Only the path supplies a
+structural certificate for inversion.
+
+    >>> from lattice_filtration_equations.transformations import Lattice, LatticeMap
+    >>> X,A,Y = (Lattice(name, ((1,),)) for name in "XAY")
+    >>> total = atom("p", LatticeMap(X,Y,((2,),))) + atom("q", LatticeMap(X,Y,((-1,),)))
+    >>> path = atom("a", LatticeMap(X,A,((1,),))).then(atom("b", LatticeMap(A,Y,((1,),))))
+    >>> graph = TransformationEGraph()
+    >>> forward = graph.add(total)
+    >>> backward = graph.add(path.inverse())
+    >>> graph.add(path) == forward
+    True
+    >>> print(graph.extract(forward, "factored"))
+    (p + q)
+    >>> print(graph.extract(backward, "factored"))
+    inv((a ; b))
 
 ## 40. Expose why a collective lattice is short
 

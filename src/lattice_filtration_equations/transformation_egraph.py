@@ -68,6 +68,24 @@ class MapBudgetExceeded(Exception):
     pass
 
 
+def _rebuild(original,children,best,certified):
+    """Rebuild an enode for ordinary uses and for use beneath an inverse."""
+    if not children:
+        yield original
+        return
+    if original.op!="inverse":
+        if not all(c in best for c in children):
+            return
+        ordinary=original.with_args(tuple(best[c][1] for c in children))
+        yield ordinary
+        # A sum never certifies invertibility. Composition and dual can
+        # propagate a certificate even when the ordinary choice lacks it.
+        if original.op=="sum" or ordinary.invertible:
+            return
+    if all(c in certified for c in children):
+        yield original.with_args(tuple(certified[c][1] for c in children))
+
+
 class TransformationEGraph:
     def __init__(self,max_nodes=500):
         if type(max_nodes) is not int or max_nodes<1:
@@ -105,28 +123,27 @@ class TransformationEGraph:
             self.witnesses.append(MapWitness(rule,before,after))
         return a
 
-    def extract_all(self,objective="compact"):
-        # Positive costs and acyclic initial syntax imply finite extraction.
-        best={}
+    def _extract(self,objective):
+        # Invertibility is a property of the syntax, not the class ID.
+        # Both tables improve only on a strict decrease in positive cost.
+        best,certified={},{}
         changed=True
         while changed:
             changed=False
             for key,(owner,original) in self.nodes.items():
-                children=key[1]
-                if not all(c in best for c in children):
-                    continue
-                try:
-                    candidate=original.with_args(tuple(best[c][1] for c in children))
-                except ValueError:
-                    # Inverse has a conservative syntactic admissibility
-                    # condition: an equal representative may lack it.
-                    continue
-                score=structural_cost(candidate,objective)
-                if owner not in best or score<best[owner][0]:
-                    if candidate.value!=self.values[owner]:
-                        raise AssertionError("Congruence extraction changed typed map")
-                    best[owner]=(score,candidate)
-                    changed=True
+                for candidate in _rebuild(original,key[1],best,certified):
+                    score=structural_cost(candidate,objective)
+                    tables=(best,certified) if candidate.invertible else (best,)
+                    for table in tables:
+                        if owner not in table or score<table[owner][0]:
+                            if candidate.value!=self.values[owner]:
+                                raise AssertionError("Congruence extraction changed typed map")
+                            table[owner]=(score,candidate)
+                            changed=True
+        return best,certified
+
+    def extract_all(self,objective="compact"):
+        best,_=self._extract(objective)
         return {owner:expr for owner,(_,expr) in best.items()}
 
     def extract(self,owner,objective="compact"):
@@ -153,18 +170,13 @@ def solve_maps(expr,*,objective="compact",max_rounds=4,max_nodes=500):
         for _ in range(max_rounds):
             rounds+=1
             previous=len(graph.nodes)
-            best=graph.extract_all(objective)
+            best,certified=graph._extract(objective)
             work=list(graph.nodes.items())
             # Original representatives AND cheap child substitutions.
             # Root first makes useful top-level rewrites less budget-sensitive.
             work.sort(key=lambda item:item[1][0]!=root)
             for key,(_,original) in work:
-                variants=[original]
-                if all(c in best for c in key[1]):
-                    try:
-                        variants.append(original.with_args(tuple(best[c] for c in key[1])))
-                    except ValueError:
-                        pass
+                variants=[original,*_rebuild(original,key[1],best,certified)]
                 for term in variants:
                     if term in seen:
                         continue
@@ -176,11 +188,9 @@ def solve_maps(expr,*,objective="compact",max_rounds=4,max_nodes=500):
                 break
     except MapBudgetExceeded:
         stop="node_budget"
-    # An inverse node may have only a non-invertible syntactic cheapest
-    # child. The input is always a safe fallback, even under budget.
-    result=graph.extract_all(objective).get(root,expr)
+    result=graph.extract(root,objective)
     if structural_cost(result,objective)>structural_cost(expr,objective):
-        result=expr
+        raise AssertionError("Extraction increased the input cost")
     witness=MapWitness("extraction",expr,result)
     if not witness.verify():
         raise AssertionError("Invalid extraction")
