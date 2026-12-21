@@ -3,7 +3,7 @@ import unittest
 from fractions import Fraction
 from sympy import Matrix, Rational, pi, sqrt, symbols, cos, simplify
 from lattice_filtration_equations.geometry import (
-    Vector, geometric_from_operator, t, s, generator_vectors, generator_gram,
+    Vector, geometric_from_operator, t, s, l, generator_labels, generator_vectors, generator_gram,
     geometric_lattice, TransformedTerm)
 from lattice_filtration_equations.geometric_analysis import simplify_geometry
 
@@ -33,6 +33,17 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(rectangle.determinant, 4)
         self.assertEqual(len(set(square.points(1))), 9)
         self.assertEqual(set(square.points(1, axes=(1,))), {(-1,), (0,), (1,)})
+
+    def test_gram_uses_distinct_coordinates(self):
+        v = self.C((1,2))
+        pair = l(v,"one")+l(v,"two")
+        self.assertEqual(len(generator_labels(pair)),2)
+        self.assertEqual(generator_vectors(pair),((1,2),))
+        self.assertEqual(generator_gram(pair),Matrix([[5]]))
+        # A bare copy also shares the row. A distinct multiple keeps its own.
+        term = pair+v+l(self.C((2,4)),"first")
+        self.assertEqual(generator_vectors(term),((1,2),(2,4)))
+        self.assertEqual(generator_gram(term),Matrix([[5,10],[10,20]]))
 
     def test_arbitrary_dimension_and_noncommuting_planes(self):
         _, _, C = geometric_from_operator(8)

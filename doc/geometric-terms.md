@@ -101,12 +101,21 @@ minus the source coordinate. Rotating only one operand can change its
 length and the resulting generator Gram. Rotating the entire term
 preserves the Gram up to the ordering of generators.
 
-The geometric lattice constructor accepts only a certified linearly
-independent set of distinct coordinate labels. It does not claim that
-an arbitrary sum of rotated lattices is discrete. Dependent sets,
-including redundant but discrete generating sets, and undecidable
-symbolic independence are rejected. Use generator_gram for the Gram of
-a dependent or symbolic label set without making a lattice assertion.
+The geometric lattice constructor requires unlabeled coordinates with
+certified linear independence. An arbitrary sum of rotated lattices
+need not be discrete. For dependent or symbolic generators, use
+`generator_gram` to compute the matrix without making a lattice assertion.
+Its rows and columns follow `generator_vectors` in order. Different site
+labels at the same coordinate give one row, while distinct vectors
+keep their own rows even when linearly dependent.
+
+    >>> from lattice_filtration_equations import l, generator_labels, generator_vectors, generator_gram
+    >>> v = C((1, 2))
+    >>> pair = l(v, "one") + l(v, "two")
+    >>> len(generator_labels(pair)), generator_vectors(pair)
+    (2, ((1, 2),))
+    >>> generator_gram(pair)
+    Matrix([[5]])
 
 The points method generates a finite coefficient box lazily; optional
 one-based projection axes support plotting in two or three dimensions.

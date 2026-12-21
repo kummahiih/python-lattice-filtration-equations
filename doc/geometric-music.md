@@ -18,6 +18,16 @@ endpoints are set union, not multiplicities.
     >>> tuple(n.pitch for n in music_notes(A))
     (60, 64, 67, 72, 72, 68, 65, 60)
 
+Each explicit label keeps its voice name. All unlabeled points in one
+term share the first unused name in the sequence `default`, `default#1`,
+`default#2`, and so on. Two voices at one coordinate can therefore play
+the same pitch simultaneously on separate MIDI channels.
+
+    >>> v = C((1, 2))
+    >>> unison = music_notes(v + l(v, "default"))
+    >>> tuple(n.voice for n in unison)
+    ('default', 'default#1')
+
 The original operations are musical transformations only after a choice
 of units and origin. Translation in pitch transposes; translation in
 time delays. Reflection about a pitch axis inverts intervals. A turn in
@@ -62,6 +72,8 @@ bass. The second uses the irrational rhythm. These are original
 demonstrations, not a trained composition system.
 
     >>> from lattice_filtration_equations import midi_bytes, wav_bytes
+    >>> midi_bytes(unison, programs={"default": 1, "default#1": 2})[:4]
+    b'MThd'
     >>> midi_bytes(music_notes(M))[:4]
     b'MThd'
     >>> wav_bytes(music_notes(M))[:4]
