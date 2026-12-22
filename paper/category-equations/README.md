@@ -21,9 +21,9 @@ For the real operators, [install the parent project](../../README.md#install-and
 
 ```bash
 python paper/category-equations/api_roots.py
-python -m doctest doc/category-equation-roots.md
+python -m doctest doc/category-equation-roots.md doc/component-roots.md
 python -m unittest discover -s tests -p test_category_collection.py -v
 lake build LatticeFiltration.SelectionFibers LatticeFiltration.ContextDeterminants
 ```
 
-[api_roots.py](api_roots.py) constructs a fixed term on a connector. It uses one feasible assignment and the eligible incidences to build the equation. It reports an explicit forced root when cycles overlap. The cycle search enumerates simple cycles and is intended for small examples. The [Lean scope](../../lean/README.md#cciv--category-equations-and-their-roots) is limited to the stated models. The sieve-specific classification and the first cutoffs have written proofs.
+[api_roots.py](api_roots.py) constructs a fixed term on a connector. It uses one feasible assignment and the eligible incidences to build the equation. It reports an explicit forced root when cycles overlap. The [CCV compiler](../../doc/component-roots.md) finds the switches by strong components. The independent replay still enumerates simple cycles for comparison. The [Lean scope](../../lean/README.md#cciv--category-equations-and-their-roots) is limited to the stated models. The sieve-specific classification and the first cutoffs have written proofs.

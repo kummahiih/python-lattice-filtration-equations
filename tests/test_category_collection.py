@@ -14,6 +14,7 @@ class CollectionTests(unittest.TestCase):
             ("root_replay.py", ["-I", "-S"], "switch Gram [[4, 0], [0, 6]]"),
             ("replay.py", ["-I", "-S"], "567 states, 5103 probes"),
             ("api_roots.py", [], "384 distinct assignments"),
+            ("check_components.py", [], "7532 verified ForcedRoot certificates"),
         ):
             with self.subTest(script=name):
                 run = subprocess.run(
