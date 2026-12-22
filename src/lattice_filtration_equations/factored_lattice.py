@@ -1,7 +1,8 @@
 """Exact local queries on unexpanded factored lattice families."""
 from dataclasses import dataclass
 from fractions import Fraction
-from ._rational import native_fraction, native_rational
+from ._rational import native_rational
+from .factored_metric import _exact
 
 
 @dataclass(frozen=True)
@@ -110,7 +111,7 @@ def conventional_entry(family, i, j):
 
 
 class LocalOracle:
-    """Cache only the demanded unordered scalar entries, including zero."""
+    """Cache demanded exact integer/Fraction entries, including zero."""
     def __init__(self, entry):
         self._entry = entry
         self.requested = {}
@@ -118,7 +119,7 @@ class LocalOracle:
     def __call__(self, i, j):
         key = (min(i, j), max(i, j))
         if key not in self.requested:
-            self.requested[key] = native_fraction(self._entry(*key))
+            self.requested[key] = _exact(self._entry(*key))
         return self.requested[key]
 
 
@@ -127,21 +128,25 @@ def block_restriction(family, index, entry):
     if type(index) is not int or not 0 <= index < family.n:
         raise ValueError("block outside the basis")
     rows = (2 * index, 2 * index + 1)
-    return tuple(tuple(entry(i, j) for j in rows) for i in rows)
+    return tuple(tuple(_exact(entry(i, j)) for j in rows) for i in rows)
 
 
 def quotient_restriction(entry, eliminated, rows):
-    """Local principal restriction of the projected Gram, not of G."""
+    """Local principal restriction of the projected Gram, not of G.
+
+    The oracle must return exact integers or Fractions. Normalize before
+    division, whether the oracle is used directly or through a cache.
+    """
     rows = tuple(rows)
     if eliminated in rows or len(set(rows)) != len(rows):
         raise ValueError("selected quotient rows must be distinct and survive")
     if not rows:
         return ()
-    pivot = entry(eliminated, eliminated)
+    pivot = _exact(entry(eliminated, eliminated))
     if pivot <= 0:
         raise ValueError("the eliminated coordinate must have positive norm")
-    w = {i: entry(i, eliminated) for i in rows}
-    return tuple(tuple(entry(i, j) - w[i] * w[j] / pivot for j in rows)
+    w = {i: _exact(entry(i, eliminated)) for i in rows}
+    return tuple(tuple(_exact(entry(i, j)) - w[i] * w[j] / pivot for j in rows)
                  for i in rows)
 
 
