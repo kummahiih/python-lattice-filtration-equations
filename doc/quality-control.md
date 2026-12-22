@@ -2,6 +2,8 @@
 
 **Original review · 21 December 2026 · [Reviewed revision c9e98f8](https://github.com/kummahiih/python-lattice-filtration-equations/commit/c9e98f8aa6254c57444e19ddc300ebbc699039ae)**
 
+[Second quality control review · QC-12 through QC-17](quality-control-followup.md)
+
 ## Current status
 
 **22 December 2026.** The [CI audit](vulnerability-assessment.md#current-controls) and [mpmath minimum](vulnerability-assessment.md#sec-03) address SEC-01 through SEC-03. Each fix below has a separate pull request and verification run. The review found no need to revise the published papers or replace verification archives for these changes.
