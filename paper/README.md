@@ -14,6 +14,12 @@
 
 [Source and finite checks](sieve-certificates/README.md) · [Research neighbors](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses)
 
+## Finite-list recovery from a rational observation
+
+[Chapter CCVI](../doc/tied-roots.md) asks what a tied sieve root can check. The [standalone paper](tied-roots/tied-roots.pdf) gives a complete inverse and two integrity applications. One protects an instrument record in seven bytes. The other decodes assignments using [strong components](../doc/component-roots.md).
+
+[LaTeX](tied-roots/tied-roots.tex) · [Verification guide](tied-roots/README.md) · [Record codec](tied-roots/integrity.py) · [Assignment decoder](tied-roots/incidence.py)
+
 ## Zenodo archives
 
 | Paper | Zenodo versions, newest first |

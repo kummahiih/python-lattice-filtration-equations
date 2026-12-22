@@ -1,0 +1,3 @@
+joint indices 6627
+root multiplicity and classes [(1, 1202016), (2, 36006), (3, 3146), (4, 368), (5, 29)]
+verified encoding, decoding and erasure for 1285083 admissible inputs
