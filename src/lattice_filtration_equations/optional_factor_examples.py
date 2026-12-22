@@ -72,14 +72,24 @@ def determinant_polynomial(frame, word, variable):
     return (m + variable * eye(len(frame.labels))).det().expand()
 
 
+def _finite_word_frame(alphabet, max_length):
+    """Freeze a finite alphabet once and validate the enumeration bound."""
+    if type(max_length) is not int or max_length < 0:
+        raise ValueError("Expected a nonnegative integer maximum word length")
+    return Frame(alphabet)
+
+
 def exhaustive_check(alphabet="abc", max_length=5):
-    """Finite control: actual contextual classes, shortest lengths and square saturation."""
-    frame = Frame(tuple(alphabet))
+    """Finite control of contextual classes, shortest lengths and square saturation.
+
+    Includes the empty word, also when the alphabet or length bound is empty.
+    """
+    frame = _finite_word_frame(alphabet, max_length)
     shortest = {}
     representatives = {}
     count = 0
     for n in range(max_length + 1):
-        for w in product(alphabet, repeat=n):
+        for w in product(frame.labels, repeat=n):
             term = optional_product(frame, w)
             state = frame.state(term)
             shortest.setdefault(state, n)
@@ -153,19 +163,22 @@ def difference_root_groups(word):
 
 
 def degree_root_check(alphabet="abc", max_length=5):
-    """Cross-check compressed signatures and difference roots against actual API."""
-    frame = Frame(tuple(alphabet))
+    """Cross-check compressed signatures and difference roots against actual API.
+
+    Includes the empty word, even on an empty alphabet (no Gram rows).
+    """
+    frame = _finite_word_frame(alphabet, max_length)
     by_state, by_signature = {}, {}
     count = 0
     for n in range(max_length + 1):
-        for w in product(alphabet, repeat=n):
+        for w in product(frame.labels, repeat=n):
             state = frame.state(optional_product(frame, w))
             sig = frozenset(degree_signature(w).items())
             if by_state.setdefault(state, sig) != sig:
                 raise AssertionError("Equal states have different signatures")
             if by_signature.setdefault(sig, state) != state:
                 raise AssertionError("Signature is not injective on states")
-            g = gram(frame, w)
+            g = gram(frame, w) if frame.labels else ()
             degrees = dict(sig)
             for i, a in enumerate(frame.labels):
                 if a not in state.sinks:
@@ -304,12 +317,15 @@ def root_quotient(degrees):
 
 
 def min_gram_check(alphabet="abc", max_length=5):
-    """Actual graph Gram and independent bounded integer-vector controls."""
+    """Actual graph Gram and independent bounded integer-vector controls.
+
+    Checks nonempty words only; an empty alphabet or zero bound visits none.
+    """
     from math import prod
-    frame = Frame(tuple(alphabet))
+    frame = _finite_word_frame(alphabet, max_length)
     count = 0
     for n in range(1,max_length+1):
-        for w in product(alphabet, repeat=n):
+        for w in product(frame.labels, repeat=n):
             ordered = ordered_degrees(w)
             labels = tuple(a for a,d in ordered)
             degrees = tuple(d for a,d in ordered)

@@ -243,6 +243,26 @@ All calls return normally, even when no nonempty word is checked. This is distin
 
 **Paper impact.** The default example alphabets are reusable strings. The independent published word-lattice replay passed and is unaffected by this input path.
 
+**Correction and verification (QC-16).** Reproduced counts (7, 7) versus
+(1, 1) for the first two checkers and 6 versus 0 for the min-Gram checker
+with alphabet `ab` at length two. The new tests failed before the change:
+string, tuple, iterator and generator now agree at lengths zero through two
+for alphabet sizes one through three, including independently counted visits.
+Enumeration uses `Frame.labels`, the single materialized alphabet. An empty
+alphabet or zero length includes exactly the empty word for contextual and
+degree-root checks, and no nonempty words for min-Gram checks; the empty
+frame needs no Gram rows. Negative, noninteger and Boolean bounds and duplicate
+labels are rejected rather than silently certifying an unintended domain.
+All three new unit tests, both affected chapter doctests, Markdown checks and
+ten isolated standalone verifiers passed locally on CPython 3.12.16; stdout
+is byte-identical to baseline. Full exact-head Tests workflow required before
+merge; rendered review Markdown was not inspected.
+
+**Publication decision.** No paper, theorem, proof, published computational
+result or verification archive requires alteration. Reusable default alphabets
+and independent paper replay produce the same results; the fix removes false
+assurance for one-shot input and makes empty-domain semantics explicit.
+
 ### QC-17
 
 **One documented standalone paper replay is not in the tests workflow or unit suite.** The root-tower [replay instructions](../paper/root-tower/README.md#reproduce-the-checks) require both `verify_root_tower.py` and `verify_observables.py`, comparing their outputs against separate recorded transcripts. The [root-tower unit replay](https://github.com/kummahiih/python-lattice-filtration-equations/blob/bf88147392f3c23d0918c0417819f02dcb8a9154/tests/test_root_tower.py#L142-L149) covers the first script only. Repository search finds no invocation of the second script among Python tests or the workflow. The similarly named `walker_observations` example is a different program. The root manifest inventory does not include that script either.
