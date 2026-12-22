@@ -207,6 +207,26 @@ The final graph is still independently checked. The defect is that the intermedi
 
 **Paper impact.** No wrong final completion or mathematical identity was found. This is a certificate-scope issue.
 
+**Correction and verification (QC-15).** Reproduced both records returning
+true after replacing a star by a contextually unequal empty term. The new
+per-field tests failed before the change. Replay now binds each deduction to
+its defining relation, zero residuals and unknown positions within its ordered
+four-row frame; it independently replays the finite completion and rebuilds
+all explanatory terms from the verified original, comparing each using
+contextual equality and the final term against the completion result. Missing
+fields, incorrect terms, corresponding terms on another connector and a
+verified completion of the doubled relation are rejected without exceptions.
+Contextually equal alternative syntax is accepted. All eleven graph-completion
+tests, chapter doctests, Markdown checks and ten isolated standalone verifiers
+passed locally on CPython 3.12.16; stdout is byte-identical to baseline. Full
+exact-head Tests workflow required before merge. Rendered review Markdown was
+not inspected.
+
+**Publication decision.** No paper, theorem, proof, published computational
+result or archive requires alteration. This extends the scope of package
+record validation; the independent finite completion and final identities
+remain unchanged.
+
 ### QC-16
 
 **The finite word checkers consume a single-pass alphabet before enumeration.** In [exhaustive_check](https://github.com/kummahiih/python-lattice-filtration-equations/blob/bf88147392f3c23d0918c0417819f02dcb8a9154/src/lattice_filtration_equations/optional_factor_examples.py#L74-L82), [degree_root_check](https://github.com/kummahiih/python-lattice-filtration-equations/blob/bf88147392f3c23d0918c0417819f02dcb8a9154/src/lattice_filtration_equations/optional_factor_examples.py#L154-L161) and [min_gram_check](https://github.com/kummahiih/python-lattice-filtration-equations/blob/bf88147392f3c23d0918c0417819f02dcb8a9154/src/lattice_filtration_equations/optional_factor_examples.py#L305-L315), the alphabet is converted to a tuple when creating the frame but the original input is passed to the Cartesian-product loop.
