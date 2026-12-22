@@ -8,6 +8,12 @@
 
 [Worked API chapter](../doc/category-equation-roots.md) · [LaTeX and build instructions](category-equations/README.md) · [Root checks](category-equations/root_replay.py)
 
+## Algorithm draft
+
+[**Five children suffice to witness failure of a sieve equation**](sieve-certificates/sieve-certificates.pdf) develops [CCV](../doc/component-roots.md). It proves a sharp bound on the support of a missing majority and determines the cutoffs where five children are necessary for some fibre.
+
+[Source and finite checks](sieve-certificates/README.md) · [Research neighbors](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses)
+
 ## Zenodo archives
 
 | Paper | Zenodo versions, newest first |

@@ -479,3 +479,73 @@ The chapter specializes to ordered blocks, spells the cycles and
 connecting arrows as one word, and uses the missing labels of each
 solution to construct a finite probability experiment. No priority
 claim is made.
+
+## Sieve equations, alternating cycles and short witnesses
+
+[CCIV](doc/category-equation-roots.md) gives the representability
+criterion. [CCV](doc/component-roots.md) implements it from a feasible
+assignment. The [research draft](paper/sieve-certificates/README.md)
+asks how many children need to vary in a counterexample to majority
+closure. Its bound concerns exact named totals, on the given incidence
+bits, with no auxiliary variables.
+
+### How much of the algorithm was already known?
+
+- Pauli Rikula, [Reconstructing Ordered Prime Sieves from Stationary
+  Random-Walk Agreements](https://certxiv.org/abs/certxiv:2612.00128v3),
+  Appendix B. This supplies the one-active-prime-parent model. The
+  collection draft and compiler already contain the component count,
+  the orthogonal switches and the majority construction.
+- Jean-Charles Régin, [Generalized Arc Consistency for Global Cardinality
+  Constraint](https://www.aiinternational.org/Papers/AAAI/1996/AAAI96-031.pdf),
+  AAAI 1996, Corollary 2. Variables are children, values are parents and
+  equal lower and upper capacities give the prescribed counts. Residual
+  strong components identify supported values given a feasible flow.
+  Support of individual incidences leaves open which can change together.
+- Nanao Kita, [The Dulmage–Mendelsohn Decomposition for b-Matchings](https://arxiv.org/abs/1606.08246),
+  Lemma 6.6 and Theorem 6.7. A feasible assignment saturates capacities
+  one on children and the prescribed totals on parents. Linear-time
+  decomposition from a supplied maximum matching has direct precedent.
+- Anna Palbom, [Complexity of the directed spanning cactus problem](https://doi.org/10.1016/j.dam.2004.08.006),
+  *Discrete Applied Mathematics* 146 (2005), Definition 1. Within each
+  nontrivial strong component of the **uncontracted incidence graph**,
+  the edge-disjoint cycle criterion is exactly directed cactus recognition.
+  Finding a spanning cactus by choosing a subgraph is a different task.
+  After contraction, two outgoing arcs with one child label can share
+  the chosen incidence even if they are different arcs.
+- [UVa 10510, Cactus](https://onlinejudge.org/external/105/10510.pdf)
+  asks the directed recognition question. An [informal 2020 solution](https://www.luogu.com.cn/article/4f69zcwd)
+  already discusses the exclusion of forward and cross arcs. For an
+  undirected comparison, René Brandenberg and Paul Stursberg,
+  [Extremal Solutions for Network Flow with Differential Constraints](https://doi.org/10.1007/s10957-025-02792-4),
+  Proposition 3.2, mark DFS cycles until the first repeated edge.
+  These precedents limit any claim about the traversal itself.
+- Jørgen Bang-Jensen and Gregory Z. Gutin, [Digraphs](https://doi.org/10.1007/978-1-84800-998-1),
+  second edition, Theorem 1.5.3. Strong semicomplete digraphs are
+  vertex-pancyclic. A directed four-cycle and its two chords already
+  yield overlapping triangles. The paper gives a direct linear search
+  retaining the child labels and handles parallel copies separately.
+- Andreas Paffenholz, [Faces of Birkhoff Polytopes](https://arxiv.org/abs/1304.3948),
+  discussion following Lemma 4.3. Two perfect matchings give a cubical
+  minimal face via their alternating cycles. The sieve question concerns
+  an entire fibre, allows parent capacities above one and keeps the
+  original coordinates. See also the [majority and binary projection
+  references](#subtraction-and-selection-roots) above.
+- Jonathan Sondow, [Ramanujan Primes and Bertrand's Postulate](https://arxiv.org/abs/0907.5232),
+  records the fourth Ramanujan prime, 29. It supplies four large active
+  primes for the construction at all sufficiently large cutoffs.
+
+### Scope of the literature check
+
+On 22 December 2026 the search covered web-indexed papers, primary
+manuscripts and arXiv full text. Search terms included global cardinality
+filtering, flexible b-matchings, directed cacti, arc-disjoint cycles in
+semicomplete digraphs, cubical matching faces, bijunctive relations and
+majority closure of prescribed-degree assignments.
+
+The sources above account for substantial parts of the algorithm.
+The search located no external treatment combining the sieve
+compiler with a sharp bound on the number of varying children in a
+majority witness and its exact cutoff set. The search cannot establish
+priority. The five-child guarantee is for the draft's
+specialized construction. CCV's general DFS can return longer cycles.
