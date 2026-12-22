@@ -5,6 +5,7 @@ the congruence used here, not equality of graphs or of metric summaries.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import islice
 from math import comb
 from .transformations import Lattice,LatticeMap,identity_matrix,matmul,transpose
@@ -23,7 +24,7 @@ def _budget(value):
 def _exact(value):
     if type(value) not in (int,F):
         raise ValueError("Expected exact rational values")
-    return F(value)
+    return native_fraction(value)
 
 
 def _square(rows,n):

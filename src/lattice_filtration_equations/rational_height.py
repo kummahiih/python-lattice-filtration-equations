@@ -1,6 +1,7 @@
 """CXI: ordinary rational height, not the upstream family HeightLe."""
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_fraction
 from math import prod
 
 from .rational_product_formula import ProductFormulaCertificate, product_formula
@@ -13,7 +14,7 @@ def multiplicative_height(value):
     """
     if type(value) not in (int, Fraction):
         raise ValueError("Expected an exact integer or Fraction")
-    q = Fraction(value)
+    q = native_fraction(value)
     return max(abs(q.numerator), q.denominator)
 
 

@@ -5,6 +5,7 @@ This is graph routing on a lattice, distinct from SVP and CVP.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import islice
 from math import isqrt
 from collections.abc import Mapping
@@ -18,7 +19,7 @@ def _radicands(values):
     out = tuple(islice(values,257))
     if len(out)>256 or any(type(q) not in (int,F) or q<0 for q in out):
         raise ValueError("Expected at most 256 nonnegative rational squared lengths")
-    return tuple(F(q) for q in out if q)
+    return tuple(native_fraction(q) for q in out if q)
 
 
 def _rational_sqrt(q):

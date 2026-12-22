@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_fraction, native_rational
 
 from category_equations import from_operator
 from .semantics import context_equal
@@ -25,7 +26,7 @@ def _points(rank, candidates):
     if any(type(g) is not int or not 0 <= g <= rank or not _exact(d)
            for g, d in candidates):
         raise ValueError("Expected in-range ranks and exact degrees")
-    candidates = tuple((g, Fraction(d)) for g, d in candidates)
+    candidates = tuple((g, native_fraction(d)) for g, d in candidates)
     if (0, 0) not in candidates or not any(g == rank for g, _ in candidates):
         raise ValueError("Candidate set must include both endpoints")
     if len({d for g, d in candidates if g == rank}) != 1 or any(
@@ -83,7 +84,8 @@ def recover_large_gap(polygon, candidates, error):
     This finite checker does not verify that the input points are actual
     saturated submodules or that the supplied polygon is canonical.
     """
-    true = tuple(polygon)
+    true = tuple(map(native_rational, polygon))
+    error = native_rational(error)
     if len(true) < 2 or not all(_exact(x) for x in true) or not _exact(error) or error < 0:
         raise ValueError("Expected exact polygon and nonnegative error")
     rank = len(true) - 1

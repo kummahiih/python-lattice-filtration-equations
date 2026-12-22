@@ -5,6 +5,7 @@ Integer/rational degrees are supplied; nonmodular supermodular examples
 are abstract controls, not asserted realizable lattice metrics.
 """
 from fractions import Fraction
+from ._rational import native_fraction
 from itertools import product
 from functools import reduce
 from operator import mul, add
@@ -15,7 +16,7 @@ from .semantics import context_equal
 
 class ScoreModel:
     def __init__(self, degrees):
-        self.degrees = tuple(Fraction(d) for d in degrees)
+        self.degrees = tuple(native_fraction(d) for d in degrees)
         n = len(self.degrees)
         if not n or n & (n-1) or self.degrees[0] != 0:
             raise ValueError("Expected a complete normalized powerset degree table")

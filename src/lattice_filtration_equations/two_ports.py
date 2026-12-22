@@ -1,6 +1,7 @@
 """CLXXV. Compose and realize exact two-terminal integral boundary laws."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational
 from math import lcm
 
 from category_equations import from_operator
@@ -15,6 +16,7 @@ class TwoPort:
     period: int
 
     def __post_init__(self):
+        object.__setattr__(self, "conductance", native_rational(self.conductance))
         if (type(self.conductance) not in (int, F) or self.conductance <= 0
                 or type(self.period) is not int or self.period < 1
                 or self.period % self.conductance.denominator):

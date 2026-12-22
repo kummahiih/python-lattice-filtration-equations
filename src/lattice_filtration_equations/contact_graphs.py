@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_fraction, native_rational
 from hashlib import sha256
 from itertools import combinations, product
 
@@ -37,9 +38,10 @@ def _parameter(case: int, s: int | Fraction) -> Fraction:
     _validate_case(case)
     if type(s) not in (int, Fraction):
         raise TypeError("Use an integer or Fraction for the metric parameter")
+    s = native_rational(s)
     if s*s >= 2:
         raise ValueError("The parent metric requires s² < 2")
-    return Fraction(s)
+    return native_fraction(s)
 
 
 def _check(condition: bool, message: str) -> None:

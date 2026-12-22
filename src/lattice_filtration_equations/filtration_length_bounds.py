@@ -5,6 +5,7 @@ routes or minimum sublattice covolumes. No vector enumeration is required.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import islice
 from math import gcd
 from .derived_certificates import PolygonProof
@@ -14,9 +15,12 @@ from .geometric_certificates import _power_product
 
 
 def _positive(value):
-    if type(value) not in (int,F) or value<=0:
+    if type(value) not in (int, F):
         raise ValueError("Expected a positive exact rational")
-    return F(value)
+    value = native_fraction(value)
+    if value <=0:
+        raise ValueError("Expected a positive exact rational")
+    return value
 
 
 @dataclass(frozen=True)

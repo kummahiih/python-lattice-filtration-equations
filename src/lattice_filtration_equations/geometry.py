@@ -17,7 +17,7 @@ def _scalar(value):
     if type(value) is int:
         value = Integer(value)
     elif isinstance(value, Fraction):
-        value = Rational(value.numerator, value.denominator)
+        value = Rational(int(value.numerator), int(value.denominator))
     if not isinstance(value, Expr) or value.has(Float):
         raise TypeError("expected an exact real scalar, not a string or float")
     if value.is_real is not True or value.is_finite is not True:

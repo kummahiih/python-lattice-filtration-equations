@@ -1,6 +1,7 @@
 """CXXXII: fixed-basis tensor weights as guarded transformation search guides."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 
 from .ordered_kernel import OrderedKernelCertificate, certify_ordered_kernel
 from .transformations import Lattice, LatticeMap, exact_matrix
@@ -10,7 +11,7 @@ from .weighted_flag_certificate import convex_support_certificate
 def _rational(x):
     if type(x) not in (int, F):
         raise ValueError("Expected exact rational coefficient")
-    return F(x)
+    return native_fraction(x)
 
 
 def _exact_tree(value):

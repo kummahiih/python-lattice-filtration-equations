@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_rational
 from itertools import combinations
 
 from .dual_examples import determinant
@@ -60,6 +61,7 @@ def degree_certificate(mapping, basis, kernel_rank, norm_bound_sq):
     """
     if type(mapping) is not LatticeMap:
         raise TypeError("Expected an integral lattice map")
+    norm_bound_sq = native_rational(norm_bound_sq)
     if type(norm_bound_sq) not in (int, Fraction) or norm_bound_sq <= 0:
         raise ValueError("Expected a positive exact squared norm bound")
     bound = Fraction(norm_bound_sq)

@@ -1,9 +1,10 @@
 """Exact finite weight-support certificate, not a global flag search."""
 from fractions import Fraction
+from ._rational import native_rational
 
 
 def _exact_vector(values):
-    vector = tuple(values)
+    vector = tuple(map(native_rational, values))
     if any(type(x) not in (int, Fraction) for x in vector):
         raise ValueError("Expected exact integer or Fraction coordinates")
     return vector

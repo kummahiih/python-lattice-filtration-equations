@@ -1,6 +1,7 @@
 """XXXV: finite exterior-height certificates for primitive planes in Z^4."""
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_rational
 from itertools import combinations, product
 from math import gcd, isqrt, prod
 
@@ -60,6 +61,7 @@ def scan_planes(gram, height_sq, *, max_box_points=250_000):
     M = Lattice("M", gram)
     if M.rank != 4:
         raise ValueError("This Pluecker checker requires rank four")
+    height_sq = native_rational(height_sq)
     if type(height_sq) not in (int, Fraction) or height_sq < 0:
         raise ValueError("Expected a nonnegative exact squared height")
     if type(max_box_points) is not int or max_box_points < 1:

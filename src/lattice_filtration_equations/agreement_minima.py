@@ -5,6 +5,7 @@ certificates. No approximation oracle or unrestricted rank claim.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational
 
 from .agreement_filtration import AgreementFiltration, _match
 from .euclidean_minima import MinimaCertificate, successive_minima
@@ -115,6 +116,7 @@ class AgreementMinima:
         None denotes the zero stage. This is a span cutoff, not a bound
         on all vectors in that lattice or on the target map's norm.
         """
+        squared_radius = native_rational(squared_radius)
         if (type(squared_radius) not in (int,F) or squared_radius < 0
                 or not self.verify(max_candidates=max_candidates)):
             raise ValueError("Expected exact nonnegative radius and verified minima")

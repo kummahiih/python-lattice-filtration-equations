@@ -1,6 +1,7 @@
 """Checked symbolic pullback expansion with human-readable cross terms."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational
 from itertools import combinations
 from .advanced_examples import matmul,transpose
 from .symbolic_maps import MapExpr, linear_sum
@@ -14,7 +15,7 @@ def _exact_rows(rows):
 
 def add_matrices(*matrices):
     a=matrices[0]
-    return tuple(tuple(sum(m[i][j] for m in matrices)
+    return tuple(tuple(sum(native_rational(m[i][j]) for m in matrices)
                        for j in range(len(row))) for i,row in enumerate(a))
 
 

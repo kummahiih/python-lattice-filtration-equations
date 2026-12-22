@@ -9,6 +9,7 @@ symmetry group is inferred from its supplied periods.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import product
 from math import gcd, isqrt, lcm, prod
 
@@ -26,7 +27,7 @@ def _units(n):
 def _rational(value):
     # No string parsing, floating point or uncertain symbolic comparisons.
     if type(value) in (int, F):
-        return F(value)
+        return native_fraction(value)
     if isinstance(value, Rational):
         return F(int(value.p), int(value.q))
     raise TypeError("expected an exact rational Gram entry")

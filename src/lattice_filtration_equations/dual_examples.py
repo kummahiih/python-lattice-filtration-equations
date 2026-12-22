@@ -7,6 +7,7 @@ not an assumed new identity of the upstream operators.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction, native_rational
 from functools import reduce
 from math import lcm
 from operator import mul
@@ -26,7 +27,7 @@ def _rational_matrix(matrix):
         raise ValueError("Expected a nonempty square matrix")
     if any(type(x) not in (int, F) for row in rows for x in row):
         raise ValueError("Use exact integers or Fractions")
-    return tuple(tuple(F(x) for x in row) for row in rows)
+    return tuple(tuple(native_fraction(x) for x in row) for row in rows)
 
 
 def inverse(matrix):
@@ -112,7 +113,7 @@ def pair(u,v):
     u,v=tuple(u),tuple(v)
     if len(u)!=len(v) or any(type(x) not in (int,F) for x in u+v):
         raise ValueError("Expected equal-rank exact coefficient vectors")
-    return sum(x*y for x,y in zip(u,v))
+    return sum(native_rational(x)*native_rational(y) for x,y in zip(u,v))
 
 
 @dataclass(frozen=True)

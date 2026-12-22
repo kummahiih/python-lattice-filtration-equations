@@ -5,6 +5,7 @@ Bounded enumeration of planar HNFs supplies the missing shape test.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational
 from math import isqrt, lcm
 
 from .arithmetic_agreement import arithmetic_agreement
@@ -58,6 +59,7 @@ def semistable_count(plane,m,*,max_candidates=100_000):
 
 def volume_lower_bound(a,D):
     """Least q with a^2 < q^2 D (strict slope inequality for k=1)."""
+    a, D = map(native_rational, (a, D))
     if any(type(x) not in (int,F) or x<=0 for x in (a,D)):
         raise ValueError("Expected positive exact squared quantities")
     r = F(a)**2/F(D)

@@ -5,6 +5,7 @@ Only the dense examples construct category terms and canonical flags.
 The independent verifier works directly with counts at large cutoffs.
 """
 from fractions import Fraction
+from ._rational import native_rational
 from math import isqrt
 
 from category_equations import TermIs, from_operator
@@ -68,6 +69,7 @@ def allocation(n, theta):
     Fractions are exact. This implements the limiting family, not the
     separate two-row transfer used to minimize total variation.
     """
+    theta = native_rational(theta)
     if type(theta) not in (int, Fraction) or not 0 <= theta <= 1:
         raise ValueError("theta must be an exact rational in [0, 1]")
     rows = ranked_rows(n)

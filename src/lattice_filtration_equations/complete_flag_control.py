@@ -6,6 +6,7 @@ inverse design, not discovery of an arbitrary canonical flag.
 from dataclasses import dataclass
 from functools import cache
 from fractions import Fraction as F
+from ._rational import native_fraction, native_rational
 from math import isqrt, prod
 
 from .arithmetic_agreement import arithmetic_agreement
@@ -45,12 +46,12 @@ def projected_lengths(lattice,basis):
 
 def optimal_diagonal(lengths):
     """Componentwise least positive integral diagonal satisfying strict order."""
-    a = tuple(lengths)
+    a = tuple(map(native_rational, lengths))
     if not a or any(type(x) not in (int,F) or x<=0 for x in a):
         raise ValueError("Expected positive exact squared quotient lengths")
     d = [1]
     for x,y in zip(a,a[1:]):
-        q = d[-1]**2*F(x)/F(y)
+        q = d[-1]**2*native_fraction(x)/native_fraction(y)
         d.append(isqrt(q.numerator//q.denominator)+1)
     return tuple(d)
 

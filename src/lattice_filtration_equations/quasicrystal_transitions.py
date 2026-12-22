@@ -5,6 +5,7 @@ No general nonorthogonal high-rank solver or physical energy is assumed.
 """
 from dataclasses import dataclass, field
 from fractions import Fraction as F
+from ._rational import native_fraction
 from functools import cmp_to_key
 from itertools import product
 from math import lcm
@@ -33,7 +34,7 @@ def paired_parent_filtration(correlations, *, unpaired=0):
     if n == 0:
         raise ValueError("parent rank must be positive")
     units = _units(n)
-    g = [list(map(F, row)) for row in units]
+    g = [list(map(native_fraction, row)) for row in units]
     pieces = []  # (basis rows, squared covolume)
 
     for k,t in enumerate(ts):

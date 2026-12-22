@@ -5,6 +5,7 @@ This module does not extend the unrestricted low-rank certifier or claim
 to decide arbitrary rank-four metrics.
 """
 from fractions import Fraction as F
+from ._rational import native_fraction
 
 from category_equations import from_operator
 from sympy import ImmutableMatrix, symbols, expand, cancel
@@ -106,7 +107,7 @@ def collective_tail(p, a, b, c, x, y):
     """
     if any(type(t) not in (int,F) for t in (p,a,b,c,x,y)):
         raise ValueError("Expected integer or Fraction parameters")
-    p,a,b,c,x,y = map(F, (p,a,b,c,x,y))
+    p,a,b,c,x,y = map(native_fraction, (p,a,b,c,x,y))
     if not (p > 0 and a > 0 and a*c > b*b):
         raise ValueError("Require p>0, a>0 and a*c>b*b")
     adapted = ((p,p*x,p*y),

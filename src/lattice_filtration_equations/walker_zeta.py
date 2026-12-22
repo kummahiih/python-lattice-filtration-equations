@@ -6,6 +6,7 @@ of det(I-zP) after zero, one or two deletions. The small graph convention
 is the one from port_lattices.
 """
 from fractions import Fraction as F
+from ._rational import native_rational
 from itertools import combinations
 from math import isqrt, prod
 
@@ -69,6 +70,7 @@ def reconstruct(degrees, data, ports):
     ):
         raise ValueError("Expected exact coefficients for all labelled deletions")
 
+    data = {key: native_rational(value) for key, value in data.items()}
     edges = []
     for i, j in combinations(range(n), 2):
         square = d[i]*d[j]*(data[i,] + data[j,] - data[()] - data[i, j])

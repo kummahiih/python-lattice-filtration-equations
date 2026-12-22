@@ -1,6 +1,7 @@
 """CXVII: rational rotations, geometric terms and arithmetic level kernels."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from math import gcd, lcm
 
 from sympy import Rational, atan2
@@ -19,7 +20,7 @@ from .transformations import Lattice, LatticeMap, identity_matrix
 def _rotation(cosine, sine):
     if any(type(x) not in (int, F) for x in (cosine, sine)):
         raise ValueError("Expected exact rational cosine and sine")
-    c, s = F(cosine), F(sine)
+    c, s = native_fraction(cosine), native_fraction(sine)
     if c*c+s*s != 1:
         raise ValueError("Expected a unit rational rotation")
     d = lcm(c.denominator, s.denominator)
@@ -104,7 +105,7 @@ class ArithmeticRotation:
 def arithmetic_rotation(cosine=F(3, 5), sine=F(4, 5)):
     """Minimal coincidence kernel for a reduced rational planar rotation."""
     data = _data(cosine, sine)
-    return ArithmeticRotation(F(cosine), F(sine), *data)
+    return ArithmeticRotation(native_fraction(cosine), native_fraction(sine), *data)
 
 
 def main():

@@ -55,6 +55,46 @@ The last two checks use [the degree-certificate exact reader](https://github.com
 
 **Paper impact.** The mathematical formulas assume exact arithmetic. The standalone paper verifiers use native integers and fractions and the checks listed below passed; no published counterexample is established. This finding can invalidate downstream *Python* certificates for affected inputs, so it is the first fix and warrants the combined paper replay before release.
 
+**Correction and verification (QC-12).** The six reported failures reproduced on
+CPython 3.12.16 with the pinned category package and NumPy 2.3.5; the
+standard-library-only bounded `Byte` reproduction gave a false isometry for
+coefficient 255, determinant 16 instead of 10000, and composition 144 instead
+of 400. The new regression suite failed before the change and passes after it.
+It checks bounded numerators and denominators, integer maps, determinant,
+pullback, composition, inverse, pairing, sparse and lazy metric queries,
+degree products with negative exponent, sieve allocation, and rejection of
+inexact or inadmissible inputs. The NumPy reproductions are investigative only;
+no dependency or lockfile changes were made.
+
+The shared normalization reconstructs Fraction components using native
+integers. The source inventory searched Fraction imports, constructors (also
+aliases and mapping calls), explicit rational type checks, numerator and
+denominator consumers, exact matrix/metric readers and scalar/vector
+arithmetic. Changes cover dense and sparse Gram, typed maps, factored and lazy
+metrics, geometry, degree/height/polygon comparisons, probability allocation
+and the additional direct readers found by this inventory; integer-only
+validation is unchanged. The QC-01 population and rounding readers already
+convert components. Direct factored quotient queries remain the subject of
+QC-14. This is a source inventory and targeted regression suite, not a
+formal proof of all Python entry points or all manually assembled certificate
+records; oracle implementations themselves must compute their entries exactly.
+
+All ten root-level `verify_*.py` scripts ran under `python -I -S -B` on the
+reviewed and corrected trees; every stdout matched byte for byte. The
+root-tower, observable and mean-square outputs also matched their recorded
+transcripts. The full local unit discovery passed (1,260 tests; started before the final lazy/reciprocal changes, which received focused reruns). The top-level chapter doctests passed locally (3,916 examples in
+229 files); the focused lazy and reciprocal tests and chapter doctests also
+passed after the final boundary changes. Python 3.10, the dependency audit,
+example commands and Lean build/kernel replay are required on the exact PR
+head via the unchanged Tests workflow. CI evidence must be checked before
+merge. Rendered review Markdown was not inspected locally.
+
+**Publication decision.** No paper, theorem, formal proof, published computed
+value or verification archive is changed: the package's exact-arithmetic
+implementation is corrected to meet its existing mathematical assumptions.
+The identical standalone results support only the checks actually exercised.
+No external archive re-verification or new mathematical proof is claimed.
+
 ### QC-13
 
 **The graph-completion frame does not check connector coherence.** [The completion reader](https://github.com/kummahiih/python-lattice-filtration-equations/blob/bf88147392f3c23d0918c0417819f02dcb8a9154/src/lattice_filtration_equations/graph_completion.py#L35-L55) checks endpoint atoms, but discards the frozen edges' connector information. QC-02 fixed this kind of mismatch at the typed rewrite boundary, not the completion boundary.

@@ -5,6 +5,7 @@ factorization performance claim.
 """
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_fraction
 from math import prod
 
 # Limit reduced components, not the spelling of an input fraction.
@@ -14,7 +15,7 @@ MAX_COMPONENT = 10**8
 def _rational(value):
     if type(value) not in (int, Fraction):
         raise ValueError("Expected an exact integer or Fraction")
-    q = Fraction(value)
+    q = native_fraction(value)
     if not q:
         raise ValueError("Product formula requires a nonzero rational")
     if max(abs(q.numerator), q.denominator) > MAX_COMPONENT:

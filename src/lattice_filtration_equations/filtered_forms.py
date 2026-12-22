@@ -1,10 +1,11 @@
 """Exact joint-moment and symmetric integral extension controls."""
 from fractions import Fraction
+from ._rational import native_fraction
 
 
 def joint_diagonal_moments(first_weight=Fraction(1, 2)):
     """Two common nodes exchange the two rank-one moment slots."""
-    w = Fraction(first_weight)
+    w = native_fraction(first_weight)
     if not 0 <= w <= 1:
         raise ValueError("A quadrature weight must be nonnegative and total one")
     return (1,), (w, 1 - w), (1 - w, w)

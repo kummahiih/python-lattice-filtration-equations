@@ -2,6 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction as F
+from ._rational import native_rational
 
 from category_equations import from_operator
 from .semantics import context_equal
@@ -41,6 +42,7 @@ def shell_counts(count, half_shift=False, duplicate_origin=False):
 
 def mass_interval(base, count=3, half_shift=False):
     """Closed rational enclosure; base is q (center) or q^(1/4) (half shift)."""
+    base = native_rational(base)
     if type(base) is not F or not 0 < base < 1:
         raise ValueError("Expected a rational base strictly between zero and one")
     factors = shell_counts(count, half_shift)

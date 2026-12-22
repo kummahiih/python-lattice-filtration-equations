@@ -1,6 +1,7 @@
 """XXXIV: exact Gram and incidence certificates for Lemma 10.5."""
 
 from fractions import Fraction
+from ._rational import native_rational
 from itertools import combinations
 from math import comb, prod
 
@@ -77,7 +78,7 @@ def scaling_certificate(grams, scales, weights):
     A real place has weight one and a complex place weight two. This
     checks exact per-place matrices, not a number field or its embeddings.
     """
-    grams, scales, weights = tuple(grams), tuple(scales), tuple(weights)
+    grams, scales, weights = tuple(grams), tuple(map(native_rational, scales)), tuple(weights)
     if not grams or len(grams) != len(scales) or len(grams) != len(weights):
         raise ValueError("Expected matching, nonempty place families")
     if any(type(s) not in (int, Fraction) or s <= 0 for s in scales):

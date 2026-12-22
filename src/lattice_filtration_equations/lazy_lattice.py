@@ -30,7 +30,7 @@ class LazyMetric:
         self._rowset = frozenset(self.rows)
         if len(self._rowset) != len(self.rows):
             raise ValueError("basis labels must be distinct")
-        self._pair = pairing
+        self._pair = lambda x, y: _exact(pairing(x, y))
 
     @property
     def rank(self):
@@ -120,7 +120,7 @@ class IncidenceGroup:
 
     @property
     def weight(self):
-        return self.cardinality*self.unit_weight
+        return self.cardinality*_exact(self.unit_weight)
 
 
 class LazyIncidenceLattice(LazyMetric):

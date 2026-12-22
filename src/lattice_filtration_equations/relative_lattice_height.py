@@ -5,6 +5,7 @@ typed maps certify inclusions, and CX certifies the prime index ledgers.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 
 from .degree_laws import index_identity
 from .rational_height import multiplicative_height
@@ -20,7 +21,7 @@ def _scales(values):
         raise ValueError("Expected one or two rational scales")
     if any(type(q) not in (int, F) or not q for q in values):
         raise ValueError("Expected nonzero exact rational scales")
-    return tuple(F(q) for q in values)
+    return tuple(native_fraction(q) for q in values)
 
 
 def _diag(values):

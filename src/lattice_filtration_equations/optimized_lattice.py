@@ -1,5 +1,6 @@
 """Small exact factored determinant and quotient controls."""
 from fractions import Fraction
+from ._rational import native_fraction
 from .factored_lattice import (
     LocalOracle, WeightedGraph, conventional_entry, quotient_restriction,
 )
@@ -7,7 +8,7 @@ from .factored_metric import ProjectedMetric, orthogonal_block_invariants, spd_d
 
 
 def two_row_data(f):
-    r = Fraction(f.rho)
+    r = native_fraction(f.rho)
     h, k, c = r + 1, r + 2, Fraction(1 + f.t)
     return h, k, c
 

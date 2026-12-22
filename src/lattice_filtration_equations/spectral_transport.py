@@ -1,6 +1,7 @@
 """LVII: rational spectral floor and exact dyadic rounding."""
 
 from fractions import Fraction as F
+from ._rational import native_fraction
 
 from category_equations import from_operator
 from .semantics import context_equal
@@ -8,7 +9,7 @@ from .semantics import context_equal
 
 def floor_dyadic(value):
     """Greatest power of two no larger than a positive rational."""
-    value = F(value)
+    value = native_fraction(value)
     if value <= 0:
         raise ValueError("the dyadic floor requires a positive rational")
     power = value.numerator.bit_length() - value.denominator.bit_length()

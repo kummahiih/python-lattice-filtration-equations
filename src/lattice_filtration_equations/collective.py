@@ -6,6 +6,7 @@ The geometry of linear combinations is distinct from graph union.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from functools import cmp_to_key, reduce
 from itertools import combinations
 from operator import mul, add
@@ -108,7 +109,7 @@ def _span_key(rows):
     integral sublattices. The first complement is retained; different
     complements might enable different subsequent bounded moves.
     """
-    rows = [list(map(F,row)) for row in rows]
+    rows = [list(map(native_fraction,row)) for row in rows]
     i = 0
     for j in range(len(rows[0])):
         pivot = next((k for k in range(i,len(rows)) if rows[k][j]),None)

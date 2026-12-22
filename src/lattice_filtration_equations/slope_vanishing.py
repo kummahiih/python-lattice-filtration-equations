@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_fraction, native_rational
 
 from .degree_laws import degree_certificate
 from .dual_examples import inverse
@@ -42,12 +43,13 @@ def worked_example(multiplier=1, target_sq=4, cap_sq=None, shear=1):
         raise ValueError("Expected integer multiplier and shear")
     if type(target_sq) not in (int, Fraction) or target_sq <= 0:
         raise ValueError("Expected a positive exact target squared length")
-    b = Fraction(target_sq)
+    b = native_fraction(target_sq)
     src = Lattice("M", ((1, shear), (shear, 1 + shear**2)))
     dst = Lattice("N", ((b,),))
     f = LatticeMap(src, dst, ((0, multiplier),))
     true_norm = b * multiplier**2 * inverse(src.gram)[1][1]
     cap = true_norm if cap_sq is None and true_norm else (1 if cap_sq is None else cap_sq)
+    cap = native_rational(cap)
     if type(cap) not in (int, Fraction) or cap <= 0:
         raise ValueError("Expected a positive exact squared cap")
     # Omitting the Schur complement would use the lower diagonal entry.

@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 
 from .transformations import Lattice
 
@@ -36,7 +37,7 @@ def orthogonal_cell_concentration(lattice, inset):
     n = len(_orthogonal_diagonal(lattice))
     if type(inset) not in (int, F):
         raise ValueError("Expected an exact integer or Fraction inset")
-    t = F(inset)
+    t = native_fraction(inset)
     if not 0 <= t <= F(1, 2):
         raise ValueError("Expected an inset between zero and one half")
     central = (1 - 2*t)**n

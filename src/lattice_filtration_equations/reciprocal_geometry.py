@@ -5,6 +5,7 @@ pairing-one convention. All density comparisons use exact squared values.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from functools import cached_property
 from itertools import islice, product
 from math import ceil, lcm
@@ -20,7 +21,7 @@ def _positive_int(value):
 
 def _exact(value):
     if type(value) in (int,F):
-        return F(value)
+        return native_fraction(value)
     from sympy import Rational
     if isinstance(value,Rational):
         return F(int(value.p),int(value.q))
@@ -191,7 +192,7 @@ def gaussian_density_bounds(lattice, base, *, radius=0,
     n = lattice.rank
     if (2*radius+1)**n > max_candidates:
         raise ValueError("Reciprocal box exceeds candidate budget")
-    q = F(base)
+    q = native_fraction(base)
     g = lattice.gram
     h = inverse(g)
     den = lcm(*(x.denominator for row in h for x in row))

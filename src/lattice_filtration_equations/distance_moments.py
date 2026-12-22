@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 
 from .cell_concentration import _orthogonal_diagonal
 from .transformations import Lattice
@@ -45,7 +46,7 @@ def orthogonal_distance_shell(lattice, half_width_squared):
     """
     if type(half_width_squared) not in (int, F) or half_width_squared <= 0:
         raise ValueError("Expected a positive exact squared-distance half-width")
-    delta = F(half_width_squared)
+    delta = native_fraction(half_width_squared)
     m = orthogonal_distance_moments(lattice)
     if delta > max(m.mean, m.maximum - m.mean):
         outside = F(0)

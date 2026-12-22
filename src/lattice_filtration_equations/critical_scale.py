@@ -7,6 +7,7 @@ separate. No zero search or assertion about the location of zeta zeros.
 """
 from cmath import exp
 from fractions import Fraction
+from ._rational import native_rational
 from math import fsum, isqrt, log, pi
 
 
@@ -35,6 +36,7 @@ def period_gram(depth):
 
 
 def _low(X, T):
+    T = native_rational(T)
     if type(X) is not int or X < 4 or type(T) not in (int, Fraction) or T < 2:
         raise ValueError("use integer X >= 4 and integer or Fraction T >= 2")
     n = max(3, -(-X // T))

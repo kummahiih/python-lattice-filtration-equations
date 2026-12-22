@@ -1,6 +1,7 @@
 """More worked examples: filtration interleavings and exact quotient maps."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational, native_fraction
 from functools import reduce
 from itertools import combinations
 from operator import add, mul
@@ -90,7 +91,7 @@ def transpose(a):
 
 
 def matmul(a,b):
-    a,b=tuple(tuple(row) for row in a),tuple(tuple(row) for row in b)
+    a,b=tuple(tuple(map(native_rational,row)) for row in a),tuple(tuple(map(native_rational,row)) for row in b)
     if (not a or not b or len(a[0]) != len(b)
             or any(len(row)!=len(a[0]) for row in a)
             or any(len(row)!=len(b[0]) for row in b)):
@@ -116,7 +117,7 @@ def projection(gram, k):
         raise ValueError("Invalid kernel rank")
     if k == 0:
         return _identity(n)
-    aug = [[F(x) for x in gram[i][:k]] + [F(x) for x in gram[i]]
+    aug = [[native_fraction(x) for x in gram[i][:k]] + [native_fraction(x) for x in gram[i]]
            for i in range(k)]
     for i in range(k):
         pivot = aug[i][i]
