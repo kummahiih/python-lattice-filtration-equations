@@ -120,6 +120,33 @@ class TestFactoredLattice(unittest.TestCase):
         self.assertEqual(m.entry(0,1),0)
         self.assertEqual(p.entry(0,1),2)
 
+    def test_direct_and_cached_exact_quotients(self):
+        for rho in (2, Fraction(2, 3)):
+            for f in cases(2, rho):
+                entry = WeightedGraph.from_family(f).entry
+                cached = LocalOracle(entry)
+                expected = quotient_answer(f)
+                if f.kind == "F" and rho == 2:
+                    self.assertEqual(expected, ((Fraction(8, 3), 0), (0, 3)))
+                for query in (entry, cached):
+                    result = quotient_restriction(query, 1, (0, 2))
+                    self.assertEqual(result, expected)
+                    self.assertTrue(all(type(x) is Fraction for row in result for x in row))
+                self.assertEqual(len(cached.requested), 6)
+
+    def test_inexact_oracle_entries_rejected_at_every_query(self):
+        for value in (1.0, False, "1"):
+            for bad_pair in ((1, 1), (0, 1), (0, 2)):
+                def entry(i, j):
+                    if tuple(sorted((i, j))) == bad_pair:
+                        return value
+                    return 3 if i == j else 1
+                for query in (entry, LocalOracle(entry)):
+                    with self.subTest(value=value, pair=bad_pair), self.assertRaises(TypeError):
+                        quotient_restriction(query, 1, (0, 2))
+        with self.assertRaises(ValueError):
+            quotient_restriction(lambda i,j: 0, 1, (0,))
+
     def test_expansion_counts_and_boundaries(self):
         for d in diagnostics():
             self.assertEqual((d["conventional"],d["category"]),(6,6))

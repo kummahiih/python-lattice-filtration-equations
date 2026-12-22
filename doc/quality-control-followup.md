@@ -156,6 +156,24 @@ print(quotient_answer(f))
 
 **Paper impact.** This is a package-level exactness defect in the local query API. The existing documented cached example and its closed calculation agree exactly. No paper result is contradicted.
 
+**Correction and verification (QC-14).** Reproduced the direct integer-oracle
+result 2.6666666666666665 instead of 8/3; the cached path gave the exact result.
+All scalar queries at the pivot, cross entries and retained entries now use
+the shared exact reader before arithmetic. LocalOracle and block restriction
+also use the exact reader, rejecting floats, strings and Boolean values rather
+than coercing them. New tests failed before the change and passed after it:
+all registered families with integer and rational regularizers agree with the
+closed result for both direct and cached queries; six cached entries are still
+requested. Invalid values at each query role and a nonpositive pivot are
+rejected. All 15 factored tests, chapter doctests and ten isolated standalone
+verifiers passed locally on CPython 3.12.16; stdout is byte-identical to the
+reviewed baseline. Full exact-head Tests workflow required before merge;
+rendered review Markdown was not inspected.
+
+**Publication decision.** No paper, theorem, proof, published computational
+result or archive requires alteration. The mathematical Schur complement and
+existing cached example are unchanged; the direct API now respects them.
+
 ## Certificate and verification findings
 
 ### QC-15
