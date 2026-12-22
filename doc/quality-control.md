@@ -18,9 +18,11 @@
 | [QC-08](#qc-08) | Read finite iterators once in the word and selection readers. | [#331](https://github.com/kummahiih/python-lattice-filtration-equations/pull/331) · [CI run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/50916079641) |
 | [QC-09](#qc-09) | Allow an explicit replay limit and report budget exhaustion separately. | [#332](https://github.com/kummahiih/python-lattice-filtration-equations/pull/332) · [CI run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/50916098952) |
 | [QC-10](#qc-10) | Distinguish site labels, Gram coordinates and MIDI voice names. | [#333](https://github.com/kummahiih/python-lattice-filtration-equations/pull/333) · [CI run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/50916111433) |
-| [QC-11](#qc-11) | Check the documented entry points and distinguish example runs from Lean proofs. | [Coverage](#verification-coverage) · [Workflow](../.github/workflows/tests.yml) |
+| [QC-11](#qc-11) | Check the documented entry points and distinguish example runs from Lean proofs. | [#334](https://github.com/kummahiih/python-lattice-filtration-equations/pull/334) · [CI run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/50918575545) · [Coverage](#verification-coverage) |
 
 ## Verification coverage
+
+The [QC-11 pull-request run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/50918575545) completed successfully on Python 3.10, Python 3.12 and Lean. The sieve-family standalone replay ran on Python 3.12 only, as intended. Both Python jobs passed the unit suite, top-level doctests and the expanded module command list; the Lean job passed the build and separate kernel checks. This is evidence for the recorded checks, not a new proof of the papers.
 
 [QC-11](#qc-11) tracks the difference between running a chapter, invoking a command and checking a proof. The [Tests workflow](../.github/workflows/tests.yml) is the command list. Each [Actions run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/workflows/tests.yml) records which steps ran, failed or were skipped.
 
