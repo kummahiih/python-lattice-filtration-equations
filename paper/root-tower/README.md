@@ -1,6 +1,6 @@
 # Canonical filtrations of dyadic sieve probability roots
 
-Pauli Rikula · Published 21 December 2026 · [certXiv:2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00136v2.pdf) · [Cite v2](https://certxiv.org/cite/certxiv:2612.00136v2.bib)
+Pauli Rikula · Published 21 December 2026 · [certXiv:2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00136v2.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.25516844) · [Cite v2](https://certxiv.org/cite/certxiv:2612.00136v2.bib)
 
 [Chapter CXCV](../../doc/root-tower.md) · [Earlier lattice experiment](../../doc/probability-root.md) · [Local PDF](root-tower.pdf) · [LaTeX](root-tower.tex) · [25 references](references.bib)
 

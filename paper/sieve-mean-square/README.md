@@ -1,8 +1,8 @@
 # Moving sieve boundaries and the mean square of the Riemann zeta function
 
-**Version 3 manuscript · 21 December 2026** · Pauli Rikula · Independent researcher
+**Version 3 · 21 December 2026** · Pauli Rikula · Independent researcher
 
-[certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published v2 PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Source of v2](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5)
+[certXiv:2612.00135v3](https://certxiv.org/abs/certxiv:2612.00135v3) · [Published v3 PDF](https://certxiv.org/pdf/certxiv:2612.00135v3.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516861) · [Source of v3](https://github.com/kummahiih/Probability-root-prime-sieve/tree/54971a57f58fbe4b9c215ddd28e9f8385d13bf89)
 
 [v3 PDF, 19 pages](sieve-mean-square.pdf) · [Worked chapter](../../doc/sieve-mean-square.md) · [Literature study](literature.md) · [Twelve references](#references)
 
@@ -10,9 +10,9 @@
 
 **What changed in v3?** At a positive increment the quadratic coefficient of the fractional-part autocorrelation is $-3/4$. We used the other sign in v2. Pages 16–17 derive the correction from the crossing count and from the original formula, then check it against the full integral. The two main theorems are unchanged. The [source guide](EVIDENCE.md) links to the cited passages and gives reproducible comparisons of earlier files.
 
-**Published citation for v2.** Pauli Rikula (2026). “Moving sieve boundaries and the mean square of the Riemann zeta function.” *certXiv Journal of Certified and Reproducible Science*, vol. 1, article [certxiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2).
+**Earlier edition** · [certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published v2 PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Source of v2](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5)
 
-[Finite reconstruction claim](https://certxiv.org/abs/certxiv:2612.00135v2#claim-walker-reconstruction) · [Score characterization](https://certxiv.org/abs/certxiv:2612.00135v2#claim-unique-report-score) · [Root transform](https://certxiv.org/abs/certxiv:2612.00135v2#claim-conditional-root-transform) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Review of v1](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review)
+[Finite reconstruction claim in v2](https://certxiv.org/abs/certxiv:2612.00135v2#claim-walker-reconstruction) · [Score characterization](https://certxiv.org/abs/certxiv:2612.00135v2#claim-unique-report-score) · [Root transform](https://certxiv.org/abs/certxiv:2612.00135v2#claim-conditional-root-transform) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Review of v1](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review)
 
 ## What does the setup contribute?
 
@@ -73,7 +73,7 @@ Compare the [exact replay](../../verify_sieve_mean_square.py) with [expected-out
 
 The new [full-integral check](../../check_autocorrelation.py) integrates both autocorrelations by periods with rational error bounds. After subtracting the constant, logarithmic and linear terms and dividing by the squared increment, the value at one thousandth lies between −0.749530 and −0.749529. The limit requires the written proof.
 
-The [standalone Lean project](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5/lean) checks `Sieve.MeanSquare.walker_reconstruction` and its supporting theorems with Lean 4.34.0. The stationary interpretation, convergence rate and analytic theorems have written proofs. See the [claim map](CLAIM_MAP.md) for the exact scope.
+The [standalone Lean project](https://github.com/kummahiih/Probability-root-prime-sieve/tree/54971a57f58fbe4b9c215ddd28e9f8385d13bf89/lean) checks `Sieve.MeanSquare.walker_reconstruction` and its supporting theorems with Lean 4.34.0. The stationary interpretation, convergence rate and analytic theorems have written proofs. See the [claim map](CLAIM_MAP.md) for the exact scope.
 
 To typeset the paper, run `pdflatex -halt-on-error sieve-mean-square.tex` three times in the paper directory. The source includes the figures and linked bibliography. To rebuild the verification archive, run `python -B build_bundle.py` in that directory.
 

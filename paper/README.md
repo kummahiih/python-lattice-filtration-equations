@@ -6,14 +6,14 @@
 
 | Paper | Zenodo versions, newest first |
 | --- | --- |
-| [Dyadic sieve probability roots](#canonical-filtrations-of-dyadic-sieve-probability-roots) | **To do** |
-| [Moving sieve boundaries](#moving-sieve-boundaries-and-the-mean-square-of-the-riemann-zeta-function) | **To do** |
-| [Quantum error correction](#quantum-error-correction-on-least-prime-factor-supports) | [v1](https://doi.org/10.5281/zenodo.25420109) |
+| [Dyadic sieve probability roots](#canonical-filtrations-of-dyadic-sieve-probability-roots) | [v2](https://doi.org/10.5281/zenodo.25516844) |
+| [Moving sieve boundaries](#moving-sieve-boundaries-and-the-mean-square-of-the-riemann-zeta-function) | [v3](https://doi.org/10.5281/zenodo.25516861) |
+| [Quantum error correction](#quantum-error-correction-on-least-prime-factor-supports) | [v3](https://doi.org/10.5281/zenodo.25516976) · [v1](https://doi.org/10.5281/zenodo.25420109) |
 | [Reconstructing ordered prime sieves](#reconstructing-ordered-prime-sieves-from-stationary-random-walk-agreements) | [v1](https://doi.org/10.5281/zenodo.25419852) |
 | [Arithmetic control of canonical filtrations](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) | [v2](https://doi.org/10.5281/zenodo.25158318) · [v1](https://doi.org/10.5281/zenodo.25157487) |
 | [Online lattice geometry of words](#online-lattice-geometry-of-words) | [v3](https://doi.org/10.5281/zenodo.24988676) · [v2](https://doi.org/10.5281/zenodo.24966040) · [v1](https://doi.org/10.5281/zenodo.24938394) |
 
-**To do** marks papers awaiting a Zenodo link. Zenodo and certXiv number versions independently. For the quantum error correction paper, Zenodo v1 contains certXiv v1. For the ordered prime sieve reconstruction paper, Zenodo v1 contains certXiv v3.
+Zenodo and certXiv number versions independently. The quantum paper has separate Zenodo records for certXiv v3 and v1. For ordered prime sieves, Zenodo v1 contains certXiv v3. For word lattices, Zenodo v3 contains certXiv v2.
 
 ## Sieve papers
 
@@ -21,23 +21,23 @@
 
 Two walkers reveal one binary digit at each halving. The lattice distinguishes a run of ones from a run that ends exactly when the row disappears.
 
-- **Published** · [certXiv:2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) · [PDF](https://certxiv.org/pdf/certxiv:2612.00136v2.pdf) · [Cite v2](https://certxiv.org/cite/certxiv:2612.00136v2.bib)
+- **Published** · [certXiv:2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) · [PDF](https://certxiv.org/pdf/certxiv:2612.00136v2.pdf) · [Cite v2](https://certxiv.org/cite/certxiv:2612.00136v2.bib) · [Zenodo v2](https://doi.org/10.5281/zenodo.25516844)
 - **Read** · [Chapter CXCV](../doc/root-tower.md) · [Proof guide](root-tower/README.md) · [Literature](root-tower/literature.md) · [References](root-tower/references.bib)
-- **Verify** · [Standalone repository](https://github.com/kummahiih/lattice-root-probability-prime-sieve) · [Claim map](https://github.com/kummahiih/lattice-root-probability-prime-sieve/blob/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f/CLAIM_MAP.md) · [Lean statements](../lean/LatticeFiltration/Claims.lean) · [Lattice replay](../verify_root_tower.py) · [Walker replay](../verify_observables.py)
+- **Verify** · [Standalone v2 project](https://github.com/kummahiih/lattice-root-probability-prime-sieve/tree/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f) · [Claim map](https://github.com/kummahiih/lattice-root-probability-prime-sieve/blob/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f/CLAIM_MAP.md) · [Lean statements](../lean/LatticeFiltration/Claims.lean) · [Lattice replay](../verify_root_tower.py) · [Walker replay](../verify_observables.py)
 - **Local files** · [PDF](root-tower/root-tower.pdf) · [LaTeX](root-tower/root-tower.tex)
 
 ### Moving sieve boundaries and the mean square of the Riemann zeta function
 
-- **Published** · [certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [v2 PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review)
+- **Published** · [certXiv:2612.00135v3](https://certxiv.org/abs/certxiv:2612.00135v3) · [v3 PDF](https://certxiv.org/pdf/certxiv:2612.00135v3.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516861)
 - **Read** · [Chapter CXCIII](../doc/sieve-mean-square.md) · [Paper guide](sieve-mean-square/README.md) · [Literature](sieve-mean-square/literature.md)
-- **Verify** · [Publication repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [Proof and computation map](sieve-mean-square/CLAIM_MAP.md) · [Verification ZIP](sieve-mean-square/sieve-mean-square-verification.zip)
-- **Local v3 manuscript** · [PDF](sieve-mean-square/sieve-mean-square.pdf) · [LaTeX](sieve-mean-square/sieve-mean-square.tex)
+- **Verify** · [Publication source at `54971a57f5`](https://github.com/kummahiih/Probability-root-prime-sieve/tree/54971a57f58fbe4b9c215ddd28e9f8385d13bf89) · [Proof and computation map](sieve-mean-square/CLAIM_MAP.md) · [Verification ZIP](sieve-mean-square/sieve-mean-square-verification.zip)
+- **Local v3 files** · [PDF](sieve-mean-square/sieve-mean-square.pdf) · [LaTeX](sieve-mean-square/sieve-mean-square.tex)
 
 **Follow-up to both papers.** [Chapter CXCVI](../doc/critical-scale.md) derives the half-power in its energy regime and compares prime and composite Mersenne lengths. It extends the histogram to asymmetric powers and gives counterexamples and a quantitative obstruction to dyadic approximation. The [Python example](../src/lattice_filtration_equations/critical_scale.py) and [finite Lean model](../lean/LatticeFiltration/Sieve/CriticalScale.lean) belong to this separate chapter.
 
 ### Quantum Error Correction on Least-Prime-Factor Supports
 
-- **Published** · [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [v3 PDF](https://certxiv.org/pdf/certxiv:2612.00131v3.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.25420109)
+- **Published** · [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [v3 PDF](https://certxiv.org/pdf/certxiv:2612.00131v3.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516976)
 - **Read** · [Chapter CXCI on 150 versus 180 levels](../doc/sieve-overlap.md) · [Paper guide](quantum-sieve/README.md)
 - **Verify** · [Companion at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) · [Verification ZIP](quantum-sieve/Quantum-Sieve-v3.zip)
 - **Local files** · [PDF](quantum-sieve/quantum-sieve.pdf) · [LaTeX](quantum-sieve/quantum-sieve.tex)

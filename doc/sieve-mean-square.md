@@ -2,11 +2,11 @@
 
 [Ordered sieve](sieve-family.md) · [Lattice API example](probability-root.md) · [Exact checks](../verify_sieve_mean_square.py) · [Paper and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [v3 manuscript](../paper/sieve-mean-square/sieve-mean-square.pdf) · [Literature study](../paper/sieve-mean-square/literature.md)
 
-[certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Research repository](https://github.com/kummahiih/python-lattice-filtration-equations)
+[certXiv:2612.00135v3](https://certxiv.org/abs/certxiv:2612.00135v3) · [Published v3 PDF](https://certxiv.org/pdf/certxiv:2612.00135v3.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516861) · [Version 2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Research repository](https://github.com/kummahiih/python-lattice-filtration-equations)
 
 **Version 3.** The local paper and this chapter correct the quadratic
 coefficient in the comparison with earlier work. Section 9 derives it
-in two ways. The published paper and review linked above are for v2.
+in two ways. The earlier review covers v2.
 
 ## 1. What changes when the graph grows?
 
@@ -21,7 +21,7 @@ graph grows by $X$ labels, arrival 3 gains about $X/3$ origins, arrival
 That is where the logarithm first appears.
 
 **What has been formally proved?** For two walkers, the
-[Lean proof](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5/lean)
+[Lean proof](https://github.com/kummahiih/Probability-root-prime-sieve/tree/54971a57f58fbe4b9c215ddd28e9f8385d13bf89/lean)
 counts the eligible origins and their report pairs. It proves that
 reading the resulting bits at successively halved graph sizes recovers
 the length of the origin list at every odd arrival $n\ge3$. The
