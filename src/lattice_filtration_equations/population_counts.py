@@ -56,6 +56,26 @@ class CountFamily:
         return PopulationCounts(population, tuple(scale * h for h in self.minimum.counts),
                                 tuple(scale * w for w in self.minimum.weights))
 
+    def _with_count(self, base: int, count: int, reading: str) -> PopulationCounts | None:
+        """Solve base * scale = count for a positive integral scale."""
+        if base == 0:
+            if count == 0:
+                return None
+        else:
+            scale, remainder = divmod(count, base)
+            if scale > 0 and not remainder:
+                return self.at_population(scale * self.minimum.population)
+        raise ValueError(f"{reading} is incompatible with the probability roots")
+
+    def with_unlabelled(self, count: int) -> PopulationCounts | None:
+        """Use the exact number of outcomes carrying no label.
+
+        Return None if every scale fits. Incompatible data raise ValueError.
+        """
+        if type(count) is not int or count < 0:
+            raise ValueError("Unlabelled count must be a nonnegative integer")
+        return self._with_count(self.minimum.unlabelled, count, "Unlabelled count")
+
     def with_squared_length(self, label, length_squared) -> PopulationCounts | None:
         """Use one marked axis's squared length, including the unit offset.
 
@@ -63,14 +83,7 @@ class CountFamily:
         """
         base = self.minimum.counts[self.labels.index(label)]
         count = _positive_integer(length_squared) - 1
-        if base == 0:
-            if count:
-                raise ValueError("A zero root requires squared length one")
-            return None
-        scale, remainder = divmod(count, base)
-        if scale == 0 or remainder:
-            raise ValueError("Squared length is incompatible with the probability roots")
-        return self.at_population(scale * self.minimum.population)
+        return self._with_count(base, count, "Squared length")
 
     def with_quotient(self, label, quotient_det_squared) -> PopulationCounts | None:
         """Use the squared quotient covolume of the block containing label.

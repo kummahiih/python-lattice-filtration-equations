@@ -105,6 +105,10 @@ would give a smaller population. Hence the greatest common divisor
 of $M$ and all the $h_v$ is exactly $s$. Include $M$ in this test
 when some outcomes carry no label.
 
+For the seven-ticket example this gives $M=7s$ and
+$h=(s,2s,2s,2s)$. Since $u=0$, allowing unlabelled outcomes
+does not create any extra solutions. The roots already sum to one.
+
 ### Each denominator matters
 
 In frame order c, a, b take roots $1/4,1/6,1/6$. Six outcomes
@@ -136,6 +140,12 @@ to the marked stages. A **metric** measurement can do more.
 - If $c_v=0$, then $L=1$ at every scale. Any other reading is
   inconsistent. If all roots vanish, all counts are known to be
   zero and every positive population works with unlabelled outcomes.
+
+Equivalently, if the given length is the ordinary axis length
+$\ell$, use $L=\ell^2$. For a positive root the only candidate is
+$M=(\ell^2-1)/p_v$. It must be a **positive multiple of $D$**.
+The marked order puts every zero root in the first block, if there
+are any. Thus all-zero data require a single block on a nonempty frame.
 
 ```pycon
 >>> bags.with_squared_length("b", 5) == twice
@@ -172,9 +182,59 @@ True
 
 ```
 
-Both measurement methods return `None` when every scale works.
+The measurement methods return `None` when every scale works.
 They raise `ValueError` when no scale works. The first reading
 above tells us nothing about the three positive counts.
+
+### What if we count the unlabelled outcomes?
+
+In the sieve the full answer, including the number $U$ of outcomes
+carrying no mark, is
+
+```math
+M=46s,\qquad h=(0,s,s,s),\qquad U=43s,\qquad s=1,2,\ldots
+```
+
+No outcome reports the label a. At the minimum, 43 outcomes report
+**none** of the four marks. Requiring every outcome to report a mark
+rules out this family entirely.
+
+For general roots, subtract the labelled counts from the population.
+
+```math
+U=M-\sum_v h_v=s\left(D-\sum_v c_v\right)=su.
+```
+
+Knowing the missing probability $u/D$ adds no information. Knowing
+the integer $U$ gives the same divisibility test as a marked length.
+In both cases solve $cs=n$ for a positive integer $s$.
+
+| Observation | $c$ | $n$ |
+| --- | ---: | ---: |
+| Squared length $L$ on the block of v | $c_v$ | $L-1$ |
+| Number of unlabelled outcomes $U$ | $u$ | $U$ |
+
+For $c\gt 0$, cancellation gives a unique solution exactly when
+$n$ is a positive multiple of $c$. For $c=0$, every scale works
+if $n=0$, and none works otherwise. In particular, if all roots
+vanish then $D=u=1$ and the unlabelled count is the population.
+
+```pycon
+>>> sparse.with_unlabelled(86) == sparse.with_squared_length("b", 3)
+True
+>>> sparse.with_unlabelled(86).population
+92
+>>> sparse.with_unlabelled(44)
+Traceback (most recent call last):
+...
+ValueError: Unlabelled count is incompatible with the probability roots
+>>> bags.with_unlabelled(0) is None
+True
+>>> silent = recover_counts(f, ("", "abcd"), (0, 0, 0, 0))
+>>> silent.with_unlabelled(17)
+PopulationCounts(population=17, counts=(0, 0, 0, 0), weights=(0,))
+
+```
 
 ## Recover the original sieve population
 
@@ -252,12 +312,13 @@ quotient volume need not determine individual lengths.
 - [Tests](../tests/test_population_counts.py) enumerate all 714 ways to
   choose a population from one through nine and counts for three
   disjoint labels. For each of the 607 distinct root triples they
-  check every candidate size in that range and both measurements.
+  check every candidate size in that range, the two metric readings
+  and the number of unlabelled outcomes.
 - [Lean](../lean/README.md#cci--can-we-recover-the-counts-without-the-denominator)
   proves the denominator and capacity tests, the scaling law,
-  preservation of order and the condition for a block measurement
-  to distinguish scales. The ticket construction and the interpretation
-  of the quotient use the written argument above.
+  preservation of order, the exact reading test and the sieve family
+  with $43s$ unlabelled outcomes. The ticket construction and the
+  interpretation of the quotient use the written argument above.
 
 ```bash
 python -m lattice_filtration_equations.population_counts
