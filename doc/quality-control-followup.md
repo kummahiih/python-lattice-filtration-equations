@@ -278,6 +278,28 @@ diff -u paper/root-tower/expected-observables.txt /tmp/observables.txt
 
 **Paper impact.** The archived transcript matches. This is an automation and evidence gap only.
 
+**Correction and verification (QC-17).** Reproduced the automation gap:
+no invocation in the tests or workflow, although the isolated observable
+command matched `expected-observables.txt`. The strengthened inventory test
+failed on the previous workflow (four missing standalone scripts and two
+commands without all isolation flags). Both Python jobs now replay all ten
+root-level standalone scripts before installation, except the sieve-family
+script, which retains its documented Python 3.12-only restriction. The two
+root-tower commands run in isolation and compare stdout byte for byte with
+both checked-in transcripts in CI and unit replay. The inventory includes
+all root scripts, the published manifest and documented paper README commands;
+negative tests remove the observable command or comparison, or alter the
+version restriction, and require rejection. All three inventory tests and
+all eight root-tower tests passed locally on CPython 3.12.16; all ten isolated
+verifiers matched baseline byte for byte and the three recorded transcripts
+(root tower, observable and mean square) matched. The unchanged standalone
+programs and archive files are not regenerated. Full exact-head Tests workflow
+required before merge; rendered review Markdown was not inspected.
+
+**Publication decision.** No paper, theorem, proof, published computational
+result or verification archive requires alteration. This is coverage of
+existing finite replay, not an additional mathematical proof.
+
 ## Verification performed
 
 - The source checkout was initially at 908e27b (QC-11). The reviewed revision bf88147 incorporates #335, a documentation-only change; the package, tests, paper sources and verifier scripts are identical between those revisions.

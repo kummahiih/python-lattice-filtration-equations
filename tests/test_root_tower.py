@@ -143,10 +143,15 @@ class TowerTests(unittest.TestCase):
         from pathlib import Path
         import subprocess
         import sys
-        proc = subprocess.run([sys.executable, "-I", "-S", "-B", replay.__file__],
-                              capture_output=True, text=True, check=True)
-        reference = Path(replay.__file__).parent / "paper/root-tower/expected-output.txt"
-        self.assertEqual(proc.stdout, reference.read_text(encoding="utf-8"))
+        root = Path(replay.__file__).parent
+        for script, transcript in (
+                ("verify_root_tower.py", "expected-output.txt"),
+                ("verify_observables.py", "expected-observables.txt")):
+            with self.subTest(script=script):
+                proc = subprocess.run([sys.executable, "-I", "-S", "-B", str(root / script)],
+                                      capture_output=True, check=True)
+                reference = root / "paper/root-tower" / transcript
+                self.assertEqual(proc.stdout, reference.read_bytes())
 
     def test_preconditions(self):
         for args in ((4, 2, 2), (3, 2, 1), (4.0, 2, 1), (4, 2.0, 1),
