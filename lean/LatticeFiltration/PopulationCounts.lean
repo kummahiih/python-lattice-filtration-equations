@@ -88,6 +88,57 @@ theorem exhaustive_iff (ps : List Root) (s : Nat) (hs : 0 < s) :
   have fit := (fits_iff ps (base ps)).mpr (Nat.dvd_refl _)
   rw [total_scale ps fit, Nat.mul_right_cancel_iff hs]
 
+/-- Classify the population and the number of unlabelled outcomes together.
+The capacity check prevents truncated subtraction from hiding overfill. -/
+theorem unlabelled_iff (ps : List Root) (M U : Nat) :
+    (0 < M ∧ Fits ps M ∧ total ps M + U = M) ↔
+    total ps (base ps) ≤ base ps ∧
+      ∃ s > 0, M = base ps * s ∧ U = (base ps - total ps (base ps)) * s := by
+  have fit := (fits_iff ps (base ps)).mpr (Nat.dvd_refl _)
+  constructor
+  · rintro ⟨pos, ok, fill⟩
+    obtain ⟨cap, s, hs, rfl⟩ := (population_iff ps M).mp ⟨pos, ok, by omega⟩
+    refine ⟨cap, s, hs, rfl, ?_⟩
+    rw [total_scale ps fit] at fill
+    rw [Nat.sub_mul]
+    omega
+  · rintro ⟨cap, s, hs, rfl, rfl⟩
+    obtain ⟨pos, ok, bound⟩ := (population_iff ps (base ps * s)).mpr ⟨cap, s, hs, rfl⟩
+    refine ⟨pos, ok, ?_⟩
+    rw [Nat.sub_mul, ← total_scale ps fit]
+    omega
+
+/-- Read either a squared length minus one or an unlabelled count.
+At zero base count only zero works, at every positive scale.
+Otherwise the quotient must be exact and fixes the scale. -/
+theorem reading_iff (c n s : Nat) :
+    (0 < s ∧ c * s = n) ↔
+    (c = 0 ∧ n = 0 ∧ 0 < s) ∨ (0 < c ∧ 0 < n ∧ c ∣ n ∧ s = n / c) := by
+  by_cases hc : c = 0
+  · simp [hc, and_comm, eq_comm]
+  have pos := Nat.pos_of_ne_zero hc
+  constructor
+  · rintro ⟨hs, e⟩
+    have dvd : c ∣ n := ⟨s, e.symm⟩
+    have prod : c * (n / c) = n := Nat.mul_div_cancel' dvd
+    exact Or.inr ⟨pos, e ▸ Nat.mul_pos pos hs, dvd,
+      (Nat.mul_left_cancel_iff pos).mp (e.trans prod.symm)⟩
+  · rintro (⟨zero, _⟩ | ⟨_, hn, dvd, rfl⟩)
+    · exact (hc zero).elim
+    · have prod : c * (n / c) = n := Nat.mul_div_cancel' dvd
+      exact ⟨(Nat.mul_pos_iff_of_pos_left pos).mp (by rwa [prod]), prod⟩
+
+/-- Recover the scale from a squared axis length, including the unit offset.
+The first alternative gives no restriction beyond positivity of the scale. -/
+theorem length_iff (c L s : Nat) :
+    (0 < s ∧ 1 + c*s = L) ↔
+    (c = 0 ∧ L = 1 ∧ 0 < s) ∨ (0 < c ∧ 1 < L ∧ c ∣ (L-1) ∧ s = (L-1) / c) := by
+  by_cases h : L = 0
+  · subst L
+    omega
+  rw [show 1 + c*s = L ↔ c*s = L-1 by omega, reading_iff]
+  omega
+
 /-- A positive common scale preserves every marked comparison. -/
 theorem order_iff (a b s : Nat) (hs : 0 < s) :
     1 + a*s ≤ 1 + b*s ↔ a ≤ b := by
@@ -103,5 +154,21 @@ theorem block_iff (c s t width : Nat) (hw : 0 < width) :
   · simp [hc]
   · rw [Nat.mul_left_cancel_iff (Nat.pos_of_ne_zero hc)]
     simp [hc]
+
+/-- One zero root followed by three labels of probability 1/46 each. -/
+def sieveRoots : List Root :=
+  let p : Root := ⟨1, 46, by decide, by decide⟩
+  [⟨0, 1, by decide, by decide⟩, p, p, p]
+
+theorem sieve_iff (M U : Nat) :
+    (0 < M ∧ Fits sieveRoots M ∧ total sieveRoots M + U = M) ↔
+      ∃ s > 0, M = 46 * s ∧ U = 43 * s := by
+  rw [unlabelled_iff, show base sieveRoots = 46 by decide,
+    show total sieveRoots 46 = 3 by decide]
+  exact ⟨And.right, fun h => ⟨by decide, h⟩⟩
+
+theorem sieve_counts (s : Nat) :
+    sieveRoots.map (fun p => count p (46*s)) = [0, s, s, s] := by
+  simp [sieveRoots, count, Nat.mul_div_cancel_left s (by decide : 0 < 46)]
 
 end LatticeFiltration.PopulationCounts

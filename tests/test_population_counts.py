@@ -47,6 +47,8 @@ class PopulationCountTests(unittest.TestCase):
                 result = family.at_population(m)
                 self.assertEqual((result.population, result.counts), (m, counts))
                 self.assertEqual(result.unlabelled, m - sum(counts))
+                spare = m - sum(counts)
+                self.assertEqual(family.with_unlabelled(spare), result if spare else None)
                 self.assertEqual(gcd(m, *counts), m // family.minimum.population)
                 levels = [0] + sorted(set(counts))
                 weights = tuple(b - a for a, b in zip(levels, levels[1:]))
@@ -77,6 +79,35 @@ class PopulationCountTests(unittest.TestCase):
                              twice)
         with self.assertRaises(ValueError):
             recover_counts(f, word.stages, (0,) + (Fraction(1, 46),) * 3, exhaustive=True)
+
+    def test_one_draw_sieve_with_zero_and_unlabelled_outcomes(self):
+        axes = ((7, "D"), (7, "R"), (5, "R"), (5, "D"))
+        sieve = sieve_network(12, [5, 7], frame=Frame(axes))
+        family = recover_counts(sieve.frame, sieve.prefixes, sieve.probability_roots)
+        self.assertEqual(sieve.mass, 46)
+        self.assertIsNone(family.with_squared_length(axes[0], 1))
+        with self.assertRaises(ValueError):
+            family.with_squared_length(axes[0], 2)
+        for k in (1, 2, 10**80 + 1):
+            actual = family.with_unlabelled(43 * k)
+            self.assertEqual((actual.population, actual.counts), (46 * k, (0, k, k, k)))
+            self.assertEqual(family.with_squared_length(axes[1], 1 + k), actual)
+            self.assertEqual(family.with_quotient(axes[2], (1 + k)**3), actual)
+        for impossible in (0, 1, 42, 44, 43 * 10**80 + 1):
+            with self.assertRaises(ValueError):
+                family.with_unlabelled(impossible)
+
+    def test_unlabelled_extremes(self):
+        f = Frame("ab")
+        full = recover_counts(f, ("", "ab"), (Fraction(1, 2),) * 2)
+        empty = recover_counts(f, ("", "ab"), (0, 0))
+        self.assertIsNone(full.with_unlabelled(0))
+        with self.assertRaises(ValueError):
+            full.with_unlabelled(1)
+        self.assertEqual(empty.with_unlabelled(27), empty.at_population(27))
+        for invalid in (0, -1, True, 1.0, Fraction(1, 2)):
+            with self.assertRaises(ValueError):
+                empty.with_unlabelled(invalid)
 
     def test_sieve_population_is_not_minimal(self):
         sieve = sieve_network(12, [3])

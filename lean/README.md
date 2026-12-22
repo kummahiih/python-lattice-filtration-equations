@@ -1247,6 +1247,12 @@ denominators. `count_iff` forces each scaled count. `population_iff`
 checks the disjoint support bound at the smallest population and
 classifies all positive populations, allowing unlabelled outcomes.
 `exhaustive_iff` covers the case where every outcome carries a label.
+`unlabelled_iff` classifies the population and the remaining count
+together. `sieve_iff` and `sieve_counts` specialize this to $46s$
+outcomes with counts $(0,s,s,s)$ and $43s$ unlabelled.
+`reading_iff` solves $cs=n$ at positive scales, including the zero
+case. `length_iff` applies the test to a squared axis length and
+accounts for the unit offset.
 
 `order_iff` gives invariance of the unit-offset comparisons.
 `block_iff` characterizes when two scales give the same squared quotient
