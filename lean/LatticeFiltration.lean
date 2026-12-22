@@ -1,3 +1,4 @@
+import LatticeFiltration.TiedRoots.Examples
 import LatticeFiltration.SelectionFibers
 import LatticeFiltration.ComponentRoots
 import LatticeFiltration.ContextDeterminants

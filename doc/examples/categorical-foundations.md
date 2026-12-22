@@ -177,3 +177,11 @@
      with the independent replay by running
      [check_components.py](../../paper/category-equations/check_components.py)
      with `python paper/category-equations/check_components.py`.
+
+206. [CCVI — Finite-list recovery from a tied sieve root](../tied-roots.md)
+     Recover the possible cutoff and marked quotient from a tied reading.
+     Run [example.py](../../paper/tied-roots/example.py) with
+     `python paper/tied-roots/example.py`. Read the
+     [arithmetic module](../../src/lattice_filtration_equations/tied_roots.py),
+     [tests](../../tests/test_tied_roots.py) and
+     [standalone integrity protocols](../../paper/tied-roots/README.md).

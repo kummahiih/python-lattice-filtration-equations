@@ -168,3 +168,5 @@ python paper/category-equations/check_components.py
 python paper/category-equations/time_components.py
 lake build LatticeFiltration.ComponentRoots
 ```
+
+[Next chapter · CCVI — Finite-list recovery from a tied sieve root](tied-roots.md) uses the exact frame length to recover a missing cutoff and the switch lattice to correct damaged incidence words.

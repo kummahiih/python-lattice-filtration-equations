@@ -1313,3 +1313,34 @@ The mask must have both endpoints in the free set, and a nonempty frame
 must have a marker. The [chapter](../doc/component-roots.md) gives the
 graph proof separately. The model assumes changed coordinates and does
 not verify the search, category backend or Python implementation.
+
+## CCVI — Finite-list recovery from a tied sieve root
+
+[TiedRoots.lean](LatticeFiltration/TiedRoots.lean) starts from the two
+equal row counts of [Chapter CCVI](../doc/tied-roots.md). For positive
+arrival, numerator and denominator, `domain_iff` identifies the integer
+test with the even live row and its rational reading. The sieve
+interpretation assumes an odd arrival of at least three. For reduced
+fractions, `inversion` gives the block parameterization. Strict growth
+gives `block_unique`. Theorems `separation` and `radius_unique` bound
+numerical errors with the row and reading trusted. The witnesses
+`sharp_example` and `one_bit` include the ambiguous midpoint 40 and the
+seven-bit XOR of 64 and 80.
+
+[Harmonic.lean](LatticeFiltration/TiedRoots/Harmonic.lean) counts two
+strips of lattice points. Theorems `harmonic_cutoff`, `fac_H` and
+`feasible` justify a finite upper bound after clearing the harmonic
+denominators with a factorial. Theorem `mem_referenceList` proves both
+directions of membership for a reference enumeration.
+[Examples.lean](LatticeFiltration/TiedRoots/Examples.lean) proves five
+complete fibers. In `fiber_7342`, the harmonic bound leaves eleven
+blocks, of which six hit. The optimized Python search, the ten-cutoff
+computation and the analytic estimates remain outside these proofs.
+
+The modules print the axiom dependencies of the main declarations.
+For a targeted build and kernel replay, run from the repository root.
+
+```sh
+lake build LatticeFiltration.TiedRoots.Examples
+lake env leanchecker -v LatticeFiltration.TiedRoots LatticeFiltration.TiedRoots.Harmonic LatticeFiltration.TiedRoots.Examples
+```

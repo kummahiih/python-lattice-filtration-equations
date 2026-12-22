@@ -1,0 +1,3 @@
+12: 8 bits, 2 roots, checked 256 received words
+18: 13 bits, 3 roots, margins checked, overlap decoder refused
+169: 219 bits, 4 roots, checked 1024 free patterns and 876 single flips
