@@ -8,11 +8,11 @@
 
 [Worked API chapter](../doc/category-equation-roots.md) · [LaTeX and build instructions](category-equations/README.md) · [Root checks](category-equations/root_replay.py)
 
-## Algorithm draft
+## Majority obstructions and cutoff recovery
 
-[**Five children suffice to witness failure of a sieve equation**](sieve-certificates/sieve-certificates.pdf) develops [CCV](../doc/component-roots.md). It proves a sharp bound on the support of a missing majority and determines the cutoffs where five children are necessary for some fibre.
+[**Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres**](sieve-certificates/sieve-certificates.pdf) by Pauli Rikula classifies the cutoffs at which a majority obstruction can require five varying children. The classification also filters the possible cutoffs of a tied rational observation.
 
-[Source and finite checks](sieve-certificates/README.md) · [Research neighbors](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses)
+[Source and finite checks](sieve-certificates/README.md) · [Lean proofs and independent audit](https://github.com/kummahiih/exact-cutoff-classification) · [Research neighbors](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses)
 
 ## Finite-list recovery from a rational observation
 
