@@ -3,60 +3,22 @@
 Run with python paper/category-equations/api_roots.py after installing the
 repository. The independent graph and margin controls live in root_replay.py.
 """
-from itertools import combinations, product
+from itertools import product
 
 from lattice_filtration_equations.categorical_foundations import Frame, State
 from lattice_filtration_equations.discard_roots import (
-    ForcedRoot, compile_roots, delta, meet, seal, two_roots,
+    ForcedRoot, compile_roots, meet, seal, two_roots,
 )
 from lattice_filtration_equations.graph_completion import framed_gram
 from lattice_filtration_equations.optional_factor_examples import optional_product
 from lattice_filtration_equations.semantics import context_equal
 
+from lattice_filtration_equations.component_roots import fiber_equation
 from replay import determinant, probe_signature, states
 
 from root_replay import (
-    assignments, check, fibers, residual_cycles, sieve, subsets,
+    assignments, check, fibers, sieve, subsets,
 )
-
-
-def fiber_equation(eligible, base):
-    """Compile the equation from one feasible base, without a table of roots.
-
-    Labels are eligible (parent, child) pairs. The returned function takes
-    a selection, rejecting any coordinates outside this finite frame.
-    """
-    base = frozenset(base)
-    if {j for _, j in base} != set(eligible) or len(base) != len(eligible):
-        raise ValueError("Expected one parent per child")
-    labels = [(p, j) for j, choices in eligible.items() for p in choices]
-    if not base.issubset(labels):
-        raise ValueError("Ineligible parent")
-    frame = Frame(labels)
-    c = frame.C
-    cycles = residual_cycles(eligible, base)
-    for left, right in combinations(cycles, 2):
-        if left & right:
-            raise ForcedRoot((base, base ^ left, base ^ right), base ^ (left & right))
-    full = c(*labels)
-    initial = c(*base)
-    free = c(*frozenset().union(*cycles))
-    path = c()
-    for cycle in cycles:
-        order = [label for label in labels if label in cycle]
-        for u, v in zip(order, order[1:] + order[:1]):
-            path = path + c(u) * c(v)
-    closed = seal(frame, path)
-
-    def evaluate(selection):
-        selection = frozenset(selection)
-        if not selection <= frame.universe:
-            raise ValueError("Label outside frame")
-        y = delta(c(*selection), initial)
-        fixed = y - free
-        return meet((full - y) * y, closed) + seal(frame, fixed * fixed)
-
-    return frame, evaluate
 
 
 def prefix_check():

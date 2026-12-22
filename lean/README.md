@@ -1304,3 +1304,12 @@ models the optional product on ports and edges. The doubled flanks preserve
 the selected edge and the diagonal port, and supply every other pair of
 exposed labels. The determinant values and the word reconstruction
 argument are written proofs. Neither model verifies Python execution.
+
+## CCV — Compiling a sieve equation by strong components
+
+[ComponentRoots.lean](LatticeFiltration/ComponentRoots.lean) proves that
+the full and sparse failure relations are empty on the same inputs.
+The mask must have both endpoints in the free set, and a nonempty frame
+must have a marker. The [chapter](../doc/component-roots.md) gives the
+graph proof separately. The model assumes changed coordinates and does
+not verify the search, category backend or Python implementation.

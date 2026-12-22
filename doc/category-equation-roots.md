@@ -113,3 +113,5 @@ python -I -S -B paper/category-equations/root_replay.py
 python -I -S -B paper/category-equations/replay.py
 python -m unittest discover -s tests -p test_category_collection.py -v
 ```
+
+[Next chapter · CCV](component-roots.md) constructs the switches or a majority witness in linear time from the eligible incidences.

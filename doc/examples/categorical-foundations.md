@@ -170,3 +170,10 @@
      at 18. Read the [collection draft](../../paper/category-equations/category-equations.pdf)
      and run [api_roots.py](../../paper/category-equations/api_roots.py)
      with `python paper/category-equations/api_roots.py`.
+
+205. [CCV — Compiling a sieve equation by strong components](../component-roots.md)
+     Recover the switch lattice from one assignment or exhibit a forced
+     extra root. Compare the [compiler](../../src/lattice_filtration_equations/component_roots.py)
+     with the independent replay by running
+     [check_components.py](../../paper/category-equations/check_components.py)
+     with `python paper/category-equations/check_components.py`.

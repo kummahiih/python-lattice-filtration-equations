@@ -1,4 +1,5 @@
 import LatticeFiltration.SelectionFibers
+import LatticeFiltration.ComponentRoots
 import LatticeFiltration.ContextDeterminants
 import LatticeFiltration.CountEquations
 import LatticeFiltration.RoundedRoots
