@@ -8,6 +8,7 @@ from lattice_filtration_equations.graph_completion import (
     relation_pullback, framed_gram, carry_deduction, carry_example, PatternBudgetExceeded,
 )
 from lattice_filtration_equations.semantics import context_equal
+from lattice_filtration_equations.categorical_foundations import Frame
 
 
 class GraphCompletionTests(unittest.TestCase):
@@ -161,6 +162,31 @@ class GraphCompletionTests(unittest.TestCase):
         self.assertEqual(bad.status,"inconsistent_gram")
         self.assertEqual(bad.completion.count,1)
         self.assertIsNone(bad.result)
+
+    def test_completion_requires_one_connector_at_every_layer(self):
+        f,g = Frame("adx"),Frame("adx")
+        args = (("d",),("x",),("d",),((1,),))
+        local = g.C()*g.C("a")
+        foreign_empty = f.C()*g.C("a")
+        foreign_edge = f.C("a")*g.C("x")
+        # Isolate a foreign edge in an operation set on the outer connector.
+        altered = g.C("a")*g.C("x")
+        altered.operations.update(foreign_edge.operations)
+        self.assertIs(altered.operations.operator,g.connector)
+        valid = complete_relations(local,*args)
+        self.assertTrue(valid.verify())
+        self.assertEqual(g.state(valid.result),g.state(local))
+        for malformed in (foreign_empty,foreign_edge,altered):
+            with self.subTest(term=malformed):
+                self.assertIs(malformed.operator,g.connector)
+                with self.assertRaisesRegex(ValueError,"connector"):
+                    complete_relations(malformed,*args)
+                with self.assertRaisesRegex(ValueError,"connector"):
+                    complete_from_gram(malformed,*args[:3],((1,),))
+                forged = replace(valid,original=malformed,raw=malformed,result=malformed)
+                self.assertFalse(forged.verify())
+        # Numeric incidence alone deliberately ignores connector identity.
+        self.assertEqual(framed_gram(foreign_edge,("a",),("x",)),((2,),))
 
     def test_frame_validation_and_unrelated_edges(self):
         I,O,C = from_operator(lambda a,b: None)

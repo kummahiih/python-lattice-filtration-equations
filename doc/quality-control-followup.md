@@ -117,6 +117,24 @@ The example has no frozen edges: its outer connector is g's, but its empty opera
 
 **Paper impact.** The formal graph model fixes one connector. The defective input violates that premise; no change to the mathematical result is indicated.
 
+**Correction and verification (QC-13).** The reported empty foreign operation
+set reproduced `unique True` and then failed `Frame.state`. A regression test
+failed for all three malformed inputs before the correction: the empty foreign
+set, a nonempty mixed product, and a foreign frozen edge inserted into an
+otherwise local set. `_frame` now checks connector identity on the operation
+set and every frozen edge before incidence extraction. Both constructors and
+replay share this reader; forged completion records are rejected. The separate
+numerical `framed_gram` reader explicitly retains its graph-only domain. The
+same-connector completion remains usable by `Frame.state`. All ten graph
+completion unit tests and the chapter doctests passed on Python 3.12.16; all
+ten isolated standalone verifiers matched the QC-12 baseline byte for byte.
+The full Tests workflow (Python 3.10/3.12, audit, sample modules and Lean) must
+pass on the PR head before merge. Rendered review Markdown was not inspected.
+
+**Publication decision.** No paper, theorem, proof, published computational
+result or archive requires alteration: mixed connectors violate the formal
+fixed-connector premise; the finite incidence calculation is unchanged.
+
 ### QC-14
 
 **A direct factored Gram query returns approximate floats instead of exact rationals.** [quotient_restriction](https://github.com/kummahiih/python-lattice-filtration-equations/blob/bf88147392f3c23d0918c0417819f02dcb8a9154/src/lattice_filtration_equations/factored_lattice.py#L131-L143) divides the oracle's entries directly. The existing controls wrap the graph entry function in `LocalOracle`, which converts values to fractions. A direct integer-valued entry function is also natural for this API.

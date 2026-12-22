@@ -38,8 +38,11 @@ def _frame(term,rows,columns,unknown):
             or len(set(columns)) != len(columns)
             or len(set(unknown)) != len(unknown) or not set(unknown)<=set(rows)):
         raise ValueError("Expected distinct frame labels and a nonempty unknown subset")
-    if type(term) in (Identity,Zero):
+    if not isinstance(term,Category) or type(term) in (Identity,Zero):
         raise ValueError("Completion requires an ordinary partial term")
+    if (term.operations.operator is not term.operator
+            or any(edge.operator is not term.operator for edge in term.operations)):
+        raise ValueError("Expected all operations on the completion connector")
     if any(isinstance(v,Category) for v in rows+columns):
         raise ValueError("Frame labels must be ordinary vertices")
     for v in term.sinks | term.sources:
@@ -60,6 +63,8 @@ def framed_gram(term,rows,columns,regularizer=1):
 
     Unlike embed_equation, this frame is caller-specified. Edges from
     rows outside it are not included; edges out of it are rejected.
+    This numerical incidence reader does not certify connector coherence;
+    completion and replay validate that separately before extracting edges.
     """
     rows,columns = tuple(rows),tuple(columns)
     if (type(regularizer) is not int or regularizer<=0
