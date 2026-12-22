@@ -395,3 +395,9 @@ in cleared units, not continuous integration (CXXIII–CXXVIII).
 This project is released under the [MIT License](LICENSE). Third-party material retains its original license and copyright notices; see [lean/UPSTREAM-LICENSE](lean/UPSTREAM-LICENSE) for the upstream Lean material. Dependencies retain their respective licenses.
 
 **Python example sources:** [`__main__.py`](src/lattice_filtration_equations/__main__.py) · [`symbolic_shortest_path.py`](src/lattice_filtration_equations/symbolic_shortest_path.py) · [`symbolic_shortest_vector.py`](src/lattice_filtration_equations/symbolic_shortest_vector.py)
+
+## Quality control
+
+- [Quality-control review](doc/quality-control.md) — original findings, fixes and verification evidence.
+- [Second quality-control review](doc/quality-control-followup.md) — follow-up findings, priorities and paper-impact assessment.
+- [Dependency vulnerability assessment](doc/vulnerability-assessment.md) — dependency risks and CI audit controls.
