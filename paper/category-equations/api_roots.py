@@ -3,13 +3,17 @@
 Run with python paper/category-equations/api_roots.py after installing the
 repository. The independent graph and margin controls live in root_replay.py.
 """
-from itertools import combinations
+from itertools import combinations, product
 
-from lattice_filtration_equations.categorical_foundations import Frame
+from lattice_filtration_equations.categorical_foundations import Frame, State
 from lattice_filtration_equations.discard_roots import (
     ForcedRoot, compile_roots, delta, meet, seal, two_roots,
 )
+from lattice_filtration_equations.graph_completion import framed_gram
+from lattice_filtration_equations.optional_factor_examples import optional_product
 from lattice_filtration_equations.semantics import context_equal
+
+from replay import determinant, probe_signature, states
 
 from root_replay import (
     assignments, check, fibers, residual_cycles, sieve, subsets,
@@ -75,7 +79,31 @@ def prefix_check():
     check(len(decoded) == 384 and set(decoded) == set(assignments(graph)), steps)
 
 
+def context_check():
+    """Compare every ternary reading with the independent set calculation."""
+    frame = Frame("abc")
+    sides = [optional_product(frame, tuple(a for a in frame.labels if a != i) * 2)
+             for i in frame.labels]
+    total = 0
+    for support, edges in states(frame.labels):
+        term = frame.term(State(support, support, edges, True))
+        expected = probe_signature((support, edges), frame.labels)
+        for (left, right), value in zip(product(sides, repeat=2), expected, strict=True):
+            result = left * term * right
+            state = frame.state(result)
+            check(state.passes and state.sources == state.sinks, state)
+            labels = sorted(state.sources)
+            measured = determinant(framed_gram(result, labels, labels))
+            check(measured == value, (state, measured, value))
+            total += 1
+    check(total == 5103, total)
+
+
 def main():
+    for n in (2, 3):
+        frame, equation = fiber_equation(sieve(n), ())
+        check(not frame.labels and context_equal(equation(()), frame.C()), n)
+
     graph = sieve(12)
     total = 0
     for family in fibers(graph):
@@ -107,6 +135,8 @@ def main():
     print("N=18, both the cycle test and the root compiler reject the three assignments")
     prefix_check()
     print("N=30, one prerequisite arrow gives 384 distinct assignments")
+    context_check()
+    print("The 5103 optional-product readings match the independent calculation")
 
 
 if __name__ == "__main__":

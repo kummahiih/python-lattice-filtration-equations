@@ -65,10 +65,10 @@ Cutoff & Flexible children & Compatible selections & One direct equation?\\
 \bottomrule
 \end{tabular*}
 \end{center}
-A tick means that the child chose 3. Could the number of possible parents explain the change? Every flexible child has the same two choices at both cutoffs. The difficulty comes from requiring \emph{exactly one} tick across three children. A change of coordinates restores an equation, but changes the meaning of its roots.
+A tick means that a flexible child chose 3. Could the number of possible parents explain the change? Every flexible child has the same two choices at both cutoffs. The difficulty comes from requiring \emph{exactly one} tick across three children. A change of coordinates restores an equation, but changes the meaning of its roots.
 
 \sub{What comes from where}
-The six articles supply the mathematical problems and the cited results. The flat-selection calculus comes from the repository's later API examples. This chapter uses it to ask a further question about each problem. Sections 1--6 develop the criterion and examples. Sections 7--12 compare what the roots retain in the other five papers. Two supplementary results study determinant measurements on words. These deductions have written proofs here. We make no claim of priority.
+The six articles supply the mathematical problems and the cited results. The flat-selection calculus comes from the repository's API examples. This chapter uses it to ask a further question about each problem. Sections 1--6 develop the criterion and examples. Sections 7--12 compare what the roots retain in the other five papers. Sections 14--15 study determinant measurements on words. These deductions have written proofs here. We make no claim of priority.
 
 \topic{The API examples}{How to prescribe two roots}
 Fix a finite nonempty label set \(U\) and a connector. Write \(C(S)\) for the term exposing the labels of \(S\) on both sides, with no arrows. Such terms are \emph{flat}. Write \(Z=C()\) for the ordinary empty term. A root is a flat \(X=C(S)\) making \(F(X)=Z\), including equality of the exposed ports. The root language uses ordinary constants without identity ports and the three operations \(+,-,*\). Union and discard act on each interface and on the arrows. Multiplication keeps existing arrows, adds the rectangle from the left term's right ports to the right term's left ports, and retains the outer interfaces.
@@ -161,13 +161,15 @@ All these assignments attain the minimum \(2\pi(\sqrt N)+2\) binary products in 
 At \(N=12\), moving only 6 from parent 2 to 3 changes the two-walker conditional mass on even labels from \(14/47\) to \(45/182\) \art{S}{, App.\ A}. Moving 12 instead gives the \emph{same} second law at every label. Which assignments give exactly that law?
 
 \topic{The sieve equation}{Alternating cycles decide representability}
+At \(N=2,3\) the incidence frame is empty. Its sole assignment is the empty selection, accepted by the constant equation \(Z=Z\). In the following argument take \(N\ge4\).
+
 Suppose an exact labelled law~\eqref{eq:walk} is feasible in the one-parent family. Since \(d_1=N-1\), it fixes every degree through \(d_v=(N-1)(u_v/u_1)^{1/k}\). A composite has degree two. Each active prime \(p\) has degree one plus its number of children. The compatible assignments are therefore precisely the binary solutions
 \begin{equation}
    \sum_{p\in P_m}x_{pm}=1\quad\text{for each composite }m,\qquad
    \sum_{m:\ p\in P_m}x_{pm}=d_p-1\quad\text{for each active }p .
  \label{eq:margins}
 \end{equation}
-A selection contains one label \((p,m)\) per chosen incidence. A root must enforce all constraints, including the first group. There is no promise that a proposed selection is already an assignment.
+A selection contains one label \((p,m)\) per chosen incidence. The equation must enforce both groups of constraints. There is no promise that a proposed selection is already an assignment.
 
 \key{Corollary 2 (cycle criterion).}
 Take one feasible assignment \(a\) and orient its selected incidences from prime to child and the other eligible incidences from child to prime. The compatible assignments are exactly the roots of a direct equation if and only if distinct simple directed cycles of this graph are edge-disjoint. Cycles are counted up to the choice of starting vertex.
@@ -187,7 +189,7 @@ Thus equal cycle lengths enter the canonical filtration together, in increasing 
 Even exact labelled laws at every \(k\ge2\) cannot separate these \(2^c\) assignments. Given the base and cycles, one yes-or-no edge query on each cycle recovers the assignment. Fewer than \(c\) such queries cannot guarantee recovery, since a binary decision tree of depth below \(c\) has fewer than \(2^c\) leaves.
 
 \topic{Sharp cutoffs}{Three cutoffs and two encodings}
-At \(N=12,18\), the only active primes are \(2,3\). A child is flexible precisely when it is a multiple of 6. With exactly one flexible child assigned to 3, the named degrees and agreements are as follows for two walkers.
+At each of \(N=12\) and \(N=18\), the only active primes are \(2,3\). A child is flexible precisely when it is a multiple of 6. With exactly one flexible child assigned to 3, the named degrees and agreements are as follows for two walkers.
 \begin{center}
 \begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lcccl@{}}
 \toprule
@@ -353,7 +355,7 @@ Use~\eqref{eq:two}. The mixed proposal \((2,1)\) leaves exactly \(R_2\to D_2\). 
 \sub{A useful boundary of the method}
 For threshold labels, majority of selections encodes coordinatewise median of counts. Chapter CCIII gives a strict obstruction. With exact fill at most eight, increasing counts and whole-unit displays \((0,0,1)\), the vectors \((0,3,5),(1,2,5),(1,3,4)\) are feasible. Their median \((1,3,5)\) needs nine outcomes. No direct threshold equation can have just the feasible vectors as roots.
 
-For a finite sorted table \(c_0,\ldots,c_r\), label each step \(i\) by the signed change \(c_i-c_{i-1}\). The path equation of Section 5 allows exactly prefixes. The decoded root at step \(j\) is \(c_0+\sum_{i=1}^j(c_i-c_{i-1})=c_j\). The path enforces order. The initial vector and differences carry the arithmetic. The independent paths for sieve parents in Section 5 were built directly from eligible divisors.
+For a finite nonempty sorted table \(c_0,\ldots,c_r\), label each step \(i\) by the signed change \(c_i-c_{i-1}\). The path equation of Section 5 allows exactly prefixes. The decoded root at step \(j\) is \(c_0+\sum_{i=1}^j(c_i-c_{i-1})=c_j\). The path enforces order. The initial vector and differences carry the arithmetic. The independent paths for sieve parents in Section 5 were built directly from eligible divisors.
 
 
 \topic{Dyadic roots}{An integral lattice of changes}
@@ -491,7 +493,7 @@ Missing arrow, full frame & \(n^2+(n-1)^2\) & 13\\
 \end{tabular*}
 \end{minipage}
 \end{center}
-For the determinant calculation, Cauchy--Binet on \([I\mid M]\) gives the sum of squares of all minors of \(M\), including the empty minor. A complete \(m\)-by-\(m\) matrix contributes \(1+m^2\). Removing one entry leaves \(n^2-1\) ones and exactly \((n-1)^2\) nonzero minors of order two, each of absolute value one. They use the exceptional row and column. The rank is at most two.
+Cauchy--Binet on \([I\mid M]\) gives the sum of squares of all minors of \(M\), including the empty minor. A complete \(m\)-by-\(m\) matrix contributes \(1+m^2\). Removing one entry leaves \(n^2-1\) ones and exactly \((n-1)^2\) nonzero minors of order two, each of absolute value one. They use the exceptional row and column. The rank is at most two.
 
 The three readings are distinct for \(n\ge3\). The diagonal identifies the support and loops, and the other readings identify the remaining arrows. Conversely, equal states remain equal in every product by~\eqref{eq:product}.\fin
 
@@ -551,14 +553,14 @@ Full-support ternary words of length at most six & 732\\
 \bottomrule
 \end{tabular*}
 \end{center}
-For each eligibility graph every child has a nonempty set of possible parents. In each fibre the test compares \emph{every} feasible representative with the same majority calculation. This checks the small instances independently of the choice of base. The executable chapter also uses the actual category API with a fixed connector and compares both arrows and ports.
+For each eligibility graph every child has a nonempty set of possible parents. In each fibre the test compares \emph{every} feasible representative with the same majority calculation. This checks the small instances independently of the choice of base. The API check uses the repository's actual products and compares both arrows and ports. It also recomputes all 5,103 context readings from the resulting terms.
 
 \sub{Mathematical dependencies}
 The independent binary choices of Theorem 1 have a second explanation in Boolean constraint theory \art{B}{}. For binary vectors,
 \[
            x\oplus y\oplus z=x+y+z-2\,\mathrm{maj}(x,y,z).
 \]
-Thus majority closure in \(Ax=b\) entails closure under ternary exclusive-or as well. This is the known width-two affine setting. The minimal-change proof produces the concrete equation and links its coordinates to the sieve. The specific claims to examine for independent publication are the prime-component criterion and the first cutoffs.
+Thus majority closure in \(Ax=b\) entails closure under ternary exclusive-or as well. This is the known width-two affine setting. The minimal-change proof produces the concrete equation and links its coordinates to the sieve. The additional conclusions specific to prime parents are the component criterion and the first cutoffs.
 
 The Lean files cover a model of the local implications and the supplementary context calculation. The classification of prime components, the analytic estimates, the interpolation argument and the contextual determinant evaluations are outside those model proofs. The finite computations do not certify general theorems.
 
