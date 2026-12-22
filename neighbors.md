@@ -525,6 +525,19 @@ bits, with no auxiliary variables.
   vertex-pancyclic. A directed four-cycle and its two chords already
   yield overlapping triangles. The paper gives a direct linear search
   retaining the child labels and handles parallel copies separately.
+- Peter M. Gibson, [A bound for the number of tournaments with specified
+  scores](https://dblp.org/rec/journals/jct/Gibson84), *Journal of Combinatorial
+  Theory, Series B* 36 (1984), 240–243. The six variable children in the
+  sharp example give a tournament on four labelled vertices with sorted
+  scores 1, 1, 2, 2. Its four realizations are an equality case of
+  Gibson's bound for strong score vectors.
+- H. J. Ryser's triangle-reversal theorem, stated as Theorem 1 in
+  [Guiduli, Gyárfás, Thomassé and Weidl](https://people.cs.uchicago.edu/~laci/students/guiduli.dir/barry-tournaments.pdf),
+  connects tournaments with the same labelled scores. Join two rows of
+  the draft's six-column table when a triangle reversal connects them.
+  The resulting interchange graph is a square. Nevertheless the vote
+  on the actual child choices leaves the fibre. Abstract adjacency
+  alone cannot certify closure in the given coordinates.
 - Andreas Paffenholz, [Faces of Birkhoff Polytopes](https://arxiv.org/abs/1304.3948),
   discussion following Lemma 4.3. Two perfect matchings give a cubical
   minimal face via their alternating cycles. The sieve question concerns
@@ -540,7 +553,8 @@ bits, with no auxiliary variables.
 On 22 December 2026 the search covered web-indexed papers, primary
 manuscripts and arXiv full text. Search terms included global cardinality
 filtering, flexible b-matchings, directed cacti, arc-disjoint cycles in
-semicomplete digraphs, cubical matching faces, bijunctive relations and
+semicomplete digraphs, tournament scores and interchanges, cubical
+matching faces, bijunctive relations and
 majority closure of prescribed-degree assignments.
 
 The sources above account for substantial parts of the algorithm.
