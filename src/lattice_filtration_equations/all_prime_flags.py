@@ -6,6 +6,7 @@ A failed bound and an impossible canonical line are distinct outcomes.
 
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_fraction, native_rational
 from math import gcd, isqrt, lcm
 
 from sympy import Matrix, eye
@@ -70,9 +71,10 @@ class GlobalMiddle:
 
 def global_middle(scale, *paths):
     """Greatest compatible sublattice of the standard middle lattice at every prime."""
+    scale = native_rational(scale)
     if type(scale) not in (int, Fraction) or scale <= 0:
         raise ValueError("Expected a positive rational scale")
-    scale = Fraction(scale)
+    scale = native_fraction(scale)
     if not paths or any(type(x) is not KernelPath or len(x.steps) != 2 for x in paths):
         raise ValueError("Expected two-step paths")
     f, g = paths[0].steps

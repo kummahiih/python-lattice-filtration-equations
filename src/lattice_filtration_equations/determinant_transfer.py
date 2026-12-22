@@ -5,6 +5,7 @@ constructs a Rallis operator, a space of automorphic forms or a theta lift.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction, native_rational
 from math import prod
 
 from .advanced_examples import matmul
@@ -18,9 +19,12 @@ from .weighted_kernels import MeasuredSet, WeightedKernel
 
 
 def _positive(x):
-    if type(x) not in (int, F) or x <= 0:
+    if type(x) not in (int, F):
         raise ValueError("Expected a positive rational scalar")
-    return F(x)
+    x = native_fraction(x)
+    if x <= 0:
+        raise ValueError("Expected a positive rational scalar")
+    return x
 
 
 @dataclass(frozen=True)
@@ -36,6 +40,7 @@ class TraceData:
         """Algebraic multiplicity of a supplied rational eigenvalue."""
         if type(root) not in (int, F):
             raise ValueError("Expected a rational root candidate")
+        root = native_rational(root)
         coeffs = self.coefficients
         count = 0
         while len(coeffs) > 1:

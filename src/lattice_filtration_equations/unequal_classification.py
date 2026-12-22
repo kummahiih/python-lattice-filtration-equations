@@ -5,6 +5,7 @@ doc/unequal-family-classification.md. No bounded search is used.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 
 from sympy import ImmutableMatrix, symbols, expand
 from category_equations import from_operator
@@ -16,7 +17,7 @@ from .semantics import context_equal
 def _exact(x):
     if type(x) not in (int, F):
         raise ValueError("Expected integer or Fraction parameters")
-    return F(x)
+    return native_fraction(x)
 
 
 def verify_universal_identities():

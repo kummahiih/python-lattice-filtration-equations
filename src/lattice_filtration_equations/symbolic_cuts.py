@@ -1,6 +1,7 @@
 """Exact group-level cuts, signed witnesses and full incidence quotients."""
 from dataclasses import dataclass, replace
 from fractions import Fraction as F
+from ._rational import native_fraction
 from math import gcd, lcm
 from types import MappingProxyType
 
@@ -32,7 +33,7 @@ def minimum_cut(matrix):
         raise ValueError("expected square graph with at least two vertices")
     if any(type(x) not in (int, F) for row in matrix for x in row):
         raise TypeError("expected exact rational capacities")
-    a = [list(map(F, row)) for row in matrix]
+    a = [list(map(native_fraction, row)) for row in matrix]
     if any(a[i][i] != 0 for i in range(n)) or any(
         a[i][j] < 0 or a[i][j] != a[j][i]
         for i in range(n) for j in range(i)):

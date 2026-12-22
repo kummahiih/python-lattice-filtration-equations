@@ -1,6 +1,7 @@
 """Exact local queries on unexpanded factored lattice families."""
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_fraction, native_rational
 
 
 @dataclass(frozen=True)
@@ -12,6 +13,7 @@ class Family:
     t: int = 0
 
     def __post_init__(self):
+        object.__setattr__(self, "rho", native_rational(self.rho))
         if (self.kind not in ("F", "B", "S") or type(self.n) is not int
                 or self.n < 2 or type(self.rho) not in (int, Fraction)
                 or self.rho <= 0 or type(self.t) is not int
@@ -116,7 +118,7 @@ class LocalOracle:
     def __call__(self, i, j):
         key = (min(i, j), max(i, j))
         if key not in self.requested:
-            self.requested[key] = Fraction(self._entry(*key))
+            self.requested[key] = native_fraction(self._entry(*key))
         return self.requested[key]
 
 

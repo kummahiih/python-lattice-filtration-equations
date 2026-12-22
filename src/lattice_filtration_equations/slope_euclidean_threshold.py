@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_rational
 from math import prod
 
 from category_equations import from_operator
@@ -20,7 +21,8 @@ class EuclideanThreshold:
 
 def orthogonal_threshold(diagonal, lambda_sq, vectors=()):
     """Check supplied vectors in a diagonal Gram, with exact squared units."""
-    ds, vectors = tuple(diagonal), tuple(tuple(x) for x in vectors)
+    ds, vectors = tuple(map(native_rational, diagonal)), tuple(tuple(x) for x in vectors)
+    lambda_sq = native_rational(lambda_sq)
     if any(type(x) not in (int, Fraction) or x <= 0 for x in (*ds, lambda_sq)):
         raise ValueError("Expected positive exact squared quantities")
     if any(len(v) != len(ds) or any(type(c) is not int for c in v) for v in vectors):

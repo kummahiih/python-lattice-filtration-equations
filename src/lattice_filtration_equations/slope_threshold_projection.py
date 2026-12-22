@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_rational
 from itertools import combinations
 
 from .transformations import Lattice, LatticeMap, TransformationDiagram
@@ -26,6 +27,7 @@ def _validate(exponents, t):
 def orthogonal_cut(exponents, t):
     """Check all coordinate candidates against the Cauchy–Binet rank bound."""
     exponents = _validate(exponents, t)
+    t = native_rational(t)
     n = len(exponents)
     ordered = sorted(exponents)
     rank_best = tuple(-sum(ordered[:r]) - t*r for r in range(n+1))
@@ -54,6 +56,7 @@ class ProjectionWitness:
 def projection_witness(exponents, t, axes, cut):
     """Check a nonzero coordinate source and a coordinate cut with nonzero quotient."""
     exponents = _validate(exponents, t)
+    t = native_rational(t)
     n = len(exponents)
     axes, cut = tuple(axes), tuple(cut)
     for indices in (axes, cut):

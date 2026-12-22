@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational
 from itertools import accumulate
 from math import prod
 
@@ -22,7 +23,8 @@ class ProductWitness:
 
 def normalized_product(nd_sq, threshold_sq):
     """Check (11.2)'s algebra from supplied nondecreasing squared slots."""
-    nd_sq = tuple(nd_sq)
+    nd_sq = tuple(map(native_rational, nd_sq))
+    threshold_sq = native_rational(threshold_sq)
     if not nd_sq or any(type(x) not in (int, F) or x <= 0 for x in (*nd_sq, threshold_sq)):
         raise ValueError("Expected positive exact squared quantities")
     if any(a > b for a, b in zip(nd_sq, nd_sq[1:])):

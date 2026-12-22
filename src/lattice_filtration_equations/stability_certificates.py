@@ -5,6 +5,7 @@ norm or implicit assumption that an exterior vector is decomposable.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import combinations, islice, product
 from math import gcd, isqrt, lcm, prod
 
@@ -30,7 +31,7 @@ def _budget(value):
 def _exact(value):
     if type(value) not in (int,F):
         raise ValueError("Expected exact rational")
-    return F(value)
+    return native_fraction(value)
 
 
 def root_gram(n):

@@ -5,6 +5,7 @@ cryptographic instance construction, or quantum procedure is involved.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import islice,product
 from math import isqrt,prod
 from .transformations import Lattice
@@ -28,7 +29,7 @@ def _coords(values,n,integer=False):
     allowed = (int,) if integer else (int,F)
     if len(a)!=n or any(type(x) not in allowed for x in a):
         raise ValueError("Expected exact coefficient coordinates of the specified rank")
-    return a if integer else tuple(map(F,a))
+    return a if integer else tuple(map(native_fraction,a))
 
 
 def distance_squared(lattice,left,right):
@@ -64,7 +65,7 @@ def _points(intervals):
 
 def _extend(basis,x):
     """Incremental rational row echelon independence check."""
-    v = list(map(F,x))
+    v = list(map(native_fraction,x))
     for j,w in basis:
         a = v[j]
         if a:

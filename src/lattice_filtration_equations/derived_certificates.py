@@ -6,6 +6,7 @@ specific volume identities, with exact geometric and arithmetic checks.
 """
 from dataclasses import dataclass,replace
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import islice
 from .transformations import (
     Lattice,LatticeMap,Quotient,identity_matrix,matmul,transpose,prefix_quotient,
@@ -19,7 +20,7 @@ from .factored_certificates import FactoredForm,certify_factored_polygon
 def _exact(value):
     if type(value) not in (int,F):
         raise ValueError("Expected exact rational value")
-    return F(value)
+    return native_fraction(value)
 
 
 def _basis(lattice,rows):

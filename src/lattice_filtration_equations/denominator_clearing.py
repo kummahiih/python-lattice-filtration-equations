@@ -4,6 +4,7 @@ Rational coordinate models over Z_(p), not the full complex IndexLe.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 
 from .advanced_examples import matmul
 from .dual_examples import determinant
@@ -17,7 +18,7 @@ def _matrix(rows):
         raise ValueError("Expected a nonempty matrix with one or two columns")
     if any(type(x) not in (int, F) for row in a for x in row):
         raise ValueError("Expected exact rational matrix entries")
-    return tuple(tuple(F(x) for x in row) for row in a)
+    return tuple(tuple(native_fraction(x) for x in row) for row in a)
 
 
 def _prime(p):

@@ -7,6 +7,7 @@ composition of a specified path is a separate, checked interpretation.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from types import MappingProxyType
 from collections import deque
 from functools import reduce
@@ -30,7 +31,7 @@ def exact_matrix(matrix, rows, columns):
         raise ValueError("Matrix shape does not match domain and codomain")
     if any(type(x) not in (int,F) for row in m for x in row):
         raise ValueError("Expected exact integers or Fractions")
-    return tuple(tuple(F(x) for x in row) for row in m)
+    return tuple(tuple(native_fraction(x) for x in row) for row in m)
 
 
 @dataclass(frozen=True)

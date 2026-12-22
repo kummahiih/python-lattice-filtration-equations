@@ -6,12 +6,13 @@ Rational inputs are integers or Fraction values, not floats.
 """
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_fraction
 
 
 def _exact(value):
     if type(value) not in (int, Fraction):
         raise TypeError("expected an exact integer or Fraction")
-    return Fraction(value)
+    return native_fraction(value)
 
 
 def weighted_dot(left, right):

@@ -1,6 +1,7 @@
 """CXXVII: exact orthogonal lattice quantization and normalized moments."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational
 from math import gcd, prod
 
 from .cell_concentration import _orthogonal_diagonal
@@ -16,6 +17,7 @@ class NormalizedSecondMoment:
     degree: int
 
     def __post_init__(self):
+        object.__setattr__(self, "radicand", native_rational(self.radicand))
         if (type(self.radicand) not in (int, F) or self.radicand <= 0
                 or type(self.degree) is not int or self.degree <= 0):
             raise ValueError("Expected a positive rational radicand and integer degree")
@@ -26,6 +28,7 @@ class NormalizedSecondMoment:
         if type(other) is not NormalizedSecondMoment:
             if type(other) not in (int, F):
                 raise ValueError("Expected a normalized moment or exact rational")
+            other = native_rational(other)
             if other <= 0:
                 return 1
             other = NormalizedSecondMoment(F(other), 1)

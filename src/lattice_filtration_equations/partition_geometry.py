@@ -6,6 +6,7 @@ sorting, representation-theory construction, or canonical flag search.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import accumulate, combinations_with_replacement, islice
 from math import comb, prod
 
@@ -23,7 +24,7 @@ def _rank(n):
 def _exact(value):
     if type(value) not in (int,F):
         raise ValueError("Expected exact rational values")
-    return F(value)
+    return native_fraction(value)
 
 
 def _profile(values, n=None):

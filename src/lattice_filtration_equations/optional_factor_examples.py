@@ -3,6 +3,7 @@
 The word model is a reference for singleton factors, not a replacement
 for the upstream operators. All metrics are on an explicit fixed frame.
 """
+from ._rational import native_rational
 from functools import reduce
 from itertools import product
 from operator import mul
@@ -237,7 +238,7 @@ def min_gram_solve(degrees, rhs):
     """Apply the inverse to one vector in linear exact-rational operations."""
     from fractions import Fraction as F
     d = _degrees(degrees)
-    b = tuple(rhs)
+    b = tuple(map(native_rational, rhs))
     if len(b) != len(d) or any(type(v) not in (int,F) for v in b):
         raise ValueError("Expected one exact rational per degree")
     if not d:

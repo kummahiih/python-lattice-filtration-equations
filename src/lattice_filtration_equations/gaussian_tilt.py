@@ -2,6 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction as F
+from ._rational import native_rational
 
 from category_equations import from_operator
 from .semantics import context_equal
@@ -47,6 +48,7 @@ def square_witness(z=(F(3, 2), F(-1, 2))):
     w = (F(1, 2), F(-1, 4))
     if len(z) != 2 or any(type(v) not in (int, F) for v in z):
         raise ValueError("Expected an exact rational plane vector")
+    z = tuple(map(native_rational, z))
     norm_w = sum(v*v for v in w)
     original = -sum(v*v for v in z) + 2*sum(v*t for v, t in zip(z, w))
     translated = -sum((v-t)**2 for v, t in zip(z, w)) + norm_w

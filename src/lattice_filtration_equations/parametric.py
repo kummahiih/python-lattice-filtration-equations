@@ -6,6 +6,7 @@ symbolic inequality solver is claimed.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import combinations
 from functools import reduce
 from operator import mul
@@ -33,7 +34,7 @@ def _same(a, b):
 def _exact(value):
     if type(value) not in (int, F):
         raise ValueError("Expected integer or Fraction parameters")
-    return F(value)
+    return native_fraction(value)
 
 
 def _fraction(value):

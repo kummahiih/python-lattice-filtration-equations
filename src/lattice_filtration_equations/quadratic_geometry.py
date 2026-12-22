@@ -5,6 +5,7 @@ coordinates. No general number field, ideal discovery or window solver.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from math import isqrt
 from itertools import islice
 
@@ -13,7 +14,7 @@ def _pair(values):
     v = tuple(islice(values, 3))
     if len(v) != 2 or any(type(x) not in (int, F) for x in v):
         raise ValueError("Expected two exact rational coordinates")
-    return tuple(map(F, v))
+    return tuple(map(native_fraction, v))
 
 
 def _basis(values):

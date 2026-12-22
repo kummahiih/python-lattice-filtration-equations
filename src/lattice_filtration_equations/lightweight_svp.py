@@ -1,6 +1,7 @@
 """CVII: small first-minimum certificates, without a polygon or exterior powers."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational
 from itertools import islice
 from math import ceil
 from .transformations import Lattice,identity_matrix
@@ -47,7 +48,7 @@ class FirstMinimumCertificate:
         q = distance_squared(L,v,(0,)*L.rank)
         lower = delta
         if self.scale is not None:
-            t = self.scale
+            t = native_rational(self.scale)
             if type(t) not in (int,F) or t<=0:
                 raise ValueError("Expected positive exact scale")
             if not form_order(_scaled_identity(L.rank,t),L.gram,max_entries=max_entries):

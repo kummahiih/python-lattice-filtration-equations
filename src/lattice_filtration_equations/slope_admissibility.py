@@ -1,6 +1,7 @@
 """CXXXIV: exact canonical polygon filters and certified norm-volume bounds."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from math import prod
 
 from sympy import Matrix, ZZ
@@ -12,9 +13,12 @@ from .transformations import Lattice, LatticeMap
 
 
 def _positive(value):
-    if type(value) not in (int, F) or value <= 0:
+    if type(value) not in (int, F):
         raise ValueError("Expected positive exact squared norm bound")
-    return F(value)
+    value = native_fraction(value)
+    if value <= 0:
+        raise ValueError("Expected positive exact squared norm bound")
+    return value
 
 
 def _budget(source, target, max_entries):

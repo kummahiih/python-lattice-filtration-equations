@@ -1,6 +1,7 @@
 """CV: quadratic-content rounding and portfolios of checked length proofs."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import islice
 from math import gcd,lcm
 from .transformations import Lattice,LatticeMap
@@ -11,7 +12,7 @@ from .length_synthesis import synthesize_lengths,synthesize_incidence_lengths,_i
 
 
 def _content(coefficients):
-    a = tuple(F(x) for x in coefficients)
+    a = tuple(native_fraction(x) for x in coefficients)
     den = lcm(*(x.denominator for x in a))
     return F(gcd(*(int(x*den) for x in a)),den)
 

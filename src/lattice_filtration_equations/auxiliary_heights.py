@@ -5,6 +5,7 @@ always allowed. Extra injective maps may have larger target lattices.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from math import prod
 
 from .advanced_examples import matmul, transpose
@@ -20,7 +21,7 @@ from .transformations import Lattice, exact_matrix, identity_matrix
 def _nonzero(x):
     if type(x) not in (int, F) or not x:
         raise ValueError("Expected a nonzero integer or Fraction")
-    return F(x)
+    return native_fraction(x)
 
 
 def _valuation(x, p):

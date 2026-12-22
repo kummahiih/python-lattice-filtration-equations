@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational
 from math import prod
 
 from category_equations import from_operator
@@ -10,7 +11,8 @@ from .semantics import context_equal
 
 def place_factors(determinants, weights, ideal_norm=1):
     """Return exp(-2*N*degree) in exact supplied determinant coordinates."""
-    determinants, weights = tuple(determinants), tuple(weights)
+    determinants, weights = tuple(map(native_rational, determinants)), tuple(weights)
+    ideal_norm = native_rational(ideal_norm)
     if (not determinants or len(determinants) != len(weights)
             or any(type(w) is not int or w not in (1, 2) for w in weights)):
         raise ValueError("Expected one real/complex weight for each determinant")

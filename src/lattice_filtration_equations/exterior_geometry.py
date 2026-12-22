@@ -5,6 +5,7 @@ complement is in the dual coefficient basis, not a metric Hodge star.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import combinations, islice
 from math import comb, gcd
 from .dual_examples import RationalStage, determinant, restricted_gram
@@ -36,7 +37,7 @@ def _rows(vectors, n, k):
         raise ValueError("Wrong number or dimension of vectors")
     if any(type(x) not in (int,F) for v in rows for x in v):
         raise ValueError("Expected exact rational coordinates")
-    return tuple(tuple(map(F,v)) for v in rows)
+    return tuple(tuple(map(native_fraction,v)) for v in rows)
 
 
 def _minor(a, i, j):
@@ -115,7 +116,7 @@ class ExteriorPower:
             if type(x) not in (int,F):
                 raise ValueError("Expected exact rational exterior coefficients")
             if x:
-                out[s] = F(x)
+                out[s] = native_fraction(x)
         return out
 
     def inner(self, left, right, *, max_pairs=1_000_000):

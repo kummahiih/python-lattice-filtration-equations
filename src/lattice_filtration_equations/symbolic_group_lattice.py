@@ -7,6 +7,7 @@ disjoint namespaces. No connector callback is evaluated.
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from fractions import Fraction
+from ._rational import native_fraction
 from itertools import product
 from math import prod
 from types import MappingProxyType
@@ -84,7 +85,7 @@ class FactoredDeterminant:
 
 def _det(matrix):
     """Exact elimination on the small group-constant Gram only."""
-    a = [list(map(Fraction, row)) for row in matrix]
+    a = [list(map(native_fraction, row)) for row in matrix]
     result = Fraction(1)
     for i in range(len(a)):
         # The matrix here is positive definite, so pivots are positive.

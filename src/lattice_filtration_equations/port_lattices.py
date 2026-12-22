@@ -6,6 +6,7 @@ All Smith lists omit units. The empty product is one.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_rational
 from math import lcm, prod
 
 from sympy import Matrix, ZZ, eye, zeros
@@ -48,7 +49,7 @@ def _matrix(rows, width=None):
         width = len(rows)
     if any(len(row) != width or any(type(x) not in (int, F) for x in row) for row in rows):
         raise ValueError("Expected an exact matrix with the specified shape")
-    return Matrix(len(rows), width, [x for row in rows for x in row])
+    return Matrix(len(rows), width, [native_rational(x) for row in rows for x in row])
 
 
 def _indices(vertices, size):
@@ -129,6 +130,7 @@ class PortLattice:
 
     def mass_response(self, mass):
         """Schur complement after adding the same nonnegative mass at every vertex."""
+        mass = native_rational(mass)
         if type(mass) not in (int, F) or mass < 0:
             raise ValueError("Expected nonnegative exact mass")
         b = len(self.ports)

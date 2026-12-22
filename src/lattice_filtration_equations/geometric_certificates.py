@@ -5,6 +5,7 @@ not the paper's general Hermitian Weyl-module construction or a solver.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from itertools import islice
 from math import comb
 from .dual_examples import determinant, restricted_gram
@@ -21,7 +22,7 @@ def _budget(value):
 def _exact(value):
     if type(value) not in (int,F):
         raise ValueError("Expected exact rational values")
-    return F(value)
+    return native_fraction(value)
 
 
 def _matrix(values,n):

@@ -6,6 +6,7 @@ The three input lattices are local at one specified rational prime.
 
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_fraction
 from math import gcd, isqrt, lcm, prod
 
 from sympy import Matrix, ZZ, diag
@@ -29,7 +30,7 @@ class KernelPath:
         if any(a.target != b.source for a, b in zip(steps, steps[1:])):
             raise ValueError("Kernel path has incompatible intermediate spaces")
         object.__setattr__(self, "steps", steps)
-        object.__setattr__(self, "coefficient", Fraction(self.coefficient))
+        object.__setattr__(self, "coefficient", native_fraction(self.coefficient))
 
 
 @dataclass(frozen=True)

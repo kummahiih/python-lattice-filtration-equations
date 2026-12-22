@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction, native_rational
 
 from .degree_laws import index_identity
 from .slope_module_bridge import coordinate_closure
@@ -12,9 +13,10 @@ def compare_normalized_det(det_sq, rank, threshold_power, a):
     """Compare det^(1/rank) to a positive threshold with lambda^(2*a) supplied."""
     if type(rank) is not int or rank < 1 or type(a) is not int or a < 1:
         raise ValueError("Expected positive integral rank and exponent")
+    det_sq, threshold_power = map(native_rational, (det_sq, threshold_power))
     if any(type(x) not in (int, F) or x <= 0 for x in (det_sq, threshold_power)):
         raise ValueError("Expected positive exact determinant and threshold powers")
-    left, right = F(det_sq)**a, F(threshold_power)**rank
+    left, right = native_fraction(det_sq)**a, native_fraction(threshold_power)**rank
     return (left > right) - (left < right)
 
 

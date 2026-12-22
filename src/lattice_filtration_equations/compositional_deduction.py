@@ -6,6 +6,7 @@ it adds deduced frozen edges and restores the original interfaces.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 from functools import reduce
 from itertools import product
 from math import lcm
@@ -62,7 +63,7 @@ def eliminate_unknowns(originals,positions):
     if not originals:
         return ()
     n,m = len(originals[0].coefficients),len(originals[0].residual)
-    work = [list(map(F,p.coefficients+p.residual+p.weights)) for p in originals]
+    work = [list(map(native_fraction,p.coefficients+p.residual+p.weights)) for p in originals]
     pivot = 0
     for col in positions:
         found = next((i for i in range(pivot,len(work)) if work[i][col]),None)

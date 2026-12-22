@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction
+from ._rational import native_rational
 from itertools import accumulate, groupby
 
 from category_equations import from_operator
@@ -24,7 +25,7 @@ def polygon_slice(slopes, thresholds):
     Slopes are already supplied; they can be rational degree units.
     The input is not a lattice or a proof that a polygon is canonical.
     """
-    slopes, thresholds = tuple(slopes), tuple(thresholds)
+    slopes, thresholds = tuple(map(native_rational, slopes)), tuple(map(native_rational, thresholds))
     if not slopes or not all(type(x) in (int, Fraction) for x in slopes + thresholds):
         raise ValueError("Expected nonempty exact slopes and exact thresholds")
     if any(a < b for a, b in zip(slopes, slopes[1:])):

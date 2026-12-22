@@ -7,6 +7,7 @@ No bounded search result is used as evidence of semistability.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
+from ._rational import native_fraction
 
 from sympy import ImmutableMatrix, symbols, cancel
 from category_equations import from_operator
@@ -27,7 +28,7 @@ def _basis(sign):
 def _exact(value):
     if type(value) not in (int,F):
         raise ValueError("Expected integer or Fraction parameters")
-    return F(value)
+    return native_fraction(value)
 
 
 def _same(a,b):

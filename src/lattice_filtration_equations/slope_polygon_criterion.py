@@ -1,6 +1,7 @@
 """XXXVI: exact checks of a supplied polygon certificate (Lemma 10.11)."""
 
 from fractions import Fraction
+from ._rational import native_rational
 from itertools import accumulate
 from math import prod
 
@@ -16,7 +17,7 @@ def _positive_exact(value):
 
 def failed_concavity(values):
     """Interior ranks where negative half-log of the profile is not concave."""
-    values = tuple(values)
+    values = tuple(map(native_rational, values))
     if not values or not all(_positive_exact(v) for v in values):
         raise ValueError("Expected positive exact squared-covolume values")
     return tuple(g for g in range(1, len(values) - 1)
@@ -25,6 +26,7 @@ def failed_concavity(values):
 
 def strict_local(value, left, right):
     """Check only the strict comparison, with no global guarantee."""
+    value, left, right = map(native_rational, (value, left, right))
     if not all(_positive_exact(v) for v in (value, left, right)):
         raise ValueError("Expected positive exact squared-covolume values")
     return value**2 < left*right
@@ -37,7 +39,7 @@ def certify_candidates(rank_minima, cap, candidates):
     supplied numbers; it cannot establish that the minima are global or
     that candidates are realized by saturated sublattices.
     """
-    minima, cap, candidates = tuple(rank_minima), tuple(cap), tuple(candidates)
+    minima, cap, candidates = tuple(map(native_rational, rank_minima)), tuple(map(native_rational, cap)), tuple((g, native_rational(v)) for g, v in candidates)
     if len(minima) != len(cap) or not minima or minima[0] != 1:
         raise ValueError("Expected aligned profiles with rank-zero minimum 1")
     failed_concavity(minima)  # validate exact inputs, not concavity of minima
@@ -86,7 +88,7 @@ def certify_candidates(rank_minima, cap, candidates):
 
 def orthogonal_rank_minima(diagonal):
     """Cauchy–Binet lower bound, attained at the shortest coordinate spans."""
-    diagonal = tuple(diagonal)
+    diagonal = tuple(map(native_rational, diagonal))
     if not all(_positive_exact(x) for x in diagonal):
         raise ValueError("Expected positive exact diagonal")
     return (1, *accumulate(sorted(diagonal), lambda a, b: a*b))
