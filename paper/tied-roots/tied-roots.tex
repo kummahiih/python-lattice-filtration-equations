@@ -1,0 +1,610 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage[a4paper,top=23.5mm,bottom=23.5mm,left=25mm,right=25mm,headheight=22pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{microtype,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage[unicode=true,colorlinks,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{182E43}
+\definecolor{blue}{HTML}{165763}
+\definecolor{rust}{HTML}{983E26}
+\definecolor{quiet}{HTML}{496074}
+\definecolor{rulegray}{HTML}{B2C7CA}
+\definecolor{wash}{HTML}{EFF5F4}
+\hypersetup{pdftitle={Finite-list recovery from a rational observation},pdfsubject={What a tied sieve root can check},linkcolor=blue,citecolor=blue,urlcolor=blue}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\input{glyphtounicode}\pdfgentounicode=1
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{\sffamily\bfseries\fontsize{8.2}{10}\selectfont\color{quiet}}
+\fancyhead[L]{\running\textcolor{blue}{\textls[100]{TIED SIEVE ROOTS}}}
+\fancyhead[R]{\running\rightmark}
+\fancyfoot[L]{\running\mdseries Finite-list recovery from a rational observation}
+\fancyfoot[R]{\running\textcolor{blue}{\thepage}\enspace/\enspace\pageref{endpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .4pt\hfill}\vskip5pt}
+\newcommand{\topic}[3]{\clearpage\markright{#2}\pdfbookmark[1]{#1. #3}{topic-#1}{\sffamily\bfseries\fontsize{19}{22}\selectfont\color{ink}\textcolor{blue}{#1}\enspace #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{blue}#1\par}\vspace{-2pt}}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcommand{\kind}[1]{{\sffamily\bfseries\fontsize{8.1}{9}\selectfont\color{rust}\textls[35]{#1}}\enspace}
+\newcommand{\WP}{\kind{PROOF}}
+\newcommand{\MC}{\kind{PROOF + LEAN}}
+\newcommand{\FO}{\kind{FINITE}}
+\newcommand{\OP}{\kind{OPEN}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\fin}{\unskip\hfill\(\square\)\par}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,#1}}
+\newcommand{\smallbody}{\fontsize{10.85}{14.15}\selectfont}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\color{ink}\fontsize{11.35}{15.15}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\markright{RESEARCH PAPER\enspace / \enspace 22 DECEMBER 2026}
+\pdfbookmark[1]{Overview}{abstract}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont Finite-list recovery from a\\rational observation\par}
+\vspace{2pt}
+{\sffamily\fontsize{15}{18}\selectfont\color{blue}What a tied sieve root can check\par}
+\vspace{5pt}
+\key{Abstract.}
+A divisibility graph has lost its largest vertex label $N$. An exact probability root at a known odd arrival survives. We give a complete inverse with no prescribed ceiling and determine how far apart its answers must lie. At arrival 3 the same reading can mean 38 or 42. At arrival 5 it can mean 64 or 80, which differ in one binary digit. Thus a guarantee for small integer errors coexists with binary minimum distance one.
+
+We certify a ten-element fiber. Yet for every fixed arrival almost all admissible cutoffs have a unique inverse, even allowing competitors outside the sampling range. The proof combines rational spacing with estimates for the Dirichlet divisor problem. We also show that the reduced numerator and denominator together typically cost $2\log_2 N+O_n(\log\log N)$ bits before framing. A seven-byte record protects a tied observation against bit errors and recovers an erased 12-bit cutoff. When a prime assignment is already stored, its exact length and a trusted tie suffice for unique recovery at any scale.
+
+\sub{1\enspace The experiment and the inverse}
+Join distinct integers in $[1,N]$ when one divides the other. Count the larger multiples of each smaller endpoint. Subtracting one per vertex removes $N$ terms in total, the value of the summand at $d=1$. Thus
+\[
+ E(N)=\sum_{d=1}^N(\fl{N/d}-1)=\sum_{d=2}^N\fl{N/d},\qquad L_N=2E(N).
+\]
+Choose an oriented edge uniformly, twice independently. At an odd arrival $3\le n\le N$ keep the edges from 1 and from larger multiples of $n$. In order, the hub replaces the first multiple. The hub and odd multiples survive the first sieve step and even multiples are deleted. For $v=\fl{N/n}$ the counts are $R=\ceil{v/2}$ and $D=\fl{v/2}$. The unconditional probabilities that both draws belong to the respective classes are $(R/L_N)^2$ and $(D/L_N)^2$ \cite[Sec.~1]{roots}. Their nonnegative roots agree exactly on the live even rows.
+\[
+ \begin{split}
+ D_n&=\{N\in\Z:N\ge2n,\ \fl{N/n}\ \text{even}\},\qquad
+ C_n(N)=\frac{\fl{N/n}}{2L_N}=\frac{h}{2E(N)},\quad h=\frac{\fl{N/n}}{2},\\
+ F_n(q)&=\{N\in D_n:C_n(N)=q\},\qquad \mu_n(q)=|F_n(q)|.
+ \end{split}
+\]
+\panel{\key{What is trusted?} Initially $n$ and $q$ are exact. A missing reading supplies no equation. An invalid arrival, a dead row or an unequal pair is outside the tied experiment. A zero or negative tie is impossible. A well-formed positive rational can still be inconsistent, for example $F_5(1/44)=\varnothing$. A singleton recovers $N$. A larger fiber leaves a genuine choice.}
+
+\sub{Reading guide}
+Sections 3--9 prove the inverse, separation and size estimates. Sections 10--13 cover queries, cost, corruption and rounding. Sections 14--15 specify the record. Sections 16--17 decode the assignment by strong components. Section 18 gives checks and limitations.
+
+\topic{2}{PRIOR WORK}{What information survives a tie?}
+\WP \key{Population and scale.} Suppose disjoint labels in a uniform population have rational frequencies $p_i$ with sum at most one. Let $B$ be the least common multiple of the reduced denominators. The possible population sizes are exactly $kB$, $k\ge1$. Necessity follows by clearing each denominator. For sufficiency allocate $kBp_i$ distinct slots to each label. Equal frequencies still occupy separate slots. On our graph the sieve adds a constraint. For the two roots $u,v'$ on a live row,
+\[
+ L_N(u-v')=R-D\in\{0,1\}.
+\]
+This is the first parity measurement of \cite[Sec.~1]{roots}. A positive gap immediately gives $L_N=1/(u-v')$ and strict growth gives at most one cutoff. A tie loses this scale. The graph and the floor function restore a finite list.
+
+\sub{Related problems and their limits}
+\key{Arithmetic inversion.} Contini, Croot and Shparlinski \cite[p.~983]{inverse} ask for the full inverse of Euler's totient. Alekseyev \cite[pp.~1--2]{alek} treats multiplicative functions. Here a summatory function and a floor replace prime-power factorization. The estimates used to control collisions are classical results on the divisor problem. Section 7 states the precise inputs.
+
+\key{Classical coding.} On a finite source the list is exactly an encoder cell in the sense of Bunte and Lapidoth \cite[Sec.~I]{tasks}. In distance-based list decoding \cite[p.~1757]{gs} one lists codewords close to a received word. Our erasure leaves an exact cell label. With a damaged integer, minimum-distance reasoning \cite{hamming} applies once a metric is specified. Separate residue codes \cite{residue} and feedback partitions \cite{knuth} supply the comparisons in Sections 10--12.
+
+\WP \key{Side information.} When both endpoints know $(n,q)$, a shared list of size $k$ needs exactly $\ceil{\log_2 k}$ fixed extra bits for guaranteed erasure recovery. Distinct candidates need distinct strings, and their sorted ranks attain the bound. This is the known-side-information case of \cite{wit}, with enumerative indexing as in \cite{cover}.
+
+\key{Sieve assignments.} Reconstruction from stationary agreements \cite[Secs.~1, 5]{ordered} studies which prime takes a child. Here the cutoff may itself be missing. Section 16 connects the two questions by using the length of a second, explicitly defined record. Equal margins and admissible incidences are essential to that record's own error correction.
+
+\key{Quantum recovery.} Knill and Laflamme \cite[Thm.~3.2]{kl} require the products of errors compressed to the code space to act as scalars. The original error labels can remain indistinguishable. Finite cyclic displacement codes appear in \cite[Sec.~II]{gkp} and phase protection in \cite[Sec.~II]{pir}. Rikula \cite[Thms.~6--7]{quantum} restricts the two logical words to least-prime-factor classes $3,9,15,21,27$ and $5,25$ modulo 30. With vacancies allowed and position and phase radii $(7,1)$, recovery needs 150 levels, while mutually orthogonal images of the original errors need 180. Those minima depend on these supports. The analogous distinction here is between recovering a datum and naming a fault. The classical guarantees below follow from integer spacing or Hamming distance and imply no qubit guarantee.
+
+\panel{\key{Evidence.} \WP marks a written proof, possibly using the quoted estimates. \MC includes a Lean-checked theorem, with scope in Section 18. \FO marks a finite computation. \OP marks an open question. The comparisons identify dependencies and make no priority claim.}
+
+\topic{3}{INVERSION}{A finite inverse without a supplied ceiling}
+\MC \key{Theorem 1 (block inversion).} For a reduced $q=a/b>0$ put
+\[
+ e=\frac2{\gcd(2,b)},\qquad W=2nae,\qquad T=\frac{be}{2},\qquad
+ z=\frac TW=\frac{1}{4nq}.
+\]
+Then the solutions are exactly
+\[
+ N=Wt+r,\qquad t\ge1,\quad 0\le r<n,\quad E(N)=Tt, \qquad t,r\in\Z .\tag{1}
+\]
+Each block $I_t=[Wt,Wt+n-1]\cap\Z$ contributes at most one answer.
+
+\emph{Proof.} The equation $aL_N=bh$ forces $h=ak$ and $L_N=bk$ for a positive integer $k$. The latter population is even exactly when $e\mid k$. Take $k=et$ and use $\fl{N/n}=2h$. Conversely (1) gives that row length and $L_N=bet$, hence the required root. Adding vertex $x\ge2$ adds $\tau(x)-1\ge1$ edges, where $\tau$ counts divisors. Thus $E$ increases strictly from $N=1$ onward, proving the last claim.\fin
+
+\WP \key{Two independent cutoffs.} At a hit, retain the first $W$ terms of the first formula for $E(N)$. For $d\le W$ use $\fl{Wt/d}\ge t\fl{W/d}$ and at $d=1$ keep the additional $r$. This gives
+\[
+ Tt\ge t(E(W)+W)-W+r,\qquad
+ \boxed{(E(W)+W-T)t+r\le W.} \tag{2}
+\]
+If $P=E(W)+W-T>0$, then $t\le\fl{W/P}$. In particular $T<E(W)$ excludes every hit and $T=E(W)$ forces the unique hit $W$. A nonpositive $P$ supplies no finite upper limit.
+
+\MC Independently, let $H_m=\sum_{d=1}^m1/d$. The positive lattice points with product at most $N$ number $E(N)+N$. Count those in either strip with one coordinate at most $m$. The overlap is at most $m^2$. For any $d\ge1$, the integer remainder gives $\fl{N/d}\ge N/d-1+1/d$, including $d>N$. Hence
+\[
+ E(N)+N\ge2\sum_{d\le m}\fl{N/d}-m^2\ge 2NH_m-2m+2H_m-m^2 .
+\]
+Since $E(N)=z(N-r)\le zN$, for any $2H_m>1+z$ we have
+\[
+ \boxed{N\le U_m=\fl{\frac{m^2+2m-2H_m}{2H_m-1-z}}.} \tag{3}
+\]
+One explicit choice is $m=2^{\fl z}$. Each dyadic group after 1 contributes at least $1/2$, so $2H_m\ge 2+\fl z>1+z$.
+
+\WP \key{Reference procedure.} Choose such an $m$, discard blocks beyond (2) or (3), and intersect the rest with $[1,U_m]$. Bisect each surviving interval for the first $x$ with $E(x)\ge Tt$, checking equality before returning it. No hit is lost by these tests. A jump can skip a target, and a missed block does not license stopping. The procedure terminates even for an empty fiber. For example, $(5,1/44)$ has $U_4=20$. At $t=1$ the count jumps from $E(11)=18$ to $E(12)=23$, skipping 22. At $t=2$ it starts at $E(20)=46>44$.
+
+\WP \key{An entire family of singletons.} The prefix argument with base $2n$ and $N=2nh+r$ gives $E(N)\ge hE(2n)+(h-1)2n+r$. Thus $C_n(N)\le1/(2E(2n))$, with equality exactly at $N=2n$.
+
+\WP \key{A lattice reading of scale.} Give each of two axes a private unit coordinate and one further unit coordinate per outcome of its class, with disjoint supports. The Gram matrix is $(1+aet)I_2$. Its determinant $(1+aet)^2$ is the squared covolume. This extra measurement specifies $t$ and leaves at most one cutoff in (1).
+
+\topic{4}{ALGORITHMS}{Checking one value and listing them all}
+\WP \key{Verification.} Test membership in $D_n$ and compare $4aE(N)$ with $b\fl{N/n}$. Put $s=\fl{\sqrt x}$. The two strips at $s$ cover the hyperbola and overlap in the whole square, giving
+\[
+ E(x)=2\sum_{d\le s}\fl{x/d}-s^2-x. \tag{4}
+\]
+For total bit length $B$ of $(n,a,b)$, the test uses $O(\sqrt N)$ arithmetic operations, constant working words and $O(\sqrt N(B+\log(2N))^2)$ bit operations with schoolbook multiplication, division and digit-by-digit square root. This is an upper bound for this implementation. Sladkey \cite[abstract]{sladkey} describes a faster isolated summatory evaluation. If $E(N)$ is cached, only the row and product tests remain.
+
+\sub{An integer search using two windows}
+\WP Write $A_j=2H_j-2$ with $H_0=0$. Subtracting $A_s$ from $E(x)/x$ gives $1-s^2/x-(2/x)\sum_{d\le s}\{x/d\}$, where braces denote fractional part. This exceeds $-2/s$ and is below $1-s^2/(s+1)^2<2/(s+1)$. Thus
+\[
+ A_{s-1}< E(x)/x < A_{s+1},\qquad E(s^2)/s^2\le A_s.
+\]
+Double the right index from 2 until $E(j^2)>zj^2$, keeping the previous index on the left (initially 1). Divergence ensures termination. Bisect, preserving the opposite test outcomes, to consecutive $p,p+1$. This needs no monotonicity of the ratios. At the left square $A_{p-1}<E(p^2)/p^2\le z$, and at the right $z<E((p+1)^2)/(p+1)^2\le A_{p+1}$. Thus every hit has $s\le p+1$. Also $\exp(z/2)<p+1$ and $p<\exp(1+z/2)$ by $\log(j+1)\le H_j\le1+\log j$.
+
+Set $U=(p+2)^2-1$ and $D_*=z(n-1)$. Reject $W>U$. For $p<8$ keep $[W,U]$. Otherwise keep just
+\[
+ N<2D_* \qquad\text{or}\qquad p^2-4p-4D_*<N\le U .\tag{5}
+\]
+Indeed if $s<p-2$, then $D_*/N\ge z-E(N)/N>2(p-2-s)/p$ by subtracting harmonic sums. For $N<p^2/4$ this last bound is at least $1/2$. Otherwise $p-s<2+2D_*/p$, also true for $s\ge p-2$. If $s<p$, multiply by $p+s\le2p$ and use $N\ge s^2$. This proves (5). Intersect with (2) and $[W,U]$, merging overlapping ranges.
+
+\WP \key{Listing cost.} The bracket uses $O(p\log(2p))$ operations. If $D_*\le p$, the ranges have total length $O(p)$. Start each at $E(l-1)$ and sieve increments on $[l,u]$. Initialize to $-1$. For each $d\le\sqrt u$, visit multiples $x\ge d^2$, adding 2 for a factor pair or 1 for a square. Prefix sums now give $E(x)$ in $O(p\log(2p))$ work by summing $1+(u-l+1)/d$. Test (1). If $D_*>p$, only $O(1+(p+D_*)/W)=O(1+z)$ blocks intersect the ranges. Bisect each with (4) in $O(p\log(2n))$ work. Since $z=O(\log(2p))$ and surviving $2n\le U$, the total is $O(p\log^2(2p))$ operations and $O(p)$ words including output. Multiply time by $O((B+\log(2p))^2)$ for bits. As $p^2=\Theta(\exp z)$, the scale can be doubly exponential in $B$. For example $n=3$, $q=2^{-k}$ gives $z=2^k/12$ on input of length $O(k)$. This estimates the cost of the specified search only.
+
+\topic{5}{DISTANCE}{Which changes must be detected?}
+\MC \key{Theorem 2 (separation).} For $N<M$ in a single fiber,
+\[
+ M-N\ge d_0:=W-n+1\ge n+1. \tag{6}
+\]
+Indeed, write $N=Wt+r$ and $M=Wu+s$ as in (1). Strict increase gives $Tt<Tu$, so $u\ge t+1$. Then $M-N=W(u-t)+s-r\ge W-(n-1)$. Finally $W\ge2n$.\fin
+
+\sub{A trusted reading and a damaged integer}
+\MC Accept a proposed integer $Y$ only when $Y\in F_n(q)$. The receiver rejects a change of size $1\le |Y-N|\le W-n$, including every nonzero change of size at most $n$. Given the additional promise
+\[
+ |Y-N|\le \rho_0=\fl{\frac{W-n}{2}},
+\]
+exactly one candidate is within that distance, and it is uniquely nearest. Indeed two such candidates would differ by at most $2\rho_0<d_0$. An inadmissible $Y$ may still be corrected. Without a size promise the safe response to no candidate within range is failure. A larger error can even place $Y$ near the wrong candidate.
+
+\WP With the list in hand replace $d_0$ by its actual minimum gap $d$ for the sharp detection range $d-1$ and correction radius $\fl{(d-1)/2}$. An endpoint can move to the other at distance $d$, and an integer between closest endpoints lies within $\ceil{d/2}$ of both. For a singleton every integer change is detectable and the answer is already known. This is the standard minimum-distance argument \cite[Sec.~5]{hamming} in absolute distance.
+
+\sub{Two sharp distinctions}
+\MC \key{A numerical boundary.} At $n=3$, $E(38)=108$ and $E(42)=126$. The counts $h=6,7$ give $6/216=7/252=1/36$. Here $W=6$ and $42-38=4=d_0=n+1$. The change $+4$ passes, and $40$ is ambiguous at radius 2. Thus the guaranteed 3 and 1 cannot be increased uniformly by one. This establishes equality in both inequalities for one input. It establishes no sharpness for every row or reading.
+
+\MC \key{A binary failure.} At $n=5$, $E(64)=216$ and $E(80)=288$. The counts $h=6,8$ give $6/432=8/576=1/72$. In seven unsigned bits,
+\[
+ 64=\mathtt{1000000}_2,\quad 80=\mathtt{1010000}_2,\quad
+ 64\mathbin{\mathrm{xor}}80=\mathtt{0010000}_2=16 .
+\]
+This change preserves the check with Hamming distance one. It has numerical size 16, above the guaranteed 5. Even the systematic record $(N,\operatorname{enc}(q))$ has binary minimum distance one on any range containing both words, for a deterministic check encoding and a shared row.
+
+\panel{\WP \key{Local correction need not enumerate the fiber.} Intersect $[Y-\rho_0,Y+\rho_0]$ with the blocks in (1). The interval is too short to touch two blocks. Compute the possible scale by division and bisect one intersection. This takes $O(\sqrt{Y+\rho_0}\log(2n))$ arithmetic operations for a nonempty intersection.}
+
+\topic{6}{EXACT CERTIFICATES}{From one cutoff to ten}
+\MC \key{Small fibers.} For $(3,1/23)$ the odd denominator forces $e=2$, giving $W=12$, $T=23=E(12)$. Equation (2) settles uniqueness. For $(5,1/46)$, $(W,T)=(10,23)$ and $E(10)=17$, so $4t+r\le10$. Both possible scales hit, with $E(12)=23$ and $E(20)=46$. Two further full fibers verify the boundary examples.
+\begin{center}
+\begin{tabular}{@{}rrrrll@{}}
+\toprule
+$n$ & $q$ & $m$ & $U_m$ & Hit scales & Complete list\\
+\midrule
+3 & $1/23$ & 3 & 15 & 1 & 12\\
+5 & $1/46$ & 4 & 22 & 1, 2 & 12, 20\\
+3 & $1/36$ & 6 & 47 & 6, 7 & 38, 42\\
+5 & $1/72$ & 8 & 89 & 6, 8 & 64, 80\\
+\bottomrule
+\end{tabular}
+\end{center}
+\MC \key{The six-hit certificate.} For $(237,1/7342)$, $(W,T)=(474,3671)$. Formula (3) at $m=73$ gives $5441$, hence $t\le11$. Scales $1,2,6,9,10,11$ give respectively
+\[
+ \{650,\ 1178,\ 3067,\ 4381,\ 4809,\ 5233\}.
+\]
+For $t=3,4,5$ the last $E$ values miss the target from below by $119,140,54$. For $t=7,8$ the differences $E(x)-Tt$ go from $-25$ to $6$ at $x=3510$ and from $-5$ to $6$ at $3950$. These integer comparisons, verifiable by (4), leave no further hit.
+
+\sub{A larger witness from a search over arrivals}
+\FO For $n=74047$, $q=1/4115036$, we found $W=148094$, $T=2057518$ and $U_{1586}=2519363$. The full inverse has ten members. The table gives all 17 tests. A pair of signed residuals refers to $x-1,x$ and certifies a skipped target. Zero certifies a hit.
+\begin{center}\smallbody
+\begin{tabular}{@{}rrr@{\hspace{12mm}}rrr@{}}
+\toprule
+$t$ & $x$ & $E-Tt$ & $t$ & $x$ & $E-Tt$\\
+\midrule
+1&182575&0&10&1535597&0\\
+2&345587&0&11&1678041&0\\
+3&502572&$-25,+22$&12&1819662&0\\
+4&655875&0&13&1960525&$-14,+9$\\
+5&806552&$-3,+12$&14&2100704&$-8,+3$\\
+6&955200&$-50,+33$&15&2240244&$-15,+8$\\
+7&1102195&0&16&2379200&$-33,+8$\\
+8&1247801&0&17&2517608&0\\
+9&1392221&0& & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\WP For discovery fix $q=1/(2T)$. Whenever $E(x)=Tt$, the candidate arrivals are exactly the odd integers $n\ge3$ in $(x/(2t+1),x/(2t)]$. Count overlapping intervals at their largest odd endpoints. This supplies witnesses, while (3) and an independent direct enumeration certify completeness. Ten is a lower bound for the supremum.
+
+\topic{7}{MULTIPLICITY}{How large can a list be?}
+\WP Theorem 1 immediately gives $\mu_n(q)\le\fl{U_m/W}$ and, if $P>0$, also $\mu_n(q)\le\fl{W/P}$. Counting blocks in (5) gives $O(1+p/W+z)$. To relate the answer to actual cutoffs we now use the divisor error term. All logarithms are natural unless a base is indicated.
+
+\sub{Two analytic inputs}
+Write $\gamma$ for Euler's constant, $c=2\gamma-2$, and define for real $x\ge1$
+\[
+ D(x)=\sum_{k\le x}\tau(k),\qquad \Delta(x)=D(x)-x(\log x+c+1).
+\]
+For integers $j$, $E(j)=D(j)-j=j(\log j+c)+\Delta(j)$. Formula (4) and $H_s=\log s+\gamma+O(1/s)$ give $\Delta(j)=O(\sqrt j)$ directly. We use Huxley's stronger divisor exponent $131/416$ with a logarithmic factor \cite{huxley,iviczhai}, weakened for simplicity to
+\[
+ |\Delta(x)|\ll x^\beta,\qquad \beta=8/25<1/3. \tag{7}
+\]
+We also use the short-interval mean square in Ivi\'c and Zhai \cite[Eq.~(2.3)]{iviczhai}, from the work of Jutila \cite{jutila}. On taking the integration length equal to $Y$ it yields
+\[
+ \int_Y^{2Y}|\Delta(x+U)-\Delta(x)|^2\,\dd x\ll YU\log^3Y,
+ \qquad \log Y\le U\le\tfrac12\sqrt Y .\tag{8}
+\]
+The term $Y\log^4 Y$ is absorbed in this range. Equations (7)--(8) are external theorems. All applications below are written proofs.
+
+\sub{Bounds for a single fiber}
+\WP \key{Proposition 3.} For a nonempty fiber let $M=\max F_n(q)$. Uniformly in the arrival,
+\[
+ \mu_n(q)\ll 1+\frac{M^\beta+n\log M}{nae} .\tag{9}
+\]
+In particular $\mu_n(q)\ll_n 1+M^\beta/a$ for fixed $n$. With just (4), the same uniform argument works with exponent $1/2$.
+
+\emph{Proof.} For each member $j$ put $r_j=j\bmod n$. Since $j-r_j\ge2n$ and $E(j)\le j(H_j-1)\le j\log j$, one has $z\le\frac32\log j$. The exact identity
+\[
+ z=\log j+c+\frac{z r_j+\Delta(j)}j \tag{10}
+\]
+then gives, by subtraction,
+\[
+ \tfrac12\min(j,M-j)\le j\log(M/j)
+ =z(r_j-jr_M/M)+\Delta(j)-j\Delta(M)/M\ll n\log M+M^\beta .
+\]
+The first inequality uses $\log(M/j)\ge1-j/M$. All members therefore occupy two intervals of the displayed order of length, one at zero and the other at $M$. Count points using (6) and $d_0\ge W/2$.\fin
+
+\OP Neither a bound depending only on $n$ nor an absolute constant is established here. A density bound alone cannot rule out rare large fibers.
+
+\topic{8}{FREQUENCY}{Almost every fixed-row cutoff is unique}
+\WP \key{Theorem 4.} Put $L=\log X$ and let $A_n(X)$ count $N\in D_n\cap[X,2X)$ for which $\mu_n(C_n(N))>1$. Competitors may lie anywhere. Uniformly in odd $n\ge3$,
+\[
+ A_n(X)\ll\sqrt{X/n}\,L^3+nL^2.\tag{11}
+\]
+The admissible count is $X/2+O(n)$ by periodicity. Thus a uniform admissible cutoff has a unique global inverse with probability tending to one for $n=o(X/L^2)$, including fixed $n$.
+
+\emph{Proof.} For $n>X/L$ the claim is trivial. Otherwise put $B=X^\beta+nL$. By (10), any fiber meeting the window has $z=\log X+c+O(1)$ and every member $j\ll X$ (use $\log j\le z-c+O(1)$). The two intervals in Proposition 3 have length $O(B)$. For a nonsingleton $W\ll B$, since either the lower one contains $j\ge W$ or the upper one contains two hits separated by at least $W/2$. Consequently $a\ll B/n$ and $\mu_n(q)\ll B/(na)$. For each $a$ the range of $z=b/(4na)$ allows $O(na)$ denominators. Summing gives
+\[
+ A_n(X)\ll B^2/n ,
+\]
+already sufficient for $n>X^\beta$ and for the density conclusion when $n$ is fixed.
+
+\key{Localizing the remaining fibers.} Suppose $n\le X^\beta$. Since $z\le\frac32\log j$, every member is $\gg X^{2/3}$. Now (10) gives $\log j=z-c+o(1)$ uniformly, so all members are in $[X/2,4X]$, and then $\log j=z-c+O(B/X)$. Set $y=\min F_n(q)$, $h=M-y$ and group by dyadic $H\le h<2H$. We have $H\ll B$, $a\ll H/n$ and $\mu_n(q)\ll H/(na)$ by (6). The preceding numerator count gives $O(H^2/n)$ members per group. For $H\le CnL^2$ these total $O(nL^4)=O(\sqrt{X/n})$ since $3\beta<1$. Choose $C$ sufficiently large.
+
+\key{Counting large drops.} In each remaining group the minima of distinct fibers differ by more than $2H$. A closer pair gives $|z-z'|\ll B/X$, whereas rational spacing gives $|z-z'|\ge1/(4naa')\gg n/B^2$. This contradicts $B^3=o(X)$. Subtracting the endpoint formulas for $E$ and using $h\ge H>CnL^2$ gives
+\[
+ \Delta(y+h)-\Delta(y)=h(z-\log y-c-1)+O(h^2/X+nL)\le-H/2 .
+\]
+Put $U=H/(100L)$ and $I=[y,y+h-U]$. The integral of $\Delta(x+U)-\Delta(x)$ over $I$ equals the integral of $\Delta$ over the last $U$ units of $[y,y+h]$ minus that over the first $U$. Monotonicity of $D$ and the derivative bound $2L$ for its main term bound this difference above by $U(-H/2+4LU)\le-UH/4$. Cauchy--Schwarz gives a squared integral, $\int_I|\Delta(x+U)-\Delta(x)|^2\,\dd x\gg HU^2$. The intervals are disjoint by separation of the minima. Equation (8) at $Y=X/2,X,2X$ applies since $\log(2X)\le U\ll B/L\ll X^\beta$. There are $O(XL^4/H^2)$ fibers in this group.
+
+For dyadic $A\le a<2A$ there are also $O(nA^2)$ possible fractions. Hence the number of members is $\ll\min(HA,XL^4/(nAH))$. The two geometric bounds in $A$ cross at height $\sqrt{X/n}\,L^2$. Summing the increasing bound below that point and the decreasing one above it costs a constant times this height. There are $O(L)$ diameter groups, proving (11).\fin
+
+\WP In particular the chance that some nonzero alteration of $N$ could pass a trusted check is exactly the ambiguous fraction. This statement concerns the distribution of the original cutoff. It does not bound the risk for a specified ambiguous input.
+
+\topic{9}{BIT LENGTH}{How large is a typical reduced fraction?}
+\WP \key{Theorem 5.} Fix $n$. Write $\ell(k)=1+\fl{\log_2 k}$ for $k\ge1$. With $N$ uniform on $D_n\cap[X,2X)$, outside a fraction $O_n(1/\log X)$ the bare binary fields of $C_n(N)=a/b$ satisfy
+\[
+ \ell(a)+\ell(b)=2\log_2 X+O_n(\log\log X).\tag{12}
+\]
+The same estimate holds in expectation. It describes literal fields before framing. A codebook of feasible observations can have a very different cost.
+
+\emph{Proof.} Let $L=\log X$, $K=\ceil{L^2}$, $s=ae$ and $N=2nst+r$. We will bound the number of cutoffs with $t\ge L^{18}$. If $t>X^{3/5}$, then $a\ll_n X^{2/5}$. By (10) there are $O_n(a)$ denominators for each $a$, and each fiber has $O_n(1+X^\beta/a)$ members by (9) and the localization in Section 8. Summation gives $O_n(X^{4/5})$ cutoffs.
+
+\key{A divisibility test.} Fix $L^{18}\le t\le X^{3/5}$ and $0\le r<n$. Set $S=X/t$ and $y=2nts+r$. Count the integers $s$ with $y\in[X,2X)$ and $t\mid E(y)$, necessary by (1). At most $O_n(S/K+1)$ successes have no further success among the next $K$ integers, by spacing. Otherwise let $1\le j\le K$ lead to another success. Put $h=2ntj$, $V=t^{5/6}$ and $G(x)=x(\log x+c)$.
+
+If $|\Delta(y+h)-\Delta(y)|\le V$, then $[G(y+h)-G(y)]/t$ lies within $t^{-1/6}$ of an integer. Its derivative in $s$ is $2n\log(1+h/y)\asymp_n j/S$. Thus it ranges over $O_n(j)$ integer targets, each giving an interval of length $O_n(St^{-1/6}/j)$. This allows $O_n(j+St^{-1/6})$ integers $s$.
+
+\key{Controlling exceptional increments.} For $t\ge X^{2/5}$, $V\ge X^{1/3}$ dominates (7). Otherwise set $d=V/(100L)$. If $\Delta(y+h)-\Delta(y)>V$, then $\Delta(x+U)-\Delta(x)>V/2$ throughout $[y-d,y]$ for $U=h+2d$. Indeed $[x,x+U]$ contains $[y,y+h]$, and the smooth main term for $D$ adds at most $4dL$ on the excess. For an increment below $-V$ use $[y,y+d]$ with $U=h-2d$ and reverse containment. For fixed $t,j,r$ and sign the intervals are disjoint as $s$ varies, since $d<2nt$. Also $U\asymp_n tj$ lies between $\log(2X)$ and $\sqrt X/4$ for large $X$. By (8) on the same three ranges as in Section 8 the number of exceptional $s$ is
+\[
+ \ll_n \frac{XtjL^3}{dV^2}\ll_n XjL^4/t^{3/2}.
+\]
+Sum the isolated count once per $t$ and the other bounds over $j,t$. Using the tails of $\sum t^{-7/6}$ and $\sum t^{-3/2}$, the total over all $r$ is
+\[
+ \ll_n XL/K+X^{3/5}K^2+XK(L^{18})^{-1/6}+XK^2L^4(L^{18})^{-1/2}\ll_n X/L .
+\]
+Otherwise $X/L^{18}\ll_n a=(N-r)/(2net)\ll_n X$ and $b=4naz\asymp_n a L$. Taking lengths proves (12). The uniform $O_n(\log X)$ upper bound makes the exceptional contribution to the mean $O_n(1)$.\fin
+
+\panel{\WP \key{Implication for numerical errors.} The same proof gives $W=(N-r)/t\gg_n X/(\log X)^{18}$ off the exceptional set. A typical exact root therefore has a much larger certified numerical range than the row-only guarantee. The power 18 is a convenient choice for this proof.}
+
+\topic{10}{MEASUREMENT DESIGN}{Choosing a second arrival}
+\WP \key{One-step minimax rule.} Given a finite list $S$ in one fiber, an extra live query is any odd $j\ne n$ with $3\le j\le\min S$. Its response $P_j(x)$ is the ordered pair of roots from Section 1. In a stricter protocol require $S\subset D_j$ before querying. This guarantees a tie for every possible answer. Choices outside the feasible set are excluded. For either protocol choose
+\[
+ j_*=\arg\min_j\ \max_v|\{x\in S:P_j(x)=v\}|,
+\]
+breaking ties by least $j$ and reporting infeasibility if necessary. This optimizes the worst remaining class by definition, just as in Knuth's feedback partitions \cite[p.~3]{knuth}. A positive gap identifies one cutoff. For tied outputs, equality is exactly equality of $\fl{x/j}/\fl{x/n}$ because $C_n(x)$ is constant. These rational keys avoid fresh divisor sums. With sorting it takes $O(|S|\log(2|S|)\min S)$ comparisons and arithmetic operations to score every row.
+
+\sub{What changes when the first reply is known?}
+\FO The table enumerates feasible extra rows. Each entry gives the count of feasible rows, the first minimizer and its worst class size. The full protocol permits unequal roots.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+& & &\multicolumn{2}{c}{Ties guaranteed}&\multicolumn{2}{c}{Full pair}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$n$ & $q$ & $|S|$ & Count & $(j_*,\max)$ & Count & $(j_*,\max)$\\
+\midrule
+5 & $1/46$ & 2 & 1 & $(3,1)$ & 4 & $(3,1)$\\
+5 & $1/72$ & 2 & 4 & $(13,1)$ & 30 & $(3,1)$\\
+5 & $1/174$ & 2 & 2103 & $(11,1)$ & 6974 & $(7,1)$\\
+237 & $1/7342$ & 6 & 0 & --- & 323 & $(3,1)$\\
+74047 & $1/4115036$ & 10 & 305 & $(65,1)$ & 91286 & $(3,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $12,20$ arrival 3 gives $1/23,3/92$ respectively. It is the only distinct guaranteed tie for this list. At $64,80$ it gives a gap and a tie, while arrival 13 gives two distinct ties. Hence a fixed extra guaranteed tie cannot serve both lists. An adaptive choice can. With full responses a fixed 3 works on both. But at $13951,13980$ it returns the same tie $5/522$ twice. A fixed 7 works on all three lists in the full protocol. For the six-hit example even the existence of an extra guaranteed tie fails.
+
+\WP \key{Beyond one step.} A fixed collection partitions by entire response vectors. An adaptive tree reselects rows on each surviving class. Its optimal worst depth is $0$ for a singleton and otherwise $1+\min_j\max_v d(S_{j,v})$ over splitting queries and nonempty classes, with infinity for no split. Greedy one-step optimality alone gives no depth theorem. With full pairs the largest odd $j\le\min S$ isolates the minimum by a gap, giving depth at most $|S|-1$.
+
+\WP For fixed $n$, (10) gives $M/\min S\to1$ as $\min S\to\infty$ for full fibers. Eventually an odd $j\ne n$ exists in $(M/3,\min S/2]$. Every quotient is 2, so the common roots $1/(2E(x))$ distinguish all candidates in one tied query.
+
+\topic{11}{DATA AND REDUNDANCY}{What must be stored?}
+\WP \key{Accounting model.} Given the row, the root pair needs one reduced fraction. For positive $k$ define $g(k)=2\ell(k)-1$. Prefixing the binary expansion by $\ell(k)-1$ zeroes makes the length self-delimiting. Thus a standalone valid observation costs $g(a)+g(b)$ bits, plus $g(n)$ if $n$ travels with it. An explicit present/absent flag costs one more bit if the transport has no missing-record convention. A raw $\ell(a)+\ell(b)$ total ignores field boundaries. Sending $N$ directly costs $g(N)$ in this format, or $\ell(B_0)$ fixed bits when $0\le N\le B_0$ is shared.
+
+For a separate query, charge $g(j)$ if its index must be sent. A guaranteed tie then takes one framed fraction. For unrestricted replies one possible format spends a tag bit and either the tie or the positive integer $L_N$ encoded in $g(L_N)$ bits, since a gap determines $N$ on valid data. If a protocol must carry both literal roots including zeros, use $g(a_i+1)+g(b_i)$ for each reduced root with $0=0/1$. A deterministic row inferred by both parties needs no index bits.
+
+\sub{A finite 12-bit protocol}
+\FO Fix $n=5$ and sample uniformly from $S=D_5\cap[0,4095]$, with $|S|=2045$. There are 2035 readings, with 2025 singleton and 10 doubleton classes \emph{within} $S$. The maxima of $a,b$ are 409 and 61178. In the table, fixed fields need no delimiters, and the agreed protocol always carries a valid reading. The 11-bit root ID is the zero-based rank of the fraction in increasing order among distinct values on $S$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Representation & Minimum & Mean bits & Maximum\\
+\midrule
+Direct $N$, fixed &12&12&12\\
+Rank of $N$ on $S$, fixed &11&11&11\\
+Direct $N$, self-delimiting &7&$43011/2045$&23\\
+Bare fraction, boundaries excluded &7&$41335/2045$&25\\
+Self-delimiting fraction &12&$78580/2045$&48\\
+Fixed fraction, $9+16$ &25&25&25\\
+Root ID with shared table &11&11&11\\
+Residue modulo 6 or 7 &3&3&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+An explicit $g(5)=5$-bit row would raise the framed mean by 5 bits. The fixed layout above assumes 5 throughout. For any odd tied row through this cutoff, 10 bits for $(n-3)/2$, 10 for $a\le682$ and 16 for $b\le2E(4095)=61224$ suffice, totaling 36 bits. Checks stored alongside the 12-bit datum add their full costs. The 25-bit fraction makes a 37-bit record.
+
+\WP The distinction between information and format persists asymptotically. On the fixed-row dyadic sample of Theorem 4, conditional entropy $H(N\mid C_n(N))$ is at most the ambiguous fraction times $\log_2|S|$, hence $o(1)$ bits (here $S$ is the dyadic sample). Thus $H(C_n(N))=\log_2|S|-o(1)$, despite (12). Shared lookup tables have setup and space costs. Reusing an existing trusted root adds zero check bits if it remains accessible.
+
+\fontsize{11.15}{14.65}\selectfont
+\topic{12}{CORRUPTION TESTS}{False acceptance depends on the channel}
+\WP For $N$ alone changing, storing $N\bmod(n+1)$ detects every nonzero shift of size at most $n$ in $\ceil{\log_2(n+1)}$ bits. For matched $r$-bit redundancy we use the conventional separate residue code modulo $2^r-1$ \cite[p.~302]{residue}. For $r\ge2$ its odd modulus cannot divide $2^j$, so every single data-bit change is detected. For $r=25$ it simply copies this short datum with padding. The 11-bit comparison avoids this degeneracy.
+
+\FO \key{Enumeration protocol.} Use the 2045 equiprobable cutoffs of Section 11. All verifiers first reject a proposed integer outside $S$, including overflow, without wrapping. Given the starting cutoff, choose uniformly among (i) signed shifts $\pm1,\ldots,\pm k$, (ii) 12 data-bit positions, or (iii) distinct replacements in $S$. Counts below are accepted ordered errors. Divide each column by its trial count. The two shift channels and data flips land in $S$ on 8180, 129830 and 11032 trials respectively.
+\begin{center}\smallbody
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Check & Bits & $k=5$ & $k=64$ & One data bit & Replacement\\
+\midrule
+Fraction &25&0&20&4&20\\
+Residue mod $2^{25}-1$ &25&0&0&0&0\\
+Root ID &11&0&20&4&20\\
+Residue mod 2047 &11&0&0&0&816\\
+Residue mod 6 &3&0&21082&0&722840\\
+Residue mod 7 &3&0&16220&0&595390\\
+\midrule
+Trials per row &&20450&261760&24540&4179980\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two undirected one-bit collisions are $14\leftrightarrow30$ and $64\leftrightarrow80$. For uniform replacement, with $m_q=|F_n(q)\cap S|$, the exact acceptance probability is $\sum_q m_q(m_q-1)/(|S|(|S|-1))$ by counting ordered pairs. Thus the ID beats the 11-bit residue on this channel and loses on the tested shifts and flips.
+
+\FO \key{Corrupting the check.} Flip one uniformly chosen check bit. With intact $N$, canonical encoding and exact equality, all such changes are rejected. With $N$ erased, count a false acceptance if any member of $S$ carries the altered check. The original is then absent. For a joint error flip one independent uniform bit in each field and require equality on the new record. All counts depend on the encoding.
+\begin{center}\smallbody
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Check & Intact $N$ & Erased $N$ & Joint flips\\
+\midrule
+Fraction & $0/51125$ & $732/51125$ & $380/613500$\\
+Residue mod $2^{25}-1$ & $0/51125$ & $11032/51125$ & $11032/613500$\\
+Root ID & $0/22495$ & $22390/22495$ & $1444/269940$\\
+Residue mod 2047 & $0/22495$ & $17371/22495$ & $9524/269940$\\
+Residue mod 6 & $0/6135$ & $4772/6135$ & $7910/73620$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\WP For a concrete joint error, $E(81)=292$, so $(80,1/72)$ can become $(81,1/73)$ by two low-bit flips. With $N$ erased, a denominator flip $16\to18$ at row 3 changes the unique answer from 6 to 7, by (2). A corrupted row index can also pass. At $N=24$ the four-bit indices $9$ and $11$ differ by one bit and both quotients are 2.
+
+\topic{13}{PRECISION AND USE}{What survives rounding?}
+\WP \key{A positive lower endpoint.} Suppose the recorded symbol denotes a rational interval $I$ with $\inf I=\alpha>0$. Return the union $S_I=\{N\in D_n:C_n(N)\in I\}$, observing open or closed endpoints exactly. At a hit $E(N)/N\le 1/(4n\alpha)$, so (3) works with $z=1/(4n\alpha)$. The square bracket in Section 4 also gives a finite bound using this $z$. Scan every admissible cutoff through that bound and test interval membership by integer cross-products. No denominator of an endpoint may be imposed on the unknown fraction. A direct scan to $U$ takes $O(U^{3/2})$ operations using (4), with an additional factor quadratic in the sum of input and index bit lengths for schoolbook bit cost.
+
+A singleton still identifies the cutoff. The minimum gap of the \emph{union} gives its own detection and correction radii. The gap in (6) may disappear. For example, rounding to the nearest hundredth with half ties upward, the symbol $0.06$ represents $[11/200,13/200)$. At arrival 3 it contains $1/16$ and $1/18$, corresponding to consecutive cutoffs 6 and 7. A unit change can pass. On a known range $N\le B_0$, every reduced denominator is at most $2E(B_0)$, so distinct values differ by at least $1/(2E(B_0))^2$. A narrower cell contains at most one exact value, which restores the exact-value guarantees on that range.
+
+\WP \key{A cell reaching zero.} For fixed $n$, $C_n(N)\sim 1/(4n\log N)$ on $D_n$ by (10) or (4). A cell containing $(0,\eta)$ for some $\eta>0$ therefore contains every sufficiently large admissible cutoff. It has infinitely many candidates, including adjacent integers. No positive uniform detection range or correction radius survives. This rounded zero is distinct from a missing observation and from an impossible exact zero. A sampling confidence interval gives coverage only conditional on the true root lying inside it.
+
+\sub{Computational cost in actual examples}
+\FO These deterministic counts use the automatic algorithm. The check column counts the divisions in (4) for the largest hit. The list column sums these divisions over all evaluations. Sieve visits are reported separately. Other loop and arithmetic costs are excluded.
+\begin{center}\smallbody
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $q$ & Check & Calls to $E$ & List divisions & Sieve visits\\
+\midrule
+5 & $1/46$ &4&12&49&0\\
+237 & $1/7342$ &72&109&5740&0\\
+3 & $1/120$ &226&18&2306&11414\\
+74047 & $1/4115036$ &1586&309&340596&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\panel{\key{Verdict on the root alone.} Reuse a trusted exact root for reconstruction or as a numerical consistency check. If a separate check must be created, a residue is cheap for bounded shifts and a copy or admissible rank gives direct recovery. Computing the fraction can be expensive, and an isolated bit flip can escape detection. \emph{Finite-list recovery from a rational observation} states the general result more accurately than \emph{recoverable arithmetic checksum}.}
+
+\fontsize{11}{14.3}\selectfont
+\topic{14}{INTEGRITY RECORD}{A seven-byte format for a tied reading}
+\key{Use case.} An instrument must retain its row, cutoff and exact reading. Both endpoints agree on fixed seven-octet boundaries, $N\le4095$ and the format below. There are two separate calls. The ordinary reader accepts, corrects one flipped bit or rejects a double flip anywhere in the record. The erasure reader takes an explicit indication that the twelve cutoff positions are unavailable. It assumes every other bit survived intact. No in-band tag selects the reader. Both protect against accidental faults. Neither authenticates the origin.
+
+\sub{Form the 49 information bits}
+\WP Validate $N\in D_n$ and form the reduced $a/b=h/(2E(N))$. If the experiment supplies a reading, compare it exactly before encoding. Let $K_i=\fl{4095/(2i)}$ for odd $3\le i\le2047$. Use
+\[
+ c=h\bmod256,\qquad J=\sum_{\substack{3\le i<n\\i\ {\rm odd}}}K_i+a-1,\qquad
+ \boxed{N_{[12]}\ \Vert\ c_{[8]}\ \Vert\ J_{[13]}\ \Vert\ b_{[16]}} . \tag{13}
+\]
+The fields are unsigned, most significant first, padded with leading zeros to the indicated widths. Because $1\le a\le h\le K_n$ and $\sum_i K_i=6627$, $J$ fits in 13 bits. It identifies $(n,a)$ by locating the unique row interval containing the rank and subtracting the row start, then adding one. Also $b\le2E(4095)=61224$. The joint rank saves seven bits over the separate row and numerator fields in Section 11. The residue buys a short erasure search.
+
+\sub{Write seven octets}
+Number positions $1$ to $56$ from the least significant end of the word. Put the bits of (13), \emph{least significant first}, into increasing positions $1$ to $55$, skipping $1,2,4,8,16,32$. Initialize the skipped bits to zero. XOR the indices of all set bits through 55. Set the skipped bits to the corresponding digits of this six-bit integer. The new XOR is zero. Choose bit 56 for even total parity. Write the word most significant octet first.
+
+\sub{Read an intact-length record}
+Reject the wrong length. Compute $s$ as the XOR of set indices through 55 and $p$ as the parity of all 56 bits. Use the following rule and return the position of any correction.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$p$ & $s$ & Action before field validation\\
+\midrule
+0 & 0 & Keep the word\\
+0 & nonzero & Reject\\
+1 & 0 & Toggle position 56\\
+1 & 1 through 55 & Toggle position $s$\\
+1 & 56 through 63 & Reject\\
+\bottomrule
+\end{tabular}
+\end{center}
+Extract (13). Require $J<6627$, $b>0$, $\gcd(a,b)=1$, $N\in D_n$, $c=h\bmod256$ and $2aE(N)=bh$. Fail closed on any mismatch.
+
+\WP This is shortened extended Hamming coding \cite[Secs.~3, 8]{hamming}. Each bit has a distinct syndrome label (zero for 56). A single flip has odd parity and names its position. Two distinct flips have even parity and nonzero XOR. Three or more faults can mislead the correcting reader. The binary guarantee comes entirely from the outer code.\fin
+
+\topic{15}{ERASURE RECOVERY}{Recovering the missing cutoff field}
+\WP \key{Erasure reader.} Ignore positions 44--55, precisely the twelve bits of $N$. Recover $c,J,b$ and validate the rank and reduced rational as before. Try the positive $h\le K_n$ congruent to $c$ modulo 256, starting at 256 for $c=0$. There are at most three. For each, search
+\[
+ [\,2nh,\min(4095,2nh+n-1)\,]
+ \quad\text{for}\quad 2aE(x)=bh.
+\]
+Bisect to the first value reaching the target and test equality. Re-encode each hit and compare all 44 surviving positions exactly. Return the sole match or signal failure. Never guess which positions were erased from a nonzero syndrome.
+
+\WP \key{Why unique?} For $n\ge9$ one has $K_n\le227$. The residue specifies $h$ uniquely, and strict increase leaves at most one hit. For the other three rows the following exhaustive check completes the argument. In every case the original valid word supplies a hit. Uniqueness already holds before checking the surviving parity bits.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & Admissible $N$ & Distinct $(a,b)$ & Distinct $(a,b,c)$\\
+\midrule
+3&2046&2041&2046\\
+5&2045&2035&2045\\
+7&2044&2041&2044\\
+\bottomrule
+\end{tabular}
+\end{center}
+\FO To reproduce each row, start two empty sets. For $x=2n,\ldots,4095$ skip odd quotients. Put $h=\fl{x/(2n)}$, $d=2\sum_{k=2}^x\fl{x/k}$ and $g=\gcd(h,d)$. Insert $(h/g,d/g)$ in the first set and the same pair extended by $h\bmod256$ in the second. The last column equals the number of inputs. Across all rows the independent audit checked 1,285,083 admissible pairs. An uncached erasure search needs at most three bisections of length at most $n$, plus rechecks. Each evaluation in (4) uses at most 63 divisions.
+
+\sub{Implementation vectors}
+\FO Each row passed all 56 single flips, all 1540 distinct double flips and the specified erasure. Hexadecimal includes leading zeros.
+\begin{center}
+\begin{tabular}{@{}rrll@{\qquad}rrll@{}}
+\toprule
+$n$ & $N$ & $q$ & Octets & $n$ & $N$ & $q$ & Octets\\
+\midrule
+5&12&$1/46$&\texttt{006008d54082f8}&5&20&$1/46$&\texttt{00a010d5400272}\\
+5&64&$1/72$&\texttt{820030d54004c2}&5&80&$1/72$&\texttt{828040d54084ca}\\
+9&60&$1/134$&\texttt{81e019ace008bb}&9&90&$1/134$&\texttt{82d029ace008b8}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\WP \key{Why add a residue?} Replace $c$ everywhere by zero and recompute parity. In the last pair $60\mathbin{\mathrm{xor}}90=102$. Positions $45,46,49,50$ change. Their XOR is zero and their count is even, so erasure leaves identical records. A double-error guarantee alone says little about a twelve-bit erasure.
+
+\panel{\key{Cost decision.} Use this layout when the measurement itself must travel. For a cutoff alone, the same Hamming construction on 12 data bits uses five index checks and one overall bit, 18 bits total. Two copies of the 12-bit cutoff plus six checks fit in 30 bits and also tolerate loss of one known copy. The seven-byte layout spends 44 bits beyond $N$ to retain the scientific fields and protect the record.}
+
+\topic{16}{A SECOND SIEVE RECORD}{An exact length can resolve every tie}
+\key{A different object at the same cutoff.} Suppose an experiment also records a choice of one prime parent for each composite $j\le N$. An eligible prime satisfies $p^2\le N$ and $j\in\{2p,3p,\ldots,\fl{N/p}p\}$. Every composite has at least one such divisor. Order the eligible pairs $(p,j)$ by increasing $p$, then increasing $j$. Write one bit for each, set exactly for the selected pairs. This unpadded frame has length
+\[
+ m(N)=\sum_{p\ \mathrm{prime},\,p^2\le N}(\fl{N/p}-1).
+\]
+The choice can follow first-divisor priority as in \cite{ordered}, or be any eligible assignment. The tied root is still measured on the full divisibility graph. The two records share $N$.
+
+\WP \key{Theorem 6 (length and tie).} Given the true bit length $m$ and trusted $(n,q)$, the compatible cutoff is unique if it exists. Each summand is nondecreasing and new primes add positive terms. The term $p=2$ increases at every even cutoff in range. Thus each length occurs at most twice, and repeats only on consecutive integers, and $N\le2m+3$. By (6) consecutive integers cannot share a tie. Bisect $[6,2m+3]$ for the first length at least $m$. Check that point and its successor for exact length and root, rejecting if neither works.\fin
+
+At row 5 the tie $1/46$ allows 12 or 20. Length 8 allows 12 or 13. At 13 the root is $1/48$, so together the readings force 12. A trusted length can be available even when every incidence value is lost. A padded byte count can destroy the argument. With a fixed maximum $m_{\max}$, budget $\ceil{\log_2(m_{\max}+1)}$ bits for a separate unsigned length if needed. If length already survives but no root is measured, even the parity of $N$ suffices to select between consecutive candidates.
+
+\sub{Compile the assignment once}
+Let $A$ be a shared feasible selection giving the trusted total at each named parent. It need not be the transmitted selection. Each child total is one. From its selected parent $p$ draw a directed arc to each other eligible $q$, labelled by that child. Keep parallel arcs. Partition vertices by mutual reachability. For example, visit all vertices by depth-first search, recording each on completion. In reverse completion order start searches in the transposed graph from each still unassigned vertex, assigning each newly visited set as one component \cite{tarjan,sharir}.
+
+\WP In a change preserving the totals, each reassigned child contributes its arc. Inflow and outflow balance at every parent. Following arcs to a repeated vertex and removing the resulting cycle decomposes the change into cycles. Each lies inside one component. Conversely any cycle with distinct parents changes distinct children and preserves every total. This uses the prescribed eligibility pattern. Ryser's interchange theorem \cite[Thm.~3.1]{ryser} allows all matrix positions.
+
+\WP Ignore singletons. Require each remaining component to have as many internal arcs as vertices. Every internal in- and outdegree is at least one, so equality forces a single directed cycle. Any two active primes have the child $pq\le N$ with just those options. Thus every pair is adjacent and a cycle can have only two or three vertices. Lift each cycle to the set $B_i$ of old and new incidences on its arcs. Different components use disjoint children. Exactly the valid assignments are $A$ with an arbitrary subset of these disjoint blocks toggled. If the test fails, keep direct margin checks and decline this block decoder.\fin
+
+\topic{17}{ASSIGNMENT INTEGRITY}{Decoding the switch lattice}
+\WP \key{Distance and enumeration.} On success let $d_i=|B_i|$, either 4 or 6. The differences from $A$ are subset sums of disjoint signed vectors with Gram matrix $\mathrm{diag}(d_i)$. Squared Euclidean distance on binary words equals Hamming distance. Thus the minimum distance is $\min_i d_i$ (infinity for a singleton). For any transmitted assignment the distance enumerator is
+\[
+ \prod_i(1+X^{d_i}).
+\]
+For $k>0$ uniformly chosen distinct bit flips, divide the coefficient of $X^k$ by $\binom{m}{k}$ to obtain the exact false-acceptance probability. In particular a whole switch passes. Counting reassigned children instead of incidence bits halves all these distances.
+
+\sub{Nearest assignment, with or without a side bit}
+\WP Reject a malformed frame. For received $Y$ fix all positions outside the blocks to $A$. Let $h_i$ count disagreements with $A$ on $B_i$. Toggling costs $d_i-h_i$, leaving it costs $h_i$. Choose the cheaper option and include all outside disagreements in the distance. With $k$ tied costs there are $2^k$ nearest words. A unique minimum identifies the original under a promise of fewer than half the minimum distance in flips.
+
+Optionally keep one trusted bit equal to the XOR of the transmitted bits at the first positions of the blocks. Each switch reverses this parity. Within a fixed parity class the minimum distance is the sum of the two smallest block sizes, or infinity if fewer than two blocks exist. If the parity bit can also flip, the joint minimum distance for a nonsingleton falls to $\min_i d_i+1$.
+
+To enforce trusted parity with $k>0$ ties, choose $k-1$ freely and use the last to meet the check. With no ties and wrong parity, reverse a block of least penalty $|d_i-2h_i|$. Each minimizing block gives one optimum, since changing an odd number of positive-cost decisions costs at least the cheapest. An inconsistent singleton fails. Report distance and multiplicity. After constructing the frame, both compilation and decoding use linear work in its length with indexed incidence lists. A shared reference stored literally costs another $m$ bits. Margins alone require first finding a feasible reference.
+
+\sub{Three checks by hand or enumeration}
+\FO At 12 use $A=\mathtt{10111110}$. The only other word is $\mathtt{11110011}$. The all-ones input is two flips from each. Trusted parity 1 selects the latter. Exhausting 256 inputs checks the decoder. At 18, $A=\mathtt{1011111111010}$ gives three valid words among $2^{13}$. Two cycles share a child and the block test fails.
+
+At 169 choose the first eligible prime in $(2,3,13,5,7,11)$ except set parents of $(39,117,35,77,55)$ to $(3,13,5,7,11)$. The 219 bits have switches at zero-based offsets $(94,120,208,214)$ and $(143,147,173,179,196,198)$. Four assignments give distance 4, rising to 10 with trusted parity. All 1024 patterns on those ten positions and all $4\cdot219$ single flips were checked.
+
+\WP \key{Fallback.} Even when cycles overlap, distinct selections with identical margins differ on at least two children, hence at least four bits. Direct validation detects up to three flips. Under a one-flip promise the unique wrong parent and child totals locate the bit. Toggle their intersection only if eligible, then revalidate. This remains a separate guarantee from cutoff recovery.
+
+\topic{18}{REPRODUCIBILITY}{Verification and limits of the evidence}
+\sub{What was executed}
+\FO The numerical checks used CPython 3.12.16 with the standard library only. An independent oracle visits every edge $(d,x)$ for $x=2d,3d,\ldots$ through 2519363 and accumulates counts by larger endpoint. It tests the original floor and rational equality at every cutoff up to (3) for each certificate. Formula (4) agrees with these counts on $0$ through $10000$. Each of three search modes matched the direct oracle on 17964 distinct inputs, including 11265 empty fibers. These inputs comprise all ties through $N=300$ and the reduced values of $a/b$ for odd $3\le n\le31$, $1\le a\le3$, $1\le b\le22n$. At $m=50$ the largest test bound was 3520. The grid checks (2), (6) and verification at every hit. Local correction matched full lists on 5854 trials across four readings.
+
+\FO For each fixed row below, group all its admissible cutoffs through $100000$ by the reduced pair $(a,b)$. Count distinct readings with each listed multiplicity \emph{within the window}. A competitor above the window may increase a count in an individual fiber.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+3&49979&8&1&0&0&0\\
+5&49967&13&1&0&0&0\\
+11&49952&20&1&0&0&0\\
+237&48899&359&42&4&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Formal boundary}
+\MC Lean 4.34.0 with Lake 5.0.0-src+293d5d0 checked the domain, block equivalence, strict growth, separation, unique-radius statement, both distance examples, the harmonic cutoff and complete reference-list membership. The harmonic proof clears $H_m$ with $m!$ and proves feasibility for $m=2^{\fl z}$. Kernel evaluation and comparisons certify the four small fibers and the six-hit example. For $1/72$ the Lean certificate uses $m=9$ and $U_9=88$ in place of the looser cap 89 in Section 6. The axiom reports contain at most \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No admitted theorem or native evaluation shortcut is used.
+
+The optimized integer search, ten-hit certificate, costs, query experiments and analytic estimates are outside that formalization. The ten-hit discovery can be repeated over $2000000\le T\le2100000$, $1\le t\le60$ and $x\le2519363$. Its completeness check is independent of those discovery restrictions.
+
+\sub{Independent checks}
+\FO To reproduce the wire audit, build the edge table by the direct method above through 4095. For each odd $n$ and admissible $N$, divide $(h,2E(N))$ by its gcd. Form (13) and check even parity separately on each group of positions having a given index bit set, excluding position 56. Then check even parity on the full word. Erase positions 44--55 and require the sole output $N$. The counts of $(n,q)$ classes of sizes 1 through 5 are respectively $1202016,36006,3146,368,29$. Thus three bits of within-class rank suffice in this finite range if the list is available. Section 15 avoids building that list. These computations and the two decoders have no formal verification claim.
+
+\OP How large can the worst fiber become at one fixed arrival, or across all arrivals? Can one characterize exactly when a second guaranteed tie separates an arbitrary finite fiber? The tests above settle neither question.
+
+\topic{19}{REFERENCES}{Primary literature}
+\sub{From sieve observations to error correction}
+The first three papers use different data. A parity observation on the full graph, a choice of a first divisor and a qubit on residue classes call for different recovery tests. The next three papers supply the quantum background. The final five give classical ingredients for the assignment and record formats.
+
+\begingroup\smallbody
+\makeatletter\renewcommand{\section}{\@ifstar\@gobble\@gobble}\makeatother
+\begin{thebibliography}{99}
+\setlength{\itemsep}{10pt}\setlength{\parskip}{0pt}
+\bibitem{roots} P. Rikula. \emph{Canonical filtrations of dyadic sieve probability roots}. \emph{certXiv} \textbf{1} (2026), \href{https://certxiv.org/abs/certxiv:2612.00136v2}{2612.00136v2}. \doi{10.5281/zenodo.25516844}.
+\bibitem{ordered} P. Rikula. \emph{Reconstructing ordered prime sieves from stationary random-walk agreements}. \emph{certXiv} \textbf{1} (2026), \href{https://certxiv.org/abs/certxiv:2612.00128v3}{2612.00128v3}.
+\bibitem{quantum} P. Rikula. \emph{Quantum error correction on least-prime-factor supports}. \emph{certXiv} \textbf{1} (2026), \href{https://certxiv.org/abs/certxiv:2612.00131v3}{2612.00131v3}. \doi{10.5281/zenodo.25516976}.
+\bibitem{kl} E. Knill and R. Laflamme. \href{https://arxiv.org/abs/quant-ph/9604034}{Theory of quantum error-correcting codes}. \emph{Phys. Rev. A} \textbf{55} (1997), 900--911. \doi{10.1103/PhysRevA.55.900}.
+\bibitem{gkp} D. Gottesman, A. Kitaev and J. Preskill. \href{https://arxiv.org/abs/quant-ph/0008040}{Encoding a qubit in an oscillator}. \emph{Phys. Rev. A} \textbf{64} (2001), 012310. See Eq.~(17). \doi{10.1103/PhysRevA.64.012310}.
+\bibitem{pir} S. Pirandola, S. Mancini, S.~L. Braunstein and D. Vitali. \href{https://arxiv.org/abs/0705.1099}{Minimal qudit code for a qubit in the phase-damping channel}. \emph{Phys. Rev. A} \textbf{77} (2008), 032309. \doi{10.1103/PhysRevA.77.032309}.
+\bibitem{ryser} H.~J. Ryser. Combinatorial properties of matrices of zeros and ones. \emph{Canad. J. Math.} \textbf{9} (1957), 371--377. \doi{10.4153/CJM-1957-044-3}.
+\bibitem{tarjan} R. Tarjan. Depth-first search and linear graph algorithms. \emph{SIAM J. Comput.} \textbf{1} (1972), no.~2, 146--160. \doi{10.1137/0201010}.
+\bibitem{sharir} M. Sharir. A strong-connectivity algorithm and its applications in data flow analysis. \emph{Comput. Math. Appl.} \textbf{7} (1981), no.~1, 67--72. \doi{10.1016/0898-1221(81)90008-0}.
+\bibitem{wit} H.~S. Witsenhausen. The zero-error side information problem and chromatic numbers. \emph{IEEE Trans. Inform. Theory} \textbf{22} (1976), no.~5, 592--593. \doi{10.1109/TIT.1976.1055607}.
+\bibitem{cover} T.~M. Cover. Enumerative source encoding. \emph{IEEE Trans. Inform. Theory} \textbf{19} (1973), no.~1, 73--77. \doi{10.1109/TIT.1973.1054929}.
+\clearpage
+{\sffamily\bfseries\fontsize{17}{21}\selectfont\color{blue}Inversion, estimates and classical coding\par}\vspace{5pt}
+The first four papers place an exact fiber among inverse problems and decoding tasks. The summatory algorithm and analytic estimates address different costs. Only the divisor error and increment bounds stated in Section 7 enter the density and bit-length proofs. The last two references motivate the choices of a second query and a matched check.\par\vspace{7pt}
+\bibitem{inverse} S. Contini, E. Croot and I.~E. Shparlinski. \href{https://ecroot.math.gatech.edu/shparlinski_final.pdf}{Complexity of inverting the Euler function}. \emph{Math. Comp.} \textbf{75} (2006), no.~254, 983--996. \doi{10.1090/S0025-5718-06-01826-6}.
+\bibitem{alek} M.~A. Alekseyev. \href{https://cs.uwaterloo.ca/journals/JIS/VOL19/Alekseyev/alek5.html}{Computing the inverses, their power sums, and extrema for Euler's totient and other multiplicative functions}. \emph{J. Integer Seq.} \textbf{19} (2016), Article 16.5.2.
+\bibitem{tasks} C. Bunte and A. Lapidoth. \href{https://arxiv.org/abs/1401.6338}{Encoding tasks and R\'enyi entropy}. \emph{IEEE Trans. Inform. Theory} \textbf{60} (2014), no.~9, 5065--5076. \doi{10.1109/TIT.2014.2329490}.
+\bibitem{gs} V. Guruswami and M. Sudan. Improved decoding of Reed--Solomon and algebraic-geometry codes. \emph{IEEE Trans. Inform. Theory} \textbf{45} (1999), no.~6, 1757--1767. \doi{10.1109/18.782097}.
+\bibitem{sladkey} R. Sladkey. \href{https://arxiv.org/abs/1206.3369}{A successive approximation algorithm for computing the divisor summatory function}. Preprint, arXiv:1206.3369 (2012).
+\bibitem{hamming} R.~W. Hamming. Error detecting and error correcting codes. \emph{Bell Syst. Tech. J.} \textbf{29} (1950), no.~2, 147--160. \doi{10.1002/j.1538-7305.1950.tb00463.x}.
+\bibitem{huxley} M.~N. Huxley. Exponential sums and lattice points III. \emph{Proc. London Math. Soc.} (3) \textbf{87} (2003), no.~3, 591--609. See the divisor exponent in the abstract. \doi{10.1112/S0024611503014485}.
+\bibitem{iviczhai} A. Ivi\'c and W. Zhai. \href{https://arxiv.org/abs/1209.0872}{On the Dirichlet divisor problem in short intervals}. \emph{Ramanujan J.} \textbf{33} (2014), no.~3, 447--465. Preprint (1.1), Theorem B and (2.3). \doi{10.1007/s11139-013-9470-6}.
+\bibitem{jutila} M. Jutila. On the divisor problem for short intervals. \emph{Ann. Univ. Turku. Ser. A I} \textbf{186} (1984), 23--30. Used through the statement and refinement in \cite[Sec.~2]{iviczhai}.
+\bibitem{knuth} D.~E. Knuth. \href{https://www.cs.uni.edu/~wallingf/teaching/cs3530/resources/knuth-mastermind.pdf}{The computer as Master Mind}. \emph{J. Recreational Math.} \textbf{9} (1976--77), no.~1, 1--6. See p.~3 on minimizing the largest feedback class.
+\bibitem{residue} B. Parhami and A. Avi\v{z}ienis. \href{https://web.ece.ucsb.edu/~parhami/pubs_folder/parh78-ieeetc-errors-mem-arith-codes.pdf}{Detection of storage errors in mass memories using low-cost arithmetic error codes}. \emph{IEEE Trans. Comput.} \textbf{C-27} (1978), no.~4, 302--308. See Section I on separate residue codes.
+\end{thebibliography}
+\endgroup
+\label{endpage}
+\end{document}

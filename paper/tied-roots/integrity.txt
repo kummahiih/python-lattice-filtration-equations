@@ -1,0 +1,13 @@
+n N root hex singles-corrected doubles-rejected erased-N
+5 12 1/46 006008d54082f8 56 1540 [12]
+5 20 1/46 00a010d5400272 56 1540 [20]
+5 64 1/72 820030d54004c2 56 1540 [64]
+5 80 1/72 828040d54084ca 56 1540 [80]
+9 60 1/134 81e019ace008bb 56 1540 [60]
+9 90 1/134 82d029ace008b8 56 1540 [90]
+Format, semantic, erasure and syndrome checks passed.
+n cutoffs distinct-roots distinct-(a,b,c)
+3 2046 2041 2046
+5 2045 2035 2045
+7 2044 2041 2044
+Without c, row 9 at 1/134 has identical surviving bits for 60 and 90.

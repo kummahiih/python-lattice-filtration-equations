@@ -21,6 +21,8 @@ Zenodo DOIs are listed newest first. The [archive index](paper/README.md#zenodo-
 
 [**CCIV — Category equations and their roots**](doc/category-equation-roots.md) applies the root equations from the API examples to all six papers. [Read the collection draft](paper/category-equations/category-equations.pdf).
 
+[**CCVI — Finite-list recovery from a tied sieve root**](doc/tied-roots.md) connects [the component algorithm](doc/component-roots.md) to cutoff recovery and error correction. [Read the paper](paper/tied-roots/tied-roots.pdf) or [try the standalone decoders](paper/tied-roots/README.md).
+
 The [paper index](paper/README.md) collects PDFs, worked chapters, earlier editions and verification instructions.
 It also covers the manuscripts on [ordered sieve pruning](paper/sieve-family/README.md) and [stationary coincidences](paper/divisibility-walk/README.md).
 
@@ -197,7 +199,7 @@ mindmap
 - [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
-- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCV
+- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCVI
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXVI, CXCII

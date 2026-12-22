@@ -8,6 +8,12 @@
 
 [Worked API chapter](../doc/category-equation-roots.md) · [LaTeX and build instructions](category-equations/README.md) · [Root checks](category-equations/root_replay.py)
 
+## Finite-list recovery from a rational observation
+
+[Chapter CCVI](../doc/tied-roots.md) asks what a tied sieve root can check. The [standalone paper](tied-roots/tied-roots.pdf) gives a complete inverse and two integrity applications. One protects an instrument record in seven bytes. The other decodes assignments using [strong components](../doc/component-roots.md).
+
+[LaTeX](tied-roots/tied-roots.tex) · [Verification guide](tied-roots/README.md) · [Record codec](tied-roots/integrity.py) · [Assignment decoder](tied-roots/incidence.py)
+
 ## Zenodo archives
 
 | Paper | Zenodo versions, newest first |
