@@ -1,0 +1,638 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,microtype,fancyhdr,tikz}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{red}{HTML}{A1381D}
+\definecolor{rulegray}{HTML}{A4B5B9}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={Category equations and their roots},pdfsubject={A survey of six papers on words, lattice filtrations and prime sieves},pdfkeywords={category equations, majority closure, prime sieves, word lattices}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}CATEGORY EQUATIONS}
+\fancyhead[R]{\small\sffamily\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\sffamily\color{ink}Research draft\enspace / \enspace 22 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\color{rulegray}\hrule width\headwidth height .4pt}
+\newcommand{\topic}[2]{\clearpage\markright{#1}\refstepcounter{section}\pdfbookmark[1]{#2}{s\thesection}%
+{\noindent\Large\sffamily\bfseries\color{ink}\textcolor{sea}{\thesection}\quad #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcommand{\fin}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\wt}[1]{\texttt{#1}}
+\newcommand{\pair}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\art}[2]{\hyperlink{bib#1}{\textsf{[#1#2]}}}
+\newcommand{\refpaper}[4]{\par\addvspace{5pt}\hypertarget{bib#1}{}%
+\noindent\begin{minipage}[t]{.064\linewidth}\lab{[#1]}\end{minipage}%
+\begin{minipage}[t]{.93\linewidth}\textit{#2}.\\[-1pt]
+\href{https://certxiv.org/abs/certxiv:2612.#3}{certXiv:2612.#3}\quad
+\href{https://doi.org/10.5281/zenodo.#4}{doi:10.5281/zenodo.#4}\end{minipage}\par}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt plus 1pt minus .5pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\begin{document}
+\color{ink}\markright{Six papers, one inverse problem}
+\pdfbookmark[0]{Category equations and their roots}{opening}
+{\sffamily\bfseries\color{sea}\small SURVEY ARTICLE\par}
+\vspace{2mm}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Category equations and their roots\par}
+{\Large Six papers on words, lattice filtrations and prime sieves\par}
+\vspace{2mm}
+{\color{sea}\hrule height 1.1pt}
+\vspace{3mm}
+\key{Abstract.}
+Two prime sieves can give the same probability of agreement at every named vertex. Can a single equation have precisely the compatible sieves as its roots? We study six articles by Pauli Rikula through this question. A category equation tests a set of labels by composing finite relations with specified inputs and outputs. We prove that the sets it can recognize are exactly the families closed under coordinatewise majority. In a sieve with one active prime parent per composite, orient the eligible incidences relative to one compatible assignment. The family for a fixed labelled agreement law is recognizable on those incidence bits exactly when distinct simple directed cycles share no edge. Independent cycle changes then generate all roots. The first obstruction occurs at cutoff 18. In the representable case, the only switch lengths are four and six. Both first occur together at 169. We compare this criterion with word cuts, the cost of prescribing a lattice flag, the recovery of sieve counts from probabilities and the phase conditions for a quantum code.
+
+\sub{Why the cutoff matters}
+At cutoff 12, link each composite to 1 and to one of its prime divisors in \(\{2,3\}\). Only 6 and 12 can choose between 2 and 3. Suppose exactly one of these two chooses 3. Both assignments give the same named degrees and hence the same stationary agreement law. At cutoff 18, the analogous observation allows one of three choices.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Cutoff & Flexible children & Compatible selections & One direct equation?\\
+\midrule
+12 & \(6,12\) & \(\{6\},\{12\}\) & \textcolor{sea}{Yes, two exact roots}\\
+18 & \(6,12,18\) & \(\{6\},\{12\},\{18\}\) & \textcolor{red}{No, also forces \(\varnothing\)}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The selected set lists the flexible children assigned to 3. Each child has two choices at both cutoffs. The difficulty comes from requiring \emph{exactly one} selection across three children. A change of coordinates restores an equation, but changes the meaning of its roots.
+
+\sub{Scope and contributions}
+The six articles supply the observations and inverse problems. We use \art{S}{} for prime sieves, \art{W}{} and \art{A}{} for words and lattice flags, \art{M}{} and \art{D}{} for probability roots, and \art{Q}{} for quantum recovery. We ask which solutions can be specified by one equation in their original coordinates. Sections 1--6 develop the root calculus and the sieve criterion. Sections 7--13 compare the six problems, distinguishing solutions of equations from short lattice vectors and numerical square roots. Sections 14--15 prove two reconstruction results for words. Section 16 gives finite checks. We make no claim of priority.
+
+\topic{The root calculus}{How to prescribe two roots}
+Fix a finite nonempty set \(U\) of labels. A state \(P=(L_P,R_P,E_P)\) has left and right sets of exposed labels, called \emph{ports}, and a set of directed arrows. Here \(L_P,R_P\subseteq U\) and \(E_P\subseteq U\times U\). Arrows may be loops and their endpoints need not remain exposed.
+
+For ordinary states, \(P+Q\) takes the union in each of the three positions and \(P-Q\) takes the set difference in each. Define the product by
+\[
+ P*Q=\big(L_P,R_Q,\ E_P\cup E_Q\cup(R_P\times L_Q)\big).
+\]
+Thus every right port of the first factor sends an arrow to every left port of the second. Write \(C(S)=(S,S,\varnothing)\), \(C(i)=C(\{i\})\), and \(Z=C(\varnothing)\). A state of the form \(C(S)\) is \emph{flat}. The product \(Z*P*Z\) closes both interfaces while keeping every arrow. In particular \(Z*C(i)*C(j)*Z\) has just the arrow \(i\to j\) and no ports.
+
+A \emph{category equation} here has the form \(F(X)=Z\), where \(F\) is built from ordinary constants and one variable using \(+,-,*\). Its \emph{roots} are the selections \(S\subseteq U\) for which \(X=C(S)\) gives empty ports and no arrows. We identify a selection with its flat state and its indicator vector when the meaning is clear.
+
+\sub{The missing half of a subtraction}
+For flat \(A,B,X\), the arrow set of \((X-A)*(X-B)\) vanishes whenever \(X\) is contained in either candidate. Even at \(X=A\) there may be exposed ports. Test missing and extra labels together, then close both ends.
+\begin{equation}
+ \Delta(X,A)=(X-A)+(A-X),\qquad
+ F_{A,B}(X)=Z*\big(\Delta(X,A)*\Delta(X,B)\big)*Z .
+ \label{eq:two}
+\end{equation}
+At \(X=C(S)\) the arrows are exactly \((S\triangle A)\times(S\triangle B)\). The rectangle vanishes exactly at \(A\) or \(B\). For the first row of the opening table take \(A=\{6\}\) and \(B=\{12\}\). A surviving arrow gives a witness against each candidate.
+
+\begin{center}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Selection & First difference & Second difference & Surviving arrow\\
+\midrule
+\(\varnothing\)&\(\{6\}\)&\(\{12\}\)&\(6\to12\)\\
+\(\{6\}\)&\(\varnothing\)&\(\{6,12\}\)&none\\
+\(\{12\}\)&\(\{6,12\}\)&\(\varnothing\)&none\\
+\(\{6,12\}\)&\(\{12\}\)&\(\{6\}\)&\(12\to6\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the zero-one adjacency matrix \(M\) on \(U\), with \(M_{ij}=1\) for \(i\to j\), the rows of \([I\mid M]\) generate a lattice with Gram \(I+MM\T\). Its determinant is the squared volume of a fundamental parallelepiped, the \emph{squared covolume}. Here \(M=uv\T\) for the two difference indicators. Only the direction of \(u\) can change length, so the determinant is \(1+|S\triangle A|\,|S\triangle B|\). In the table its values are \(2,1,1,2\).
+
+\clearpage\markright{The majority criterion}
+\pdfbookmark[2]{Which families can be root sets?}{majority}
+{\noindent\Large\sffamily\bfseries\color{ink}Which families can be root sets?\par}\vspace{4pt}
+A third candidate makes the problem different. On \(U=\{6,12,18\}\), each singleton is a possible answer to the second example. For each pair of labels, the empty set looks exactly like the singleton at the remaining label. A test that examines at most two labels at a time cannot separate them.
+
+\sub{What one arrow can see}
+Let \(\mathrm{maj}(x,y,z)\) be the vector whose \(i\)th bit is one when at least two of \(x_i,y_i,z_i\) are one. A family is \emph{majority-closed} if it contains this vector for every three of its members.
+
+\key{Lemma (root criterion).} A family \(\mathcal R\subseteq\{0,1\}^{U}\) is the root set of an ordinary category equation if and only if it is majority-closed.
+
+\key{Proof.} In every term the left and right port bits at \(i\) depend only on the input bit at \(i\). The arrow bit \(i\to j\) depends only on the bits at \(i,j\). Both assertions hold for constants and for \(X\). Union and difference operate bit by bit. The only new arrow test in a product combines the right port at \(i\) with the left port at \(j\).
+
+Suppose three inputs are roots. At either endpoint at least two of the three agree with the majority. These two groups intersect, so some root agrees with the majority at \emph{both} endpoints. Its arrow bit is zero. The same argument for one endpoint rules out exposed ports. The majority is therefore a root.
+
+Conversely, suppose \(\mathcal R\) is majority-closed. A vector belongs to \(\mathcal R\) whenever each of its restrictions to one or two coordinates occurs in some member of \(\mathcal R\). To see this, induct on the number of coordinates to be matched simultaneously. For \(k\ge3\), choose three distinct coordinates among the \(k\). Omit each in turn and take a member matching the other \(k-1\) coordinates by induction. Their majority matches all \(k\). Taking \(k=|U|\) proves the assertion. This is the Boolean two-clause characterization \art{G}{}.
+
+\sub{Building the equation}
+Write \(T_1=X\), \(T_0=C(U)-X\) and \(H_{ij}=Z*C(i)*C(j)*Z\). For every pattern \((\alpha,\beta)\) absent from the projection of \(\mathcal R\) onto \(i,j\), form
+\[
+    P=T_\alpha*T_\beta,\qquad P-(P-H_{ij}).
+\]
+Double difference is componentwise intersection. The result is closed and contains \(i\to j\) exactly on the forbidden pattern. Use \(i=j\) and \(\alpha=\beta\) to forbid a single bit value. Sum all these tests, using \(Z\) for an empty sum. The equation setting that sum equal to \(Z\) accepts exactly \(\mathcal R\).\fin
+
+The same construction works for the empty family. Both values of any one bit are then forbidden. The criterion depends on the chosen coordinates, a point that will matter in Sections 5 and 10.
+
+\topic{Linear constraints}{A criterion for integer count equations}
+Many observations fix totals of selected incidences. Let \(A\) be an integer matrix with columns indexed by \(U\), \(b\) an integer vector, and let
+\[
+             \mathcal F=\{x\in\{0,1\}^{U}:Ax=b\}\ne\varnothing .
+\]
+Identify vectors with their supports. Fix \(a\in\mathcal F\). Multiply column \(i\) of \(A\) by \(1-2a_i\) to obtain the columns of \(B\). Toggling the set \(Y\) in \(a\) gives another solution precisely when \(B\mathbf1_Y=0\). Call an inclusion-minimal nonempty such set a \emph{minimal change}.
+
+\key{Theorem 1 (disjoint changes).}
+The following are equivalent for this binary fibre of integer equalities.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item Some ordinary category equation as in Section 1 has exactly \(\mathcal F\) as its roots on the original coordinates.
+\item The family \(\mathcal F\) is closed under coordinatewise majority.
+\item Distinct minimal changes from \(a\) are disjoint.
+\end{enumerate}
+When these hold, every solution toggles a unique union of minimal changes. If their number is \(c\), there are \(2^c\) solutions.
+
+\key{Proof.}
+Section 1 gives \(1\Rightarrow2\). Complementing a fixed set of bits commutes with majority. In the changed coordinates, the empty set is feasible, and its vote with \(Y,Y'\) gives \(Y\cap Y'\). If two distinct minimal changes intersect, this is a nonempty proper feasible subset of either one, a contradiction.
+
+For \(3\Rightarrow1\), every nonempty feasible change contains a minimal one. Removing it keeps the column sum zero. Induction therefore decomposes every feasible change into minimal ones. Conversely any union of the disjoint minima has zero sum. Their nonemptiness and disjointness give uniqueness.
+
+\key{An actual equation.}
+Let \(F\) be the flat union of the minimal changes. For each change of size at least two, list its labels in any cyclic order, adding the constant \(H_{ij}=Z*C(i)*C(j)*Z\) for each successive pair, including the last and first. Let \(H\) be the sum of these constants, or \(Z\) if none occur. Put \(Y=\Delta(X,C(a))\), \(P=(C(U)-Y)*Y\) and \(R=Y-F\). Solve
+\begin{equation}
+                     \big(P-(P-H)\big)+ Z*(R*R)*Z=Z .
+ \label{eq:block}
+\end{equation}
+Double discard intersects \(P\) with \(H\). A surviving arrow runs from an untoggled label to a toggled one, so each cycle must change all together. The second rectangle forbids toggles outside \(F\). This proves \(3\Rightarrow1\) constructively.\fin
+
+For example, take \(x_1+x_2=x_3+x_4=1\) and \(a=(1,0,1,0)\). The minimal changes are \(\{1,2\}\) and \(\{3,4\}\). The constant \(H\) joins each pair in both directions. The roots toggle neither pair, either pair, or both. A constant nonzero term rejects an empty fibre.
+
+\sub{A second description}
+For binary vectors, \(x\oplus y\oplus z=x+y+z-2\,\mathrm{maj}(x,y,z)\), where \(\oplus\) denotes addition modulo two. If the majority belongs to the fibre, applying \(A\) to the right side gives \(3b-2b=b\). Thus the family is also closed under ternary exclusive-or, linking this construction to affine Boolean constraints of width two \art{B}{}.
+\topic{Stationary agreements}{Which sieve is the unknown?}
+On labels \(\{1,\ldots,N\}\), \(N\ge2\), start with \(i\to j\) whenever \(i\mid j\) and \(i<j\). Keep every edge from the hub \(1\). In increasing order, each prime claims its still-unclaimed composite multiples, removing all incoming arrows except its own and the hub's. Full pruning assigns each composite to its least prime factor.
+
+Forget edge directions. A simple random walk jumps uniformly to a neighbour. For degree \(d_v\) and \(L=\sum_v d_v\), the law \(d_v/L\) sends \(1/L\) along each directed traversal and is stationary. For \(k\ge2\) independent stationary walkers, the probability of agreement at \(v\), conditional on agreement somewhere, is
+\begin{equation}
+ u_v=\frac{d_v^k}{\sum_z d_z^k},\qquad G_k=\operatorname{diag}(d_v^k),
+ \label{eq:walk}
+\end{equation}
+by cancellation of \(L^{-k}\). The diagonal lattice \(G_k\) records the unnormalized weights.
+
+\sub{The published inverse problem}
+In the ordered family, let \(N\to\infty\) with \(k\) known. The shortest prefix of decreasing non-hub ratios \(u_v/u_1\) identifying stage \(r\) (the first \(r\) primes have acted) has length \(r+2\) \art{S}{, Thm.\ 1}. After \(2,3\) the first four \(k\)th roots are \(1/2,1/6,1/15,1/21\). Every later stage shares the first three but has \(4/105\) in fourth place. No finite prefix certifies full pruning.
+
+\sub{A different inverse problem on the same graphs}
+For our root problem, keep \(N\) finite and the labels visible. Allow each composite \(m\) to choose one parent from
+\[
+               P_m=\{p\text{ prime}:p^2\le N,\ p\mid m\}.
+\]
+Call a prime active when \(p^2\le N\). This cutoff applies globally, so 3 may parent 6 at \(N=12\). Every composite has an eligible least prime factor. Let \(T_p\) be the children assigned to \(p\).
+
+\key{Passing labels through a factor.} For building graphs we also allow a bit \(\varepsilon_P\), zero on ordinary states. Let \(I\) have empty sets and bit one. A sum takes the logical OR of the bits. A product keeps the arrow rule of Section 1 but has ports and bit
+\[
+ L_P\cup\varepsilon_P L_Q,\qquad R_Q\cup\varepsilon_Q R_P,\qquad \varepsilon_P\varepsilon_Q ,
+\]
+where \(0S=\varnothing,\ 1S=S\). Thus \(I\) is a unit. With \(H=C(1)+I\), both orientations of every surviving edge occur in
+\[
+       H*\left(C(\{2,\ldots,N\})+
+             \sum_{p\le\sqrt N,\ p\ {\rm prime}} C(p)*C(T_p)*C(p)\right)*H .
+\]
+The middle term exposes all non-hub labels. Each triple adds both directions of the parent--child edges. This attains the minimum \(2\pi(\sqrt N)+2\) products in the positive expression trees of \art{S}{, Thm.\ 4, App.\ B}, where \(\pi(t)\) counts primes up to \(t\). Groups and sums are free. The bound requires a symmetric strict-divisibility graph retaining the hub and a proper nonunit divisor for each composite. The selection test uses ordinary states.
+
+At \(N=12\), moving only 6 from parent 2 to 3 changes the two-walker conditional mass on even labels from \(14/47\) to \(45/182\) \art{S}{, App.\ A}. Moving 12 instead gives the same law at every label.
+
+\topic{The sieve equation}{Alternating cycles decide representability}
+At \(N=2,3\) the incidence frame is empty. Its sole assignment is the empty selection, accepted by the constant equation \(Z=Z\). In the following argument take \(N\ge4\).
+
+Suppose an exact labelled law~\eqref{eq:walk} for known \(k\) is feasible in the one-parent family. Since \(d_1=N-1\), it fixes every degree through \(d_v=(N-1)(u_v/u_1)^{1/k}\). A composite has degree two. Each active prime \(p\) has degree one plus its number of children. The compatible assignments are therefore precisely the binary solutions
+\begin{equation}
+   \sum_{p\in P_m}x_{pm}=1\quad\text{for each composite }m,\qquad
+   \sum_{m:\ p\in P_m}x_{pm}=d_p-1\quad\text{for each active }p .
+ \label{eq:margins}
+\end{equation}
+A selection contains one label \((p,m)\) per chosen incidence. The equation must enforce both groups of constraints. There is no promise that a proposed selection is already an assignment.
+
+\key{Corollary 2 (cycle criterion).}
+Take one feasible assignment \(a\) and orient its selected incidences from prime to child and the other eligible incidences from child to prime. The compatible assignments are exactly the roots of a direct equation if and only if distinct simple directed cycles of this graph are edge-disjoint. Cycles are counted up to the choice of starting vertex.
+
+\key{Proof.}
+Toggling a set of edges preserves a vertex sum exactly when the set contains as many incoming as outgoing arcs there. Every nonempty balanced set contains a directed cycle. Follow arcs until a vertex repeats, which is possible by balance. The segment between repeats is a simple cycle. Balance on a subset of this cycle forces each chosen arc's successor, hence the whole cycle if the subset is nonempty. The minimal changes are precisely the simple directed cycles \art{F}{}.
+
+Now apply Theorem 1. If two cycles overlap, the base assignment and its two individual flips vote for the intersection flip. This changes a margin. If the cycles are disjoint, use their \emph{edge labels} in~\eqref{eq:block}.\fin
+
+\sub{The lattice of indistinguishable changes}
+Use orthonormal coordinates on the eligible incidences and write \(v_C=\mathbf1_{a\triangle C}-\mathbf1_a\). Under the criterion each solution differs from \(a\) by a sum of the \(v_C\), and each individual sum with one term occurs. Their nonempty disjoint supports give independence. Hence these vectors form a basis for the lattice generated by solution differences. Each nonzero entry is \(1\) or \(-1\), giving the Gram
+\[
+                 \langle v_C,v_D\rangle=\begin{cases}
+                      |C|&C=D,\\0&C\ne D.
+                 \end{cases}
+\]
+Equal cycle lengths enter the canonical filtration of Section 8 together, in increasing order. Indeed a block of squared length \(\ell\) has Gram \(\ell I\). Any rank-\(r\) sublattice with integer basis matrix \(B\) has squared covolume \(\ell^r\det(B\T B)\ge\ell^r\), since the determinant is a positive integer. Thus each block is semistable. This lattice measures changes in assignment space. The stationary lattice \(G_k\) is identical for all solutions.
+
+Even exact labelled laws at every \(k\ge2\) cannot separate these \(2^c\) assignments. Given the base and cycles, one yes-or-no edge query on each cycle recovers the assignment. Fewer than \(c\) such queries cannot guarantee recovery, since a binary decision tree of depth below \(c\) has fewer than \(2^c\) leaves.
+
+\topic{Sharp cutoffs}{Three cutoffs and two encodings}
+At each of \(N=12\) and \(N=18\), the only active primes are \(2,3\). A child is flexible precisely when it is a multiple of 6. With exactly one flexible child assigned to 3, the named degrees and agreements are as follows for two walkers.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lcccl@{}}
+\toprule
+\(N\)&\((d_1,d_2,d_3)\)&\(\sum d_v^2\)&\(u_1\)& Compatible choices for 3\\
+\midrule
+12 & \((11,5,3)\)&182&\(121/182\)&\(6\) or \(12\)\\
+18 & \((17,8,4)\)&414&\(289/414\)&\(6,12\) or \(18\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At 12 the alternatives differ by a single four-cycle. Equation~\eqref{eq:two} gives both roots, whether the constants name the full assignments or the selected flexible children. At 18, relative to the choice 6, the two switches share the two incidences of 6. Their majority with the base assigns every flexible child to 2. That changes the hub mass to \(289/424\). The two switch vectors have Gram \(\left(\begin{smallmatrix}4&2\\2&4\end{smallmatrix}\right)\), recording their shared coordinates.
+
+These cutoffs are sharp. Below 12 there is at most one flexible child, whose choice is fixed by the degrees. Below 18 there are at most two, giving at most two assignments per law. For every \(N\ge18\), keep the least-prime rule elsewhere and switch just one of \(6,12,18\) to 3. The same majority obstruction persists.
+
+\sub{All assignments before observing a law}
+Drop the parent totals in~\eqref{eq:margins}. For child \(m\), let \(U_m=\{(p,m):p\in P_m\}\). The local input \(X-(X-C(U_m))\) selects just its own incidences. Use~\eqref{eq:two} with the possible singleton choices, repeating the constant for a forced choice. Sum the tests over children. This works whenever every child has one or two eligible parents. At \(N=30\) the child 30 can choose \(2,3,5\). Voting over those three choices with all other choices fixed leaves it parentless. This is the first such child, since three distinct primes have product at least 30. The same obstruction persists thereafter.
+
+\sub{Change the coordinates before listing assignments}
+Order the \(s_m=|P_m|\) parents of child \(m\). Give it \(s_m-1\) distinct step labels. Selecting a prefix of length \(j\) means choosing parent number \(j+1\). Let \(H\) be the sum of closed arrows from each step to the next for that child, with no return arrow and no arrows between children. With \(U\) the step labels and \(P=(C(U)-X)*X\), solve
+\[
+                            P-(P-H)=Z .
+\]
+Every selected step requires its predecessor. Hence the roots correspond bijectively to the \(\prod_m s_m\) assignments. With no steps, use one spare bit forced off. At 30 there are seven binary choices and one ternary choice. One arrow on nine bits leaves \(384\) of \(512\) selections.
+
+For a prescribed law with \(r\) known answers, use one path of \(r-1\) steps instead. A prefix of length \(j\) selects row \(j+1\) of the answer table. At 18 the two steps admit lengths \(0,1,2\), decoding to \(6,12,18\) respectively. The table now supplies the arithmetic information. The path only checks that the steps were taken in order.
+
+\topic{A sieve-specific restriction}{Why only two lengths can occur}
+General eligibility graphs allow all even lengths from four upwards. Here contract each chosen incidence \(p\to m\), turning \(p\to m\to q\) into an arc \(p\xrightarrow{m}q\). Keep parallel arcs. A simple directed cycle on primes lifts to a simple incidence cycle since its children have distinct chosen parents. Conversely every simple incidence cycle projects to one on primes.
+
+\key{Theorem 3 (two lengths).}
+A feasible labelled law admits a direct incidence equation exactly when each nonsingleton strongly connected component of the prime graph is a single directed cycle of length two or three, counting all internal arcs. The difference lattice then has at most two canonical blocks, with squared lengths 4 and 6.
+
+\key{Proof.}
+A strong component is a maximal set of vertices mutually reachable by directed paths. For distinct active primes \(p,q\), the child \(pq\le N\) has exactly those parents available. Thus each component is semicomplete, meaning that at least one direction occurs between any two vertices.
+
+Each nonsingleton component has a directed Hamiltonian cycle \art{C}{, Thm.\ 1}. Indeed take a longest simple directed cycle. An outside vertex with arcs both to and from the cycle could be inserted between consecutive vertices by semicompleteness. Every outside vertex therefore sends to all of the cycle or receives from all of it. Strong connectivity gives a path leaving and returning to the cycle if any outside vertex exists. Its exterior part starts at a receiver and ends at a sender, so can replace any cycle edge, a contradiction.
+
+Choose one labelled arc on each leg. Any further internal arc \(p\to q\), even a parallel copy, forms a second cycle with the return path from \(q\) to \(p\). The lifts share that path's incidences, violating Corollary 2. A cycle alone is semicomplete only in sizes two and three.
+
+Conversely, no directed cycle crosses components. Single cycles in distinct components have disjoint lifts since each child has just one chosen parent. Corollary 2 applies. Each lifted leg changes two coordinates, giving the asserted lengths.\fin
+
+\sub{The first example with both lengths}
+Both lengths require at least five active primes, hence \(N\ge121\). For \(121\le N<169\) exactly five are active. Prime 2 must share a component with some odd \(q\le11\). But the three children \(2q,4q,8q\) each require a distinct internal arc between 2 and \(q\), impossible in either cycle.
+
+At \(N=169\), examine the blocks \(\{2\},\{3,13\},\{5,7,11\}\) in that order. Assign each child to a divisor in the first block that meets its eligible set. All ties are resolved by
+\[
+ 39\mapsto3,\quad117\mapsto13,\quad35\mapsto5,\quad77\mapsto7,\quad55\mapsto11 .
+\]
+The odd multiples of 39 are 39 and 117. The multiples of \(35,77,55\) avoiding \(2,3,13\) are the products themselves. Between blocks all arcs point forward. The two internal cycles below yield four assignments with the same labelled law and switch Gram \(\operatorname{diag}(4,6)\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},>=stealth]
+\foreach \x/\y/\v in {0/0/3,2.4/0/13,6/0/5,8/0.75/7,10/0/11}
+\node[draw=sea,circle,minimum size=6.5mm,inner sep=0pt,text=sea] (p\v) at (\x,\y) {\(\v\)};
+\draw[->,thick,ink] (p3) to[bend left=27] node[above]{39} (p13);
+\draw[->,thick,ink] (p13) to[bend left=27] node[below]{117} (p3);
+\draw[->,thick,ink] (p5) -- node[above]{35} (p7);
+\draw[->,thick,ink] (p7) -- node[above]{77} (p11);
+\draw[->,thick,ink] (p11) to[bend left=12] node[below]{55} (p5);
+\end{tikzpicture}
+
+{\small Internal arcs at \(N=169\). Each label names a child whose parent can change.}
+\end{center}
+
+\topic{Word lattices}{Which cuts are roots?}
+Write \(w=w_1\cdots w_m\) for a word, and \(S\) for the set of letters appearing in it. Two words are \emph{level-two Simon congruent} if they have the same scattered subwords of lengths one and two. A scattered subword keeps positions in order and may skip positions. The optional factor for \(a\) is \(C(a)+I\), with the pass-through bit of Section 3. Multiplying in word order gives \(P(w)\) with both port sets \(S\), bit one and arrows
+\[
+             E(w)=\{(w_i,w_j):i<j\}.
+\]
+Indeed, the next factor adds an arrow from every earlier letter to the new one. A loop records a repetition. The word lattice \art{W}{, \S\S2--3, 7} has Gram \(G=I+MM\T\) for the named adjacency matrix \(M\), as in Section 1. Its lattice roots are vectors of squared norm two.
+
+\sub{A second meaning of root}
+Multiply ordinary factors \(C(w_1)*\cdots*C(w_m)\). Each new factor sees just its predecessor, giving adjacent pairs. Close both ends with \(Z\) to obtain \(H_1\). Similarly close \(P(w)\) to obtain \(H_2\). Both constants have pass-through bit zero. Given flat \(X\) on the support, form \(B=(C(S)-X)*X\) and solve
+\[
+                         B-(B-H_i)=Z .
+\]
+For \(H_1\), write a one at each position whose letter is selected. An arrow survives for each adjacent \(01\), so a root is a prefix of ones followed by zeros in which no letter straddles the cut. For \(H_2\), the forbidden pattern is any scattered \(01\). Its existence implies an adjacent \(01\) somewhere between the endpoints. Thus \key{both products have the same cut roots} despite their different arrow sets.
+
+\sub{A Gram matrix can lose a solution}
+With named order \((a,b)\), the two words below give
+\[
+ M(\wt{abb})=\pair0101,\qquad M(\wt{baa})=\pair1010,\qquad
+ I+MM\T=\pair2112 .
+\]
+The two rows in either matrix have one common destination. Its name has disappeared from \(G\). For \wt{abb}, the roots are \(\varnothing,\{a\},\{a,b\}\). For \wt{baa}, the middle root is \(\{b\}\). The second named Gram \(I+M\T M\) resolves this ambiguity by the reconstruction in \art{W}{, Thm.\ 3}.
+
+Conversely, equal cut roots need not give the same graph. The words \wt{ab} and \wt{aabb} give the same three selected sets, but only the latter has loops. Cut roots recover the reflexive reachability relation. A label \(u\) reaches \(v\) precisely if every root containing \(v\) contains \(u\). For necessity follow the path backwards. For sufficiency take all predecessors of \(v\) as a root. Section 14 asks how a different experiment can recover the individual arrows.
+\sub{Encoding a marked flag}
+For a chain \(\varnothing=S_0\subsetneq S_1\subsetneq\cdots\subsetneq S_h=S\), list the letters of each block \(S_i\setminus S_{i-1}\) once. When a block has more than one letter repeat its first letter at the end of the block. Concatenate the lists. Any internal cut would split the repeated letter, while every boundary is legal. The roots are exactly the \(S_i\). When the labels mark a basis adapted to a lattice flag, each selection generates the corresponding stage.
+
+\topic{Arithmetic control}{The price of prescribing a line}
+An observer who knows the current Gram matrix can ask a second question. How many lattice points must one give up, measured by index, to make a specified rational line appear in the canonical filtration?
+
+For a lattice \(L\) with \(r>0\) basis vectors and Gram \(G\), put \(\nu(L)=(\det G)^{1/(2r)}\), the \(r\)th root of its covolume. It is semistable if every nonzero sublattice \(K\) has \(\nu(K)\ge\nu(L)\). A sublattice is saturated if it contains every lattice point in its real span. A primitive vector generates a saturated line. The canonical flag runs from zero to \(L\) through saturated stages. Each successive quotient is projected orthogonally off the previous span. The quotients are semistable with strictly increasing \(\nu\). A tie gives no new stage.
+
+\sub{From equality of maps to a choice of domain}
+For free abelian groups of finite rank, two integral maps \(f,g:P\to Q\) agree on \(K=\ker(f-g)\). Since \(Q\) is torsion-free, \(K\) is saturated. Restricting inputs to a subgroup \(R\subseteq P\) of finite index \(|P/R|\) gives agreement on \(K\cap R\). For a prescribed rational flag in positive-rank \(K\), the least ambient index equals the least realizing index in \(K\) \art{A}{, Thm.\ 7.1}. Indeed \(K/(K\cap R)\) injects into \(P/R\), and a complement to \(K\) extends any optimal restriction in \(K\) without increasing its index.
+
+In general let \(r_i,D_i\) be the ranks and squared covolumes of the projected flag blocks of \(K\). For each block choose the least index \(q_i\) admitting a semistable subgroup with \((q_i^2D_i)^{1/(2r_i)}\) strictly above the preceding value. The first block has no preceding constraint. The minimum index is \(\prod_i q_i\) \art{A}{, Thms.\ 3.2, 5.1}. Admissible indices may have gaps. A determinant inequality alone cannot test semistability in higher rank.
+
+\sub{A strict inequality changes the answer}
+In rank two let \(v\) be primitive, \(a=v\T Gv\), \(D=\det G\). In an index-\(m\) restriction meeting \(\R v\) in \(\Z kv\), the line length is \(k\sqrt a\) and the projected quotient length is \(m\sqrt D/(k\sqrt a)\). Hence \(m\sqrt D>k^2a\). Complete \(v\) to a basis and multiply the other vector by \(m\) to attain \(k=1\). This proves the planar formula \art{A}{, Cor.\ 5.3}
+\[
+                         m_*=\left\lfloor a/\sqrt D\right\rfloor+1 .
+\]
+Append \wt{a} to each word of Section 7. Column \(a\) fills in \wt{abb} and is already full in \wt{baa}. For \(v=(1,-1)\), both continuations have \(a=2\). The full relation for \wt{abba} gives \(G=\pair3223\), so \(D=5\) and \(m_*=1\). The unchanged relation for \wt{baaa} gives \(D=3\) and \(m_*=2\), realized by \(x+y\equiv0\pmod2\). We have used the whole word lattice as the domain, equivalently \(f=g\). The pre-append Gram loses information needed to predict a future arithmetic restriction.
+
+\sub{Reading the stage equation}
+Choose an adapted basis with labels \(u,v'\), where \(u\) marks the retained primitive direction. Before the index-two restriction, \wt{baaa} has one semistable block. Its form is \(2(x^2+xy+y^2)\), with minimum 2 above \(\sqrt3\). The word \(u\,v'\,u\) permits only the empty and full cuts. After restriction the word \(u\,v'\) also admits \(\{u\}\). This encodes the marked stages. To identify their sublattices one must retain the actual basis.
+
+\topic{Moving boundaries}{When a probability root is a bit}
+Return to the \emph{unpruned} graph. Each directed traversal in stationarity has probability \(1/L_N\), where \(L_N=2\sum_{j=1}^N(\lfloor N/j\rfloor-1)\) counts both orientations of all strict-divisor edges. A report marks whether the edge would survive the first sieve, which lets 2 claim all even composites. The walk itself stays on the unpruned graph.
+
+For an odd arrival \(3\le n\le N\), put \(m=\lfloor N/n\rfloor\). Select just the origins \(1,2n,3n,\ldots,mn\). The hub occupies position one. Odd positions survive and even positions are deleted. Other proper divisors of \(n\) are ineligible. Thus \(R=\lceil m/2\rceil\) and \(D=\lfloor m/2\rfloor\) count the retained and deleted origins. In this section \(D\) denotes a count.
+
+\sub{What subtraction means here}
+For two independent walkers the unconditional probabilities of both eligible reports at \(n\) being retained or both being deleted are \(q_{RR}=(R/L_N)^2\) and \(q_{DD}=(D/L_N)^2\). In edge units \art{M}{, \S2},
+\begin{equation}
+ L_N(\sqrt{q_{RR}}-\sqrt{q_{DD}})=R-D=b(N/n),\qquad
+ b(y)=\lfloor y\rfloor-2\lfloor y/2\rfloor .
+ \label{eq:bit}
+\end{equation}
+Here the minus sign subtracts real numbers. At \(N=12,\ n=3\), the origin sets \(\{1,9\}\) and \(\{6,12\}\) are disjoint. Discarding the second set from the first leaves two elements, while the numerical difference is zero. Since \(L_{12}=46\), each displayed probability is \(4/46^2\). For a selection equation, label retained positions by \(O=\{1,3,\ldots\}\cap[1,m]\). Shift every deleted position back by one, giving \(D'=\{2j-1:1\le j\le D\}\). Now \(\Delta(X,C(O)-C(D'))=Z\) selects just the unpaired positions. Their number is the bit.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Cutoff \(N\) at arrival 3 & 12 & 15 & 18 & 21\\
+\midrule
+Eligible origins \(m\) & 4 & 5 & 6 & 7\\
+Retained \(R\) / deleted \(D\) & \(2/2\)&\(3/2\)&\(3/3\)&\(4/3\)\\
+Bit \(b(N/3)\) & 0&1&0&1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sub{From a row to the mean square}
+Pair each deleted origin with its predecessor. At an odd arrival there is one unpaired origin exactly when \(b(N/n)=1\). Each such traversal has probability \(1/L_N\), so conditioning on both walkers using the same unpaired origin makes the occupied arrivals uniform. At \(N=12\) they are \(7,9,11\). Spread each mass uniformly over \([(n-1)/N,(n+1)/N)\), then change variables by \(x\mapsto-\log x\). Let \(f\) be the square root of the resulting density. On \(s=1/2+it\), the analytic estimate of \art{M}{, Prop.\ 1} gives
+\[
+ \int_{\R}f(y)e^{-ity}\,dy =
+ \frac{(1-2^{1-s})\zeta(s)}{s\sqrt{\log 2}}+O(N^{-1/4})
+\]
+uniformly in \(t\). Here \(\zeta\) is the analytic continuation of \(\sum_{m\ge1}m^{-s}\) from \(\Re s>1\).
+
+A separate crossing estimate for the reconstructed fractional part gives the classical mean square \art{M}{, Thm.\ 2}, with Euler's constant \(\gamma\),
+\[
+ \int_0^T|\zeta(1/2+it)|^2\,dt
+ =T\log(T/(2\pi))+(2\gamma-1)T+O(\sqrt T\log T).
+\]
+The finite bit identity alone gives no error bound for this integral.
+
+\topic{Counting roots}{From a measured root to an equation}
+Suppose a uniform experiment has \(M\) outcomes and two disjoint report classes of sizes \(h_R,h_D\). For two independent trials the probabilities of matching reports are \((h_R/M)^2\) and \((h_D/M)^2\). At \(N=12,\ n=3\) in Section 9 both nonnegative square roots are \(1/23\). If the original population size is unknown, the integer solutions are
+\[
+                 M=23s,\qquad (h_R,h_D)=(s,s),\qquad s\ge1 .
+\]
+There are \(21s\) unreported outcomes. Give each outcome its own coordinate. Represent each report by its class indicator, augmented by a private unit coordinate for that report. These vectors are orthogonal because their supports are disjoint. Their Gram is \(\operatorname{diag}(1+s,1+s)\). The tied block has squared covolume \((1+s)^2\). A measurement of nine selects \(s=2\), hence \(M=46\). The extra unit affects the metric alone.
+
+\sub{Two roots when the readings are rounded}
+Now suppose both square roots display \(0.04\) to the nearest hundredth, with halfway values rounded up. Retain the tied stage, which requires equal counts \(s\) in this diagonal lattice. Impose a population cap of 50. Since \(0.035\le s/M<0.045\), the conditions are
+\[
+       1\le M\le50,\quad 2s\le M,\qquad 7M\le200s<9M .
+\]
+For \(s=1\) the populations are 23 through 28. For \(s=2\) they are 45 through 50. No other count occurs. Twelve populations therefore give two distinct count vectors. Make a label \(R_i\) or \(D_i\) mean that at least \(i\) outcomes have that report. In the frame of four labels take
+\[
+      A=\{R_1,D_1\}, \qquad B=\{R_1,R_2,D_1,D_2\}.
+\]
+Use~\eqref{eq:two}. The mixed proposal \((2,1)\) leaves exactly \(R_2\to D_2\). The direct roots forget which of six populations realized each vector. The measured block volume selects \(B\) but on its own still leaves six rounded populations.
+
+\sub{A useful boundary of the method}
+On threshold labels, majority represents the coordinatewise median of counts. This can conflict with the population bound. Take three disjoint classes filling \(M=c_1+c_2+c_3\le8\) with \(c_1<c_2<c_3\). Round each proportion \(c_i/M\) to the nearest integer, rounding halves up. The vectors \((0,3,5),(1,2,5),(1,3,4)\) all display \((0,0,1)\). Their median \((1,3,5)\) needs nine outcomes. No direct threshold equation recognizes exactly the feasible vectors.
+
+For a finite nonempty sorted table \(c_0,\ldots,c_r\), label each step \(i\) by the signed change \(c_i-c_{i-1}\). The path equation of Section 5 allows exactly prefixes. The decoded root at step \(j\) is \(c_0+\sum_{i=1}^j(c_i-c_{i-1})=c_j\). The path enforces order. The initial vector and differences carry the arithmetic. The independent paths for sieve parents in Section 5 were built directly from eligible divisors.
+
+\topic{Dyadic roots}{An integral lattice of changes}
+For fixed \(n\), halving the cutoff successively reveals the bits of \(\lfloor N/n\rfloor\) from the least significant upwards. At \(n=5\), the cutoffs \(35,17,8,4\) give row lengths \(7,3,1,0\). Three ones followed by disappearance identify \(7\). Starting at \(N=75\) gives lengths \(15,7,3,1\) with the same first three bits. A run of \(h\) ones identifies \(2^h-1\) only if the row then disappears \art{D}{, Prop.\ 1b}.
+
+\sub{Which integer vectors can occur?}
+Fix an integer \(X\ge4\), real \(T\ge2\) and depth \(d\ge1\). Count events \((n,k)\) with \(n\ge3\) odd, \(nT\ge X\), \(X<kn<2X\) and \(k\) a positive integer. An event increments the row length from \(k-1\) to \(k\). Class \(i=\min(v_2(k),d)\) has multiplicity \(w_i\), where \(v_2\) counts factors of two. For \(j<d\), the bit jump \(J_j(i)\) is zero for \(i<j\), one for \(i=j\), and minus one for \(i>j\). Add the constant jump \(F=-1\) of the fractional part.
+
+Assume all classes occur. Integer event vectors constant on each class give a saturated lattice with Gram \(\operatorname{diag}(w_0,\ldots,w_d)\) in the class indicators. The measured columns \(J_0,\ldots,J_{d-1},F\) generate the sublattice \art{D}{, Prop.\ 1}
+\begin{equation}
+ \Lambda=\left\{z\in\Z^{d+1}:
+       \sum_{i=0}^{d-1}2^{d-1-i}z_i+z_d\equiv0\pmod{2^d}\right\}.
+ \label{eq:kernel}
+\end{equation}
+Each bit telescopes over a full period, where the coefficients in~\eqref{eq:kernel} count class occurrences. The constant sums to \(-2^d\). Conversely, replace rows \(i<d\) of the generator matrix by old row \(i\) minus old row \(i+1\). The first \(d\) columns then have diagonal 2 and superdiagonal \(-1\) in the top block. The last column vanishes there and ends in \(-1\). The resulting index \(2^d\) equals that of the congruence kernel.
+
+\sub{The window beginning at twelve}
+For \(X=12,\ T=4,\ d=2\), the 15 events have weights \((10,4,1)\). The time 15 alone contains \((3,5),(5,3),(15,1)\). Collapsing equal times changes the metric. In class coordinates the columns \(J_0,J_1,F\) and their measured Gram are
+\[
+ V=\begin{pmatrix}1&0&-1\\-1&1&-1\\-1&-1&-1\end{pmatrix},
+ \qquad V\T\operatorname{diag}(10,4,1)V
+ =\begin{pmatrix}15&-3&-5\\-3&5&-3\\-5&-3&15\end{pmatrix}.
+\]
+The determinant is \(640=4^2\cdot40\). Projecting \(J_0,F\) off \(J_1\) of squared length 5 gives squared area \(640/5=128\). The projected form is \(\frac{16}{5}(x+y)^2+10(x-y)^2\). The two arguments have the same parity, so its minimum on nonzero integer pairs is \(64/5>\sqrt{128}\). Hence the plane is semistable, and \(5<\sqrt{128}\) gives the strict first stage \art{D}{, Cor.\ 4}.
+
+Conversely \(w_1+w_2=5\) from \(J_1\), so the total 15 gives \(w_0=10\). The determinant \(16w_0w_1w_2=640\) gives \(w_1w_2=4\). With the class order \(w_1\ge w_2\) this recovers \(4,1\) \art{D}{, Prop.\ 5}.
+
+\sub{Record the flag as roots}
+In the adapted basis \(a=J_1,\ b=J_0,\ c=F\), the word \wt{abcb} gives exactly \(\varnothing,\{a\},\{a,b,c\}\) by Section 7. The cuts mark the stages. For inversion we also needed the area, the total and the index from~\eqref{eq:kernel}.
+
+\topic{Quantum recovery}{Which overlaps may remain?}
+On a cyclic register of \(30L\) levels, the logical words \(U,V\) may occupy, respectively, residues \(\{3,9,15,21,27\}\) and \(\{5,25\}\) modulo 30. These classes have least prime factors 3 and 5. A site is occupied when its amplitude is nonzero. Let \(X\) shift a site by one and \(Z\) multiply site \(x\) by \(\exp(2\pi i x/(30L))\). The errors are \(E_{a,b}=X^aZ^b\) for \(|a|\le A,\ |b|\le B\).
+
+For the encoding isometry \(W=[U\ V]\), let \(i,j\) index error labels. The Knill--Laflamme condition \art{K}{} and the stronger equation for distinguishing the original errors are, respectively,
+\[
+ W^\dagger E_i^\dagger E_j W=g_{ij}I_2,\qquad
+ W^\dagger E_i^\dagger E_j W=\delta_{ij}I_2 .
+\]
+In the first equation \(g_{ij}\) may be any common scalar overlap for the two words. The second requires orthogonal images of the code for different errors. Even full rank of \(g\) allows nonzero overlaps.
+
+\sub{The same six sites can pass or fail}
+Take \(L=5,\ A=7,\ B=1\), giving 45 errors. Use the six sites below, repeating the first after one period. The lower numbers are cyclic gaps \art{Q}{, \S10}.
+\begin{center}
+\begin{tikzpicture}[x=.084cm,y=1cm]
+\draw[rulegray,line width=1pt] (5,0)--(155,0);
+\foreach \p/\q/\g in {5/27/22,27/55/28,55/75/20,75/95/20,95/123/28,123/155/32}
+\node[below,font=\small] at ({(\p+\q)/2},-.08) {\(\g\)};
+\foreach \p in {27,75,123}{
+\fill[sea] (\p,0) circle (3.4pt);
+\node[above,sea,font=\small] at (\p,.09) {\(U_{\p}\)};}
+\foreach \p in {5,55,95}{
+\fill[red] (\p-1.3,-.105) rectangle (\p+1.3,.105);
+\node[above,red,font=\small] at (\p,.09) {\(V_{\p}\)};}
+\draw[red] (153.7,-.105) rectangle (156.3,.105);
+\node[above,red,font=\small] at (155,.09) {\(V_{5}\)};
+\end{tikzpicture}
+\end{center}
+All gaps exceed \(2A=14\), so every tested nonzero shift has zero overlap. At zero shift the supports are disjoint, so cross terms vanish. Recovery requires equal sums \(\sum_x |U_x|^2 e^{2\pi itx/150}\) and \(\sum_x |V_x|^2 e^{2\pi itx/150}\) for \(|t|\le2\). Equal weights within each word fail at \(t=1\). The \(U\) average is real by symmetry about 75. For \(V\) the imaginary part is \(\sin(12^\circ)/3\) since the other terms cancel.
+
+Set \(\theta_j=2\pi x_j/150,\ z_j=e^{i\theta_j}\) in site order and \(H(z)=\prod_j(z-z_j)\) \art{Q}{, \S9}. Comparing degree-five coefficients in Lagrange interpolation gives \(\sum_j z_j^{2+t}/H'(z_j)=0\) for \(-2\le t\le2\). In \(z_j-z_k=2i e^{i(\theta_j+\theta_k)/2}\sin((\theta_j-\theta_k)/2)\), the sine changes sign with the order. Thus \(z_j^2/H'(z_j)\) have one common phase up to alternating signs. Remove that phase. By \(t=0\) the two signs carry equal absolute mass. Normalize each part to one and take square roots as amplitudes. All required moments now match.
+
+For \(7\le A\le9,\ B\ge1\) the respective minimum periods are \(3B+2\) and \(4B+2\) \art{Q}{, Thms.\ 6--8}. Thus these restrictions require \key{150 levels for recovery} and \key{180 for distinguishable errors} in the example.
+
+\sub{An obstruction on the site bits}
+Translate the code by \(0,30,60\) modulo 150. Translation preserves residues and conjugates each error by a scalar, preserving recovery. The occupied sites are
+\[
+  \{5,27,55,75,95,123\},\quad
+  \{3,35,57,85,105,125\},\quad
+  \{5,33,65,87,115,135\}.
+\]
+Only site 5 occurs twice. Their majority \(\{5\}\) cannot support both logical words. By Section 1 no ordinary equation on the site bits recognizes exactly the feasible occupied supports.
+
+\topic{Synthesis}{What makes an observation sufficient?}
+For a permitted family of inputs \(\mathcal X\), an observation \(O\) determines a target \(F\) precisely when \(O(x)=O(y)\) implies \(F(x)=F(y)\) throughout \(\mathcal X\). Equivalently, \(F\) factors through \(O\) on the observed image. The useful work lies in specifying \(\mathcal X\) and the permitted observations. Each row below changes at least one of them.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
+\toprule
+Source & Sufficient data and target & What the hypothesis prevents\\
+\midrule
+\art{W}{} Words & Named support and both margins recover all scattered pairs. & A single outgoing Gram forgets which destination a suffix fills.\\
+\art{A}{} Flags & Fixed metric, rational flag and semistable block choices determine the least index. & A tie in normalized covolumes cannot define a strict stage.\\
+\art{S}{} Pruning & Limiting ranked ratios identify a finite stage in the ordered family. & A degree law need not name the parent of an arbitrary composite.\\
+\art{M}{} Boundaries & Eligible, signed counts recover a bit. A specified histogram retains phase information after transformation. & Including every proper divisor changes the bit. Squaring rows separately removes cancellations.\\
+\art{D}{} Jumps & Total count and quotient volumes recover the ordered class sizes in the two-stage example. & Saturating the lattice erases the index in~\eqref{eq:kernel}.\\
+\art{Q}{} Codes & Equal logical error overlaps certify recovery. & Allowed sites alone cannot enforce phase moments.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{A distinction that changes the answer}
+Fixing the labelled walker law imposes the parent totals in~\eqref{eq:margins}. Removing them turns a coupled problem into separate choices. This explains why direct representation can fail at 18 for a prescribed observation while continuing to work until 30 for the entire family. Replacing incidence labels by steps changes the question again. A root now denotes a position in an ordered list. No arithmetic law has been derived solely by introducing new labels.
+
+\sub{Where the argument could go next}
+The cycle criterion uses exact named degrees. If the names are erased, a ranked law generally specifies a union of degree fibres. Majority closure can be lost when taking unions, and the proof by a single system of equalities no longer applies. A useful next test would characterize the ranked laws whose compatible assignments remain directly representable. It would link the finite selection problem more closely to the ranked observation in \art{S}{}.
+
+The following two sections ask whether choosing the context in which a word is measured can recover its lost labels.
+
+\topic{Supplement on words}{Recovering one arrow at a time}
+Section 7 recovers cuts but loses arrows. Now measure squared covolumes in prescribed contexts. On an alphabet \(T\), write \(X=(S,E)\) for a state with both port sets \(S\subseteq T\), pass-through bit one and \(E\subseteq S^2\). Section 3 gives
+\begin{equation}
+ (S,E)*(U,F)=(S\cup U,\ E\cup F\cup(S\times U)).
+ \label{eq:product}
+\end{equation}
+Both bracketings add all earlier-to-later rectangles. The unit \(I=(\varnothing,\varnothing)\) represents the empty word. Let \(D(X)=\det(I_{|S|}+MM\T)\) for adjacency \(M\) on \(S\), with empty determinant one.
+
+\key{Proposition 4 (contextual determinant).}
+Let \(n=|T|\ge3\). For each \(i\in T\), list all labels except \(i\) once in any order and repeat the list. Let \(B_i\) be the optional product of this doubled word. The \(n^2\) integers
+\[
+                       d_{ij}=D(B_i*X*B_j),\qquad i,j\in T ,
+\]
+determine the optional state \(X=(S,E)\), even when \(S\) is unknown. On words, equality of \(D(P(uwv))\) for all left and right words \(u,v\) over \(T\) is therefore exactly level-two Simon congruence.
+
+\key{Proof.}
+Put \(A_i=T\setminus\{i\}\). The second copy of the list ensures \(B_i=(A_i,A_i^2)\). For \(i\ne j\), the context already contributes \(A_i^2\cup A_j^2\cup(A_i\times A_j)=T^2\setminus\{(i,j)\}\).
+The remaining rectangles \(A_i\times S\) and \(S\times A_j\) also miss \((i,j)\). Only \(E\) can supply it. For \(i=j\) and \(i\in S\), those rectangles supply the missing row and column except their intersection. If \(i=j\) and \(i\notin S\), the result is complete on \(n-1\) labels.
+\begin{center}
+\begin{minipage}{.31\linewidth}\centering
+\begin{tikzpicture}[x=.54cm,y=.54cm]
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2,3}{
+\fill[sea!13] (\x,-\y) rectangle ++(.94,-.94);
+\node at (\x+.47,-\y-.47){\small \(1\)};}
+\fill[red!13] (2,-1) rectangle ++(.94,-.94);
+\node[red] at (2.47,-1.47){\bfseries ?};
+\node[above,red] at (2.47,.05){\(j\)};
+\node[left,red] at (-.02,-1.47){\(i\)};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{.65\linewidth}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Outcome & Squared covolume & \(n=3\)\\
+\midrule
+Absent label \(i=j\) & \(1+(n-1)^2\) & 5\\
+Present arrow & \(1+n^2\) & 10\\
+Missing arrow, full frame & \(n^2+(n-1)^2\) & 13\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+Cauchy--Binet on \([I\mid M]\) gives the sum of squares of all minors of \(M\), including the empty minor. A complete \(m\)-by-\(m\) matrix contributes \(1+m^2\). Removing one entry leaves \(n^2-1\) ones and exactly \((n-1)^2\) nonzero minors of order two, each of absolute value one. They use the exceptional row and column. The rank is at most two.
+
+The three readings are distinct for \(n\ge3\). The diagonal identifies the support and loops, and the other readings identify the remaining arrows. Conversely, equal states remain equal in every product by~\eqref{eq:product}.\fin
+
+\sub{The role of the context}
+On words, equality of all two-sided readings is the syntactic congruence of the scalar function \(w\mapsto D(P(w))\). This is the word-context form of the construction in \art{J}{}. Proposition 4 identifies that congruence and gives an explicit finite separating family. 
+
+\sub{Why two labels fail}
+Over \(\{a,b\}\), \wt{aba} lacks just the loop \(bb\), whereas \wt{abab} is complete. Any common left and right words either fill that hole or leave it alone. Both matrices have determinant reading \(5\). No such binary context separates the two. Allowing one fresh label gives the three-label test above.
+
+\topic{Words and their margins}{Fewer measurements for words}
+The general test reads one entry at a time. Words have extra structure. In first-occurrence order, a column ends at the number of distinct first occurrences strictly before the last occurrence of its letter. The ones therefore form a prefix. Rows are nested, so ordering them by decreasing row sum suffices, even if the first-occurrence order is unknown. Tied rows coincide.
+
+\key{Proposition 5 (one-sided measurements).}
+Suppose the support \(T\) of a word is known, with \(n=|T|\ge3\). Then \(2n-1\) determinant readings suffice, each obtained by prepending or appending a single list of \(n-1\) distinct labels.
+
+\key{Proof.}
+Append all labels except \(j\). Every column except \(j\) becomes all ones. Column \(j\) stays equal to its original indicator \(c\), of sum \(h\). With \(\mathbf 1\) the all-ones vector and \(A=1+n(n-1)\), the determinant lemma gives
+\begin{align*}
+ D&=\det\big(I+(n-1)\mathbf 1\mathbf 1\T+cc\T\big)\\
+  &=\det\pair{A}{(n-1)h}{h}{1+h}
+   = A(1+h)-(n-1)h^2 .
+\end{align*}
+Equal readings at distinct integers \(h,k\) would require \(h+k=n+1/(n-1)\), impossible for \(n\ge3\). Prepending the list gives the same formula for a row sum by transposition. Measure all row sums and all but one column sum. Equality of the two totals supplies the last column sum. Fill each column from the top after ordering the named rows as above.\fin
+
+\key{Example.}
+For \wt{abcab}, the named row sums are \((3,3,2)\) and the column sums are \((3,3,2)\). At \(n=3\) the four readings for \(h=0,1,2,3\) are \(7,12,13,10\). The decoder must invert the whole table. The largest reading corresponds to height two.
+
+\sub{Why both sides matter}
+The words \wt{aab} and \wt{bba} differ by a row exchange in their incidence matrices. Append to each the same listing of the other \(n-2\) letters. Every further common suffix preserves that row exchange, since it treats both old rows alike. Their outgoing Grams are permutation-conjugate and their determinants always agree. Reversal gives the corresponding obstruction for prefixes alone.
+
+The published word paper \art{W}{, Thms.\ 3--4} uses named margins to reconstruct the relation and maintains exact lattice invariants online. Proposition 5 obtains the margins by actively changing the word. The reconstruction step is classical Ferrers matrix theory \art{R}{}. Each observation starts afresh from the original word.
+
+\sub{How close is the upper bound?}
+The \(n!\) permutations give distinct strict total orders. If all probes are single omitted-label lists as above, each has at most \(n+1\) outcomes. At least \(\lceil\log(n!)/\log(n+1)\rceil\) readings are therefore necessary. The exact minimum in this restricted model remains open here.
+
+\topic{Finite verification}{Counting the solutions independently}
+For each of \(p=1,2,3\) labelled parents and \(c=1,2,3,4\) labelled children, choose a nonempty eligibility set for every child. This gives \((2^p-1)^c\) graphs. In each, list all assignments by choosing one eligible parent per child. Group the assignments by their vectors of parent totals, including zeros. Each group is one nonempty fibre.
+
+Test every triple of distinct members of each group by taking the majority on incidence bits and checking membership. Repeated members cannot give a counterexample. Independently, for each member orient the edges as in Section 4. Start paths at every vertex, extending to unused vertices until returning to the start, and retain each simple cycle once up to rotation. In every case the majority test agrees with the absence of an edge in two cycles.
+
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Finite check & Count\\
+\midrule
+Labelled eligibility graphs, 1--3 parents and 1--4 children & 2,924\\
+Feasible fibres, including arbitrary idle parents & 14,844\\
+Majority-closed fibres / fibres with a counterexample & 12,764 / 2,080\\
+Base assignments used to orient the residual graph & 22,964\\
+Optional states on three labels / two-sided measurements & 567 / 5,103\\
+Binary context pairs for \wt{aba} and \wt{abab} & 441\\
+Full-support ternary words of length at most six & 732\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For \(n\) letters there are \(\sum_{j=0}^n\binom nj2^{j^2}\) optional states. Choose the support and any subset of its ordered pairs, loops included. Use all nine measurements of Section 14 on each ternary state. On two letters enumerate \(21^2\) ordered pairs of left and right contexts. For Section 15 the full-support counts at lengths \(3,4,5,6\) are \(6,36,150,540\) by inclusion--exclusion. Apply the five readings to each word and compare the reconstruction with its scattered pairs.
+
+\sub{A coefficient check at 169}
+The number of assignments with given active degrees \(d_p\) is the coefficient of \(\prod_p z_p^{d_p-1}\) in \(\prod_m\sum_{p\in P_m}z_p\), over composite \(m\). Each choice contributes one variable. At \(N=169\) the target exponents in prime order \(2,3,5,7,11,13\) are \((83,26,8,5,2,5)\) for the example of Section 6.
+
+All 83 even composites must choose 2. Among the others, 31 admit 3 or 13 and their combined target is 31. They must choose within that pair. Forced choices now contribute \((83,25,7,4,1,4)\). The coefficient still needed is
+\[
+ [z_3z_{13}z_5z_7z_{11}]\,(z_3+z_{13})^2(z_5+z_7)(z_7+z_{11})(z_{11}+z_5)=2\cdot2=4 .
+\]
+This count uses the margins alone. Each of the two cycles in Section 6 accounts for one factor of two.
+
+{\small\textit{Draft disclosure.} An AI assistant prepared this synthesis, its mathematical comparisons and the finite checks for author review.}
+
+\topic{References}{References}
+{\small
+The six articles surveyed are by Pauli Rikula, \textit{certXiv: Journal of Certified and Reproducible Science}, vol.\ 1 (2026). Each certXiv identifier specifies the cited version. Each DOI points to the corresponding Zenodo record. The two platforms number editions independently.
+
+\refpaper{W}{Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants}{00054v2}{24988676}
+\refpaper{A}{Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains}{00067v2}{25158318}
+\refpaper{S}{Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements}{00128v3}{25419852}
+\refpaper{M}{Moving sieve boundaries and the mean square of the Riemann zeta function}{00135v3}{25516861}
+\refpaper{D}{Canonical filtrations of dyadic sieve probability roots}{00136v2}{25516844}
+\refpaper{Q}{Quantum Error Correction on Least-Prime-Factor Supports}{00131v3}{25516976}
+
+\sub{Further references}
+\hypertarget{bibR}{}\lab{[R]}\quad H.~J. Ryser (1957). \href{https://doi.org/10.4153/CJM-1957-044-3}{Combinatorial properties of matrices of zeros and ones}. \textit{Canadian Journal of Mathematics} 9, 371--377, Thm.\ 3.1.
+
+\hypertarget{bibJ}{}\lab{[J]}\quad J. Arz (1983). \href{https://www.numdam.org/item/ITA_1983__17_3_231_0/}{Syntactic congruences and syntactic algebras}. \textit{RAIRO Informatique th\'eorique} 17(3), 231--238, Def.\ 2.
+
+\hypertarget{bibK}{}\lab{[K]}\quad E. Knill and R. Laflamme (1997). \href{https://doi.org/10.1103/PhysRevA.55.900}{Theory of quantum error-correcting codes}. \textit{Physical Review A} 55, 900--911.
+
+\hypertarget{bibG}{}\lab{[G]}\quad P. Gopalan, P.~G. Kolaitis, E. Maneva and C.~H. Papadimitriou (2009). \href{https://doi.org/10.1137/07070440X}{The connectivity of Boolean satisfiability}. \textit{SIAM Journal on Computing} 38, 2330--2355. See p.~2334 on majority closure.
+
+\hypertarget{bibB}{}\lab{[B]}\quad N. Creignou, R. Pichler and S. Woltran (2018). \href{https://lmcs.episciences.org/4941/pdf}{Do hard SAT-related reasoning tasks become easier in the Krom fragment?} \textit{Logical Methods in Computer Science} 14(4:10), 1--25, \S6.
+
+\hypertarget{bibF}{}\lab{[F]}\quad MIT OpenCourseWare (2010). \href{https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/0911d1fe02b68af5127a53657f25b5a8_MIT15_082JF10_lec04.pdf}{Network Optimization, Lecture 4}, slide 17, flow decomposition for circulations. See also P.~L. Erd\H{o}s, Z. Kir\'aly and I. Mikl\'os (2013), \href{https://arxiv.org/abs/1205.2842}{On the swap-distances of different realizations of a graphical degree sequence}, \S4.
+
+\hypertarget{bibC}{}\lab{[C]}\quad J. Bang-Jensen, F. Havet and A. Yeo (2023). \href{https://doi.org/10.1002/jgt.22888}{Spanning eulerian subdigraphs in semicomplete digraphs}. \textit{Journal of Graph Theory} 102, 578--606. Theorem 1 states Camion's theorem in the form used here.
+}
+\end{document}

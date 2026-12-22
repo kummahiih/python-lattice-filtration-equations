@@ -1290,3 +1290,17 @@ the first vector yields exactly the table rows. Lean numbers steps
 from zero. [Chapter CCIII](../doc/count-equations.md) describes the
 encoding and handles empty families. These proofs do not verify the
 Python compiler or the construction of the table.
+
+## CCIV — Category equations and their roots
+
+[SelectionFibers.lean](LatticeFiltration/SelectionFibers.lean) applies the
+majority theorem for ordinary expressions. Relative to a base root, two
+distinct minimal changes to other full roots cannot intersect. The model
+does not identify the changes with graph cycles or prove the arithmetic
+cutoffs in the [collection](../doc/category-equation-roots.md).
+
+[ContextDeterminants.lean](LatticeFiltration/ContextDeterminants.lean)
+models the optional product on ports and edges. The doubled flanks preserve
+the selected edge and the diagonal port, and supply every other pair of
+exposed labels. The determinant values and the word reconstruction
+argument are written proofs. Neither model verifies Python execution.

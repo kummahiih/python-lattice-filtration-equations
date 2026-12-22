@@ -164,3 +164,9 @@
      and encode every answer as a word cut. Run
      [count_equations.py](../../src/lattice_filtration_equations/count_equations.py)
      with `python -m lattice_filtration_equations.count_equations`.
+
+204. [CCIV — Category equations and their roots](../category-equation-roots.md)
+     Use the two-root rectangle at cutoff 12 and find the majority obstruction
+     at 18. Read the [collection draft](../../paper/category-equations/category-equations.pdf)
+     and run [api_roots.py](../../paper/category-equations/api_roots.py)
+     with `python paper/category-equations/api_roots.py`.

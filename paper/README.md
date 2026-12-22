@@ -2,6 +2,12 @@
 
 [Repository home](../README.md) · [Sieve papers](#sieve-papers) · [Related manuscripts](#related-manuscripts) · [Word lattices](#online-lattice-geometry-of-words) · [Arithmetic control](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains)
 
+## Collection draft
+
+[**CCIV — Category equations and their roots**](category-equations/category-equations.pdf) brings the six papers below together through the selection equations of Chapters CXCVIII–CCIII. The draft asks when the sieves compatible with a labelled agreement law are exactly the roots of one equation. It is separate from the published editions.
+
+[Worked API chapter](../doc/category-equation-roots.md) · [LaTeX and build instructions](category-equations/README.md) · [Root checks](category-equations/root_replay.py)
+
 ## Zenodo archives
 
 | Paper | Zenodo versions, newest first |
