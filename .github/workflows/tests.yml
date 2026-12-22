@@ -43,15 +43,25 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Replay current word-lattice paper without dependencies
-        run: python -B verify_word_lattice.py
+        run: python -I -S -B verify_word_lattice.py
       - name: Replay arithmetic flag paper without dependencies
-        run: python -B verify_arithmetic_flag_control.py
+        run: python -I -S -B verify_arithmetic_flag_control.py
       - name: Replay the divisibility walk paper without dependencies
         run: python -I -S -B verify_divisibility_walk.py
       - name: Verify the sieve census without dependencies
         run: python -I -S -B verify_sieve_walk.py
       - name: Replay the mean-square paper without dependencies
         run: python -I -S -B verify_sieve_mean_square.py
+      - name: Replay the root tower and observables against archived transcripts
+        run: |
+          python -I -S -B verify_root_tower.py > "$RUNNER_TEMP/root-tower.txt"
+          cmp "$RUNNER_TEMP/root-tower.txt" paper/root-tower/expected-output.txt
+          python -I -S -B verify_observables.py > "$RUNNER_TEMP/observables.txt"
+          cmp "$RUNNER_TEMP/observables.txt" paper/root-tower/expected-observables.txt
+      - name: Replay the quantum sieve without dependencies
+        run: python -I -S -B verify_quantum_sieve.py
+      - name: Replay the sieve amplitudes without dependencies
+        run: python -I -S -B verify_sieve_amplitudes.py
       - name: Replay the sieve family paper on its documented Python version
         if: matrix.python-version == '3.12'
         run: python -I -S -B verify_sieve_family.py
