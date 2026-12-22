@@ -216,6 +216,36 @@ def _complete_relations(term,rows,columns,unknown,relations,*,residuals=None,
     return Completion(*args,predicted,raw,result)
 
 
+def _verify_deduction(completion, relations, unknown_positions, recorded, rebuild):
+    """Replay every intermediate from the original, not the claimed fields."""
+    try:
+        if (type(completion) is not Completion or not completion.verify()
+                or len(completion.rows)!=4 or completion.relations!=relations
+                or completion.unknown!=tuple(completion.rows[i] for i in unknown_positions)
+                or completion.residuals!=((0,)*len(completion.columns),)):
+            return False
+        expected = rebuild(completion.original,completion.rows,completion.columns)
+        return (len(recorded)==len(expected)
+                and all(isinstance(a,Category) and context_equal(a,b)
+                    for a,b in zip(recorded,expected))
+                and context_equal(recorded[-1],completion.result))
+    except (ValueError,TypeError,AttributeError,IndexError,ArithmeticError):
+        return False
+
+
+def _balanced_terms(term,rows,columns):
+    I,O,C = from_operator(term.operator)
+    edges = _edges(term)
+    a,b,c = (C(rows[3])*C(*(v for v in columns if (u,v) in edges))
+             for u in rows[:3])
+    union = a+b
+    intersection = a-(a-b)
+    difference = union-c
+    inferred = difference+intersection
+    raw = term+inferred
+    return union,intersection,difference,inferred,raw,_restore_boundary(raw,term)
+
+
 @dataclass(frozen=True)
 class BalancedDeduction:
     completion: Completion
@@ -227,8 +257,9 @@ class BalancedDeduction:
     result: object = None
 
     def verify(self):
-        return (self.completion.verify() and self.result is not None
-                and context_equal(self.result,self.completion.result))
+        return _verify_deduction(self.completion, ((1,1,-1,-1),), (3,),
+                                 (self.positive_union,self.intersection,self.difference,
+                                  self.inferred_star,self.raw,self.result), _balanced_terms)
 
 
 def balanced_deduction(term,rows,columns):
@@ -244,17 +275,7 @@ def balanced_deduction(term,rows,columns):
     completion = complete_relations(term,rows,columns,(rows[3],),((1,1,-1,-1),))
     if completion.status!="unique":
         return BalancedDeduction(completion)
-    I,O,C = from_operator(term.operator)
-    edges = _edges(term)
-    a,b,c = (C(rows[3])*C(*(v for v in columns if (u,v) in edges))
-             for u in rows[:3])
-    union = a+b
-    intersection = a-(a-b)
-    difference = union-c
-    inferred = difference+intersection
-    raw = term+inferred
-    result = _restore_boundary(raw,term)
-    out = BalancedDeduction(completion,union,intersection,difference,inferred,raw,result)
+    out = BalancedDeduction(completion,*_balanced_terms(term,rows,columns))
     if not out.verify():
         raise AssertionError("Category-algebra deduction differs from integer solution")
     return out
@@ -362,6 +383,22 @@ def example(m=3):
 
 
 
+def _carry_terms(term,rows,columns):
+    I,O,C = from_operator(term.operator)
+    edges = _edges(term)
+
+    def rooted(u):
+        return tuple(C(u)*C(*(v for v in columns if (a,v) in edges))
+                     for a in rows[:2])
+
+    a,b = rooted(rows[2])
+    exclusive = (a-b)+(b-a)
+    a,b = rooted(rows[3])
+    common = a-(a-b)
+    raw = term+exclusive+common
+    return exclusive,common,raw,_restore_boundary(raw,term)
+
+
 @dataclass(frozen=True)
 class CarryDeduction:
     completion: Completion
@@ -371,7 +408,9 @@ class CarryDeduction:
     result: object
 
     def verify(self):
-        return self.completion.verify() and context_equal(self.result,self.completion.result)
+        return _verify_deduction(self.completion, ((1,1,-1,-2),), (2,3),
+                                 (self.exclusive_star,self.common_star,self.raw,self.result),
+                                 _carry_terms)
 
 
 def carry_deduction(term,rows,columns):
@@ -386,19 +425,7 @@ def carry_deduction(term,rows,columns):
     comp = complete_relations(term,rows,columns,rows[2:],((1,1,-1,-2),))
     if comp.status!="unique":
         raise AssertionError("Every pair of known bits has a unique carry")
-    I,O,C = from_operator(term.operator)
-    edges = _edges(term)
-
-    def rooted(u):
-        return tuple(C(u)*C(*(v for v in columns if (a,v) in edges))
-                     for a in rows[:2])
-
-    a,b = rooted(rows[2])
-    exclusive = (a-b)+(b-a)
-    a,b = rooted(rows[3])
-    common = a-(a-b)
-    raw = term+exclusive+common
-    out = CarryDeduction(comp,exclusive,common,raw,_restore_boundary(raw,term))
+    out = CarryDeduction(comp,*_carry_terms(term,rows,columns))
     if not out.verify():
         raise AssertionError("Carry expression disagrees with integer solution")
     return out

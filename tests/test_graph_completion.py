@@ -163,6 +163,41 @@ class GraphCompletionTests(unittest.TestCase):
         self.assertEqual(bad.completion.count,1)
         self.assertIsNone(bad.result)
 
+    def test_deduction_replays_every_intermediate_and_relation(self):
+        cases = (
+            (example, balanced_deduction,
+             ("positive_union","intersection","difference","inferred_star","raw","result")),
+            (carry_example, carry_deduction,
+             ("exclusive_star","common_star","raw","result")),
+        )
+        for make,deduce,fields in cases:
+            term,rows,cols,_ = make()
+            record = deduce(term,rows,cols)
+            other_term,other_rows,other_cols,_ = make()
+            other = deduce(other_term,other_rows,other_cols)
+            self.assertTrue(record.verify())
+            self.assertTrue(other.verify())
+            _,_,C = from_operator(term.operator)
+            for field in fields:
+                value = getattr(record,field)
+                self.assertFalse(context_equal(value,C("wrong")))
+                for invalid in (None,C("wrong"),object(),getattr(other,field)):
+                    with self.subTest(deduce=deduce.__name__,field=field):
+                        self.assertFalse(replace(record,**{field:invalid}).verify())
+            comp = record.completion
+            # Same solution, but not the defining balanced/carry relation.
+            scaled = complete_relations(term,rows,cols,comp.unknown,
+                                        (tuple(2*x for x in comp.relations[0]),))
+            self.assertTrue(scaled.verify())
+            self.assertTrue(context_equal(scaled.result,record.result))
+            self.assertFalse(replace(record,completion=scaled).verify())
+            self.assertFalse(replace(record,completion=None).verify())
+            # Replay is contextual, not tied to one syntax tree.
+            value = getattr(record,fields[0])
+            same = value+value
+            self.assertTrue(context_equal(value,same))
+            self.assertTrue(replace(record,**{fields[0]:same}).verify())
+
     def test_completion_requires_one_connector_at_every_layer(self):
         f,g = Frame("adx"),Frame("adx")
         args = (("d",),("x",),("d",),((1,),))
