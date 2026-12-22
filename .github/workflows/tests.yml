@@ -50,6 +50,11 @@ jobs:
         run: python -I -S -B verify_divisibility_walk.py
       - name: Verify the sieve census without dependencies
         run: python -I -S -B verify_sieve_walk.py
+      - name: Replay the mean-square paper without dependencies
+        run: python -I -S -B verify_sieve_mean_square.py
+      - name: Replay the sieve family paper on its documented Python version
+        if: matrix.python-version == '3.12'
+        run: python -I -S -B verify_sieve_family.py
       - name: Check scanner pins and install verified pip offline
         env:
           SCANNER_PYTHON: ${{ steps.scanner.outputs.python-path }}
@@ -290,6 +295,33 @@ jobs:
       - run: python -m lattice_filtration_equations.weighted_flag_certificate
       - run: python -m lattice_filtration_equations.isotypic_flag
       - run: python -m lattice_filtration_equations.hexagonal_slope_control
+      - run: python -m lattice_filtration_equations
+      - run: python -m lattice_filtration_equations --gram '[[5,6],[6,8]]'
+      - run: python -m lattice_filtration_equations.factored_lattice
+      - run: python -m lattice_filtration_equations.minima_filtration_examples
+      - run: python -m lattice_filtration_equations.contact_graphs
+      - run: python -m lattice_filtration_equations.loom --rate 16000 --out "$RUNNER_TEMP/loom.wav"
+      - run: python -m lattice_filtration_equations.online_word_lattice --verify
+      - run: python -m lattice_filtration_equations.structured_svp_examples
+      - run: python -m lattice_filtration_equations.optional_factor_examples
+      - run: python -m lattice_filtration_equations.walker_observations
+      - run: python -m lattice_filtration_equations.sieve_family
+      - run: python -m lattice_filtration_equations.quantum_sieve
+      - run: python -m lattice_filtration_equations.sieve_periods
+      - run: python -m lattice_filtration_equations.sieve_radius
+      - run: python -m lattice_filtration_equations.sieve_overlap
+      - run: python -m lattice_filtration_equations.sieve_zero_certificate
+      - run: python -m lattice_filtration_equations.probability_root
+      - run: python -m lattice_filtration_equations.root_tower
+      - run: python -m lattice_filtration_equations.critical_scale
+      - run: python -m lattice_filtration_equations.word_origins
+      - run: python -m lattice_filtration_equations.discard_roots
+      - run: python -m lattice_filtration_equations.word_cuts
+      - run: python -m lattice_filtration_equations.filter_arrows
+      - run: python -m lattice_filtration_equations.filtration_words
+      - run: python -m lattice_filtration_equations.population_counts
+      - run: python -m lattice_filtration_equations.rounded_roots
+      - run: python -m lattice_filtration_equations.count_equations
   lean:
     runs-on: ubuntu-latest
     steps:

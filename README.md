@@ -290,7 +290,7 @@ The separate `canonical_small_filtration` and `canonical_period_filtration` APIs
 
 - Exact arithmetic tests cover equal slopes, noncoordinate shortest vectors, stable lattices, invalid input and a brute-force rank-two cross-check.
 - Graph integration tests check evaluated edges, exposed interfaces, contextual inequality of multi-step chain and adjacent terms, and equality of grouped and expanded transitive terms. A single-step filtration is also checked.
-- GitHub Actions runs the Python 3.10 and 3.12 unit suites, executable documentation and example modules, dependency integrity and vulnerability checks, and the Lean build. See [CI runs](https://github.com/kummahiih/python-lattice-filtration-equations/actions) for current results.
+- GitHub Actions checks Python 3.10 and 3.12, dependencies and the Lean build. See [verification coverage](doc/quality-control.md#verification-coverage) for the example commands, chapter doctests and separate kernel checks, and [CI runs](https://github.com/kummahiih/python-lattice-filtration-equations/actions) for results.
 
 ## Dependency security
 
