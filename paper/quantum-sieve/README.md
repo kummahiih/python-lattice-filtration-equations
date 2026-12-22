@@ -1,6 +1,6 @@
 # Quantum Error Correction on Least-Prime-Factor Supports
 
-Pauli Rikula · 19 December 2026 · [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00131v3.pdf) · [Cite v3](https://certxiv.org/cite/certxiv:2612.00131v3.bib)
+Pauli Rikula · 19 December 2026 · [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00131v3.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516976) · [Cite v3](https://certxiv.org/cite/certxiv:2612.00131v3.bib)
 
 [Local PDF](quantum-sieve.pdf) · [LaTeX](quantum-sieve.tex) · [References](references.bib) · [Complete v3 ZIP](Quantum-Sieve-v3.zip) · [Verification repository at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911)
 

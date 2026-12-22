@@ -8,7 +8,7 @@ For the two sieve classes below, **150 levels** suffice to recover an
 unknown qubit. Distinguishing all 45 errors perfectly requires **180 levels**.
 The extra 30 levels buy the ability to identify which error happened.
 
-[Paper, Sections 9–12](https://certxiv.org/abs/certxiv:2612.00131v3) ·
+[Paper, Sections 9–12](https://certxiv.org/abs/certxiv:2612.00131v3) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516976) ·
 [Python example](../src/lattice_filtration_equations/sieve_overlap.py) ·
 [Exact checks](../paper/quantum-sieve/README.md#reproduction) ·
 [Lean scope](../lean/README.md#cxci--recovery-with-overlapping-errors)
