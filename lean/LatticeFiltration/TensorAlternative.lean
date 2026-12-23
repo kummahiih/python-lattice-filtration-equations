@@ -59,7 +59,8 @@ private theorem slack_copies (a : V → I → Int) (b : I → Int) (x : V → Ra
   induction n with
   | zero => simp [copies, slack_empty]
   | succ n ih =>
-    rw [copies, slack_append, ih, Int.ofNat_succ, Rat.intCast_add, Rat.add_mul,
+    have next : ((n.succ : Nat) : Int) = (n : Int) + 1 := by omega
+    rw [copies, slack_append, ih, next, Rat.intCast_add, Rat.add_mul,
         Rat.intCast_one, Rat.one_mul]
 
 private def mix (f : I → Int) (r s : List I) : List I :=
@@ -70,7 +71,8 @@ private theorem mix_zero (f : I → Int) (r s : List I)
   have p : ((total f r).toNat : Int) = total f r := by omega
   have q : ((-total f s).toNat : Int) = -total f s := by omega
   rw [mix, total_append, total_copies, total_copies, p, q, Int.neg_mul,
-      Int.mul_comm (total f s), Int.neg_add_cancel]
+      Int.mul_comm (total f s)]
+  omega
 
 private theorem slack_mix (a : V → I → Int) (b : I → Int) (x : V → Rat)
     (vs : List V) (f : I → Int) (r s : List I)
@@ -177,7 +179,7 @@ theorem feasible_iff (vs : List V) (nd : vs.Nodup) (rows : List I)
     have nn : ∀ s : List I, (∀ i ∈ s, i ∈ rows) → 0 ≤ slack a b x vs s := by
       intro s
       induction s with
-      | nil => intro _; rw [slack_empty]; exact Rat.le_refl _
+      | nil => intro _; rw [slack_empty]; exact Rat.le_refl
       | cons i s ih =>
         intro h
         rw [show i :: s = [i] ++ s by rfl, slack_append]
@@ -209,5 +211,63 @@ theorem feasible_iff (vs : List V) (nd : vs.Nodup) (rows : List I)
       exact Int.le_of_not_gt fun h => no ⟨r, valid, bal, h⟩
     obtain ⟨x, hx⟩ := solve a b vs nd _ P closed good bound
     exact ⟨x, fun i hi => hx [i] (List.mem_map.mpr ⟨i, hi, rfl⟩)⟩
+
+/-- Indicators record which factor labels occur at each endpoint.
+Each variable represents a label together with the factor it belongs to. -/
+def change (src dst : I → V → Bool) (v : V) (i : I) : Int :=
+  (if dst i v then 1 else 0) - (if src i v then 1 else 0)
+
+def margin (strict : I → Bool) (i : I) : Int := if strict i then 1 else 0
+
+private theorem total_change (src dst : I → V → Bool) (v : V) (r : List I) :
+    total (change src dst v) r =
+      (r.countP (fun i => dst i v) : Int) - (r.countP (fun i => src i v) : Int) := by
+  induction r with
+  | nil => simp [total]
+  | cons i r ih =>
+    rw [show i :: r = [i] ++ r by rfl, total_append, ih]
+    cases hd : dst i v <;> cases hs : src i v <;>
+      simp [total, change, hd, hs] <;> omega
+
+private theorem total_margin (strict : I → Bool) (r : List I) :
+    total (margin strict) r = (r.countP strict : Int) := by
+  induction r with
+  | nil => simp [total]
+  | cons i r ih =>
+    rw [show i :: r = [i] ++ r by rfl, total_append, ih]
+    cases h : strict i <;> simp [total, margin, h] <;> omega
+
+/-- Every finite list of weak or strict requests admits rational label
+scores with unit strict margins iff each balanced sublist with arbitrary
+repetition contains only weak requests. Include a tie in both directions. -/
+theorem tensor_iff (vs : List V) (nd : vs.Nodup) (rows : List I)
+    (src dst : I → V → Bool) (strict : I → Bool) :
+    Feasible vs rows (change src dst) (margin strict) ↔
+    ∀ r : List I, (∀ i ∈ r, i ∈ rows) →
+      (∀ v ∈ vs, r.countP (fun i => src i v) = r.countP (fun i => dst i v)) →
+      ∀ i ∈ r, strict i = false := by
+  rw [feasible_iff vs nd]
+  constructor
+  · intro no r allowed bal
+    have zero : r.countP strict = 0 := by
+      apply Classical.byContradiction
+      intro pos
+      apply no
+      refine ⟨r, allowed, ?_, ?_⟩
+      · intro v hv
+        rw [total_change, bal v hv]
+        omega
+      · rw [total_margin]
+        omega
+    simpa using List.countP_eq_zero.mp zero
+  · rintro h ⟨r, allowed, bal, pos⟩
+    have same : ∀ v ∈ vs, r.countP (fun i => src i v) = r.countP (fun i => dst i v) := by
+      intro v hv
+      have eq := bal v hv
+      rw [total_change] at eq
+      omega
+    have zero : r.countP strict = 0 := List.countP_eq_zero.mpr (by simpa using h r allowed same)
+    rw [total_margin, zero] at pos
+    omega
 
 end LatticeFiltration.TensorAlternative
