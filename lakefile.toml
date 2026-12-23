@@ -2,7 +2,7 @@ name = "lattice_filtration_equations"
 version = "0.1.0"
 srcDir = "lean"
 description = "Formal models of category equations and lattice-guided factorization"
-defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "BlockHermiteCounting", "WeightedIndexEnumeration", "StabilityCoordinateBounds", "RootMinorSupport", "DeterminantLinearity", "BivectorIdentities", "DeterminantAlternation", "ThetaCosets", "WeightedKernel", "TernaryFourier", "TernaryCharts", "MatrixGauss", "GaussDomains", "NineFourier", "ChainGauge", "PathLattices", "OnePrimeFlags", "SimultaneousFlags", "AllPrimeFlags", "ChainMinors", "AuxiliaryHeights", "ChainVolumes", "JointProjectors", "ReferencePhase", "PortLaws", "QuarterShell", "ShellCorrection", "WalkerZeta"]
+defaultTargets = ["CategoryEquations", "GraphAlgebra", "LatticeFiltration", "CertifiedTransformation", "TransformationAlgebra", "ParametricFiltration", "SlopeProof", "FactoredLattice", "OptimizedLattice", "SymbolicGroupLattice", "GuardedTransformation", "GuardedTransport", "OrthogonalComponents", "ArithmeticGuards", "CertifiedShortestPath", "WeightedFlagCertificate", "LatticeConcentration", "SaturatedAgreement", "ArithmeticFlagControl", "IndexCharts", "ChartSubgroups", "ScaledThreshold", "BoundedFlagSearch", "ExteriorStage", "AgreementLiftCount", "FlagRealizations", "RootStabilityMargin", "FlagExamples", "GaussReduction", "HermiteClassification", "GeneralHermite", "HermiteDeterminant", "BlockQuotientMetric", "BlockHermiteCounting", "WeightedIndexEnumeration", "StabilityCoordinateBounds", "RootMinorSupport", "DeterminantLinearity", "BivectorIdentities", "DeterminantAlternation", "ThetaCosets", "WeightedKernel", "TernaryFourier", "TernaryCharts", "MatrixGauss", "GaussDomains", "NineFourier", "ChainGauge", "PathLattices", "OnePrimeFlags", "SimultaneousFlags", "AllPrimeFlags", "ChainMinors", "AuxiliaryHeights", "ChainVolumes", "JointProjectors", "ReferencePhase", "PortLaws", "QuarterShell", "ShellCorrection", "WalkerZeta"]
 
 [[lean_lib]]
 name = "CategoryEquations"
@@ -159,3 +159,30 @@ name = "ShellCorrection"
 
 [[lean_lib]]
 name = "WalkerZeta"
+
+[[lean_lib]]
+name = "IndexCharts"
+
+[[lean_lib]]
+name = "ScaledThreshold"
+
+[[lean_lib]]
+name = "BoundedFlagSearch"
+
+[[lean_lib]]
+name = "AgreementLiftCount"
+
+[[lean_lib]]
+name = "FlagRealizations"
+
+[[lean_lib]]
+name = "RootStabilityMargin"
+
+[[lean_lib]]
+name = "FlagExamples"
+
+[[lean_lib]]
+name = "ChartSubgroups"
+
+[[lean_lib]]
+name = "ExteriorStage"
