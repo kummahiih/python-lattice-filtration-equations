@@ -25,6 +25,155 @@ different question.
   A neighboring use of canonical filtration and lattice geometry, not
   a source for the definition-ranking metric.
 
+## Tensor products of lattices and their filtrations
+
+**What do we know about the factors?** If we know the slope of each
+block, we can compute when each pair enters the tensor product. If we
+know only their order, several answers can fit.
+For example, the middle two axes in [CCX](doc/tensor-filters.md#switch-the-middle-two-axes)
+can enter in either order or together.
+
+| Given | Question | Where to start |
+| --- | --- | --- |
+| Two Gram matrices | What is the tensor metric? | [XCI](doc/tensor-geometry.md#1-ordinary-euclidean-tensors) |
+| Two filtrations with slopes | Which blocks enter together? | Chen and Yuan, Corollary 7.3 |
+| Two marked diagonal flags without slopes | Which individual stages can occur? | [CCX](doc/tensor-filters.md#every-root-can-be-realized-separately) |
+| One proposed order of all tensor axes | Can a single pair of diagonal metrics realize it? | [CCXI](doc/tensor-subgrids.md) and the cancellation papers below |
+
+### From weighted factors to a tensor filtration
+
+- Huayi Chen and Yijun Yuan, [On the tensor product of semistable Hermitian
+  adelic vector bundles over an adelic curve](https://arxiv.org/abs/2611.28474)
+  (2026 preprint, numbering from v1). Theorem 1.2 states that maximal
+  slopes add for nonzero Hermitian bundles on a proper adelic curve over
+  a countable field of characteristic zero. The number field case covers
+  Bost's tensor semistability conjecture. [Corollary 7.3](https://arxiv.org/pdf/2611.28474v1#page=48)
+  gives the whole weighted Harder–Narasimhan filtration. Pair the grades
+  of the factors, add their slopes and take the sums in decreasing order.
+  By equation (7.1), all pairs with the same sum contribute to one grade.
+  A pair of ranks $r,s$ contributes rank $rs$.
+  The authors' [Lean statements](https://github.com/YijunYuan/AdelicBostConjecture/blob/290aeed66c01138f66a39f50965bfb20d69da8b1/AdelicBostConjecture/Adelic/Induction/Bost.lean#L58-L89)
+  are separate from the [local proofs](lean/README.md#ccxi--tensor-subgrids).
+- Jean-Benoît Bost and Huayi Chen, [Concerning the semistability of tensor
+  products in Arakelov geometry](https://doi.org/10.1016/j.matpur.2012.09.009)
+  (2013). [Problem 1.5](https://arxiv.org/pdf/1203.0216#page=7) asks
+  the weighted filtration question. Theorem B proves semistability for
+  semistable factors whose ranks multiply to at most nine. That rank
+  bound concerns entire lattices. It gives no test by 3×3 restrictions.
+- Renaud Coulangeon, [On slopes of isodual lattices](https://doi.org/10.5802/pmb.48)
+  (2023), Corollary 2.10 and Theorem 4.6. The paper reduces a minimum
+  reduced height calculation to successive quotients under explicit
+  hypotheses and proves multiplicativity in certain isodual and anti-isodual cases
+  with a signature bound. In Euclidean terms, taking minus the logarithm
+  of the minimum reduced height gives the maximal slope.
+- Yves André, [On nef and semistable hermitian lattices, and their
+  behaviour under tensor product](https://doi.org/10.2748/tmj/1325886284)
+  (2011). André uses monoidal categories to study slopes and proves
+  tensor semistability for multifiltered vector spaces. In CCX, category
+  equations instead test which marked axes a selection must contain.
+  Multiplication of graph terms connects ports. The tensor metric comes
+  from the Gram matrices.
+
+For an orthogonal axis of squared length $a_i$, the slope is
+$-\tfrac12\log a_i$. Pairing it with an axis of squared length $b_j$
+gives $-\tfrac12\log(a_i b_j)$. Thus decreasing slopes give exactly the
+increasing products used in CCX. With both Gram diagonals $(1,4)$ the
+products are $1,4,4,16$. The two middle axes enter together, so the
+ranks of the stages are $0,1,3,4$.
+
+### Concrete lattices and other tensor constructions
+
+- Chen and Yuan, [Example 3.11](https://arxiv.org/pdf/2611.28474v1#page=18),
+  construct a rank-two Specht lattice inside the fourth tensor power of
+  the standard rank-two lattice. Its Gram matrix has diagonal entries
+  4 and off-diagonal entries 2. This is exactly $2H$ in the notation of
+  [IX](doc/parametric-families.md), with squared covolume 12. The two
+  vectors span a sublattice of the rank-16 tensor power.
+- Vítězslav Kala and Pavlo Yatsyna, [Lifting problem for universal
+  quadratic forms](https://doi.org/10.1016/j.aim.2020.107497) (2021),
+  [Lemma 4.3](https://arxiv.org/pdf/1808.02262#page=7). For a totally
+  real field and a totally positive element of its codifferent, the
+  twisted trace of an integer quadratic form is the tensor of the
+  twisted trace form and the original form. The trace Gram can have
+  off-diagonal entries, so the full Gram rule in XCI matters here.
+- Minjia Shi, Wenhao Song and Patrick Solé, [Modular lattices and
+  Type IV codes](https://doi.org/10.1016/j.jnt.2026.02.002) (2026).
+  The introduction identifies their rank-16 example as the tensor of
+  $E_8$ with a rank-two 15-modular lattice. Section 4 describes the
+  constructions. The paper studies modularity and theta series, which
+  are different data from the order of marked axes.
+- Yan Ru Pei, [Maximal slopes of exterior powers and Weyl modules of
+  Hermitian lattices](https://doi.org/10.5281/zenodo.24705596), Theorems
+  1 and 3, and [Exterior powers of semistable Hermitian lattices of rank
+  five](https://doi.org/10.5281/zenodo.24708330), Theorem 1 and Corollary 2
+  (2026 preprints). The first uses tensor slope additivity to bound
+  maximal slopes of exterior powers. The second reports that the maximal
+  slope of the $c$-th exterior power equals the height of the canonical
+  polygon at $c$ if every canonical quotient has rank at most five.
+  [XCIV](doc/exterior-geometry.md) computes the metric using Gram minors.
+
+### Which orders can one pair of metrics realize?
+
+Taking logarithms turns the ordering of products into the ordering of
+row scores plus column scores. This works even with ties. Conversely,
+if real scores work, integer scores work too. Each required tie is a
+linear equation with integer coefficients and zero right-hand side.
+The solution space has a rational basis, so we can approximate the
+scores by rational ones within it. A close enough approximation keeps
+all strict comparisons. Clear denominators, shift each list to start
+at zero and use the integers as exponents of two to get Gram diagonals.
+
+- Federico Castillo and Jean-Philippe Labbé, [Lineup polytopes of
+  products of simplices](https://doi.org/10.4171/AIHPD/202) (2025),
+  §3.2.1. Proposition 3.11 realizes every constrained two-row tableau,
+  including ties.
+  Their [table on p. 809](https://ems.press/content/serial-article-files/51425#page=23)
+  gives the strict counts below. The chapter totals also allow equal
+  products of different pairs, keeping the levels in each factor distinct.
+
+| Realizable orders | 3×3 | 3×4 | 4×4 |
+| --- | ---: | ---: | ---: |
+| Strict, Castillo and Labbé | 36 | 295 | 6,660 |
+| Including ties, [CCX](doc/tensor-filters.md) and [CCXI](doc/tensor-subgrids.md) | 139 | 1,847 | 72,179 |
+
+- Igor Araujo, Alexander E. Black, Amanda Burcroff, Yibo Gao, Robert A.
+  Krueger and Alex McDonough, [Realizable Standard Young Tableaux](https://arxiv.org/abs/2302.09194)
+  (2023 preprint, revised 2026). [Proposition 2.1](https://arxiv.org/pdf/2302.09194#page=4)
+  rules out a strict order when two disjoint sets use each row and
+  column equally often and every paired comparison goes strictly
+  forward. The [4×4 example](doc/tensor-subgrids.md#four-comparisons-settle-both-examples)
+  is one such obstruction. Conjecture 4.1 asks about the converse for
+  disjoint sets. CCXI also permits ties. A balanced list of comparisons
+  still gives a contradiction if at least one is strict, since multiplying
+  them would force the same product to be smaller than itself.
+- Peter C. Fishburn, [Cancellation Conditions for Finite Two-Dimensional
+  Additive Measurement](https://doi.org/10.1006/jmps.1999.1285) (2001),
+  and Che Tat Ng, [On Fishburn's questions about finite two-dimensional
+  additive measurement](https://doi.org/10.1016/j.jmp.2016.04.002) (2016)
+  and [Part II](https://doi.org/10.1016/j.jmp.2017.10.003) (2018).
+  For weak orders the worst-case number of **distinct ordered pairs**
+  needed to prove failure is four on 3×4, 4×4 and 3×5, and six on
+  4×5. A pair can carry a multiplicity. Even four pairs can involve
+  all four rows and all four columns.
+- Che Tat Ng, [A basic set of cancellation violating sequences for
+  finite two-dimensional non-additive measurement](https://doi.org/10.2478/amsil-2023-0023)
+  (2024). Theorems 2.1 and 3.1 combine 105 groups of patterns for the
+  full 5×5 grid with patterns embedded from smaller grids. The result
+  covers linear orders. The closing remark discusses the extra work
+  needed for ties.
+
+**Next comparison.** On 4×5, look for a six-pair witness in Ng's
+classification and check which factor levels it uses. Test the order
+again after deleting each row or column. These checks distinguish
+the shortest contradiction from the smallest grid that reveals one.
+
+This selective survey was checked on 23 December 2026 against papers,
+preprints and publisher records. It focuses on Euclidean and Hermitian
+lattices, tensor semistability, realizable tableaux and cancellation.
+We compared statements and examples with local calculations. We did
+not independently prove the cited theorems or build the external Lean
+project.
+
 ## Contact graphs and canonical filtrations
 
 [Chapter CLXXXVII](doc/contact-graphs.md) compares contact relations
