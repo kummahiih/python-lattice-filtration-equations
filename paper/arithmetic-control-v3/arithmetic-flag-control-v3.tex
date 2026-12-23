@@ -1,0 +1,641 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,caption,needspace,fancyhdr}
+\usepackage{xcolor,titlesec,tabularx,ragged2e}
+\definecolor{ink}{HTML}{183344}
+\definecolor{accent}{HTML}{116763}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent]{hyperref}
+\captionsetup{hypcap=false,labelfont=bf,font=small}
+\hypersetup{pdftitle={Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains},pdfauthor={Pauli Rikula},pdfsubject={Revision 3, with Lean 4 proofs of the arithmetic reduction}}
+\titleformat{\section}{\normalfont\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus 1ex minus .3ex}{.85ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .6ex minus .3ex}{.6ex}
+\newcommand{\proofsrc}[2]{\href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/b5f303f2c951b4cdc63f14d273af61577ddc87b3/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\proofrev}{\href{https://github.com/kummahiih/python-lattice-filtration-equations/tree/b5f303f2c951b4cdc63f14d273af61577ddc87b3}{\texttt{b5f303f2c951}}}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Arithmetic control of canonical filtrations}
+\fancyhead[R]{\small\color{accent}Revision 3 \enspace / \enspace Draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\begin{document}
+\thispagestyle{plain}
+{\color{accent}\sffamily\small\bfseries REVISION 3\quad / \quad RESEARCH DRAFT \hfill 23 DECEMBER 2026\par}
+{\color{accent}\rule{\linewidth}{0.7pt}\par}
+\vspace{.55em}
+{\color{ink}\fontsize{22}{26}\selectfont\bfseries
+Arithmetic Control of Canonical Filtrations\\in Lattice Agreement Domains\par}
+\vspace{.6em}
+{\large Pauli Rikula}\enspace\textit{Independent researcher}\par
+\vspace{.9em}
+
+{\small
+\textbf{Abstract.}
+Given a Euclidean lattice and a rational flag, which finite-index subgroups have exactly that canonical slope filtration?
+We show that every flag is realizable. Its minimum index is the product of a unique componentwise least tuple of quotient indices. The next local count may vanish after a positive value, yet lowering a preceding index preserves every later choice available to a competitor. This proves global optimality.
+We count the realizations at any index by combining semistable block counts with independent Hermite residues. A perturbation of the root lattice \(A_n\) supplies a strictly stable witness. Dilating a witness gives a finite upper bound for the first admissible index above any slope threshold. For rational metrics a finite exterior-power test decides semistability. In an agreement kernel the same minimum is attainable by ambient congruences, and we count all lifts. Lean~4 verifies the arithmetic reduction from local tests and witnesses to subgroup enumeration, minimization and ambient counts. The Euclidean interpretation of those inputs is proved in the text.\par}
+
+\vspace{.45em}
+{\small\textit{Keywords}\quad Euclidean lattices, canonical filtration, semistability, Hermite normal form, exterior powers, congruences.\par}
+
+\Needspace{7\baselineskip}
+
+\section{Introduction}
+
+Fix the standard coordinate flag in \(\mathbb Z^4\). The smallest index making the flag canonical is \(24\), and twelve different subgroups attain it. The diagonal \((1,2,3,4)\) is forced, but the entries above it need not vanish. With higher-dimensional quotients even the choice of diagonal block can be subtle. In Section~8.1 the volume inequality first allows index three, yet every block at that index has a short vector. At index four a single shear succeeds.
+
+We ask this inverse question with the metric, ambient lattice and rational subspaces fixed. The objects counted are actual subgroups. In particular a prescribed line may have a different primitive generator after restriction. Classical slope theory describes the forward problem of finding the filtration of one lattice \cite{stuhler1976,stuhler1977,grayson1984,casselman2004,coulangeonNebe2020}. Our method first classifies the possible restrictions by their projected blocks, then minimizes the product of the block indices and counts all choices at that minimum.
+
+Several neighboring problems illuminate the distinction. Ordinary finite-index subgroup enumeration \cite{baakeZeiner2017} does not require the resulting metric to satisfy a given canonical flag. Planar well-rounded sublattice enumeration \cite{baakeScharlauZeiner2014} involves the spanning property of shortest vectors, which implies planar semistability but is not equivalent to it. Forst and Fukshansky \cite[Theorem 1.1 and the preceding definition, author preprint p.~2]{forstFukshansky2024} start with independent integer vectors \(x_1,\ldots,x_k\) spanning \(\Omega\) over \(\mathbb Z\), with \(1\le k<n\). They construct a full-rank \(\Omega'\subseteq\mathbb Z^n\) with
+\[
+ \Omega'\cap\operatorname{span}_{\mathbb R}\Omega=\Omega,\qquad
+ \operatorname{covol}(\Omega')=\gcd\{\text{absolute maximal minors of }[x_1\ \cdots\ x_k]\}.
+\]
+Their determinant is covolume. This value is minimal since the gcd equals the index of \(\Omega\) in its saturation by Smith normal form, and that quotient injects into \(\mathbb Z^n/\Omega'\). In Section 7 the intersection itself varies subject to a prescribed canonical flag, and we count all lifts. Densest-sublattice algorithms \cite{dadushMicciancio2013} optimize the covolume of a proper-rank sublattice. Primitive exterior coordinates and the measure of stable lattices are established tools \cite{shapiraWeiss2014}. Our objective is the full-rank index subject to the prescribed exact filtration. We do not claim new complexity bounds for the inner minimum-volume problem, nor originality of the classical tools.
+
+This draft revises \href{https://doi.org/10.5281/zenodo.25158318}{version~2}. It adds a uniform stability margin, a bounded search at every step (Corollary~4.3), and a Lean formalization of the arithmetic reduction. Section~9 distinguishes the formal results, their geometric inputs and the finite computations. The constructive proofs in Sections~3--7 are independent of equidistribution.
+
+\Needspace{7\baselineskip}
+
+\section{Notation and the inverse problem}
+
+A Euclidean lattice \(L\) of positive rank \(n\) is a free abelian group of rank \(n\) with a positive-definite inner product on its real span. Here sublattice means any subgroup with its induced metric, not necessarily saturated. In particular, a proper finite-index sublattice of \(L\) is never saturated in \(L\). Some slope-theory references, including \cite{coulangeonNebe2020}, reserve the word sublattice for saturated subgroups. In a specified integral basis, write \(G\) for its Gram matrix and \(D(L)=\det G\) for its squared covolume. For a nonzero lattice of rank \(r\), define the multiplicative slope by
+
+\begin{equation*}
+\mu(L)=D(L)^{1/(2r)}.
+\end{equation*}
+
+A subgroup of smaller rank inherits its metric. For a quotient by a saturated subgroup, use the metric of orthogonal projection onto the orthogonal complement of its real span. The normalized squared covolume is \(\mu(L)^2=D(L)^{1/r}\) for a lattice of rank \(r\). We call \(L\) semistable if every nonzero proper saturated subgroup \(U\) satisfies
+
+\begin{equation*}
+D(U)^n\ge D(L)^{\mathrm{rank}(U)}.
+\end{equation*}
+
+Strict stability means strict inequality for every such \(U\). For these tests saturation suffices. If \(U\) has index \(h\) in its saturation, its squared covolume is \(h^2\) times the squared covolume of the saturation. A proper-rank nonsaturated subgroup cannot have a smaller slope than its saturation. Rank one is strictly stable vacuously. Equal slopes are permitted in the semistability criterion.
+
+By the classical canonical-filtration theorem, the canonical filtration is the unique saturated filtration with semistable successive quotients of strictly increasing slopes. In particular, no extra stage is inserted between equal slopes. See Grayson \cite[Theorem~1.18, Definitions~1.19--1.20 and Corollary~1.30, pp.~609--613]{grayson1984}, who uses logarithmic slopes, and Coulangeon--Nebe \cite[Theorem~1.5 and Definition~1.6, preprint pp.~5--6]{coulangeonNebe2020}.
+
+Fix a rational flag
+
+\begin{equation*}
+0=V_0\subsetneq V_1\subsetneq\cdots\subsetneq V_\ell=L_{\mathbb R}.
+\end{equation*}
+
+Rationality means that each subspace is spanned by elements of \(L\). Put \(A_i=L\cap V_i\), \(s_i=\operatorname{rank} A_i\), and \(r_i=s_i-s_{i-1}\). The successive quotient lattices \(L_i=A_i/A_{i-1}\), with the projected metric, have ranks \(r_i\). Denote their squared covolumes by \(D_i\). The \(A_i\) are saturated, and an integral basis of \(L\) adapted to all of them exists by successive extensions of bases of free abelian quotients.
+
+For a finite-index \(M\) inside \(L\) put \(M_i=M\cap V_i\). We call \(M\) a realization if the chain of the \(M_i\) is precisely its canonical filtration. For a positive integer \(q\), let \(S_i(q)\) be the number of semistable index-\(q\) sublattices of \(L_i\), counted as distinct subgroups. These counts refer to the fixed projected metric. For rank one, \(S_i(q)=1\). In higher rank the predicate \(S_i(q)>0\) need not hold for every \(q\) and need not be monotone in \(q\).
+
+\Needspace{7\baselineskip}
+
+\section{Classification and exact counts}
+
+\Needspace{7\baselineskip}
+
+\textbf{Lemma 3.1 (projected blocks).} In an integral adapted basis, let \(H\) be the upper triangular column Hermite normal form of \(M\). Partition \(H\) at the ranks \(s_i\) and write \(B_i\) for its square diagonal blocks and \(q_i=\det B_i\). Let \(Q_i\) be the Gram matrix of \(L_i\) in the projected adapted basis. Then the quotient \(M_i/M_{i-1}\) has Gram matrix \(B_i^T Q_i B_i\). Its squared covolume is \(q_i^2D_i\), and the index of \(M\) is the product of the \(q_i\).
+
+\textit{Proof.} The first \(s_i\) columns of \(H\) generate \(M_i\). If a combination contains a column with index larger than \(s_i\), its last nonzero coefficient produces a nonzero coordinate beyond \(s_i\) because \(H\) is triangular with positive diagonal. Conversely the indicated columns lie in \(V_i\). Orthogonal projection onto the orthogonal complement of \(V_{i-1}\) annihilates the preceding adapted basis vectors. Consequently, the projected generators have coefficient matrix \(B_i\) in the projected adapted basis of \(L_i\). The determinant identity follows by taking the determinant of the restricted Gram matrix. The index identity follows from the determinant of \(H\). The stages \(M_i\) are saturated in \(M\) since each is the intersection with a real subspace. \hfill\(\square\)
+
+\Needspace{7\baselineskip}
+
+\textbf{Theorem 3.2 (classification and counting).} A finite-index sublattice \(M\) realizes the flag if and only if all its projected blocks are semistable and its block indices satisfy
+
+\begin{equation*}
+(q_i^2D_i)^{r_{i+1}}<(q_{i+1}^2D_{i+1})^{r_i}
+\quad(1\le i< \ell).\tag{1}
+\end{equation*}
+
+For a prescribed positive tuple \(q\) satisfying these inequalities, the number of realizations with that tuple is
+
+\begin{equation*}
+W(q)=\prod_{i=1}^{\ell} S_i(q_i)q_i^{n-s_i}.\tag{2}
+\end{equation*}
+
+Consequently the number \(N(m)\) of realizations at total index \(m\) is the sum of \(W(q)\) over all ordered positive tuples of product \(m\) satisfying the strict inequalities.
+
+\textit{Proof.} The criterion is Lemma 3.1 and the classical canonical-filtration characterization. Normalized covolumes are strictly ordered precisely when the displayed positive integer-power comparisons hold. The prescribed target is an exact flag, so internal instability or equal adjacent slopes is not allowed.
+
+In each block \(B_i\) choose any of the \(S_i(q_i)\) semistable HNFs. In our column HNF convention each entry above the diagonal in row \(j\) has independent residue range from zero to one less than the \(j\)-th diagonal entry. For each row belonging to block \(i\) there are \(n-s_i\) columns strictly to the right of that block. Thus the product of their numbers of residue choices is \(q_i\) to the power \(n-s_i\). These choices do not affect the quotient metrics by Lemma 3.1. Multiplying the independent factors gives \(W(q)\). Uniqueness of column HNF makes this a count of actual sublattices without repetition. The index identity partitions the realizations at \(m\) by their ordered tuples. \hfill\(\square\)
+
+\Needspace{7\baselineskip}
+
+\textbf{Lemma 3.3 (intrinsic extension count).} Let \(A\) be a saturated subgroup of a free abelian group \(P\) of finite rank, and \(B=P/A\). Fix finite-index \(A'\) in \(A\) and \(B'\) in \(B\). The subgroups \(M\) of \(P\) whose intersection with \(A\) is \(A'\) and whose projected image in \(B\) is \(B'\) are in bijection with the sections of the projection of the inverse image of \(B'\) modulo \(A'\) onto \(B'\). Their number is
+
+\begin{equation*}
+[A:A']^{\mathrm{rank}(B)}.
+\end{equation*}
+
+Every such subgroup has index \([A:A'][B:B']\) in \(P\).
+
+\Needspace{6\baselineskip}
+\textit{Proof.} Let \(P'\) be the inverse image of \(B'\). Since \(B'\) is free, the sequence
+
+\begin{equation*}
+0\longrightarrow A/A'\longrightarrow P'/A'
+\longrightarrow B'\longrightarrow0
+\end{equation*}
+
+splits. The quotient \(M/A'\) projects isomorphically to \(B'\), so it is the image of a unique section. Conversely a section determines such an \(M\). The differences of sections are exactly the homomorphisms from \(B'\) to \(A/A'\). Their values on a basis of \(B'\) are independent elements of the finite group \(A/A'\). This proves the count. The quotient \(P/M\) maps onto \(B/B'\), with kernel \(A/A'\), giving the index formula. \hfill\(\square\)
+
+An alternative proof of the multiplicity in Theorem 3.2 now follows without normal forms. Apply Lemma 3.3 successively to \(A_{i-1}\) in \(A_i\) with fixed preceding restriction and fixed projected subgroup. Its multiplicity is the product of the preceding \(q_j\) raised to \(r_i\). Projection annihilates the preceding real subspace, so the metric of the quotient is independent of the chosen section. Multiplying over \(i\) yields the exponent sum of all subsequent \(r_i\), namely \(n-s_j\) for the \(j\)-th index. Finally sum over the allowed projected subgroups. This gives exactly \(W(q)\), and clarifies that the splitting is algebraic. The proof requires no integral orthogonal complement. For the classical quotient decomposition compare \cite[Section 6]{casselman2004}.
+
+\Needspace{7\baselineskip}
+
+\section{Existence of stable restrictions}
+
+For the optimization theorem we need arbitrarily large admissible indices in every projected block. A constructive proof is included so the result does not depend on any equidistribution theorem.
+
+\Needspace{7\baselineskip}
+
+\textbf{Lemma 4.1 (a strictly stable target).} Let \(T=I+J\), where \(J\) is the all-ones matrix of size \(n\). This is the Gram matrix of the root lattice \(A_n\) in the basis \(e_i-e_{n+1}\). Its determinant is \(n+1\), and every rank-\(k\) subgroup has squared covolume at least \(k+1\).
+
+\textit{Proof.} Express a basis of a rank-\(k\) subgroup as the columns of an integer matrix \(X\) with \(n+1\) rows whose sum is zero. Choose \(k\) independent rows, hence a nonzero \(k\)-row minor. Express the remaining rows in this row basis. Their coordinate vectors sum to the vector having minus one in every coordinate, so for each chosen row position some outside row has a nonzero coefficient in that position. Replacing the chosen row by that outside row gives a nonzero minor. The original minor and these \(k\) replacement minors have distinct row sets. Each replacement omits a different member of the chosen row set and includes one outside it. All are nonzero integers. Cauchy–Binet expresses the squared covolume as the sum of squared \(k\)-row minors, hence gives the lower bound \(k+1\). Equality occurs on a coordinate \(A_k\) subgroup. The eigenvalues of \(T\) are one on the orthogonal complement of the all-ones vector and \(n+1\) along that vector. \hfill\(\square\)
+
+\textbf{Uniform margin.} In every proper positive rank we have
+\[
+                 \frac{(k+1)^n}{(n+1)^k}\ \ge\ \frac{4}{3}
+                 \qquad(1\le k<n).
+\]
+The constant is sharp at \(n=2,\ k=1\). To see this, fix \(k\) and induct from \(n=k\), where the ratio equals one. At each step to a dimension \(n>k\), Bernoulli's inequality yields
+\[
+ \left(\frac{n}{n+1}\right)^k\ge 1-\frac{k}{n+1},
+ \qquad
+ \frac{(n+1)^k}{n^k(k+1)}
+   \le \frac{n+1}{(k+1)(n+1-k)}\le \frac34 .
+\]
+Indeed \((k+1)(n+1-k)=n+1+k(n-k)\ge 2n\) and \(n\ge2\).
+Thus the ratio grows by at least \(4/3\) at each step. Lemma~4.1 proves strict stability of \(A_n\), including the vacuous rank-one case.
+
+\Needspace{12\baselineskip}
+
+\textbf{Theorem 4.2 (constructive existence).} Every positive-rank Euclidean lattice \(L\) admits a strictly stable finite-index sublattice. In an integral basis with Gram matrix \(G\), choose a rational \(\epsilon\) in (0,1) satisfying all the finitely many inequalities
+
+\begin{equation*}
+\left(\frac{1+\epsilon}{1-\epsilon}\right)^{2kn}
+<\frac{(k+1)^n}{(n+1)^k}
+\quad(1\le k< n).
+\end{equation*}
+
+For any positive integer \(t\) strictly exceeding
+
+\begin{equation*}
+\frac{n\sqrt{\mathrm{tr}(G)}}{2\epsilon},
+\end{equation*}
+
+one can construct such a subgroup with index at most
+
+\begin{equation*}
+t^n(1+\epsilon)^n\sqrt{\frac{n+1}{\det G}}.
+\end{equation*}
+
+One may always use \(\epsilon=1/(16n^2)\). With this choice the condition on \(t\) becomes \(t>8n^3\sqrt{\mathrm{tr}(G)}\).
+
+\textit{Proof.} Put \(d=16n^2\). For \(1\le k<n\), Bernoulli's inequality gives
+\[
+ \left(\frac{d-1}{d+1}\right)^{2kn}
+ \ge 1-\frac{4kn}{d+1}>\frac34.
+\]
+Combining this with the uniform margin verifies the proposed choice. Larger values of \(\epsilon\) satisfying the displayed strict comparisons can reduce the bound.
+
+For any admissible \(\epsilon\), choose a real invertible \(C\) with \(C^TGC=T\), for example by positive-definite square roots. Round each entry of \(tC\) to a nearest integer to obtain \(H\). The error matrix has Frobenius norm at most \(n/2\), so the \(G\)-norm of its action on \(x\) is bounded by \((n/2)\) times the square root of the trace of \(G\) times the ordinary Euclidean norm of \(x\). Since \(T\) is at least the identity as a quadratic form, the relative error in the \(G\)-norm of \(tCx\) is below \(\epsilon\) for \(x\) nonzero. The triangle inequality and its reverse give the form bounds
+
+\begin{equation*}
+t^2(1-\epsilon)^2T\preceq H^TGH\preceq t^2(1+\epsilon)^2T.
+\end{equation*}
+
+In particular \(H\) is invertible. Let \(M\) have coefficient basis \(H\) and Gram matrix \(F=H^TGH\). Fix \(1\le k< n\) and a rank-\(k\) subgroup \(U\) of \(M\). Let \(X\) be the matrix whose columns express a basis of \(U\) in the basis \(H\). Restrict the lower form bound to \(X\) and apply determinant monotonicity and Lemma 4.1. Using the upper bound for the full determinant gives
+
+\begin{equation*}
+\frac{D(U)^n}{D(M)^k}\ge
+\left(\frac{1-\epsilon}{1+\epsilon}\right)^{2kn}
+\frac{(k+1)^n}{(n+1)^k}>1.
+\end{equation*}
+
+These are precisely the ranks required for strict stability. For \(U=M\) the ratio is one. In rank one there are no proper positive ranks to test. Thus \(M\) is strictly stable. Since \(\det F=(\det H)^2\det G\), the upper form bound gives the stated index estimate. \hfill\(\square\)
+
+Scaling this subgroup by any positive integer multiplies the slopes of all corresponding subgroups by the same factor and preserves strict stability. Its index is multiplied by the corresponding \(n\)-th power. Hence the set of indices admitting semistable sublattices is unbounded, without requiring that it contain all sufficiently large integers. This construction is not an index minimization method.
+
+\Needspace{8\baselineskip}
+\textbf{Rational certificate.} For rational \(G=L_0\Delta L_0^T\) and \(T=U_0 E U_0^T\) with unit lower triangular factors and positive diagonal \(\Delta,E\), take
+\begin{equation*}
+C=L_0^{-T}\mathrm{diag}(\sqrt{E_{jj}/\Delta_{jj}})U_0^T.
+\end{equation*}
+
+Truncate the roots dyadically to get \(C_b\) and clear its denominators by \(t_b\). Then \(H_b=t_b C_b\) is integral and \(t_b^{-2}H_b^TGH_b\to T\). A sufficient certificate for strict stability is a rational \(c>0\) with
+\begin{equation*}
+cT\preceq H_b^TGH_b=F,\qquad
+c^{kn}(k+1)^n>(\det F)^k\quad(1\le k< n).
+\end{equation*}
+
+The preceding restriction argument applies. Convergence and the strict margin ensure that \(c=t_b^2(1-\epsilon)^2\) works for sufficiently large \(b\). Exact positive-semidefinite and power tests suffice. Failure of the certificate is inconclusive.
+
+\Needspace{7\baselineskip}
+
+\textbf{Corollary 4.3 (search above a slope threshold).}
+In a block of rank \(s\) and squared covolume \(D\), write \(S(q)\) for its semistable count. Fix a threshold \(\lambda\ge0\) on the multiplicative slope, and let \(w\) be the index of any semistable witness. Set
+\[
+ h=\left\lfloor\frac{\lambda^s}{\sqrt D}\right\rfloor+1,\qquad
+ d=\left\lceil (h/w)^{1/s}\right\rceil,\qquad U=w d^s .
+\]
+Then the first admissible index \(g\) with slope strictly above \(\lambda\) satisfies
+\[
+ h\ \le\ g=\min\{q\ge h:S(q)>0\}\ \le\ U .
+\]
+In particular at most \(U-h+1\) indices need testing.
+
+\textit{Proof.} At index \(q\) the slope is \((q\sqrt D)^{1/s}\), so equality with the threshold is excluded by the floor plus one. Dilation by \(d\) preserves semistability and multiplies index by \(d^s\). The integer \(d\) is the smallest positive multiplier with \(wd^s\ge h\), so its dilate certifies the upper endpoint. Theorem~4.2 supplies a witness when none is already known. \hfill\(\square\)
+
+If only \(w\le W\) is known, \(W\lceil h^{1/s}\rceil^s\) also suffices, since the multiplier \(\lceil h^{1/s}\rceil\) works for every positive \(w\). For rational input take \(W\) to be the ceiling of the bound in Theorem~4.2, using squared comparisons. The cost of computing each \(S(q)\) remains separate.
+
+\Needspace{7\baselineskip}
+\section{The global minimum-index theorem}
+
+\Needspace{7\baselineskip}
+
+\textbf{Theorem 5.1 (greedy realization in all ranks).} For the fixed data of Section 2 define \(g_1\) to be the least positive index \(q\) for which \(S_1(q)\) is positive. Inductively define
+
+\begin{equation*}
+g_{i+1}=\min\left(\lbrace q\in\mathbb Z_{\ge1}:S_{i+1}(q)>0,
+(g_i^2D_i)^{r_{i+1}}<(q^2D_{i+1})^{r_i}\rbrace\right).\tag{3}
+\end{equation*}
+
+Each minimum exists. The least index of a realization in \(L\) is
+\begin{equation*}
+m_*=\prod_{i=1}^{\ell}g_i.\tag{4}
+\end{equation*}
+
+The unique componentwise least feasible tuple \(g\) occurs for every minimizer. Their number is
+\begin{equation*}
+N(m_*)=\prod_{i=1}^{\ell} S_i(g_i)g_i^{n-s_i}.\tag{5}
+\end{equation*}
+
+\Needspace{5\baselineskip}
+\textit{Proof.} A local count can vanish after being positive, as Table~1 shows. However, decreasing the preceding index can only relax the next slope threshold. Every subsequent choice available to a competitor therefore remains available after the smaller choice.
+
+Apply Corollary~4.3 first with \(\lambda=0\) and then with \(\lambda=(g_i^2D_i)^{1/(2r_i)}\) in block \(i+1\). Each step has a finite search interval. Choosing semistable HNFs at the resulting indices with all cross-block entries zero gives a realization by Theorem~3.2.
+
+Let \(p\) be the tuple of any competing realization. Clearly \(g_1\) is at most \(p_1\). If \(g_i\) is at most \(p_i\), then
+
+\begin{equation*}
+(g_i^2D_i)^{r_{i+1}}\le(p_i^2D_i)^{r_{i+1}}
+<(p_{i+1}^2D_{i+1})^{r_i}.
+\end{equation*}
+
+Since the block at \(p_{i+1}\) is semistable, its index is among the candidates for \(g_{i+1}\). Hence \(g_{i+1}\) is at most \(p_{i+1}\). Induction gives \(g_i\le p_i\) for every \(i\), even when the admissible index sets have gaps. Multiplying positive integers proves global minimality. Equality of products forces equality in every component, since a strict increase in any component would strictly increase the product. The count now follows from Theorem 3.2. \hfill\(\square\)
+
+The theorem establishes realizability and a global minimum for every rational flag in every finite positive rank, with arbitrary positive-definite real metric. Block-diagonal changes provide representatives, while the HNF classification covers all restrictions and accounts for every minimizer.
+
+\Needspace{7\baselineskip}
+
+\textbf{Corollary 5.2 (complete flags).} If every \(r_i=1\), put \(a_i=D_i\), the squared lengths of the successively projected adapted generators. Then
+
+\begin{equation*}
+g_1=1,\qquad g_{i+1}=\left\lfloor g_i\sqrt{a_i/a_{i+1}}\right\rfloor+1.
+\end{equation*}
+
+The number of minimizers is the product of \(g_i\) to the powers \(n-i\).
+
+This follows directly because rank-one quotients are always semistable and the strict condition is \(g_i^2a_i\) less than the corresponding next quantity. For the standard coordinate flag of the cubic lattice all \(a_i=1\), so \(g_i=i\) and the minimum is \(n!\). For \(n=4\), the least diagonal is \((1,2,3,4)\), of product 24. Its \(1^3\,2^2\,3=12\) residue choices give distinct minimizers. Dualization changes the optimization problem. It sends \(M\) inside \(L\) to the superlattice \(M^{*}\) containing \(L^{*}\), preserving index and reversing the canonical stages through annihilators \cite[Proposition 1.7]{coulangeonNebe2020}.
+
+\Needspace{7\baselineskip}
+
+\textbf{Corollary 5.3 (planar target line).} Let \(v\) be a primitive generator of the prescribed line of a rank-two \(L\), put \(a\) equal to its squared norm, and put \(D=D(L)\). The projected quotient determinant is \(D/a\). The minimum index is \(\lfloor a/\sqrt D\rfloor+1\). At fixed index \(m\) the number of realizing subgroups is
+
+\begin{equation*}
+\sum_{k\mid m,\ k^4a^2< m^2D}k.
+\end{equation*}
+
+Indeed the first block multiplier is \(k\), the other is \(m/k\), both block counts are one, and the cross-block multiplicity is \(k\). For the minimum take the first multiplier one. If \(v=(s,t)\) in integral coordinates with \(\gcd(s,t)=1\), the realizing lattice of index \(m_*\) can be obtained by the single congruence \(-tx+sy\equiv0\pmod{m_*}\). The covector is primitive and its kernel modulo \(m_*\) has this index. In an adapted basis the restriction is generated by \(v\) and \(m_*\) times the second basis vector.
+
+\Needspace{7\baselineskip}
+
+\textbf{Corollary 5.4 (one line and a plane).} For widths (1,2), put \(a=D_1\) and \(D=D_2\). The minimum is the least \(q\) with \(a^2<q^2D\) and \(S_2(q)\) positive. All minimizers retain the original primitive line. Their number is \(S_2(q)\). The lower bound \(\lfloor a/\sqrt D\rfloor+1\) can be unattainable because the plane must be semistable. Examples are given in Section 8.
+
+\Needspace{7\baselineskip}
+
+\section{Exact finite stability and optimization}
+
+The preceding theorem applies to real metrics as a mathematical statement. We describe an exact finite algorithm for rational Gram matrices. The size of the finite search can grow rapidly with rank.
+
+Let \(G\) be a rational positive-definite Gram matrix in rank \(n\), with \(D=\det G\). For each exterior degree \(1\le k\le n-1\), let \(C_k(G)\) denote the compound Gram matrix on the \(k\)-th exterior power, indexed by increasing \(k\)-subsets of the coefficient indices. A saturated rank-\(k\) subgroup determines the integer vector \(w\) of oriented minors of its basis, up to sign. It is nonzero, decomposable and primitive (its coordinate gcd is one). Its squared covolume is
+
+\begin{equation*}
+Q_k(w)=w^T C_k(G)w.
+\end{equation*}
+
+This follows from Cauchy–Binet. Saturation gives primitivity because a basis extends to a unimodular basis. Exterior volume bounds and finiteness of bounded-volume subgroups are classical \cite[Lemma 1.15]{grayson1984}, \cite{shapiraWeiss2014}. The minimum-volume problem in each rank has its own literature \cite{dadushMicciancio2013}.
+
+\Needspace{7\baselineskip}
+
+\textbf{Proposition 6.1 (finite strict-stability decision).} Every potential violation of strict stability, including equality, occurs among primitive decomposable \(w\) with first nonzero coordinate positive and
+
+\begin{equation*}
+|w_j|\le R_j,\qquad
+R_j=\left\lfloor(D^k B_{jj}^n)^{1/(2n)}\right\rfloor,\quad
+B=C_k(G)^{-1}.\tag{6}
+\end{equation*}
+
+For each candidate compare \(Q_k(w)\) to the threshold by testing \(Q_k(w)^n\) against \(D^k\). A strictly smaller value gives instability. In the absence of a strictly smaller value, equality gives semistability but not strict stability. If neither occurs, the lattice is strictly stable.
+
+\textit{Proof.} An offending subgroup has \(Q_k(w)^n\) at most \(D^k\). Let \(e_j\) be the \(j\)-th coordinate vector. In the compound inner product, the coordinate functional \(w\mapsto w_j\) is represented by \(Be_j\), whose squared norm is \(B_{jj}\). Cauchy–Schwarz gives \(|w_j|^2\le Q_k(w)B_{jj}\). Raising to the \(n\)-th power gives \(|w_j|^{2n}\le D^k B_{jj}^n\). This gives the stated integer radii, all computable by exact power comparisons for rational \(G\). Conversely it remains to test whether a primitive integer vector in this box represents an actual rank-\(k\) subgroup.
+
+For nonzero \(w\) consider the rational linear map \(v\mapsto v\wedge w\). If \(w\) is a decomposable \(k\)-vector its kernel is exactly the \(k\)-dimensional span of its factors. Conversely suppose the kernel has dimension \(k\). Extend its basis to a rational basis of the ambient space. The equation that wedging with each of the \(k\) kernel basis vectors vanishes forces every nonzero term of \(w\) in the exterior basis to contain all those \(k\) vectors. Terms missing a fixed basis vector would otherwise yield distinct nonzero coefficients. Hence \(w\) is a nonzero rational multiple of their wedge. The integral points of this kernel form a saturated subgroup of rank \(k\). An integral basis can be found by integer normal forms. Its wedge is primitive and on the same rational line as \(w\), so it equals \(w\) up to sign. This proves the decomposability and recovery criterion, including the need to exclude primitive but nondecomposable candidates. Taking one orientation avoids duplicates. Saturation excludes no possible instability, since saturation only lowers the slope of a proper subgroup. Exhausting the boxes at all proper exterior degrees proves the stated decision. \hfill\(\square\)
+
+For reference, the dual annihilator of a saturated rank-\(k\) subgroup \(U\) is a saturated rank-(\(n-k\)) subgroup of the dual \(L^{*}\), of squared covolume \(D(U)/D(L)\). Indeed choose an adapted basis. The Gram matrix of \(L/U\) is the Schur complement, with determinant \(D(L)/D(U)\), and the annihilator is its metric dual, with reciprocal determinant. In rank three this identifies the rank-two stability test with the rank-one test in \(L^{*}\). More generally it transforms the grade-\(k\) threshold exactly into the complementary-grade threshold in the dual.
+
+The tests use only exact integer and rational operations, including computation of \(C_k(G)\), its inverse (equivalently the compound of \(G^{-1}\)), coordinate bounds, integer kernels and Gram determinants. One may return a violating saturated subgroup as a witness, or an equality witness when all strict violations have been excluded. The finite decision may be very costly as the number of exterior coordinates is binomial in \(n\).
+
+\textbf{Computing the local counts.}
+For a rational input choose a single positive integer \(c\) clearing the entries of all \(Q_i\). Replacing all \(Q_i\) by \(cQ_i\) multiplies every slope by \(\sqrt c\), and replaces \(D_i\) by \(c^{r_i}D_i\). Comparisons (1) are unchanged. Clearing each block independently without compensating for its scale could change the order.
+
+For block \(i\) enumerate the column HNFs of determinant \(q\) and apply Proposition~6.1 to their Gram matrices. In rank one there is no stability test, and in rank two exact Gauss reduction suffices. For higher ranks one can reject a block before forming any compounds if a column has squared norm \(b\) with \(b^{r_i}<q^2D_i\). In fact the first column already gives the necessary condition
+\[
+      \bigl(h_{11}^2 (Q_i)_{11}\bigr)^{r_i}\ge q^2D_i .
+\]
+This test discards a whole family of shears at once. Equality is retained. The test only removes witnessed failures and does not replace the other grades.
+
+At a greedy step compute \(h\) by the strict integer comparison (1) and \(d\) by comparing \(wd^s\) with \(h\). Both searches are monotone. Scan \(h,\ldots,U\) from Corollary~4.3 in order, since \(S_i(q)>0\) can have gaps. For the minimum alone the first accepted HNF suffices. For its multiplicity exhaust every HNF at the winning index. For a prescribed total index use ordered factorizations as in Theorem~3.2 and reuse the counts at repeated pairs \((i,q)\).
+
+The \href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/164d84bdbe77b1b7578608d7159b17b1a3485d12/src/lattice_filtration_equations/general_flag_control.py}{research implementation} at \texttt{164d84bdbe77} provides \texttt{control\_general\_flag} for ranks up to eight. Its default limits are total index 128, candidate budget 100,000 and compound-entry budget 4,096. Search and final flag replay have separate candidate budgets. The scripts in Section~9 verify fixed examples independently of this optimizer. An exhausted resource budget gives no conclusion about instability or global nonexistence. The sufficient root certificate in Section 4 is logically separate from the complete decision. No claim of polynomial complexity is made.
+
+\Needspace{7\baselineskip}
+
+\section{Arithmetic realization in agreement domains}
+
+Let \(P\) be a Euclidean lattice of rank \(N\), and suppose a collection of integral linear maps is subject to prescribed agreement conditions. Such conditions can be expressed by an integral detector \(\mathcal D\) from \(P\) to a finite-rank free abelian group, whose rows are the equality tests. For successive replacements one can pull each detector back through the appropriate preceding maps and stack the rows. The subgroup \(K=\ker\mathcal D\) is saturated, since the codomain is torsion-free. We require positive rank \(k\) of \(K\), use its inherited metric, and assume the specified transformations actually agree on \(K\). This common guard kernel need not be the full equalizer of the composite maps. Restricting to any subgroup of \(K\) preserves that equality.
+
+Fix a rational target flag in \(K\). Let \(m_*\) and \(N_K(m_*)\) be the minimum index and count from Theorem 5.1 in \(K\). For a finite-index ambient restriction \(R\) inside \(P\), the controlled agreement domain is \(K\cap R\). We optimize the ambient index. Only the intersection with \(K\) is the agreement domain. If \(K\) has smaller rank than \(P\), a finite-index subgroup of \(P\) cannot be contained in \(K\).
+
+\Needspace{7\baselineskip}
+
+\textbf{Theorem 7.1 (ambient realization and count).} The least possible ambient index \([P:R]\) making \(K\cap R\) a realization is \(m_*\). The number of ambient minimizers is
+
+\begin{equation*}
+N_K(m_*)m_*^{N-k}.\tag{7}
+\end{equation*}
+
+More generally, let \(a_d(b)\) count all index-\(b\) subgroups of the free abelian group of rank \(d\), taking \(a_0(1)=1\) and \(a_0(b)=0\) for \(b\) other than one. At any positive ambient index \(m\) the number of restrictions whose intersection with \(K\) realizes the flag is
+
+\begin{equation*}
+\sum_{u\mid m} N_K(u) a_{N-k}(m/u) u^{N-k}.\tag{8}
+\end{equation*}
+
+For completeness, the classical ordinary subgroup count in the formula can be calculated directly from upper triangular HNFs. For rank \(d\) positive, sum over all ordered positive diagonal tuples of product \(b\) to obtain
+
+\begin{equation*}
+a_d(b)=\sum_{h_1\cdots h_d=b}\prod_{j=1}^d h_j^{d-j}.
+\end{equation*}
+
+This is because row \(j\) has \(d-j\) independent residues modulo its diagonal \(h_j\). In particular the ambient formula is effective whenever the kernel counts are effective. No additional metric test on the complement is needed.
+
+\textit{Proof.} The inclusion \(K\) into \(P\) induces an injection of \(K/(K\cap R)\) into \(P/R\). Thus the index of the controlled kernel restriction divides the ambient index and is at least \(m_*\) when the target is realized. Since \(K\) is saturated, choose an integral direct-sum decomposition \(P=K\oplus C\) for a free complement \(C\). For any minimizing \(M\) inside \(K\), take \(R=M\oplus C\). Its intersection with \(K\) is \(M\), and its index in \(P\) equals \(m_*\). This proves attainment of the lower bound.
+
+For the general count, fix \(M\) inside \(K\) of index \(u\) and a projected image of \(R\) in \(P/K\) of index \(m/u\). Lemma 3.3, applied to \(K\) inside \(P\), gives exactly \(u\) to the power \(N-k\) choices of lift. The target criterion uses only \(M\) and its inherited metric, so every lift has identical target status. Counting the \(M\) and projected images gives the formula. At \(m=m_*\) all divisors smaller than \(m_*\) have \(N_K(u)=0\), and \(a_{N-k}(1)=1\). \hfill\(\square\)
+
+An ambient congruence description of one minimizer is explicit. Write \(z\) for the \(K\) coordinates given by the first \(k\) rows of the inverse of an adapted unimodular basis matrix of \(P\), and let \(H\) be an integral coefficient basis matrix of a minimizing \(M\) in \(K\). Then take
+
+\begin{equation*}
+R=\lbrace x\in P:H^{-1}z(x)\in\mathbb Z^k\rbrace.
+\end{equation*}
+
+Clear the denominators of each rational row in the membership test to obtain finitely many homogeneous congruences on \(x\). Since the coordinate projection onto \(K\) is a split surjection, the ambient quotient has the same order as \(K/M\). The maps restricted to \(K\cap R\) agree because \(K\cap R\subseteq K\). Agreement on all of \(R\) is neither required nor implied. The canonical flag consists of saturated stages within \(K\cap R\).
+
+\Needspace{13\baselineskip}
+\section{Examples and finite controls}
+
+\subsection{Shape matters even for a plane}
+
+Take the rank-three Gram matrix
+
+\begin{equation*}
+G=\begin{pmatrix}4&2&0\\2&2&0\\0&0&4\end{pmatrix}
+\end{equation*}
+
+and prescribe the first coordinate line. The first squared length is four and the projected plane has Gram matrix \(Q=\operatorname{diag}(1,4)\), of determinant four. The volume-only bound of Corollary 5.4 is three. At index three the plane HNFs with diagonal (1,3) retain a vector of squared length one. For diagonal (3,1), the three shear residues give vectors \((0,1)\), \((1,1)\) and \((-1,1)\), respectively, in the projected coefficient lattice. Their squared lengths are four, five and five. These are all below the plane covolume six, so none is semistable. At index four the unique semistable HNF is
+
+\begin{equation*}
+B=\begin{pmatrix}4&2\\0&1\end{pmatrix},
+\qquad B^TQB=\begin{pmatrix}16&8\\8&8\end{pmatrix}.
+\end{equation*}
+
+The squared length of a vector with coefficients \((x,y)\) is \(8(x^2+(x+y)^2)\). The minimum over nonzero integer pairs is eight, equal to the covolume. To see uniqueness, for diagonal (1,4) or (2,2) there is a vector of squared length at most four. For diagonal (4,1) the residues zero, one and three give a vector of squared length at most five. Thus the exact minimum is four with one minimizer.
+
+\textbf{Search interval.} The index-two plane with basis \(\operatorname{diag}(2,1)\) has Gram matrix \(4I_2\), so \(w=2\) is a semistable witness. The strict threshold gives \(h=3\) and the scaled endpoint is \(U=2\cdot 2^2=8\). The search stops at four, before reaching the endpoint. A diagonal restriction with multipliers \(d,f\) is semistable precisely when \(d=2f\). The slope constraint then requires \(f\ge2\), giving index at least eight.
+
+\Needspace{7\baselineskip}
+
+\subsection{Nonmonotone admissibility and a rank-three stage}
+
+For the rank-three Gram matrix \(\operatorname{diag}(1,1,2)\), exact semistable counts at indices one through four are as follows.
+
+\Needspace{10\baselineskip}
+
+\begin{center}
+
+\captionof{table}{Semistable sublattices of the lattice with Gram matrix $\operatorname{diag}(1,1,2)$.}
+
+\small
+
+\begin{tabular}{rrr}
+
+\toprule
+
+Index & All sublattices & Semistable \\
+
+\midrule
+
+1 & 1 & 0 \\
+
+2 & 7 & 2 \\
+
+3 & 13 & 0 \\
+
+4 & 35 & 1 \\
+
+\bottomrule
+
+\end{tabular}
+
+\end{center}
+
+\Needspace{8\baselineskip}
+The two index-two semistable HNFs and the unique index-four semistable HNF are, in order,
+
+\begin{equation*}
+\begin{pmatrix}2&1&0\\0&1&0\\0&0&1\end{pmatrix},
+\qquad
+\begin{pmatrix}2&1&1\\0&1&0\\0&0&1\end{pmatrix},
+\qquad
+\begin{pmatrix}2&0&1\\0&2&1\\0&0&1\end{pmatrix}.
+\end{equation*}
+
+We check all HNFs by the primal and dual grade-one boxes of Proposition~6.1. Primitive hyperplanes correspond to primitive dual lines \cite[Proposition~1.7]{coulangeonNebe2020}. This checks the exterior test independently. Table~1 shows the gap at index three.
+
+Now consider a rank-four lattice \(K\) with Gram matrix \(\operatorname{diag}(1,1,2,1)\) and target ranks 0,3,4 in the coordinate flag. The least index in the first block is two, giving squared covolume eight, normalized squared covolume two and multiplicative slope \(\sqrt{2}\). The last line has initial squared length one. Its index multiplier must be at least two. The optimal tuple is (2,2) and the minimum is four. Each of the two first-block HNFs gives two choices of the connecting column, so there are four minimizers in \(K\).
+
+For an ambient example, take \(P\) with Gram matrix \(\operatorname{diag}(1,1,2,1,9)\) and the two linear maps to the free abelian group \(\mathbb Z^4\) given by
+
+\begin{equation*}
+f(x)=(x_1,x_2,x_3,x_4),\qquad
+g(x)=(x_1+x_5,x_2,x_3,x_4).
+\end{equation*}
+
+Their exact agreement kernel is \(K\) given by \(x_5=0\). One optimal ambient restriction is the system of congruences \(x_1-x_2\equiv0\pmod 2\) and \(x_4\equiv0\pmod 2\). It has index four, retains the coordinate complement, and its intersection with \(K\) has the first displayed semistable HNF and last-line multiplier two. Theorem 7.1 gives 16 ambient minimizers, four for each of the four minimizing kernel subgroups. The maps agree exactly on each intersection domain.
+
+For Table~2 we enumerate every upper triangular HNF at the indicated indices in ranks four and five. In the adapted coordinate example the first four columns of an ambient HNF generate \(K\cap R\). The rank-three stage inside this intersection carries the \emph{inherited} metric. We test it by primal and dual short vectors. We then project off its span to obtain the \emph{rank-one quotient} and compare the two slopes strictly. Section~9.3 gives a separate check that recovers the intersection by congruences in two coordinate systems.
+
+\Needspace{10\baselineskip}
+
+\begin{center}
+
+\captionof{table}{Full HNF enumeration in the kernel and ambient lattice.}
+
+\small
+
+\begin{tabular}{rrrrr}
+
+\toprule
+
+Index & \shortstack{All rank-four\\HNFs} & \shortstack{Kernel\\realizations} & \shortstack{All rank-five\\HNFs} & \shortstack{Ambient\\realizations} \\
+
+\midrule
+
+1 & 1 & 0 & 1 & 0 \\
+
+2 & 15 & 0 & 31 & 0 \\
+
+3 & 40 & 0 & 121 & 0 \\
+
+4 & 155 & 4 & 651 & 16 \\
+
+8 & 1395 & 8 & 11811 & 80 \\
+
+\bottomrule
+
+\end{tabular}
+
+\end{center}
+
+At index eight the ambient convolution has two nonzero contributions. The four index-four kernel realizations each have four lifts with projected complement of index two, and the eight index-eight kernel realizations each have eight lifts with full projected complement. Thus the predicted count is \(16+64=80\). The standalone verifier compares each lift family with the full HNF enumeration. It also checks the actual congruence membership on all 32 parity classes and the restricted maps on generators. These checks concern the stated finite instances.
+
+\Needspace{13\baselineskip}
+\subsection{A middle-rank obstruction}
+
+Let \(H\) be the Gram matrix of \(A_2\) with diagonal two and off-diagonal one. Consider the orthogonal sum with blocks \(H\) and \((5/4)H\). Its determinant is \(225/16\), shortest squared length is two, and the shortest squared length of its dual is \(8/15\). The primal and dual shortest squared lengths to the fourth power are respectively strictly greater than \(225/16\) and \(16/225\). Thus neither lines nor hyperplanes destabilize. But the first \(A_2\) plane has determinant three and
+
+\begin{equation*}
+3^4<(225/16)^2.
+\end{equation*}
+
+This is a genuine middle-rank instability, demonstrating why checking only primal and dual shortest vectors does not suffice in general rank.
+
+\Needspace{7\baselineskip}
+
+\section{Equidistribution, formal proofs and reproducibility}
+
+\subsection{Which indices does equidistribution cover?}
+
+Here we separate a single Smith type from the union of all subgroups at a given index. Fix \(r\ge2\) and let \(X_r=\mathrm{SL}_r(\mathbb R)/\mathrm{SL}_r(\mathbb Z)\) with invariant probability \(\nu\). For \(H\subseteq\mathbb Z^r\) of index \(q\), write \(d_1\mid\cdots\mid d_r\) for the invariant factors of \(\mathbb Z^r/H\), so \(\prod_jd_j=q\). The normalized lattice is \(q^{-1/r}H\).
+
+\textbf{Type criterion.} By Einsiedler, Mozes, Shah and Shapira \cite[Definition~5.1, Lemma~5.2 and Theorem~5.3, pp.~683--684]{emss2016}, the uniform counting measures on the normalized subgroups of a specified type converge weakly to \(\nu\) along a sequence of types if and only if \(d_r/d_1\to\infty\). Growth of the index alone would fail for the types \((a,\ldots,a)\), which all normalize to the same lattice. In contrast, the cyclic quotient type \((1,\ldots,1,q)\) exists for \emph{every} positive integer \(q\), with ratio \(q\).
+
+Choose a positively oriented basis \(B\) for a fixed block in orthonormal coordinates and put \(A=(\det B)^{-1/r}B\). The normalized subgroups of the block are \(A(q^{-1/r}H)\). There is an open neighborhood of the covolume-one copy of \(A_r\) consisting entirely of strictly stable lattices. In a local basis chart take
+\[
+ T_0=(r+1)^{-1/r}(I+J),\qquad
+ (1-\epsilon)^2T_0\prec F\prec(1+\epsilon)^2T_0
+\]
+with \(\epsilon\) as in Theorem~4.2. The same determinant comparison works simultaneously in every proper rank, since the scalar in \(T_0\) cancels. Choose a small ball \(U\) with closure inside these bounds. It has positive measure by full support. Choose its radius with null boundary, which is possible because spheres of different radii are disjoint.
+
+Apply the criterion to the cyclic type and the continuity set \(A^{-1}U\). Its limiting proportion is \(\nu(U)>0\). Consequently \emph{every sufficiently large integer index} admits a strictly stable subgroup of the fixed block, even with cyclic quotient. This uses all integers \(q\), with no restriction to primes. Rank one is immediate.
+
+\textbf{All subgroups.} For completeness one can also recover the unrestricted limit associated with Goldstein--Mayer \cite{goldsteinMayer2003} from the type criterion. Fix a continuity set and an error tolerance \(\delta>0\). Above some ratio \(C\), every type has error below \(\delta\), since a sequence of counterexamples with unboundedly increasing ratios would contradict the criterion. For the remaining types \(H=d_1 H'\), where
+\[
+ [\mathbb Z^r:H']=\prod_j(d_j/d_1)\le C^{r-1}.
+\]
+Only finitely many \(H'\) are possible, and \(q\) determines \(d_1\) for each. Thus the number of exceptional subgroups is bounded independently of \(q\), whereas diagonal \((q,1,\ldots,1)\) alone gives \(q^{r-1}\) HNFs. Averaging over types with weights equal to their subgroup counts gives limiting error at most \(\delta\). Letting \(\delta\) decrease to zero proves the unrestricted limit. Neither limit supplies the finite search interval of Corollary~4.3.
+
+\Needspace{10\baselineskip}
+\subsection{The Lean theorem and its inputs}
+
+The \href{https://github.com/kummahiih/python-lattice-filtration-equations/tree/b5f303f2c951b4cdc63f14d273af61577ddc87b3/lean}{formalization} at revision \proofrev{} uses Lean~4.34.0. Its main theorem is an arithmetic implication in adapted integral coordinates. It takes a list of positive block ranks, positive integer determinants after the common scaling of Section~6, a Boolean test on each block HNF and one normalized witness per block whose positive dilates pass. It constructs the local lists and the greedy tuple. In particular no feasible tuple or list of local counts is supplied.
+
+\textbf{Formal result.} For these data, accept a normalized full chart exactly when every diagonal block passes its test and every adjacent pair satisfies (1). The solver returns a feasible tuple \(g\). For every accepted chart \(H\) with index tuple \(q(H)\), Lean proves
+\[
+ g_i\le q_i(H)\quad\text{for all }i,\qquad
+ m_*\le [L:H\mathbb Z^n],\qquad
+ m_*=[L:H\mathbb Z^n]\ \Longleftrightarrow\ g=q(H).
+\]
+Here \(L\) is identified with \(\mathbb Z^n\) and \(m_*=\prod_i g_i\). The enumeration returns each accepted index-\(m\) subgroup once. Its length is the sum of (2) with the local test in place of semistability. The ambient enumeration tests the actual intersection with the coordinate kernel. Its length is (8) and its minimum count is (7).
+
+\Needspace{16\baselineskip}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.225\linewidth}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Part & Selected Lean declarations (links open the source)\\
+\midrule
+Index and charts & \proofsrc{ChartSubgroups}{classified} and \proofsrc{IndexCharts}{charts\_mem} identify finite-index subgroups with normalized charts. \proofsrc{IndexCharts}{charts\_nodup} excludes duplicates.\\
+\addlinespace
+Sections 3 and 5 & \proofsrc{FlagRealizations}{fiber\_length}, \proofsrc{FlagRealizations}{family\_count} and \proofsrc{AgreementLiftCount}{Family.subgroups\_spec} connect counts to subgroups. \proofsrc{BoundedFlagSearch}{solve\_spec} and \proofsrc{FlagRealizations}{realization\_minimum} prove the optimum.\\
+\addlinespace
+Section 4 & \proofsrc{RootStabilityMargin}{uniform\_margin}, \proofsrc{RootStabilityMargin}{root\_perturbation} and \proofsrc{RootStabilityMargin}{determinant\_stability} check the numerical inequalities. \proofsrc{ScaledThreshold}{scaled\_search} and \proofsrc{BoundedFlagSearch}{pick\_spec} bound the scan.\\
+\addlinespace
+Section 6 & \proofsrc{ExteriorStage}{test\_iff}, \proofsrc{ExteriorStage}{stable\_dilate} and \proofsrc{ExteriorStage}{local\_iff} reduce the supplied exterior inequalities to finite tests and propagate the seed.\\
+\addlinespace
+Sections 7 and 8 & \proofsrc{AgreementLiftCount}{kernel\_intersection}, \proofsrc{AgreementLiftCount}{ambient\_subgroups} and \proofsrc{FlagRealizations}{ambient\_optimum} prove the lift formulas. \proofsrc{FlagExamples}{cubic\_minimum} gives index 24 and count 12.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Geometric inputs.}
+The exterior version takes a validity test for coefficient vectors, their squared norms, a proof of homogeneity under dilation, and a box bound covering all potential violations including ties. Given these data and one successful seed test, Lean proves equivalence to the all-vector inequalities and constructs the stage used by the solver. The general construction of these data from a Gram matrix, the interpretation of primitive decomposable vectors, the perturbation and determinant bounds on Euclidean forms, and the classical canonical-filtration theorem remain mathematical inputs. The formal results do not certify Python execution. In the complete cubic flag each block has rank one, so the local test is identically true and the example needs no higher-rank stability input.
+
+\textbf{The strict cutoff in integers.}
+For a previous block of rank \(r\), determinant \(A\) and index \(p\), write \(T=(p^2A)^s\). For the new block of rank \(s\) and determinant \(D\), the scan tests \(T<(q^2D)^r\). The implementation can safely use \(T+1\) as an initial upper bound for computing \(h\) because \(r,D\ge1\). Once \(h\) is found, the least scale \(d\) lies in \([1,h]\). The final scan starts at \(h\), with the certified endpoint \(wd^s\) as its fallback. For the first block a dummy predecessor of rank one and determinant zero makes every positive \(q\) pass the volume test.
+
+\Needspace{20\baselineskip}
+\subsection{Finite checks and replay history}
+
+From the repository root at \proofrev{}, run
+\begin{center}
+\texttt{sh paper/arithmetic-control-v3/replay.sh}
+\end{center}
+with the pinned Lean toolchain and Python~3.10 or later. This builds the proofs, replays the nine new modules in the Lean kernel, prints the axiom dependencies of 34 declarations and runs two standard-library verifiers. The audited declarations use only subsets of \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\textbf{Cubic flag.} The archived \texttt{verify\_cubic\_v2.py} first restricts to strictly increasing diagonals, then checks every shear of the surviving tuple. In this revision \texttt{verify\_flags.py} instead evaluates all \(201\,677\) rank-four HNFs with product at most~24, over 408 ordered diagonals. If \(\Delta_i\) is the determinant of the leading \(i\)-column Gram matrix and \(\Delta_0=1\), the four successive squared lengths are \(\Delta_i/\Delta_{i-1}\). Exactly twelve charts pass the three strict comparisons, all at index~24.
+
+\textbf{Kernels.} The original \texttt{verify\_arithmetic\_flag\_control.py} uses the adapted prefix in Table~2, cross-checks the rank-three exterior and dual tests, and tests the individual lift families and congruences. The new verifier also enumerates in coordinates \(x\) where the data of Section~8.2 are expressed in
+\[
+ y=(x_1,x_2,x_3,x_4,x_5+t(x_1+x_2+x_3+x_4)),\qquad t=0,1 .
+\]
+For \(t=1\) the detector is the sum of all five coordinates. The kernel embedding is \(Ez=(z,-t\sum_j z_j)\). Every sampled index divides 24, so an ambient HNF \(H\) has \(Ez\in H\mathbb Z^5\) exactly when \(24H^{-1}Ez\equiv0\pmod{24}\). Matching the spans of these congruence rows with a catalogue of kernel subgroups recovers the intersections without assuming any first columns lie in the kernel. In each coordinate system the \(12\,615\) ambient HNFs give counts \(0,0,0,16,80\), with all lift families checked, including rejected ones. These are tests of fixed instances.
+
+\textbf{Version history.}
+The two certXiv reports of 13~December 2026 were recorded after preparation of the v2 manuscript. The \href{https://certxiv.org/objects/verifications/job-a025eff9ffa3/YXRT2J57XA2MU2LAKZ47XHELSD/report.json}{sandbox report} and the \href{https://certxiv.org/objects/verifications/job-1254892fe8e3/ZGOK2M6NTFTJEWBUU45LFGSR6G/report.json}{Actions report} both record successful isolated runs of the three v2 Python scripts, including \texttt{verify\_review\_regressions.py} for coordinate bounds, shears and equality cases, at \href{https://github.com/kummahiih/arithmetic-flag-control-verification/tree/ba35705b50e31ff6139069ee51ff5aaee38122d1}{companion commit \texttt{ba35705b50}}. The later \href{https://github.com/kummahiih/arithmetic-flag-control-verification/tree/6387f226bc0cd0544390d2de1762bab0b5dd3da9}{companion snapshot \texttt{6387f226bc0c}} documents those replays. Both reports list zero Lean files. Their scope is limited to the earlier v2 commit. This revision makes no claim of external certification.
+
+\subsection{Source notes}
+The statements used in Section~2 are the existence and uniqueness of the saturated chain and the converse criterion by semistable subquotients with strictly increasing slopes. In Grayson's \href{https://pazuki.perso.math.cnrs.fr/index_fichiers/grayson1.pdf}{article} \cite{grayson1984} the converse is Corollary~1.30. Passing from his logarithmic convention to \(\mu\) preserves the order. The \href{https://arxiv.org/pdf/1806.04984v2}{preprint of Coulangeon--Nebe} \cite{coulangeonNebe2020} gives the multiplicative convention and the annihilator correspondence in Proposition~1.7. For the extension comparison in Section~1, the intersection requirement comes from the definition immediately preceding Theorem~1.1 in the \href{https://arxiv.org/pdf/2212.08807v2}{preprint of Forst--Fukshansky} \cite{forstFukshansky2024}.
+
+The \href{https://www.research-collection.ethz.ch/server/api/core/bitstreams/15b01ee8-cbda-44a4-9a87-1a1d6fdf88e5/content}{published type criterion} \cite{emss2016} is the sole equidistribution input to Section~9.1. We cite Goldstein--Mayer for context. The proof above does not rely on a reading of that article's abstract as a theorem about a particular family.
+
+\textbf{AI assistance.} ChatGPT assisted with mathematical exploration, writing, software, Lean formalization and finite checks. This revision is a draft for author review.
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
