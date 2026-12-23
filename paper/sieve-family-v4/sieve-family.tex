@@ -1,0 +1,1229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=23pt,headsep=17pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,hyperref}
+\usepackage{pgfplots,array}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006862}
+\definecolor{muted}{HTML}{465E74}
+\definecolor{ruleblue}{HTML}{BCCED7}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements},pdfauthor={Pauli Rikula},
+ pdfsubject={Identification of ordered pruning stages and attainable agreement laws}}
+\title{Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements}
+\author{Pauli Rikula}
+\date{23 December 2026}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Reconstructing Ordered Prime Sieves}
+\fancyhead[R]{\small\sffamily\color{muted}Pauli Rikula}
+\fancyfoot[L]{\small\sffamily\color{muted}23 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage\enspace /\enspace\pageref*{endpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height .45pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt plus 0.6pt minus 0.4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\linespread{1.065}\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\newcommand{\roomfor}[1]{\par\begingroup\ifdim\pagegoal<\maxdimen\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\newpage\fi\fi\endgroup}
+\newcommand{\chapterhead}[2]{\par\addvspace{12pt}\roomfor{92pt}\phantomsection\pdfbookmark[1]{#2}{ch#1}
+{\sffamily\bfseries\color{sea}\large #1\hspace{9pt}\color{ink}\fontsize{16}{20}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{5pt}\roomfor{56pt}{\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\lpf}{\mathrm{lpf}}
+\newcommand{\codeurl}{https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d}
+\newcommand{\partline}[3]{\clearpage\phantomsection\pdfbookmark[0]{#2}{part#1}
+\fancyhead[L]{\small\sffamily\color{muted}#2}
+{\sffamily\bfseries\color{sea}\MakeUppercase{#2}\par}
+{\color{ruleblue}\hrule height 1pt}\vspace{5pt}
+{\itshape #3\par}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsf{#1}}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Reconstruction and statistical inference}{intro}
+{\sffamily\bfseries\fontsize{21.5}{25}\selectfont Reconstructing Ordered Prime Sieves from\\Stationary Random-Walk Agreements\par}
+\vspace{5pt}
+{\large\textbf{Pauli Rikula}}\enspace {\sffamily\color{muted}Independent researcher\hfill certXiv:2612.00128 \enspace v4}\par
+\vspace{4pt}
+\begin{abstract}
+When a prime acts in an ordered divisibility sieve, its own limiting weight stays fixed. The next ranked weight drops. This observation lets us read the pruning stage from the locations where $k\ge2$ independent stationary walkers agree, with all arithmetic labels hidden. Given only a prefix of exact limiting probability ratios to the hub, a finite stage $r$ needs exactly $r+2$ non-hub entries. We quantify the cost of errors, erasures and rounding. For independent observations from the limiting law, a different procedure retains only the number of distinct locations in each batch. To identify which primes through $P$ have acted, it uses order $(P\log P)^{k+1}$ agreements at error probability $1/8$. Even fully labelled observations require this order. A separate bound applies on 1,000 vertices. Lean checks the prefix and decision rules under explicit hypotheses. The limiting laws and sample rate have analytic proofs.
+\end{abstract}
+
+\sub{1\enspace Has the sieve reached 5?}\label{sec:decode}
+Consider 35, with prime divisors 5 and 7. When 5 claims it, the link from 7 to 35 disappears. If we could see the numbers, that one link would tell us whether 5 had acted. What can we learn if we see only where walkers agree?
+
+On $1,\ldots,N$, draw an arrow from every divisor to each larger multiple. Keep all arrows from the hub 1. Process primes in increasing order. Each claims the composite multiples still unclaimed and removes all arrows into them except its own and the hub's. Stage $r$ processes the first $r$ primes. Stage 0 is the full graph. Stage $\infty$ assigns every composite to its least prime divisor.
+
+Forget the arrow directions. At a fixed time, condition on $k$ independent stationary simple random walks occupying the same vertex. As $N$ grows, sort the positive limiting probabilities of this common vertex as $u_0>u_1>\cdots$. The hub has probability $u_0$.
+
+\lead{Theorem 1.} In this family, for known integer $k\ge2$, the ordered ratios $u_i/u_0$ for $i\ge1$ determine the pruning stage and hence the processed primes $\mathcal D$ and the integers $\mathcal U$ divisible by none of them. A finite stage $r$ requires exactly $r+2$ ratios when only prefixes are available. No finite prefix certifies full pruning.
+
+\lead{One step ahead.} For two walkers the third ratio stays at $1/225$ when 5 acts. The fourth falls from $1/441$ to $16/11025$. Sections 2--4 turn this change into a stopping rule. With fixed rank positions, each marked erasure costs one extra entry and each unknown error costs two, under the rounding bound of Theorem 1A.
+
+\lead{Only repeats.} A sample gives a location. Can we dispense with estimating its probability? In the batch $a,b,a,c,b$ we keep just the number 3. As the sieve drops links, agreements concentrate on fewer locations. Repeats become more frequent. Theorem 1B shows how to measure that change, and why reading all the arithmetic labels cannot improve the order of the sample size.
+
+\lead{What is recovered?} The target is a stage in a known family. With exact absolute probabilities the hub alone identifies it. The prefix bound concerns ratios alone. Outside this family different edge sets can give identical agreement laws.
+
+The statistical proofs in \hyperref[sec:sample]{Appendix E} and \hyperref[sec:finite]{Appendix F} follow Section 4. The \hyperref[supplement]{supplement} begins on page \pageref{supplement}. The \hyperref[sec:evidence]{verification index} is on page \pageref{sec:evidence}.
+
+\clearpage\chapterhead{2}{From stationary walks to relative degrees}\label{sec:law}
+Take any simple undirected graph $G_N$ on $1,\ldots,N$, with $N\ge2$ and a hub at 1 joined to every other label. Write $d_x$ for the degree of $x$ and $D=\sum_x d_x$. A walker chooses a neighbor uniformly at each step. Start it at $x$ with probability $d_x/D$. This law is stationary since each neighbor sends probability $1/D$ back to $x$ in one step \cite[Example 1.12]{markov}.
+
+Start $k\ge2$ walkers independently this way. At a fixed time let $C_k$ be the event that all occupy one vertex and let $X$ be their common label on this event. Independence gives probability $(d_x/D)^k$ for agreement at $x$. Dividing by the sum of these probabilities gives
+\begin{equation}
+ P_{N,k}(x)=\Prob(X=x\mid C_k)
+ =\frac{d_x^k}{\sum_y d_y^k},
+ \qquad
+ \boxed{\displaystyle\frac1{P_{N,k}(1)}=\sum_x\left(\frac{d_x}{N-1}\right)^k.}
+ \label{eq:law}
+\end{equation}
+
+\sub{Two ways to observe the same degrees}
+The last equality uses $d_1=N-1$. For real $s>1$ define
+\[
+ H_{G,N}(s)=\sum_{x\le N}\left(\frac{d_x}{N-1}\right)^s,\qquad
+ Z_{G,N}(s)=\sum_{x\le N}\left(\frac{d_x}{N}\right)^s
+           =\left(1-\frac1N\right)^s H_{G,N}(s).
+\]
+The two scales have the same limit $F_G(s)$ whenever it exists. For the graph at stage $r$ we write $F_r(s)$. At integer exponents $H$ is measured exactly by \eqref{eq:law}. The scale $Z$ gives a second experiment.
+
+Draw $U_1,\ldots,U_k$ independently and uniformly from all labels. Write $\Gamma(u)$ for the neighbors of $u$. A label $x$ belongs to every $\Gamma(U_j)$ with probability $(d_x/N)^k$. Summing these indicators gives the exact identity
+\[
+ \boxed{\displaystyle Z_{G,N}(k)=\mathbb E\big|\Gamma(U_1)\cap\cdots\cap\Gamma(U_k)\big|.}
+\]
+
+\sub{Passing to the limit on divisibility graphs}
+In any retained divisibility graph let $A_N(x)$ and $B_N(x)$ count the outgoing and incoming arrows before symmetrizing. Extend them by zero above $N$. Suppose $A_N(x)/N\to w_x$ at every fixed label. Since $A_N(x)/N\le 1/x$, dominated convergence gives $\sum_x(A_N(x)/N)^s\to\sum_x w_x^s$ for $s>1$. Pairing divisors gives $B_N(x)\le 2\sqrt N$. Counting multiples gives $\sum_x B_N(x)\le N(1+\log N)$. Thus
+\[
+ \sum_x(B_N(x)/N)^s\le(2/\sqrt N)^{s-1}(1+\log N)\longrightarrow0.
+\]
+The triangle inequality in $\ell^s$ now gives $F_G(s)=\sum_x w_x^s$. At $s=k$ the limiting common-label law is $w_x^k/F_G(k)$. Convergence holds in total variation since pointwise convergence to a probability law controls every finite prefix and hence the remaining tail. The hub has $w_1=1$, while $w_x\le 1/2$ for every $x>1$.
+
+\sub{What the probability ratios reveal}
+Let $P_k(x)$ denote the limiting conditional probability. Comparing a label to the hub cancels the normalizing sum and gives
+\[
+ \left(\frac{P_k(x)}{P_k(1)}\right)^{1/k}=w_x .
+\]
+Thus even after erasing the labels the largest probability identifies the hub and the ratios give every positive weight in decreasing order. The next step uses the arithmetic of the retained edges to interpret that order.
+
+\chapterhead{3}{Recovering the processed primes}
+\lead{Proof of Theorem 1.} Write $p_1,p_2,\ldots$ for the primes in increasing order. Set
+\[
+ W_0=1,\qquad W_j=\prod_{i\le j}(1-1/p_i),\qquad
+ b_i=W_{i-1}/p_i=W_{i-1}-W_i.
+\]
+The fraction of integers avoiding the first $j$ primes is $W_j$. This follows by counting residues in a period of length $p_1\cdots p_j$ using the Chinese remainder theorem. The fraction first claimed by $p_i$ is $b_i$.
+
+\sub{The order of the surviving weights}
+At finite stage $r$, put $\mathcal R_r=\mathcal U\setminus\{1\}$. Each processed prime $p_i$ keeps the multiples missed by all smaller primes. Its limiting weight is $b_i$. Each $x\in\mathcal R_r$ keeps those multiples $xj$ for which $j$ also avoids the processed primes, giving weight $W_r/x$. Excluding the label itself does not affect a density. All other non-hub rows have no outgoing arrows. At full pruning only the prime rows and the hub survive in the limit.
+
+Write the ranked probabilities as $u_0>u_1>u_2>\cdots$. By Section 2, the largest belongs to the hub. Taking $a_i=(u_i/u_0)^{1/k}$ for $i\ge1$ recovers the non-hub weights in the order
+\[
+ b_1,\ldots,b_r,\quad W_r/n\quad(n\in\mathcal R_r\text{ in increasing order}).
+\]
+For $r=\infty$ only the $b_i$ occur. This order is strict since $b_{i+1}/b_i=(p_i-1)/p_{i+1}<1$ and the first term after a finite prefix is $W_r/p_{r+1}=b_{r+1}$.
+
+\sub{The stopping rule}
+Start with $R=1$ and $i=1$. At each step compute
+\[
+ \boxed{\displaystyle p=\frac{R}{a_i},\qquad T=\frac{R-a_i}{a_{i+1}}.}
+\]
+If $T$ is an integer, record $p$, replace $R$ by $R-a_i$ and advance one place. Otherwise stop, keeping $a_i$ as the first entry of the remaining list.
+
+At a processed prime $p_i$ we have $R=W_{i-1}$ by induction. Then $p=p_i$ and $R-a_i=W_i$. The next weight is $W_i/p_{i+1}$ even at the last processed step, so $T=p_{i+1}$.
+
+At the first unprocessed prime $p=p_{r+1}$ put $q=p_{r+2}$. The first two integers in $\mathcal R_r$ are $p,q$. Indeed a composite there is at least $p^2$, whereas $q<2p\le p^2$ by Bertrand's postulate. Consequently $a_i=R/p$, $a_{i+1}=R/q$ and $T=q(p-1)/p$ is nonintegral since $p\nmid q$. Thus the procedure stops exactly here. At full pruning it records every prime in turn and never halts.
+
+At a finite stop the remaining ratios $R/a_j$, $j\ge i$, together with 1 give $\mathcal U$. At full pruning $\mathcal U=\{1\}$. Section 4 proves the sharp prefix length.
+
+\sub{What the reconstructed boundary means}
+The stage determines which primes supply Euler factors. Every positive integer factors uniquely into a member of $\mathcal U$ and a product of powers of primes in $\mathcal D$. For real $s>1$ this gives the classical identity \cite{dlmf}
+\begin{equation}
+ \left(\sum_{n\in\mathcal U}n^{-s}\right)\prod_{p\in\mathcal D}(1-p^{-s})^{-1}=\zeta(s).
+ \label{eq:recovered}
+\end{equation}
+
+\chapterhead{4}{How much of the ranked list is needed?}
+\sub{Two walkers with the labels erased}
+Suppose the first four non-hub probabilities, divided by the hub probability, are $1/4$, $1/36$, $1/225$ and $1/441$. Take square roots and apply the rule from Section 3.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$R$ & $a_i$ & $a_{i+1}$ & $R/a_i$ & $(R-a_i)/a_{i+1}$ & Decision\\
+\midrule
+$1$ & $1/2$ & $1/6$ & $2$ & $3$ & Record 2\\
+$1/2$ & $1/6$ & $1/15$ & $3$ & $5$ & Record 3\\
+$1/3$ & $1/15$ & $1/21$ & $5$ & $28/5$ & Stop before 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+We have recovered stage 2. Continuing to read the weights with $R=1/3$ fixed gives the remaining integers $5,7,11,13,17,19,23,25,\ldots$. For example, 300 returns exactly once as $25\cdot2^2\cdot3$. At full pruning the fourth weight is $4/105$ instead of $1/21$. The third test then gives 7, so we record 5 and continue.
+
+\sub{The sharp length of a prefix}
+\lead{Completion of Theorem 1.} To recognize a finite stage $r$ from an initial segment of the ordered non-hub ratios $u_i/u_0$, the necessary and sufficient length is $r+2$.
+
+The first $r+1$ weights are $b_1,\ldots,b_{r+1}$, the same as at every later stage. These ratios cannot distinguish the stages. The next weight is $W_r/p_{r+2}$ at stage $r$ and $W_{r+1}/p_{r+2}$ at every later stage. The first failed test uses exactly this extra weight and also distinguishes $r$ from earlier stages.
+
+Any finite prefix at full pruning occurs at a sufficiently late finite stage. Thus no finite prefix of ratios certifies $r=\infty$.\done
+
+The integer test can be sensitive to rounding. We quantify this below. For known $k$, the exact absolute hub probability $1/F_r(k)$ is strictly increasing with $r$ by Theorem 2. Comparing it with the known stage values is a different observation model.
+
+
+\phantomsection\pdfbookmark[2]{One-step lookahead}{detail4.1}
+\sub{4.1\enspace What changes when a prime acts?}
+When 5 acts, its own weight stays at $1/15$. The next weight, belonging to 7, falls from $1/21$ to $4/105$. Looking one position ahead detects what happened to 5. We will use the fact that \emph{every} later rank decreases as well.
+
+For comparison, if the labels and edges are visible, there is a direct test. For primes $p<q$ with $pq\le N$, the edge from $q$ to $pq$ disappears exactly when $p$ acts. No smaller prime divides $pq$. The edge from $p$ to $p^2$ survives at every stage. With hidden labels we instead use the distribution of agreements.
+
+\lead{The stopping margin.} At the first untreated prime $p=p_{r+1}$, with $q=p_{r+2}$, Section 3 gives $T=q-q/p$. Since $p<q<2p$,
+\[
+ \operatorname{dist}(T,\mathbb Z)
+   =\frac{\min(q-p,2p-q)}{p}\ge\frac1p.
+\]
+At a processed step $T=q$ is an integer. Consequently the test for distance less than $1/(2p)$ from an integer works whenever the error in $T$ is strictly less than $1/(2p)$ at each step, using the next scheduled prime $p$ rather than estimating $p$ from a noisy ratio. This bound concerns the computed statistic. Dividing by a small observed weight can magnify the input errors.
+
+\clearpage\phantomsection\pdfbookmark[2]{Wrong, missing and rounded ratios}{detail4.2}
+\sub{4.2\enspace Wrong, missing and rounded ratios}
+Write $v_{r,i}=u_i/u_0$ for the raw non-hub ratio at rank $i\ge1$ at stage $r$. We are given the first $L$ slots in their original rank positions. Up to $e$ entries may be arbitrarily wrong and up to $d$ other positions may be marked missing. At every remaining slot a reported value $z$ satisfies $|z-v|\le\eta v$ for the true ratio $v$. The budgets $e,d$ and the tolerance $\eta$ are known. Sorting again after corruption is outside this model.
+
+\lead{Theorem 1A.} Put $p=p_{r+1}$ for a finite stage $r$, and define
+\[
+ c_p=(1-1/p)^k,\qquad \eta_p=\frac{1-c_p}{1+c_p}.
+\]
+For $0\le\eta<\eta_p$ the shortest prefix guaranteed to distinguish $r$ from every other stage has length
+\[
+ \boxed{L_*=r+2+2e+d.}
+\]
+At this length the strict tolerance is sharp. For $\eta\ge\eta_p$, stages $r$ and $r+1$ can give the same report. These statements concern a guarantee at the specified stage. No prior upper bound on the stage is assumed.
+
+\lead{Proof.} List $\mathcal R_r$ as $n_1=p<n_2<\cdots$. Deleting the multiples of $p$ gives $\mathcal R_{r+1}=\{m_1<m_2<\cdots\}$. Since $n_1$ is deleted, $m_j\ge n_{j+1}$. The first $r+1$ weights stay fixed. For $j\ge1$ the rooted weight at rank $r+1+j$ changes from $W_r/n_{j+1}$ to $W_r(1-1/p)/m_j$. Thus for every $t>r$,
+\[
+ v_{t,i}=v_{r,i}\quad(i\le r+1),\qquad
+ v_{t,i}\le c_p v_{r,i}\quad(i\ge r+2).
+\]
+The bound at $i=r+2$ is an equality since $n_2=m_1=q$ and its weight then stabilizes. Further processing cannot increase any rank, and each fixed rank eventually stabilizes, so this also covers $t=\infty$.
+
+The error intervals are disjoint at every changed rank because $(1+\eta)c_p<1-\eta$. Against an earlier stage there are more changed ranks and the factor $c$ is smaller. At $L_*$ at least $2e+d+1$ disjoint pairs of intervals separate the candidates. A common report could cover at most $d$ of them by erasures and $e$ more by errors for each candidate. This is the usual distance argument for errors and erasures \cite[Section 9.7, Theorem 9.11, p.~267]{coding}.
+
+At $L_*-1$, stages $r,r+1$ differ in $2e+d$ places. Erase $d$ of them, use the first candidate in $e$ places and the second in the other $e$. Even with $\eta=0$ the report fits both. At length $L_*$ and $\eta=\eta_p$, the first changed pair of intervals touches. Report that shared value and use the same construction on the remaining differences.\done
+
+For two walkers after 2 and 3 have acted, the next prime is 5. The fourth raw ratio changes from $1/441$ to $16/11025$. Its relative drop is $9/25$, but two error intervals meet already at $\eta_5=9/41$. With one arbitrary error and no erasures, six slots suffice below this tolerance. This is an error bound on ratios, including any error introduced by division by the hub estimate.
+
+\clearpage\phantomsection\pdfbookmark[2]{Statistical experiment and Theorem 1B}{detail4.3}
+\sub{4.3\enspace How many agreements must we observe?}
+The previous experiment supplies ratios in fixed positions. Empirical frequencies can change rank. We avoid estimating ranks by counting how many different locations occur in a batch.
+
+\lead{Statistical experiment.} Fix the known walker count $k\ge2$, the last prime of interest $P=p_J$ and an error budget $\delta$. One unknown stage $r\in\{0,1,\ldots\}\cup\{\infty\}$ governs all observations. Each draw is an independent location from the limiting law conditional on agreement. We count accepted agreements. Rejected trials and walk steps are unobserved. Successive readings of one walk need not be independent.
+
+Choose a common batch size before observing the data. Within a batch we can test equality of locations. Between batches we retain only the distinct counts, with no names or matches across batches. The target is $s(r)=\min(r,J)$, with $s(\infty)=J$. The estimator reports $\widehat s\in\{0,\ldots,J\}$. Write $m_*(P,\delta)$ for the least total number of draws for which such a procedure can achieve
+\[
+  \sup_{r\in\{0,1,\ldots\}\cup\{\infty\}}
+      \Prob_r\{\widehat s\ne s(r)\}\le\delta .
+\]
+
+\lead{Theorem 1B.} As $P$ tends to infinity through the primes, uniformly for $0<\delta\le1/8$,
+\[
+ \boxed{m_*(P,\delta)=\Theta_k\!\left((P\log P)^{k+1}\log(1/\delta)\right).}
+\]
+The upper bound uses only the number of different locations in each batch of a fixed size. The lower bound holds even if the arithmetic labels are visible.
+
+With two walkers and fixed confidence, the required number grows like $(P\log P)^3$ up to constant factors. One can discard the names after each batch. The proof in Appendix E explains why counting different locations works. A pruning step redistributes probability from many rare locations to a few popular ones. This reduces the expected number of different locations seen in a batch. One batch size works at every step because a band of affected primes always has individual probabilities comparable to the reciprocal batch size. For the lower bound it suffices to compare the stages just before and just after $P$ acts. Even with the labels visible those two laws are close enough to require the same order of samples.
+
+\phantomsection\pdfbookmark[2]{A finite guarantee}{detail4.4}
+\sub{4.4\enspace A finite graph with 1,000 vertices}
+For a known finite graph size we can calculate a simpler bound directly from the ordered family. Consider two walkers and ask whether neither, just the first, or both of the primes 2 and 3 have acted. Rank the counts of agreement locations and divide the fourth largest by the largest. Take the square root. The population values at $N=1000$ are
+\[
+ \begin{array}{c|ccc}
+ \text{Stage} &0&1&\ge2\\ \hline
+ \text{Square root of the ratio}&251/999&100/999&67/999 .
+ \end{array}
+\]
+Report the closest value. Appendix F shows that 262,000 independent agreements suffice for error probability below $5\%$ at every stage. This conservative guarantee uses one ratio. The optimal asymptotic result of Theorem 1B uses a different statistic and the limiting law. The two calculations answer different questions.
+
+\clearpage\phantomsection\pdfbookmark[2]{Comparing the experiments}{detail4.5}
+\sub{4.5\enspace What information does each experiment keep?}
+Suppose two walkers agree at locations $a,b,a,c,b$ on five independent trials accepted for analysis. As a single batch this gives $K=3$. For the finite procedure the same data give the sorted counts $(2,2,1,0,\ldots)$. Neither report tells us whether $a$ stands for 1, 5 or any other integer. Their different uses of repeats matter.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
+\toprule
+Experiment & Data retained & Conclusion for a known family\\
+\midrule
+Theorem 1 & Exact leading ratios to the hub in rank order & A finite stage $r$ needs $r+2$ non-hub entries.\\
+Theorem 1A & Fixed slots, with visible erasures and bounded corruption & Below the stated tolerance the length increases by $2e+d$.\\
+Theorem 1B & One distinct count per batch from the limiting law & Recover $\min(r,J)$ uniformly. Reading the labels cannot improve the sample order.\\
+Appendix F & Frequencies pooled across one finite sample and sorted & Two ranks give a sufficient sample size when the candidate ratios separate.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{What can one count reveal?} For a batch of size two, $K=1$ on a repeat and $K=2$ otherwise. If the agreement law is $x$, then $\mathbb E K=2-\sum_i x_i^2$. Two draws therefore measure a collision probability among agreements. Small probabilities have little influence on this sum. For a longer batch of size $L$, location $i$ contributes $1-(1-x_i)^L$ to the mean. This contribution changes appreciably near $x_i=1/L$. Appendix E chooses the scale so that a whole band of primes contributes to the change.
+
+
+\sub{Two obstructions outside the ordered family}
+Start with the least-prime assignment. In one graph change only the parent of 12 from 2 to 3. In a second graph change only the parent of 18 in the same way. Both satisfy $p^2\le n$ for every assigned pair $(p,n)$. For every $N\ge18$ the two graphs have the same degree at every label. Each has moved exactly one child from 2 to 3. Equation \eqref{eq:law} gives identical agreement laws for every $k$, although the labelled edges differ. Interchanging the two leaves gives an isomorphism after labels are erased.
+
+One can also move all multiples of 12 in one graph and all integers $12j+6$ with $j\ge1$ in the other. The changed sets are disjoint and each has density $1/12$. Both limiting prime vectors begin $5/12,1/4,1/15,\ldots$ and give identical ranked laws. The decoder's first candidate is $12/5$. These examples show why no rule using only this law can recover arbitrary labelled assignments. For comparison, moving all multiples of 12 lowers the two-walker power sum from its least-prime value by $(1/2)^2+(1/6)^2-(5/12)^2-(1/4)^2=1/24$.
+
+\partline{proofs}{Statistical proofs}{Appendix E gives the matching sample bounds for the limiting law. Appendix F works directly with a finite graph. Both count independent accepted agreements.}
+\chapterhead{E}{How many agreements identify a stage?}
+\label{sec:sample}
+Here we prove Theorem 1B for the limiting laws. Fix $k\ge2$ and let $P=p_J$ be the last prime of interest. Constants in $\ll,\gg,\asymp$ may depend on $k$ alone. The goal is to identify $\min(r,J)$ from independent agreement locations, with worst-case error at most $\delta$. We first give a procedure that uses no arithmetic labels. We then bound what even a fully informed observer could learn from the same number of draws.
+
+\phantomsection\pdfbookmark[2]{Counting distinct locations}{detailE.1}
+\sub{E.1\enspace Count different locations in one batch}
+For example, the batch $a,b,a,c,b$ contains three different locations. Only this count is retained. For a probability vector $x$, take $L\ge2$ independent draws and let $K$ be the number of different outcomes seen. Write
+\[
+ f(u)=1-(1-u)^L,\qquad \mu(x)=\mathbb E_x K=\sum_i f(x_i).
+\]
+The usual occupancy estimate \cite{urns} is $\operatorname{Var}_x K\le\mu(x)$. Indeed the variance of each presence indicator is bounded by its mean. For two distinct outcomes the covariance is
+$(1-x_i-x_j)^L-(1-x_i)^L(1-x_j)^L\le0$.
+Truncating to finitely many labels and using $K\le L$ justifies this calculation on a countable alphabet.
+
+\phantomsection\pdfbookmark[2]{Why repeats become more likely}{detailE.2}
+\sub{E.2\enspace A pruning step makes repeats more likely}
+Compare the stages immediately before and after a prime $p$ acts. Put
+\[
+ W(p)=\prod_{\ell<p,\ \ell\ {\rm prime}}(1-1/\ell),\qquad
+ S(p)=\sum_{\substack{n>1\\ \lpf(n)\ge p}} n^{-k},\qquad c=(1-1/p)^k .
+\]
+Here $\lpf$ denotes least prime factor. Use the same arithmetic coordinates for the two laws $x,y$ in the proof. The data need not include these names. Take the $k$th powers of the weights in Section 3, with hub mass one. Split these raw masses into the hub and primes through $p$ (the head, of total weight $H$) and the remaining positive terms (the tail, of total weight $T$). The weight at $p$ is already $(W(p)/p)^k$ before it acts. The tail loses all multiples $pn$ with $n>1$ and $\lpf(n)\ge p$. The surviving tail masses are multiplied by $c$. Thus, writing $D$ for the weight removed in full, the two normalizing sums are
+\[
+ T=W(p)^k\big(S(p)-p^{-k}\big),\quad D=W(p)^k p^{-k} S(p),
+ \qquad F=H+T,\quad G=H+c(T-D).
+\]
+Since $S(p)\le\zeta(k)-1<1$, $H\ge1$ and $1-c\ge1/p$, we have
+\[
+ G-cF=(1-c)H-cD\ge 1/p-1/p^2\ge 1/(2p).
+\]
+Thus $cF<G<F\le\zeta(k)$. After normalization every head mass increases and every positive tail mass decreases. The smallest old head mass is $x_p$ and every old tail mass is smaller. By concavity of $f$,
+\begin{equation}
+ \mu(x)-\mu(y)\ \ge\
+ \sum_i \big(f'(x_i)-f'(x_p)\big)(x_i-y_i).
+ \label{eq:tangent}
+\end{equation}
+We subtracted a constant derivative using $\sum_i(x_i-y_i)=0$. The series is absolutely convergent since $|f'|\le L$. All summands are nonnegative, with a positive contribution from the tail. Thus the mean decreases strictly with each finite step. For fixed $L$ it converges to the fully pruned mean by the limiting weight formulas and domination by $L/i^k$ at arithmetic label $i$.
+
+\clearpage\phantomsection\pdfbookmark[2]{One batch size and the uniform bound}{detailE.3}
+\sub{E.3\enspace One batch size works for every prime through $P$}\label{sec:gap}
+Choose the batch size $L$ using only $P$ and $k$. For the analysis of a step $p\le P$ put
+\[
+ L=\left\lceil(P/W(P))^k\right\rceil,\qquad A=L^{1/k}W(p).
+\]
+Since $W(p)\ge W(P)$, we have $A\ge P\ge p$. Thus the band $2A<q\le4A$ always lies in the tail. Primes there have probability comparable to $1/L$ even as the band moves with $p$. This is why the observer can use one batch size. Mertens' product theorem \cite[Theorem 2.7(e)]{mertens} gives $L\asymp(P\log P)^k$, so $A\le L^{1/k}\ll P\log P$ and $\log A\asymp\log P$ uniformly.
+
+\lead{The gap in the mean.} For each prime $q$ in that band,
+\[
+ Lx_q=(A/q)^k/F,\qquad
+ 4^{-k}/\zeta(k)\le Lx_q\le 1/4,\qquad Lx_p\ge1/\zeta(k)>1/2.
+\]
+We have $f'(u)=L(1-u)^{L-1}$. Bernoulli's inequality gives $f'(x_q)\ge3L/4$. Since $L\ge4$, $f'(x_p)\le L e^{-(L-1)x_p}\le L e^{-3/8}<3L/4$. Also $x_q-y_q=x_q(G-cF)/G\gg x_q/p$. Each such $q$ contributes at least a constant times $1/p$ in \eqref{eq:tangent}. The prime number theorem \cite[Eq.~27.2.3]{dlmf} now gives
+\[
+ g_p:=\mu(x)-\mu(y)\gg \frac{\pi(4A)-\pi(2A)}{p}
+                \gg \frac{A}{p\log A}.
+\]
+\lead{The three contributions.} Write $\mu(x)=\mu_H+\mu_Q+\mu_C$ for the head, the primes in the tail and the composites in the tail. Each head location contributes at most one. For a tail label $n$, $f(x_n)\le\min(1,Lx_n)\le\min(1,(A/n)^k)$. Hence
+\[
+\begin{aligned}
+ \mu_H&\le 1+\pi(p)\ll A/\log A,\\
+ \mu_Q&\le \pi(A)+\sum_{j\ge0}2^{-jk}\pi(2^{j+1}A)
+       \ll \frac{A}{\log A}\left(1+\sum_{j\ge0}2^{-j(k-1)}\right)
+       \ll \frac{A}{\log A},\\
+ \mu_C&\le \sum_{n\ge p^2}(A/n)^2\ll A^2/p^2 .
+\end{aligned}
+\]
+The second line groups primes above $A$ by doubling intervals. The third uses $\min(1,u^k)\le u^2$ for $u\ge0$, $k\ge2$, and the fact that a surviving composite has no prime factor below $p$. In particular
+\[
+ \mu(x)\ll \frac{A}{\log A}+\frac{A^2}{p^2}.
+\]
+\lead{Uniform comparison.} Divide by the square of the gap estimate to get
+\begin{equation}
+\begin{aligned}
+ \frac{\operatorname{Var}_x K}{g_p^2}
+ &\le\frac{\mu(x)}{g_p^2}
+ \ll \left(\frac{A}{\log A}+\frac{A^2}{p^2}\right)
+                 \frac{p^2\log^2 A}{A^2}\\
+ &=\frac{p^2\log A}{A}+\log^2 A
+ \ll P\log P .
+\end{aligned}
+ \label{eq:costratio}
+\end{equation}
+Indeed $p^2/A\le P$ and $\log A\asymp\log P$. The composite term loses its entire $p$-dependence except through $\log A$.
+
+\clearpage\phantomsection\pdfbookmark[2]{Decoding the count}{detailE.4}
+\sub{E.4\enspace Decoding the count}
+Use $B=\lceil C_k P\log P\rceil$ independent batches, and report the closest of the model means for stages $0,\ldots,J$ to the average of their distinct counts. Break ties by the smaller index. The means can be computed to arbitrary accuracy. Truncating the raw sums at $M$ omits mass at most $\sum_{n>M}n^{-k}$, and after normalization the mean error is at most twice this quantity times $L$.
+
+Write $\mu_r$ for the true mean and $\overline K$ for the average. For $r<J$ let $h_r$ be the smaller of the existing gaps next to $\mu_r$. At the preceding transition $\mu_r$ is the smaller mean, so \eqref{eq:costratio} bounds $\mu_r/h_r^2$ for either neighbor. For $r\ge J$ take $h_r$ to be the last gap, between stages $J-1$ and $J$. Then $\mu_r\le\mu_J$ and only an upward deviation can cause an error. For exact means Chebyshev's inequality gives
+\[
+ \Prob_r\{\text{error}\}\le \Prob_r\{|\overline K-\mu_r|\ge h_r/2\}
+ \le \frac{4\mu_r}{B h_r^2}\ll\frac{P\log P}{B}.
+\]
+Approximating each mean within one eighth of the smallest gap moves each midpoint by at most that amount. An error still requires a deviation of at least $3h_r/8$.
+
+Thus a large enough $C_k$ gives error at most $1/8$ uniformly. We bound a single deviation at the true stage. No union over the $J$ candidates or extra $\log J$ factor is needed.
+
+Repeat the entire estimate independently $u$ times and take a majority, choosing any answer in the absence of a majority. Failure requires at least $u/2$ wrong answers, with probability at most $2^u(1/8)^{u/2}=2^{-u/2}$. Taking $u=\lceil2\log_2(1/\delta)\rceil$ proves the upper bound. This counts observations, without a claim about the time to compute the model means.
+
+\phantomsection\pdfbookmark[2]{Lower bound with visible labels}{detailE.5}
+\sub{E.5\enspace Why knowing the labels cannot improve the order}
+It suffices to distinguish the two stages on either side of $p=P$. Allow every arithmetic label to be observed. Let $a,b$ be the vectors of square roots of the raw masses before and after this step. Only the tail changes. For $h=k/2\ge1$, the inequality $1-(1-1/p)^h\le h/p$ gives
+\[
+ \|a-b\|_2^2\le D+(h/p)^2(T-D)
+ \le W(p)^k S(p)\big(p^{-k}+h^2/p^2\big).
+\]
+Here $S(p)\ll p^{1-k}/\log p$. The prime part follows by the same dyadic count as above. The composite part is at most $\sum_{n\ge p^2}n^{-k}\ll p^{2-2k}$. Thus $\|a-b\|_2^2\ll(P\log P)^{-k-1}$. Since $\|a\|_2,\|b\|_2\ge1$, normalization cannot increase this bound. Indeed
+\[
+ \|a-b\|_2^2=(\|a\|_2-\|b\|_2)^2+
+ \|a\|_2\|b\|_2\,\|\sqrt x-\sqrt y\|_2^2 .
+\]
+The affinity $\rho=\sum_i\sqrt{x_i y_i}$ therefore satisfies $1-\rho\ll(P\log P)^{-k-1}$. It multiplies over independent draws. Write $\TV$ for total variation distance, half the sum of absolute differences. For $m$ draws, factor the difference of the two product laws into the sum and difference of their square roots and use Cauchy--Schwarz. This gives
+\[
+ 1-2\delta\le\TV(x^{\otimes m},y^{\otimes m})\le\sqrt{1-\rho^{2m}} .
+\]
+The first inequality uses the event that the estimator reports the earlier stage. Hence $m\ge\log(1/[4\delta(1-\delta)])/(-2\log\rho)$. For $\delta\le1/8$ the numerator is bounded below by a positive constant times $\log(1/\delta)$ and $-\log\rho\ll(P\log P)^{-k-1}$ for large $P$. This proves the matching lower bound.\done
+
+\clearpage\chapterhead{F}{An explicit guarantee on a finite graph}\label{sec:finite}
+Assume $N\ge J+2$, $J\ge1$ and $k\ge2$ an integer. In this appendix $u_{r,0}\ge u_{r,1}\ge\cdots$ are the \emph{finite} agreement probabilities at stage $r$ in decreasing order, with ties allowed. Put
+\[
+ z_r=\sqrt{u_{r,J+1}/u_{r,0}},\qquad
+ \Delta=\min_{0\le j<J}(z_j-z_{j+1}),\qquad
+ \alpha=u_{0,0},\qquad b=\alpha z_\infty^2 .
+\]
+The largest degree is always $N-1$. Every degree can only decrease, so every sorted degree can only decrease. Thus $z_r$ is nonincreasing, $u_{r,0}\ge\alpha$ and $u_{r,J+1}\ge b>0$.
+
+\lead{Proposition.} Suppose $\Delta>0$. From $m\ge1$ independent agreements sort the empirical frequencies, padding by zeros for unseen locations. Compute $\widehat z$ using the same two ranks and report the nearest of $z_0,\ldots,z_J$, breaking ties by the smaller index. The probability of an incorrect value of $\min(r,J)$ is at most
+\[
+ \frac4b \exp\!\left(-m\alpha\Delta^2/16\right).
+\]
+This test uses the known graph family at the actual cutoff. It does not substitute limiting probabilities for finite ones.
+
+\phantomsection\pdfbookmark[2]{Sampling can change the order}{detailF.1}
+\sub{F.1\enspace Sampling can change the order}
+Let $v$ be the population probability at any fixed rank, $\widehat v$ the empirical probability at that rank after sorting, and $v>0$. We first prove
+\[
+ \Prob\big(|\sqrt{\widehat v}-\sqrt v|\ge\epsilon\big)
+ \le (2/v)e^{-m\epsilon^2}\quad(\epsilon>0).
+\]
+Write $D(a,v)=a\log(a/v)-a+v$, with $D(0,v)=v$. Substitution of $u=\sqrt{a/v}$ gives $D(a,v)-(\sqrt a-\sqrt v)^2=2vu(u\log u-u+1)\ge0$ by continuity at zero and convexity.
+
+For a downward deviation take $a=(\sqrt v-\epsilon)^2$ when $\epsilon\le\sqrt v$. Some member of the true leading ranks through the rank of interest must have count at most $ma$. There are at most $1/v$ such leading labels. For a count $X$ of a label of probability $w\ge v$ and $0<a<v$, put $t=\log(a/v)<0$. Then
+\[
+ \Prob(X\le ma)\le e^{-tma}(1+w(e^t-1))^m\le e^{-mD(a,v)}.
+\]
+At $a=0$ use $(1-w)^m\le e^{-mv}$. If $\epsilon>\sqrt v$, a downward deviation is impossible.
+
+For an upward deviation take $a=(\sqrt v+\epsilon)^2$. Some label of probability $w\le v$ must reach count $ma$. To sum over all such labels put $t=\log(a/v)>0$ and use
+\[
+ \Prob(X\ge ma)
+ \le\frac{\mathbb E[Xe^{tX}]}{ma\,e^{tma}}
+ =\frac{w e^t}{a}(1+w(e^t-1))^{m-1}e^{-tma}
+ \le\frac{w}{v}e^{-mD(a,v)} .
+\]
+The probabilities $w$ sum to at most 1. Adding the two bounds proves the rank estimate without requiring the same label to occupy the sampled rank.
+
+Apply this estimate at the two ranks with $\epsilon=\sqrt{\alpha}\Delta/4$. Outside an event of probability at most $(4/b)e^{-m\epsilon^2}$, both square roots have error less than $\epsilon$. Since $\widehat z\le1$,
+\[
+ |\widehat z-z_r|\sqrt{u_{r,0}}
+ \le |\sqrt{\widehat u_{J+1}}-\sqrt{u_{r,J+1}}|
+ +\widehat z\,|\sqrt{\widehat u_0}-\sqrt{u_{r,0}}| <2\epsilon.
+\]
+Thus $|\widehat z-z_r|<\Delta/2$, sufficient even for $r\ge J$ since $z_r\le z_J$.\done
+
+\clearpage\phantomsection\pdfbookmark[2]{The fourth largest degree}{detailF.2}
+\sub{F.2\enspace Which vertex has the fourth-largest degree?}
+Set $N=1000$, $J=2$ and $k=2$. Write $M=1,2,6$ after zero, one and two primes, respectively. Let $C_M(t)$ count $1\le j\le t$ coprime to $M$, and let $\tau(x)$ count positive divisors. For $x>1$ coprime to $M$, all $\tau(x)-1$ proper divisors remain adjacent. Larger neighbors are $xj$ with $j>1$ coprime to $M$. Therefore
+\[
+ d_x=C_M(\lfloor1000/x\rfloor)+\tau(x)-2.
+\]
+A claimed composite has degree two. A processed prime keeps all edges it had just before acting, since its remaining multiples are then claimed for good. Thus 2 keeps degree 500 and 3 keeps $C_2(333)=167$ after 3 acts.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Stage & $d_1$ & $d_2$ & $d_3$ & Fourth label and degree\\
+\midrule
+Initial & 999 & 500 & 333 & $d_4=250+3-2=251$\\
+After 2 & 999 & 500 & 167 & $d_5=C_2(200)=200-100=100$\\
+After 2 and 3 & 999 & 500 & 167 & $d_5=C_6(200)=200-100-66+33=67$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For completeness, consider an unlisted surviving label. Below 100, pairing divisors gives $\tau(x)\le 18$. The first possible $x$ is respectively 5, 7 or 7. The three upper bounds are $200+16=216$, $C_2(142)+16=87$ and $C_6(142)+16=63$. For $x\ge100$, $\tau(x)\le62$ and $\lfloor1000/x\rfloor\le10$, giving bounds $70,65,63$ since $C_6(10)=3$. All are strictly below the fourth degree in their row. Once 3 has acted, every surviving larger neighbor of 5 has least prime factor 5. Thus 5 keeps degree 67 thereafter, and no competitor can increase.
+
+\phantomsection\pdfbookmark[2]{The rational certificate}{detailF.3}
+\sub{F.3\enspace A rational certificate}
+In the initial graph put $h_x=\lfloor1000/x\rfloor$ and $t_x=\tau(x)-2$. Then $d_x=h_x+t_x$ also at $x=1$. To reproduce the sum, start every divisor count at zero and, for $a=1,\ldots,1000$, increment the count at each $a,2a,\ldots\le1000$. Summing over the 1,000 labels gives
+\[
+ D=\sum h_x^2+2\sum h_xt_x+\sum t_x^2
+   =1{,}639{,}093+30{,}574+50{,}807=1{,}720{,}474.
+\]
+Thus $\alpha=999^2/D$, $b=67^2/D$ and $\Delta=33/999$. For $m=262{,}000$ we bound the exponential from below by a rational sum.
+\[
+ u=\frac{m\alpha\Delta^2}{16}=\frac{262000\cdot 33^2}{16D},
+ \qquad e^u>\sum_{i=0}^{17}\frac{u^i}{i!}>\frac{80D}{67^2}=\frac{80}{b}.
+\]
+For a short arithmetic check, start at $a_0=1$ and multiply by $285318000/(27527584\,i)$ to obtain $a_i$ from $a_{i-1}$ for $1\le i\le17$. The sum lies between 31,102 and 31,103, while $80/b$ lies between 30,661 and 30,662. It follows that $(4/b)e^{-u}<1/20$, proving the guarantee in Section 4.4.
+
+One rank need not suffice on a smaller graph. At $N=35$, $J=3$, the fifth largest degrees at stages $0,1,2,3$ are $7,3,3,2$. Stages 1 and 2 give a tie although their fourth largest degrees differ. The proposition makes no claim in this case.
+
+\partline{supp}{Supplementary results}{Sections 5--9 study the endpoint laws and scaling near exponent one. Sections 10--15 treat alternative parent assignments and their optimization. Appendices A--D give the lattice interpretation, expression cost and further calculations.}\label{supplement}
+\chapterhead{5}{The two endpoint graphs}\label{sec:zeta}
+How does the fraction of agreements at the hub change between the original and fully pruned graphs? In each case we count neighbors and apply \eqref{eq:law}.
+
+\sub{Full divisibility}
+Let $\tau(x)$ count positive divisors. We use the known degree formula \cite{graph,primes}. There are $\floor{N/x}-1$ larger multiples and $\tau(x)-1$ smaller divisors. The ratio of agreement probabilities at $x$ and at the hub is therefore
+\[
+ \frac{P_{N,k}(x)}{P_{N,k}(1)}
+ =\left(\frac{\floor{N/x}+\tau(x)-2}{N-1}\right)^k\longrightarrow x^{-k}.
+\]
+Adding the relative weights gives $F_0(s)=1+2^{-s}+3^{-s}+\cdots=\zeta(s)$.
+
+\sub{One parent per composite}
+Now keep only the least prime divisor as the non-hub parent. A prime $p$ has one edge to 1 and one to each composite first claimed by $p$. Its degree counts the integers up to $N$ with least prime divisor $p$, including $p$ itself. Divisibility by $p$ and avoidance of smaller primes give the density $b(p)$ below by counting residues over one period \cite[pp.~3--4]{lichtman}. Each composite has degree 2. Thus
+\[
+ \frac{P_{N,k}(x)}{P_{N,k}(1)}\longrightarrow
+ \begin{cases}
+ 1 & x=1,\\
+ b(p)^k & x=p\text{ prime},\\
+ 0 & x\text{ composite},
+ \end{cases}
+ \qquad b(p)=\frac1p\prod_{q<p,\ q\ {\rm prime}}\left(1-\frac1q\right).
+\]
+Adding the relative weights now gives $F_\infty(s)=1+\sum_{p\ {\rm prime}}b(p)^s$. In particular,
+\[
+ \boxed{\begin{aligned}
+ \text{Full graph}\quad &\lim_{N\to\infty}\frac1{P_{N,k}(1)}=\zeta(k),\\
+ \text{Least-prime graph}\quad &\lim_{N\to\infty}\frac1{P_{N,k}(1)}=F_\infty(k).
+ \end{aligned}}
+\]
+
+\sub{The observable and the invariant}
+For two walkers the limiting fraction of agreements at the hub changes from about $60.79\%$ to $77.83\%$. Equivalently, the reciprocal of that fraction falls from $\zeta(2)\approx1.64493407$ to $F_\infty(2)\approx1.28479768$. Equation \eqref{eq:recovered} recovers $\zeta(2)$ from either ranked law.
+
+In the fully pruned graph the recovery has a particularly simple form. Since $W_{i-1}=1-\sum_{j<i}b_j$, the ratios of the ordered non-hub weights to the remaining fractions are
+\[
+ \frac{b_1}{1}=\frac12,\qquad
+ \frac{b_2}{1-b_1}=\frac13,\qquad
+ \frac{b_3}{1-b_1-b_2}=\frac15,\qquad
+ \frac{b_i}{1-\sum_{j<i}b_j}=\frac1{p_i}.
+\]
+Thus the fully pruned law supplies the individual factors of the Euler product.
+
+\chapterhead{6}{The function induced by each stage}
+Write $Z_{N,r}=Z_{G,N}$ for the graph at stage $r$. Section 3 gives its limiting weights. Appendix A, equation \eqref{eq:cofactor}, gives the finite row counts from which those weights arise.
+
+\sub{From the edges to the series}
+The hub, the processed primes and the remaining non-hub rows give, respectively,
+\[
+ \boxed{\displaystyle F_r(s)=1+\sum_{i\le r}b_i^s+
+                   \sum_{x\in\mathcal R_r}\left(\frac{W_r}{x}\right)^s.}
+\]
+For $k$ walkers the limiting conditional probability at $x$ is $w_r(x)^k/F_r(k)$. Here $w_r(1)=1$, $w_r(p_i)=b_i$ for $i\le r$, $w_r(x)=W_r/x$ on $\mathcal R_r$, and the other weights vanish.
+
+After 2 acts, row 2 contributes $1/2$ before taking powers and the odd rows $3,5,7,\ldots$ contribute $1/6,1/10,1/14,\ldots$. After 3 acts the surviving rows begin at $5,7,11,\ldots$. Thus
+\[
+ \begin{aligned}
+ F_0(s)&=1+2^{-s}+3^{-s}+4^{-s}+5^{-s}+\cdots,\\
+ F_1(s)&=1+2^{-s}+6^{-s}+10^{-s}+14^{-s}+\cdots,\\
+ F_2(s)&=1+2^{-s}+6^{-s}+15^{-s}+21^{-s}+33^{-s}+\cdots .
+ \end{aligned}
+\]
+
+\sub{Where the Euler product enters}
+\lead{Theorem 2.} For each finite $r\ge0$ and real $s>1$ the graph limit above satisfies
+\begin{equation}
+ F_r(s)=1+\sum_{i\le r}b_i^s+
+ W_r^s\left(\zeta(s)\prod_{i\le r}(1-p_i^{-s})-1\right).
+ \label{eq:family}
+\end{equation}
+For fixed $s>1$ the sequence decreases strictly from $\zeta(s)$ to
+\begin{equation}
+ F_\infty(s)=\lim_{r\to\infty} F_r(s)=1+\sum_{i\ge1} b_i^s .
+ \label{eq:endpoint}
+\end{equation}
+For any sequence of stage counts $r(N)\to\infty$ the finite graphs satisfy
+\[
+  \lim_{N\to\infty} Z_{N,r(N)}(s)=F_\infty(s).
+\]
+
+\lead{Proof.} The Euler product \cite{dlmf} sums $x^{-s}$ over $\mathcal R_r$ and 1. Removing 1 gives \eqref{eq:family}. For instance $F_1(s)=1+2^{-s}(1-2^{-s})\zeta(s)$. Every row shrinks or stays unchanged and row $p_{r+1}^2$ loses positive density when $p_{r+1}$ acts. This proves strict decrease. For either limit each fixed row eventually follows its completed rule. Outgoing powers are bounded by $x^{-s}$, so dominated convergence and the uniform incoming bound of Section 2 apply.\done
+
+\sub{Rearranging the finite-stage formula}
+At finite $r$ we can rearrange \eqref{eq:family} to recover the invariant in \eqref{eq:recovered},
+\[
+ \zeta(s)=\frac{F_r(s)-1-\sum_{i\le r}b_i^s+W_r^s}
+ {W_r^s\prod_{i\le r}(1-p_i^{-s})}.
+\]
+The denominator tends to zero as $r\to\infty$. Theorem 1 still applies at the endpoint.
+
+\chapterhead{7}{The fully pruned sieve, term by term}\label{sec:pruned}
+Give each composite just its least prime divisor as a parent and retain all hub edges. Write $\pi(y)$ for the number of primes at most $y$ and $\lpf(n)$ for the least prime divisor of $n>1$.
+
+\sub{The exact finite sum}
+The hub has degree $N-1$. Each composite has degree 2, one edge to its parent and one to the hub. A prime $p$ has degree $H_N(p)=\#\{2\le n\le N:\lpf(n)=p\}$. This count includes $p$ itself, accounting for its edge to the hub. Using the scale $Z$ from Section 2 gives
+\begin{equation}
+ Z_N^{\rm pr}(s)=\left(\frac{N-1}{N}\right)^s+
+ \sum_{p\le N}\left(\frac{H_N(p)}{N}\right)^s+
+ (N-1-\pi(N))\left(\frac2N\right)^s .
+ \label{eq:finite}
+\end{equation}
+At $N=12$ the degrees are $11,6,2,2,1,2,1,2,2,2,1,2$ in label order. Hence
+\[
+ Z_{12}^{\rm pr}(s)=\frac{11^s+6^s+7\cdot2^s+3\cdot1^s}{12^s},
+ \qquad Z_{12}^{\rm pr}(2)=\frac{188}{144}.
+\]
+
+\sub{The infinite series as the graph grows}
+Row 2 takes half the integers. Row 3 takes the odd multiples of 3, one in six. Row 5 takes multiples of 5 missed by 2 and 3, giving $(1/5)(1-1/2)(1-1/3)=1/15$. For primes $p$ we obtain the familiar density \cite[pp.~3--4, Remark 2.3]{lichtman}
+\[
+ \lim_{N\to\infty}\frac{H_N(p)}N=b(p)=\frac1p\prod_{q<p}\left(1-\frac1q\right),\qquad b(p_i)=b_i.
+\]
+The composite term in \eqref{eq:finite} tends to zero for $s>1$. Since $H_N(p)/N\le 1/p$, we can sum the limits over primes. This agrees with the limit of successive stages in \eqref{eq:endpoint}.
+\begin{equation}
+ \boxed{\begin{aligned}
+ F_\infty(s)&=\lim_{N\to\infty} Z_N^{\rm pr}(s)=1+\sum_{p} b(p)^s\\
+ &=1+\left(\frac12\right)^s+\left(\frac16\right)^s+
+ \left(\frac1{15}\right)^s+\left(\frac4{105}\right)^s\\
+ &\quad+\left(\frac8{385}\right)^s+\left(\frac{16}{1001}\right)^s+
+ \left(\frac{192}{17017}\right)^s+\cdots .
+ \end{aligned}}
+ \label{eq:expanded}
+\end{equation}
+
+\sub{Where the walkers are}
+For $k\ge2$ the limiting conditional probabilities at labels $1,2,3,4,5,6,7,\ldots$ are
+\begin{equation}
+ \frac{1}{F_\infty(k)}
+ \left(1,\left(\frac12\right)^k,\left(\frac16\right)^k,0,
+       \left(\frac1{15}\right)^k,0,\left(\frac4{105}\right)^k,\ldots\right).
+ \label{eq:labels}
+\end{equation}
+For two walkers $F_\infty(2)=1+1/4+1/36+1/225+16/11025+\cdots\approx1.28479768$.
+Each fixed composite has zero limiting mass, although it has two edges at every cutoff that includes it.
+
+\sub{As the exponent tends to infinity}
+The terms decrease since $b_{i+1}/b_i=(p_i-1)/p_{i+1}$. Telescoping gives
+$\sum_{i>m}b_i^s\le b_{m+1}^{s-1}W_m$. Thus the large-$s$ expansion begins
+\[
+ F_\infty(s)=1+2^{-s}+6^{-s}+15^{-s}+O\big((4/105)^s\big)\longrightarrow 1.
+\]
+Thus the conditional probability of the hub tends to 1 as $k\to\infty$.
+
+\chapterhead{8}{What a minimum graph measures}
+Draw $U_1,\ldots,U_k$ independently and uniformly from $\{2,\ldots,N\}$. Which arithmetic statistic has the same limit as the expected common-neighbor count in Section 2? The two identities below compare limits of expectations. For individual draws the counts can differ. For instance, two draws of 2 share every even composite as a neighbor in the least-prime graph.
+
+\sub{The two arithmetic experiments}
+Let $g=\gcd(U_1,\ldots,U_k)$ and $L_j=\lpf(U_j)$. Then
+\[
+ \boxed{\begin{aligned}
+ \zeta(k)&=\lim_{N\to\infty}\mathbb E\,\tau(g),\\
+ F_\infty(k)&=1+\lim_{N\to\infty}\Prob(L_1=L_2=\cdots=L_k).
+ \end{aligned}}
+\]
+Indeed, each $x\ge2$ divides all $k$ draws with probability $(\floor{N/x}/(N-1))^k$. Summing and adding 1 for the divisor 1 gives the first identity by domination by $(2/x)^k$. For the second, the events of sharing a particular least prime are disjoint. Their probabilities are $(H_N(p)/(N-1))^k$. The finite identity below shows exactly how this count relates to the walk.
+
+\sub{An exact correction at finite size}
+Let $M_N=N-1-\pi(N)$ be the number of composites. By \eqref{eq:law} and the degree count in \eqref{eq:finite},
+\[
+ \frac{1}{P_{N,k}(1)}
+ =1+\Prob(L_1=\cdots=L_k)+M_N\left(\frac{2}{N-1}\right)^k .
+\]
+The last term vanishes for $k\ge2$. At $N=12$, two uniform integers have the same least prime with probability $43/121$. The six composite vertices contribute $24/121$. Thus the reciprocal hub probability is $188/121$, while the sum scaled by $N^2$ is $188/144$.
+
+\sub{Two walkers on a growing graph}
+For the full graph $D=2\sum_{x\le N}(\floor{N/x}-1)=2N\log N+O(N)$. For the least-prime graph there are $N-1$ hub edges and $M_N$ other edges, so $D/N\to4$. Indeed $\pi(N)/N\to0$, since all but the first $r$ primes avoid those $r$ primes as factors and $W_r\to0$ \cite{mertens}. Independence gives $\Prob(C_k)=(N/D)^kZ_{G,N}(k)$. Thus $(2\log N)^k\Prob(C_k)\to\zeta(k)$ on the full graph and $\Prob(C_k)\to F_\infty(k)/4^k$ on the least-prime graph. Here are the limits at $k=2$.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Observable & Full graph & Least-prime graph\\
+\midrule
+Probability of agreement & $0$ & $F_\infty(2)/16\approx0.08029986$\\
+Hub, given agreement & $1/\zeta(2)\approx0.60792710$ & $0.77833266$\\
+Label 2, given agreement & $1/(4\zeta(2))$ & $0.19458317$\\
+Label 3, given agreement & $1/(9\zeta(2))$ & $0.02162035$\\
+Label 5, given agreement & $1/(25\zeta(2))$ & $0.00345926$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For two uniform integers the limiting probability of a shared least prime is about $0.28479768$. Among walker agreements away from the hub, label $p$ has limiting probability $b(p)^k/(F_\infty(k)-1)$. This is precisely the limiting law of the common least prime given that the uniform draws share one.
+
+\chapterhead{9}{When the pole disappears}
+For finite $r$, \eqref{eq:family} is meromorphic in $s$, with real logarithms used for positive bases. The simple pole of $\zeta$ at 1 has residue one \cite{dlmf}. The residue of $F_r$ is therefore $W_r^2$. This equals the limiting probability that two independent uniform draws from $\{1,\ldots,N\}$ both escape the first $r$ primes.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Primes processed & Last prime & $F_r(2)$ & Residue or right limit at 1\\
+\midrule
+0 & --- & 1.64493407 & Residue $1$\\
+1 & 2 & 1.30842514 & Residue $1/4$\\
+2 & 3 & 1.28851363 & Residue $1/9$\\
+3 & 5 & 1.28597389 & Residue $16/225$\\
+10 & 29 & 1.28484666 & Residue $W_{10}^2$\\
+100 & 541 & 1.28479808 & Residue $W_{100}^2$\\
+All & --- & 1.28479768 & Right limit 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Theorem 3.} The series \eqref{eq:endpoint} converges at $s=1$ to 2. With $\gamma$ Euler's constant, as $h\downarrow0$ and, separately, for fixed $\lambda>0$ as $r\to\infty$,
+\begin{align}
+ 2-F_\infty(1+h)&\sim e^{-\gamma}h\log(1/h),\label{eq:log}\\
+ F_r(1+\lambda W_r^2)&\longrightarrow 2+1/\lambda.\label{eq:scale}
+\end{align}
+
+\lead{Proof.} Mertens' product theorem \cite[Theorem 2.7(b),(e)]{mertens} gives $W_r\sim e^{-\gamma}/\log p_r$, so $\sum b_i=1$ by telescoping. Let $J$ have law $\Prob(J=i)=b_i$. Then
+\[
+ \Prob(\log p_J>t)=\prod_{p\le e^t}(1-1/p)\sim e^{-\gamma}/t.
+\]
+Write $Y=-\log b_J$. Since $-\log b_i=\log p_i-\log W_{i-1}\sim\log p_i$, a squeeze between factors $1\pm\epsilon$ outside a finite set gives the same tail equivalent for $Y$. By integrating $1-e^{-hY}$ we get
+\[
+ 2-F_\infty(1+h)=h\int_0^\infty e^{-ht}\Prob(Y>t)\,dt .
+\]
+Above a fixed large $T$, bound the tail by $(e^{-\gamma}\pm\epsilon)/t$. Here $\int_T^\infty e^{-ht}dt/t=\log(1/h)+O_T(1)$ by splitting at $1/h$. This proves \eqref{eq:log}.
+
+Now put $h=\lambda W_r^2$. We have $W_r^h\to1$ and
+\[
+ 0\le\log\frac{\prod_{i\le r}(1-p_i^{-1-h})}{W_r}
+ \le h\sum_{p\le p_r}\frac{\log p}{p-1}=O(h\log p_r)=o(1)
+\]
+by differentiation and Mertens' estimates. Replacing $\log p/p$ by $\log p/(p-1)$ adds only a bounded sum, since $\sum_{p}(\log p)/(p(p-1))<\infty$. In \eqref{eq:family}, the zeta term tends to $1/\lambda$, since $h\zeta(1+h)\to1$. The sum over processed primes tends to 1 by domination by $b_i$, and $W_r^{1+h}\to0$.\done
+
+The finite right limit excludes a pole. The right derivative $-\infty$ excludes a regular extension. The Shannon entropy $-\sum_i b_i\log b_i$ of the least-prime distribution is infinite.
+
+\sub{Why the two limits at one differ}
+From Section 8, $Z_N^{\rm pr}(1)=D/N\to4$. Yet $F_\infty(1)=2$. In \eqref{eq:finite} the composite term vanishes for each fixed $s>1$ and tends to 2 for $s=1$. Thus taking the graph limit before letting $s$ decrease to one loses exactly this contribution. For one stationary walker the hub takes a quarter of the mass in the limit, all primes together take a quarter, and the composites take half. For two or more walkers conditioned on agreement, the entire composite contribution vanishes.
+
+\chapterhead{10}{From finite selections to arithmetic assignments}
+\sub{Two ways to impose the square constraint}
+At cutoff $N$, call a prime $p$ active if $p^2\le N$. Give each composite $n\le N$ a single active prime parent dividing $n$, keeping every hub edge. The least prime divisor always qualifies. Any such assignment uses exactly $N-1-\pi(N)$ non-hub edges, the fewest compatible with a witness for each composite.
+
+In this finite class the choice may depend on $N$. A stronger requirement fixes a parent $f(n)$ once and for all, with $f(n)^2\le n$. Every restriction of that assignment belongs to the finite class. The converse fails for a particular choice. At $N=12$ one can give 6 to 3, but this would fail the stronger constraint at 6. Theorems 5, 7 and 8 optimize over the finite class. Theorem 6 constructs a single assignment under the stronger constraint.
+
+\sub{The finite selection problem}
+Let $T$ be a finite set of primes. Mark a prime $p$ as available when it divides a uniformly chosen residue modulo $\prod_{p\in T}p$. The Chinese remainder theorem makes these independent events of probabilities $1/p$. Thus the chance that some prime in $S\subseteq T$ is available is
+\[
+ c(S)=1-\prod_{p\in S}(1-1/p).
+\]
+In a single-item auction, interpret these primes as bidders who are eligible only in their active type. An allocation can choose at most one available bidder and may leave the item unassigned. The characterization of Alaei et al.\ \cite[Definition 2, p.~1067, and Theorem 3, Eq.~(2), p.~1071]{alaei}, with supply one and zero allocation to inactive types, gives precisely the feasible ex ante probabilities
+\[
+ a_p\ge0,\qquad \sum_{p\in S}a_p\le c(S)\quad(S\subseteq T).
+\]
+For sets of types containing inactive types the left side is unchanged on deleting them and the right side can only decrease. Hence the displayed inequalities suffice. A fixed priority order implements the corresponding greedy vertex \cite[Proposition 6 and Theorem 4, pp.~1070--1071]{alaei}. For the first $r$ primes in increasing order the winning probabilities are $b_1,\ldots,b_r$.
+
+The inequalities also have the form of Artstein's selection bounds \cite{artstein}. The arithmetic problem asks for one deterministic choice at every composite, including numbers missed by a given finite list. Section 12 proves that the same finite inequalities suffice simultaneously for all primes and for all growing cutoffs.
+
+\sub{A separate expression cost}
+\lead{Theorem 4.} For $N\ge2$, in the positive expression language of Appendix B the minimum number of binary products for a symmetric divisibility sieve retaining the hub and a proper non-unit divisor witness at each composite is $2\pi(\sqrt N)+2$. Every one-active-prime-parent assignment attains it.
+
+The cost counts expression-tree operations. Appendix B specifies the allowed terms and proves the bound. The feasibility and degree arguments use only the graph.
+
+\chapterhead{11}{A continuum at the same minimum cost}
+Extend each assignment to a map $f_N$ on $2,\ldots,N$ by setting $f_N(p)=p$ for primes. The degree at $p$ is the size of its fiber, since the hub supplies the extra edge. If the fiber fractions $d_p/(N-1)$ tend to $a_p$, the calculation in Section 8 applies with $f_N$ in place of $\lpf$. With $U_j$ independent and uniform on $\{2,\ldots,N\}$ we obtain
+\[
+ \lim_{N\to\infty}\frac1{P_{N,k}(1)}
+ =1+\lim_{N\to\infty}\Prob(f_N(U_1)=\cdots=f_N(U_k))
+ =1+\sum_p a_p^k .
+\]
+Indeed $d_p/N\le1/p$ and the composite term vanishes. The fixed-prime limits may sum to less than one because some mass can move to growing prime labels.
+
+\lead{Theorem 5.} For $N\ge2$ and real $s>1$, the least-prime graph maximizes $\sum_x d_x^s$ in the one-active-prime-parent class. For any $0\le\theta\le1$ one sequence of assignments realizes, simultaneously for all $s>1$,
+\begin{equation}
+ G_\theta(s)=\lim_{N\to\infty}\sum_{x\le N}(d_x/N)^s
+ =1+\theta^s\big(F_\infty(s)-1\big).
+ \label{eq:continuum}
+\end{equation}
+Thus $G_\theta(s)=1+(\theta/2)^s+(\theta/6)^s+(\theta/15)^s+(4\theta/105)^s+\cdots$. At each fixed $s>1$ the attainable limiting values form the full interval $[1,F_\infty(s)]$.
+
+\lead{Proof of maximality.} For a set $T$ of primes, count the composites covered by at least one member. Adding $p\notin T$ increases coverage by
+\[
+ \#\{j:2\le j\le N/p,\ \text{no member of }T\text{ divides }j\}.
+\]
+It follows by replacing larger primes by smaller missing ones that the first $k$ primes maximize coverage among all $k$-sets. For $p=p_i$ and $T=\{p_1,\ldots,p_{i-1}\}$, every admissible $j\ge2$ has a prime factor at least $p_i$. Thus $j\ge p_i$ and $p_i j\ge p_i^2$ is a composite with least prime factor $p_i$. The increment counts precisely the children of $p_i$, so the first $k$ least-prime rows attain the coverage bound together for every $k$. Their loads are decreasing in the weak sense, since the range of cofactors shrinks and the exclusion list grows at each step. Adding one to every prime load preserves the comparison. The sorted prime degree vector therefore majorizes every competitor. Convexity of $x^s$ proves maximality \cite{major}.\done
+
+\lead{Proof of attainability.} For a composite $n$ let $g(n)$ be its largest prime divisor at most $\sqrt n$. For any fixed $p$, the set where $g(n)=p$ has density zero. Such an $n$ is $u$ or $uq$, where every prime factor of $u$ is at most $p$ and $q$ is prime. Indeed at most one prime factor counted with multiplicity can exceed $\sqrt n$. For fixed $u$ the proposed set has density zero since $\pi(x)=o(x)$. The remaining tail is bounded in density by a tail of the convergent sum $\sum_u 1/u=\prod_{q\le p}(1-1/q)^{-1}$ over these smooth integers.
+
+List the children in each least-prime row in increasing order. Keep child $j$ in that row if $\floor{\theta j}>\floor{\theta(j-1)}$, with $j$ its position starting at 1. Assign each other child $n$ to $g(n)$. This can send it back to the same parent. The return and incoming contributions at any fixed $p_i$ are $o(N)$ by the preceding argument. Thus $d_{p_i}/N\to\theta b_i$. Since $d_p/N\le1/p$, dominated convergence proves \eqref{eq:continuum}. The composites contribute $O(N^{1-s})$ and the hub contributes one in the limit. Maximality and the hub bound give the interval assertion.\done
+
+At $\theta=0$ the limiting conditional law puts all its mass at the hub. At $\theta=1$ let $P_k$ denote the limiting conditional law. The least-prime densities and hence the reciprocal primes can be read back from it,
+\[
+ b_i=\left(\frac{P_k(p_i)}{P_k(1)}\right)^{1/k},
+ \qquad \frac{b_i}{1-\sum_{j<i}b_j}=\frac1{p_i}.
+\]
+
+\chapterhead{12}{Which limiting laws can the sieve realize?}
+The continuum in Theorem 5 is part of a larger set. For a finite set $T$ of primes write
+\[
+ c(T)=1-\prod_{p\in T}(1-1/p).
+\]
+This is the limiting density of integers divisible by some member of $T$. Individual upper bounds are insufficient. For example, rows 2 and 3 cannot simultaneously reach $1/2$ and $1/3$, since their union has density $2/3$.
+
+\lead{Theorem 6.} For nonnegative numbers $(a_p)$ indexed by primes, the limits $d_p/N\to a_p$ are attainable in the one-active-prime-parent class if and only if
+\begin{equation}
+ \sum_{p\in T}a_p\le c(T)\quad\text{for every finite set of primes }T.
+ \label{eq:capacity}
+\end{equation}
+One can fix a parent $f(n)$ for every composite once and for all, with $f(n)^2\le n$, and use the restrictions of this single graph for every $N$. The possible limiting functions are exactly $1+\sum_p a_p^s$ for these vectors, on $s>1$.
+
+\lead{Proof.} Necessity follows by counting the union of eligible children. The hub contributes only $|T|$ additional degree units, and the density of the union follows by counting residues.
+
+For sufficiency partition the integers from 4 onwards into blocks $[L^2,(L+1)^2)$ for integers $L\ge2$, each of length $h=2L+1$. Let $P_k=p_1\cdots p_k$. Choose the largest $k\ge1$ with $p_k\le L$ and $h\ge(k+1)P_k p_k$. If none exists use $g(n)$ of Section 11 throughout the block. The chosen $k$ tends to infinity. For $p\le p_k$ request $\floor{hk a_p/(k+1)}$ distinct children. All multiples of such a prime in the block are eligible composites, since $p^2\le L^2$.
+
+For a nonempty subset $T$ of the requested rows, each complete period of length $P_k$ contains exactly $P_k c(T)$ eligible targets for the union. Allowing one incomplete period gives at least $h c(T)-P_k$ targets. Since $c(T)\ge1/p_k$, we have
+\[
+ \sum_{p\in T}\floor{\frac{hk a_p}{k+1}}
+ \le \frac{hk}{k+1}c(T)\le h c(T)-P_k .
+\]
+Make one slot for each requested child. All slots of the same prime have the same neighbors. Any subset of slots is therefore bounded in size by the full requests of the rows it meets, with the same union of neighbors. Hall's theorem \cite{hall} matches the slots to distinct targets. Send every remaining composite to $g(n)$.
+
+For fixed $p$ its matched fraction in each sufficiently late block tends to $a_p$. Weighted averaging gives the same limit over complete blocks. The last partial block has length $O(\sqrt N)$, and the fallback contributes $o(N)$ at $p$ by Section 11. This proves sufficiency. Domination by $p^{-s}$ proves the formula. Conversely, from any sequence with a limiting function, a diagonal subsequence makes every $d_p/N$ converge, recovering that same function.\done
+
+In particular, the vector with all $a_p=0$ is attainable. Every composite still has a parent. The mass carried by any fixed finite list of primes tends to zero.
+
+\chapterhead{13}{Which minimum graph is closest to zeta?}
+For two walkers compare \eqref{eq:law} with $Q(x)=q/x^2$, where $q=1/\zeta(2)=6/\pi^2$ \cite{dlmf}. We use total variation $\TV(P,Q)=\sup_A|P(A)-Q(A)|=\sum_x(P(x)-Q(x))_+$. Extend the finite law by zero beyond $N$. The full infinite tail is therefore included.
+
+\lead{Theorem 7.} For $N=10^6$, among uniform-neighbor walks with one active prime parent per composite, a minimizer is obtained by transferring any 64,085 multiples of 6 from parent 2 to parent 3 in the least-prime sieve. The minimum distance rounds to $0.191885441815$. Each such graph uses 338 products. Here $p^2\le N$ is the cutoff condition.
+
+\sub{A bound using only the two largest degrees among primes}
+Write $v$ for the decreasing vector of prime degrees under the least-prime rule. Its first terms are $500000,166667,66667$. Put $S=v_1+v_2=666667$. If the largest prime degree of a competitor $u$ is at most $m$, with $S/2\le m\le v_1$, then
+\[
+ v(m)=(m,S-m,v_3,v_4,\ldots)
+\]
+is decreasing and dominates the sorted $u$ in every prefix sum. Only its first prefix differs from that of $v$. By Theorem 5 and convexity, the total squared degree of the competitor is at most
+\begin{equation}
+ Z(m)=C+m^2+(S-m)^2,\qquad
+ C=(N-1)^2+4(N-1-\pi(N))+\sum_{j\ge3}v_j^2 .
+ \label{eq:cap}
+\end{equation}
+Here are two feasible assignments. Transfer $500000-m$ multiples of 6 to row 3. No square witness is affected. Only the degrees at 2 and 3 change.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Degree at 2 & Degree at 3 & $Z(m)$ & Distance to $Q$\\
+\midrule
+435914 & 230753 & 1,250,291,846,552 & 0.191885504205\\
+435915 & 230752 & 1,250,292,256,876 & 0.191885441815\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Proof of optimality.} For each candidate take the set on which its law exceeds $Q$. Among the 168 active primes the first set contains none and the second contains only 2. Section 15 gives the strict sign margins and the outward enclosures. All labels outside the active primes have fixed degrees across assignments.
+
+If $u_1\le435914$, the numerator on the first set is fixed. By \eqref{eq:cap} the denominator is at most $Z(435914)$. Hence the excess there is at least the first candidate's distance.
+
+If $m=u_1\ge435915$, only 2 can attain $m$, since every other prime degree is at most $\floor{N/3}$. The second set has probability at least $(A+m^2)/Z(m)$, where $A\le C$ is its fixed contribution. This ratio increases with $m$ because the numerator increases and the complementary weight $C-A+(S-m)^2$ decreases. Its excess is at least the second candidate's distance. The rounded values in the table have disjoint error intervals of radius $5\times10^{-13}$, with the second lower. Finally $2\cdot168+2=338$ by Theorem 4.\done
+
+\chapterhead{14}{The limiting minimum distance}
+Write $Z=F_\infty(2)$. At the least-prime endpoint the probabilities at 1 and 2 are $1/Z$ and $1/(4Z)$. Both exceed their targets because $Z<\zeta(2)$. For $i>1$ we have $b_i\le1/(2p_i)$ and $4Z>\zeta(2)$ since $Z\ge1$. Hence $b_i^2/Z\le1/(4Zp_i^2)<Q(p_i)$. Composites have zero limiting probability. Only 1 and 2 contribute positive excess. Its limiting distance is therefore
+\[
+ \tfrac54(1/Z-q)\approx 0.21300695.
+\]
+
+\lead{Theorem 8.} As $N\to\infty$ the minimum in the class of Theorem 7 tends to $1/M(x_*)-q$, where
+\[
+ M(x)=Z-\tfrac14-\tfrac1{36}+x^2+(2/3-x)^2,\qquad
+ \frac{x_*^2}{M(x_*)}=\frac q4,\qquad 1/3\le x_*\le1/2.
+\]
+The root is unique. The optimal limiting degree fraction at 2 is approximately $0.435913915$, and the minimum distance rounds to $0.19188883$.
+
+\lead{Proof.} For any sequence of assignments let $m=\max(u_1,\lceil S/2\rceil)$ with $v,u,S$ defined as in Section 13 for the current $N$. First take a subsequence realizing the lower limit of the distances, then a further subsequence on which $m/N\to x$. By Section 7 we have $v_1/N\to1/2$ and $v_2/N\to1/6$, hence $1/3\le x\le1/2$. By \eqref{eq:cap} the squared-degree sum divided by $N^2$ has upper limit at most $M(x)$.
+
+The event $\{1\}$ bounds the lower limit of the distance by $1/M(x)-q$. For $x>1/3$, only row 2 can attain $m$ eventually. The event $\{1,2\}$ then gives the additional bound $(1+x^2)/M(x)-5q/4$. The first bound decreases and the second increases, by the same complementary-weight comparison as in Theorem 7. At $1/3$ the first suffices. They intersect precisely at the displayed root, which lies between $2/5$ and $1/2$ by the bounds in Sections 15--16. This gives a common lower bound for all subsequential limits.
+
+For equality transfer $\floor{(1/2-x_*)N}$ multiples of six to 3, feasible for large $N$. The limiting prime weights before squaring are $x_*,2/3-x_*,b_3,b_4,\ldots$. Row 2 matches its target, and $2/3-x_*<2x_*/3$ puts row 3 below its target. The remaining primes also lie below their targets since $b_i\le 1/(3p_i)$ for $i\ge3$. The hub alone has positive excess. Convergence in total variation follows as in Section 2. Strict monotonicity on either side forces the same limiting degree fraction for every minimizing sequence.\done
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=.98\linewidth,height=5.1cm,
+  xmin=.4,xmax=.5,ymin=.165,ymax=.219,domain=.4:.5,samples=60,
+  xtick={.40,.42,.44,.46,.48,.50},ytick={.17,.19,.21},
+  tick label style={font=\footnotesize}, axis lines=left, axis line style={muted},
+  tick style={muted}, ymajorgrids=true,grid style={ruleblue},
+  ylabel={Excess},ylabel style={font=\sffamily\footnotesize},xlabel={Limiting degree fraction $x$ at label 2},
+  xlabel style={font=\sffamily\footnotesize},clip=false]
+\addplot[sea,very thick] {1/(1.2847976831-.25-1/36+x*x+(2/3-x)^2)-6/(pi^2)};
+\addplot[ink,very thick,densely dashed] {(1+x*x)/(1.2847976831-.25-1/36+x*x+(2/3-x)^2)-7.5/(pi^2)};
+\node[anchor=south west,sea,font=\small] at (axis cs:.4,.200) {$\{1\}$};
+\node[anchor=north east,ink,font=\small] at (axis cs:.5,.212) {$\{1,2\}$};
+\fill[ink] (axis cs:.435913915,.191888826) circle (1.7pt);
+\draw[thin,muted] (axis cs:.435913915,.191888826) -- (axis cs:.435913915,.206)
+node[anchor=south,ink,font=\sffamily\footnotesize] {Minimum of the larger bound};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+
+
+\chapterhead{15}{Numerical certificate and a common optimizer}
+\sub{The two candidates in Theorem 7}
+At $N=10^6$ the fixed terms in \eqref{eq:cap} give $C=1007023884147$ and $S=666667$. For a label $x$, put $R_x=(x d_x)^2-qZ(m)$. Its sign is the sign of the excess over $Q(x)$. The following enclosures use
+\[
+ 6079271018540266286632767792 \le 10^{28}q
+ \le 6079271018540266286632767793 .
+\]
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Degree $m$ at 2 & $435914$ & $435915$\\
+\midrule
+$Z(m)$ & $1250291846552$ & $1250292256876$\\
+$R_1$ & $[239911701254,239911701255]$ & $[239911451807,239911451808]$\\
+$R_2$ & $[-2237163,-2237162]$ & $[1000706,1000707]$\\
+$R_3$ & $[-280863775666,-280863775665]$ & $[-280868178658,-280868178657]$\\
+$\min_{p\ \mathrm{active}}|R_p|$ & $[2237162,2237163]$ & $[1000706,1000707]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every other active prime $p\ge5$, row $p$ counts only odd multiples of $p$, including $p$. Hence $p d_p\le(N+p)/2\le500500<3d_3$. Thus $R_3$ is the largest residual for active primes above 2. In both columns the smallest absolute active-prime residual occurs at 2.
+
+For each $x\le N$ sum $\max(0,d_x^2/Z(m)-q/x^2)$ using the upper bound on $q$ for the lower sum and the lower bound for the upper sum. Labels above $N$ have no positive excess. Rounding each summand outwards at scale $10^{28}$ gives the following wider decimal enclosures.
+\[
+\begin{array}{ll}
+ m=435914 & [0.19188550420515744,\ 0.19188550420515745],\\
+ m=435915 & [0.19188544181502597,\ 0.19188544181502598].
+\end{array}
+\]
+
+\lead{Numerical bounds.} The verifier bounds $\pi$ by the alternating series for $16\arctan(1/5)-4\arctan(1/239)$. It counts degrees and checks the signs at all 168 active primes. The tail of $Z$ after primes through $N$ is at most $(\prod_{p\le N}(1-1/p))^2/N$ by integral comparison. For fixed $x$, $x^2/M(x)$ decreases as $Z$ increases. Hence the root in Theorem 8 increases with either $Z$ or $q$. Bisection at both extreme inputs bounds it.
+
+\sub{One rule for the finite and limiting optima}
+\lead{Corollary to Theorem 8.} One rule with $f(n)^2\le n$ is optimal at $N=10^6$ and in the limit. Optimality in between remains open.
+
+\lead{Proof.} Put $\beta=6(1/2-x_*)$. Use the least-prime rule except at multiples $6j$ for which $\floor{\beta j}>\floor{\beta(j-1)}$. Assign those to 3. Since $0<\beta<1$, the increments are zero or one and the first is zero. Every changed target is at least 12. Telescoping gives $\floor{\beta\floor{N/6}}=(1/2-x_*)N+O(1)$ transfers, giving exactly the limiting weights in Theorem 8.
+
+The interval calculation above gives $0.43591391485<x_*<0.43591391517$. Using the unrounded bounds yields
+\[
+ 64085.82849\le166666\beta\le64085.82881 .
+\]
+The rule therefore makes exactly 64,085 transfers by $10^6$. Apply Theorem 7.\done
+
+
+
+\clearpage\chapterhead{A}{A sieve on the coordinate lattice}
+An integer above 1 is prime precisely when it has no incoming arrow from a label above 1. This test survives each deletion in Section 1. Write $t=p_r$ for the last prime processed and $t=0$ at the start. Row $m$ lists the targets of arrows leaving $m$. Every composite $n$ has a prime divisor at most $\sqrt n$, so processing primes through $\sqrt N$ completes the sieve.
+
+\sub{The row calculation}
+In the labelled coordinate lattice $\mathbb Z^N$, let $P_m$ be the diagonal projection onto the axes for multiples of $m$, and let $E_m$ select just axis $m$. For $m>1$ the support of
+\begin{equation}
+ (I-E_m)P_m\prod_{\substack{p\le t\\p<m}}(I-P_p)
+ \label{eq:projector}
+\end{equation}
+is precisely the set of targets of row $m$. Products indexed by $p$ or $q$ run over primes. The projections commute. A composite $n$ always retains its least prime divisor as a parent, whereas a prime has no non-hub parent even at stage zero. The test is therefore invariant.
+
+Let $R_u(a)$ be one if $a$ has no prime divisor at most $u$, and zero otherwise. The number of outgoing targets before symmetrizing is exactly
+\begin{equation}
+ A_{N,r}(m)= R_u(m)\sum_{2\le j\le N/m} R_u(j),\qquad u=\min(t,m-1).
+ \label{eq:cofactor}
+\end{equation}
+Indeed, put $n=mj$ in \eqref{eq:projector} and use $R_u(mj)=R_u(m)R_u(j)$. The inner sum is a classical partial sieve count with 1 removed \cite{lehmer}. This identity also handles composite rows that have not yet been removed.
+
+\sub{Reading the law from a filtration}
+Give axis $x$ squared length $d_x^k$ and make the axes orthogonal. The resulting Gram matrix is $G_k=\mathrm{diag}(d_1^k,\ldots,d_N^k)$. The weight $d_x^k$ counts the ordered choices of one neighbor for each of $k$ walkers at $x$. To read the probabilities, add the axes in blocks of equal degree, starting with the smallest degree.
+
+We use log covolume per rank as slope. For background on semistability see Grayson \cite{grayson}. In a block with axis length $a$, every rank-$j$ sublattice has covolume at least $a^j$ since some integral minor is nonzero. Thus each block is semistable. Orthogonality identifies it with the corresponding quotient, and the slopes $\log a$ increase strictly.
+
+Let $\Delta_m(d)$ count degree-$d$ axes labelled by multiples of $m$. This is the increase in rank of the intersection with $\mathrm{im}\,P_m$ as that block enters. Then
+\[
+ \Prob(X\equiv 0\pmod m)=
+ \frac{\sum_d d^k\Delta_m(d)}{\sum_d d^k\Delta_1(d)},
+ \qquad X\sim P_{N,k}.
+\]
+For $N=12$ the least-prime graph gives probability $14/47$ of an even shared label for two walkers. Changing only the parent of 6 from 2 to 3 gives $45/182$. Both choices certify exactly the same composites.
+
+\sub{Relating the lattice to the reconstruction}
+The diagonal entries of $G_k$ give the unnormalized agreement weights. Dividing by the hub entry and taking $k$th roots gives relative degrees. Theorem 1 uses their ranked positive limits. It needs no labels on the axes. To ask where a particular multiple lies, one also needs the intersections with the labelled filters above.
+
+\chapterhead{B}{The expression cost of retaining the sieve}
+Use the active primes and parent assignments of Section 10. Let $a=\pi(\sqrt N)$. We now specify the cost convention used in Theorem 4.
+\sub{The positive category language}
+An expression describes directed edges and two sets of labels available for new connections, called its boundaries. A group $C(S)$ supplies no edges and exposes $S$ on both sides. A sum unions edges and exposed sets. A binary product $X*Y$ keeps all earlier edges and connects each ordinary source of $X$ to each ordinary sink of $Y$. The product retains the ordinary sinks of $X$ and sources of $Y$. If $X$ has the identity port $I$ as a sink, it also passes through the sinks of $Y$. If $Y$ has $I$ as a source, it also passes through the sources of $X$. The port $I$ contributes no edge. We count binary products in the expression tree, with groups and sums free. Each product contributes at most one rectangle $A\times B$ of ordinary edges. Positivity means that later operations cannot erase an unwanted edge.
+
+\lead{Claim of Theorem 4.} For $N\ge2$, among symmetric graphs retaining the hub, using only strict divisibility edges in either orientation, and providing every composite with an incoming proper non-unit divisor, the minimum product count is $2a+2$. Every one-active-prime-parent assignment attains this with both ordinary boundaries equal to $\{1,\ldots,N\}$.
+
+\lead{Proof.} Each active square $p^2$ forces the edge $p\to p^2$ since $p$ is the only possible witness. Symmetry forces its reverse. Two distinct arrows in this list cannot lie in the same rectangle. With the same orientation a cross edge between $p$ and $q^2$ for distinct primes is impossible. With opposite orientations a cross edge joins two primes or makes a loop.
+
+Choose a prime $\ell$ with $\sqrt N<\ell\le N$, using Bertrand's postulate on $\lfloor\sqrt N\rfloor$ for $N\ge4$ and taking 2 for $N=2,3$. The two arrows joining 1 and $\ell$ cannot share a rectangle with each other or any of the preceding arrows. A forbidden cross edge would be a loop or would join $\ell$ to $p$ or $p^2$. Thus at least $2a+2$ products are necessary.
+
+For the converse let $T_p$ be the set of assigned children, $H=C(1,I)$, and $U=\{2,\ldots,N\}$. Here $C(1,I)$ exposes 1 and the identity port, and $C(p)$ abbreviates $C(\{p\})$. The term
+\[
+ H*\left(C(U)+\sum_{p\ \mathrm{active}} C(p)*C(T_p)*C(p)\right)*H
+\]
+realizes the graph and has the claimed count. At $N=2,3$ the active-prime sum is empty and $H*C(U)*H$ uses two products. For $N\ge4$, every active prime $p$ must receive $p^2$, which has no other prime divisor. Thus $T_p$ is nonempty and the middle star exposes $p$ on both boundaries. Each such star supplies both directions. The extra group supplies every middle label at both boundaries. The identity ports restore these labels at the outer boundaries.\done
+
+\sub{Choosing parents by lattice rank}
+For each target $n>1$ maximize $\mathrm{rank}\,P_i=\floor{N/i}$ over all $i>1$ dividing $n$, including $n$. For a composite the least divisor $p>1$ satisfies $p^2\le N$, so $\floor{N/(p+1)}<\floor{N/p}$. Indeed writing $N=ap+b$ with $b<p\le a$ gives $N<a(p+1)$. The maximizer is unique. For a prime only its own index qualifies. Excluding self-arrows now gives exactly the least-prime graph. The Lean proof also verifies that the largest original degree on the same divisor set selects the same row for $N\ge56$.
+
+\chapterhead{C}{What the walker experiments determine}\label{sec:general}
+Changing the graph can take us outside prime sieves. For example, retain all hub edges and join $x>1$ to $y>x$ when $x^2\mid y$. Row $x$ has $\floor{N/x^2}$ children. Section 2 gives $F_G(s)=1+\sum_{x\ge2}x^{-2s}=\zeta(2s)$ for $s>1$. The composite 6 has no non-hub parent. The walker experiment still makes sense.
+
+For each limiting power sum here the positive weights give a generalized Dirichlet series $F(s)=\sum_i e^{-s\lambda_i}$ with $\lambda_i=-\log w_i$.
+
+\sub{From integer observations to a real exponent}
+The finite measure $\mu=\sum_i w_i^2\delta_{w_i}$ on $[0,1]$ has moments $F(n+2)$ for $n\ge0$. Classical Hausdorff moment uniqueness \cite{moments} determines $\mu$, hence each positive weight and its multiplicity $\mu(\{w\})/w^2$. The following formula evaluates the real powers directly.
+
+\lead{Proposition.} Suppose $0<w_i\le1$ and $F(s)=\sum_i w_i^s$ is finite for every real $s>1$. Then the values $F(2),F(3),\ldots$ determine $F(s)$ for every such $s$. In particular this applies to $H_{G,N}$ and to the limiting graph power sums of Sections 2--12, omitting zero weights.
+
+\lead{Proof.} For nonintegral $s>1$ put $m=\lceil s\rceil$ and $\alpha=m-s$. For each $j\ge0$ form the finite combination of integer measurements
+\[
+ B_j=\sum_{\ell=0}^j(-1)^\ell\binom j\ell F(m+\ell)
+     =\sum_i w_i^m(1-w_i)^j\ge0 .
+\]
+Put $c_0=1$ and $c_{j+1}=c_j(j+\alpha)/(j+1)$. The binomial series gives $\sum_{j\ge0}c_j(1-w)^j=w^{-\alpha}$ for $0<w\le1$. Summing nonnegative terms in either order gives
+\[
+ \boxed{\displaystyle F(s)=\sum_{j\ge0}c_j B_j.}
+\]
+For example, $F(3/2)$ begins with $F(2)+\tfrac12(F(2)-F(3))+\tfrac38(F(2)-2F(3)+F(4))+\cdots$. This is an identity for exact data. Subtracting nearly equal measurements can amplify sampling error.\done
+
+The star on five vertices has relative degrees $1,1/4,1/4,1/4,1/4$, so $H_{G,5}(3/2)=3/2$. The independent test recovers this to within $10^{-8}$ using just the integer exponents $2,\ldots,66$.
+
+\sub{How general can the graph be?}
+Conversely, fix $w_1=1$ and any $w_x\in[0,1]$ for $x>1$ with $\sum_x w_x^s<\infty$ for all $s>1$. A single infinite simple graph with hub 1 realizes all these values simultaneously on its growing initial segments. For $x>1$ join $x$ to $y$ precisely when
+\[
+ y\ge2^x \quad\text{and}\quad
+ \floor{w_x y}>\floor{w_x(y-1)} .
+\]
+For $N\ge2^x$ the number of children of $x$ is $\floor{w_xN}-\floor{w_x(2^x-1)}$. Otherwise it is zero. Dividing by $N$ gives a quantity bounded by $w_x$ and converging to it. Each label has at most $1+\log_2N$ smaller neighbors including the hub. Their normalized $s$-power sum is at most $N^{1-s}(1+\log_2N)^s\to0$. The norm argument of Section 2 now proves the claim. In a minimum sieve, divisibility restricts these choices exactly as in Theorem 6 for the stated parent class.
+
+\chapterhead{D}{Further checks and variants}
+\sub{Checks on the graph experiments}
+For the full graph, the exact values of $Z_{N,0}(2)$ at $N=100,1000,10^4,10^6$ are $1.8648$, $1.720474$, $1.66206398$ and $1.6454476621$. The limit is $\zeta(2)\approx1.64493407$ \cite{dlmf}. At $N=15$ the sums of squared degrees are $382,298,290,284,240$ for the full graph, the stage after 2, least prime, least prime with 6 reassigned to 3, and the square rule of Appendix C, respectively. At one million labels we obtain
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Walk & Sum of squared row masses & Distance to $Q$\\
+\midrule
+All edges, or original waits & 1,645,447,662,100 & 0.000307416841\\
+Least-prime assignment & 1,284,801,773,036 & 0.213003194672\\
+Best assignment in Theorem 7 & 1,250,292,256,876 & 0.191885441815\\
+Reciprocal waits & $4N^2\sum_{x\le N}x^{-2}$ & 0.000000607927\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Changing the transition probabilities}
+Give every retained edge weight one and put diagonal mass $m_x-d_x$ at $x$ for any $m_x\ge d_x$. Normalize each row to obtain a transition matrix. Symmetry of the weights gives stationary probabilities proportional to $m_x$. Choosing original degrees preserves every stationary coincidence law of the unpruned graph. Choosing $m_x=2N/x$ is feasible on the completed graph by the prime degree bound and the composite degree two. It gives the exact zeta law conditioned on $x\le N$. Its distance is the missing tail, a lower bound for every law supported on $[1,N]$. These weights encode the reciprocal law by design.
+
+\sub{Finite comparison with the common-divisor count}
+For $k\ge2$, $R=\lceil\sqrt N\rceil$ and $m=\lceil\log_2N\rceil$, the finite comparison in \texttt{Zeta.lean} gives, after division by $N^k$,
+\[
+ \frac{1}{N^k}\sum_{x\le N}\left|d_{N,0}(x)^k-\floor{N/x}^k\right|
+ \le\frac{3k(2R+2)(m+1)}N .
+\]
+Here $d_{N,0}$ denotes degree on the full graph. The bound tends to zero for fixed $k$. The verifier also counts the first seven least-prime classes in a period of length $510510$ for \eqref{eq:expanded}.
+
+\sub{A finite test of the matching argument}
+On $[25,36)$ with rows $2,3,5$, the verifier obtains exactly 84 feasible quota vectors by assigning targets one at a time and allowing them to be skipped. Independently, it tests all $12^3$ vectors against the seven nonempty row subsets. The sets agree exactly.
+
+\sub{A qualification about zeros}
+For finite $r$, put $B_r(s)=1+\sum_{i\le r}b_i^s-W_r^s$. The factor multiplying $\zeta(s)$ in \eqref{eq:family} is nonzero for $\Re s>0$. Hence $F_r-B_r$ and $\zeta$ have the same zeros with multiplicity in $0<\Re s<1$. For example, $F_1(\rho)=1$ at every nontrivial zeta zero $\rho$. Theorem 1 uses only real $s>1$.
+
+\partline{evidence}{Evidence and prior work}{Section 16 separates the computations from the written arguments. Section 17 identifies the results used from earlier work.}
+\chapterhead{16}{Verification index}\label{sec:evidence}
+\lead{Scope of the checks.} The \href{https://github.com/kummahiih/prime-sieve-functions/tree/3753a1bb6ef0cfbb17f7b77c6773a676a8f51070}{Lean sources at \texttt{3753a1bb6e}} target Lean 4.34.0. The statements below specify what the kernel checks. The graph limits and the minimax rate have written proofs. The journal's v3 TCB-2 record covers the Python verifier at \href{\codeurl}{\texttt{99f171f}}. Its output is unchanged.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
+\toprule
+Claim & Finite or numerical evidence & Argument in this paper\\
+\midrule
+1 and 1A & Lean checks the decoder, rank contraction and conditional threshold over all stages. & Sections 2--4 supply the graph order, real intervals and infinite case.\\
+1B & Lean checks finite transfers, paired misses, nearest means and a weighted risk bound. & Appendix E proves the gap, variance bound, amplification and labelled lower bound.\\
+Finite example & Python checks the inputs. Separate v4 Lean proofs check the integer arithmetic. & Appendix F orders the degrees and proves concentration after sorting.\\
+2--5 & Lean covers finite counts, integer moments, expression bounds and load comparisons under their hypotheses. & Sections 5--11 and Appendix B give limits, scaling, graph witnesses and convexity.\\
+6 & Lean reduces the slot inequalities and checks the slack calculation. & Section 12 uses periodicity, Hall's theorem and density convergence.\\
+7 and 8 & Lean gives conditional event and quota lemmas. Python encloses the signs, distances and root. & Sections 13--15 choose the events, optimize the limit and justify the enclosures.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Which hypotheses enter the decoder?}
+\lead{Walk.} \texttt{Sieve.Prune.Walk.hub\_law} assumes $N\ge2$, a symmetric matrix of natural numbers, first row sum $N-1$ and a positive integer walker count. It proves positive agreement mass and the reciprocal hub identity.
+
+\lead{Decoder.} \texttt{Sieve.Prune.Decode.correct} assumes \texttt{Prefix} on integer data after common scaling. Each processed prime $t$ has $R=at$ and leaves $R-a$. At the boundary, $R=ap=bq>0$ for primes $p<q$. The decoder returns the processed list and $(p,q)$. Section 3 supplies this prefix. The inequality $q<2p$ enters the separate identification of the first two survivors.
+
+\lead{Correction.} \texttt{SieveRank.sharp} assumes finite $r<t$, $k\ne0$ and a width-$L$ \texttt{Transition} at every intermediate step. The preceding slots agree. On the remaining slots the old weights are $W/n_j$ with nondecreasing $n_j$, $n_0=p>1$, $W>0$. The new weights start at $W/p$ and continue with $W(p-1)/(p n_{\sigma(j)})$ for strictly increasing $\sigma$ with $\sigma(0)>0$. For common-scaled integer weights raised to $k$, no report fits both stages with $e$ errors and $d$ erasures exactly when $L\ge r+2+2e+d$.
+
+\lead{Occupancy.} \texttt{Sieve.Prune.Occupancy.strict\_transfer} assumes finite lists of natural pairs (transferred mass, count change) with equal positive total transferred mass. If each head gain satisfies $z\,\mathrm{gain}\le A\,\mathrm{mass}$ and each tail loss satisfies $z\,\mathrm{loss}\ge B\,\mathrm{mass}$ with $A<B$, total gain is smaller than total loss. Appendix E treats real masses on countably many locations.
+
+\clearpage\phantomsection\pdfbookmark[2]{Prefix separation and batch risk in Lean}{formal}
+\sub{From two reports to all stages}
+Use zero-based non-hub slots. At each slot let $A_i,B_i$ be the admissible reports for two candidates. Suppose each set has a chosen witness, with the $A_i$ witness also in $B_i$ for $i<b$. A common report has at most $e$ violations per candidate and at most $d$ marked erasures, counted separately.
+
+\lead{Short reports.} \texttt{SieveRank.Prefix.splice} constructs a common report if $L\le b+2e+d$. After the shared prefix, use $e$ choices from $A$, erase $d$ entries and finish with choices from $B$, truncating to $L$.
+
+\lead{Separation.} \texttt{SieveRank.Prefix.sharp\_bands} assumes in addition that $A_i\cap B_i=\varnothing$ for $b\le i<L$. A common report is impossible exactly when $L\ge b+1+2e+d$.
+
+\lead{All alternatives.} \texttt{SieveRank.Family.threshold} compares a finite $r$ with every $t\ne r$, including $\infty$. Under the preceding witness and separation conditions with $b=\min(r,t)+1$, stage $r$ is identifiable exactly when $L\ge r+2+2e+d$. The largest shared length occurs against any later stage.
+
+\lead{Full pruning.} \texttt{SieveRank.Family.no\_finite\_endpoint} rules out identification of $\infty$ whenever one finite rival shares a legal witness at each of the $L$ slots. Section 4 supplies such a rival for every $L$.
+
+\sub{Where the relative tolerance enters}
+\lead{One step.} \texttt{SieveRank.Family.contraction} takes natural data with $0<n\le m$, $an=W$ and $bmp=W(p-1)$. It proves $p^k b^k\le(p-1)^k a^k$, with equality if $m=n$. Section 4.2 identifies the surviving denominators that give equality.
+
+Write $C=(p-1)^k$, $D=p^k$ and scale the raw ratios to integers $x_i,y_i$. For tolerance $h/H$ with $H>0$, the integer report band for $x_i$ runs from $\max(0,H-h)x_i$ to $(H+h)x_i$. The two sequences agree before slot $b$.
+
+\lead{Strict tolerance.} \texttt{SieveRank.Prefix.relative\_sharp} assumes $x_i>0$ and $Dy_i\le Cx_i$ on the remaining slots. If $(D+C)h<(D-C)H$, the sharp length is $b+1+2e+d$.
+
+\lead{Contact.} \texttt{SieveRank.Prefix.relative\_boundary} assumes $Dy_b=Cx_b$. If $(D+C)h\ge(D-C)H$, a common report exists at that length. The lower endpoint for $x_b$ works for both candidates. The general separation lemma above also allows real report sets.
+
+\sub{What the batch decoder proves with integer data}
+\lead{Two misses.} \texttt{Sieve.Prune.Batch.miss\_pair} proves $(S-a-b)^L S^L\le (S-a)^L(S-b)^L$. For $a+b\le S$ and $S>0$, division by $S^{2L}$ gives the joint miss bound for masses $a/S,b/S$.
+
+\lead{Ties.} \texttt{Sieve.Prune.Batch.nearest} returns the smallest index minimizing distance from a reading $y$ among candidate means $m_0,\ldots,m_J$.
+
+Assume $m_0\ge\cdots\ge m_J$, target $s\le J$, and gaps at least $g>0$ to its existing neighbors. The true mean $u$ equals $m_s$ for $s<J$ and may be any $u\le m_J$ for $s=J$. Use common integer units for readings, means and gaps.
+
+\lead{Deviation.} \texttt{Sieve.Prune.Batch.deviation} shows that an error requires $2|y-u|\ge g$. At $s=J$ it requires $2y\ge2u+g$.
+
+\lead{Risk.} \texttt{Sieve.Prune.Batch.risk} multiplies by natural masses $w_y$ on a finite list and sums to give $g^2\sum_{\rm errors}w_y\le4\sum_y w_y(y-u)^2$. Appendix E supplies the probabilistic inputs and the asymptotic bounds.
+
+\clearpage
+\sub{Which calculations survive the passage to a finite graph?}
+\lead{Degree inputs.} \texttt{Sieve.FiniteInputs.rank\_inputs} evaluates the three formulas at $N=1000$ in Appendix F and their minimum gap 33.
+
+\lead{Squared norm.} \texttt{Sieve.FiniteInputs.squared\_norm} evaluates the initial sum as $1{,}720{,}474$ using divisor pairs through 31 at $N=1000$.
+
+\lead{Tail bound.} \texttt{Sieve.FiniteInputs.taylor\_certificate} checks the strict inequality in F.3 after multiplication by the common denominator and $67^2$. Appendix F relates the polynomial to the exponential.
+
+\lead{Products.} Given a prime $\ell\le N$ with $\ell^2>N$, \texttt{Sieve.Prune.optimize\_frame} gives an optimal symmetric sieve term retaining the hub, with two products per active prime and two more for the hub.
+
+\lead{Slot reduction.} \texttt{Sieve.Prune.hall\_rows} takes any finite block and slot lists. Capacity covers the length of every slot sublist exactly when it covers the full multiplicities of every selection of rows. The block in Section 12 has distinct targets.
+
+\lead{Slack.} \texttt{Sieve.Prune.block\_slack} works over natural numbers. With $P>0$, demand $D$, observed count $O$ and scaled expectation $E$, its hypotheses $(k+1)DP\le kE$, $E\le OP+P^2$ and $(k+1)P^2\le E$ imply $D\le O$.
+
+\lead{Prime loads.} \texttt{Sieve.Prune.majorization} assumes a proper non-unit divisor at each composite and pairs of primes in strictly increasing columns. The left column is an initial prime segment, entrywise bounded by the right. The right column's assigned count is at most the left column's least-prime count.
+
+\sub{What do the event comparisons establish?}
+\lead{Common inputs.} On $L$ positions take nonincreasing natural lists $u,v$ with every prefix sum of $u$ bounded by that of $v$. Replace the first two entries of $v$ by $m,v_1+v_2-m$ (natural subtraction), obtaining $v(m)$. Require $v_1+v_2\le2m$ and $F+\sum_i v(m)_i^k=A+B$. Here $F$ is fixed mass, $A,B$ are the candidate event and complement numerators, and $A'$ is the competitor event numerator.
+
+\lead{Lower case.} \texttt{Sieve.Prune.low\_certificate} additionally requires $u_1\le m\le v_1$ and $A\le A'$.
+
+\lead{Upper case.} \texttt{Sieve.Prune.high\_certificate} additionally requires $L\ge2$, $m\le u_1$ and $A+u_1^k\le A'+m^k$.
+
+Both prove $A(F+\sum_i u_i^k)\le A'(A+B)$. Section 13 identifies the events. Section 15 checks the signs for the specific candidates at one million vertices.
+
+\lead{Transfer count.} \texttt{Sieve.Schedule.million\_floor} assumes a natural quota $Q$ starting at $Q_0=Q_1=0$ with increments zero or one. If $6408582849<100000(Q_{166666}+1)$ and $100000Q_{166666}\le6408582881$, the transfer count at $10^6$ is $64085$.
+
+\sub{How to inspect the evidence}
+The bundle pairs \texttt{claim-mappings.json} with \texttt{evidence/declarations.json}. The latter gives Lean's signatures, source lines and axiom dependencies. Generic graph algebra is infrastructure. Run \texttt{bash check-lean.sh} to build and replay all 26 project modules. Run \texttt{python3 -I -S -B verify\_sieve\_family.py} separately and compare with \texttt{expected-output.txt}.
+
+
+\clearpage\chapterhead{17}{Relation to prior work}
+\sub{Divisibility and recovery}
+Shekatkar, Bhagwat and Ambika \cite{graph} study the divisibility network. For the graph including 1, Abiya and Ambika \cite[Theorem 1]{primes} give $d_x=\floor{N/x}+\tau(x)-2$. The stationary degree law \cite{markov} gives Section 5. Golomb \cite{golomb} studies the law proportional to $n^{-s}$.
+
+Sections 3 and 4 recover the boundary between processed rows and surviving integers from ranked ratios. The Euler product identity holds for any chosen set of primes and supplies no new constraint on zeta zeros.
+
+\sub{Least prime factors and moments}
+Lichtman and Pomerance \cite[pp.~3--4, Remark 2.3]{lichtman} give the prime weights $g(p)=b(p)$ and their telescoping sum. Independence gives the collision sum $\sum_p b(p)^k$. Section 8 derives its finite correction. Theorem 3 uses Mertens' estimates \cite{mertens} as the exponent approaches one.
+
+Moment determination on a compact interval is classical \cite{moments}. The interpolation in Appendix C uses all integer exponents. Theorem 1 uses ranks at one fixed exponent.
+
+\sub{Errors, sampling and anonymous outcomes}
+McEliece \cite[Section 9.7, Theorem 9.11, p.~267]{coding} gives a sufficient condition for correcting errors and erasures in terms of minimum distance. Section 4 calculates the separation of the sieve ratios and the exact relative tolerance at the shortest prefix. Han, Jiao and Weissman \cite{unlabelled} estimate a distribution up to permutation. Here the unknown is a single stage.
+
+There is a direct link between the occupancy count \cite{urns} and uniformity testing. Diakonikolas et al.\ \cite{identity} use empirical total variation from the uniform law on $n$ points. For $L\le n$ draws, each occupied point has frequency at least $1/n$, so the total deficit is exactly $1-K/n$ for $K$ distinct outcomes. Our alphabet is countable and the candidate laws are nonuniform.
+
+Pensia, Jog and Loh \cite{binary} study the sample cost of testing two specified laws. Appendix E.5 compares just the two stages on either side of $P$. The additional step in E.3--E.4 is to choose a single batch size for which the distinct count separates \emph{every} successive pair through $P$ at that order of cost, with one decision covering all $r\ge J$. We claim neither priority for occupancy testing nor an optimal leading constant.
+
+\sub{Selection and deterministic realization}
+Artstein \cite{artstein} characterizes distributions of selections of random sets by capacity inequalities. The auction formulation of Alaei et al.\ \cite{alaei} gives the same inequalities for independent activation with probabilities $1/p$ (Section 10). Priority in increasing order gives the least-prime vector.
+
+Theorem 6 constructs a single deterministic choice for all cutoffs, subject to $p^2\le n$ and the prescribed densities. Periodicity supplies slack for Hall's theorem \cite{hall} on successive blocks. Theorems 7 and 8 use majorization \cite{major} to optimize the two-walker law.
+
+\sub{Authorship and tools}
+The author proposed the divisibility walk and ordered pruning. OpenAI's ChatGPT and Codex assisted substantially with the analysis, proofs, literature search, software, verification and writing, including the reconstruction, error bounds and sampling arguments.
+
+\clearpage\chapterhead{}{References}
+\begingroup\small
+\renewcommand{\refname}{\vspace{-28pt}}
+\begin{thebibliography}{10}\raggedright
+\setlength{\itemsep}{2.8pt}\setlength{\parskip}{0pt}
+\bibitem{graph} S.~M. Shekatkar, C. Bhagwat and G. Ambika.
+\emph{Divisibility patterns of natural numbers on a complex network}.
+Scientific Reports \textbf{5} (2015), 14280.
+\doi{10.1038/srep14280}.
+\bibitem{primes} R. Abiya and G. Ambika.
+\emph{Patterns of primes and composites on divisibility graph}.
+\href{https://arxiv.org/abs/2010.12153}{arXiv:2010.12153} (2020).
+\bibitem{markov} D.~A. Levin and Y. Peres, with contributions by E.~L. Wilmer.
+\emph{Markov Chains and Mixing Times}.
+Second edition, American Mathematical Society, 2017, Example 1.12.
+\doi{10.1090/mbk/107}.
+\bibitem{golomb} S.~W. Golomb.
+\emph{A class of probability distributions on the integers}.
+Journal of Number Theory \textbf{2} (1970), 189--192.
+\doi{10.1016/0022-314X(70)90018-1}.
+\bibitem{lehmer} J.~C. Lagarias, V.~S. Miller and A.~M. Odlyzko.
+\emph{Computing $\pi(x)$: the Meissel--Lehmer method}.
+Mathematics of Computation \textbf{44} (1985), 537--560.
+\doi{10.1090/S0025-5718-1985-0777285-5}.
+\bibitem{grayson} D.~R. Grayson.
+\emph{Reduction theory using semistability}.
+Commentarii Mathematici Helvetici \textbf{59} (1984), 600--634.
+\doi{10.1007/BF02566369}.
+\bibitem{major} A.~W. Marshall, I. Olkin and B.~C. Arnold.
+\emph{Inequalities: Theory of Majorization and Its Applications}.
+Second edition, Springer, 2011. \doi{10.1007/978-0-387-68276-1}.
+\bibitem{dlmf} National Institute of Standards and Technology.
+\emph{Digital Library of Mathematical Functions}. \href{https://dlmf.nist.gov/help/cite}{Release 1.2.9, 15 December 2026}.
+NIST resource \doi{10.18434/M3167}. Equations
+\href{https://dlmf.nist.gov/25.2.E1}{25.2.1},
+\href{https://dlmf.nist.gov/25.2.E4}{25.2.4},
+\href{https://dlmf.nist.gov/25.6.E1}{25.6.1},
+\href{https://dlmf.nist.gov/27.2.E3}{27.2.3} and
+\href{https://dlmf.nist.gov/27.4.E3}{27.4.3}.
+\bibitem{mertens} H.~L. Montgomery and R.~C. Vaughan.
+\emph{Multiplicative Number Theory I. Classical Theory}.
+Cambridge University Press, 2006, Theorem 2.7(b) and (e).
+\doi{10.1017/CBO9780511618314}.
+\bibitem{hall} P. Hall.
+\emph{On representatives of subsets}.
+Journal of the London Mathematical Society \textbf{10} (1935), 26--30.
+\doi{10.1112/jlms/s1-10.37.26}.
+\bibitem{artstein} Z. Artstein.
+\emph{Distributions of random sets and random selections}.
+Israel Journal of Mathematics \textbf{46} (1983), 313--324.
+\doi{10.1007/BF02762891}.
+\bibitem{lichtman} J.~D. Lichtman and C. Pomerance.
+\emph{The Erdős conjecture for primitive sets}.
+Proceedings of the American Mathematical Society, Series B \textbf{6} (2019), 1--14.
+\doi{10.1090/bproc/40}. See $g$ on p.~3 and the unnumbered sum in Remark 2.3 on p.~4.
+\bibitem{alaei} S. Alaei, H. Fu, N. Haghpanah, J. Hartline and A. Malekian.
+\emph{Efficient computation of optimal auctions via reduced forms}.
+Mathematics of Operations Research \textbf{44} (2019), 1058--1086.
+\doi{10.1287/moor.2018.0958}. See pp.~1067, 1070--1071.
+\bibitem{moments} F. Hausdorff.
+\emph{Summationsmethoden und Momentfolgen. I}.
+Mathematische Zeitschrift \textbf{9} (1921), 74--109.
+\doi{10.1007/BF01378337}.
+\bibitem{coding} R.~J. McEliece.
+\emph{The Theory of Information and Coding}.
+Second edition, Cambridge University Press, 2002, Section 9.7, Theorem 9.11, p.~267.
+\doi{10.1017/CBO9780511606267}.
+\bibitem{urns} A. Ben-Hamou, S. Boucheron and M.~I. Ohannessian.
+\emph{Concentration inequalities in the infinite urn scheme for occupancy counts and the missing mass, with applications}.
+Bernoulli \textbf{23} (2017), 249--287. \doi{10.3150/15-BEJ743}.
+\bibitem{unlabelled} Y. Han, J. Jiao and T. Weissman.
+\emph{Local moment matching: A unified methodology for symmetric functional estimation and distribution estimation under Wasserstein distance}.
+\href{https://arxiv.org/abs/1802.08405}{arXiv:1802.08405} (2018).
+\bibitem{identity} I. Diakonikolas, T. Gouleakis, J. Peebles and E. Price.
+\emph{Sample-Optimal Identity Testing with High Probability}.
+ICALP 2018, LIPIcs \textbf{107}, 41:1--41:14. \doi{10.4230/LIPIcs.ICALP.2018.41}.
+\bibitem{binary} A. Pensia, V. Jog and P.-L. Loh.
+\emph{The Sample Complexity of Simple Binary Hypothesis Testing}.
+\href{https://arxiv.org/abs/2403.16981}{arXiv:2403.16981} (2024).
+\end{thebibliography}
+\endgroup
+\label{endpage}
+\end{document}
