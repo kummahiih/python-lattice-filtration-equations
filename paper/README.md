@@ -161,9 +161,25 @@ The script uses only the standard library, makes no network requests and writes 
 
 ## Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains
 
-**Revision 3 · Draft for review · 23 December 2026** · [PDF](arithmetic-control-v3/arithmetic-flag-control-v3.pdf) · [Lean proofs and replay guide](arithmetic-control-v3/README.md) · [LaTeX](arithmetic-control-v3/arithmetic-flag-control-v3.tex)
+Pauli Rikula · [Published v4](https://certxiv.org/abs/certxiv:2612.00067v4) · [Published v3](https://certxiv.org/abs/certxiv:2612.00067v3) · [v4 PDF](arithmetic-control-v4/arithmetic-flag-control-v4.pdf) · [Standalone proofs and checks](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5)
 
-The draft gives a bounded search at every slope threshold. Lean checks the reduction from local witnesses to the least tuple, distinct subgroup counts and ambient lifts. Section 9.2 identifies the geometric inputs. The published v2 files and their replay record remain available below.
+### Version 4
+
+[certXiv:2612.00067v4](https://certxiv.org/abs/certxiv:2612.00067v4) earned **TCB-0**. The [Lean 4.34.0 replay](https://certxiv.org/objects/verifications/job-4b130bac6351/YBX7CYK3H5QOZ2TE3JQKF2L775/report.json) checked the [standalone proof repository](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5) and ran all three Python checks.
+
+[LaTeX](arithmetic-control-v4/arithmetic-flag-control-v4.tex) · [Claim mappings](arithmetic-control-v4/arithmetic-v4-claims.json) · [Build and replay](arithmetic-control-v4/README.md) · [Lean statements](https://github.com/kummahiih/arithmetic-flag-control-lean/blob/d8b218869bb19c357bb43aade12db5f62ae6e9b5/lean/AClaims.lean)
+
+Section 9 represents a marked flag by the roots of a category equation. It gives the two-pass algorithm, the reverse construction and the shortest possible word length. A second equation encodes individual realizing subgroups. The complete cubic flag has five stages including zero and twelve minimizers of index 24.
+
+### Version 3
+
+[certXiv:2612.00067v3](https://certxiv.org/abs/certxiv:2612.00067v3) earned **TCB-0**. Its [verification report](https://certxiv.org/objects/verifications/job-fbc7471fc98e/BBIDU5NYWWVF32QIJLOCEXGHGD/report.json) covers the [v3 source at `b7c4ba89bc7e`](https://github.com/kummahiih/python-lattice-filtration-equations/tree/b7c4ba89bc7e90e37776dccde0c77d6605c20f75).
+
+[PDF](arithmetic-control-v3/arithmetic-flag-control-v3.pdf) · [Lean proofs and replay guide](arithmetic-control-v3/README.md) · [LaTeX](arithmetic-control-v3/arithmetic-flag-control-v3.tex) · [Article BibTeX](https://certxiv.org/cite/certxiv:2612.00067v3.bib)
+
+Version 3 bounds the search at every slope threshold. Lean checks the reduction from local witnesses to the least tuple, distinct subgroup counts and ambient lifts. Section 9.2 identifies the geometric inputs.
+
+### Version 2
 
 Pauli Rikula · Version 2 · 13 December 2026
 

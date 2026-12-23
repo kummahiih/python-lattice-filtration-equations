@@ -1,0 +1,588 @@
+{
+  "claim_mappings": [
+    {
+      "key": "canonical-criterion",
+      "statement": "The canonical filtration is the unique saturated chain with semistable successive quotients and strictly increasing multiplicative slopes. Equal slopes do not create an extra stage.",
+      "quote": "By the classical canonical-filtration theorem, the canonical filtration is the unique saturated filtration with semistable successive quotients of strictly increasing slopes. In particular, no extra stage is inserted between equal slopes. See Grayson \\cite[Theorem~1.18, Definitions~1.19--1.20 and Corollary~1.30, pp.~609--613]{grayson1984}, who uses logarithmic slopes, and Coulangeon--Nebe \\cite[Theorem~1.5 and Definition~1.6]{coulangeonNebe2020}.",
+      "dependencies": [],
+      "assumptions": [
+        "A positive-rank Euclidean lattice with the induced metric on subgroups and orthogonal projection on saturated quotients."
+      ],
+      "invalidated_by": "A second saturated chain with these properties on the same lattice would contradict uniqueness.",
+      "references": [
+        "grayson1984",
+        "coulangeonNebe2020"
+      ],
+      "background": [
+        "stuhler1976",
+        "stuhler1977",
+        "casselman2004"
+      ]
+    },
+    {
+      "key": "hermite-classification",
+      "statement": "Every finite-index subgroup of the integral coordinate lattice has exactly one normalized column Hermite chart. Its pivot product equals the subgroup index.",
+      "quote": "\\proofsrc{ChartSubgroups}{classified} and \\proofsrc{IndexCharts}{charts\\_mem} identify finite-index subgroups with normalized charts.",
+      "dependencies": [],
+      "assumptions": [
+        "A fixed integral basis and a subgroup with finite index."
+      ],
+      "invalidated_by": "Two distinct normalized charts spanning the same subgroup, or a mismatch between the pivot product and a coset count, would refute the claim.",
+      "declaration": "ArithmeticFlagControlResults.hermite_classification",
+      "background": [
+        "baakeZeiner2017"
+      ]
+    },
+    {
+      "key": "projected-blocks",
+      "statement": "In a basis adapted to the flag, the ith projected quotient has Gram matrix B_iᵀ Q_i B_i and squared covolume q_i² D_i. Entries in earlier blocks disappear under projection.",
+      "quote": "\\textbf{Lemma 3.1 (projected blocks).} In an integral adapted basis, let \\(H\\) be the upper triangular column Hermite normal form of \\(M\\). Partition \\(H\\) at the ranks \\(s_i\\) and write \\(B_i\\) for its square diagonal blocks and \\(q_i=\\det B_i\\). Let \\(Q_i\\) be the Gram matrix of \\(L_i\\) in the projected adapted basis. Then the quotient \\(M_i/M_{i-1}\\) has Gram matrix \\(B_i^T Q_i B_i\\). Its squared covolume is \\(q_i^2D_i\\), and the index of \\(M\\) is the product of the \\(q_i\\).",
+      "dependencies": [
+        "hermite-classification"
+      ],
+      "assumptions": [
+        "A rational flag and an adapted integral basis.",
+        "The quotient metric is induced by orthogonal projection away from the preceding real subspace."
+      ],
+      "invalidated_by": "A change to an earlier off-block entry that changes the projected Gram matrix while the diagonal block stays fixed would contradict the formula."
+    },
+    {
+      "key": "realization-criterion",
+      "statement": "A finite-index restriction realizes the prescribed flag exactly when all projected blocks are semistable and the strict comparisons in (1) hold at each adjacent pair.",
+      "quote": "\\textbf{Theorem 3.2 (classification and counting).} A finite-index sublattice \\(M\\) realizes the flag if and only if all its projected blocks are semistable and its block indices satisfy\n\n\\begin{equation*}\n(q_i^2D_i)^{r_{i+1}}<(q_{i+1}^2D_{i+1})^{r_i}\n\\quad(1\\le i< \\ell).\\tag{1}\n\\end{equation*}",
+      "dependencies": [
+        "canonical-criterion",
+        "projected-blocks"
+      ],
+      "assumptions": [
+        "The flag is rational and all successive ranks are positive.",
+        "Semistability admits ties inside a block."
+      ],
+      "invalidated_by": "A restriction passing these tests with an extra canonical stage, a missing stage or a different stage would disprove sufficiency."
+    },
+    {
+      "key": "extension-count",
+      "statement": "Fixing the intersection with A and the image in P/A leaves [A:A′] raised to the rank of P/A possible subgroups. Each has index [A:A′][P/A:B′].",
+      "quote": "\\textbf{Lemma 3.3 (intrinsic extension count).} Let \\(A\\) be a saturated subgroup of a free abelian group \\(P\\) of finite rank, and \\(B=P/A\\). Fix finite-index \\(A'\\) in \\(A\\) and \\(B'\\) in \\(B\\). The subgroups \\(M\\) of \\(P\\) whose intersection with \\(A\\) is \\(A'\\) and whose projected image in \\(B\\) is \\(B'\\) are in bijection with the sections of the projection of the inverse image of \\(B'\\) modulo \\(A'\\) onto \\(B'\\). Their number is\n\n\\begin{equation*}\n[A:A']^{\\mathrm{rank}(B)}.\n\\end{equation*}\n\nEvery such subgroup has index \\([A:A'][B:B']\\) in \\(P\\).",
+      "dependencies": [],
+      "assumptions": [
+        "P is a free abelian group of finite rank, A is saturated and the prescribed subgroups have finite index in A and P/A."
+      ],
+      "invalidated_by": "A failure of the correspondence between these subgroups and sections of the split sequence would invalidate this count.",
+      "background": [
+        "forstFukshansky2024"
+      ]
+    },
+    {
+      "key": "tuple-multiplicity",
+      "statement": "For fixed ordered indices satisfying (1), the number of accepted charts is the product over blocks of the local counts times q_i raised to the number of columns after block i.",
+      "quote": "For a prescribed positive tuple \\(q\\) satisfying these inequalities, the number of realizations with that tuple is\n\n\\begin{equation*}\nW(q)=\\prod_{i=1}^{\\ell} S_i(q_i)q_i^{n-s_i}.\\tag{2}\n\\end{equation*}",
+      "dependencies": [
+        "realization-criterion"
+      ],
+      "assumptions": [
+        "Each local test depends only on its normalized diagonal block.",
+        "The local counts use distinct subgroups. In Lean they count charts passing the supplied test."
+      ],
+      "invalidated_by": "A dependency between two free residue choices, or a residue choice that changed a local test, would break the product.",
+      "declaration": "ArithmeticFlagControlResults.tuple_multiplicity"
+    },
+    {
+      "key": "fixed-index-count",
+      "statement": "At a prescribed positive index m, summing W(q) over admissible ordered tuples of product m counts each realizing subgroup once.",
+      "quote": "Consequently the number \\(N(m)\\) of realizations at total index \\(m\\) is the sum of \\(W(q)\\) over all ordered positive tuples of product \\(m\\) satisfying the strict inequalities.",
+      "dependencies": [
+        "tuple-multiplicity",
+        "hermite-classification"
+      ],
+      "assumptions": [
+        "The local tests represent semistability for the geometric application.",
+        "For the formal count the block data and tests are supplied."
+      ],
+      "invalidated_by": "An accepted subgroup omitted from the enumeration or counted under two different tuples would contradict the sum.",
+      "declaration": "ArithmeticFlagControlResults.fixed_index_count"
+    },
+    {
+      "key": "row-minor-sum",
+      "statement": "The squared oriented minors sum to at least k+1 given a nonzero pivot, the row identities and a zero total row sum.",
+      "quote": "For Lemma~4.1, \\proofsrc{RootRowSum}{minor\\_bound} derives the sum-of-squares bound from a nonzero pivot, an alternating row-additive form, a zero row sum and the orientation of replacement minors. The existence of the pivot and the Cauchy--Binet identity are used in the paper.",
+      "dependencies": [],
+      "assumptions": [
+        "The pivot rows are distinct. The supplied alternating row-additive form gives the pivot and the signed replacements, whose supports occur in the sum."
+      ],
+      "invalidated_by": "A pivot for which one of its rows admits no nonzero outside replacement under these hypotheses would contradict the bound argument.",
+      "declaration": "RootRowSum.minor_bound"
+    },
+    {
+      "key": "root-minors",
+      "statement": "The root lattice A_n has squared covolume n+1. Every subgroup of rank k has squared covolume at least k+1.",
+      "quote": "\\textbf{Lemma 4.1 (a strictly stable target).} Let \\(T=I+J\\), where \\(J\\) is the all-ones matrix of size \\(n\\). This is the Gram matrix of the root lattice \\(A_n\\) in the basis \\(e_i-e_{n+1}\\). Its determinant is \\(n+1\\), and every rank-\\(k\\) subgroup has squared covolume at least \\(k+1\\).",
+      "dependencies": [
+        "row-minor-sum"
+      ],
+      "assumptions": [
+        "The basis vectors are e_i minus e_(n+1), with the standard Euclidean metric.",
+        "The subgroup is represented by independent integer columns."
+      ],
+      "invalidated_by": "A rank-k subgroup with Gram determinant below k+1 would violate the Cauchy–Binet lower bound."
+    },
+    {
+      "key": "uniform-margin",
+      "statement": "For 1 ≤ k < n the ratio (k+1)^n / (n+1)^k is at least 4/3. Equality occurs at n = 2 and k = 1.",
+      "quote": "\\textbf{Uniform margin.} In every proper positive rank we have\n\\[\n                 \\frac{(k+1)^n}{(n+1)^k}\\ \\ge\\ \\frac{4}{3}\n                 \\qquad(1\\le k<n).\n\\]\nThe constant is sharp at \\(n=2,\\ k=1\\).",
+      "dependencies": [],
+      "assumptions": [
+        "n and k are integers with 1 ≤ k < n."
+      ],
+      "invalidated_by": "An admissible pair with 3(k+1)^n below 4(n+1)^k would violate the bound.",
+      "declaration": "ArithmeticFlagControlResults.uniform_margin"
+    },
+    {
+      "key": "perturbation-margin",
+      "statement": "The single choice ε = 1/(16n²) satisfies the numerical perturbation inequality in Theorem 4.2 for every proper positive rank simultaneously.",
+      "quote": "One may always use \\(\\epsilon=1/(16n^2)\\). With this choice the condition on \\(t\\) becomes \\(t>8n^3\\sqrt{\\mathrm{tr}(G)}\\).\n\n\\textit{Proof.} Put \\(d=16n^2\\). For \\(1\\le k<n\\), Bernoulli's inequality gives\n\\[\n \\left(\\frac{d-1}{d+1}\\right)^{2kn}\n \\ge 1-\\frac{4kn}{d+1}>\\frac34.\n\\]\nCombining this with the uniform margin verifies the proposed choice. Larger values of \\(\\epsilon\\) satisfying the displayed strict comparisons can reduce the bound.",
+      "dependencies": [
+        "uniform-margin"
+      ],
+      "assumptions": [
+        "n is positive and the inequalities run over all integers k between 1 and n−1.",
+        "The Lean assertion is the integer inequality after clearing denominators."
+      ],
+      "invalidated_by": "If the perturbation factor to power 2kn reached the margin (k+1)^n / (n+1)^k in any proper rank, the proposed choice would fail.",
+      "declaration": "ArithmeticFlagControlResults.perturbation_margin"
+    },
+    {
+      "key": "stable-witness",
+      "statement": "Every positive-rank Euclidean lattice contains a strictly stable finite-index subgroup. Theorem 4.2 bounds its index by rounding a scaled change of basis to A_n.",
+      "quote": "\\textbf{Theorem 4.2 (constructive existence).} Every positive-rank Euclidean lattice \\(L\\) admits a strictly stable finite-index sublattice. In an integral basis with Gram matrix \\(G\\), choose a rational \\(\\epsilon\\) in (0,1) satisfying all the finitely many inequalities\n\n\\begin{equation*}\n\\left(\\frac{1+\\epsilon}{1-\\epsilon}\\right)^{2kn}\n<\\frac{(k+1)^n}{(n+1)^k}\n\\quad(1\\le k< n).\n\\end{equation*}\n\nFor any positive integer \\(t\\) strictly exceeding\n\n\\begin{equation*}\n\\frac{n\\sqrt{\\mathrm{tr}(G)}}{2\\epsilon},\n\\end{equation*}\n\none can construct such a subgroup with index at most\n\n\\begin{equation*}\nt^n(1+\\epsilon)^n\\sqrt{\\frac{n+1}{\\det G}}.\n\\end{equation*}",
+      "dependencies": [
+        "root-minors",
+        "perturbation-margin"
+      ],
+      "assumptions": [
+        "G is a real positive-definite Gram matrix in an integral basis.",
+        "The positive integer scale t strictly exceeds the displayed threshold."
+      ],
+      "invalidated_by": "A rounded basis satisfying the scale hypothesis but losing rank or admitting a proper subgroup of no larger slope would invalidate the construction."
+    },
+    {
+      "key": "scaled-search",
+      "statement": "Given one passing witness of index w, the least admissible index above the strict slope threshold lies between h and w d^s, where d is the least positive multiplier with w d^s ≥ h. Gaps in admissibility are allowed.",
+      "quote": "\\textbf{Corollary 4.3 (search above a slope threshold).}\nIn a block of rank \\(s\\) and squared covolume \\(D\\), write \\(S(q)\\) for its semistable count. Fix a threshold \\(\\lambda\\ge0\\) on the multiplicative slope, and let \\(w\\) be the index of any semistable witness. Set\n\\[\n h=\\left\\lfloor\\frac{\\lambda^s}{\\sqrt D}\\right\\rfloor+1,\\qquad\n d=\\left\\lceil (h/w)^{1/s}\\right\\rceil,\\qquad U=w d^s .\n\\]\nThen the first admissible index \\(g\\) with slope strictly above \\(\\lambda\\) satisfies\n\\[\n h\\ \\le\\ g=\\min\\{q\\ge h:S(q)>0\\}\\ \\le\\ U .\n\\]\nIn particular at most \\(U-h+1\\) indices need testing.",
+      "dependencies": [],
+      "assumptions": [
+        "The block has rank s > 0 and squared covolume D > 0.",
+        "Every positive integer dilate of the witness passes the local test.",
+        "Lean uses integer determinant data and the strict comparison of powers in Section 10.2."
+      ],
+      "invalidated_by": "If the scaled witness failed or the scan skipped an earlier admissible index in the interval, the endpoint or leastness assertion would fail.",
+      "declaration": "ArithmeticFlagControlResults.scaled_search"
+    },
+    {
+      "key": "greedy-arithmetic",
+      "statement": "From the local tests and scalable seeds the arithmetic solver computes a feasible tuple g. It is componentwise at most every accepted tuple. A chart has minimum index exactly when its tuple equals g.",
+      "quote": "\\textbf{Formal result.} For these data, accept a normalized full chart exactly when every diagonal block passes its test and every adjacent pair satisfies (1). The solver returns a feasible tuple \\(g\\). For every accepted chart \\(H\\) with index tuple \\(q(H)\\), Lean proves\n\\[\n g_i\\le q_i(H)\\quad\\text{for all }i,\\qquad\n m_*\\le [L:H\\mathbb Z^n],\\qquad\n m_*=[L:H\\mathbb Z^n]\\ \\Longleftrightarrow\\ g=q(H).\n\\]",
+      "dependencies": [
+        "scaled-search",
+        "fixed-index-count"
+      ],
+      "assumptions": [
+        "The ranks and scaled determinants are positive integers.",
+        "Each block has a normalized seed whose positive dilates pass.",
+        "Adjacent stages satisfy the strict slope comparison (1)."
+      ],
+      "invalidated_by": "An accepted chart with even one index smaller than the corresponding greedy entry would violate componentwise domination.",
+      "declaration": "ArithmeticFlagControlResults.greedy_arithmetic"
+    },
+    {
+      "key": "flag-minimum",
+      "statement": "Every rational flag is realizable. The product of its least feasible tuple is the minimum index, and the number of minimizing subgroups is W(g). The tuple is unique even when the subgroup is not.",
+      "quote": "Each minimum exists. The least index of a realization in \\(L\\) is\n\\begin{equation*}\nm_*=\\prod_{i=1}^{\\ell}g_i.\\tag{4}\n\\end{equation*}\n\nThe unique componentwise least feasible tuple \\(g\\) occurs for every minimizer. Their number is\n\\begin{equation*}\nN(m_*)=\\prod_{i=1}^{\\ell} S_i(g_i)g_i^{n-s_i}.\\tag{5}\n\\end{equation*}",
+      "dependencies": [
+        "stable-witness",
+        "scaled-search",
+        "realization-criterion",
+        "fixed-index-count"
+      ],
+      "assumptions": [
+        "The lattice has positive rank and a real positive-definite metric.",
+        "Each local count is the actual semistable count in the corresponding projected quotient."
+      ],
+      "invalidated_by": "A feasible tuple smaller in any coordinate, a different tuple with the same minimum product, or an incorrect count at that product would disprove the result."
+    },
+    {
+      "key": "cubic-four",
+      "statement": "For the standard coordinate flag of the four-dimensional cubic lattice the least diagonal is (1,2,3,4), the minimum index is 24 and exactly 12 subgroups attain it.",
+      "quote": "For \\(n=4\\), the least diagonal is \\((1,2,3,4)\\), of product 24. Its \\(1^3\\,2^2\\,3=12\\) residue choices give distinct minimizers.",
+      "dependencies": [
+        "greedy-arithmetic"
+      ],
+      "assumptions": [
+        "Four rank-one blocks with determinant one and the always-true rank-one semistability test."
+      ],
+      "invalidated_by": "An accepted form below index 24 or a count other than 12 at index 24 would refute this specialization.",
+      "declaration": "ArithmeticFlagControlResults.cubic_four"
+    },
+    {
+      "key": "exterior-box",
+      "statement": "For rational positive-definite metrics, the inverse compound Gram matrix gives finite coordinate bounds containing every primitive decomposable witness of instability or equality.",
+      "quote": "\\textbf{Proposition 6.1 (finite strict-stability decision).} Every potential violation of strict stability, including equality, occurs among primitive decomposable \\(w\\) with first nonzero coordinate positive and\n\n\\begin{equation*}\n|w_j|\\le R_j,\\qquad\nR_j=\\left\\lfloor(D^k (T_k)_{jj}^n)^{1/(2n)}\\right\\rfloor,\\quad\nT_k=C_k(G)^{-1}.\\tag{6}\n\\end{equation*}",
+      "dependencies": [],
+      "assumptions": [
+        "Use every exterior degree from one through n−1.",
+        "Choose primitive decomposable vectors with first nonzero coordinate positive."
+      ],
+      "invalidated_by": "A valid witness at or below the threshold with some coordinate outside (6) would disprove completeness.",
+      "background": [
+        "grayson1984",
+        "shapiraWeiss2014",
+        "dadushMicciancio2013"
+      ]
+    },
+    {
+      "key": "finite-stability-test",
+      "statement": "Given the exterior data and bounds, testing the finite boxes is equivalent to the corresponding inequalities over all valid coefficient vectors. Both the strict and weak tests are covered.",
+      "quote": "The exterior version takes a validity test for coefficient vectors, their squared norms, a proof of homogeneity under dilation, and a box bound covering all potential violations including ties. Given these data and one successful seed test, Lean proves equivalence to the all-vector inequalities and constructs the stage used by the solver.",
+      "dependencies": [
+        "exterior-box"
+      ],
+      "assumptions": [
+        "The input supplies the validity predicate, homogeneous squared norms and radii covering all candidates at or below the threshold.",
+        "The chart is normalized. Geometric construction of the data is separate."
+      ],
+      "invalidated_by": "A disagreement between the bounded test and the all-vector criterion under these hypotheses would refute the equivalence.",
+      "declaration": "ArithmeticFlagControlResults.finite_stability_test"
+    },
+    {
+      "key": "middle-rank",
+      "statement": "In rank four, passing the primal and dual line tests can coexist with a destabilizing plane. The first A₂ summand gives such a plane in Section 8.3.",
+      "quote": "Let \\(H\\) be the Gram matrix of \\(A_2\\) with diagonal two and off-diagonal one. Consider the orthogonal sum with blocks \\(H\\) and \\((5/4)H\\). Its determinant is \\(225/16\\), shortest squared length is two, and the shortest squared length of its dual is \\(8/15\\). The primal and dual shortest squared lengths to the fourth power are respectively strictly greater than \\(225/16\\) and \\(16/225\\). Thus neither lines nor hyperplanes destabilize. But the first \\(A_2\\) plane has determinant three and\n\n\\begin{equation*}\n3^4<(225/16)^2.\n\\end{equation*}\n\nThis is a genuine middle-rank instability, demonstrating why checking only primal and dual shortest vectors does not suffice in general rank.",
+      "dependencies": [],
+      "assumptions": [
+        "The Gram matrix is the orthogonal sum of H and (5/4)H for H the A₂ Gram matrix with off-diagonal entry one."
+      ],
+      "invalidated_by": "A destabilizing line or hyperplane, or a first plane satisfying the semistability inequality, would defeat this example.",
+      "references": [
+        "coulangeonNebe2020"
+      ]
+    },
+    {
+      "key": "split-lift",
+      "statement": "In coordinates adapted to the saturated kernel K, adjoining the entire complementary summand to a kernel subgroup M gives a restriction R of the same index with K ∩ R = M.",
+      "quote": "Since \\(K\\) is saturated, choose an integral direct-sum decomposition \\(P=K\\oplus C\\) for a free complement \\(C\\). For any minimizing \\(M\\) inside \\(K\\), take \\(R=M\\oplus C\\). Its intersection with \\(K\\) is \\(M\\), and its index in \\(P\\) equals \\(m_*\\).",
+      "dependencies": [
+        "hermite-classification"
+      ],
+      "assumptions": [
+        "K is a saturated subgroup of a finite-rank free abelian group P.",
+        "Use an integral splitting of P with first summand K. No orthogonality is assumed."
+      ],
+      "invalidated_by": "If the constructed lift enlarged the intersection or changed the index, it would fail the lifting assertion.",
+      "declaration": "ArithmeticFlagControlResults.split_lift",
+      "background": [
+        "forstFukshansky2024"
+      ]
+    },
+    {
+      "key": "ambient-count",
+      "statement": "At ambient index m, the number of restrictions whose intersection with K passes the kernel test is the divisor sum (8). Each kernel subgroup of index u and complement image of index m/u contribute u^(N−k) lifts.",
+      "quote": "More generally, let \\(a_d(b)\\) count all index-\\(b\\) subgroups of the free abelian group of rank \\(d\\), taking \\(a_0(1)=1\\) and \\(a_0(b)=0\\) for \\(b\\) other than one. At any positive ambient index \\(m\\) the number of restrictions whose intersection with \\(K\\) realizes the flag is\n\n\\begin{equation*}\n\\sum_{u\\mid m} N_K(u) a_{N-k}(m/u) u^{N-k}.\\tag{8}\n\\end{equation*}",
+      "dependencies": [
+        "fixed-index-count",
+        "extension-count"
+      ],
+      "assumptions": [
+        "K is saturated of rank k in P of rank N.",
+        "The flag criterion concerns the actual intersection with K in adapted coordinates. There is no metric test on P/K."
+      ],
+      "invalidated_by": "An intersection and image with a different number of lifts, or a duplicate in the ambient list, would contradict the formula.",
+      "declaration": "ArithmeticFlagControlResults.ambient_count"
+    },
+    {
+      "key": "ambient-minimum",
+      "statement": "The minimum ambient index equals the minimum kernel index m_*. The number of ambient minimizers is the kernel minimum count multiplied by m_*^(N−k).",
+      "quote": "\\textbf{Theorem 7.1 (ambient realization and count).} The least possible ambient index \\([P:R]\\) making \\(K\\cap R\\) a realization is \\(m_*\\). The number of ambient minimizers is\n\n\\begin{equation*}\nN_K(m_*)m_*^{N-k}.\\tag{7}\n\\end{equation*}",
+      "dependencies": [
+        "flag-minimum",
+        "split-lift",
+        "ambient-count"
+      ],
+      "assumptions": [
+        "A rational flag in any positive-rank saturated subgroup K of a Euclidean lattice P.",
+        "Only K ∩ R must realize the target. For the Lean instance, each kernel stage has the data of Section 10.2."
+      ],
+      "invalidated_by": "An ambient realization below m_* or a different number of lifts at m_* would refute the optimum or its multiplicity.",
+      "declaration": "ArithmeticFlagControlResults.ambient_minimum"
+    },
+    {
+      "key": "plane-search",
+      "statement": "For the line and projected plane of Section 8.1 the strict threshold permits index three. The first semistable choice is at four, within the certified interval from three to eight. Diagonal choices require at least eight.",
+      "quote": "\\textbf{Search interval.} The index-two plane with basis \\(\\operatorname{diag}(2,1)\\) has Gram matrix \\(4I_2\\), so \\(w=2\\) is a semistable witness. The strict threshold gives \\(h=3\\) and the scaled endpoint is \\(U=2\\cdot 2^2=8\\). The search stops at four, before reaching the endpoint. A diagonal restriction with multipliers \\(d,f\\) is semistable precisely when \\(d=2f\\). The slope constraint then requires \\(f\\ge2\\), giving index at least eight.",
+      "dependencies": [
+        "scaled-search",
+        "flag-minimum"
+      ],
+      "assumptions": [
+        "The first line has squared length four and the projected plane has Gram matrix diag(1,4).",
+        "Use the index-two witness with Gram matrix 4I₂."
+      ],
+      "invalidated_by": "A passing index-three plane, a failed index-four shear or a passing diagonal restriction below eight would contradict the example."
+    },
+    {
+      "key": "ternary-gap",
+      "statement": "For diag(1,1,2), the semistable counts for indices 1, 2, 3 and 4 are 0, 2, 0 and 1. Thus positive local counts can have gaps.",
+      "quote": "\\captionof{table}{Semistable sublattices of the lattice with Gram matrix $\\operatorname{diag}(1,1,2)$.}\n\n\\small\n\n\\begin{tabular}{rrr}\n\n\\toprule\n\nIndex & All sublattices & Semistable \\\\\n\n\\midrule\n\n1 & 1 & 0 \\\\\n\n2 & 7 & 2 \\\\\n\n3 & 13 & 0 \\\\\n\n4 & 35 & 1 \\\\",
+      "dependencies": [
+        "finite-stability-test"
+      ],
+      "assumptions": [
+        "Use the rank-three lattice and all 56 normalized forms in Table 1.",
+        "Semistability includes equality. The counts come from finite tests."
+      ],
+      "invalidated_by": "A passing index-three form or a discrepancy between the complete exterior and primal/dual classifications would require rechecking the table.",
+      "references": [
+        "coulangeonNebe2020"
+      ]
+    },
+    {
+      "key": "kernel-example",
+      "statement": "For the rank-four kernel of Section 8.2 the least tuple is (2,2). There are four kernel minimizers at index four and sixteen ambient minimizers at that index.",
+      "quote": "Their exact agreement kernel is \\(K\\) given by \\(x_5=0\\). One optimal ambient restriction is the system of congruences \\(x_1-x_2\\equiv0\\pmod 2\\) and \\(x_4\\equiv0\\pmod 2\\). It has index four, retains the coordinate complement, and its intersection with \\(K\\) has the first displayed semistable HNF and last-line multiplier two. Theorem 7.1 gives 16 ambient minimizers, four for each of the four minimizing kernel subgroups. The maps agree exactly on each intersection domain.",
+      "dependencies": [
+        "ternary-gap",
+        "ambient-minimum"
+      ],
+      "assumptions": [
+        "The rank-three stage has the inherited metric diag(1,1,2). The last line has projected squared length one.",
+        "The kernel is x₅ = 0 in the stated rank-five lattice."
+      ],
+      "invalidated_by": "A smaller realizing restriction or a different number of lifts for one of the four kernel minimizers would contradict these counts."
+    },
+    {
+      "key": "ambient-cross-check",
+      "statement": "The congruence calculation recovers the same ambient counts 0, 0, 0, 16, 80 at indices 1, 2, 3, 4, 8 in both coordinate systems. Each calculation examines 12,615 ambient forms.",
+      "quote": "For \\(t=1\\) the detector is the sum of all five coordinates. The kernel embedding is \\(Ez=(z,-t\\sum_j z_j)\\). Every sampled index divides 24, so an ambient HNF \\(H\\) has \\(Ez\\in H\\mathbb Z^5\\) exactly when \\(24H^{-1}Ez\\equiv0\\pmod{24}\\). Matching the spans of these congruence rows with a catalogue of kernel subgroups recovers the intersections without assuming any first columns lie in the kernel. In each coordinate system the \\(12\\,615\\) ambient HNFs give counts \\(0,0,0,16,80\\), with all lift families checked, including rejected ones. These are tests of fixed instances.",
+      "dependencies": [
+        "kernel-example",
+        "ambient-count"
+      ],
+      "assumptions": [
+        "Use the two unimodular coordinate systems of Section 10.3 with the metric and detector transported together.",
+        "Each sampled index divides 24."
+      ],
+      "invalidated_by": "Different counts in the two coordinate systems, or any mismatch within a predicted lift family, would fail this finite check."
+    },
+    {
+      "key": "cubic-cross-check",
+      "statement": "Testing successive leading Gram determinant ratios on all 201,677 cubic Hermite forms of index at most 24 accepts exactly twelve, all of index 24.",
+      "quote": "\\textbf{Cubic flag.} The script \\texttt{verify\\_flags.py} evaluates all \\(201\\,677\\) rank-four HNFs with product at most~24, over 408 ordered diagonals. If \\(\\Delta_i\\) is the determinant of the leading \\(i\\)-column Gram matrix and \\(\\Delta_0=1\\), the four successive squared lengths are \\(\\Delta_i/\\Delta_{i-1}\\). Exactly twelve charts pass the three strict comparisons, all at index~24.",
+      "dependencies": [
+        "realization-criterion"
+      ],
+      "assumptions": [
+        "Use the standard coordinate flag in dimension four and strict comparisons on all 408 ordered diagonals."
+      ],
+      "invalidated_by": "Any additional passing form or a missing diagonal in the exhaustive scan would invalidate this independent computation."
+    },
+    {
+      "key": "smith-type-limit",
+      "statement": "For a sequence of specified Smith types in rank r ≥ 2 the normalized subgroup measures converge to invariant probability exactly when the largest invariant factor divided by the smallest tends to infinity.",
+      "quote": "\\textbf{Type criterion.} By Einsiedler, Mozes, Shah and Shapira \\cite[Definition~5.1, Lemma~5.2 and Theorem~5.3, pp.~683--684]{emss2016}, the uniform counting measures on the normalized subgroups of a specified type converge weakly to \\(\\nu\\) along a sequence of types if and only if \\(d_r/d_1\\to\\infty\\). Growth of the index alone would fail for the types \\((a,\\ldots,a)\\), which all normalize to the same lattice. In contrast, the cyclic quotient type \\((1,\\ldots,1,q)\\) exists for \\emph{every} positive integer \\(q\\), with ratio \\(q\\).",
+      "dependencies": [],
+      "assumptions": [
+        "Use uniform counting measure within each specified Smith type and covolume-one normalization."
+      ],
+      "invalidated_by": "A sequence with ratio tending to infinity whose normalized measures fail to converge would contradict the cited criterion.",
+      "references": [
+        "emss2016"
+      ]
+    },
+    {
+      "key": "cyclic-existence",
+      "statement": "For a fixed positive-rank block every sufficiently large integer index admits a strictly stable subgroup, even with cyclic quotient. This qualitative conclusion is independent of the finite search bound.",
+      "quote": "Apply the criterion to the cyclic type and the continuity set \\(A^{-1}U\\). Its limiting proportion is \\(\\nu(U)>0\\). Consequently \\emph{every sufficiently large integer index} admits a strictly stable subgroup of the fixed block, even with cyclic quotient. This uses all integers \\(q\\), with no restriction to primes. Rank one is immediate.",
+      "dependencies": [
+        "smith-type-limit",
+        "root-minors",
+        "perturbation-margin"
+      ],
+      "assumptions": [
+        "For r ≥ 2 use the type (1,…,1,q) and a positive-measure continuity set inside the stable neighborhood.",
+        "Rank one is immediate."
+      ],
+      "invalidated_by": "An unbounded sequence of indices with no strictly stable cyclic-quotient subgroup in one fixed block would refute the conclusion.",
+      "references": [
+        "emss2016"
+      ]
+    },
+    {
+      "key": "all-types-limit",
+      "statement": "In rank at least two the normalized uniform measures on all subgroups of index q also converge to invariant probability as q grows. The averaging weights are the subgroup counts of the Smith types.",
+      "quote": "\\textbf{All subgroups.} For completeness one can also recover the unrestricted limit associated with Goldstein--Mayer \\cite{goldsteinMayer2003} from the type criterion. Fix a continuity set and an error tolerance \\(\\delta>0\\). Above some ratio \\(C\\), every type has error below \\(\\delta\\), since a sequence of counterexamples with unboundedly increasing ratios would contradict the criterion. For the remaining types \\(H=d_1 H'\\), where\n\\[\n [\\mathbb Z^r:H']=\\prod_j(d_j/d_1)\\le C^{r-1}.\n\\]\nOnly finitely many \\(H'\\) are possible, and \\(q\\) determines \\(d_1\\) for each. Thus the number of exceptional subgroups is bounded independently of \\(q\\), whereas diagonal \\((q,1,\\ldots,1)\\) alone gives \\(q^{r-1}\\) HNFs. Averaging over types with weights equal to their subgroup counts gives limiting error at most \\(\\delta\\). Letting \\(\\delta\\) decrease to zero proves the unrestricted limit. Neither limit supplies the finite search interval of Corollary~4.3.",
+      "dependencies": [
+        "smith-type-limit"
+      ],
+      "assumptions": [
+        "The rank is fixed and at least two.",
+        "The test set has boundary of invariant measure zero."
+      ],
+      "invalidated_by": "A continuity set whose unrestricted proportions stay away from its invariant measure along a subsequence would refute the limit.",
+      "references": [
+        "emss2016"
+      ],
+      "background": [
+        "goldsteinMayer2003"
+      ]
+    },
+    {
+      "key": "flat-roots",
+      "statement": "The flat selection equation is equivalent to predecessor closure of the selected labels.",
+      "quote": "\\textbf{Proposition 9.1 (prerequisites).} A selection solves (9) exactly when every arrow \\(u\\to v\\) of \\(T\\) with \\(v\\in S\\) has \\(u\\in S\\).",
+      "dependencies": [],
+      "assumptions": [
+        "One connector, flat selection, closed prerequisite state and equality of all three state entries."
+      ],
+      "invalidated_by": "A selection with a missing prerequisite and empty residual, or a closed selection with a nonempty residual.",
+      "declaration": "ArithmeticFlagControlResults.flat_roots"
+    },
+    {
+      "key": "implied-arrows",
+      "statement": "An implication between labels holds on every root exactly when the corresponding reflexive directed path exists.",
+      "quote": "Further, \\(u\\) belongs to every root containing \\(v\\) exactly when there is a directed path from \\(u\\) to \\(v\\), allowing length zero.",
+      "dependencies": [
+        "flat-roots"
+      ],
+      "assumptions": [
+        "The prerequisite state is closed. Length-zero walks are allowed."
+      ],
+      "invalidated_by": "Two labels with no such path for which every root containing the second contains the first.",
+      "declaration": "ArithmeticFlagControlResults.implied_arrows"
+    },
+    {
+      "key": "graph-chain",
+      "statement": "The principal predecessor sets are nested exactly when all roots form a chain. In that case the distinct principal sets and the empty selection give the entire chain.",
+      "quote": "\\textbf{Recognizing a chain.} Traverse the reversed arrows from each \\(v\\) to obtain \\(D(v)\\). Remove duplicates, sort by size and test consecutive inclusions. An incomparable pair already exhibits two roots that cannot be stages of one flag. Otherwise prepend \\(\\varnothing\\) to the sorted list. This is the entire root family, since each nonempty root \\(S\\) is the union of the \\(D(v)\\) for \\(v\\in S\\), and a finite nested union equals its largest member. The test recovers all implied arrows, though it cannot distinguish a redundant edge from a path.",
+      "dependencies": [
+        "implied-arrows"
+      ],
+      "assumptions": [
+        "The frame is finite and the graph is a closed state."
+      ],
+      "invalidated_by": "A root missing from the sorted nested list, or a root chain with incomparable principal sets."
+    },
+    {
+      "key": "word-scan",
+      "statement": "The two-pass last-occurrence algorithm returns strictly increasing cuts whose prefix label sets solve the equation exactly.",
+      "quote": "\\textbf{Theorem 9.2 (decoding and encoding).} The roots of (9) for \\(T_w\\) are exactly the \\(F_i\\) at legal cuts, in strict inclusion order.",
+      "dependencies": [
+        "flat-roots"
+      ],
+      "assumptions": [
+        "A covering word in a single connector. The executable Lean version assumes a lawful Boolean equality and a hash function."
+      ],
+      "invalidated_by": "A root missed by the scan, a spurious prefix, or cuts emitted out of order.",
+      "declaration": "ArithmeticFlagControlResults.word_scan"
+    },
+    {
+      "key": "block-encoding",
+      "statement": "Encoding the increments and repeating each nonsingleton increment’s first letter produces exactly the prescribed stage roots in n+t letters.",
+      "quote": "\\textit{Encoding.} List the new labels of each increment once in any prescribed order. If the increment has at least two labels, append its first label again. Concatenate the pieces. The repeated letter forbids every internal cut of its piece. Disjoint supports make every boundary legal. This constructs exactly the required stages in \\(n+t\\) letters.",
+      "dependencies": [
+        "word-scan"
+      ],
+      "assumptions": [
+        "Nonempty blocks partition a nonempty finite label set. The out-of-range letter in the formal word is never read."
+      ],
+      "invalidated_by": "An internal legal cut, a missing boundary or an incorrect length.",
+      "declaration": "ArithmeticFlagControlResults.block_encoding"
+    },
+    {
+      "key": "shortest-word",
+      "statement": "Every covering word of singleton factors for this chain has at least n+t letters.",
+      "quote": "\\textit{Minimality.} In any prerequisite graph with exactly this chain of roots, an edge from a later increment to an earlier one would invalidate a stage. Within each nonsingleton increment every vertex needs an incoming edge from a different vertex of that increment. Otherwise it could be added alone to the preceding stage. Each consecutive pair of increments needs a forward edge between them. Without it one could add the entire second increment while skipping the first. These requirements use at least\n\\[\n                  n-(\\ell-t)+(\\ell-1)=n+t-1\n\\]\ndistinct arrows. A word of length \\(m\\) supplies at most \\(m-1\\). This proves optimality among covering words of singleton factors, with the two seals excluded from the length.",
+      "dependencies": [
+        "block-encoding",
+        "flat-roots"
+      ],
+      "assumptions": [
+        "The equation tests a closed graph formed by the sealed word. The two outer seals are excluded."
+      ],
+      "invalidated_by": "A shorter covering word of singleton factors with exactly the same stage sets."
+    },
+    {
+      "key": "marked-control",
+      "statement": "With a marked basis and rational Gram matrix, the decoded chain determines the projected blocks and the bounded search computes the minimum and multiplicity.",
+      "quote": "\\item Return \\(\\prod_i g_i\\) and \\(W(g)\\). To list the subgroups, complete those diagonal blocks by the residues below. For each completed \\(H\\), the first \\(s_i\\) columns in the marked basis generate the actual stage \\(M_i\\) by Lemma~3.1. In a saturated kernel use (7) for the ambient minimum count.",
+      "dependencies": [
+        "word-scan",
+        "graph-chain",
+        "projected-blocks",
+        "flag-minimum",
+        "exterior-box"
+      ],
+      "assumptions": [
+        "The labels name an integral basis and the stage roots form a chain. Keep the metric in the same basis."
+      ],
+      "invalidated_by": "A decoded stage or quotient metric that differs from the direct span or orthogonal projection."
+    },
+    {
+      "key": "choice-digits",
+      "statement": "The roots for disjoint directed paths correspond to unique vectors of prefix lengths with the given radices.",
+      "quote": "On each path a root selects a prefix, whose length is a unique digit from zero through \\(r_\\alpha-1\\). Every digit vector gives a root by taking the union of its prefixes.",
+      "dependencies": [
+        "flat-roots"
+      ],
+      "assumptions": [
+        "Each path has one fewer vertex than its positive radix. The label sets are disjoint, including isolated vertices."
+      ],
+      "invalidated_by": "A root with no prefix vector, two such vectors for one root, or a vector that fails the equation.",
+      "declaration": "ArithmeticFlagControlResults.choice_digits"
+    },
+    {
+      "key": "choice-minimizers",
+      "statement": "Reading the block and column digits gives exactly one normalized chart per realizing subgroup with the specified tuple. The greedy tuple gives every minimizer.",
+      "quote": "\\textbf{Proposition 9.3 (choices as roots).} The roots of this single instance of (9) are in bijection with the \\(W(q)\\) realizing subgroups having tuple \\(q\\). At \\(q=g\\) they give all minimizers.",
+      "dependencies": [
+        "choice-digits",
+        "tuple-multiplicity",
+        "flag-minimum",
+        "hermite-classification"
+      ],
+      "assumptions": [
+        "Each local list is ordered without duplicates, the tuple passes the strict comparisons and every local count is positive."
+      ],
+      "invalidated_by": "Two distinct root vectors yielding the same HNF or a realizing chart outside their image."
+    },
+    {
+      "key": "subgroup-roots",
+      "statement": "For a positive fixed-index count M, a path of M−1 vertices has one root per accepted subgroup via the enumerated family.",
+      "quote": "With \\(M=N(m)>0\\), use a single path of \\(M-1\\) vertices. A prefix of length \\(j\\) reads entry \\(j\\) of this zero-based list.",
+      "dependencies": [
+        "fixed-index-count",
+        "choice-digits"
+      ],
+      "assumptions": [
+        "The formal family enumerates exactly the accepted normalized charts of each index without duplicates and has positive count at m."
+      ],
+      "invalidated_by": "An omitted subgroup, a repeated subgroup or a selection with no unique prefix length.",
+      "declaration": "ArithmeticFlagControlResults.subgroup_roots"
+    },
+    {
+      "key": "root-checks",
+      "statement": "Exhaustive small cases compare the equation, the two word algorithms, graph recognition and the choice decoding for the three minimizer families.",
+      "quote": "\\textbf{Roots.} The script \\texttt{verify\\_category\\_roots.py} compares the state equation with the cut algorithm for all \\(21\\,844\\) words of lengths one through seven on four letters, using each word's support. It tests all \\(66\\,066\\) directed graphs on one through four labelled vertices with loops allowed. On four labels it finds 75 distinct chains, of which 24, 45 and 6 have shortest lengths four, five and six respectively. It also decodes the choice equations for the 12 cubic, 4 kernel and 16 ambient minimizers.",
+      "dependencies": [
+        "graph-chain",
+        "shortest-word",
+        "choice-minimizers",
+        "cubic-four",
+        "kernel-example",
+        "ambient-minimum"
+      ],
+      "assumptions": [
+        "Finite Python checks on the stated ranges and marked coordinate examples."
+      ],
+      "invalidated_by": "A discrepancy between the literal equation and a decoded selection, shortest length, or reconstructed minimizer in the tested cases."
+    }
+  ]
+}
