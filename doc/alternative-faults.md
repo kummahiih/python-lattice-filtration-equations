@@ -65,7 +65,9 @@ Here is the connection with [CCIV](category-equation-roots.md) and
 Each group of size $s$ gives a switch vector with $s$ entries of
 magnitude one. With $g$ equal disjoint groups the difference lattice
 has Gram matrix $sI_g$. We optimize over all permitted tag partitions,
-including nonlinear ones. The decoder below only needs the reference
+including nonlinear ones. [CCVII, Theorem 4](circular-checksums.md#the-circular-classification)
+characterizes exactly when this model attains the lower bound from
+deleting damaged positions. The decoder below only needs the reference
 and the supports of these basis vectors.
 
 ## Two counts can settle a Hamming tie
@@ -207,8 +209,8 @@ the type is unknown. The opening table uses $q=2$ and $B=57344$.
 For the third row take any linked group. It has at least $3q+2$
 members by the mixed requirement. Divide the ring into $2q+1$
 consecutive pages of length $B$. The $q$ densest pages contain at
-least $2q$ members. Otherwise the $q$th densest has at most one and
-the total is at most $(2q-1)+(q+1)=3q$. Take a pair realizing the
+least $2q$ members. Otherwise the last of those pages has at most one
+and the total is at most $(2q-1)+(q+1)=3q$. Take a pair realizing the
 group as its difference and flip those members in one endpoint. If
 the group has size at most $4q$, the other endpoint is at least as
 close. Thus unique nearest decoding needs groups of size at least

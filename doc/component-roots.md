@@ -104,15 +104,15 @@ At 18 the arcs from 2 to 3 labelled 12 and 18 share the return arc labelled 6. T
 
 ## A sparse ordinary equation
 
-Use flat constants on one connector, $Z=C()$, $Y=\Delta(X,A)$, $F=\bigcup_i B_i$ and $R=Y-F$. Make a sealed mask $H$ by connecting the incidences of each block in cyclic frame order, including the closing arrow. Use $Z$ for an empty sum. Let $K$ be a fixed singleton from the frame, or $Z$ on an empty frame. Write $T\wedge H=T-(T-H)$ and $\mathrm{seal}(T)=Z*T*Z$.
+Use flat constants on one connector, $Z=C()$, $Y=\Delta(X,A)$, $F=\bigcup_i B_i$ and $R=Y-F$. Make a sealed mask $H$ by connecting the incidences of each block in cyclic frame order, including the closing arrow. Use $Z$ for an empty sum. Let $K$ be a fixed singleton from the frame, or $Z$ on an empty frame. Write $T\wedge H=T-(T-H)$ and $\mathrm{seal}(T)=Z\ast T\ast Z$.
 
 ```math
-D=F-Y,\qquad ((D*(F-D))\wedge H)+\mathrm{seal}(R*K)=Z.
+D=F-Y,\qquad ((D\ast(F-D))\wedge H)+\mathrm{seal}(R\ast K)=Z.
 ```
 
 The cut detects a transition from unchanged to changed. A cyclic binary list has no such transition precisely when it is constant. The marker column vanishes precisely when $R$ is empty, which holds automatically on an empty frame. Hence all and only unions of full blocks can change.
 
-The [CCIV API](../paper/category-equations/api_roots.py) retains the full cut $(U-Y)*Y$ and square $R*R$ through `equation(sparse=False)`. Restricting the cut to $F$ preserves every masked arrow since both endpoints lie in $F$. Replacing the square by one column preserves emptiness but can change the arrows on a nonroot. The [Lean relation model](../lean/LatticeFiltration/ComponentRoots.lean) proves this equivalence under the mask and marker hypotheses. The graph proof above and Python implementation are separate. `accepts` checks the block condition directly.
+The [CCIV API](../paper/category-equations/api_roots.py) retains the full cut $(U-Y)\ast Y$ and square $R\ast R$ through `equation(sparse=False)`. Restricting the cut to $F$ preserves every masked arrow since both endpoints lie in $F$. Replacing the square by one column preserves emptiness but can change the arrows on a nonroot. The [Lean relation model](../lean/LatticeFiltration/ComponentRoots.lean) proves this equivalence under the mask and marker hypotheses. The graph proof above and Python implementation are separate. `accepts` checks the block condition directly.
 
 **Using the same term as a reader.** The compiler supplies the base
 and disjoint incidence switches. A trusted checksum can tie several
