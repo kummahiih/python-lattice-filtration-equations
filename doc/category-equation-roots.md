@@ -126,6 +126,14 @@ See the [comparison with median graphs and coding](../neighbors.md#majority-clos
 | [Dyadic jumps](../paper/root-tower/README.md) | Which stage data survive when the canonical flag is encoded by a word? |
 | [Quantum recovery](../paper/quantum-sieve/README.md) | Three translated valid codes vote for a singleton support. What does that rule out on direct site bits? |
 
+[CCIX](quantum-supports.md) pursues the quantum row further. The
+three-translation example shows an obstruction on physical sites.
+Even [fixing the error Gram and one word](quantum-supports.md#a-fixed-error-gram-can-still-force-a-false-root)
+can leave three rows with an infeasible vote. CCIX classifies the feasible supports at the middle
+minimum and counts the equations needed when one word's support
+is fixed. It also constructs a single equation in expanded coordinates
+and proves a dimension lower bound for affine decoding.
+
 The proofs and the limitations of each comparison are in the [collection paper](../paper/category-equations/category-equations.pdf). The publication list remains the six original papers.
 
 ```bash

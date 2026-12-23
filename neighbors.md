@@ -230,6 +230,66 @@ the consequences of fixing the supports.
   The [source guide](https://github.com/kummahiih/quantum-sieve-verification/blob/1baefa89b7eceb79ac48fecfc4ed6476cc73d911/SOURCES.md)
   identifies the editions and the role of each result.
 
+### Occupied supports and their lattices
+
+[CCIX](doc/quantum-supports.md) continues the optional-occupancy
+question. The published [quantum paper, Theorems 5–7 and Section 14](https://certxiv.org/abs/certxiv:2612.00131v3)
+selects an alternating witness for existence and proves minimum
+lengths. It allows solutions with extra sites. Its count of 4,725
+at position radius 7 and phase radius 1 is after three necessary
+tests. CCIX keeps the whole support, uses additional self-lag tests
+and then constructs amplitudes positive on every selected site.
+This gives 425 feasible supports and a formula for all positive
+phase radii in the middle range.
+
+- The [Knill–Laflamme comparisons](https://arxiv.org/pdf/quant-ph/9604034#page=13)
+  and the [separation and kernel construction of Movassagh and
+  Ouyang](https://arxiv.org/pdf/2012.01453#page=7) explain how
+  displacement and phase tests can be treated separately. Here
+  separation **within** each word must first be proved, because
+  cancellation at a short lag could otherwise preserve a code.
+- J. A. Olarte and F. Santos, [Hypersimplicial subdivisions](https://arxiv.org/pdf/1906.05764#page=5),
+  Section 2.3. Minimal dependencies of the trigonometric cyclic
+  configuration have alternating signs. S. Müller and G. Regensburger,
+  [Elementary vectors and conformal sums in polyhedral geometry](https://arxiv.org/pdf/1512.00267#page=6),
+  Theorem 3, give the general decomposition into sign-compatible
+  elementary vectors. CCIX uses the special fact that all runs have
+  at most two sites, so two alternating laws already suffice to
+  realize the full support.
+- S. Abramsky, R. S. Barbosa, K. Kishida, R. Lal and S. Mansfield,
+  [Possibilities determine the combinatorial structure of probability
+  polytopes](https://arxiv.org/pdf/1603.07735#page=8), Theorem 5.4.
+  In standard form, point supports determine the face lattice.
+  The independent choices of one or both members of each double
+  run give the cubes in CCIX. The phase block determines a point of
+  a specified cube by a separate Vandermonde argument.
+- [Bandelt and Chepoi, Propositions 2.4–2.5](https://www.math.ucdavis.edu/~saito/data/LapEig/bandelt-chepoi-metric-graphs-survey.pdf#page=7)
+  relate majority closure to median graphs and binary constraints.
+  [The earlier comparison](#majority-closure-and-exact-checking)
+  covers these facts for checksums. The new questions are the least
+  number of ordinary root sets covering a fixed logical support
+  family and the dimension required by an affine map from one
+  Boolean root set. Prefix bits for ordered alternatives are
+  standard [order encoding](https://doi.org/10.1007/s10601-008-9061-0).
+
+Three objects should be distinguished. The integer lattice uses
+differences of site indicators. The face lattice orders faces of a
+probability polytope. The complex error Gram matrix records inner
+products of corrupted states. CCIX derives the first lattice and its
+canonical filtration, then relates the second to the third on a
+specified set of sites. The [three-support counterexample](doc/quantum-supports.md#a-fixed-error-gram-can-still-force-a-false-root)
+uses trigonometric interpolation on five nodes and rational sign
+bounds. It shows why knowing the whole error Gram and one logical
+word still leaves an obstruction on raw site bits. The two
+independent site changes generate a lattice of Gram determinant 20.
+
+This follow-up on 23 December 2026 looked at the published claim
+map and proofs, trigonometric circuits, nonnegative linear systems,
+quantum code constructions and binary root descriptions. These
+sources provide the general machinery. The search did not locate
+the combined support classification, filtration and equation counts
+for these prescribed classes. This gives no priority guarantee.
+
 ### The same calculations in Fourier analysis
 
 - D. Chu, [Polyphase codes with good periodic correlation properties](https://doi.org/10.1109/TIT.1972.1054840),

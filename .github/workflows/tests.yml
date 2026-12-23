@@ -320,6 +320,8 @@ jobs:
       - run: python -m lattice_filtration_equations.sieve_periods
       - run: python -m lattice_filtration_equations.sieve_radius
       - run: python -m lattice_filtration_equations.sieve_overlap
+      - run: python -m lattice_filtration_equations.quantum_supports
+      - run: python -m lattice_filtration_equations.quantum_collision
       - run: python -m lattice_filtration_equations.sieve_zero_certificate
       - run: python -m lattice_filtration_equations.probability_root
       - run: python -m lattice_filtration_equations.root_tower
@@ -366,3 +368,5 @@ jobs:
         run: lake env leanchecker -v LatticeFiltration.DivisibilityFinite LatticeFiltration.DivisibilityWalk LatticeFiltration.DivisibilityMinimum
       - name: Replay the sieve equations and degree switches in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.HubEquation LatticeFiltration.Switches
+      - name: Replay the quantum support lemmas in the Lean kernel
+        run: lake env leanchecker -v LatticeFiltration.QuantumSupports
