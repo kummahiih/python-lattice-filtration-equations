@@ -63,6 +63,7 @@ Two walkers reveal one binary digit at each halving. The lattice distinguishes a
 ### Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements
 
 - **Published** · [certXiv:2612.00128v3](https://certxiv.org/abs/certxiv:2612.00128v3) · [v3 PDF](https://certxiv.org/pdf/certxiv:2612.00128v3.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.25419852)
+- **Revision in preparation** · [v4 draft](sieve-family-v4/README.md) · [v4 PDF](sieve-family-v4/sieve-family.pdf) · [Lean 4.34.0 and Python](https://github.com/kummahiih/prime-sieve-functions/tree/2139568cdf086313be0a2c6f37333c6ac2a94167) · [Verification run](https://github.com/kummahiih/prime-sieve-functions/actions/runs/51406218218)
 - **Verify** · [Python companion at `99f171f802`](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d). The journal recorded a successful offline replay on 19 December 2026.
 
 ## Related manuscripts
