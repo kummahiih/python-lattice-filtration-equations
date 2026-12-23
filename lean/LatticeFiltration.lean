@@ -1,3 +1,4 @@
+import LatticeFiltration.TensorFilters
 import LatticeFiltration.QuantumSupports
 import LatticeFiltration.TiedRoots.Examples
 import LatticeFiltration.SelectionFibers

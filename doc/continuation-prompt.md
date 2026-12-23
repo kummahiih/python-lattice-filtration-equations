@@ -1,5 +1,15 @@
 # Research continuation prompt
 
+## Tensor stages · 23 December 2026
+
+[CCX](tensor-filters.md) characterizes the possible individual stages
+of two marked diagonal factors by one category equation. With three
+strict levels per factor, 139 of the 197 candidate flags occur, including
+ties. Each rejection has a three-comparison witness. For a next experiment,
+try a fourth column and check whether testing every three-column
+restriction suffices. Keep candidate flags separate from the individual
+stage sets and require exact metric witnesses or explicit contradictions.
+
 ## Rounded counts as category roots · 21 December 2026
 
 [CCII](rounded-roots.md) lists all bounded populations and counts

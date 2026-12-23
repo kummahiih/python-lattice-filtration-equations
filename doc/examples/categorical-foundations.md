@@ -212,3 +212,11 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.quantum_supports`.
      See the [direct enumeration](../../tests/test_quantum_supports.py)
      and [Lean proof map](../../lean/README.md#ccix--quantum-support-lattices).
+
+210. [CCX — Which tensor stages do the factor filters predict?](../tensor-filters.md)
+     Realize any single staircase of blocks. Test which complete flags work
+     for one pair of diagonal metrics, including simultaneous arrivals.
+     Run the [example](../../src/lattice_filtration_equations/tensor_filters.py)
+     with `python -m lattice_filtration_equations.tensor_filters`.
+     See the [independent census](../../tests/test_tensor_filters.py)
+     and [Lean model](../../lean/LatticeFiltration/TensorFilters.lean).
