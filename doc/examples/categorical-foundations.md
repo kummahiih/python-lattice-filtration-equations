@@ -228,3 +228,14 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.tensor_subgrids`.
      See the [deletion witnesses and tests](../../tests/test_tensor_subgrids.py)
      and [Lean model](../../lean/LatticeFiltration/TensorSubgrids.lean).
+
+212. [CCXII — When do six comparisons decide a tensor filtration?](../tensor-cancellation.md)
+     Read a balanced list of comparisons as a category equation. Check
+     the six single reversals of an impossible 4×5 order and count
+     which refinements work, including ties.
+     Run the [example](../../src/lattice_filtration_equations/tensor_cancellation.py)
+     with `python -m lattice_filtration_equations.tensor_cancellation`
+     and the [census](../../src/lattice_filtration_equations/tensor_census.py)
+     with `python -m lattice_filtration_equations.tensor_census`.
+     See the [tests](../../tests/test_tensor_cancellation.py)
+     and [Lean proofs](../../lean/README.md#ccxii--tensor-cancellation).

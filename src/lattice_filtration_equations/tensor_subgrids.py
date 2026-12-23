@@ -8,11 +8,12 @@ from .semantics import context_equal
 from .tensor_filters import _diagonal, _marked, tensor_filter
 
 
-def _validate(table):
+def _validate(table, *, allow_five=False):
     rows = tuple(tuple(row) for row in table)
     n = len(rows)
-    if n not in (3, 4) or len(rows[0]) not in (3, 4):
-        raise ValueError("Expected three or four rows and columns")
+    widths = (3, 4, 5) if allow_five else (3, 4)
+    if n not in (3, 4) or len(rows[0]) not in widths:
+        raise ValueError(f"Expected three or four rows and a width in {widths}")
     m = len(rows[0])
     if any(len(row) != m for row in rows):
         raise ValueError("Expected a rectangular table")
@@ -33,7 +34,7 @@ def _ranks(values):
 
 def subgrids(table, height=3, width=3):
     """Select arbitrary increasing row and column indices, preserving ties."""
-    n, m, times = _validate(table)
+    n, m, times = _validate(table, allow_five=True)
     if (type(height) is not int or type(width) is not int
             or not (3 <= height <= n and 3 <= width <= m)):
         raise ValueError("Expected a subgrid with at least three levels per factor")
@@ -98,26 +99,32 @@ def _four_by_four(t):
     return ()
 
 
+def _components(n, m):
+    limit = {(3, 3): 5, (3, 4): 8, (4, 3): 8, (4, 4): 13}[n, m]
+    for a in combinations_with_replacement(range(limit+1), n-1):
+        for b in combinations_with_replacement(range(limit-a[-1]+1), m-1):
+            yield (0,) + a, (0,) + b
+
+
 class _ScorePool:
     """Combine small nondecreasing score tables into a strictly ordered witness."""
 
-    def __init__(self, n, m):
+    def __init__(self, n, m, components=None):
         self.items = []
         # Bit k of less[i][j] says table k strictly separates cells i and j.
         self.less = [[0]*(n*m) for _ in range(n*m)]
-        limit = {(3, 3): 5, (3, 4): 8, (4, 3): 8, (4, 4): 13}[n, m]
-        for a in combinations_with_replacement(range(limit+1), n-1):
-            for b in combinations_with_replacement(range(limit-a[-1]+1), m-1):
-                rows, cols = (0,) + a, (0,) + b
-                scores = tuple(x+y for x in rows for y in cols)
-                if self.cover(scores) is not None:
-                    continue
-                bit = 1 << len(self.items)
-                self.items.append((rows, cols))
-                for i, x in enumerate(scores):
-                    for j, y in enumerate(scores):
-                        if x < y:
-                            self.less[i][j] |= bit
+        if components is None:
+            components = _components(n, m)
+        for rows, cols in components:
+            scores = tuple(x+y for x in rows for y in cols)
+            if self.cover(scores) is not None:
+                continue
+            bit = 1 << len(self.items)
+            self.items.append((rows, cols))
+            for i, x in enumerate(scores):
+                for j, y in enumerate(scores):
+                    if x < y:
+                        self.less[i][j] |= bit
 
     def cover(self, t):
         """Keep ties intact, forbid reversals and cover every strict step."""
@@ -182,7 +189,7 @@ class Certificate:
 
     def verify(self, table):
         """Replay the certificate with the CCX category and lattice operations."""
-        n, m, t = _validate(table)
+        n, m, t = _validate(table, allow_five=True)
         cells = tuple(product(range(1, n+1), range(1, m+1)))
         net = _marked(_diagonal(t), cells)
         if self.weights is not None:

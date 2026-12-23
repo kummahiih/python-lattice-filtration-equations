@@ -1394,3 +1394,30 @@ and the existence of a strict step. `t41`, `t42` and `four_by_four`
 check the rectangle implications and the strict square contradiction.
 The finite enumeration, its completeness check, the positive real
 product interpretation and the Python implementation are separate.
+
+## CCXII — Tensor cancellation
+
+[TensorCancellation.lean](LatticeFiltration/TensorCancellation.lean)
+proves `equal_totals` by induction on the list of factors, using
+permutation invariance for the contribution of each factor.
+`cancellation` assumes that integer score sums represent the order.
+It allows repeated comparisons and ties. Under totality, `errors_iff`
+identifies absence of missing arrows with the two implications in
+[CCXII](../doc/tensor-cancellation.md). `six_gaps` checks the explicit
+integer shifts in the example. `must_read`, `Test.locality` and
+`views_cover` give the coverage bound for a Boolean test at one
+output edge, assuming each view reads one position and a repair
+exists at every position.
+
+[TensorGapSigns.lean](LatticeFiltration/TensorGapSigns.lean) proves
+`signs_iff` for lists of arbitrary length. `error_free_iff` equates
+absence of errors at all positions with the existence of integer
+gaps summing to zero and having the requested signs. `refinement_iff` applies
+it to any model whose attainable gaps are exactly the zero-sum lists
+of that length. `count_word`, `accepts_iff` and `count_accepted` prove
+that each word occurs once, the test is exact for zero-sum gaps and
+the number of rejected words of length $k$ is $2(2^k-1)$.
+
+The passage from graph operations to individual bits, preservation of
+the other comparisons by scaling, the reduction from ties to strict
+orders, the census and the Python programs are outside these proofs.

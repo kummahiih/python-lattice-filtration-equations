@@ -162,10 +162,12 @@ at zero and use the integers as exponents of two to get Gram diagonals.
   covers linear orders. The closing remark discusses the extra work
   needed for ties.
 
-**Next comparison.** On 4×5, look for a six-pair witness in Ng's
-classification and check which factor levels it uses. Test the order
-again after deleting each row or column. These checks distinguish
-the shortest contradiction from the smallest grid that reveals one.
+**Follow-up.** [CCXII](doc/tensor-cancellation.md) constructs a 4×5
+example independently. Its six comparisons use every factor level.
+All nine single deletions work. The chapter translates cancellation
+into category equations and reproduces the 152,933 strict realizations
+in Castillo and Labbé's table. It also examines which orders with ties
+still need six comparisons.
 
 This selective survey was checked on 23 December 2026 against papers,
 preprints and publisher records. It focuses on Euclidean and Hermitian

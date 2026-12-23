@@ -1,3 +1,4 @@
+import LatticeFiltration.TensorCancellation
 import Std.Tactic
 
 /-!
@@ -77,7 +78,7 @@ theorem gap_sum (xs : List Mark) (p q : Nat) :
   | nil => simp
   | cons x xs ih =>
     rw [List.map_cons, List.sum_cons, ih]
-    cases x <;> simp [gap, List.count_cons, Int.add_mul] <;> omega
+    cases x <;> simp [gap, Int.add_mul] <;> omega
 
 def witness (xs : List Mark) : Mark → Int :=
   gap (xs.count .forward) (xs.count .backward)
@@ -118,6 +119,32 @@ theorem signs_iff (xs : List Mark) :
   · intro both
     exact ⟨_, witness_fits xs both, witness_sum xs⟩
 
+private theorem all_ne (xs : List Mark) (m : Mark) :
+    (∀ i : Fin xs.length, xs.get i ≠ m) ↔ m ∉ xs := by
+  constructor
+  · intro h hm
+    obtain ⟨i, hi⟩ := List.mem_iff_get.mp hm
+    exact h i hi
+  · intro h i hi
+    exact h (List.mem_iff_get.mpr ⟨i, hi⟩)
+
+open TensorCancellation in
+/-- On the marked positions the two directions of the graph equation
+are exactly the zero-sum sign test. Ties have both arrows. -/
+theorem error_free_iff (xs : List Mark) :
+    let P := fun i : Fin xs.length => xs.get i ≠ Mark.backward
+    let N := fun i : Fin xs.length => xs.get i ≠ Mark.forward
+    ((∀ i, ¬ errorAt P N i) ∧ (∀ i, ¬ errorAt N P i)) ↔ Realizes xs 0 := by
+  intro P N
+  have total : ∀ i, P i ∨ N i := by
+    intro i
+    unfold P N
+    cases xs.get i <;> simp
+  rw [errors_iff P N total, signs_iff]
+  unfold P N
+  rw [all_ne, all_ne]
+  by_cases hf : Mark.forward ∈ xs <;> by_cases hb : Mark.backward ∈ xs <;> simp [hf, hb]
+
 /-- Apply the sign test to any model whose range is the zero-sum hyperplane. -/
 theorem refinement_iff (xs : List Mark) (range : List Int → Prop)
     (complete : ∀ ds : List Int, ds.length = xs.length → (range ds ↔ ds.sum = 0)) :
@@ -140,7 +167,7 @@ def words : Nat → List (List Mark)
 theorem count_word (n : Nat) (xs : List Mark) :
     (words n).countP (fun ys => decide (ys = xs)) = if xs.length = n then 1 else 0 := by
   induction n generalizing xs with
-  | zero => cases xs <;> simp [words, List.countP_cons]
+  | zero => cases xs <;> simp [words]
   | succ n ih =>
     cases xs with
     | nil => simp [words, Function.comp_def]
