@@ -1371,3 +1371,15 @@ is tested separately. For a targeted check run
 lake build LatticeFiltration.QuantumSupports
 lake env leanchecker -v LatticeFiltration.QuantumSupports
 ```
+
+## CCX — Tensor filters
+
+[TensorFilters.lean](LatticeFiltration/TensorFilters.lean) models the
+pair prerequisites in [CCX](../doc/tensor-filters.md). `no_bad_iff`
+reduces closure to two one-coordinate tests. `product_cut` proves
+closure for thresholds of natural-number products. `row_lt`, `col_lt`
+and `staircase_cut` prove the ordering and cutoff for the proposed
+exponents given the row widths. `cycle_ties` and `no_cycle` handle
+three comparisons of integer sums. The multiplicative argument for
+arbitrary positive weights, the finite census, the Euclidean
+interpretation and the Python implementation lie outside the model.
