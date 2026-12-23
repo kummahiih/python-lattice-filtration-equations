@@ -283,6 +283,186 @@ class CircularTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             codec.budget_circular(8, 3, 9)
 
+    def test_alternative_cost(self):
+        # Compute every ordered pair directly, independently of the suffix table.
+        from random import Random
+        rand = Random(31)
+        for _ in range(2500):
+            c = rand.randrange(1, 200)
+            b = rand.randrange(c + 1)
+            e, u = rand.randrange(2), rand.randrange(4)
+            profiles = [(rand.randrange(c // max(1, 2*b) + 1), rand.randrange(c//5 + 1))
+                        for _ in range(rand.randrange(1, 9))]
+            plan = codec.correct_alternatives(c, b, iter(profiles),
+                                              erased_bursts=e, erased_extra=u)
+            required = max(codec.protect_circular(c, b, bursts=q+p+e, extra=t+w+u).redundancy
+                           for (q, t), (p, w) in product(profiles, repeat=2))
+            self.assertEqual(plan.layout.redundancy, required)
+            msg = word(rand.randrange(1 << c), c)
+            q, t = rand.choice(profiles)
+
+            def damage(windows, extra):
+                hits = {rand.randrange(c) for _ in range(extra)}
+                for _ in range(windows):
+                    start = rand.randrange(c)
+                    hits.update((start+i) % c for i in range(b) if rand.randrange(2))
+                return hits
+
+            missing = damage(e, u)
+            mask = sum(1 << (c-1-i) for i in damage(q, t) | missing)
+            data = bytes(x ^ y for x, y in zip(msg, word(mask, c)))
+            self.assertEqual(plan.decode(data, plan.layout.tag(msg), erased=missing), msg)
+
+    def test_alternative_survivors(self):
+        # All submasks of one circular window or a singleton, including wrap.
+        for c in range(1, 7):
+            msg = word(0b101101 % (1 << c), c)
+            for b in range(c + 1):
+                faults = {0} | {1 << i for i in range(c)}
+                for j in range(c):
+                    faults.update(sum(((v >> i) & 1) << ((j+i) % c) for i in range(b))
+                                  for v in range(1 << b))
+                plan = codec.correct_alternatives(c, b, [(1, 0), (0, 1)], erased_extra=1)
+                tag = plan.layout.tag(msg)
+                for mask in faults:
+                    for j in range(c):
+                        for erased_value in (0, 1):
+                            v = (0b101101 % (1 << c)) ^ mask
+                            v = (v & ~(1 << j)) | (erased_value << j)
+                            self.assertEqual(plan.decode(word(v, c), tag, erased=[c-1-j]), msg)
+
+    def test_alternative_ambiguity_and_decoding(self):
+        profiles = [(0, 3), (2, 0)]
+        weak = codec.budget_circular(15, 3, 13)
+        first = sum(1 << (14-i) for i in (0, 1, 4, 6, 7, 10, 13))
+        self.assertEqual(weak.tag(word(0, 15)), weak.tag(word(first, 15)))
+        self.assertEqual(codec.correct_alternatives(15, 3, profiles).layout.redundancy, 14)
+        plan = codec.correct_alternatives(16, 3, profiles)
+        self.assertEqual((plan.layout.redundancy, plan.core_size), (14, 5))
+        msg = bytes.fromhex("A63C")
+        tag = plan.layout.tag(msg)
+        damaged = bytes.fromhex("6A3C")
+        self.assertEqual(plan.layout.nearest(damaged, tag)[2], 2)
+        self.assertEqual(plan.decode(damaged, tag), msg)
+        frame, evaluate = plan.layout.equation(tag)
+        for sample in (msg, damaged, plan.decode(damaged, tag)):
+            self.assertEqual(context_equal(evaluate(plan.layout.selection(sample)), frame.C()),
+                             plan.layout.check(sample, tag))
+        # Erasing a whole group exceeds this promise.
+        with self.assertRaisesRegex(ValueError, "No unique"):
+            plan.decode(msg, tag, erased=plan.layout.groups[0])
+        for q in range(2, 9):
+            c = (2*q + 1)*56
+            plan = codec.correct_alternatives(c, 56, [(q, 0), (0, q+1)])
+            self.assertEqual(plan.layout.redundancy, c - c//(3*q+2))
+
+    def test_forced_hamming_failure(self):
+        for q in range(2, 9):
+            b = 3*q + 2
+            c = (2*q + 1)*b
+            plan = codec.correct_alternatives(c, b, [(q, 0), (0, q+1)])
+            group = plan.layout.groups[0]
+            pages = [set(range(i, i+b)).intersection(group) for i in range(0, c, b)]
+            hits = set().union(*sorted(pages, key=len, reverse=True)[:q])
+            self.assertEqual(len(hits), 2*q)
+            damaged = word(sum(1 << (c-1-i) for i in hits), c)
+            sent = word(0, c)
+            tag = plan.layout.tag(sent)
+            nearest, distance, count = plan.layout.nearest(damaged, tag)
+            self.assertEqual((distance, count), (q+2, 2 if q == 2 else 1))
+            if q > 2:
+                self.assertNotEqual(nearest, sent)
+            self.assertEqual(plan.decode(damaged, tag), sent)
+
+    def test_strict_nearest_packing(self):
+        # Exhaust the surviving distances for every possible difference.
+        # Neither the window capacity formula nor the two-count decoder is used.
+        from functools import cache
+
+        @cache
+        def masks(c, b, q, t):
+            covers = {0}
+            for _ in range(q):
+                covers = {w | ring_mask(c, i, b) for w in covers for i in range(c)}
+            return frozenset(x for x in range(1 << c)
+                             if any((x & ~w).bit_count() <= t for w in covers))
+
+        @cache
+        def optimum(c, errors, erasures):
+            safe = {g for g in range(1, 1 << c)
+                    if all((x & ~z).bit_count() < ((x ^ g) & ~z).bit_count()
+                           for z in erasures for x in errors)}
+            best = [0] * (1 << c)
+            for free in range(1, 1 << c):
+                part = free
+                while part:
+                    if part in safe:
+                        best[free] = max(best[free], 1 + best[free ^ part])
+                    part = (part - 1) & free
+            return c - best[-1], safe
+
+        choices = tuple(product(range(3), repeat=2))
+        cases = 0
+        checked = set()
+        for c in range(1, 8):
+            sent = (1 << c) - 1
+            original = word(sent, c)
+            for b, k in product(range(c + 1), (1, 2, 3)):
+                for profiles in combinations(choices, k):
+                    errors = frozenset().union(*(masks(c, b, *p) for p in profiles))
+                    for e, u in product(range(2), repeat=2):
+                        erasures = masks(c, b, e, u)
+                        expected, safe = optimum(c, errors, erasures)
+                        layout = codec.nearest_alternatives(
+                            c, b, profiles, erased_bursts=e, erased_extra=u)
+                        self.assertEqual(layout.redundancy, expected, (c, b, profiles, e, u))
+                        for group in layout.groups:
+                            self.assertIn(sum(1 << (c-1-i) for i in group), safe)
+                        cases += 1
+                        # Replay every distinct nonliteral layout and fault family once.
+                        key = (layout, errors, erasures)
+                        if not layout.groups or key in checked:
+                            continue
+                        checked.add(key)
+                        tag = layout.tag(original)
+                        for z in erasures:
+                            missing = [c-1-i for i in range(c) if z >> i & 1]
+                            for x in errors:
+                                received = word((sent ^ x) & ~z, c)
+                                self.assertEqual(layout.nearest(received, tag, erased=missing),
+                                                 (original, (x & ~z).bit_count(), 1))
+        self.assertEqual(cases, 18060)
+
+    def test_strict_nearest_price(self):
+        for q in range(2, 9):
+            b = 3*q + 2
+            c = (2*q + 1)*b
+            layout = codec.nearest_alternatives(c, b, [(q, 0), (0, q+1)])
+            self.assertEqual(layout.redundancy, c - c//(4*q+1))
+            group = layout.groups[0]
+            pages = [set(range(i, i+b)).intersection(group) for i in range(0, c, b)]
+            hits = set().union(*sorted(pages, key=len, reverse=True)[:q])
+            damaged = word(sum(1 << (c-1-i) for i in hits), c)
+            sent = word(0, c)
+            self.assertEqual(layout.nearest(damaged, layout.tag(sent)), (sent, len(hits), 1))
+
+    def test_alternative_inputs(self):
+        build = codec.correct_alternatives
+        self.assertEqual(build(0, 0, [(1, 0)]).decode(b"", b""), b"")
+        for bad in ([], [(1,)], [(1, 0, 2)], [(0, -1)], [(True, 1)], [(1, 0.0)]):
+            with self.assertRaises(ValueError):
+                build(9, 3, bad)
+        with self.assertRaises(ValueError):
+            build(7, 8, [(0, 1)])
+        with self.assertRaises(ValueError):
+            build(7, 2, [(2, 0)], erased_extra=True)
+        copy = build(7, 2, [(2, 0)])
+        self.assertEqual(copy.decode(b"\x00", b"\x02"), b"\x02")
+        for data, tag, erased in [(b"", b"\x00", []), (b"\x00", b"\x01", []),
+                                  (b"\x00", b"\x00", [7])]:
+            with self.assertRaises(ValueError):
+                copy.decode(data, tag, erased=erased)
+
     def test_solver_and_input_validation(self):
         layout = codec.protect_circular(7, 2, bursts=2)
         trusted = layout.tag(word(87, 7))

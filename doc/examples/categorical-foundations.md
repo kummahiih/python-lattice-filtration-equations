@@ -193,3 +193,12 @@
      `python paper/sieve-certificates/window_example.py`. See the
      [layouts](../../paper/sieve-certificates/checksum.py) and
      [exhaustive tests](../../tests/test_switch_checksum.py).
+
+208. [CCVIII — Checksums when the reader does not know the fault type](../alternative-faults.md)
+     Compare the minimum storage for an announced fault, an unknown
+     fault and a unique Hamming-nearest repair. Run the
+     [example](../../paper/sieve-certificates/alternative_example.py)
+     with `python paper/sieve-certificates/alternative_example.py`.
+     See the [two decoders](../../paper/sieve-certificates/checksum.py),
+     [exhaustive tests](../../tests/test_switch_checksum.py) and
+     [survey](../../neighbors.md#burst-or-scattered-errors).

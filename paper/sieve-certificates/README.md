@@ -20,6 +20,15 @@ bursts, extra flips in the same event and known erasures. Run the
 [standalone example](window_example.py) with `python window_example.py`
 from this directory. The PDF describes the earlier model.
 
+[CCVII, Theorem 4](../../doc/circular-checksums.md#the-circular-classification)
+characterizes every tag partition at the puncturing bound. The
+[equal-page construction has direct precedent](../../neighbors.md#when-the-puncturing-bound-is-sharp).
+[CCVIII](../../doc/alternative-faults.md) compares two readers when the
+damage is either a set of bursts or scattered flips. Run
+`python alternative_example.py` here. Use `correct_alternatives` for
+minimum storage and `nearest_alternatives` if a unique minimum in
+Hamming distance is required. Both use a separate trusted tag.
+
 ## Try a checksum
 
 Split any record of length `3L` bits into equal blocks `P, Q, R`. Keep

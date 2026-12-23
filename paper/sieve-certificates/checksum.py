@@ -268,7 +268,11 @@ def budget_circular(c, burst, tag_bits):
     g = c - tag_bits
     if not g:
         return Layout(c, ())
-    s = c // g
+    return _common_layout(c, burst, c // g, g)
+
+
+def _common_layout(c, burst, s, g):
+    """Construct g disjoint groups of size s, with core positions first."""
     if not burst:
         return _layers(c, s, g)
     cap = s * burst // c
@@ -294,6 +298,147 @@ def budget_circular(c, burst, tag_bits):
     # colors remain periodic across the seam, including after trimming.
     groups = tuple(tuple(core[i:g*m:g] + supplement[i:g*u:g]) for i in range(g))
     return Layout(c, groups)
+
+
+@dataclass(frozen=True)
+class AlternativePlan:
+    """Built by correct_alternatives. Keep the plan and the tag trusted.
+
+    limits[x] is the largest total flip allowance among profiles able
+    to explain x core flips. A negative entry excludes all profiles.
+    """
+    layout: Layout
+    core_size: int
+    limits: tuple
+
+    def decode(self, received, trusted, *, erased=()):
+        """Recover under the selected promises, without a fault-type flag.
+
+        A failure of the local test raises ValueError. Outside the promise
+        even a unique local solution can be wrong.
+        """
+        bits = _bits(received, self.layout.size)
+        ref = self.layout._reference(trusted)
+        missing = self.layout._missing(erased)
+        for group in self.layout.groups:
+            core = total = core_ones = ones = 0
+            for j, i in enumerate(group):
+                if i in missing:
+                    continue
+                changed = bits[i] ^ ref[i]
+                total += 1
+                ones += changed
+                if j < self.core_size:
+                    core += 1
+                    core_ones += changed
+            zero = ones <= self.limits[core_ones]
+            one = total - ones <= self.limits[core - core_ones]
+            if zero == one:
+                raise ValueError("No unique leader under the fault limits")
+            if one:
+                for i in group:
+                    ref[i] ^= 1
+        return _pack(ref)
+
+
+def _alternative_band(c, burst, profiles, e, u):
+    """Return checked profiles and the largest diagonal ceiling (None for a copy)."""
+    for value in (c, burst, e, u):
+        _nat(value)
+    if burst > c:
+        raise ValueError("Burst longer than word")
+    pairs = []
+    for q, t in profiles:
+        _nat(q)
+        _nat(t)
+        pairs.append((q, t))
+    if not pairs:
+        raise ValueError("Expected at least one fault profile")
+    if any((2*q + e)*burst + 2*t + u >= c for q, t in pairs):
+        return pairs, None
+    if not burst:
+        return pairs, 0
+
+    # Mixed ceilings never exceed the largest diagonal ceiling.
+    def diagonal(q, t):
+        remaining = c - (2*q + e)*burst
+        return ((2*t + u + 1)*burst + remaining - 1) // remaining
+
+    return pairs, max(diagonal(q, t) for q, t in pairs)
+
+
+def nearest_alternatives(c, burst, profiles, *, erased_bursts=0, erased_extra=0):
+    """Minimum tag for *unique nearest Hamming* under alternative faults.
+
+    Return a Layout. Use layout.nearest(received, tag, erased=...).
+    May need more tag bits than the two-count decoder in correct_alternatives.
+    """
+    e, u = erased_bursts, erased_extra
+    pairs, high = _alternative_band(c, burst, profiles, e, u)
+    if high is None:
+        return Layout(c, ())
+    if not burst:
+        s = 2*max(t for _, t in pairs) + u + 1
+        return _layers(c, s, c//s)
+
+    low = high - 1
+    m = low*c // burst
+    width = high*c // burst - m
+    # In this band each profile excludes at most one interval of sizes.
+    delta = [0] * (width + 2)
+    for q, t in pairs:
+        slack = m - (2*q + e)*low - 2*t - u
+        if slack <= q:
+            left = max(1, slack)
+            right = min(width, 2*q + e - slack)
+            if left <= right:
+                delta[left] += 1
+                delta[right + 1] -= 1
+    failures = 0
+    for v in range(1, width + 1):
+        failures += delta[v]
+        if not failures:
+            s = m + v
+            return _common_layout(c, burst, s, c//s)
+    raise AssertionError("The upper endpoint always allows a strict majority")
+
+
+def correct_alternatives(c, burst, profiles, *, erased_bursts=0, erased_extra=0):
+    """Minimum tag for one unknown member of a list of (windows, extra).
+
+    All profiles and known erasures have the same maximum window span.
+    Use plan.layout.tag(data) and plan.decode(received, tag, erased=...).
+    Construction takes O(c + number of profiles) indexed word operations.
+    """
+    e, u = erased_bursts, erased_extra
+    pairs, high = _alternative_band(c, burst, profiles, e, u)
+    if high is None:
+        return AlternativePlan(Layout(c, ()), 0, ())
+    if not burst:
+        t = max(t for _, t in pairs)
+        s = 2*t + u + 1
+        return AlternativePlan(_layers(c, s, c//s), 0, (t,))
+
+    low = high - 1
+    m = low*c // burst
+    scores = [(t + low*q, t + high*q) for q, t in pairs]
+    limits = [-1] * (c + 1)
+    for a, f in scores:
+        limits[a] = max(limits[a], f)
+    for x in range(c - 1, -1, -1):
+        limits[x] = max(limits[x], limits[x + 1])
+
+    # Only pairs reaching H require more than m positions.
+    threshold = m - low*e - u
+    best = -1
+    for a, f in scores:
+        partner = limits[max(0, threshold - a)]
+        if partner >= 0:
+            best = max(best, f + partner)
+    s = 1 + u + high*e + best
+    layout = _common_layout(c, burst, s, c//s)
+    core = m if s - m < c // burst else 0
+    return AlternativePlan(layout, core, tuple(limits[:core + 1]))
 
 
 def incidence(weights, distance):

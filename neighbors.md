@@ -557,6 +557,128 @@ and classical decoding ideas. The exact cost with a single equation
 per tag and the simultaneous layout for a fixed span are the claims
 to compare further. This search does not establish priority.
 
+### Majority closure and exact checking
+
+[CCIV](doc/category-equation-roots.md#from-a-root-set-to-a-checksum)
+and [CCVII](doc/circular-checksums.md#why-arbitrary-equations-obey-a-group-bound)
+use an exact root set on the original bits. Several relevant bounds
+already follow from the literature once that restriction is recognized.
+
+- H.-J. Bandelt and V. Chepoi, [Metric graph theory and geometry,
+  a survey](https://www.math.ucdavis.edu/~saito/data/LapEig/bandelt-chepoi-metric-graphs-survey.pdf#page=7),
+  Propositions 2.4–2.5. In a median-stable Boolean family the adjacent
+  pairs in the median graph change one class of linked coordinates.
+  Median stability is equivalent to definability by a 2-CNF formula.
+  This accounts for both the linked-column lemma and the role of
+  binary constraints. CCVII gives a direct proof on records.
+- M. Couceiro, J.-L. Marichal and B. Teheux,
+  [Conservative median algebras and semilattices](https://arxiv.org/pdf/1405.0935#page=10),
+  Corollary 5. A majority-preserving map on a full Boolean cube has
+  constant or signed-coordinate outputs. At the puncturing bound the
+  inverse of a bijective projection preserves majority, so this also
+  gives the signed copies used in CCVII. A sliding projection must
+  retain the departing bit, possibly complemented.
+- R. Paturi, P. Pudlák and F. Zane,
+  [Satisfiability Coding Lemma](https://doi.org/10.1109/SFCS.1997.646146),
+  Lemma 2. For single-flip detection all solutions of the tag's 2-CNF
+  are isolated. Their bound gives at most $2^{c/2}$ solutions, hence
+  at least $\lceil c/2\rceil$ tag bits.
+- I. Tamo and A. Barg, [Bounds on Locally Recoverable Codes with
+  Multiple Recovering Sets](https://arxiv.org/pdf/1402.0916#page=1),
+  Theorem 1.2, equation (3). At minimum Hamming distance $d\ge2$,
+  each varying coordinate in this model has at least $d-1$ disjoint
+  singleton recovery sets, one per other linked bit. Removing fixed
+  coordinates, locality one gives rate at most $1/d$. Counting
+  linked groups directly also gives the integer rounding.
+- E. Ben-Sasson, O. Goldreich and M. Sudan,
+  [Bounds on 2-Query Codeword Testing](https://people.seas.harvard.edu/~madhusudan/papers/2003/ltc2q-conf.pdf#page=9),
+  Theorem 4.1. Their binary tester uses local predicates and a
+  proximity guarantee. A word close to the code may evade the test.
+  The tag model demands exact acceptance and partitions all words.
+
+### When the puncturing bound is sharp
+
+The closest coding precedent for [CCVII, Theorem 4](doc/circular-checksums.md#the-circular-classification)
+is the equal-page code itself. The classification asks which partitions
+remain possible when every class must be a set of ordinary roots.
+
+- L. J. García Villalba, A. L. Sandoval Orozco and M. Blaum,
+  [On multiple burst-correcting MDS codes](https://doi.org/10.1016/j.cam.2014.12.022),
+  *Journal of Computational and Applied Mathematics* 295 (2016),
+  170–174. Lemma 1.1 gives the extended Reiger bound for linear
+  codes. Lemma 2.1 gives exactly the repeated-page code obtained
+  after removing the tag reference. The second matrix after that
+  lemma and the seven-bit example following Theorem 2.1 both fail
+  majority closure. [CCVII replays both](doc/circular-checksums.md#what-changes-with-an-unrestricted-checker).
+  One rules out unrestricted uniqueness and the other separates the
+  optimum costs. Their Theorem 2.1 bounds dimension in a large-distance
+  regime. It does not impose a category equation.
+- [Das and Haokip](https://doi.org/10.1016/j.cam.2022.114240),
+  *Codes with burst distance and periodical burst errors* (2022),
+  Section 4. XORs across blocks and voting also occur in their
+  periodic burst setting. Here each window can start independently
+  and the check information is stored separately.
+- H. D. L. Hollmann and L. M. G. M. Tolhuizen, [Optimal codes for
+  correcting a single wrap-around burst of erasures](https://arxiv.org/pdf/0712.2182#page=4),
+  Theorem 2.6. A binary matrix with every $B$ consecutive cyclic
+  columns independent gives an unrestricted $B$-bit syndrome for
+  a known window of erasures at any length. This provides a baseline
+  for the loss due to majority closure, even without scattered flips.
+- B. Bollobás, D. Pritchard, T. Rothvoß and A. Scott,
+  [Cover-Decomposition and Polychromatic Numbers](https://people.maths.ox.ac.uk/scott/Papers/coveringsjournal.pdf#page=2).
+  Taking the complements of maximal allowed supports gives the
+  hyperedges. Safe groups are transversals, so their maximum disjoint
+  packing is exactly the polychromatic number. The tag cost is the
+  length minus this parameter.
+- M. Axenovich, J. Goldwasser, B. Lidický, R. R. Martin, D. Offner,
+  J. Talbot and M. Young, [Polychromatic Colorings on the Integers](https://math.colgate.edu/~integers/t18/t18.pdf#page=10),
+  *Integers* 19 (2019), A18, Theorem 6 in the published numbering.
+  For translates of one survivor mask, the maximum possible color
+  count is attained exactly when the mask tiles the group. In
+  particular an interval of length $D$ must divide the circumference.
+  [CCVII gives a common complement test](doc/circular-checksums.md#several-translated-survivor-masks)
+  for several masks and checks the additional constraints imposed
+  by separated windows and scattered positions.
+
+### Burst or scattered errors
+
+[CCVIII](doc/alternative-faults.md) treats a list of alternative
+faults. The same record and same trusted tag must work for all entries.
+For a fixed code the need to test differences between errors of
+**different** types has direct precedent.
+
+- W. Zhou, S. Lin and K. Abdel-Ghaffar,
+  [Burst or random error correction based on Fire and BCH codes](https://ita.ucsd.edu/workshop/14/files/paper/paper_1847.pdf),
+  ITA 2014, Section III, conditions 1–3. For a burst or up to $t$
+  scattered changes they require protection against two bursts,
+  $2t$ changes and the mixed burst plus $t$ changes. They trace the
+  criterion to earlier work. CCVIII uses the same ambiguity test
+  for each pair of profiles, adding known erasures only once.
+- M. Fujisawa, S. Maeda and S. Sakata, [Compound-Error-Correcting
+  Codes and Their Augmentation](https://globals.ieice.org/en_transactions/fundamentals/10.1587/e86-a_7_1813/_p),
+  IEICE E86-A (2003), 1813–1819. A weighted combination of error
+  types can account for bursts of several lengths. The common-width
+  assumption in CCVIII permits an exact simultaneous packing and
+  cannot simply be dropped.
+
+**What remains to compare.** The cross condition alone gives no
+optimal partition into root sets. The claims to check are the exact
+common-span storage formula under that restriction, the linear
+construction and two-count decoder, and the separate minimum under
+strict nearest Hamming decoding. The gap is proved for an unbounded
+family. It does not compare the construction with unrestricted codes
+at all lengths.
+
+**Search scope, 23 December 2026.** The follow-up covered web-indexed
+journal papers, arXiv full text, proceedings and references in the
+burst-code literature. Search terms included interleaved repetition,
+burst MDS, wrap-around erasures, burst or random errors, compound
+errors, polychromatic colorings of translates, median homomorphisms,
+isolated 2-CNF solutions and multiple recovery sets. The sources
+identify exact precedents for several ingredients. The search found
+no single source establishing the full pair of storage and decoding results in
+this model. This targeted search cannot establish priority.
+
 ### How much of the algorithm was already known?
 
 - Pauli Rikula, [Reconstructing Ordered Prime Sieves from Stationary

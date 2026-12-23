@@ -12,7 +12,8 @@ even across the end of the record. With five pages, four checks correct
 two such bursts. More generally, $2q+1$ pages and $2q$ checks correct
 $q$ bursts. The check pages are XORs of the first page with each later
 page. This family uses the least possible reliable storage even if the
-reader can use an arbitrary checker. The proof appears below.
+reader can use an arbitrary checker. [Theorem 4](#the-circular-classification) identifies all equality cases
+and compares this classical construction with other burst codes.
 
 [Runnable example](../paper/sieve-certificates/window_example.py) ·
 [Implementation](../paper/sieve-certificates/checksum.py) ·
@@ -353,6 +354,8 @@ is the largest of the separate optimum tag lengths.
 This statement concerns alternative budgets for one event. Adding the
 faults from two budgets creates a different requirement. The span must
 stay fixed. Use `correct_circular` for the majority decoder of Theorem 2.
+When even the fault type is unknown, [CCVIII](alternative-faults.md)
+shows why correction needs mixed pairs of budgets.
 
 ### How many group members can the windows cover?
 
@@ -463,6 +466,143 @@ rotation. Two span-three windows cover the two disjoint pairs at gap
 two. A five-position superset of $0,3,6$ is safe for both requirements.
 The joint minimum is thus five, so only one group fits and eight tag
 bits are necessary. The separate costs were six and seven.
+
+## Equality at the puncturing bound
+
+When can the reader spend exactly one trusted bit per position that
+might disappear? First consider **any** family of supports closed under
+taking subsets. Puncturing means deleting positions. The remaining
+coordinates are the survivors. Take the complements of maximal allowed
+supports as the edges of a hypergraph on the record. Let $D$ be its
+smallest edge size. Projection onto any edge must distinguish all
+same-tag rows. Thus a tag class has at most $2^D$ rows, and even an
+unrestricted reader needs at least $c-D$ trusted bits.
+
+**Survivor coloring.** A safe group meets every edge. Thus the maximum
+number $g$ of disjoint safe groups is the **polychromatic number** of
+the hypergraph, the most colors such that every edge contains every
+color. Color each group separately and distribute unused positions
+arbitrarily. Conversely the color classes themselves are safe groups.
+An empty edge gives $g=0$. See [Bollobás, Pritchard, Rothvoß and
+Scott](https://people.maths.ox.ac.uk/scott/Papers/coveringsjournal.pdf#page=2).
+By the linked-column argument the exact one-equation cost is $c-g$.
+
+For $D\gt0$ the lower bound is attained exactly when $D$ colors work.
+Every shortest edge then contains each color once. There is also a
+restriction on **every** optimal encoder, including nonlinear ones.
+At length $c-g$ every tag class must contain $2^g$ rows, since the
+classes partition the entire cube and each has at most that size.
+It must therefore have $g$ linked classes and realize every choice of
+their representatives. Each tag class is a translate under XOR of a
+cube of independent switches, with other coordinates fixed. In general
+the groups can depend on the tag.
+
+### Several translated survivor masks
+
+Let the positions form a finite abelian group $G$. Suppose we require
+recovery from every translate of each survivor set $S$ in a nonempty
+family, with minimum size $D\gt0$. Larger surviving sets are allowed.
+For one set, [Axenovich et al., Theorem 6](https://math.colgate.edu/~integers/t18/t18.pdf#page=10)
+identify the full number of colors with tiling by translations. The
+following version lets different masks share a reader.
+
+**Common complement criterion.** The puncturing bound is attained
+if and only if there is one set $T$ such that
+
+```math
+D\lvert T\rvert=\lvert G\rvert,\qquad S+T=G\quad\text{for every required }S.
+```
+
+Indeed let $C$ be one of $D$ color classes. It meets every translate
+of a minimum mask exactly once. Counting incidences over all translates
+with multiplicity gives $D\lvert C\rvert=\lvert G\rvert$. Meeting every
+translate of $S$ means $C-S=G$, so $T=-C$ works. Conversely choose a
+minimum mask $S_0$. Each element of $G$ has a unique decomposition in
+$S_0+T$ by the cardinality condition. Thus the $D$ sets $-s-T$ for
+$s\in S_0$ partition $G$. Each meets every translate of every required
+mask since $S+T=G$. They supply the switches and hence the equation.
+For example on six positions the survivor masks $\lbrace0,1\rbrace$
+and $\lbrace0,2\rbrace$ fail together. The first forces alternating
+colors and the second sees only one. Replacing the second by
+$\lbrace0,3\rbrace$ makes both work.
+
+### The circular classification
+
+**Theorem 4 (rigidity).** Use detection parameters $Q,T$ as in
+Theorem 1, or substitute the doubled parameters of Theorem 2 for
+correction. Put $D=c-QB-T\gt0$. A tag of exactly $QB+T$ bits works
+with one ordinary equation per tag if and only if
+
+```math
+(Q=0\ \text{or}\ D\mid B)\qquad\text{and}\qquad
+(T=0\ \text{or}\ D=1).
+```
+
+Whenever it works, the tag partition is unique up to renaming tags.
+Each tag fixes all page XORs relative to the first page of length $D$.
+Equivalently the differences in every tag class are repetitions of a
+free $D$-bit word. The difference lattice has Gram matrix $(c/D)I_D$.
+If $QB+T\ge c$, the only possibility is to distinguish every word.
+
+**Proof.** Any consecutive $D$ positions can be the survivors. Put the
+$Q$ windows side by side and use $T$ further positions in the complement.
+In a class of size $2^D$ every such window therefore meets all $D$
+linked groups exactly once, with no fixed positions. Shift the window
+one place. The incoming position must belong to the outgoing group.
+Hence the group labels have period $D$. Going around the ring forces
+$D\mid c$, since a nonzero remainder would repeat a label within a
+$D$-window. The groups are exactly the residue classes modulo $D$.
+Every combination occurs, so all tags use cosets of the same code.
+
+There are $n=c/D$ marks per group. A $B$-window covers at most
+$\lceil B/D\rceil$ of them. Starting at the next uncovered mark
+repeatedly attains the bound until the group is exhausted. For $B=0$
+there are no hits. A group is safe precisely when
+
+```math
+Q\lceil B/D\rceil+T\lt n=1+(QB+T)/D.
+```
+
+The left side is an integer at least $n-1$. Equality with $n-1$
+requires both rounding losses to vanish, giving the displayed
+conditions. Conversely these conditions imply $D\mid c$ and the
+periodic groups are safe. The relative XOR checks give the required
+equation. This proves Theorem 4.
+
+### What changes with an unrestricted checker?
+
+The repeated-page code is the interleaved repetition construction of
+[García Villalba, Sandoval Orozco and Blaum, Lemma 2.1](https://doi.org/10.1016/j.cam.2014.12.022).
+After subtracting the trusted reference the constructions coincide.
+The same paper supplies tests of the limits of Theorem 4.
+
+- At six bits the two generator rows `111010` and `010101` after
+  Lemma 2.1 give another optimal code correcting a single span-two
+  burst. Their vote with zero is `010000`, outside the code. Four
+  trusted bits are attainable with either checker, but that particular
+  class cannot be the roots of an ordinary equation.
+- At seven bits use the rows `1001110`, `0100111`, `0011101` after
+  their Theorem 2.1. Every nonzero sum of rows needs at least three
+  span-two windows. Its eight-word code and its translates therefore
+  correct one burst using a four-bit coset index. Four is optimal by
+  puncturing. The vote of the first two rows with zero is `0000110`,
+  outside the code. Here $D=3$ does not divide two. Theorem 1 gives
+  $s=3$ and just two groups, so **every** one-equation scheme needs
+  five bits.
+- Even on three eight-bit pages, the task matters. Detecting one
+  eight-bit burst or restoring known erasures within one window takes
+  eight unrestricted bits by XOR of all pages. No window hits the
+  same column twice. Theorem 1 costs twelve. Correcting an unknown
+  burst costs sixteen bits for both readers.
+
+The [independent audit](https://github.com/kummahiih/exact-cutoff-classification/tree/73dbc9597c048440e70ff5265b3ea96cb16b3a49) enumerates the two short codes.
+Its Lean proofs `signed_shift`, `slide` and `periodic_safe` cover a
+majority-preserving coordinate on a full cube, the one-step change of
+colors and the last arithmetic equivalence. The counting, tiling and
+classification arguments above are mathematical proofs. See the
+[literature comparison](../neighbors.md#when-the-puncturing-bound-is-sharp)
+and [CCVIII](alternative-faults.md) for a different restriction on the
+reader, requiring a unique nearest word.
 
 ## Evidence and limits
 
