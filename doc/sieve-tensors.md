@@ -47,9 +47,9 @@ from the sample space.
 | DR | 2 | 9 | 3 |
 | DD | 2 | 6 | 1 |
 
-Sum the two unit vectors with an even number of deletions. Do the
-same for odd deletions. These disjoint sums form a primitive pair
-of lattice vectors. Indeed, any integral vector in their real span
+Add the coordinate vectors for RR and DD, the words with even
+deletion parity. Do the same for RD and DR. These disjoint
+sums form a primitive pair of lattice vectors. Indeed, any integral vector in their real span
 has a single integer value on each group. Pulling back the tensor
 Gram along this inclusion gives squared lengths 18 and 17.
 
@@ -117,7 +117,7 @@ True
 
 On the full tensor flag let $K$ contain the arrow $u\to v$ if $u$
 enters no later than $v$. The all-retained word has maximum squared
-length. Change just its $j$th letter to D. The new axis has the
+length. Change the letter at position $j$ to D. The new axis has the
 same length exactly when $R_j=D_j$. Consequently the arrow from
 the all-retained word to this neighbor is present exactly for a
 **zero** bit.
@@ -180,8 +180,11 @@ Use the [CXCV window](root-tower.md#2-count-events-before-taking-inner-products)
 of events $(n,k)$, with $n\ge3$ odd, $nT\ge X$ and $X\lt kn\lt2X$.
 Different rows at the same time remain separate. The cofactor
 increases from $k-1$ to $k$. At depth $d$ record the changes $J_j$
-of bits $0\le j\lt d$ and the constant fractional-part jump $F=-1$.
-There is no continuous drift in this calculation.
+of bits $0\le j\lt d$ and the constant jump $F=-1$ of the fractional
+part of the cutoff divided by $n$. There is no continuous drift in
+this calculation. For example, going from 3 to 4 changes the low
+three bits from 011 to 100. In order from the lowest bit up,
+$(J_0,J_1,J_2)=(-1,-1,1)$.
 
 Write $i=\min(v_2(k),d)$ for the class, where $v_2(k)$ counts
 factors of two. At class $i$, $J_j$ is zero for $i\lt j$, one
@@ -271,6 +274,27 @@ test just to the suffix starting at class $b$. With two equal deepest
 factors, only the last two values must have the same parity. Extra
 factors of depth at most $E$ cannot change the image.
 
+Return to depths 2 and 1. At a shared event, the last class of the
+first reading forces the last class of the second. The failed table
+with corner 4 now gives the vector $(0,0,4)$. Its depth-two period
+mean is one. We can produce it by multiplying $(0,0,4)$ by the
+constant one in the second factor. The corresponding independent
+table has bottom row $(4,4)$. The shared event never observes the
+extra 4, so the two tables agree on every shared event.
+
+```pycon
+>>> tables = [((0, 0), (0, 0), row) for row in ((0, 4), (4, 4))]
+>>> [period_test(a).member for a in tables]
+[False, True]
+>>> def same_event(a):
+...     return tuple(a[i][min(i, 1)] for i in range(3))
+>>> [same_event(a) for a in tables]
+[(0, 0, 4), (0, 0, 4)]
+>>> shared_jumps(24, 8, (2, 1)).contains((0, 0, 4))
+True
+
+```
+
 ### Why the second largest depth matters
 
 Let $H_j$ be the indicator of classes at or above $j$. The jump
@@ -338,11 +362,12 @@ to the covolume $2\sqrt{4\cdot1}=4$. Equality leaves the pair
 semistable. It enters together, then the free classes of weights
 10 and 25 enter separately.
 
-**How to compute the flag in general.** Use the [CXCV recurrence](root-tower.md#3-what-remains-after-the-first-direction)
+**How to compute the flag in general.** Use the [CXCV recurrence](root-tower.md#4-a-rule-for-every-depth)
 on the suffix with the actual suffix weights. The free classes
-are orthogonal lines. For orthogonal summands, merge their quotient
-blocks in increasing order of squared covolume per dimension and
-combine equal scales. To see the semistability step, intersect a
+are orthogonal lines. Give each quotient block of rank $r$ and
+covolume $V$ the scale $V^{2/r}$. For orthogonal summands, merge
+their quotient blocks in increasing order of scale and combine
+equal scales. To see the semistability step, intersect a
 sublattice with the first summand and project onto the second.
 The ranks add and its covolume is at least the product of those two
 covolumes. This follows by taking the volume of a basis of the
@@ -352,8 +377,8 @@ can be joined.
 
 Here the suffix enters first. Its generators have squared lengths
 at most the total suffix weight. At least one projects nontrivially
-to its last quotient. Semistability bounds the quotient's squared
-covolume per dimension by that projected squared length. Each
+to its last quotient. Semistability bounds the quotient's scale
+by that projected squared length. Each
 earlier weight dominates the sum of all later weights by the CXCV
 window bounds. Append the free axes in reverse class order and
 merge any equality at the boundary. The algorithm uses the new
