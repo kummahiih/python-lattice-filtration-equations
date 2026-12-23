@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{booktabs,tabularx,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183348}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{A63E16}
+\definecolor{mist}{HTML}{EFF6F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres},
+ pdfauthor={Pauli Rikula},
+ pdfsubject={Exact cutoffs for failure of majority closure},
+ pdfkeywords={majority closure, prime divisors, tournament scores, directed cycles}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}MAJORITY OBSTRUCTIONS}
+\fancyhead[R]{\small\sffamily\color{ink}Pauli Rikula \enspace / \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Prime-divisor assignment fibres}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\topic}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Maj}{\mathrm{maj}}
+\newcommand{\flip}{\mathbin{\triangle}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\src}[2]{\href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/dcf522b8dd24ada4ea09987a3e4631e1b1ca3a00/#1}{#2}}
+\newtheoremstyle{result}{5pt}{3pt}{\normalfont}{}{\color{sea}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\renewcommand{\proofname}{\normalfont\bfseries Proof}
+\linespread{1.105}
+\raggedbottom
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\input{glyphtounicode}\pdfgentounicode=1
+\begin{document}
+{\fontsize{21}{24}\selectfont\bfseries\color{ink}Sharp Bounds for Majority Obstructions\\in Prime-Divisor Assignment Fibres\par}
+{\large\color{sea}Pauli Rikula\par}
+\vspace{2mm}
+\begin{minipage}{\linewidth}
+\small
+\lead{Abstract} For each composite up to an integer cutoff $N$, choose one prime divisor at most the square root of $N$. Fix the number of composites assigned to each prime. If a bitwise majority of three such assignments can violate these constraints, how few composites need to vary? We prove that some feasible choice of totals requires exactly five varying composites if and only if $N$ is between 169 and 174 inclusive or $N$ is at least 289. At every other cutoff, four suffice whenever a violation exists. The gap begins when 35 and 175 share the eligible pair 5 and 7. Exploiting this repetition can require changing the starting assignment. With any prescribed starting assignment, five always suffice. A labelled directed graph yields a witness in linear time given the incidences and a feasible assignment. We also invert a tied rational observation. At arrival 19 the root $1/364$ permits exactly 169 and 268. A recorded minimum of five selects 169, even when the incidence length is lost.
+\end{minipage}
+
+\topic{The exact cutoff classification}
+A \emph{child} is a composite integer $j\le N$. Its possible parents are the active primes dividing it. More precisely, for $N\ge2$ write
+\[
+ P=\{p\text{ prime}:p^2\le N\},\quad J=\{j\in[4,N]:j\text{ composite}\},\quad
+ P_j=\{p\in P:p\mid j\}.
+\]
+Each $P_j$ contains the least prime divisor of $j$. An assignment chooses $a_j\in P_j$ for each child. We identify it with the set $A=\{(a_j,j):j\in J\}$ of selected incidences in $U=\{(p,j):j\in J,\ p\in P_j\}$. For a vector $b$ indexed by the \emph{named} primes, the fibre $\F_b$ consists of assignments in which exactly $b_p$ children choose $p$. We consider only feasible $b$, so $\F_b\ne\varnothing$.
+
+The majority of $A,B,C$ is $(A\cap B)\cup(B\cap C)\cup(C\cap A)$. Three different parents at one child leave its voted column empty. A triple in $\F_b$ whose majority lies outside $\F_b$ is an \emph{obstruction}, also called a witness. Its \emph{width} counts children on which the three choices are not all identical. Write $w(\F_b)$ for the minimum width over all witnesses, or $\infty$ if the fibre is closed under majority.
+
+\begin{thm}[Exact cutoffs]\label{main}
+For every integer $N\ge2$,
+\[
+ \boxed{\quad \exists\,b\text{ feasible with }w(\F_b)=5
+ \quad\Longleftrightarrow\quad 169\le N\le174\ \text{ or }\ N\ge289.\quad}
+\]
+Whenever $w(\F_b)$ is finite it is at most five. Outside these ranges it is at most four. Equivalently, the displayed cutoffs are precisely those admitting four active primes $5\le a<b<c<d$ with $N<a^2b$.
+\end{thm}
+
+The quantifier over totals matters. At 169 two fibres of size four have different answers, five and infinity. At 175 one fibre requires five if a particular assignment must be in the triple, but only four if all three assignments may be chosen freely. Sections~2--6 prove the theorem. Sections~7--8 apply it to a missing cutoff.
+
+\newpage
+
+\topic{From assignments to directed cycles}\label{cycles}
+\lead{A first example} At $N=18$ only $6,12,18$ have two possible parents. Require exactly one of these three children to choose 3 and the others to choose 2. There are three assignments. Each child chooses 2 in two rows, so the majority gives no flexible child to 3. This witness has width three. A repeated row always wins the vote, so three is also the minimum in this fibre.
+
+Fix a row $A\in\F_b$, called the \emph{base}. A witness is \emph{anchored at $A$} if one of its rows is $A$. Denote the minimum anchored width by $w_A$, with the same infinity convention. In particular $w(\F_b)=\min_{A\in\F_b} w_A$.
+
+\lead{Residual cycles} Direct a selected incidence from prime to child and an unselected one from child to prime. For $X\subseteq U$, the change $A\flip X$ (symmetric difference) preserves the child sums and the parent sums if and only if it has equal indegree and outdegree everywhere. A nonempty balanced edge set decomposes into simple directed cycles by following edges up to a repetition, removing that cycle and repeating. No proper nonempty subset of a simple cycle is balanced, since including one edge forces its successor.
+
+Contract the selected incidence of each child. For each $q\in P_j\setminus\{a_j\}$ retain the distinct arc $a_j\xrightarrow{j}q$. An arc lifts to the pair of bits $(a_j,j),(q,j)$. A simple cycle uses distinct tails, hence distinct children. Projection and lifting give inverse correspondences on simple cycles up to rotation. Different arcs with the same child can still share a \emph{selected} bit. We therefore intersect the lifted sets of bits.
+
+\begin{lem}\label{vote}
+If distinct simple cycles have intersecting lifts $L,R$, then $A,A\flip L,A\flip R$ witness failure. Their width is the number of distinct child labels on the union of the two cycles.
+\end{lem}
+\begin{proof}
+Both flips are balanced. The bitwise vote is $A\flip(L\cap R)$, as changing just one of the three votes never changes the majority. The intersection is a proper nonempty part of each incidence cycle and is unbalanced. Exactly the children on either cycle change in at least one row.
+\end{proof}
+
+\lead{The sieve restriction} For distinct $p,q\in P$, the child $pq\le N$ has precisely these two options. The parent digraph is therefore semicomplete, meaning that each pair is adjacent in at least one direction. For a strong component write $s$ for its vertex count and $t$ for its number of internal arcs, counting parallel copies. A singleton has no internal arc. For $s\ge2$ each internal indegree and outdegree is positive. Thus $t\ge s$, and equality gives a single directed cycle. Pairwise adjacency then forces $s=2$ or $3$.
+
+Call a component \emph{excess} if $s\ge2$ and $t>s$. Without such a component all simple cycles have disjoint lifts. Indeed, each lies in one component, which then contains just that cycle, and a child's selected parent belongs to just one component. Every feasible change is a union of whole lifts. Voting block by block therefore stays in the fibre. This is the positive part of the component criterion of CCIV and CCV~\cite{cciv,ccv}.
+
+\newpage
+
+\topic{Extracting two short cycles}\label{short}
+Pass temporarily to the simple support of an excess component, keeping one representative label for each direction and access to all other copies. Every strong semicomplete digraph on at least three vertices has a directed triangle through any specified vertex~\cite[Theorem 1.5.3]{bg}. We give the search explicitly.
+
+\begin{lem}\label{pivot}
+For any pivot $p$ in such a component, a single scan after marking its in- and out-neighbours finds a triangle through $p$.
+\end{lem}
+\begin{proof}
+Let $O$ and $I$ be the out- and in-neighbours of $p$. They cover the other vertices and may overlap. We need an arc from $O$ to $I$. If $O\setminus I$ is nonempty, follow a simple path from there to $p$. It must enter $I$ before reaching $p$, and the predecessor at first entry is in $O$. Otherwise every other vertex lies in $I$. If $O$ has at least two vertices, their adjacency suffices. If $O$ has only one, reachability from $p$ to a third vertex gives the required arc out of that sole neighbour.
+\end{proof}
+
+\begin{prop}\label{pair}
+In an excess component, two distinct cycles of length at most three sharing a labelled arc can be found in $O(s+t)$ time.
+\end{prop}
+\begin{proof}
+For $s=2$, use two parallel copies and the same return arc. Otherwise take a triangle $C$ by Lemma~\ref{pivot}. An extra arc within its three vertices either replaces a parallel leg or closes a digon with the opposite leg. Both choices give a second cycle sharing an arc with $C$.
+
+Suppose no such extra arc exists. Then there is a vertex outside $C$. If some outside $z$ has both an incoming and an outgoing arc to $C$, there are consecutive vertices $x,y$ of $C$ with $x\to z\to y$. Indeed, if no such step exists, any vertex sending to $z$ forces its successor to send to $z$ only, and the rule propagates around $C$. Write $C=xywx$. If $z\to w$ exists, take $xzwx$ as the second cycle. Otherwise take $ywzy$. In either case one leg is shared.
+
+In the remaining case every outside vertex receives from all of $C$ or sends to all of $C$, exclusively. Both classes occur by strong connectivity. A path leaving and returning to $C$ contains an arc $r\to t'$ from a receiver to a sender. For two distinct $x,y\in C$, the triangles $xrt'x$ and $yrt'y$ share that arc. Use the same representative on every common leg.
+
+Only a constant number of scans is required. Store adjacency to the three vertices of $C$ and scan the remaining arcs for the last case. This uses $O(s+t)$ time and space.
+\end{proof}
+
+Two triangles sharing an arc have at most five arcs in their union. Repeated child labels can only reduce the width. Lemma~\ref{vote} proves the negative direction of the component test and the following bound. This specialized search differs from CCV's general depth-first search, which can return a long cycle.
+
+\begin{prop}[Anchored bound]\label{anchor}
+For every feasible base $A$, majority closure fails exactly when its graph has an excess component. In that case $w_A\le5$. The two changes from $A$ can each be given by at most three child replacements.
+\end{prop}
+Together with Section~\ref{cycles}, the construction gives the uniform bound in Theorem~\ref{main}. The remaining question is when \emph{every} witness in some fibre must use at least five children.
+
+\newpage
+
+\topic{A sharp obstruction on four primes}\label{four}
+Use $a<b<c<d$ for the four largest active primes, with $b$ here naming a vertex. Give all smaller primes priority in increasing order. Suppose that precisely six remaining children admit more than one choice, one product for each pair among the four primes. Orient their choices as shown below. The tail of each arc is the selected parent.
+
+\begin{center}
+\begin{minipage}{.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=.90,vertex/.style={circle,draw=ink,thick,fill=mist,minimum size=8mm},leg/.style={-{Stealth[length=2.8mm]},very thick,ink}]
+\node[vertex] (a) at (0,3.35) {$a$};
+\node[vertex] (b) at (4.1,3.35) {$b$};
+\node[vertex] (c) at (4.1,0) {$c$};
+\node[vertex] (d) at (0,0) {$d$};
+\draw[leg] (a) -- node[above]{\small 35} (b);
+\draw[leg,dashed] (b) -- node[right]{\small 77} (c);
+\draw[leg] (c) -- node[below]{\small 143} (d);
+\draw[leg,rust,line width=1.6pt] (d) -- node[left]{\small 65} (a);
+\draw[leg,sea] (a) -- node[pos=.27,below left]{\small 55} (c);
+\draw[leg,sea,preaction={draw=white,line width=4pt}] (b) -- node[pos=.27,below right]{\small 91} (d);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}
+\small
+\textbf{The six children at 169.} Here $(a,b,c,d)=(5,7,11,13)$. The two triangles share $da$ and omit $bc$. The directed four-cycle uses both. A 1 in the table reverses the corresponding arc of the base.
+\medskip
+
+\centering
+\begin{tabular}{@{}l*{6}{c}@{}}
+\toprule
+ & $ab$ & $bc$ & $cd$ & $da$ & $ac$ & $bd$\\
+\midrule
+Base &0&0&0&0&0&0\\
+$abda$ &1&0&0&1&0&1\\
+$acda$ &0&0&1&1&1&0\\
+$abcda$ &1&1&1&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\lead{Exhaustion} Smaller primes cannot participate in any cycle because all their arcs go to larger primes. The table lists every possible change. The only simple cycles are the two triangles and the four-cycle, and every pair uses $da$. A balanced change therefore contains at most one of them. At $169$ the parent totals in the order $2,3,5,7,11,13$ are $(83,27,9,6,2,2)$. Section~\ref{lattice} gives a closed fibre at the same cutoff.
+
+\lead{Sharpness} The first three rows vote to reverse $da$ alone, which violates the totals. Each of the four possible triples has exactly five nonconstant columns, as is visible in the table. Repetition cannot yield a missing majority. Thus the minimum width is five even if the checker is free to choose all three assignments. The three nonzero rows give independent signed incidence differences with Gram
+\[
+ \begin{pmatrix}6&2&4\\2&6&4\\4&4&8\end{pmatrix}.
+\]
+The entry for two different rows counts twice the number of shared reversed arcs. The determinant is 128, giving rank three.
+
+\lead{A square with a missing vote} These four tournaments realize the labelled scores $(2,2,1,1)$, the four-vertex equality case of Gibson's bound~\cite{gib}. Join rows related by a triangle reversal~\cite{rys}. Each triangle row is adjacent to the base and to the four-cycle row. The other pairs differ on four arcs. The interchange graph is a square, yet the incidence coordinates fail majority closure.
+
+\lead{A general lower bound} In any tournament with prescribed labelled outdegrees, three distinct realizations must vary on at least five edges. Relative to the first, each of the other two reverses a nonempty balanced set. On at most four edges each set must be a single directed cycle. A simple undirected graph with at most four edges contains at most one cycle, since two distinct triangles already use at least five edges. Thus the two changes could not be distinct. This argument uses a single child per pair.
+
+\newpage
+
+\topic{Which cutoffs allow the four-prime construction?}\label{arithmetic}
+\begin{prop}\label{suff}
+Let $a<b<c<d$ be the four largest active primes. If $a^2b>N$, there is a feasible fibre of minimum width five.
+\end{prop}
+\begin{proof}
+Give smaller active primes priority in increasing order. No change preserving their totals can affect their children. Indeed, each such prime has arcs only to larger primes, and no arc goes from the last four to a smaller prime. Thus no directed cycle visits a smaller prime.
+
+A remaining child with two distinct eligible primes $p,q$ is a multiple of $pq$. If it is larger than $pq$, the quotient has a prime divisor at least $a$, since a smaller prime would have priority. This forces the child to be at least $a^2b$. Hence the only remaining choices are the six products of pairs, all available because $d^2\le N$. Orient these as in Section~\ref{four} and take the resulting totals. The four-row table proves the claim.
+\end{proof}
+
+\lead{The arithmetic thresholds} Put $x=\lfloor\sqrt N\rfloor$. For $13\le x\le28$ the following table gives the entire calculation. The last column intersects $x^2\le N<(x+1)^2$ with the sufficient inequality, taking the union over each row.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$x$ & $(a,b,c,d)$ & $a^2b$ & Cutoffs covered\\
+\midrule
+$13$--$16$ & $(5,7,11,13)$ & $175$ & $169$--$174$\\
+$17$--$18$ & $(7,11,13,17)$ & $539$ & $289$--$360$\\
+$19$--$22$ & $(11,13,17,19)$ & $1573$ & $361$--$528$\\
+$23$--$28$ & $(13,17,19,23)$ & $2873$ & $529$--$840$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fourth Ramanujan prime is $29$~\cite{son}. Thus for $x\ge29$ at least four primes lie in $(x/2,x]$. Then $2a\ge x+1$, so $a^2b>4a^2\ge(x+1)^2>N$. Conversely, below 289 the only possible quartet above 3 is $(5,7,11,13)$, requiring $169\le N<175$. This proves the arithmetic equivalence. We still have to exclude other ways to obtain width five.
+
+\begin{lem}\label{extra}
+If a directed triangle has a second internal arc on one of its unordered pairs, the fibre admits a witness of width at most four, containing the current base.
+\end{lem}
+\begin{proof}
+A parallel arc replaces the leg with a different label and keeps the other two. An opposite arc gives a digon sharing the original leg. Either union uses at most four arcs, so Lemma~\ref{vote} applies.
+\end{proof}
+
+\lead{Small components and small primes} In an excess component on two vertices, three children suffice. On three vertices take a triangle and apply Lemma~\ref{extra}. Now suppose $s\ge4$. If 2 occurs in this component, take a triangle through 2. For every other prime $q$ there, the children $2q,4q$ have exactly the two options $2,q$. Both are present since $N\ge49$ and $4q\le q^2$ for $q\ge5$, while $4\cdot3=12$. This gives the extra arc. If 2 is absent and 3 occurs, choose a triangle through 3. There must be at least four active odd primes, hence $N\ge121$. For another prime $q$ in the component both $3q$ and $9q$ occur, since $9q\le q^2$ for $q\ge11$ and $9\cdot7<121$. Again Lemma~\ref{extra} applies. Below 169 at most three active primes exceed 3. Hence every nonclosed fibre below 169 has a witness of width at most four.
+
+\newpage
+
+\topic{Why five ceases to be necessary at 175}\label{gap}
+\begin{prop}\label{inter}
+For $175\le N\le288$, every fibre that fails majority closure admits a witness of width at most four.
+\end{prop}
+\begin{proof}
+Choose a base and an excess component by Proposition~\ref{anchor}. Section~\ref{arithmetic} handles components of size two or three and those containing 2 or 3. Since $13^2\le N<17^2$, the only remaining component has vertex set $\{5,7,11,13\}$. Every internal arc has its own child, since $5\cdot7\cdot11>288$. On the pair $\{5,7\}$ the children 35 and 175 are both present, each with exactly those two options.
+
+Select a directed four-cycle in the component. To see it exists, take a triangle. Strong connectivity forces the fourth vertex to have both directions of contact with the triangle, so insert it as in Proposition~\ref{pair}. Retain one direction on each of the two remaining pairs. Rotating the cycle gives the orientation $ab,bc,cd,da,ac,bd$ of Section~\ref{four}, where the letters now need not be in numerical order. Indeed the tails of the two diagonals are consecutive.
+
+All pairs except $bc$ lie on a displayed triangle. If $\{5,7\}$ is among those pairs, apply Lemma~\ref{extra}. Otherwise reverse $abda$ to take a new feasible base. This leaves both copies on the pair $bc$ alone. The legs $bc,cd,db$ now form a triangle with a repeated pair. Lemma~\ref{extra} at the new base gives the required three rows of the original fibre. No assumption about the directions of the unused copies was needed.
+
+\end{proof}
+Propositions~\ref{anchor}, \ref{suff} and \ref{inter}, with the arithmetic and small-prime arguments of Section~\ref{arithmetic}, prove Theorem~\ref{main}. At 289 the new prime 17 allows the construction to omit 5. This is why the repeated pair ceases to force a smaller witness.
+
+\lead{The cost of prescribing a base} At $N=175$, give 2 then 3 priority. Use the orientation of Section~\ref{four} with $(a,b,c,d)=(11,5,7,13)$ and orient both 35 and 175 from $b$ to $c$. The two triangles and the two versions of the four-cycle are the only simple cycles. All share $da$. Thus every nontrivial balanced change consists of just one cycle. The table shows the selected parents on all seven variable children.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Row & 35 & 55 & 65 & 77 & 91 & 143 & 175\\
+\midrule
+$A$ (base) & 5&11&5&11&7&13&5\\
+$B$ ($abda$) & 5&5&13&11&7&11&5\\
+$C$ ($acda$) & 5&11&5&7&13&11&5\\
+$D$ (via 35) & 7&5&5&11&13&11&5\\
+$E$ (via 175) & 5&5&5&11&13&11&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every triple containing $A$ varies on five children. The triple $B,D,E$ varies only on $35,65,91,175$. Its vote changes 65 and 91 from $B$, giving 5 an extra child and costing 7 one. Each of the four triples omitting $A$ varies on at least four children. Hence $w_A=5$ and $w(\F_b)=4$.
+
+\newpage
+
+\topic{Recovering an unknown cutoff from a tied observation}\label{tie}
+So far $N$ has been given. Now suppose two records share an unknown $N$. The first is a rational observation on the divisibility graph. The second says that a prime assignment fibre at that cutoff has minimum width five. The parent totals, the assignments and the length of their incidence vectors are all unavailable. Which cutoffs are compatible with these two records?
+
+\lead{The observation} Join distinct integers in $[1,N]$ when one divides the other. The number of undirected edges is
+\[
+ E(N)=\sum_{d=2}^{N}\lfloor N/d\rfloor ,
+\]
+since every edge has the form $\{j,jd\}$ with $d\ge2$ and $jd\le N$. At an odd arrival $n\ge3$, consider the incoming edges from 1 and from larger multiples of $n$. Keep the hub edge and the edges from odd multiples. Delete those from even multiples. The hub replaces the first multiple. When $\lfloor N/n\rfloor=2h>0$, each class contains $h$ edges.
+
+Draw two oriented edges independently and uniformly from all $2E(N)$ possibilities. The probabilities of both draws landing in the kept class and of both landing in the deleted class have the same positive square root $q=h/(2E(N))$. This is the \emph{tie}. Its value depends only on $n,N$.
+
+\begin{thm}[Joint inverse]\label{joint}
+Given an odd arrival $n\ge3$, a positive rational tie $q$ and the minimum-width record above, the compatible cutoffs are exactly
+\[
+ \left(\bigcup_{h\ge1}\{N\in\Z:2nh\le N<2nh+n,\quad 2qE(N)=h\}\right)
+ \ \cap\ \bigl([169,174]\cup[289,\infty)\bigr).
+\]
+The list is computable without an initial upper bound on $N$.
+\end{thm}
+\begin{proof}
+The interval fixes the quotient $2h$, and the equality fixes the observed root. Theorem~\ref{main} gives precisely the remaining condition. For sufficiency, any fibre realizing the required minimum may be paired with the observation at that cutoff.
+
+\emph{Stopping rule.} The floor sum increases strictly from $N=1$ onwards and is superadditive by extending both sums with zeros and applying the floor inequality term by term. Find $H\ge1$ such that
+\[
+ 2qE(2nh)>h\qquad (H\le h<2H).
+\]
+This test eventually succeeds even when trying only powers of two. Indeed $E(M)/M\to\infty$ since the first $D-1$ summands alone give a ratio at least $\sum_{d=2}^D 1/d-(D-1)/M$ for $M\ge D$, and the harmonic series diverges. For $h\ge2H$ write $h=(h-H)+H$. Superadditivity and induction propagate the strict inequality to every later block. In each block below $H$, strict increase allows at most one hit, found by bisection and an exact equality check. Finally filter by the displayed cutoff ranges.
+\end{proof}
+
+\newpage
+
+\topic{A tie resolved by the minimum width}\label{tieexample}
+\begin{prop}[Recovery from a tie and a minimum]\label{recover}
+At $n=19$, $q=1/364$, the complete list of cutoffs is $\{169,268\}$. If a fibre at the same cutoff has minimum width five, the cutoff is uniquely 169. Both candidates have the same active primes.
+\end{prop}
+\begin{proof}
+The tie is equivalent to $38h\le N<38h+19$ and $E(N)=182h$ for an integer $h\ge1$. Use the stopping rule of Section~\ref{tie} with $H=8$. For $h=8,\ldots,15$ the values of $E(38h)-182h$ are
+\[
+29,\quad76,\quad125,\quad170,\quad231,\quad282,\quad351,\quad411.
+\]
+Hence no block from 8 onwards can contain an answer. For the remaining blocks the following counts bracket the targets. An entry $(j,e)$ denotes $E(j)=e$.
+\begin{center}
+\small\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$h$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$182h$ &182&364&546&728&910&1092&1274\\
+Below &(55,176)&(94,349)&(132,539)&(168,726)&(203,907)&(235,1088)&(267,1269)\\
+Equal &--&--&--&(169,728)&--&--&(268,1274)\\
+Above &(56,183)&--&--&(170,735)&(204,918)&(236,1093)&(269,1275)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $h=2,3$ the last integer in the block is already below target. Both hits lie in $[13^2,17^2)$, but only 169 satisfies Theorem~\ref{main}. Section~\ref{four} realizes that hit.
+\end{proof}
+\lead{Why minimality matters} Extend the sharp base at 169 to 268 by assigning every new child to its least eligible prime. The two old triangle changes still witness width five. Child 175 now duplicates the $5\to7$ leg of the first triangle, so Lemma~\ref{extra} also gives width at most four. The existence of a five-child witness alone cannot resolve this tie.
+
+\lead{The two certificates at 268} Starting with the extended base, apply each of the following lists separately. Each ordered pair gives a child and its new parent.
+\[
+\begin{aligned}
+ L &= ((35,7),(91,13),(65,5)),\\
+ R &= ((55,11),(143,13),(65,5)),\\
+ L'&= ((175,7),(91,13),(65,5)).
+\end{aligned}
+\]
+Every list preserves all parent totals. With the base, $L$ and $R$ vote to change 65 alone, so the five varying children witness a failure. The base, $L$ and $L'$ give a second failure, now varying only $35,65,91,175$. Their vote changes 91 and 65, leaving 5 with one extra child and 7 with one too few.
+
+\lead{A limit of recovery} At $n=15$ both 307 and 332 yield $q=1/300$. Indeed the corresponding $(h,E(N))$ are $(10,1500)$ and $(11,1650)$. Both cutoffs exceed 289 and admit minimum width five. Thus the filtered inverse can still contain several candidates.
+
+\newpage
+
+\topic{Difference lattices and ordinary equations}\label{lattice}
+\setlength{\parskip}{3pt}
+Each child may choose any eligible parent~\cite[Appendix B]{rik}. A global prime priority order alone gives an acyclic graph and a singleton fibre. We apply the equation criterion of CCIV and CCV~\cite{cciv,ccv}.
+
+Suppose there is no excess component. Write the lifts of the nonsingleton components as $B_1,\ldots,B_c$. Balanced decomposition now gives
+\[
+ \F_b=\left\{A\flip\bigcup_{i\in I} B_i:I\subseteq\{1,\ldots,c\}\right\}.
+\]
+Disjoint lifts give $2^c$ distinct rows.
+
+\lead{Difference lattice} In $\Z^U$ take the integer span of all differences of members' indicator vectors. A basis is
+\[
+ v_i=\ind_{A\flip B_i}-\ind_A,\qquad
+ \langle v_i,v_h\rangle=
+ \begin{cases}
+  2s_i & i=h,\\
+  0 & i\ne h.
+ \end{cases}
+\]
+Every pair difference is a signed sum of the $v_i$. Disjoint nonempty supports give independence, with squared lengths four or six.
+
+\lead{Example} At 169 use the first available group in the order $\{2\},\{3,13\},\{5,7,11\}$. At $39,117,35,77,55$ choose $3,13,5,7,11$ respectively. The internal cycles are $3\to13\to3$ and $5\to7\to11\to5$. All other arcs go forward between groups. Hence this fibre has four roots and switch Gram $\operatorname{diag}(4,6)$. Its 219 incidence bits give rank two, compared with rank three in Section~\ref{four}.
+
+\lead{The equation model} A term has two port sets and one arrow relation. The variable and constants are flat sets, exposed at both ports with no arrows. Addition and subtraction take union and difference componentwise. A product preserves both arrow sets and the outer ports, adding all arrows from the left factor's right ports to the right factor's left ports. There are no identity passes. We solve for equality to the empty constant $Z$ on all subsets of $U$.
+
+Induction on a term shows that a port at $i$ depends only on bit $i$, and an arrow $i\to j$ depends only on bits $i,j$. For any two bits, one of three rows agrees with their majority on both, since two subsets of size two in a three-element set intersect. Thus a witness rules out an equation. This is the local form of the classical majority condition for Boolean relations definable by 2-CNF~\cite{gop}.
+
+\lead{Constructing the term} Identify sets with flat constants and write
+\[
+ \Delta(X,A)=(X-A)+(A-X),\quad T\wedge H=T-(T-H),
+ \quad \operatorname{seal}(T)=Z*T*Z .
+\]
+Let $F=\bigcup_i B_i$. On the labels of each block, take any cyclic order and sum the terms $\operatorname{seal}(\{u\}*\{v\})$ over successive labels, including the closing pair. Denote the sum over blocks by $H$, using $Z$ for an empty sum. Choose a fixed singleton $K$ from $U$, or $Z$ when $U$ is empty. With $Y=\Delta(X,A)$ and $D=F-Y$, solve the sparse equation of CCV
+\[
+ \boxed{\quad ((D*(F-D))\wedge H)+\operatorname{seal}((Y-F)*K)=Z.\quad}
+\]
+The first term forbids unchanged-to-changed steps, forcing constancy around each block. The marker column vanishes exactly when no bit outside $F$ changes. Both terms have closed ports.
+
+\newpage
+
+\topic{Running time and independent checking}
+\lead{Construction} Write $p=|P|$, $j=|J|$, $m=|U|$, $f=|F|$. With indexed lists and word-sized integers, checking one parent per child and the totals, forming $m-j$ arcs by contraction and finding strong components by two depth-first searches take $O(1+p+j+m)$ time and space. Sum internal arc counts in one scan. On failure apply Proposition~\ref{pair} just once. On success each cyclic component has a constant number of legs, so its ordered switch and squared length take constant time. Emit the Gram diagonal, avoiding a dense matrix.
+
+For eager evaluation, group free labels in frame order in one scan. A balanced sum of the $f$ constant arrows takes $O(1+m+f\log(2+f))$ work if unions copy their arguments. The cut produces at most $f^2$ arrows and the marker at most $m$. In the prime sieve $f\le2p$, $p^2\le N$, and the even composites alone give $m\ge\lfloor N/2\rfloor-1$. Thus construction and one sparse evaluation are linear in $1+m$, including storage of intermediate results under these cost bounds. Hash tables in Python give expected bounds. Squaring the fixed errors instead of using the marker column can require quadratic space.
+
+To generate eligibility, sieve primes through $\lfloor\sqrt N\rfloor$, then emit all multiples starting at $2q$ for each such prime $q$. The incidence count is $\sum_{q\in P}(\lfloor N/q\rfloor-1)$. The standard reciprocal-prime estimate gives $O(N\log\log N)$ total time asymptotically. The compact output avoids writing all $2^c$ assignments. Finding a base from margins alone lies outside this bound.
+
+\lead{Common input} A checker first reconstructs $U$ from $N$ and validates the base against the named totals. An invalid input is a separate outcome. In particular an inconsistent margin vector cannot be certified by three members. The following certificates require no reimplementation of the producer's graph searches.
+
+\lead{Positive certificate} Supply an ordered partition of the active primes. Require each block to be a singleton, a pair or a triple. Reconstruct the labelled arcs. Every arc crossing blocks must go strictly forward. Within a nonsingleton block require exactly one incoming and one outgoing leg per vertex, checking multiplicities. In sizes two and three without loops this forces a single cycle. Verify the proposed switches by lifting precisely those legs and compare the reported Gram diagonal. The forward order forbids any additional cycle. Conversely, strong components in topological order give such a certificate. Verification takes one linear scan with indexed labels.
+
+\lead{Negative certificate} Supply two lists of replacements $(j,q)$ from the common base, each of length at most three, using at most five distinct children altogether. Require distinct children within a list, eligible new parents, genuine changes and zero net change of the parent counts in each list. Check the three rows are distinct. Vote on the affected \emph{incidence bits} and require a violated child or parent sum. Three different parents at one child leave its voted column empty. Outside the two lists all bits remain fixed. Given an indexed, validated base, these checks cost a bounded number of word operations. Only the lists have constant size. Reading the base and writing full rows still cost linear time.
+
+
+The negative certificate proves an upper bound on the minimum width. A lower bound requires a separate argument, as in the exhaustion of Section~\ref{four}. In particular the certificate by itself does not supply the side information in Proposition~\ref{recover}.
+
+\newpage
+
+\topic{Related work and finite experiments}
+\lead{Prescribed totals} Equal lower and upper capacities in a global cardinality constraint express precisely the named assignment counts. R\'egin~\cite[Corollary 2]{reg} uses strong components of a residual flow to detect unsupported variable values. The same assignments are saturated bipartite $b$-matchings with capacity one on the child side. Kita~\cite[Lemma 6.6 and Theorem 6.7]{kita} computes the corresponding decomposition in linear time given a maximum $b$-matching.
+
+\lead{Recognition} In the uncontracted incidence graph the edge-disjointness test of CCIV is exactly directed cactus recognition within each nontrivial strong component, in the terminology of Palbom~\cite{pal}. Her spanning problem chooses a subgraph. Here all residual edges are fixed. Vertex-pancyclicity for strong semicomplete digraphs is classical~\cite{bg}.
+
+\lead{Coordinates and comparison} Two perfect matchings generate a cubical minimal Birkhoff face~\cite{paf}. Here we test the entire fibre with general parent capacities. CCIV and CCV already give the direct equation criterion and its compiler. We determine the cutoffs at which five children are necessary. Section~\ref{tie} applies that cutoff set to a tied inverse. We make no priority claim.
+
+\lead{Why the sieve matters} For arbitrary eligibility graphs, replace each of three parallel edges between two vertices by an internally disjoint path of length $\ell\ge2$. Each edge is a child choosing one endpoint. Direct it from the chosen endpoint and prescribe one outgoing edge at every internal vertex. Each path is then consistently oriented. Prescribe outdegrees one and two at the endpoints. Exactly one of the three paths points from the first endpoint to the second. There are exactly three rows and their majority points all paths the other way. The unique witnessing triple varies on all $3\ell$ children. No universal width bound holds for this generalization.
+
+\lead{Finite checks} The accompanying \code{experiments.py} tests the search of Proposition~\ref{pair}. It enumerates the three possible direction sets on each pair of labelled vertices. On orders two through five it found 52,528 strong simple supports, including 52,525 with excess. The search was tested with distinct arc labels and with all exits of each parent sharing a child, plus 4,568 single-arc duplications through order four. For $2\le N\le30$ direct voting agreed with the classification on all 1,125 bases, including 1,014 rejections.
+
+For the interval below, give 2 then 3 priority. Enumerate the remaining binary choices by margins. Count a fibre when the graph on the four remaining primes is strong. Every counted fibre had a witness of width at most four.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$N$ & Cutoffs & Variable children & Strong fibres per cutoff\\
+\midrule
+175--244 &70&7&10\\
+245--274 &30&8&14\\
+275--288 &14&9&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+The five-row example gave the two minima in Section~\ref{gap}. The six-child example was checked at every cutoff in $[169,174]$ and $[289,1000]$. The experiment fixes a priority outside the displayed component. Section~\ref{gap} proves the exclusion for all assignments.
+
+\newpage
+
+\topic{Reproducibility and proof scope}\label{verify}
+The public repository \href{https://github.com/kummahiih/exact-cutoff-classification}{\texttt{kummahiih/exact-cutoff-classification}} contains a Lean~4 project and a separate standard-library Python audit. The checked revision is \href{https://github.com/kummahiih/exact-cutoff-classification/tree/0e253298386c4f11497496e607899ceb90185b63}{\code{0e25329838}}. From its root, run
+\begin{center}\small\ttfamily
+lake build\qquad lake env leanchecker -v Cutoff\qquad python3 -I -S -B verify.py
+\end{center}
+\lead{Lean} In \code{Cutoff.lean}, \code{sharpTable} and \code{gapTable} compute the two binary fibres from their margins. The minimum proofs allow arbitrary common fixed columns. The declaration \code{repeatedPair} covers all twelve placements and directions of the extra edge on the four-cycle with chords. The arithmetic predicate \code{Quartet} asks for four increasing active primes $5\le a<b<c<d$ with $N<a^2b$. The declaration \code{finiteCriterion} proves its equivalence to the displayed ranges below 841. For arbitrary cutoffs \code{arithmeticCriterion} takes the four-prime interval statement for $x\ge29$ as an explicit hypothesis. The declaration \code{stoppingRule} propagates a finite interval of strict misses by superadditivity. The declarations \code{tiedInverse} and \code{recovery} prove the complete inverse for arrival 19 and its arithmetic filter without that hypothesis.
+
+\lead{Scope} The graph reduction, the prime-interval input and the probabilistic derivation remain written arguments. The Lean results do not constitute an end-to-end formalization of Theorem~\ref{main}. The independent Python audit recomputes finite data, including the switches at 169. It shares no code with the search. AI tools assisted in preparing the manuscript, proofs and programs.
+
+\begingroup\fontsize{9.5}{11.4}\selectfont
+\renewcommand{\refname}{\color{ink}References}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{rik} P. Rikula. \href{https://certxiv.org/abs/certxiv:2612.00128v3}{Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements}. certXiv:2612.00128v3 (2026), Appendix B.
+\bibitem{cciv} \src{paper/category-equations/category-equations.pdf}{CCIV. Category equations and their roots}. Collection draft, Corollary 2 and Theorem 3. Project snapshot \code{dcf522b}, 22 December 2026.
+\bibitem{ccv} \src{doc/component-roots.md}{CCV. Compiling a sieve equation by strong components}. Worked chapter and \src{src/lattice_filtration_equations/component_roots.py}{Python implementation}, same snapshot.
+\bibitem{gop} P. Gopalan, P. G. Kolaitis, E. Maneva and C. H. Papadimitriou.
+\href{https://doi.org/10.1137/07070440X}{The connectivity of Boolean satisfiability: computational and structural dichotomies}.
+\emph{SIAM J. Comput.} 38 (2009), 2330--2355, p.~2334.
+\bibitem{bg} J. Bang-Jensen and G. Z. Gutin. \href{https://doi.org/10.1007/978-1-84800-998-1}{Digraphs: Theory, Algorithms and Applications}. Second edition, Springer, 2009, Theorem 1.5.3.
+\bibitem{son} J. Sondow. \href{https://arxiv.org/abs/0907.5232}{Ramanujan primes and Bertrand's postulate}. arXiv:0907.5232 (2009).
+\bibitem{reg} J.-C. R\'egin. \href{https://www.aiinternational.org/Papers/AAAI/1996/AAAI96-031.pdf}{Generalized arc consistency for global cardinality constraint}. \emph{AAAI-96}, 209--215.
+\bibitem{kita} N. Kita. \href{https://arxiv.org/abs/1606.08246}{The Dulmage--Mendelsohn decomposition for $b$-matchings}. arXiv:1606.08246v1 (2016).
+\bibitem{pal} A. Palbom. \href{https://doi.org/10.1016/j.dam.2004.08.006}{Complexity of the directed spanning cactus problem}. \emph{Discrete Appl. Math.} 146 (2005), 81--91, Definition 1.
+\bibitem{paf} A. Paffenholz. \href{https://arxiv.org/abs/1304.3948}{Faces of Birkhoff polytopes}. arXiv:1304.3948v1 (2013), discussion of Figure 4.2.
+\bibitem{gib} P. M. Gibson. \href{https://dblp.org/rec/journals/jct/Gibson84}{A bound for the number of tournaments with specified scores}. \emph{J. Combin. Theory Ser. B} 36 (1984), 240--243.
+\bibitem{rys} H. J. Ryser's triangle-reversal theorem, as stated in B. Guiduli, A. Gy\'arf\'as, S. Thomass\'e and P. Weidl. \href{https://people.cs.uchicago.edu/~laci/students/guiduli.dir/barry-tournaments.pdf}{2-partition-transitive tournaments}, Theorem 1.
+\end{thebibliography}
+\endgroup
+\end{document}
