@@ -279,7 +279,7 @@ hence all units by the differences. At $A=9$ the $U$ weight stays $w$.
 **Proof on $V$.** Index the $n=2L=3w+1$ possible sites in physical
 order, starting at index zero for site 5. A gap of 40 or 50 advances
 three indices. A 60 advances four. Since 3 and $n$ are coprime, the
-minimal $V$ sets are precisely the length-$w$ windows in the order
+minimal $V$ sets are precisely the windows of length $w$ in the order
 obtained by taking steps of three. Moving a window by one step
 replaces index $i$ by $i+3w=i-1$ modulo $n$. Any simultaneous change
 on $U$ can be canceled integrally by the differences already obtained.
@@ -294,7 +294,7 @@ all $V$ units, completing the proof.
 **Canonical filtration.** In an adjacent-difference basis of
 $A_{m-1}$ the Gram has 2 on the diagonal and $-1$ next to it.
 The leading determinants are $2,3,\ldots,m$ by the two-term
-determinant recurrence. Any rank-$j$ sublattice has Gram determinant
+determinant recurrence. Any sublattice of rank $j$ has Gram determinant
 at least $j+1$. Indeed, take its integer basis as columns and choose
 $j$ independent rows. For each chosen row, some outside row has a
 nonzero coefficient along it, since the sum of all rows is zero.
