@@ -147,7 +147,7 @@ theorem top_count (xs : List Row) (h : Valid xs) :
     have tail := ih (tail_valid h)
     have hr := h r (by simp)
     by_cases eq : r.1 = r.2
-    · simp only [axes, allRetained, ties, if_pos eq, List.count_append]
+    · simp only [axes, allRetained, ties, ite_eq_left eq, List.count_append]
       rw [← eq, scaled_count _ _ _ (by omega), tail, Nat.two_pow_succ]
     · obtain ⟨pos, bound⟩ := top xs (tail_valid h)
       have empty : (1 + r.1) * allRetained xs ∉ (axes xs).map (fun x => (1 + r.2) * x) := by
@@ -156,7 +156,7 @@ theorem top_count (xs : List Row) (h : Valid xs) :
         have lt := Nat.lt_of_le_of_lt (Nat.mul_le_mul_left (1 + r.2) (bound y hy))
           (Nat.mul_lt_mul_of_pos_right (show 1 + r.2 < 1 + r.1 by omega) pos)
         omega
-      simp only [axes, allRetained, ties, if_neg eq, List.count_append]
+      simp only [axes, allRetained, ties, ite_eq_right eq, List.count_append]
       rw [List.count_eq_zero_of_not_mem empty, Nat.add_zero, scaled_count _ _ _ (by omega), tail]
 
 end Sieve.TensorReadout

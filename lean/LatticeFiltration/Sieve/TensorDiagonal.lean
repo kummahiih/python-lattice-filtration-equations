@@ -47,19 +47,21 @@ private theorem lift_span (h : ∀ a, P a → Span Q a) (hx : Span P x) : Span Q
   | add _ _ u v => exact .add u v
   | scale c _ u => exact .scale c u
 
+private theorem mul_eq (a b : Signal) : mul a b = fun i => a i * b i := rfl
+
 private theorem distribute (h : ∀ a, P a → ∀ b, Q b → Span R (mul a b))
     (hx : Span P x) (hy : Span Q y) : Span R (mul x y) := by
   induction hx with
   | @gen a ha =>
     induction hy with
     | gen hb => exact h a ha _ hb
-    | zero => simpa [mul] using (Span.zero (P := R))
-    | add _ _ u v => simpa only [mul, Int.mul_add] using Span.add u v
+    | zero => simpa [mul_eq] using (Span.zero (P := R))
+    | add _ _ u v => simpa only [mul_eq, Int.mul_add] using Span.add u v
     | scale c _ u =>
-      simpa only [mul, Int.mul_left_comm _ c] using Span.scale c u
-  | zero => simpa [mul] using (Span.zero (P := R))
-  | add _ _ u v => simpa only [mul, Int.add_mul] using Span.add u v
-  | scale c _ u => simpa only [mul, Int.mul_assoc] using Span.scale c u
+      simpa only [mul_eq, Int.mul_left_comm _ c] using Span.scale c u
+  | zero => simpa [mul_eq] using (Span.zero (P := R))
+  | add _ _ u v => simpa only [mul_eq, Int.add_mul] using Span.add u v
+  | scale c _ u => simpa only [mul_eq, Int.mul_assoc] using Span.scale c u
 
 private theorem keep (d : Nat) (hx : P x) : combine P d x := by
   exact .gen ⟨x, tail 0, hx, .gen (Or.inl rfl), by funext i; simp [mul, tail]⟩
@@ -88,12 +90,12 @@ private theorem mixed (j k : Nat) :
   funext i
   simp only [mul, jump, tail]
   by_cases a : j ≤ k
-  · rw [if_pos a]
+  · rw [ite_eq_left a]
     by_cases b : j ≤ i
-    · simp [b]
+    · simp [b, jump]
     · have h : i < k := by omega
-      simp [h, b]
-  · rw [if_neg a]
+      simp [h, b, jump]
+  · rw [ite_eq_right a]
     by_cases b : j ≤ i
     · have h : ¬ i < k := by omega
       have ne : i ≠ k := by omega
@@ -128,7 +130,7 @@ theorem stable {d e f : Nat} (he : e ≤ d) (hf : f ≤ e) :
   · rw [show mul u (tail 0) = u by funext i; simp [mul, tail]]
     exact .gen hu
   rcases hu with (rfl | ⟨j, hj, rfl⟩) | ⟨j, hj, rfl⟩
-  · rw [mixed, if_pos (Nat.zero_le k)]
+  · rw [mixed, ite_eq_left (Nat.zero_le k)]
     exact .gen (Or.inl (Or.inr ⟨k, by omega, rfl⟩))
   · exact multiply_jump he hj (by omega)
   · rw [mixed]
