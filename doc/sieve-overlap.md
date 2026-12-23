@@ -136,6 +136,15 @@ check this case. Without the sieve restriction, the finite GKP construction
 uses 90 levels even at $A=7,B=1$. The comparison here holds the residue
 classes fixed.
 
+## Which of the 4,725 candidates actually work?
+
+[CCIX](quantum-supports.md) continues the research at the minimum
+length. For $A=7$ and $B=1$, testing self shifts of 12 and then 6
+leaves exactly 425 feasible supports. The general proof covers
+$A=7,8,9$ and every positive phase radius. It gives the canonical
+filtration of the integer site changes and explains why the number
+of ordinary equations can grow exponentially on raw site bits.
+
 ## Run the example
 
 From the repository root after [installation](../README.md#install-and-run),
