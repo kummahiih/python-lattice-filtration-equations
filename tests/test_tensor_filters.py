@@ -79,6 +79,19 @@ class TensorFilterTests(unittest.TestCase):
         self.assertEqual(tie.metric.ranks, (0, 1, 3, 4))
         self.assertEqual(tie.metric.equations.stages["L2"].quotient_det_squared, 16)
 
+    def test_two_metrics_recover_the_grid(self):
+        # All marked orders on one to three axes, including permutations and ties.
+        orders = [a for n in range(1, 4) for a in product(range(1, n+1), repeat=n)
+                  if set(a) == set(range(1, max(a)+1))]
+        self.assertEqual(len(orders), 17)
+        for a, b in product(orders, repeat=2):
+            n, m = max(a), max(b)
+            rows = tensor_filter([2**(m*i) for i in a], [2**j for j in b])
+            cols = tensor_filter([2**i for i in a], [2**(n*j) for j in b],
+                                 frame=rows.metric.frame)
+            self.assertTrue(context_equal(rows.grid, cols.grid))
+            self.assertTrue(context_equal(meet(rows.metric.term, cols.metric.term), rows.grid))
+
     def test_every_three_by_three_flag(self):
         flags = census()
         self.assertEqual(set(flags), merged_orders())

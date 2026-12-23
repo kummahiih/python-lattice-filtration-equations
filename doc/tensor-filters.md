@@ -147,17 +147,35 @@ True
 
 ```
 
-It follows that $P$ is exactly the **intersection of all compatible
-metric graphs**. For any missing arrow $u\to v$, take all prerequisites
-of $v$, including $v$ itself. They form a root omitting $u$. Its
-realizing metric excludes that arrow. The witness may change with
-the missing arrow.
+### Two metrics recover all the shared arrows
+
+The meet calculation in the opening example works in every grid size.
+In fact $P$ is the **intersection of all compatible metric graphs**,
+and two of those graphs suffice. On the same numbered blocks take
+the following two pairs of Gram diagonals.
+
+| Priority | Row weight | Column weight | Product |
+| --- | --- | --- | --- |
+| Rows first | $2^{mi}$ | $2^j$ | $2^{mi+j}$ |
+| Columns first | $2^i$ | $2^{nj}$ | $2^{i+nj}$ |
+
+In the first graph a single row step outweighs all $m-1$ column
+steps. In the second graph a column step outweighs all $n-1$ row
+steps. Incomparable cells therefore appear in opposite orders.
+All comparable pairs keep their required arrows in both graphs.
+Their meet is $P$, and every compatible metric contains $P$.
+
+Taking this meet **before solving** matters. On three rows and three
+columns the equation for $P$ has $\binom{6}{3}=20$ roots. Each of the
+two metrics gives ten stages including zero, and they share at least
+zero and the whole lattice. Simply pooling those stages misses roots.
 
 ## Two ties that force a third
 
-Now fix three strictly ordered axes in each factor. A candidate flag is
-a table of **entry times** starting at one, increasing strictly along
-each row and each column. Equal times mean simultaneous arrivals.
+Now fix three strictly ordered axes in each factor. A candidate flag
+with $r$ nonzero stages uses every **entry time** from 1 through $r$
+at least once. Times increase strictly along each row and each column.
+Equal times mean simultaneous arrivals.
 Consider this proposal.
 
 | Entry time | Column 1 | Column 2 | Column 3 |
