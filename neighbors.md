@@ -277,7 +277,11 @@ differences of site indicators. The face lattice orders faces of a
 probability polytope. The complex error Gram matrix records inner
 products of corrupted states. CCIX derives the first lattice and its
 canonical filtration, then relates the second to the third on a
-specified set of sites.
+specified set of sites. The [three-support counterexample](doc/quantum-supports.md#a-fixed-error-gram-can-still-force-a-false-root)
+uses trigonometric interpolation on five nodes and rational sign
+bounds. It shows why knowing the whole error Gram and one logical
+word still leaves an obstruction on raw site bits. The two
+independent site changes generate a lattice of Gram determinant 20.
 
 This follow-up on 23 December 2026 looked at the published claim
 map and proofs, trigonometric circuits, nonnegative linear systems,

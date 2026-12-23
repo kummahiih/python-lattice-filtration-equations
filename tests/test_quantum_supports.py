@@ -249,6 +249,49 @@ class QuantumSupportTests(unittest.TestCase):
             sums = {(x & y, x | y) for i, x in enumerate(patterns) for y in patterns[i:]}
             self.assertEqual(len(sums), comb(len(patterns)+1, 2))
 
+    def test_same_error_gram(self):
+        from fractions import Fraction
+        from lattice_filtration_equations.quantum_collision import V, WORDS, probability_bounds
+
+        m = MinimumSupports(7, 1)
+        laws = probability_bounds()
+        rows = [frozenset(s + V) for s in WORDS]
+        for row in rows:
+            m.runs(row)
+        x, y, z = rows
+        changes = Matrix([[int(i in r) - int(i in x) for i in range(150)] for r in (y, z)])
+        self.assertEqual(changes * changes.T, Matrix([[6, 4], [4, 6]]))
+        vote = (x & y) | (x & z) | (y & z)
+        self.assertEqual(vote, frozenset(V + (9, 105, 141)))
+        with self.assertRaises(ValueError):
+            m.runs(vote)
+        # Exact rational enclosures certify the signs. The numerical
+        # interpolation below uses complex nodes instead of real sines.
+        base = law(WORDS[0] + V, 150)
+        for t, bounds, lower in zip(WORDS, laws, ((302, 216, 480),
+                                                 (198, 52, 171, 452, 124),
+                                                 (193, 122, 107, 445, 131))):
+            self.assertEqual(tuple(bounds), t)
+            for x, k in zip(t, lower):
+                lo, hi = bounds[x]
+                self.assertTrue(Fraction(k, 1000) < lo <= hi < Fraction(k+1, 1000))
+            if t == WORDS[0]:
+                continue
+            # Explicit complex Lagrange interpolation on the unit circle.
+            def node(x):
+                return exp(2j*pi*x/150)
+
+            q = {x: sum(base[i] * (node(x)/node(i))**2 *
+                        prod((node(i)-node(j))/(node(x)-node(j)) for j in t if j != x)
+                        for i in WORDS[0]) for x in t}
+            for x, val in q.items():
+                lo, hi = bounds[x]
+                self.assertTrue(lo < val.real < hi)
+                self.assertLess(abs(val.imag), 1e-12)
+            for d in range(-2, 3):
+                self.assertAlmostEqual(sum(q[i]*node(i)**d for i in t),
+                                       sum(base[i]*node(i)**d for i in V))
+
     def test_boundary_inputs(self):
         for bad in ((6, 1), (10, 1), (7, 0), (7.0, 1), (8, True)):
             with self.assertRaises(ValueError):

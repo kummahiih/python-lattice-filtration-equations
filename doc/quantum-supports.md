@@ -2,11 +2,17 @@
 
 **Research chapter · 23 December 2026**
 
-On the smallest register in [CXCI](sieve-overlap.md), the published
-necessary tests leave **4,725** candidate pairs of supports. Exactly
+In the 150-level example of [CXCI](sieve-overlap.md) at position
+radius 7, the published tests leave **4,725** candidate pairs of
+supports. Exactly
 **425** of them admit amplitudes that correct the specified errors.
-The difference comes from testing shifts of each logical word against
-itself. There is a general rule for every phase radius in this regime.
+Testing shifts of each logical word against itself gives a general
+rule for every phase radius in this regime.
+
+Can the error Gram matrix identify the sites? [Three supports give
+the same matrix](#a-fixed-error-gram-can-still-force-a-false-root),
+even when one logical word is fixed. Their majority is infeasible.
+This rules out a single ordinary equation on the observed site bits.
 
 This chapter asks three questions about the same physical site bits.
 
@@ -408,6 +414,100 @@ At $B=1$ the three answers are 45, 50 and 70 in order of increasing
 radius. These are components in **probability coordinates**, before
 identifying any Gram matrices coming from different permitted sets.
 
+## A fixed error Gram can still force a false root
+
+Can the error Gram itself tell the reader which sites were used?
+Theorem 3 assumes a common feasible set containing all candidates.
+Without it the answer is **no**, even if the second logical word is
+known exactly. This also supplies a lattice and an equation obstruction
+inside a single observation.
+
+**Counterexample.** Set $A=7,B=1,N=150$. Fix the $V$ support at
+25, 85 and 125. All three of the following $U$ supports can use
+exactly the same $V$ amplitudes and the same full matrix $G$.
+
+| Row | $U$ sites | Lower endpoints in thousandths, in site order |
+| --- | --- | --- |
+| 0 | 3, 57, 105 | 302, 216, 480 |
+| 1 | 9, 45, 63, 105, 141 | 198, 52, 171, 452, 124 |
+| 2 | 9, 51, 69, 105, 141 | 193, 122, 107, 445, 131 |
+
+Each probability lies strictly between its listed endpoint divided
+by 1000 and the next thousandth. All sites in each row together
+with $V$ are separated by more than 14.
+
+**Exact matching.** Use the six-site interpolation law on row 0
+and $V$. Fix $V$ once and write $p_x$ for the probabilities of
+row 0 on its three sites $T_0$. For either five-site target $T$
+and each $t\in T$, set
+
+```math
+D_t(x)=\prod_{y\in T,\ y\ne t}
+\frac{\sin(\pi(x-y)/150)}{\sin(\pi(t-y)/150)},\qquad
+q_t=\sum_{x\in T_0}p_x D_t(x).
+```
+
+The product of four half-angle sines has frequencies from $-2$ to
+2. On the five target sites it is one at $t$ and zero elsewhere.
+Evaluation on those sites is invertible by Vandermonde. Thus any
+trigonometric polynomial $f$ of degree at most two satisfies
+$f(x)=\sum_{t\in T}D_t(x)f(t)$. Summing against $p$ proves all
+five moment identities, including normalization. The positive
+bounds in the table therefore give actual probabilities. Take
+positive square roots. The mixed and nonzero-displacement overlaps
+vanish by spacing. The equal-position phase blocks are identical
+by interpolation, proving equality of the entire error Gram.
+
+**Exact positivity.** The [rational certificate](../src/lattice_filtration_equations/quantum_collision.py)
+first encloses $\pi$ between $3.1415926$ and $3.1415927$ using the
+alternating series in Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$. It reflects sine arguments to
+the first quadrant. At the lower argument the Taylor sums through
+degrees 11 and 13 bracket the sine. Enlarge both bounds by the
+argument uncertainty since the absolute derivative is at most one.
+Round outwards to millionths and use rational interval arithmetic
+in the two formulas for probabilities. No near-zero numerical
+comparison is used to establish a moment equality.
+
+```pycon
+>>> from lattice_filtration_equations.quantum_collision import V, WORDS, probability_bounds
+>>> from fractions import Fraction
+>>> bounds = probability_bounds()
+>>> all(lo > Fraction(52, 1000) for law in bounds for lo, hi in law.values())
+True
+>>> x, y, z = (set(s + V) for s in WORDS)
+>>> sorted((x & y) | (x & z) | (y & z))
+[9, 25, 85, 105, 125, 141]
+
+```
+
+**The obstruction.** The vote has no $U$ site between 25 and 85.
+It has too few sign changes and is infeasible for any amplitudes.
+An ordinary equation accepting these three rows accepts their vote,
+as proved below. Thus even a term whose constants include this
+particular observation cannot recognize exactly the compatible raw
+supports. In the 50 gap the singleton at 3 is isolated. Rows 1
+and 2 both use the same pair there, and their two distinct pairs in
+the 60 gap belong to one tree. Thus rows 1 and 2 belong to the same
+component, so ambiguity already occurs **within** a component.
+
+**A two-dimensional change lattice.** Let $d_1,d_2$ subtract the
+indicator of row 0 from those of rows 1 and 2. They each have six
+nonzero entries and agree on the four shared changes. For the
+sublattice generated by these witnesses the site Gram is
+
+```math
+K=\begin{pmatrix}6&4\cr4&6\end{pmatrix},\qquad
+\lVert s d_1+t d_2\rVert^2=5(s+t)^2+(s-t)^2.
+```
+
+The unique shortest line is generated by $d_1-d_2$, of squared
+length four. It is primitive, and the projected quotient has
+squared length $\det(K)/4=5$. These give the two successive stages
+of the canonical filtration. This is the lattice of the displayed
+witnesses. The example makes no claim that they exhaust the fibre
+of $G$.
+
 ## The exact number of equations with V fixed
 
 Use the original $7L$ site bits. An ordinary equation has a flat
@@ -588,6 +688,7 @@ From the repository root with the package installed, run
 
 ```bash
 python -m lattice_filtration_equations.quantum_supports
+python -m lattice_filtration_equations.quantum_collision
 python -m doctest doc/quantum-supports.md
 python -m unittest discover -s tests -p test_quantum_supports.py -v
 lake build
@@ -620,6 +721,5 @@ lists the local and conditional results. The global classification,
 lattice and encoding proofs above use the cited mathematical results
 and are not formalized end to end. This chapter is independent of
 the published evidence archive. The classification is confined to
-the stated minimum length and radii. It leaves open, for example,
-whether the error Gram alone can identify the support when the
-permitted set inside the two residue classes is unknown.
+the stated minimum length and radii. An open question is how many
+distinct supports can share one prescribed error Gram as $B$ grows.
