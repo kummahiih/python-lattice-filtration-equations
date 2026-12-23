@@ -647,6 +647,8 @@ The added integer-cleared prefix lemma in [LatticeConcentration.lean](LatticeCon
 
 ## Global arithmetic flag optimization
 
+The [revision 3 proof guide](../paper/arithmetic-control-v3/README.md) connects the earlier modules below to an executable search with one semistable seed per block. [FlagRealizations](FlagRealizations.lean) proves the minimum and multiplicity for the computed tuple. [AgreementLiftCount](AgreementLiftCount.lean) counts ambient subgroups by the actual intersection in adapted coordinates. The guide lists the geometric hypotheses, the closed cubic example and the kernel replay commands.
+
 [ArithmeticFlagControl.lean](ArithmeticFlagControl.lean) adds bounded least-witness
 existence, greedy continuation existence, componentwise domination, positive
 product minimality and the equality characterization for arbitrary finite

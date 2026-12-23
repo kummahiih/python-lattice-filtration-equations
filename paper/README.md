@@ -161,6 +161,10 @@ The script uses only the standard library, makes no network requests and writes 
 
 ## Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains
 
+**Revision 3 · Draft for review · 23 December 2026** · [PDF](arithmetic-control-v3/arithmetic-flag-control-v3.pdf) · [Lean proofs and replay guide](arithmetic-control-v3/README.md) · [LaTeX](arithmetic-control-v3/arithmetic-flag-control-v3.tex)
+
+The draft gives a bounded search at every slope threshold. Lean checks the reduction from local witnesses to the least tuple, distinct subgroup counts and ambient lifts. Section 9.2 identifies the geometric inputs. The published v2 files and their replay record remain available below.
+
 Pauli Rikula · Version 2 · 13 December 2026
 
 [Zenodo v2 · DOI 10.5281/zenodo.25158318](https://doi.org/10.5281/zenodo.25158318) · [certXiv:2612.00067v2 · TCB-2](https://certxiv.org/abs/certxiv:2612.00067v2) · [Version 2 record](https://zenodo.org/records/25158318) · [PDF](arithmetic-flag-control-v2.pdf) · [Verification ZIP](arithmetic-flag-control-verification-v2.zip) · [LaTeX](arithmetic-flag-control-v2.tex) · [BibTeX](references-v2.bib) · [Revision notes](arithmetic-flag-control-v2-revision.md) · [Pinned verification companion](https://github.com/kummahiih/arithmetic-flag-control-verification/tree/0bce6c846559224ba9ab107fb7efaadcad677882)
