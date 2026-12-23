@@ -39,6 +39,7 @@ can enter in either order or together.
 | Two filtrations with slopes | Which blocks enter together? | Chen and Yuan, Corollary 7.3 |
 | Two marked diagonal flags without slopes | Which individual stages can occur? | [CCX](doc/tensor-filters.md#every-root-can-be-realized-separately) |
 | One proposed order of all tensor axes | Can a single pair of diagonal metrics realize it? | [CCXI](doc/tensor-subgrids.md) and the cancellation papers below |
+| Marked sieve readings and their jumps | What changes when factors use the same event? | [CCXIII](doc/sieve-tensors.md) |
 
 ### From weighted factors to a tensor filtration
 
@@ -289,6 +290,17 @@ gives the scope of each formal check.
 - [NIST DLMF 25.2](https://dlmf.nist.gov/25.2) and Tao's account of [Mertens' theorems](https://terrytao.wordpress.com/2013/12/11/mertens-theorems/) supply the analytic ingredients for the residue and endpoint estimates.
 - Marshall, Olkin and Arnold, [Inequalities](https://doi.org/10.1007/978-0-387-68276-1), for convex comparisons under majorization.
 - Hall, [On Representatives of Subsets](https://doi.org/10.1112/jlms/s1-10.37.26), supplies the marriage theorem used on blocks between consecutive squares. Artstein, [Distributions of random sets and random selections](https://doi.org/10.1007/BF02762891), provides related selection inequalities. The construction here assigns an eligible prime deterministically to each composite and keeps it for every larger cutoff.
+
+## Tensor products of sieve probability roots
+
+The [dyadic root-tower paper](https://certxiv.org/abs/certxiv:2612.00136v2),
+Corollary 1a, characterizes the single jump lattice by its mean over
+a full period. [CXCV](doc/root-tower.md) distinguishes those counts
+from the window weights used for the metric. [CXCVI](doc/critical-scale.md)
+gives the digit jump identities. [CCXIII](doc/sieve-tensors.md)
+uses them to compare the full tensor with its restriction to a common
+event. It also extends [CXCIX](doc/filter-arrows.md) from repeated
+draws at one row to independent draws at different rows and sizes.
 
 ## Quantum error correction on sieve supports
 

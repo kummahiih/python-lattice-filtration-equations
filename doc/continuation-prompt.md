@@ -1,5 +1,20 @@
 # Research continuation prompt
 
+## Tensor products of sieve probability roots · 23 December 2026
+
+[CCXIII](sieve-tensors.md) recovers the bits of independent marked
+rows from the one-letter neighbors of the last word. On independent
+event coordinates, the two-factor jump lattice requires an integral
+joint period mean in addition to its row and column tests. Restricting
+every factor to the same event gives free early classes followed by
+a shorter CXCV tower determined by the two largest depths.
+
+Next try observations at the same cutoff in different rows. Odd
+arrivals give equal valuation classes at a shared jump time, but the
+weights now count tuples of simultaneous events. Test whether those
+weights still dominate their tails before applying the flag recurrence.
+Keep the jump of a product separate from the product of jumps.
+
 ## Tensor cancellation · 23 December 2026
 
 [CCXII](tensor-cancellation.md) proves by induction that a marked

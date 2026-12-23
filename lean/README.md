@@ -1438,3 +1438,33 @@ the number of rejected words of length $k$ is $2(2^k-1)$.
 The passage from graph operations to individual bits, preservation of
 the other comparisons by scaling, the reduction from ties to strict
 orders, the census and the Python programs are outside these proofs.
+
+## CCXIII — Sieve tensors
+
+[TensorReadout.lean](LatticeFiltration/Sieve/TensorReadout.lean)
+starts with a list of retained and deleted counts. Each row has
+equal counts or one more retained origin. `balance` proves by
+induction that the parity excess is the product of the bits for
+any common padding. `readout` applies the CXCIV entry rule when
+the upper length occurs. `top_count` counts the largest padded
+products with multiplicity.
+
+[TensorMeans.lean](LatticeFiltration/Sieve/TensorMeans.lean) connects
+`jump_iff` to CXCV's `JumpSpan`. The shears are inverse integer
+coordinate changes. `product_iff` equates the divisibilities in
+those coordinates with the row, column and joint period tests.
+`corner_failure` gives a table for which both slice tests pass and
+the joint test fails. For the tensor interpretation, list every
+nonterminal class once on each axis.
+
+[TensorDiagonal.lean](LatticeFiltration/Sieve/TensorDiagonal.lean)
+defines integer spans of signals on valuation classes. `two` and
+`stable` handle products of linear combinations. `diagonal_image`
+proves that after the two largest depths, adding factors of at most
+the second largest depth preserves the span. `normal` separates
+the free single classes from a constant and the jumps on the suffix.
+
+[CCXIII](../doc/sieve-tensors.md) explains the graph sampling,
+the tensor basis under the shears, and the restriction to a window
+with every class present. The Euclidean metrics, orthogonal merging
+of canonical flags and Python implementation are outside these lemmas.

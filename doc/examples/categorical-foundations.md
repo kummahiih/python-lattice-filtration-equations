@@ -240,3 +240,12 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.tensor_census`.
      See the [tests](../../tests/test_tensor_cancellation.py)
      and [Lean proofs](../../lean/README.md#ccxii--tensor-cancellation).
+
+213. [CCXIII — What do tensors reveal about sieve probability roots?](../sieve-tensors.md)
+     Recover a binary word from one marked graph. Test the joint
+     period mean on independent events and determine the shared-event
+     lattice from the two largest depths.
+     Run the [example](../../src/lattice_filtration_equations/sieve_tensors.py)
+     with `python -m lattice_filtration_equations.sieve_tensors`.
+     See the [integer checks](../../tests/test_sieve_tensors.py)
+     and [Lean proofs](../../lean/README.md#ccxiii--sieve-tensors).
