@@ -229,8 +229,9 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      See the [deletion witnesses and tests](../../tests/test_tensor_subgrids.py)
      and [Lean model](../../lean/LatticeFiltration/TensorSubgrids.lean).
 
-212. [CCXII — When do six comparisons decide a tensor filtration?](../tensor-cancellation.md)
-     Read a balanced list of comparisons as a category equation. Check
+212. [CCXII — Which tensor filtrations are possible on a finite grid?](../tensor-cancellation.md)
+     Prove the cancellation criterion in both directions. Turn any
+     balanced list of comparisons into a category equation. Check
      the six single reversals of an impossible 4×5 order and count
      which refinements work, including ties.
      Run the [example](../../src/lattice_filtration_equations/tensor_cancellation.py)

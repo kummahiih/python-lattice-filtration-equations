@@ -1397,6 +1397,23 @@ product interpretation and the Python implementation are separate.
 
 ## CCXII — Tensor cancellation
 
+[TensorAlternative.lean](LatticeFiltration/TensorAlternative.lean)
+proves both directions of the finite criterion. `feasible_iff` handles
+any integer coefficient matrix on a finite list of distinct variables.
+Either rational scores satisfy all rows, or a list of the original
+rows, with repeats allowed, sums to zero coefficients and a positive
+required margin. `solve` eliminates one variable per induction step.
+[TensorBounds.lean](LatticeFiltration/TensorBounds.lean) proves
+`extend` by induction on the rows, lifting a feasible point back
+through one elimination step.
+
+`tensor_iff` uses one indicator per factor label at each endpoint.
+It equates rational feasibility with the absence of a strict request
+in any balanced list drawn from the input. Supply a unit margin for
+each strict comparison and both weak directions for a tie. The
+passage between these scores and positive Gram diagonals, including
+rescaling strict margins, is explained in the chapter.
+
 [TensorCancellation.lean](LatticeFiltration/TensorCancellation.lean)
 proves `equal_totals` by induction on the list of factors, using
 permutation invariance for the contribution of each factor.

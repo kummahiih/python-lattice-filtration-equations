@@ -146,6 +146,11 @@ at zero and use the integers as exponents of two to get Gram diagonals.
   disjoint sets. CCXI also permits ties. A balanced list of comparisons
   still gives a contradiction if at least one is strict, since multiplying
   them would force the same product to be smaller than itself.
+- Dana Scott, [Measurement structures and linear inequalities](https://doi.org/10.1016/0022-2496%2864%2990002-1)
+  (1964), applies finite systems of inequalities to measurement.
+  [CCXII](doc/tensor-cancellation.md) proves a finite cancellation
+  criterion by elimination in Lean. The list may use a comparison
+  repeatedly, so this leaves the disjoint-set question separate.
 - Peter C. Fishburn, [Cancellation Conditions for Finite Two-Dimensional
   Additive Measurement](https://doi.org/10.1006/jmps.1999.1285) (2001),
   and Che Tat Ng, [On Fishburn's questions about finite two-dimensional

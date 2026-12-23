@@ -205,7 +205,7 @@ mindmap
 - [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCXII
   - [CCX — Which tensor stages do the factor filters predict?](doc/tensor-filters.md) Try two diagonal factors and test all 197 candidate flags on a three-by-three grid.
   - [CCXI — Are 3×3 checks enough for a tensor filtration?](doc/tensor-subgrids.md) Try a 4×4 table that becomes possible after deleting any row or column.
-  - [CCXII — When do six comparisons decide a tensor filtration?](doc/tensor-cancellation.md) Turn a contradiction on a 4×5 grid into a category equation and prove a cancellation rule by induction.
+  - [CCXII — Which tensor filtrations are possible on a finite grid?](doc/tensor-cancellation.md) Prove a necessary and sufficient rule by induction, then apply it to three factors and to a 4×5 grid.
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXVI, CXCII

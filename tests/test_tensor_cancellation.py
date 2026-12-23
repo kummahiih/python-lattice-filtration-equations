@@ -8,7 +8,8 @@ from lattice_filtration_equations.categorical_foundations import Frame
 from lattice_filtration_equations.discard_roots import seal
 from lattice_filtration_equations.semantics import context_equal
 from lattice_filtration_equations.tensor_cancellation import (
-    CELLS, SIX, CancellationEquation, failures, network, obstruction, realize, refinement, rules,
+    CELLS, SIX, CancellationEquation, balanced_sides, failures, network,
+    obstruction, realize, refinement, rules,
 )
 from lattice_filtration_equations.tensor_census import census
 from lattice_filtration_equations.tensor_subgrids import Certificate, subgrids
@@ -18,6 +19,34 @@ BAD = ((1, 2, 6, 12, 14), (3, 4, 9, 13, 15),
 
 
 class CancellationTests(unittest.TestCase):
+    def test_three_factors_with_multiplicities_and_shared_cells(self):
+        order = ("000", "010", "100", "001", "101", "110", "011", "111")
+        cells = tuple(tuple(map(int, word)) for word in order)
+        frame = Frame(cells)
+        _, a, b, c, d, e, f, _ = cells
+        pairs = ((a, b), (a, b), (b, c), (d, e), (d, f))
+
+        def graph(score):
+            term = frame.C()
+            for u, v in product(cells, repeat=2):
+                if score(u) <= score(v):
+                    term = term + frame.C(u)*frame.C(v)
+            return seal(frame, term)
+
+        bad = graph(cells.index)
+        lhs, rhs = balanced_sides(frame, bad, pairs)
+        self.assertEqual(frame.state(lhs).edges, {(a, b)})
+        self.assertTrue(context_equal(rhs, frame.C()))
+        self.assertFalse(context_equal(lhs, rhs))
+        with self.assertRaises(ValueError):
+            balanced_sides(frame, bad, pairs[1:])
+        for weights in product((1, 2, 3), repeat=3):
+            good = graph(lambda u: sum(i*w for i, w in zip(u, weights)))
+            self.assertTrue(context_equal(*balanced_sides(frame, good, pairs)), weights)
+        # A disjoint rule can also be evaluated with the cyclic construction.
+        eq = CancellationEquation(frame, ((a, b), (d, f)))
+        self.assertEqual(frame.state(eq(bad)).edges, {(b, a), (f, d)})
+
     def test_strict_census_and_tied_coarsenings(self):
         counts, wide = census()
         self.assertEqual(sum(counts.values()),
@@ -91,6 +120,8 @@ class CancellationTests(unittest.TestCase):
             net = network(refinement(word), frame)
             failed = [pairs for pairs, error in failures(net)]
             self.assertEqual(failed, [] if word == "000000" else [SIX[0]])
+            self.assertEqual(context_equal(*balanced_sides(frame, net.term, SIX[0])),
+                             word == "000000")
         # Passing the one six-pair equation alone is not a general test.
         other = ((1, 2, 6, 7, 8), (3, 5, 9, 10, 11),
                  (4, 12, 13, 14, 15), (16, 17, 18, 19, 20))

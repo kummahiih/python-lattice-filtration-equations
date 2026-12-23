@@ -23,6 +23,51 @@ SIX = tuple(tuple((divmod(u, 10), divmod(v, 10)) for u, v in zip(rule[::2], rule
 CELLS = tuple(product(range(1, 5), range(1, 6)))
 
 
+def _balanced(frame, pairs):
+    pairs = tuple((u, v) for u, v in pairs)
+    ends = [x for pair in pairs for x in pair]
+    if (not pairs or any(not isinstance(x, tuple) or not x for x in ends)
+            or any(len(x) != len(ends[0]) or x not in frame.universe for x in ends)
+            or any(u == v for u, v in pairs)):
+        raise ValueError("Expected pairs of distinct cells of a common dimension on this frame")
+    for axis in range(len(ends[0])):
+        if Counter(u[axis] for u, v in pairs) != Counter(v[axis] for u, v in pairs):
+            raise ValueError("Unbalanced label counts")
+    return pairs
+
+
+def _closed(frame, graph):
+    state = frame.state(graph)
+    if state.sources or state.sinks or state.passes:
+        raise ValueError("Expected a closed comparison graph")
+
+
+def balanced_sides(frame, graph, pairs):
+    """Two terms to compare with context_equal, on any finite tensor grid.
+
+    The input is a closed order graph. Check balance with multiplicity,
+    then read each distinct pair once. Shared endpoints are allowed.
+    """
+    pairs = tuple(dict.fromkeys(_balanced(frame, pairs)))
+    _closed(frame, graph)
+    x, y = pairs[0]
+    marker = seal(frame, frame.C(x)*frame.C(y))
+    rest = tuple(label for label in frame.labels if label not in (x, y))
+
+    def side(oriented):
+        result = marker
+        for u, v in oriented:
+            # Extend u ↦ x and v ↦ y by matching the remaining labels in order.
+            images = dict(zip((z for z in frame.labels if z not in (u, v)), rest))
+            images[u], images[v] = x, y
+            edge = meet(graph, seal(frame, frame.C(u)*frame.C(v)))
+            view = frame.relabel(edge, tuple(images[z] for z in frame.labels))
+            result = meet(result, frame.term(view.target))
+        return result
+
+    return side(pairs), side(_reverse(pairs))
+
+
 class CancellationEquation:
     """An empty result tests a balanced list in both directions on a total preorder.
 
@@ -31,14 +76,9 @@ class CancellationEquation:
     """
 
     def __init__(self, frame, pairs):
-        pairs = tuple((u, v) for u, v in pairs)
-        ends = [x for pair in pairs for x in pair]
-        if (not pairs or any(not isinstance(x, tuple) or len(x) != 2 for x in ends)
-                or len(set(ends)) != len(ends) or not set(ends) <= frame.universe):
+        pairs = _balanced(frame, pairs)
+        if len({x for pair in pairs for x in pair}) != 2*len(pairs):
             raise ValueError("Expected disjoint pairs of cells on this frame")
-        for axis in (0, 1):
-            if Counter(u[axis] for u, v in pairs) != Counter(v[axis] for u, v in pairs):
-                raise ValueError("Unbalanced row or column counts")
         self.frame = frame
         self.pairs = pairs
         c = frame.C
@@ -56,9 +96,7 @@ class CancellationEquation:
 
     def __call__(self, graph):
         """Return the closed term of missing arrows forced by all the other pairs."""
-        state = self.frame.state(graph)
-        if state.sources or state.sinks or state.passes:
-            raise ValueError("Expected a closed comparison graph")
+        _closed(self.frame, graph)
         # Masking commutes with every permutation here and saves rebuilding
         # irrelevant edges. Do not feed one shifted view into the next.
         local = meet(self.mask, graph)
