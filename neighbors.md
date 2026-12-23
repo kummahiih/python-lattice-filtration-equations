@@ -489,6 +489,35 @@ asks how many children need to vary in a counterexample to majority
 closure. Its bound concerns exact named totals, on the given incidence
 bits, with no auxiliary variables.
 
+### Checksums with an ordinary equation for each trusted tag
+
+The [checksum construction](paper/sieve-certificates/README.md#try-a-checksum)
+fixes a reliable tag first and checks the raw subset with one equation.
+Its lower bound concerns that restriction. Ordinary checksums have more
+freedom, particularly when errors are isolated.
+
+- Mike Behrisch, Miki Hermann, Stefan Mengel and Gernot Salzer,
+  [Minimal Distance of Propositional Models](https://arxiv.org/abs/1502.06761v2),
+  Proposition 48. Their algorithm for a fixed bijunctive relation
+  uses equivalent literals to compute minimum distance. The draft asks
+  for a partition of the entire cube into such classes and allows a
+  downward-closed family of forbidden error supports.
+- Reynald Affeldt, Jacques Garrigue and Takafumi Saikawa,
+  [A Library for Formalization of Linear Error-correcting Codes](https://doi.org/10.1007/s10817-019-09538-8),
+  Section 3.3. Relative XOR checks are the standard parity checks of
+  repetition codes. Normalizing by the tag then voting is repetition
+  decoding. The draft optimizes the grouping and constructs an equation
+  whose roots are exactly the corresponding coset.
+- S. F. Assmann, D. S. Johnson, D. J. Kleitman and J. Y.-T. Leung,
+  [On a dual version of the one-dimensional bin packing problem](https://doi.org/10.1016/0196-6774(84)90004-X),
+  *Journal of Algorithms* 5 (1984), 502–525. Maximizing the number of
+  disjoint groups meeting a weight threshold is bin covering. The draft
+  proves a three-bound formula for the special weights 4 and 6 supplied
+  by the sieve Gram diagonal. The general optimization problem is harder.
+
+These comparisons establish overlap with earlier work. They leave priority
+for the exact bounds open.
+
 ### How much of the algorithm was already known?
 
 - Pauli Rikula, [Reconstructing Ordered Prime Sieves from Stationary
