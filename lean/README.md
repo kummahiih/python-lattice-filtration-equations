@@ -1383,3 +1383,14 @@ exponents given the row widths. `cycle_ties` and `no_cycle` handle
 three comparisons of integer sums. The multiplicative argument for
 arbitrary positive weights, the finite census, the Euclidean
 interpretation and the Python implementation lie outside the model.
+
+## CCXI — Tensor subgrids
+
+[TensorSubgrids.lean](LatticeFiltration/TensorSubgrids.lean) models
+[CCXI](../doc/tensor-subgrids.md) using integer row and column scores.
+`restrict` pulls a representation back along arbitrary index maps.
+`balanced_ties` and `strict_sum` relate weak comparisons, their totals
+and the existence of a strict step. `t41`, `t42` and `four_by_four`
+check the rectangle implications and the strict square contradiction.
+The finite enumeration, its completeness check, the positive real
+product interpretation and the Python implementation are separate.

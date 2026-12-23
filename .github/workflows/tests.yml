@@ -331,6 +331,7 @@ jobs:
       - run: python -m lattice_filtration_equations.word_cuts
       - run: python -m lattice_filtration_equations.filter_arrows
       - run: python -m lattice_filtration_equations.tensor_filters
+      - run: python -m lattice_filtration_equations.tensor_subgrids
       - run: python -m lattice_filtration_equations.filtration_words
       - run: python -m lattice_filtration_equations.population_counts
       - run: python -m lattice_filtration_equations.rounded_roots
