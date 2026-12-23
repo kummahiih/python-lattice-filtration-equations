@@ -114,6 +114,16 @@ The cut detects a transition from unchanged to changed. A cyclic binary list has
 
 The [CCIV API](../paper/category-equations/api_roots.py) retains the full cut $(U-Y)*Y$ and square $R*R$ through `equation(sparse=False)`. Restricting the cut to $F$ preserves every masked arrow since both endpoints lie in $F$. Replacing the square by one column preserves emptiness but can change the arrows on a nonroot. The [Lean relation model](../lean/LatticeFiltration/ComponentRoots.lean) proves this equivalence under the mask and marker hypotheses. The graph proof above and Python implementation are separate. `accepts` checks the block condition directly.
 
+**Using the same term as a reader.** The compiler supplies the base
+and disjoint incidence switches. A trusted checksum can tie several
+of their activation bits by relative XORs. First adjust the base to
+the tag reference, then replace each tied group by the union of its
+switch supports. The same cycle test now checks the tag on raw
+incidences. Disjointness makes the new Gram entries sums of the old
+ones. See [CCVII](circular-checksums.md#what-the-equation-sees) for
+the term and [CCVIII](alternative-faults.md#two-counts-can-settle-a-hamming-tie)
+for a decoder that selects a root.
+
 ## Time and space
 
 Let $p$ count active parents, $j$ children, $m$ eligible incidences and $f$ free incidences. Use word-sized indices and expected constant-time dictionary and set access. Assume each selection is presented without redundant repetitions.

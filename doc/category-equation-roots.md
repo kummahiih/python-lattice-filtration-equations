@@ -94,6 +94,28 @@ The stationary lattice records the same diagonal of degree powers for every root
 
 The paper proves that in the prime family with a direct equation, the only possible switch lengths are 4 and 6. The first example with both occurs at 169. Its four roots give a difference lattice with Gram $\mathrm{diag}(4,6)$. The proof uses the children $pq$ for distinct active primes to constrain which switches can coexist.
 
+## From a root set to a checksum
+
+Keep the tag outside the variable and let the raw input be the proposed
+record. Fixing a tag selects a root set. Every pair of records that the
+reader could confuse must fall in different root sets. The same
+majority test used above now bounds the size of each set. In a
+majority-closed class, each group of varying coordinates tied by
+constant pairwise XOR occurs as the exact difference of two roots.
+Thus every such group must survive every allowed erasure. In the
+opposite direction the cycle equation of [CCV](component-roots.md)
+realizes independent changes of disjoint surviving groups.
+
+For example, the switches at 169 have squared lengths 4 and 6.
+Write their activation bits as $x,y$. Keeping $x$ XOR $y$ as one
+trusted bit leaves two roots per tag. They differ on both switches,
+so each tag has a rank-one difference lattice with Gram $(10)$.
+One corrupted switch is detectable. This example measures damage
+on switch indices. For physical bit records [CCVII](circular-checksums.md)
+proves the storage bound and characterizes equality, and
+[CCVIII](alternative-faults.md) treats ambiguous fault types.
+See the [comparison with median graphs and coding](../neighbors.md#majority-closure-and-exact-checking).
+
 ## Where the other five papers enter
 
 | Paper | Root question in the collection |
