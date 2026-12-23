@@ -1,5 +1,26 @@
 # Research continuation prompt
 
+## Tensor cancellation · 23 December 2026
+
+[CCXII](tensor-cancellation.md) proves by induction that a marked
+diagonal tensor order is possible exactly when every balanced list
+of weakly forward comparisons consists of ties. The Lean theorem
+`tensor_iff` allows arbitrary finite label sets, repeated comparisons
+and shared endpoints. The general marker equation handles them all.
+On 4×5, 276 equations suffice. Exactly 28 strict orders require six
+comparisons, or 2,016 when ties are allowed.
+
+With d independent factor steps, linear algebra bounds the number
+of distinct comparisons by d + 1 and their multiplicities by d factorial.
+Try to formalize this bound in Lean and sharpen it using the special
+form of the comparison vectors.
+
+On 5×5, compare [Ng's patterns](../neighbors.md#tensor-products-of-lattices-and-their-filtrations)
+with the disjoint masks used here. Look for an order that requires
+repeated comparisons or shared endpoints. Count distinct comparisons
+separately from multiplicities and compare the number of relabeled
+views needed for the two graph constructions.
+
 ## Tensor subgrids · 23 December 2026
 
 [CCXI](tensor-subgrids.md) answers the fourth-column question. All

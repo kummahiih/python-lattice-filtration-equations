@@ -129,6 +129,7 @@ mindmap
       Subtraction and exact roots for selections
       Tensor stages and simultaneous arrivals
       Testing tensor filtrations on subgrids
+      Balanced comparisons as category equations
       Recovering counts from marked probability roots
       Rounded counts as roots of category equations
       Factored and lazy metrics
@@ -201,9 +202,10 @@ mindmap
 - [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
-- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCXI
+- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCXII
   - [CCX — Which tensor stages do the factor filters predict?](doc/tensor-filters.md) Try two diagonal factors and test all 197 candidate flags on a three-by-three grid.
   - [CCXI — Are 3×3 checks enough for a tensor filtration?](doc/tensor-subgrids.md) Try a 4×4 table that becomes possible after deleting any row or column.
+  - [CCXII — Which tensor filtrations are possible on a finite grid?](doc/tensor-cancellation.md) Prove a necessary and sufficient rule by induction, then apply it to three factors and to a 4×5 grid.
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXVI, CXCII

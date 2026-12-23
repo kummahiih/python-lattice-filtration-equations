@@ -1,3 +1,6 @@
+import LatticeFiltration.TensorAlternative
+import LatticeFiltration.TensorGapSigns
+import LatticeFiltration.TensorCancellation
 import LatticeFiltration.TensorSubgrids
 import LatticeFiltration.TensorFilters
 import LatticeFiltration.QuantumSupports

@@ -146,6 +146,11 @@ at zero and use the integers as exponents of two to get Gram diagonals.
   disjoint sets. CCXI also permits ties. A balanced list of comparisons
   still gives a contradiction if at least one is strict, since multiplying
   them would force the same product to be smaller than itself.
+- Dana Scott, [Measurement structures and linear inequalities](https://doi.org/10.1016/0022-2496%2864%2990002-1)
+  (1964), applies finite systems of inequalities to measurement.
+  [CCXII](doc/tensor-cancellation.md) proves a finite cancellation
+  criterion by elimination in Lean. The list may use a comparison
+  repeatedly, so this leaves the disjoint-set question separate.
 - Peter C. Fishburn, [Cancellation Conditions for Finite Two-Dimensional
   Additive Measurement](https://doi.org/10.1006/jmps.1999.1285) (2001),
   and Che Tat Ng, [On Fishburn's questions about finite two-dimensional
@@ -162,10 +167,12 @@ at zero and use the integers as exponents of two to get Gram diagonals.
   covers linear orders. The closing remark discusses the extra work
   needed for ties.
 
-**Next comparison.** On 4×5, look for a six-pair witness in Ng's
-classification and check which factor levels it uses. Test the order
-again after deleting each row or column. These checks distinguish
-the shortest contradiction from the smallest grid that reveals one.
+**Follow-up.** [CCXII](doc/tensor-cancellation.md) constructs a 4×5
+example independently. Its six comparisons use every factor level.
+All nine single deletions work. The chapter translates cancellation
+into category equations and reproduces the 152,933 strict realizations
+in Castillo and Labbé's table. It also examines which orders with ties
+still need six comparisons.
 
 This selective survey was checked on 23 December 2026 against papers,
 preprints and publisher records. It focuses on Euclidean and Hermitian
