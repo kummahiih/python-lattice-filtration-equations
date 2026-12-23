@@ -108,6 +108,8 @@
 
 ## Quantum error correction
 
+Continue with [CCIX](../quantum-supports.md) for all feasible supports at the minimum in the overlap regime, their canonical filtration and their ordinary equations.
+
 188. [CLXXXVIII — Can a prime sieve protect a qubit?](../quantum-sieve.md) Find the alternating vector in a Fourier kernel, prove the six-block threshold for two fixed sieve supports and recover nine shift and phase errors. Run [quantum_sieve.py](../../src/lattice_filtration_equations/quantum_sieve.py) with `python -m lattice_filtration_equations.quantum_sieve`.
 
 189. [CLXXXIX — How many sieve periods protect a qubit?](../sieve-periods.md) Compare the [known six-level code](../../neighbors.md#quantum-error-correction-on-sieve-supports) with the full supports of 3 and a larger prime. Derive the minimum number of periods and the integer lattice of crossing products. Run [sieve_periods.py](../../src/lattice_filtration_equations/sieve_periods.py) with `python -m lattice_filtration_equations.sieve_periods`.
@@ -202,3 +204,11 @@
      See the [two decoders](../../paper/sieve-certificates/checksum.py),
      [exhaustive tests](../../tests/test_switch_checksum.py) and
      [survey](../../neighbors.md#burst-or-scattered-errors).
+
+209. [CCIX — Which occupied sites can protect a qubit?](../quantum-supports.md)
+     Classify supports with vacancies, recover the integer change lattice
+     and count the ordinary equations required with one logical support
+     fixed. Run the [example](../../src/lattice_filtration_equations/quantum_supports.py)
+     with `python -m lattice_filtration_equations.quantum_supports`.
+     See the [direct enumeration](../../tests/test_quantum_supports.py)
+     and [Lean proof map](../../lean/README.md#ccix--quantum-support-lattices).

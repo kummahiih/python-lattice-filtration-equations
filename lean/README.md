@@ -1344,3 +1344,28 @@ For a targeted build and kernel replay, run from the repository root.
 lake build LatticeFiltration.TiedRoots.Examples
 lake env leanchecker -v LatticeFiltration.TiedRoots LatticeFiltration.TiedRoots.Harmonic LatticeFiltration.TiedRoots.Examples
 ```
+
+## CCIX — Quantum support lattices
+
+[QuantumSupports.lean](LatticeFiltration/QuantumSupports.lean) adds
+lemmas for [the new research chapter](../doc/quantum-supports.md).
+It imports the existing Fourier and ordinary-expression models.
+The archived quantum modules remain unchanged.
+
+| Declaration | Scope |
+| --- | --- |
+| `tight_arcs`, `refinement` | Given the length budget and residue step costs, one gap has length 60 and only that gap can split. |
+| `local_slots`, `six_after_twelve` | Evaluate the offset lists and bound adjacent pairs after distance-two conflicts are excluded in five consecutive slots. |
+| `no_short_lag` | Given distinct nonzero nodes, nonzero products, the count bound and vanishing moments, the published Vandermonde lemma forces an empty lag. |
+| `required_arc` | Three roots of one ordinary term cannot have disjoint traces in a required gap. |
+| `propagate` | A unit vector and successive differences generate every vector on the given path by addition. |
+
+The geometry of the cyclic runs, the complex specialization, the
+integral basis and its slope proof, the face count and the optimal
+equation cover still depend on written arguments. The Python compiler
+is tested separately. For a targeted check run
+
+```sh
+lake build LatticeFiltration.QuantumSupports
+lake env leanchecker -v LatticeFiltration.QuantumSupports
+```
