@@ -90,32 +90,38 @@ class Layout:
             offset[i] = bit
         return offset
 
-    def nearest(self, data, trusted):
-        """Return a closest word, the Hamming distance and count of minimizers.
-
-        Ties choose zero for that leader. A unique nearest word need not be
-        the sender's word outside the promised correction radius.
-        """
-        x = _bits(data, self.size)
-        ref = self._reference(trusted)
-        ties = 0
-        for g in self.groups:
-            votes = sum(x[i] ^ ref[i] for i in g)
-            ties += 2 * votes == len(g)
-            if 2 * votes > len(g):
-                for i in g:
-                    ref[i] ^= 1
-        return _pack(ref), sum(a != b for a, b in zip(x, ref)), 1 << ties
-
-    def restore(self, data, trusted, erased):
-        """Recover known erasures if unique. Other positions must be intact."""
-        x = _bits(data, self.size)
+    def _missing(self, erased):
         missing = set()
         for i in erased:
             _nat(i)
             if i >= self.size:
                 raise ValueError("Erasure outside word")
             missing.add(i)
+        return missing
+
+    def nearest(self, data, trusted, *, erased=()):
+        """Closest word, distance on surviving positions and count of minimizers.
+
+        Known erased positions have zero cost. Ties choose leader zero.
+        A unique nearest word can be wrong outside the correction promise.
+        """
+        x = _bits(data, self.size)
+        ref = self._reference(trusted)
+        missing = self._missing(erased)
+        ties = 0
+        for g in self.groups:
+            margin = sum(1 if x[i] != ref[i] else -1 for i in g if i not in missing)
+            ties += margin == 0
+            if margin > 0:
+                for i in g:
+                    ref[i] ^= 1
+        distance = sum(x[i] != ref[i] for i in range(self.size) if i not in missing)
+        return _pack(ref), distance, 1 << ties
+
+    def restore(self, data, trusted, erased):
+        """Recover known erasures if unique. Other positions must be intact."""
+        x = _bits(data, self.size)
+        missing = self._missing(erased)
         ref = self._reference(trusted)
         for group in self.groups:
             first = next((i for i in group if i not in missing), None)
@@ -201,6 +207,92 @@ def protect(c, d=2, burst=0):
     g = min(c // d, c - burst)
     groups = tuple((i,) + tuple(i + layer*g for layer in range(1, d-1))
                    + (c-g+i,) for i in range(g))
+    return Layout(c, groups)
+
+
+def protect_circular(c, burst, *, bursts=1, extra=0):
+    """Minimum tag for detection on a ring, or recovery of known erasures.
+
+    One event can touch any subset of 'bursts' circular windows of at most
+    'burst' positions each, plus 'extra' arbitrary positions. Zero budgets
+    are allowed. Positions are payload bits (switches for a sieve program).
+    """
+    for value in (c, burst, bursts, extra):
+        _nat(value)
+    if burst > c:
+        raise ValueError("Burst longer than word")
+    remaining = c - bursts * burst
+    if remaining <= extra:
+        return Layout(c, ())  # Every support is allowed. Store the word literally.
+    needed = extra + 1
+    cap = (needed * burst + remaining - 1) // remaining
+    size = needed + bursts * cap
+    count = c // size
+    return _layers(c, size, count)
+
+
+def _layers(c, size, count):
+    # Successive layer starts are at least count positions apart.
+    starts = [k * c // size for k in range(size)]
+    return Layout(c, tuple(tuple(start + i for start in starts) for i in range(count)))
+
+
+def correct_circular(c, burst, *, bursts=1, extra=0, erased_bursts=0, erased_extra=0):
+    """Minimum tag for unknown errors together with known erasures on a ring.
+
+    Both kinds of window have the same maximum span. Decode with
+    layout.nearest(received, tag, erased=known_missing_positions).
+    """
+    for value in (bursts, extra, erased_bursts, erased_extra):
+        _nat(value)
+    return protect_circular(c, burst, bursts=2 * bursts + erased_bursts,
+                            extra=2 * extra + erased_extra)
+
+
+def _slots(c, numerator, denominator):
+    """Places where the floor of a linear function increases by one."""
+    return [i for i in range(c)
+            if (i + 1) * numerator // denominator != i * numerator // denominator]
+
+
+def budget_circular(c, burst, tag_bits):
+    """One detection layout for every affordable profile at this fixed span.
+
+    Uses exactly tag_bits. Use correct_circular for majority decoding of
+    unknown errors. Here nearest() can tie even when burst decoding is unique.
+    """
+    for value in (c, burst, tag_bits):
+        _nat(value)
+    if burst > c or tag_bits > c:
+        raise ValueError("Span and tag length cannot exceed word length")
+    g = c - tag_bits
+    if not g:
+        return Layout(c, ())
+    s = c // g
+    if not burst:
+        return _layers(c, s, g)
+    cap = s * burst // c
+    m = cap * c // burst
+    u = s - m
+    if not u or u >= c // burst:
+        return _layers(c, s, g)
+
+    # Every window must meet each core in <= cap places and each
+    # supplement in <= 1. Build both sets of slots before coloring.
+    if burst >= g * (cap + 1):
+        core = _slots(c, g * cap, burst)
+        occupied = set(core)
+        holes = [i for i in range(burst) if i not in occupied][:g]
+        supplement = [k * burst + i for k in range(u) for i in holes]
+    else:
+        n = max(g * m, c - c * g // burst)
+        core = _slots(c, n, c)
+        occupied = set(core)
+        supplement = [i for i in range(c) if i not in occupied]
+
+    # Each retained list has length divisible by g. Thus round-robin
+    # colors remain periodic across the seam, including after trimming.
+    groups = tuple(tuple(core[i:g*m:g] + supplement[i:g*u:g]) for i in range(g))
     return Layout(c, groups)
 
 

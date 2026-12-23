@@ -185,3 +185,11 @@
      [arithmetic module](../../src/lattice_filtration_equations/tied_roots.py),
      [tests](../../tests/test_tied_roots.py) and
      [standalone integrity protocols](../../paper/tied-roots/README.md).
+
+207. [CCVII — Correcting bursts in a circular record with category equations](../circular-checksums.md)
+     Recover a damaged record across the ring boundary and combine
+     bursts with scattered errors and known erasures. Try the
+     [example](../../paper/sieve-certificates/window_example.py) with
+     `python paper/sieve-certificates/window_example.py`. See the
+     [layouts](../../paper/sieve-certificates/checksum.py) and
+     [exhaustive tests](../../tests/test_switch_checksum.py).

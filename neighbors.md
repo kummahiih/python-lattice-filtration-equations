@@ -518,6 +518,45 @@ freedom, particularly when errors are isolated.
 These comparisons establish overlap with earlier work. They leave priority
 for the exact bounds open.
 
+### Circular bursts and balanced positions
+
+[CCVII](doc/circular-checksums.md) asks how many reliable tag bits are
+needed when a category equation checks a circular record. Windows may
+overlap and scattered bits may fail during the same event. The question
+includes designing several disjoint groups simultaneously.
+
+- J. D. Bridwell and J. K. Wolf,
+  [Burst Distance and Multiple-Burst Correction](https://doi.org/10.1002/j.1538-7305.1970.tb01806.x)
+  (1970). With no scattered errors, the number of circular windows
+  required to cover a difference is the cyclic burst weight.
+  A. Abiad, L. Peters and A. Ravagnani,
+  [The Eigenvalue Method in coding theory](https://doi.org/10.4153/S0008414X25101600),
+  Definition 5.2 and equation (5.2), give the metric and a Singleton
+  bound. The equal-page family in CCVII attains this bound.
+- M. P. Dobson, V. Leoni and M. I. Lopez Pujato,
+  [Efficient algorithms for tuple domination on co-biconvex graphs and web graphs](https://arxiv.org/abs/2008.05345),
+  Theorem 4. For one burst the complementary window must contain
+  at least one more group member than the number of extra flips.
+  When the complement has odd length it is a closed neighborhood in
+  a power of a cycle. Their minimum tuple dominating set gives the
+  same single-group size in this case.
+- A. De Luca and G. Fici,
+  [Some Results on Digital Segments and Balanced Words](https://arxiv.org/abs/2211.09417),
+  Definition 17 and Proposition 18. The construction by periodic floor
+  differences is an instance of a circularly balanced word. In CCVII a
+  fixed storage budget can require a second set of positions to handle
+  several possible window counts at once.
+- L. R. Bahl and R. T. Chien,
+  [Multiple-burst-error correction by threshold decoding](https://doi.org/10.1016/S0019-9958(69)90489-6)
+  (1969), study threshold decoding for cyclic product codes. The
+  majority decoder in CCVII acts on each group after removing a
+  trusted reference.
+
+These precedents cover the metric, some individual support bounds
+and classical decoding ideas. The exact cost with a single equation
+per tag and the simultaneous layout for a fixed span are the claims
+to compare further. This search does not establish priority.
+
 ### How much of the algorithm was already known?
 
 - Pauli Rikula, [Reconstructing Ordered Prime Sieves from Stationary

@@ -13,6 +13,13 @@ bits this costs. A tag stored next to the record with no protection
 falls outside this model. The checks cover accidental errors and give
 no authentication.
 
+**Further research in [CCVII](../../doc/circular-checksums.md)** shows
+that the same three-block checksum below can correct a whole burst of
+span up to `L` across a circular boundary. The chapter covers multiple
+bursts, extra flips in the same event and known erasures. Run the
+[standalone example](window_example.py) with `python window_example.py`
+from this directory. The PDF describes the earlier model.
+
 ## Try a checksum
 
 Split any record of length `3L` bits into equal blocks `P, Q, R`. Keep
