@@ -152,5 +152,155 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(layout.restore(bytes(8192)+msg[8192:],tag,range(65536)), msg)
 
 
+def ring_mask(c, start, width):
+    """Mask a full circular window in the big-endian word."""
+    return sum(1 << (c - 1 - (start + j) % c) for j in range(width))
+
+
+class CircularTests(unittest.TestCase):
+    def test_all_byte_bursts_and_first_ambiguity(self):
+        layout = codec.correct_circular(24, 8)
+        self.assertEqual(layout, codec.protect(24, 3, 16))
+        original = bytes.fromhex("A63C91")
+        tag = layout.tag(original)
+        masks = set()
+        for start in range(24):
+            mask = ring_mask(24, start, 8)
+            error = mask
+            while error:
+                masks.add(error)
+                error = (error - 1) & mask
+        self.assertEqual(len(masks), 3072)
+        for error in masks:
+            received = word(0xA63C91 ^ error, 24)
+            self.assertFalse(layout.check(received, tag))
+            self.assertEqual(layout.nearest(received, tag), (original, error.bit_count(), 1))
+        other = bytes.fromhex("26BC11")
+        received = bytes.fromhex("26BC91")
+        self.assertEqual(layout.tag(other), tag)
+        self.assertEqual(layout.nearest(received, tag), (other, 1, 1))
+        stronger = codec.correct_circular(24, 9)
+        self.assertEqual(stronger.redundancy, 20)
+        self.assertEqual(stronger.nearest(received, stronger.tag(original)), (original, 2, 1))
+
+    def test_combined_faults(self):
+        layout = codec.correct_circular(40, 8, extra=1)
+        original = bytes.fromhex("A63C917E52")
+        tag = layout.tag(original)
+        self.assertEqual(tag.hex(), "9a37d8f4")
+        for start in range(40):
+            for i in range(40):
+                changes = ring_mask(40, start, 8) | (1 << i)
+                received = word(0xA63C917E52 ^ changes, 40)
+                self.assertEqual(layout.nearest(received, tag), (original, changes.bit_count(), 1))
+        # One unknown burst plus a known erasure window, including overlap.
+        layout = codec.correct_circular(32, 8, erased_bursts=1)
+        original = bytes.fromhex("A63C917E")
+        tag = layout.tag(original)
+        self.assertEqual(layout.redundancy, 24)
+        for i, j in product(range(32), repeat=2):
+            erased = [(i + k) % 32 for k in range(8)]
+            change = ring_mask(32, j, 8)
+            missing = ring_mask(32, i, 8)
+            received = word((0xA63C917E ^ change) & ~missing, 32)
+            self.assertEqual(layout.nearest(received, tag, erased=erased),
+                             (original, (change & ~missing).bit_count(), 1))
+        pair = codec.protect_circular(2, 1)
+        self.assertEqual(pair.nearest(b"\x00", b"\x00", erased=[0, 1]), (b"\x00", 0, 2))
+        with self.assertRaises(ValueError):
+            pair.nearest(b"\x00", b"\x00", erased=[2])
+
+    def test_window_capacity_and_rounding(self):
+        for c in range(1, 14):
+            for width, q, t in product(range(c + 1), range(4), range(4)):
+                layout = codec.protect_circular(c, width, bursts=q, extra=t)
+                if width*q + t >= c:
+                    self.assertEqual(layout.groups, ())
+                    self.assertEqual(layout.redundancy, c)
+                    continue
+                groups = layout.groups
+                self.assertTrue(groups)
+                size = len(groups[0])
+                self.assertEqual(len(groups), c // size)
+                for group in groups:
+                    self.assertEqual(len(group), size)
+                    bits = sum(1 << (c - 1 - i) for i in group)
+                    maximum = max((bits & ring_mask(c, i, width)).bit_count() for i in range(c))
+                    self.assertGreater(size, maximum*q + t)
+        self.assertEqual(codec.protect_circular(23, 5, bursts=2, extra=1).groups[0],
+                         (0, 5, 11, 17))
+
+    def test_budget_against_all_window_unions(self):
+        # Exhaust the geometries independently of the layer and slot algorithms.
+        profiles = 0
+        for c in range(1, 12):
+            for width in range(1, c + 1):
+                windows = {ring_mask(c, start, width) for start in range(c)}
+                covers = {0}
+                for q in range((c - 1) // width + 1):
+                    # True best possible worst coverage for every support size.
+                    minimum = [c + 1] * (c + 1)
+                    for mask in range(1, 1 << c):
+                        cost = max((mask & w).bit_count() for w in covers)
+                        k = mask.bit_count()
+                        minimum[k] = min(minimum[k], cost)
+                    for bits in range(c):
+                        plan = codec.budget_circular(c, width, bits)
+                        self.assertEqual(plan.redundancy, bits)
+                        size = c // (c - bits)
+                        cap = size * width // c
+                        u = size - cap * c // width
+                        self.assertEqual(minimum[size], q * cap + min(q, u))
+                        for group in plan.groups:
+                            self.assertEqual(len(group), size)
+                            mask = sum(1 << (c - i - 1) for i in group)
+                            self.assertEqual(max((mask & w).bit_count() for w in covers),
+                                             minimum[size])
+                        profiles += 1
+                    covers = {prior | w for prior in covers for w in windows}
+        self.assertEqual(profiles, 1570)
+
+    def test_two_different_spans(self):
+        # On nine positions, 7 bits suffice separately. Together 8 are needed.
+        def allowed(c, width, q, t):
+            covers = {0}
+            for _ in range(q):
+                covers = {w | ring_mask(c, i, width) for w in covers for i in range(c)}
+            return {x for x in range(1 << c)
+                    if any((x & ~w).bit_count() <= t for w in covers)}
+
+        first = allowed(9, 3, 2, 0)
+        second = allowed(9, 2, 1, 2)
+        for family, minimum in [(first, 3), (second, 4), (first | second, 5)]:
+            self.assertEqual(min(x.bit_count() for x in range(512) if x not in family),
+                             minimum)
+        plan = codec.budget_circular(9, 3, 7)
+        self.assertEqual(plan.groups, ((1, 4, 7, 0), (2, 5, 8, 3)))
+        # A burst can cause a Hamming tie in this detection layout.
+        self.assertEqual(plan.nearest(word(384, 9), plan.tag(word(0, 9)))[2], 2)
+        self.assertEqual(codec.budget_circular(9, 0, 7).redundancy, 7)
+        self.assertEqual(codec.budget_circular(8, 3, 8).groups, ())
+        with self.assertRaises(ValueError):
+            codec.budget_circular(8, 3, 9)
+
+    def test_solver_and_input_validation(self):
+        layout = codec.protect_circular(7, 2, bursts=2)
+        trusted = layout.tag(word(87, 7))
+        frame, evaluate = layout.equation(trusted)
+        for x in range(128):
+            msg = word(x, 7)
+            self.assertEqual(context_equal(evaluate(layout.selection(msg)), frame.C()),
+                             layout.check(msg, trusted))
+        self.assertEqual(codec.correct_circular(0, 0), codec.Layout(0, ()))
+        self.assertEqual(codec.protect_circular(7, 7, bursts=0).redundancy, 0)
+        self.assertEqual(codec.correct_circular(6, 3).tag(word(57, 6)), word(57, 6))
+        for bad in (True, -1, 1.5):
+            for arg in ("bursts", "extra", "erased_bursts", "erased_extra"):
+                with self.assertRaises(ValueError):
+                    codec.correct_circular(8, 2, **{arg: bad})
+        with self.assertRaises(ValueError):
+            codec.protect_circular(7, 8)
+
+
 if __name__ == "__main__":
     unittest.main()
