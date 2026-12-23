@@ -1,0 +1,253 @@
+"""Checksums for binary words or disjoint switches. Python 3.10+.
+
+Layout, tag, check, nearest and restore use only the standard library.
+The optional equation method uses the project's ordinary category backend.
+The checksum and layout must be stored separately and trusted. This is
+for accidental damage. It provides no authentication.
+"""
+from dataclasses import dataclass
+
+
+def _bits(data, n):
+    if type(data) is not bytes or len(data) != (n + 7) // 8:
+        raise ValueError(f"Expected {n} bits packed in bytes")
+    if n % 8 and data[-1] & ((1 << (-n % 8)) - 1):
+        raise ValueError("Nonzero low padding bits")
+    return [(data[i // 8] >> (7 - i % 8)) & 1 for i in range(n)]
+
+
+def _pack(bits):
+    out = bytearray((len(bits) + 7) // 8)
+    for i, bit in enumerate(bits):
+        out[i // 8] |= bit << (7 - i % 8)
+    return bytes(out)
+
+
+def _nat(x, minimum=0):
+    if type(x) is not int or x < minimum:
+        raise ValueError(f"Expected integer >= {minimum}")
+
+
+@dataclass(frozen=True)
+class Layout:
+    """Ordered disjoint groups of zero-based coordinates, first member leads.
+
+    For depth 1, 2, ... in turn, emit member XOR leader in group order.
+    Then emit literal uncovered positions in increasing order. Both records
+    use MSB first, with zero padding in the last byte.
+    """
+    size: int
+    groups: tuple
+
+    def __post_init__(self):
+        _nat(self.size)
+        groups = tuple(tuple(g) for g in self.groups)
+        seen = set()
+        for g in groups:
+            if not g:
+                raise ValueError("Empty group")
+            for i in g:
+                _nat(i)
+                if i >= self.size or i in seen:
+                    raise ValueError("Repeated or out-of-range position")
+                seen.add(i)
+        object.__setattr__(self, "groups", groups)
+
+    @property
+    def redundancy(self):
+        return self.size - len(self.groups)
+
+    def _checks(self):
+        # Bucketing by depth keeps the work linear for unequal group sizes.
+        levels, used = [], set()
+        for group in self.groups:
+            used.update(group)
+            for depth, i in enumerate(group[1:]):
+                if depth == len(levels):
+                    levels.append([])
+                levels[depth].append((i, group[0]))
+        for level in levels:
+            yield from level
+        for i in range(self.size):
+            if i not in used:
+                yield i, None
+
+    def tag(self, data):
+        x = _bits(data, self.size)
+        return _pack([x[i] if j is None else x[i] ^ x[j] for i, j in self._checks()])
+
+    def check(self, data, trusted):
+        """Return False on bad lengths or padding as well as a mismatched tag."""
+        try:
+            _bits(trusted, self.redundancy)
+            return self.tag(data) == trusted
+        except ValueError:
+            return False
+
+    def _reference(self, trusted):
+        offset = [0] * self.size
+        for bit, (i, _) in zip(_bits(trusted, self.redundancy), self._checks()):
+            offset[i] = bit
+        return offset
+
+    def nearest(self, data, trusted):
+        """Return a closest word, the Hamming distance and count of minimizers.
+
+        Ties choose zero for that leader. A unique nearest word need not be
+        the sender's word outside the promised correction radius.
+        """
+        x = _bits(data, self.size)
+        ref = self._reference(trusted)
+        ties = 0
+        for g in self.groups:
+            votes = sum(x[i] ^ ref[i] for i in g)
+            ties += 2 * votes == len(g)
+            if 2 * votes > len(g):
+                for i in g:
+                    ref[i] ^= 1
+        return _pack(ref), sum(a != b for a, b in zip(x, ref)), 1 << ties
+
+    def restore(self, data, trusted, erased):
+        """Recover known erasures if unique. Other positions must be intact."""
+        x = _bits(data, self.size)
+        missing = set()
+        for i in erased:
+            _nat(i)
+            if i >= self.size:
+                raise ValueError("Erasure outside word")
+            missing.add(i)
+        ref = self._reference(trusted)
+        for group in self.groups:
+            first = next((i for i in group if i not in missing), None)
+            if first is None:
+                raise ValueError("Ambiguous erasure")
+            if ref[first] != x[first]:
+                for i in group:
+                    ref[i] ^= 1
+        if any(x[i] != ref[i] for i in range(self.size) if i not in missing):
+            raise ValueError("Inconsistent surviving bits")
+        return _pack(ref)
+
+    def _frame(self, program):
+        if program is None:
+            labels = tuple(range(self.size))
+            return labels, frozenset(), tuple(frozenset([i]) for i in labels)
+        if len(program.blocks) != self.size:
+            raise ValueError("Wrong number of switches")
+        return program.labels, program.base, program.blocks
+
+    def selection(self, data, program=None):
+        """Lift a word to its raw subset or a compiled Program's incidence bits."""
+        _, base, blocks = self._frame(program)
+        return base ^ frozenset(u for bit, g in zip(_bits(data, self.size), blocks)
+                                if bit for u in g)
+
+    def read_selection(self, selection, program):
+        """Reject malformed incidence words before extracting switch bits."""
+        self._frame(program)
+        row = frozenset(selection)
+        if not program.accepts(row):
+            raise ValueError("Invalid incidence word")
+        diff = row ^ program.base
+        return _pack([int(block <= diff) for block in program.blocks])
+
+    def _raw_groups(self, trusted, program):
+        labels, _, blocks = self._frame(program)
+        word = _pack(self._reference(trusted))
+        reference = self.selection(word, program)
+        lifts = tuple(frozenset(u for i in group for u in blocks[i]) for group in self.groups)
+        return labels, reference, lifts
+
+    def nearest_selection(self, selection, trusted, program):
+        """Closest raw incidence set, number of flips and count of minimizers.
+
+        Accept malformed switches as input. Each raw position has unit cost.
+        A tie leaves the corresponding reference block unchanged.
+        """
+        _, reference, lifts = self._raw_groups(trusted, program)
+        row = frozenset(selection)
+        if not row <= program.universe:
+            raise ValueError("Label outside frame")
+        delta = row ^ reference
+        chosen, ties = set(reference), 0
+        for group in lifts:
+            votes = len(group & delta)
+            ties += 2 * votes == len(group)
+            if 2 * votes > len(group):
+                chosen.symmetric_difference_update(group)
+        return frozenset(chosen), len(row ^ chosen), 1 << ties
+
+    def equation(self, trusted, program=None):
+        """Compile once per trusted tag. The input variable contains no tag bits.
+
+        Return (frame, evaluate) for context_equal(evaluate(selection), frame.C()).
+        The term is built from disjoint supports. No calls to tag or check are
+        embedded in it. The eager product may cost quadratic space on raw words.
+        """
+        from lattice_filtration_equations.component_roots import Program
+
+        labels, reference, lifts = self._raw_groups(trusted, program)
+        free = frozenset(u for block in lifts for u in block)
+        return Program(labels, reference, (), lifts, frozenset(labels), free).equation()
+
+
+def protect(c, d=2, burst=0):
+    """Least tag length for distance d and nonwrapping bursts of span <= burst."""
+    _nat(c)
+    _nat(d, 2)
+    _nat(burst)
+    if burst > c:
+        raise ValueError("Burst longer than word")
+    g = min(c // d, c - burst)
+    groups = tuple((i,) + tuple(i + layer*g for layer in range(1, d-1))
+                   + (c-g+i,) for i in range(g))
+    return Layout(c, groups)
+
+
+def incidence(weights, distance):
+    """Optimal grouping for original-bit distance with switch costs 4 or 6."""
+    _nat(distance, 1)
+    weights = tuple(weights)
+    if any(type(w) is not int or w not in (4, 6) for w in weights):
+        raise ValueError("Expected switches of size 4 or 6")
+    twos = [i for i, w in enumerate(weights) if w == 4]
+    threes = [i for i, w in enumerate(weights) if w == 6]
+    a, b = len(twos), len(threes)
+    t = (distance + 1) // 2
+    if t <= 2:
+        return Layout(a+b, tuple((i,) for i in range(a+b)))
+    q = (t + 2) // 3
+    g = min((2*a + 3*b) // t, (a + 2*b) // ((t+1)//2), (a+b) // q)
+    p, k = t % 2, t - 2*q
+    if b < g*p:
+        counts = [1]*b + [0]*(g-b)
+    else:
+        start, cap = (p, k) if b < g*k else (k, q)
+        remaining = b - g*start
+        counts = []
+        for _ in range(g):
+            extra = min(cap-start, remaining)
+            counts.append(start + extra)
+            remaining -= extra
+    groups = []
+    for y in counts:
+        x = max(0, (t - 3*y + 1)//2)
+        groups.append(tuple(threes.pop() for _ in range(y))
+                      + tuple(twos.pop() for _ in range(x)))
+    return Layout(a+b, tuple(groups))
+
+
+def triangle_base(n):
+    """Feasible sieve base with one independent switch per complete triple.
+
+    Give every smaller prime and any leftover primes priority. For a triple
+    a < b < c choose a on ab, b on bc and c on ac. Return the base for
+    compile_sieve(n, base). Requires the collection's Python package.
+    """
+    from lattice_filtration_equations.component_roots import prime_eligibility
+
+    columns = prime_eligibility(n)
+    large = sorted({p for ps in columns.values() for p in ps if p**3 > n})
+    triples = iter(large[len(large) % 3:])
+    overrides = {a*c: c for a, b, c in zip(triples, triples, triples)}
+    return {(overrides.get(j, min(ps)), j) for j, ps in columns.items()}

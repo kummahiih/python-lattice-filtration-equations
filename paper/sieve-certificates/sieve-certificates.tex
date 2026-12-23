@@ -13,10 +13,10 @@
 \hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
  pdftitle={Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres},
  pdfauthor={Pauli Rikula},
- pdfsubject={Exact cutoffs for failure of majority closure},
- pdfkeywords={majority closure, prime divisors, tournament scores, directed cycles}}
+ pdfsubject={Checksums and error detection with category equations},
+ pdfkeywords={checksums, error detection, majority closure, prime divisors, category equations}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{sea}MAJORITY OBSTRUCTIONS}
+\fancyhead[L]{\small\sffamily\color{sea}CATEGORY EQUATIONS AND CHECKSUMS}
 \fancyhead[R]{\small\sffamily\color{ink}Pauli Rikula \enspace / \enspace 23 December 2026}
 \fancyfoot[L]{\footnotesize\sffamily\color{ink}Prime-divisor assignment fibres}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
@@ -39,20 +39,172 @@
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{prop}[thm]{Proposition}
 \renewcommand{\proofname}{\normalfont\bfseries Proof}
-\linespread{1.105}
+\linespread{1.09}
 \raggedbottom
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
 \input{glyphtounicode}\pdfgentounicode=1
 \begin{document}
 {\fontsize{21}{24}\selectfont\bfseries\color{ink}Sharp Bounds for Majority Obstructions\\in Prime-Divisor Assignment Fibres\par}
-{\large\color{sea}Pauli Rikula\par}
+{\large\bfseries\color{sea}Checksums and error detection with category equations\par}
+{\large Pauli Rikula\par}
 \vspace{2mm}
 \begin{minipage}{\linewidth}
 \small
-\lead{Abstract} For each composite up to an integer cutoff $N$, choose one prime divisor at most the square root of $N$. Fix the number of composites assigned to each prime. If a bitwise majority of three such assignments can violate these constraints, how few composites need to vary? We prove that some feasible choice of totals requires exactly five varying composites if and only if $N$ is between 169 and 174 inclusive or $N$ is at least 289. At every other cutoff, four suffice whenever a violation exists. The gap begins when 35 and 175 share the eligible pair 5 and 7. Exploiting this repetition can require changing the starting assignment. With any prescribed starting assignment, five always suffice. A labelled directed graph yields a witness in linear time given the incidences and a feasible assignment. We also invert a tied rational observation. At arrival 19 the root $1/364$ permits exactly 169 and 268. A recorded minimum of five selects 169, even when the incidence length is lost.
+\lead{Abstract} How many trusted bits must accompany a record if one ordinary category equation must check the received bits? For $c$ independent binary choices we prove that the exact cost of detecting every nonzero error of weight below $d$ and every burst of span at most $B$ is $\max\{B,c-\lfloor c/d\rfloor\}$. The bound permits nonlinear encoders. It follows from a packing theorem for arbitrary downward-closed error families. We construct the equation on the original bits and give a linear-time checksum and erasure decoder. For prime-divisor assignments we derive an exact cost in the incidence metric, with switch weights four and six. We also classify when rejecting the untagged fibre can require five varying children. The cutoffs are 169 through 174 and all integers from 289 onwards. The minimum width can resolve a tied inverse observation.
 \end{minipage}
 
-\topic{The exact cutoff classification}
+\topic{A checksum for three equal blocks}\label{first}
+Store a record as three consecutive $L$-bit blocks $P,Q,R$. Keep the following two check blocks in a separate reliable store. Compare them with the recomputed values on read.
+\[
+ \boxed{\quad s=P\oplus Q,\qquad t=P\oplus R.\quad}
+\]
+Here $\oplus$ is bitwise exclusive-or. For $L=8$, in hexadecimal, write \code{A6 3C 91} and keep \code{9A 37}. With the same trusted values the reader sees
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Received record & Computed check & Result\\
+\midrule
+\code{A6 3C 91} & \code{9A 37} & Accept the original\\
+\code{A6 34 91} & \code{92 37} & Detect a bit change in the middle byte\\
+\code{A7 3D 90} & \code{9A 37} & Miss the same low-bit change in all three\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{What can be promised} Errors $e_P,e_Q,e_R$ pass precisely when $e_P=e_Q=e_R$. Every nonzero miss therefore changes at least three bits and spans at least $2L+1$ positions, counting both ends. Both bounds are attained. Any two erased blocks can be restored. For instance, knowing $R$ gives $P=R\oplus t$ and $Q=P\oplus s$. Under a promise of at most one flipped bit, vote at each position among $P,Q\oplus s,R\oplus t$ to recover the original $P$.
+
+\lead{Scale and cost} Three 4\,KiB pages need 8\,KiB of reliable storage. They detect any single nonwrapping burst spanning at most 65\,536 bits. With the last page fixed, every pair of first pages needs a different tag to meet that burst guarantee. So even an unrestricted checker needs those 8\,KiB. For isolated errors alone the cost can be much lower outside our model. We study accidental damage to the record. The scheme provides no authentication.
+
+\newpage
+
+\topic{What one category equation can check}\label{model}
+The sender maps each $c$-bit word $x$ to an $r$-bit tag $f(x)$. The layout, length and tag are trusted. The reader fixes the tag $s$ \emph{before} reading the record. The task is to accept exactly the words with $f(x)=s$, using one equation in a single variable $X$. The term may depend on $s$. It receives the raw subset of positions with bit one, with no auxiliary variables or precomputed check bits.
+
+\lead{Two kinds of record} For a plain word take $U=\{0,\ldots,c-1\}$. For a structured record fix a reference $A\subseteq U$ and pairwise disjoint nonempty sets $B_i\subseteq U$. A bit $x_i$ switches all raw positions of $B_i$ together. The encoding is
+\[
+  \phi(x)=A\flip\bigcup_{i:x_i=1} B_i .
+\]
+Here $\flip$ denotes symmetric difference. A plain word uses $A=\varnothing$, $B_i=\{i\}$. In both cases the roots on \emph{all} subsets of $U$ must equal $\{\phi(x):f(x)=s\}$. A partial switch is invalid and must fail even if the remaining positions agree with the tag.
+
+\lead{Ordinary terms} In the CCIV semantics~\cite{cciv} a term has two port sets and one arrow relation. The variable and constants are flat sets, exposed at both ports with no arrows. Addition and subtraction take union and difference componentwise. A product preserves both arrow sets and the outer ports, adding all arrows from the left factor's right ports to the right factor's left ports. There are no identity passes. We solve for equality to the empty constant $Z$.
+
+\begin{lem}[Locality]\label{local}
+Every tag class $C_s=f^{-1}(s)$ checked this way is closed under coordinatewise majority.
+\end{lem}
+\begin{proof}
+Induct on the term. A port at $u$ depends only on bit $u$. An arrow $u\to v$ depends only on the two endpoint bits. For any pair of positions, some one of three records agrees with their majority at both positions, since two sets of at least two voters out of three intersect. Every tested port and arrow therefore stays absent in the majority of three roots. Each raw bit of $\phi$ is constant, a copy, or a complemented copy of one input bit. Thus $\phi$ commutes with majority and is injective, giving the assertion on words.
+\end{proof}
+
+\lead{The restriction has a price} One parity bit detects any single flip. For $c\ge3$ its even class contains $000,110,101$ with a common zero suffix. Their vote $100$ has odd parity. No ordinary term on these positions can check that class. In contrast, the three-block example asks only for equality or inequality within pairs. For example, a trusted bit $s_i=1$ says exactly one of $P_i,Q_i$ must be present. The next two sections show how this distinction determines the optimal tag length.
+
+\newpage
+
+\topic{The exact redundancy for an error family}\label{pack}
+Let $\mathcal E$ be a family of subsets of the $c$ switch indices, containing $\varnothing$ and closed under taking subsets. It lists the error supports we promise to detect, except for the empty support. Write $\delta(x,y)=\{i:x_i\ne y_i\}$. A group is \emph{safe} if it is a nonempty set outside $\mathcal E$. Let $\nu$ be the maximum number of pairwise disjoint safe groups, possibly zero. We charge for the tag only. The layout is common to all messages.
+
+\begin{thm}[Packing bound]\label{packing}
+Among all encoders whose fixed-tag classes are checked by one ordinary equation, the minimum tag length detecting every prescribed error is
+\[
+  \boxed{r_{\min}=c-\nu.}
+\]
+At the minimum, every class has $2^\nu$ words. Within any one class, exactly $\nu$ disjoint groups can be switched freely and independently from a reference word. The grouping may depend on the class.
+\end{thm}
+
+\begin{proof}
+Fix a nonempty class $C$. Call a coordinate active if both values occur there. Link two active coordinates when their XOR is constant on $C$. This is an equivalence relation, by cancellation of the middle bit.
+
+\emph{Each active equivalence class actually occurs as a difference.} For active $i$ choose $x,y\in C$ differing at $i$ with $|\delta(x,y)|$ least. Put $S=\delta(x,y)$. For every $z\in C$, the vote $m=\Maj(x,y,z)$ belongs to $C$ by Lemma~\ref{local}. Off $S$ it agrees with both endpoints. On $S$ it copies $z$. If $z_i=x_i$, then $m$ differs from $y$ at $i$. Minimality forces $\delta(m,y)=S$, hence $m=x$. The other case gives $m=y$. Thus each $j\in S$ has $z_j\oplus z_i=x_j\oplus x_i$ for all $z$. Conversely every linked coordinate changes with $i$ between $x$ and $y$. This proves the assertion.
+
+Every such class of coordinates is safe, since two distinct words of the same tag cannot differ on a prescribed support. One representative per group determines the whole word, including its fixed positions. Hence $|C|\le2^\nu$. Covering $2^c$ words by at most $2^r$ classes requires $r\ge c-\nu$. Equality forces every class to reach capacity, so all assignments of the $\nu$ representatives occur.
+
+For the converse, choose $\nu$ disjoint safe groups. In each group $G$ choose a leader $j$. Store $x_i\oplus x_j$ for every other member $i$, and store every uncovered bit literally. This costs $c-\nu$ bits. Equal tags mean exactly that the difference is a union of whole groups. Every nonempty union remains safe by downward closure of $\mathcal E$. Section~\ref{term} constructs the required equation, completing the proof.
+\end{proof}
+
+\lead{Why downward closure matters} If the only prohibited change on two positions were to flip both together, either singleton would be safe but their union would fail. In that case the construction with two independent groups would miss the very error it was meant to detect.
+
+\newpage
+
+\topic{Compiling the checksum into an equation}\label{term}
+For a fixed trusted tag $s$, set each leader to zero and fill the other positions from the tag. Call this word $a_s$ and form the raw reference $A_s=\phi(a_s)$. For each group $G$, merge its original switch supports into one block $M_G=\bigcup_{i\in G} B_i$. Thus the reader must accept the translates of $A_s$ by unions of the $M_G$. It must also check every raw position outside these blocks.
+
+\lead{The term} Adapt the sparse construction of CCV~\cite{ccv}. Identify sets with flat constants and write
+\[
+ \Delta(X,A_s)=(X-A_s)+(A_s-X),\quad T\wedge H=T-(T-H),
+ \quad \operatorname{seal}(T)=Z*T*Z .
+\]
+Let $F=\bigcup_G M_G$. On each $M_G$ put its raw labels in a cyclic order. Sum the terms $\operatorname{seal}(\{u\}*\{v\})$ for successive labels, including the closing pair. Write $H$ for the sum over all groups, using $Z$ for an empty sum. Choose any singleton marker $K\subseteq U$, or $Z$ for an empty frame. With $Y=\Delta(X,A_s)$ and $D=F-Y$, solve
+\[
+ \boxed{\quad ((D*(F-D))\wedge H)+\operatorname{seal}((Y-F)*K)=Z.\quad}
+\]
+Both summands have closed ports. The first is empty if no cyclic step goes from unchanged to changed. This holds precisely when each merged block changes entirely or stays fixed. The second vanishes precisely when $Y\subseteq F$. Thus the raw roots are exactly the desired records, including the case $F=\varnothing$ where only $A_s$ is accepted. The fixed tag appears only in the constant $A_s$.
+
+\lead{An example on two labels} Suppose the tag demands $x_u\oplus x_v=1$. Take $A_s=\{v\}$ and the cycle $u\to v\to u$. On $X=\{v\}$ the change is empty. On $X=\{u\}$ both positions change. On $X=\varnothing$ only $v$ changes, leaving the forbidden arrow $u\to v$. On $X=\{u,v\}$ the opposite arrow survives. This is how an XOR comparison becomes a root test. The three-block checksum uses one cycle of length three per bit position.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \x/\titletext/\firstcol/\secondcol in {0/only $v$/mist/mist,3.8/only $u$/sea/sea,7.6/neither/mist/sea,11.4/both/sea/mist}{
+\begin{scope}[xshift=\x cm]
+\node at (1,0.65) {\titletext};
+\node[draw=sea,fill=\firstcol,circle,minimum size=6mm] (u) at (0,0) {};
+\node[draw=sea,fill=\secondcol,circle,minimum size=6mm] (v) at (2,0) {};
+\node[below=2pt] at (u.south) {$u$};
+\node[below=2pt] at (v.south) {$v$};
+\ifdim\x pt=7.6pt \draw[->,rust,thick] (u) -- (v);\fi
+\ifdim\x pt=11.4pt \draw[->,rust,thick] (v) -- (u);\fi
+\end{scope}}
+\end{tikzpicture}
+
+{\small The labels above give $X$. Filled circles show changes from $\{v\}$. An arrow means rejection.}
+\end{center}
+
+\lead{Where the tag lives matters} Suppose instead that one equation on the joint variable $(x,s)$ must recognize the graph $s=f(x)$ for every plain word. Each output bit then preserves majority. If nonconstant, it changes on some cube edge in direction $i$. Voting the endpoints with any $z$ selects the endpoint agreeing with $z_i$. Voting the two opposite outputs with the output at $z$ returns that output at $z$. Thus it is a copy of $z_i$ or its complement. Detecting every single payload flip requires a copy or complemented copy of every bit, so $r\ge c$. Pairing each bit with its copy attains equality.
+
+\newpage
+
+\topic{A design rule for isolated errors and bursts}\label{design}
+Number the $c\ge1$ positions from zero. The span of a nonempty error is the distance from its first changed position to its last, plus one. A burst can have holes and cannot wrap. For structured records these positions index switches, unless stated otherwise.
+
+\begin{thm}[Distance and span]\label{burst}
+For integers $d\ge2$ and $0\le B\le c$, detect every nonzero error of weight less than $d$ \emph{or} span at most $B$. The exact trusted cost is
+\[
+ \boxed{r=\max\{B,\,c-\lfloor c/d\rfloor\}.}
+\]
+For $B\ge c-\lfloor c/d\rfloor$ this cost is optimal even without the equation restriction.
+\end{thm}
+\begin{proof}
+A safe group has size at least $d$ and span greater than $B$. Disjoint groups number at most $\lfloor c/d\rfloor$. Each must use a position outside the first $B$, giving the other bound $c-B$. Put $g=c-r$. For $0\le i<g$ use
+\[
+ G_i=\{i+kg:0\le k\le d-2\}\ \cup\ \{r+i\}.
+\]
+Since $dg\le c$, the first $d-1$ layers lie strictly below $r$. The groups are disjoint, have size $d$ and span $r+1$. If $g=0$, copy every bit. Apply Theorem~\ref{packing}. Finally, fixing everything outside one $B$-position window forces all $2^B$ fillings to have distinct tags for any checker.
+\end{proof}
+
+\lead{Using a budget} With $r<c$ trusted bits, one may take $B=r$ and $d=\lfloor c/(c-r)\rfloor$ simultaneously whenever the latter is at least two. The guarantee covers either kind of fault. A burst plus an extra isolated error can evade it. The example of Section~\ref{first} takes $c=3L,d=3,B=2L$.
+
+\lead{What the equation costs} With $B=0$ the optimal cost for single flips is $\lceil c/2\rceil$ versus one bit of unrestricted parity. For up to two flips an unrestricted checker needs only $\lceil\log_2(c+1)\rceil$ bits. The zero word and its $c$ neighbours need distinct tags. Conversely assign distinct nonzero binary columns of that length to positions and XOR the columns of the ones. Neither a single column nor the XOR of two distinct columns vanishes.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+24-bit payload & $d$ & $B$ & Minimum trusted bits\\
+\midrule
+All single flips & 2 & 0 & 12\\
+All single and double flips & 3 & 0 & 16\\
+Also bursts of span up to 16 & 3 & 16 & 16\\
+Also bursts of span up to 20 & 3 & 20 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Erasure and correction} With known erasures and all other bits intact, subtract the reference by XOR. Each group is now constant, so a surviving member determines it. An entirely erased group gives two completions. All prescribed erasures are therefore recoverable. For unknown errors, choose a majority in each normalized group and restore all literal bits. This minimizes Hamming distance independently in each group, with two choices per tie. Within $\lfloor(d-1)/2\rfloor$ errors the sent word is the unique nearest word by the triangle inequality.
+
+\newpage
+
+\topic{When can a sieve be checked this way?}\label{start}
+A sieve record lists one selected divisor per composite. We want to check its format and named totals as well as a checksum. For readers interested in the code construction alone, the positive case needs only the definition below, the cycle description in Section~\ref{cycles} and the distance computation in Section~\ref{lattice}.
+
+The first question is whether the untagged records themselves form the switch system of Section~\ref{model}. A missing majority rules out a single equation for that whole set. Our second main result classifies the largest necessary witness. Width measures the size of this diagnostic, independently of the distance of a checksum.
+
 A \emph{child} is a composite integer $j\le N$. Its possible parents are the active primes dividing it. More precisely, for $N\ge2$ write
 \[
  P=\{p\text{ prime}:p^2\le N\},\quad J=\{j\in[4,N]:j\text{ composite}\},\quad
@@ -71,7 +223,7 @@ For every integer $N\ge2$,
 Whenever $w(\F_b)$ is finite it is at most five. Outside these ranges it is at most four. Equivalently, the displayed cutoffs are precisely those admitting four active primes $5\le a<b<c<d$ with $N<a^2b$.
 \end{thm}
 
-The quantifier over totals matters. At 169 two fibres of size four have different answers, five and infinity. At 175 one fibre requires five if a particular assignment must be in the triple, but only four if all three assignments may be chosen freely. Sections~2--6 prove the theorem. Sections~7--8 apply it to a missing cutoff.
+The quantifier over totals matters. At 169 two fibres of size four have different answers, five and infinity. At 175 one fibre requires five if a particular assignment must be in the triple, but only four if all three assignments may be chosen freely. Sections~\ref{cycles}--\ref{gap} prove the theorem. Section~\ref{lattice} returns to checksums on the positive instances. Sections~\ref{tie}--\ref{tieexample} show how a recorded minimum can help recover the missing cutoff. A rejection applies to the whole fibre. Finer partitions using extra tags can still admit equations.
 
 \newpage
 
@@ -249,6 +401,105 @@ Every triple containing $A$ varies on five children. The triple $B,D,E$ varies o
 
 \newpage
 
+\topic{From a sieve lattice to a checksum}\label{lattice}
+\setlength{\parskip}{3pt}
+Each child may choose any eligible parent~\cite[Appendix B]{rik}. A global prime priority order alone gives an acyclic graph and a singleton fibre. We apply the equation criterion of CCIV and CCV~\cite{cciv,ccv}.
+
+By Proposition~\ref{anchor} and Lemma~\ref{local}, an excess component precludes a single equation for the untagged fibre. Suppose there is none. Write the lifts of the nonsingleton components as $B_1,\ldots,B_c$, with $s_i$ primes in component $i$. Balanced decomposition gives
+\[
+ \F_b=\left\{A\flip\bigcup_{i\in I} B_i:I\subseteq\{1,\ldots,c\}\right\}.
+\]
+Disjoint lifts give $2^c$ distinct rows.
+
+\lead{Difference lattice} In $\Z^U$ take the integer span of all differences of members' indicator vectors. A basis is
+\[
+ v_i=\ind_{A\flip B_i}-\ind_A,\qquad
+ \langle v_i,v_h\rangle=
+ \begin{cases}
+  2s_i & i=h,\\
+  0 & i\ne h.
+ \end{cases}
+\]
+Every pair difference is a signed sum of the $v_i$. Disjoint nonempty supports give independence, with squared lengths four or six.
+
+\lead{Example} At 169 use the first available group in the order $\{2\},\{3,13\},\{5,7,11\}$. At $39,117,35,77,55$ choose $3,13,5,7,11$ respectively. The internal cycles are $3\to13\to3$ and $5\to7\to11\to5$. All other arcs go forward between groups. Hence this fibre has four roots and switch Gram $\operatorname{diag}(4,6)$. Its 219 incidence bits give rank two, compared with rank three in Section~\ref{four}.
+
+\lead{Which bits can be damaged?} The sender has $c$ independent choices but stores a raw selection in $U$. A switch costs $w_i=|B_i|=\|v_i\|^2$ incidence flips. For any two words,
+\[
+  |\phi(x)\flip\phi(y)|=\sum_{i\in\delta(x,y)} w_i .
+\]
+Thus detecting every nonzero raw error of weight below $D$ asks for Theorem~\ref{packing} with $\mathcal E=\{S:\sum_{i\in S}w_i<D\}$. Every damaged subset outside the fibre fails the equation regardless of the count. Every subset inside it uses the displayed metric. The new lattice of a tag class has one basis vector per group, a signed sum of the $v_i$ in that group. The signs depend on the reference. Its Gram diagonal consists of the group weights.
+
+\lead{One check on the example} For $D=10$ neither singleton is safe. The pair is safe, so one trusted bit $x_1\oplus x_2$ suffices and is necessary. For tag zero the equation accepts only $A$ and $A\flip(B_1\cup B_2)$. For tag one it accepts only $A\flip B_1$ and $A\flip B_2$. Each new lattice has rank one and Gram $(10)$. The receiver checks the 219 original bits with a ten-label cycle, fixing the other 209. Changing both switches together passes.
+
+\lead{Decoding} A raw record need not be a valid switch word. XOR with $A_s$, then take a majority on each $M_G$ and set everything else to zero before undoing the XOR. This minimizes raw distance and corrects up to $\lfloor(D-1)/2\rfloor$ flips. Taking an unweighted vote on extracted switches would use a different metric.
+
+\newpage
+
+\topic{The exact cost for any mixture of sieve switches}\label{weight}
+For a positive integer $D$ we want minimum raw distance at least $D$ inside every tag class. Write $a$ for the number of switches of weight four and $b$ for the number of weight six. This use of $b$ is a scalar count.
+
+\begin{thm}[Two switch sizes]\label{mixed}
+Put $T=\lceil D/2\rceil$, $h=\lceil T/2\rceil$ and $q=\lceil T/3\rceil$. For the incidence record in Section~\ref{lattice} the minimum trusted length is $a+b-g$, where
+\[
+ \boxed{g=\min\left\{
+ \left\lfloor\frac{2a+3b}{T}\right\rfloor,
+ \left\lfloor\frac{a+2b}{h}\right\rfloor,
+ \left\lfloor\frac{a+b}{q}\right\rfloor
+ \right\}.}
+\]
+A partition with this many safe groups takes linear work in $1+a+b$ with word-sized inputs.
+\end{thm}
+\begin{proof}
+Divide all weights by two. A group using $x$ twos and $y$ threes is safe exactly when $2x+3y\ge T$. It follows that $x+2y\ge h$ and $x+y\ge q$. Summing gives all three upper bounds. We construct $g$ groups. If $g=0$ there is nothing to construct. If $T\le2$ use every item alone.
+
+For $T\ge3$ let $p=T\bmod 2$ and $k=T-2q$. We have $0\le p\le k\le q$ and $p,k$ have the same parity. Indeed $2q\le T\le3q$ for $T\ge3$. At a given $y$, supply $\max(0,\lceil(T-3y)/2\rceil)$ twos.
+
+\emph{If $b<gp$}, then $p=1$. Give one three to each of $b$ groups and none to the rest. Since $T=2h-1$, each three saves two twos. The required $gh-2b$ twos are available by the second bound.
+
+\emph{If $gp\le b<gk$}, start with $p$ threes in each group. Fill groups in order up to $k$ threes per group. All but at most one group have $y$ of the same parity as $T$. Since $3k\le T$, no deficit is negative, and at most one half-integer needs rounding up. The total is $\lceil(gT-3b)/2\rceil$ twos, available by the first bound.
+
+\emph{If $b\ge gk$}, start with $k$ threes per group, then fill up to $q$ per group while possible. Complete each to $q$ items with twos. The weight is at least $2q+k=T$. This needs $\max(0,gq-b)$ twos, available by the third bound.
+
+Store unused items literally. Each group and item is processed a bounded number of times. Theorem~\ref{packing} now gives the claimed cost.
+\end{proof}
+
+\lead{Why the total weight can mislead} Take nine switches of weight four and one of weight six, with $D=10$. The total weight 42 suggests four groups. Each group without a six consumes at least three fours. Four groups would need at least ten fours, counting one to accompany the six. The three bounds give $4,3,5$ respectively. Use one pair of weights $(6,4)$ and two triples $(4,4,4)$. Store the remaining two switches literally. The cost is seven trusted bits and the new Gram diagonal is $(10,12,12)$. This example concerns the packing problem for an input list of weights. It assumes no particular sieve realization of that list.
+
+\newpage
+
+\topic{An unbounded family and a large instance}\label{scale}
+The checksum construction needs independent choices. Increasing the cutoff without controlling the base need not give any. We construct both the base and its totals.
+
+\begin{prop}[Independent triangles]\label{triangle}
+Let $m$ count primes in $(N^{1/3},\sqrt N]$. For any $0\le c\le\lfloor m/3\rfloor$ there is a feasible fibre of $2^c$ assignments with difference Gram $6I_c$. Its exact tag cost at incidence distance $D\ge1$ is
+\[
+ c-\left\lfloor c/\lceil D/6\rceil\right\rfloor .
+\]
+Such fibres exist for arbitrarily large $c$.
+\end{prop}
+\begin{proof}
+Take the largest $3c$ primes in the interval. Give all other active primes priority as singletons in increasing order. Divide the chosen primes in order into triples. Choose from the first available group. A surviving child divisible by two distinct chosen primes $p,q$ is exactly $pq$. Otherwise its quotient by $pq$ has a prime divisor below $N^{1/3}$ which would already have taken priority. Between triples select the earlier endpoint. Within each triple $a<b<e$ select $a$ on $ab$, $b$ on $be$ and $e$ on $ae$.
+
+All cross-group arcs point forward. Each triple now induces just its directed triangle. Section~\ref{cycles} gives independent cycles and Section~\ref{lattice} gives their weights. A safe group needs $\lceil D/6\rceil$ switches and that number suffices. Apply Theorem~\ref{packing}. Finally for $c\ge1$ take $N=2^{18c}$. Between $2^{6c}$ and $2^{9c}$ there are $3c$ successive dyadic intervals, each containing a prime by Bertrand's postulate~\cite{son}.
+\end{proof}
+
+\lead{One executed instance} At $N=10^6$ the interval $(100,1000]$ contains 143 primes. The function \code{triangle\_base} in \code{checksum.py} uses the last 141. Running CCV's \code{compile\_sieve} on that base produced 921\,501 children, 2\,197\,839 incidence bits, 47 switches of weight six and 282 free raw bits. The compiler represents $2^{47}$ assignments without enumerating them.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Raw distance & Switches per group & Free groups & Trusted bits\\
+\midrule
+6 & 1 & 47 & 0\\
+12 & 2 & 23 & 24\\
+18 & 3 & 15 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+For distance 18 take fifteen triples of switches and store the two leftover switches literally. A tag class has $2^{15}$ assignments. It detects up to 17 raw flips. These numbers assume a trusted frame and base. Encoding 47 independent bits as a two-million-bit record would be wasteful. The intended input is an existing assignment whose structure must also be checked.
+
+\newpage
+
 \topic{Recovering an unknown cutoff from a tied observation}\label{tie}
 So far $N$ has been given. Now suppose two records share an unknown $N$. The first is a rational observation on the divisibility graph. The second says that a prime assignment fibre at that cutoff has minimum width five. The parent totals, the assignments and the length of their incidence vectors are all unavailable. Which cutoffs are compatible with these two records?
 
@@ -320,48 +571,42 @@ Every list preserves all parent totals. With the base, $L$ and $R$ vote to chang
 
 \newpage
 
-\topic{Difference lattices and ordinary equations}\label{lattice}
-\setlength{\parskip}{3pt}
-Each child may choose any eligible parent~\cite[Appendix B]{rik}. A global prime priority order alone gives an acyclic graph and a singleton fibre. We apply the equation criterion of CCIV and CCV~\cite{cciv,ccv}.
+\topic{Implementation and cost of checking a tag}\label{impl}
+\lead{Wire format} The accompanying \code{checksum.py} stores both data and tag most significant bit first. Unused low bits of the final byte must be zero. Bit positions are numbered from zero. The first member of each ordered group leads. Emit the XOR of the second member with its leader in every group having a second member, in group order. Continue by depth until done. Append uncovered positions in increasing order. The receiver needs the same ordering, dimensions and trusted tag.
 
-Suppose there is no excess component. Write the lifts of the nonsingleton components as $B_1,\ldots,B_c$. Balanced decomposition now gives
-\[
- \F_b=\left\{A\flip\bigcup_{i\in I} B_i:I\subseteq\{1,\ldots,c\}\right\}.
-\]
-Disjoint lifts give $2^c$ distinct rows.
+\lead{A reproducible example} From the manuscript directory, the following uses only Python 3.10 or later. Each \code{assert} specifies the expected output.
+\begin{quote}\small
+\begin{verbatim}
+from checksum import protect
+layout = protect(24, d=3, burst=16)
+msg = bytes.fromhex("A63C91")
+tag = layout.tag(msg)
+assert tag.hex() == "9a37"
+damaged = bytes.fromhex("A63491")
+assert not layout.check(damaged, tag)
+assert layout.nearest(damaged, tag) == (msg, 1, 1)
+assert layout.restore(bytes.fromhex("000091"), tag, range(16)) == msg
+assert layout.check(bytes.fromhex("A73D90"), tag)
+\end{verbatim}
+\end{quote}
 
-\lead{Difference lattice} In $\Z^U$ take the integer span of all differences of members' indicator vectors. A basis is
-\[
- v_i=\ind_{A\flip B_i}-\ind_A,\qquad
- \langle v_i,v_h\rangle=
- \begin{cases}
-  2s_i & i=h,\\
-  0 & i\ne h.
- \end{cases}
-\]
-Every pair difference is a signed sum of the $v_i$. Disjoint nonempty supports give independence, with squared lengths four or six.
+\lead{Using the ordinary backend} With the collection installed, evaluate the same check as an equation. Only the tag is available at compilation. The later input is the set of occupied positions.
+\begin{quote}\small
+\begin{verbatim}
+from lattice_filtration_equations.semantics import context_equal
+frame, evaluate = layout.equation(tag)
+assert context_equal(evaluate(layout.selection(msg)), frame.C())
+assert not context_equal(evaluate(layout.selection(damaged)), frame.C())
+\end{verbatim}
+\end{quote}
+For a positive sieve program \code{p}, use \code{incidence(p.gram\_diagonal, D)} and pass \code{p} as the second argument of \code{equation}. Feed the received incidence set directly to the evaluator. The method \code{read\_selection} validates a raw set before extracting switches. The methods \code{nearest} and \code{restore} operate on payload bits. The method \code{nearest\_selection} instead votes on raw positions as in Section~\ref{lattice}, including records with partial switches.
 
-\lead{Example} At 169 use the first available group in the order $\{2\},\{3,13\},\{5,7,11\}$. At $39,117,35,77,55$ choose $3,13,5,7,11$ respectively. The internal cycles are $3\to13\to3$ and $5\to7\to11\to5$. All other arcs go forward between groups. Hence this fibre has four roots and switch Gram $\operatorname{diag}(4,6)$. Its 219 incidence bits give rank two, compared with rank three in Section~\ref{four}.
-
-\lead{The equation model} A term has two port sets and one arrow relation. The variable and constants are flat sets, exposed at both ports with no arrows. Addition and subtraction take union and difference componentwise. A product preserves both arrow sets and the outer ports, adding all arrows from the left factor's right ports to the right factor's left ports. There are no identity passes. We solve for equality to the empty constant $Z$ on all subsets of $U$.
-
-Induction on a term shows that a port at $i$ depends only on bit $i$, and an arrow $i\to j$ depends only on bits $i,j$. For any two bits, one of three rows agrees with their majority on both, since two subsets of size two in a three-element set intersect. Thus a witness rules out an equation. This is the local form of the classical majority condition for Boolean relations definable by 2-CNF~\cite{gop}.
-
-\lead{Constructing the term} Identify sets with flat constants and write
-\[
- \Delta(X,A)=(X-A)+(A-X),\quad T\wedge H=T-(T-H),
- \quad \operatorname{seal}(T)=Z*T*Z .
-\]
-Let $F=\bigcup_i B_i$. On the labels of each block, take any cyclic order and sum the terms $\operatorname{seal}(\{u\}*\{v\})$ over successive labels, including the closing pair. Denote the sum over blocks by $H$, using $Z$ for an empty sum. Choose a fixed singleton $K$ from $U$, or $Z$ when $U$ is empty. With $Y=\Delta(X,A)$ and $D=F-Y$, solve the sparse equation of CCV
-\[
- \boxed{\quad ((D*(F-D))\wedge H)+\operatorname{seal}((Y-F)*K)=Z.\quad}
-\]
-The first term forbids unchanged-to-changed steps, forcing constancy around each block. The marker column vanishes exactly when no bit outside $F$ changes. Both terms have closed ports.
+\lead{Costs} The explicit layouts, tag computation and payload decoding take $O(1+c)$ work and space for indexed positions. Reading a raw set and checking group constancy takes $O(1+|U|)$ expected work with hashing. Materializing the term's Cartesian product can cost quadratic space on plain words. On a sieve the free set is small enough for a linear bound as shown next. Theorem~\ref{packing} makes no efficient-search claim for an arbitrary error family. With general weights the safe-group search is bin covering~\cite{bins}.
 
 \newpage
 
-\topic{Running time and independent checking}
-\lead{Construction} Write $p=|P|$, $j=|J|$, $m=|U|$, $f=|F|$. With indexed lists and word-sized integers, checking one parent per child and the totals, forming $m-j$ arcs by contraction and finding strong components by two depth-first searches take $O(1+p+j+m)$ time and space. Sum internal arc counts in one scan. On failure apply Proposition~\ref{pair} just once. On success each cyclic component has a constant number of legs, so its ordered switch and squared length take constant time. Emit the Gram diagonal, avoiding a dense matrix.
+\topic{Sieve complexity and independent checking}
+\lead{Construction} Write $p=|P|$, $j=|J|$, $m=|U|$, $f=|F|$. As in Section~\ref{term}, $F$ contains the free raw positions. With indexed lists and word-sized integers, checking one parent per child and the totals, forming $m-j$ arcs by contraction and finding strong components by two depth-first searches take $O(1+p+j+m)$ time and space. Sum internal arc counts in one scan. On failure apply Proposition~\ref{pair} just once. On success each cyclic component has a constant number of legs, so its ordered switch and squared length take constant time. Emit the Gram diagonal, avoiding a dense matrix.
 
 For eager evaluation, group free labels in frame order in one scan. A balanced sum of the $f$ constant arrows takes $O(1+m+f\log(2+f))$ work if unions copy their arguments. The cut produces at most $f^2$ arrows and the marker at most $m$. In the prime sieve $f\le2p$, $p^2\le N$, and the even composites alone give $m\ge\lfloor N/2\rfloor-1$. Thus construction and one sparse evaluation are linear in $1+m$, including storage of intermediate results under these cost bounds. Hash tables in Python give expected bounds. Squaring the fixed errors instead of using the marker column can require quadratic space.
 
@@ -406,18 +651,32 @@ The five-row example gave the two minima in Section~\ref{gap}. The six-child exa
 \newpage
 
 \topic{Reproducibility and proof scope}\label{verify}
-The public repository \href{https://github.com/kummahiih/exact-cutoff-classification}{\texttt{kummahiih/exact-cutoff-classification}} contains a Lean~4 project and a separate standard-library Python audit. The checked revision is \href{https://github.com/kummahiih/exact-cutoff-classification/tree/0e253298386c4f11497496e607899ceb90185b63}{\code{0e25329838}}. From its root, run
-\begin{center}\small\ttfamily
-lake build\qquad lake env leanchecker -v Cutoff\qquad python3 -I -S -B verify.py
-\end{center}
-\lead{Lean} In \code{Cutoff.lean}, \code{sharpTable} and \code{gapTable} compute the two binary fibres from their margins. The minimum proofs allow arbitrary common fixed columns. The declaration \code{repeatedPair} covers all twelve placements and directions of the extra edge on the four-cycle with chords. The arithmetic predicate \code{Quartet} asks for four increasing active primes $5\le a<b<c<d$ with $N<a^2b$. The declaration \code{finiteCriterion} proves its equivalence to the displayed ranges below 841. For arbitrary cutoffs \code{arithmeticCriterion} takes the four-prime interval statement for $x\ge29$ as an explicit hypothesis. The declaration \code{stoppingRule} propagates a finite interval of strict misses by superadditivity. The declarations \code{tiedInverse} and \code{recovery} prove the complete inverse for arrival 19 and its arithmetic filter without that hypothesis.
+The public repository \href{https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8}{\texttt{kummahiih/exact-cutoff-classification}} contains a Lean~4 project and separate Python checks. Use revision \href{https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8}{\code{ce528c4939}}. From its root run
+\begin{quote}\small
+\begin{verbatim}
+lake build
+lake env leanchecker -v Cutoff Checksum
+python3 -I -S -B verify.py
+python3 -I -S -B verify_checksum.py
+\end{verbatim}
+\end{quote}
+\lead{Where the checksum proof starts} Majority closure is the classical condition for Boolean relations definable by 2-CNF~\cite{gop}. Behrisch et al.~\cite[Proposition 48]{md} study the minimum distance of a given bijunctive relation by identifying equivalent literals. Our question asks how many classes are needed to cover the cube when a whole family of differences is forbidden. We use a minimum pair for each active coordinate and optimize over partitions into checkable classes. Inside each group the relative XOR bits are the usual syndrome of a repetition code and voting is its standard decoder~\cite[Section 3.3]{ecc}. Theorem~\ref{mixed} solves the bin covering instance with weights four and six. We make no priority claim for these techniques.
 
-\lead{Scope} The graph reduction, the prime-interval input and the probabilistic derivation remain written arguments. The Lean results do not constitute an end-to-end formalization of Theorem~\ref{main}. The independent Python audit recomputes finite data, including the switches at 169. It shares no code with the search. AI tools assisted in preparing the manuscript, proofs and programs.
+\lead{Checksum proofs and experiments} In \code{Checksum.lean}, \code{relative} proves the two-bit XOR identity, \code{realized} the linked-coordinate difference assertion, and \code{group\_lower\_bound} its weighted consequence. The independent Python audit enumerated all 65\,812 subsets at lengths one through four, including empty classes. It found 4, 16, 166 and 4\,170 majority-closed classes respectively, and checked maximal sizes. It checked all words and protected errors for 240 profiles with $1\le c\le8$, $2\le d\le c+1$, $0\le B\le c$. An independent packing recurrence agreed with Theorem~\ref{mixed} on 28\,224 profiles, $0\le a,b\le20$ and $1\le D\le64$. The byte example has 255 nonzero missed masks, with minimum weight three and minimum span 17.
 
-\begingroup\fontsize{9.5}{11.4}\selectfont
+\lead{Cutoff proofs} In \code{Cutoff.lean}, \code{sharpTable} and \code{gapTable} compute the two binary fibres from their margins. The minimum proofs allow arbitrary common fixed columns. The declaration \code{repeatedPair} covers all twelve placements and directions of the extra edge on the four-cycle with chords. The arithmetic predicate \code{Quartet} asks for four increasing active primes $5\le a<b<c<d$ with $N<a^2b$. The declaration \code{finiteCriterion} proves its equivalence to the displayed ranges below 841. For arbitrary cutoffs \code{arithmeticCriterion} takes the four-prime interval statement for $x\ge29$ as an explicit hypothesis. The declaration \code{stoppingRule} propagates a finite interval of strict misses by superadditivity. The declarations \code{tiedInverse} and \code{recovery} prove the complete inverse for arrival 19 and its arithmetic filter without that hypothesis.
+
+\lead{Limits} The counting and construction arguments, translation to terms, graph reduction, prime-interval input and probability model remain written proofs. Finite tests cannot establish the unbounded statements. The audits import no producer code. AI tools assisted in preparing the manuscript, proofs and programs.
+
+\newpage
+
+\begingroup\fontsize{10}{12}\selectfont
 \renewcommand{\refname}{\color{ink}References}
 \begin{thebibliography}{12}
-\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{md} M. Behrisch, M. Hermann, S. Mengel and G. Salzer. \href{https://arxiv.org/abs/1502.06761v2}{Minimal Distance of Propositional Models}. arXiv:1502.06761v2, Proposition 48.
+\bibitem{ecc} R. Affeldt, J. Garrigue and T. Saikawa. \href{https://doi.org/10.1007/s10817-019-09538-8}{A Library for Formalization of Linear Error-correcting Codes}. \emph{J. Autom. Reason.} (2020), Section 3.3.
+\bibitem{bins} S. F. Assmann, D. S. Johnson, D. J. Kleitman and J. Y.-T. Leung. \href{https://doi.org/10.1016/0196-6774(84)90004-X}{On a dual version of the one-dimensional bin packing problem}. \emph{J. Algorithms} 5 (1984), 502--525.
 \bibitem{rik} P. Rikula. \href{https://certxiv.org/abs/certxiv:2612.00128v3}{Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements}. certXiv:2612.00128v3 (2026), Appendix B.
 \bibitem{cciv} \src{paper/category-equations/category-equations.pdf}{CCIV. Category equations and their roots}. Collection draft, Corollary 2 and Theorem 3. Project snapshot \code{dcf522b}, 22 December 2026.
 \bibitem{ccv} \src{doc/component-roots.md}{CCV. Compiling a sieve equation by strong components}. Worked chapter and \src{src/lattice_filtration_equations/component_roots.py}{Python implementation}, same snapshot.

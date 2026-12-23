@@ -8,11 +8,11 @@
 
 [Worked API chapter](../doc/category-equation-roots.md) · [LaTeX and build instructions](category-equations/README.md) · [Root checks](category-equations/root_replay.py)
 
-## Majority obstructions and cutoff recovery
+## Checksums, category equations and cutoff recovery
 
-[**Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres**](sieve-certificates/sieve-certificates.pdf) by Pauli Rikula classifies the cutoffs at which a majority obstruction can require five varying children. The classification also filters the possible cutoffs of a tied rational observation.
+[**Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres**](sieve-certificates/sieve-certificates.pdf) by Pauli Rikula derives the minimum trusted checksum length for one category equation, gives a [runnable byte example](sieve-certificates/README.md#try-a-checksum) and applies the result to prime assignments. It also classifies when a majority obstruction needs five varying children and uses this minimum to filter a tied observation.
 
-[Source and finite checks](sieve-certificates/README.md) · [Lean proofs and independent audit](https://github.com/kummahiih/exact-cutoff-classification) · [Research neighbors](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses)
+[Source and finite checks](sieve-certificates/README.md) · [Lean proofs and independent audit](https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8) · [Research neighbors](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses)
 
 ## Finite-list recovery from a rational observation
 
