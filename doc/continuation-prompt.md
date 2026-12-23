@@ -1,5 +1,15 @@
 # Research continuation prompt
 
+## Tensor subgrids · 23 December 2026
+
+[CCXI](tensor-subgrids.md) answers the fourth-column question. All
+3×3 restrictions can pass while four arrows give a contradiction.
+On 4×4 even all eight single deletions can pass. The census includes
+ties and supplies an integer construction or balanced comparisons
+for every table. For a next experiment, investigate which larger
+tables require more than four comparisons. Keep the number of
+comparisons separate from the number of rows and columns they use.
+
 ## Tensor stages · 23 December 2026
 
 [CCX](tensor-filters.md) characterizes the possible individual stages

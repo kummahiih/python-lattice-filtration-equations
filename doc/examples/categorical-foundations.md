@@ -220,3 +220,11 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.tensor_filters`.
      See the [independent census](../../tests/test_tensor_filters.py)
      and [Lean model](../../lean/LatticeFiltration/TensorFilters.lean).
+
+211. [CCXI — Are 3×3 checks enough for a tensor filtration?](../tensor-subgrids.md)
+     Check every 3×4 and 4×4 order, including ties. Recover integer
+     factor weights or a contradiction involving at most four arrows.
+     Run the [example](../../src/lattice_filtration_equations/tensor_subgrids.py)
+     with `python -m lattice_filtration_equations.tensor_subgrids`.
+     See the [deletion witnesses and tests](../../tests/test_tensor_subgrids.py)
+     and [Lean model](../../lean/LatticeFiltration/TensorSubgrids.lean).
