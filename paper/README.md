@@ -167,6 +167,8 @@ Pauli Rikula · [Published v4](https://certxiv.org/abs/certxiv:2612.00067v4) · 
 
 [certXiv:2612.00067v4](https://certxiv.org/abs/certxiv:2612.00067v4) earned **TCB-0**. The [Lean 4.34.0 replay](https://certxiv.org/objects/verifications/job-4b130bac6351/YBX7CYK3H5QOZ2TE3JQKF2L775/report.json) checked the [standalone proof repository](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5) and ran all three Python checks.
 
+The [provisional AI review](https://certxiv.org/abs/certxiv:2612.00067v4#ai-review-rev-fd299eb7daac) of 23 December 2026 scored v4 **83/100** (sound, minor revisions), including **5/5 for methodological soundness**. It praised the proof of global minimality and the shortest-word construction. The [review notes](arithmetic-control-v4/README.md#ai-review) address the cost of the search, what the roots encode and which claims Lean verifies.
+
 [LaTeX](arithmetic-control-v4/arithmetic-flag-control-v4.tex) · [Claim mappings](arithmetic-control-v4/arithmetic-v4-claims.json) · [Build and replay](arithmetic-control-v4/README.md) · [Lean statements](https://github.com/kummahiih/arithmetic-flag-control-lean/blob/d8b218869bb19c357bb43aade12db5f62ae6e9b5/lean/AClaims.lean)
 
 Section 9 represents a marked flag by the roots of a category equation. It gives the two-pass algorithm, the reverse construction and the shortest possible word length. A second equation encodes individual realizing subgroups. The complete cubic flag has five stages including zero and twelve minimizers of index 24.
