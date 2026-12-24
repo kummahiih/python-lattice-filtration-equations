@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from functools import cached_property
 from math import lcm
 
-from sympy import ImmutableMatrix, Matrix, Poly, Symbol, ZZ, eye, zeros
+from sympy import ImmutableMatrix, Matrix, Poly, Symbol, ZZ, eye, factorint, zeros
 from sympy.matrices.normalforms import hermite_normal_form
 
 from .block_characters import (
@@ -40,6 +40,19 @@ def _relation(a, b):
     s, m = a[0].shape
     return tuple((a[i] if i < len(a) else zeros(s, m)).row_join(
         -b[i]*eye(s) if i < len(b) else zeros(s)) for i in range(max(len(a), len(b))))
+
+
+def fir_test_horizon(inputs: int, max_lag: int, denominator: int) -> int:
+    """Sharp worst-case first-image stabilization horizon for FIR taps.
+
+    Tap denominators must divide the supplied positive integer. At this
+    horizon equality of acceptance lattices decides all-length equality
+    within the given class, even with different numbers of outputs.
+    """
+    if (type(inputs) is not int or inputs < 1 or type(max_lag) is not int
+            or max_lag < 0 or type(denominator) is not int or denominator < 1):
+        raise ValueError("need positive input width and denominator, nonnegative lag")
+    return 1 + inputs*max_lag*max(factorint(denominator).values(), default=0)
 
 
 def residual_chain(numerators, denominator) -> tuple[ImmutableMatrix, ...]:

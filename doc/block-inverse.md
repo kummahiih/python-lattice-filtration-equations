@@ -420,6 +420,90 @@ A uniform rational bank on both inputs would still be rational
 after setting the second input to zero, contradicting the scalar
 obstruction. This also separates finite fitting from uniform synthesis.
 
+### 4.3. How many ticks under a finite impulse response promise?
+
+Suppose all taps beyond lag $h$ vanish and a positive integer $q$
+clears every tap denominator. Set $e=\max_{p\mid q}v_p(q)$, with
+$e=0$ for $q=1$. Independently of the number of outputs, put
+
+```math
+M=emh,\qquad N=M+1 .
+```
+
+**Finite test.** The first image has stabilized by $N$. There
+are accepted basis columns of degree at most $M$. Inclusion of two
+towers under these same bounds holds iff it holds at length $N$.
+In particular one lattice identifies the entire tower within this
+class. For reconstruction one could even enumerate candidate rows
+modulo $q$, keeping all rows whose length $N$ tests vanish on the
+given lattice. Their stack has exactly that lattice since it includes
+the original rows modulo integral taps.
+
+**Proof.** For each exact prime power $p^a$ in $q$, test the cleared
+outputs modulo $p^a$. Starting at zero, keep the last $h$ input
+blocks modulo $p^a$, padding on the left. The reachable queues of
+accepted words of length $k$ form a subgroup of
+$(\mathbb Z/p^a)^{mh}$. Prepending zero gives an ascending chain.
+To advance, append any block passing the current output test and
+drop the oldest block. This fixed transition preserves equality,
+so until stabilization each step increases the base $p$ logarithm
+of the group order by at least one. Its upper bound is $amh$.
+The Chinese remainder theorem on input words assembles the separate
+queues modulo $q$ at each length. Thus the queue groups agree at
+$M$ and $N$.
+
+From any accepted word at $N$ subtract a shorter accepted word of
+length $M$ with the same final queue, delayed by one tick. This
+preserves the head. All remaining inputs in the queue vanish modulo
+$q$, so the difference extends by zeros forever. This proves both
+head stabilization and the polynomial bound. For inclusion apply
+the same argument to the **stack** of both banks, whose tower is
+the intersection. If the intersection agrees with the first tower
+at $N$, it agrees below by leading zeros. Above $N$ subtract a
+permanent stack witness matching the head of the longer word, then
+use exact pullback and induction on the shorter tail.
+
+**Sharpness for heads.** For $h\ge1$ and $q\ne1$, choose $p^a$
+with $a=e$. Use the following rows with a single common divisor
+$p^a$.
+
+```math
+\frac{x_{i+1}+t^h x_i}{p^a}\quad(1\le i\lt m),\qquad
+\frac{p x_1+t^h x_m}{p^a}.
+```
+
+Modulo $p^a$ the first rows force $x_i=(-t^h)^{i-1}x_1$. Writing
+$u_k$ for sample $k$ of $x_1$, the last row requires
+$p u_k=(-1)^m u_{k-mh}$, with negative samples zero.
+Through length $amh$ take $u_{jmh}=(-1)^{mj}p^{a-1-j}$ for
+$0\le j\lt a$ and zero elsewhere. One more tick forces
+$u_0=(-1)^{ma}p^a u_{amh}=0$ modulo $p^a$, excluding this head.
+When $a=1$, deleting the last row also gives two banks agreeing
+through $mh$ and differing at the next tick.
+
+For two inputs, lag one and halves, the first row of the next
+equation looks redundant through tick two. At tick three it rejects
+the word below while the second row still passes.
+
+```pycon
+>>> from lattice_filtration_equations.block_inverse import fir_test_horizon
+>>> from lattice_filtration_equations.block_characters import postmix
+>>> trap = from_fraction((diag(0, 1), Matrix([[0, 1], [1, 0]])), (2,))
+>>> n = fir_test_horizon(2, 1, 2)
+>>> n, postmix(trap.observation(2), 2).tolist(), postmix(trap.observation(n), 2).rows
+(3, [[0, 1]], 2)
+>>> [tuple(y) for y in trap.run([(1, 0), (0, 1), (0, 0)]).outputs]
+[(0, 0), (0, 1), (1/2, 0)]
+
+```
+
+The [binary test](../tests/test_block_inverse.py) enumerates all
+256 ordered two-row banks of this size with taps zero or one half.
+Truth tables on 64 words give 21 distinct embedded domains. One
+accepts all words, twelve require one observed channel and eight
+require two. The [width theorem](block-characters.md) supplies the
+lower bounds against arbitrary rational solutions.
+
 ## 5. When can an arithmetic rewrite be started?
 
 A tower describes tests on drives. [DSP IV](arithmetic-rewrites.md)
@@ -530,8 +614,9 @@ arithmetic equality.
 ## 7. Evidence, literature and next experiments
 
 The algebra above is a written proof. [Lean](../lean/LatticeFiltration/BlockInverse.lean)
-checks the fixed-point and splicing arguments for a difference-closed
-transition, coherent lifts from a stable head, finite determination
+checks the bounded-height argument in §4.3, the fixed-point and
+splicing arguments for a difference-closed transition, coherent
+lifts from a stable head, finite determination
 and bijective series coordinates under the stated witness conditions.
 The Noetherian argument, passage from polynomials to that transition,
 construction of a linear basis action, and denominator bounds are

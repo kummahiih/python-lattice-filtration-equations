@@ -278,4 +278,26 @@ theorem Witness.range (w : Witness K P M) (x : Stream m) :
       rw [w.step (x := conv P c) (c := c 0) rfl, peel_conv]
       exact ih _
 
+/-- An iterated transition with bounded integral height, strictly growing
+until equality. For an FIR queue over Z/p^a, use log_p of the reachable
+subgroup order, bounded by a times the number of scalar queue slots. -/
+theorem queue_bound {S : Type} (step : S → S) (groups : Nat → S)
+    (update : ∀ i, groups (i+1) = step (groups i))
+    (height : S → Nat) (bound : Nat) (cap : ∀ i, height (groups i) ≤ bound)
+    (gain : ∀ i, groups (i+1) ≠ groups i → height (groups i) < height (groups (i+1))) :
+    groups (bound+1) = groups bound := by
+  have grow (i : Nat) (ne : groups (i+1) ≠ groups i) : i+1 ≤ height (groups (i+1)) := by
+    induction i with
+    | zero => have := gain 0 ne; omega
+    | succ i ih =>
+      have prev : groups (i+1) ≠ groups i := by
+        intro h
+        exact ne ((update (i+1)).trans ((congrArg step h).trans (update i).symm))
+      exact Nat.le_trans (Nat.succ_le_succ (ih prev)) (gain (i+1) ne)
+  apply Classical.byContradiction
+  intro ne
+  have strict := grow bound ne
+  have := cap (bound+1)
+  omega
+
 end LatticeFiltration.BlockInverse

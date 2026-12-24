@@ -201,7 +201,10 @@ modules. All four are built and replayed in CI.
   coherent character tuples given commuting surjections and the
   finite quotient lifting step.
 - [BlockInverse](LatticeFiltration/BlockInverse.lean) proves persistence
-  of equality of consecutive reachable sets. `Relation.splice`
+  of equality of consecutive reachable sets. `queue_bound` proves
+  stabilization given a bounded natural height that grows at every
+  strict step. The finite queue model is derived in the chapter.
+  `Relation.splice`
   constructs a return path with unchanged first input under a
   plateau and difference closure. `Tower.extend` and `Tower.lift`
   give coherent lifts under head stabilization. For an accepted
