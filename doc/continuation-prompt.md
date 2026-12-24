@@ -1,5 +1,48 @@
 # Research continuation prompt
 
+## Local degrees and adapted filtrations · 24 December 2026
+
+[CCXVII](local-degrees.md) starts at main `aead4c9a65bc072244c22520748d9971ff150277`
+(after [PR #369](https://github.com/kummahiih/python-lattice-filtration-equations/pull/369)).
+It proves finite signed exponent ledgers and weighted homothety in Lean,
+with exact HNF, finite primary glue and projected-volume checks in Python.
+Equal inherited degree and determinant profiles do not certify canonical
+flags. The upstream real filtration pairing and its comparison theorem
+remain external. Recheck main and later PRs before assigning the next
+chapter number.
+
+**Next priority — CCXVIII: nonorthogonal Voronoi covering and quantization.**
+
+1. Read the primary sources and proof limits in the [coverage map](lean-lattice-coverage.md).
+   Start with the existing [packing/covering](packing-covering.md),
+   [quantization](quantization.md), [cell concentration](cell-concentration.md)
+   and [Gauss reduction](matrix-gauss.md) models. Reproduce the 24
+   scaled D4 contacts as an independent shell reference; do not infer
+   covering or second moments from contacts alone.
+2. First prove reusable Lean identities for oriented polygon areas and
+   quadratic moments of rational triangles (or cone triangles), with
+   exact assumptions about triangulation and positive metric. Separate
+   finite summation from the written integration theorem. Do not import
+   Mathlib or update the toolchain.
+3. In a Gauss-reduced rational planar Gram chart, derive a finite
+   halfspace certificate for the actual Voronoi polygon, including a
+   proof that omitted lattice inequalities are redundant. Compute
+   vertices, area, covering radius squared, and the integral of the
+   squared norm by independent triangulations and exact determinants.
+   Check the area against the fundamental covolume (coordinate area
+   times the metric volume factor). Test the square and triangular
+   cases, a near-rectangular skew family, scaling, and unimodular
+   chart changes; reject insufficient facet sets.
+4. Keep packing radius, covering radius, and normalized second moment
+   separate. Compare canonical flags and quotient geometry, including
+   equal rank/degree profiles with distinct cells. A typed chart isometry
+   must transport actual vertices and facets; a graph or face-count
+   equality does not prove a metric isometry.
+5. Document exact scope, negative controls and limits. Defer
+   high-dimensional Voronoi records, global density bounds and analytic
+   energy estimates. Work on a new branch, run all CI and inspect
+   rendered mathematics; do not merge without authorization.
+
 ## Finite glue extension · 24 December 2026
 
 [CCXVI](glue-extension.md) starts at main after
@@ -12,7 +55,7 @@ At denominator six the two local transporter sets can both be
 nonempty with empty intersection. Cooke's field-specific proofs and
 exact-count archives remain external.
 
-**Next priority — local degree changes and adapted filtrations at one prime.**
+**Completed priority — local degree changes and adapted filtrations at one prime.** See [CCXVII](local-degrees.md). Original handoff:
 
 1. Read the original [Alpöge release](https://math.mit.edu/~drew/alpoge-anon-claude/release/)
    and the pinned [Sernau filtration pairing](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Filtration/FiltrationPairing.lean)

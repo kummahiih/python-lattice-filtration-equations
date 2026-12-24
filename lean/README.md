@@ -1536,3 +1536,27 @@ the orbit, prime and degree-shift laws. The Gram-index proof is CCXV
 (in a different coordinate representation). No formal link between
 these representations or to the Python implementation is asserted.
 Cooke's actual field-unit generation and isometry counts stay external.
+
+## CCXVII — Local degree ledgers
+
+[LocalDegrees.lean](LatticeFiltration/LocalDegrees.lean) works on finite
+prefixes of integer functions. It proves `prefix_sub`, `grade_step`, `grade_interval`,
+`grade_telescope`, `change_compose`, `grade_compose`,
+`reference_independent` and `grade_reference_independent` from their
+recursive definitions; `meet_join` is coordinatewise max/min conservation.
+`index_product` proves the product of coordinate powers is the power of
+the total natural width, and `nested_width` identifies the width with
+the signed length under an explicit coordinatewise inclusion assumption.
+The homothety `shift_right` is the weighted finite sum identity for integer
+weights and integer shifts, not Sernau's real filtration pairing.
+`primary_intersection` recovers the joint numerator membership and
+annihilator condition through CCXVI's actual quotient preimage;
+`primary_stage` does the same for an arbitrary stage predicate.
+
+[CCXVII](../doc/local-degrees.md) gives the written bridges to finite
+index, prime-local degree and Euclidean projected covolume. It uses
+CCXV's determinant correction in its separate Hermite coordinate model.
+Prime factorization and cardinalities of general exact sequences,
+logarithms, rational metric geometry, the two-flag adaptation criterion,
+canonical filtration and upstream real pairing theory are not new
+Lean theorems. Python checks are independent of Lean.

@@ -8,6 +8,8 @@ For the next experiment, check the [continuation prompt](continuation-prompt.md)
 
 ## Tensor filtrations, full sections and finite glue
 
+Local degree changes now continue this sequence in CCXVII.
+
 Read CCX–CCXIII to see how to test proposed stages. CCXIV and CCXV explain two ways a proposed stage can change. Equal slopes combine ranks, and saturation can change the covolume even when the rank stays fixed. CCXVI determines which block isometries survive that enlargement.
 
 - [CCX — Which tensor stages do the factor filters predict?](tensor-filters.md) Try two diagonal factors and test all 197 candidate flags on a three-by-three grid.
@@ -17,6 +19,8 @@ Read CCX–CCXIII to see how to test proposed stages. CCXIV and CCXV explain two
 - [CCXIV — How do equal slopes merge in a tensor filtration?](tensor-grades.md) Count seven directions in one jump and test a nonorthogonal flag.
 - [CCXV — What does a sum of full sections miss?](full-sections.md) Count the missing cosets and see why saturation can reverse a filtration.
 - [CCXVI — Which block isometries survive enlargement?](glue-extension.md) Compare embedded glue, surviving symmetries and canonical stages.
+
+- [CCXVII — How do local degrees change along an adapted flag?](local-degrees.md) Compare signed primary lengths, projected covolumes and actual canonical directions.
 
 ## Topics by question
 
@@ -37,7 +41,7 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 | [Canonical filtrations and exact maps](examples/filtrations-and-maps.md) | I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI |
 | [Parametric families and symmetry](examples/parametric-families.md) | IX–XII |
 | [Incidence and deduction](examples/incidence-deduction.md) | XIII–XXI |
-| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXVI |
+| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXVII |
 | [Slopes, degrees and duality](examples/slopes-and-duality.md) | XXX–XLVI |
 | [Gaussian mass and estimates](examples/gaussian-estimates.md) | XLVII–L |
 | [Module lattices and metric identities](examples/module-lattices.md) | LI–LXIII |
@@ -233,6 +237,7 @@ mindmap
       Volumes and traces along paths
       Joint projectors and cube lattices
       Finite glue transport and inherited degree changes
+      Local index ledgers and canonical flag comparisons
       Integral harmonic extensions
       Two-port laws and determinant minima
       Boundary data and shifted theta series

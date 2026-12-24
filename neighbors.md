@@ -39,6 +39,11 @@ remains a written argument here.
   degree of their steps. See the [independent checks](https://math.mit.edu/~drew/abc-lean/)
   and [19 December exposition](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/forty-one-theorems.pdf).
   Our [one-prime flags](doc/one-prime-flags.md) give finite index examples.
+  [CCXVII](doc/local-degrees.md#7-source-audit-local-pairings-versus-finite-euclidean-flags)
+  reads `shift_right` and `pair_sup_sub_pair_le` with their dependencies,
+  proves the finite signed index and weighted homothety ledgers, and
+  distinguishes the inherited Euclidean flag from real valued-order
+  filtrations. No upstream cone or ultralimit theorem is re-proved.
 - Willy Nilsson, [Two nonisomorphic totally real fields with isometric log-unit lattices](https://certxiv.org/abs/certxiv:2612.00070v2)
   (13 December, v2). The [two formal targets](https://github.com/WillyNilsson/isometric-unit-lattices-lean/blob/89eecfe1581616e975f68ff172aeda472eaa7bec/ExplicitTarget.lean)
   separate a rational matrix of order three from the proof that it

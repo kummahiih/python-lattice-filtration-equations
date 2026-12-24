@@ -1,3 +1,4 @@
+import LatticeFiltration.LocalDegrees
 import LatticeFiltration.GlueExtension
 import LatticeFiltration.FullSections
 import LatticeFiltration.TensorGrades

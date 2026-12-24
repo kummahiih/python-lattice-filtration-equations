@@ -50,10 +50,9 @@ C(L0) * C(L1) * C(L2)
 
 ## Research directions
 
-[CCXIV](doc/tensor-grades.md) groups equal slopes in tensor filtrations. [CCXV](doc/full-sections.md) shows how the index of a sum in its saturation changes squared covolume. [CCXVI](doc/glue-extension.md) characterizes which block isometries extend using the embedded glue subgroup.
+[CCXIV](doc/tensor-grades.md) groups equal slopes in tensor filtrations. [CCXV](doc/full-sections.md) shows how the index of a sum in its saturation changes squared covolume. [CCXVI](doc/glue-extension.md) characterizes which block isometries extend using the embedded glue subgroup. [CCXVII](doc/local-degrees.md) compares signed local lengths and inherited projected volumes, including flags that cease to be canonical.
 
-1. **Next** — [Local degrees](doc/continuation-prompt.md#finite-glue-extension--24-december-2026) — Compare degree shifts with indices at one prime in an adapted basis.
-2. [Covering and quantization](doc/quantization.md) — Check the 24 contacts in four dimensions, then compute the covering radius and normalized second moment of a nonorthogonal planar cell.
+**Next — [CCXVIII: covering and quantization](doc/continuation-prompt.md#local-degrees-and-adapted-filtrations--24-december-2026).** Check the 24 contacts in four dimensions, then compute the covering radius and normalized second moment of a nonorthogonal planar cell.
 
 Use the [coverage map](doc/lean-lattice-coverage.md) for local results, [research neighbors](neighbors.md#ai-assisted-lattice-research-with-lean-proofs) for original sources and the [continuation prompt](doc/continuation-prompt.md) for the next experiment.
 
