@@ -279,7 +279,11 @@ Then $Dz=0$, so $z=Fw$ locally, forcing $c=qw$ by independence.
 This contradiction uses saturation of the solution pairs.
 
 Finally over $\mathbb Q(t)$ write
-$F=\begin{pmatrix}I_m\cr H\end{pmatrix}P$ and $D=B[H\mid -I_s]$.
+
+```math
+F=\begin{pmatrix}I_m\cr H\end{pmatrix}P,\qquad D=B[H\mid -I_s].
+```
+
 For any $m$-element row set $J$, expansion along the identity
 entries on both sides leaves the very same minor of $H$, up to sign.
 Consequently
@@ -320,7 +324,7 @@ matrix coefficients in increasing lag.
 ```
 
 `stable_index` enumerates numerator minors for scalar denominators,
-multiplying each size-$r$ minor by $b^{s-r}$. This may be expensive
+multiplying each minor of size $r$ by $b^{s-r}$. This may be expensive
 for many ports. It avoids any guessed stopping window. For example
 $t^k/2$ has growth ratio one through horizon $k$ and two thereafter.
 

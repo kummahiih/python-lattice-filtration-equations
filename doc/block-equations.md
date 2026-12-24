@@ -126,10 +126,12 @@ sums. Tying the drives by fan-out instead stacks the transfers.
 Permuting boundary lists permutes rows or columns, even when the
 upstream term is unchanged. With all signal paths passing through
 an intermediate width $k$, normal rank is at most $k$. This bound
-is attained for a numerical transfer by Smith reduction of an
+is attained for a nonzero numerical transfer by Smith reduction of an
 integer-cleared polynomial numerator over $\mathbb Q[t]$, retaining
 the nonzero diagonal and absorbing the scalar denominator into one
-factor. Both factors remain regular at zero. There is no guarantee
+factor. Both factors remain regular at zero. For zero transfer an
+empty interface suffices mathematically. The executable positive-width
+grammar can pass a single zero wire instead. There is no guarantee
 about intermediate integrality. Similarly guarded feedback solves
 $w=F x+tG w$ by $(I-tG)^{-1}F$ at zero start. A soluble unguarded loop
 still fails the circuit schedule.
@@ -262,7 +264,7 @@ the adjugate formula. It accepts $q e_1$ forever, so $q/b$ is integral
 as a series. Unless $b$ divides $q$, Bézout over the rationals and
 clearing constants would make $c/b$ integral for a nonzero integer
 $c$, contradicting the denominators just proved. The difference
-followed by a scalar order-$h$ direct form realizes the bound.
+followed by a scalar direct form of order $h$ realizes the bound.
 
 **Signed gains.** In the [free copy and addition grammar](stream-equation-neighbors.md#3-how-many-gains-does-arithmetic-synthesis-cost)
 $m$ charged gains always suffice by applying the one-gain theorem
@@ -284,6 +286,7 @@ can also reduce tree cost while keeping all edges and registers.
 Here is a lower bound that adds costs from different input
 directions. Put $R=\mathbb Q[t]$. Call a primitive irreducible
 integer polynomial $f$ **essential** here if $|f(0)|\gt1$.
+Choose one associate per factor, with positive leading coefficient.
 Form the intrinsic submodule
 
 ```math
@@ -311,7 +314,7 @@ vectors over $R_{(f)}$ which $H$ maps into $R_{(f)}^s$. To see
 sufficiency, clear the vector denominators and all other essential
 poles of its image by a multiplier prime to $f$. For $P^{-1}$ this
 identifies the same module with $P R_{(f)}^m$. Thus the quotient
-records the **entire list** of local Smith–McMillan pole orders,
+records the **entire list** of positive local Smith–McMillan pole orders,
 even for deficient rank. Indeed, diagonalize over the local ring
 after clearing poles. A diagonal entry of valuation $-a\lt0$
 imposes divisibility by $f^a$ and other entries impose nothing.
@@ -461,17 +464,17 @@ above are written mathematics. [Tests](../tests/test_block_equations.py)
 independently substitute nilpotent matrix shifts, replay matched
 wiring and enumerate a small reachable example modulo four.
 
-- [Baez and Erbele](https://escholarship.org/uc/item/9rg9b576)
+- [Baez and Erbele](https://arxiv.org/abs/1405.6881)
   present linear relations using ordered ports and direct sums.
   [Bonchi, Sobociński and Zanasi](https://discovery.ucl.ac.uk/id/eprint/1561409/)
   give equational semantics on streams. [Fong, Rapisarda and Sobociński](https://arxiv.org/abs/1510.05076)
   allow an infinite past. Here we retain a first tick, an explicit
   initial state and the actual upstream connector. In the sense of
-  [Willems](https://doi.org/10.1016/S0378-4754(00)00209-3), hiding
+  [Willems](https://homes.esat.kuleuven.be/~sistawww/smc/jwillems/Articles/JournalArticles/2007.1.pdf), hiding
   internal variables and restricting manifest variables are distinct.
 - The numerical construction belongs to classical
   [Ho–Kalman realization](https://doi.org/10.1524/auto.1966.14.112.545).
-  Compare [Rosenbrock](https://books.google.com/books?id=lqUoAQAAMAAJ)
+  Compare [Rosenbrock](https://books.google.com/books/about/State_space_and_Multivariable_Theory.html?id=cxhxQgAACAAJ)
   on polynomial system matrices and [Kailath, chapter 6](https://books.google.com/books?id=ggYqAQAAMAAJ)
   on multivariable matrix fractions. [Forney](https://doi.org/10.1137/0313029)
   uses minimal polynomial bases exposing controllability indices.
