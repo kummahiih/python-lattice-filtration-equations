@@ -51,7 +51,7 @@ by their common positive scale.
 This forces $u\lt x\lt w\lt z\lt u$. Each ratio would have to be
 smaller than itself. Every column is needed to see the contradiction.
 
-Now try a 4×4 table.
+Now try the 4×4 table from [Theorem 2 of the paper](https://certxiv.org/pdf/certxiv:2612.00183v1.pdf#page=3).
 
 | Row | Column 1 | Column 2 | Column 3 | Column 4 |
 | --- | ---: | ---: | ---: | ---: |
