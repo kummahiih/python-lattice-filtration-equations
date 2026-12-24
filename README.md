@@ -8,6 +8,9 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 ## Research papers
 
+The [research neighbors](neighbors.md#ai-assisted-lattice-research-with-lean-proofs) page surveys recent AI-assisted lattice research with Lean proofs.
+The [coverage map](doc/lean-lattice-coverage.md) compares ten works with the library's Lean proofs and Python examples and lists [research priorities](doc/lean-lattice-coverage.md#what-to-process-next).
+
 | Paper | certXiv | Zenodo DOIs | Companion code |
 | --- | --- | --- | --- |
 | [Canonical filtrations of dyadic sieve probability roots](paper/root-tower/README.md) | [2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) | v2 [10.5281/zenodo.25516844](https://doi.org/10.5281/zenodo.25516844) | [Lean and Python](https://github.com/kummahiih/lattice-root-probability-prime-sieve/tree/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f) |
