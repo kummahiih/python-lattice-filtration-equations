@@ -189,7 +189,7 @@ review makes no historical novelty claim.
 
 ## Local-to-global obstructions in tensor filtrations and digital filter cascades
 
-[Survey and source locations](doc/local-to-global.md) · [BibTeX](doc/local-to-global.bib)
+[Published paper](https://certxiv.org/abs/certxiv:2612.00183v1) · [Lean proofs and worked examples](paper/README.md#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades) · [Survey and source locations](doc/local-to-global.md) · [Survey BibTeX](doc/local-to-global.bib)
 
 A 4×4 order can work after every single deletion. A cascade can be
 reordered separately at every prime. A two-input test can be realized

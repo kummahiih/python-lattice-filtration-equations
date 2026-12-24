@@ -1,6 +1,16 @@
 # Research papers
 
-[Repository home](../README.md) · [Sieve papers](#sieve-papers) · [Related manuscripts](#related-manuscripts) · [Word lattices](#online-lattice-geometry-of-words) · [Arithmetic control](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains)
+[Repository home](../README.md) · [Tensors and cascades](#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades) · [Sieve papers](#sieve-papers) · [Related manuscripts](#related-manuscripts) · [Word lattices](#online-lattice-geometry-of-words) · [Arithmetic control](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains)
+
+## Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades
+
+Pauli Rikula · 24 December 2026
+
+A 4×4 tensor order passes every row and column deletion test but fails on the full grid. Reversing three filter sections can require two routes. For positive rational pole odds, two fixed routes and signed integer multipliers suffice for every compatible pair of integral endpoints.
+
+- **Published** · [certXiv:2612.00183v1](https://certxiv.org/abs/certxiv:2612.00183v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00183v1.pdf) · [Cite v1](https://certxiv.org/cite/certxiv:2612.00183v1.bib) · [LaTeX](https://github.com/kummahiih/tensor-cascade-obstructions/blob/086d0231135a2f34b6c8d5536add441bb55227ae/paper/tensor-cascade-obstructions.tex)
+- **Read** · [Tensor subgrids](../doc/tensor-subgrids.md) · [Arithmetic rewrites](../doc/arithmetic-rewrites.md) · [Recombination](../doc/additive-rewrites.md) · [Literature survey](../doc/local-to-global.md)
+- **Verify** · [Lean proofs at the revision cited in §7](https://github.com/kummahiih/tensor-cascade-obstructions/tree/247ca5ffb8c1a1932b974f2922ad32ddbebe7b9b) · [Replay instructions](https://github.com/kummahiih/tensor-cascade-obstructions/blob/086d0231135a2f34b6c8d5536add441bb55227ae/README.md#reproduce-the-proofs) · [Proof scope](https://certxiv.org/pdf/certxiv:2612.00183v1.pdf#page=11)
 
 ## Collection draft
 

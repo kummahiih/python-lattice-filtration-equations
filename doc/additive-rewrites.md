@@ -214,6 +214,11 @@ endpoint index 25, and transports $(9,5,0)$ to $(3,1,0)$. Running
 six parallel registers with split inputs reproduces the initialized
 output and final state of the original target cascade.
 
+[Theorem 9 of the paper](https://certxiv.org/pdf/certxiv:2612.00183v1.pdf#page=7)
+shows that two fixed routes and two signed integer multipliers suffice
+for every compatible integral endpoint pair when reversing three
+sections with positive rational odds.
+
 In this literal copy grammar $r$ paths cost $rn$ physical registers,
 an extra $(r-1)n$. Summing first requires zero extra delay registers.
 In the diamond the combined transfer already requires two by the
@@ -320,6 +325,8 @@ This resembles the [shifted-section defect](shifted-sections.md).
 Here the intersection uses a full lattice instead of a rational subspace.
 Distributivity fails even in equal rank. Recombine at 3 and
 only then continue to 4. Flattening this program destroys feasibility.
+[Theorem 11](https://certxiv.org/pdf/certxiv:2612.00183v1.pdf#page=9)
+computes both domains for this parity example.
 
 ```pycon
 >>> parity = Matrix([[1, 0], [1, 2]]).inv()

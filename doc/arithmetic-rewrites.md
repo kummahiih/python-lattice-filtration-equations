@@ -196,6 +196,10 @@ extensions of any poset (linear extensions are connected by exchanges
 of adjacent incomparable elements). We can make the grid full without
 altering any test by adding the all-path common grid of DSP III.
 
+[Theorem 10 of the paper](https://certxiv.org/pdf/certxiv:2612.00183v1.pdf#page=8)
+characterizes every integral endpoint pair that admits a route for
+these odds, including routes with detours.
+
 ```pycon
 >>> grid = p.grid_from_chart((0,F(1,2),F(1,12)))
 >>> grid.tolist()

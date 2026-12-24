@@ -99,6 +99,8 @@ These chapters study the mathematics of the [lattice paper](https://github.com/a
 
 The [paper index](paper/README.md) collects manuscripts, [archived versions](paper/README.md#zenodo-archives), code and verification records. [Chapter CCIV](doc/category-equation-roots.md) connects six papers through category equations.
 
+[Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades](https://certxiv.org/abs/certxiv:2612.00183v1) · [Lean proofs and worked examples](paper/README.md#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades)
+
 ## Tests and verification
 
 <a name="lean-formalization"></a>
