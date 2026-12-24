@@ -86,6 +86,12 @@ in general. We have not proved a building, greedoid or general
 Bruhat-order identification; such statements would require separate
 axioms and a comparison map.
 
+For a second use of permutation paths, [Black and Sanyal, Theorem 5](https://arxiv.org/pdf/2207.12221#page=4)
+relate coherence for a subset-indicator objective to additive
+realizability of strict rectangular tableaux. This applies to
+[CCXI](tensor-subgrids.md). Our edges instead test integrality of a
+state at successive orders and can require a detour.
+
 The local lattice method is the familiar exactness of localization
 and primary decomposition of finite abelian groups. The contribution
 in DSP IV is applying the valuation-sort route to *the whole endpoint
@@ -99,7 +105,20 @@ of the graph of labelled implementations. Dijkstra's
 the bottleneck adaptation; the antichain search uses exact lattice
 inclusion, unlike a scalar cost-only shortest path.
 
+The [comparison of route domains](local-to-global.md#when-a-sum-of-routes-succeeds)
+connects DSP IV and DSP V with lattice-valued path problems and
+nondistributive data flow. In particular, a join over paths need
+not be attained by a path. Allowing the machine to add transported
+parts gives a separate, testable execution rule.
+
 ## 4. State modules and conditional equality
+
+[Maheshwari and Sapatnekar, §1 and Figures 1–2](https://www.ece.umn.edu/~sachin/jnl/integration99nm.pdf#page=2)
+seek equivalent initial states when retiming control logic. The
+requirement that future outputs agree is directly comparable. Their
+state changes come from moving flip-flops. Here we transport a given
+state through rational coordinate changes and test every intermediate
+implementation against its integer grid.
 
 Sontag's [linear realization over integral domains](https://sontaglab.org/FTPDIR/lat.pdf)
 and Rouchaleau–Sontag,
@@ -111,12 +130,13 @@ state module over a ring. Forney,
 [Minimal Bases of Rational Vector Spaces, with Applications to
 Multivariable Linear Systems](https://doi.org/10.1137/0313029),
 provides polynomial matrix factorizations and controllability indices
-over a field. DSP V must account for arithmetic module structure
-over the integers, not simply take a minimal polynomial basis over
-the rationals. The DSP III sources distinguish the numerical Hankel
-and character counts; Kalman and Willems are relevant to the former
-and behavioral observation but do not imply a graph of integral
-state rewrites.
+over a field. [DSP V, §3](block-inverse.md#3-the-uniform-inverse-theorem)
+requires polynomial columns with the correct integral first image.
+A minimal basis over the rationals need not retain this information.
+The DSP III sources distinguish the numerical Hankel and character
+counts. Kalman and Willems supply background on realization and
+behavioral observation. Integral state rewrites also require a graph
+of permitted changes.
 
 Singher and Itzhaky,
 [Colored E-Graph: Equality Reasoning with Conditions](https://arxiv.org/abs/2305.19203),

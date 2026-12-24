@@ -317,6 +317,14 @@ localization equal to $E_{(p)}$. Localization commutes with finite
 intersections (by clearing denominators prime to $p$), so the assertion
 is about the localization of the **actual integer path lattice**.
 
+For the algebraic steps see the Stacks Project on
+[exactness of localization](https://stacks.math.columbia.edu/tag/00CS)
+and [detection of zero modules, part 2](https://stacks.math.columbia.edu/tag/00HN).
+For example, the intersection of two sublattices is the kernel of
+the difference map from their direct sum to the ambient space.
+Exactness preserves this kernel. The choice of a sorting route for
+each prime comes from the swap rule in §4.
+
 **Join theorem.** The sum of the domains of all paths is the entire
 endpoint domain, and their indices have gcd equal to the endpoint
 index:
@@ -355,6 +363,13 @@ parallel circuits with suitable split inputs, then add outputs. That
 is a *different* rewrite grammar, not proof of an allowed single
 implementation route. This is a substantive distinction between
 additive solution equivalence and local rewrite feasibility.
+
+[DSP V, §3.1](additive-rewrites.md#31-execution-and-recombination)
+replays the three-section example of §3.1 with two routes. The two
+parts recombine to the required target state. Compare [Ghrist, Gould
+and Lopez, Example 3](https://arxiv.org/pdf/2410.00315#page=5) for a
+lattice-valued path join that no path attains. Supplying an executable
+split requires additional information about the states.
 
 The join theorem also gives a bound for constructive searches.
 `endpoint_cover` factors the relative common-domain index, sorts at
@@ -606,7 +621,7 @@ induced graph distances, explicit residue tests, reachability, exact
 domain bases and tampered certificates. The Lean proofs are separate
 mathematical models, not verification of the Python solver.
 
-**DSP V.** First investigate the precise local-to-global sum theorem
+**Original questions for [DSP V](block-inverse.md#6-which-questions-have-been-settled).** First investigate the precise local-to-global sum theorem
 for changes of basis in rational multi-input realizations, including
 nonobservable states and failure of a forced transport. Then formulate
 uniform arithmetic acceptance using polynomial matrix denominators

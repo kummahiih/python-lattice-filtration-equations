@@ -403,6 +403,13 @@ a finite field are eventually periodic by the finite recurrence
 state, impossible for the factorial gaps. This is a matrix obstruction
 to substituting a common annihilator for the generator in DSP III.
 
+[Menken and Aşan, Example 2, p. 245](https://www.ejpam.com/ejpam/article/download/1854/297#page=7)
+use the same series with $t=x^{-1}$. For the periodicity implication
+over the two-element field see [Hou, López-Permouth and Parra-Avila,
+§2, Theorem 2.1](https://doi.org/10.1016/j.jpaa.2008.11.011).
+Here the odd constant coefficient in the second input is what would
+force the series to be rational after reduction.
+
 Every finite window does have a rational solution. Replace $g$ by
 its truncation. For **any** input prefix bound this fits exactly
 the same entire family through that bound. Even among rational
@@ -475,6 +482,14 @@ the intersection. If the intersection agrees with the first tower
 at $N$, it agrees below by leading zeros. Above $N$ subtract a
 permanent stack witness matching the head of the longer word, then
 use exact pullback and induction on the shorter tail.
+
+**Which finite test?** [Willems, Definition II.4 and Proposition II.6](https://homes.esat.kuleuven.be/~sistawww/smc/jwillems/Articles/JournalArticles/1991.4.pdf#page=4)
+tests membership of a trajectory using all windows of a given length.
+[Kuijper, Pinto and Polderman, Example 3.1 and Theorem 3.1](https://mathweb.ucsd.edu/~helton/MTNSHISTORY/CONTENTS/2006KYOTO/CONFERENCEWEBSITE/papers/0466.pdf#page=4)
+compare kernels of polynomial shift operators on one-sided trajectories
+over prime-power residue rings. Here only the readings through the last
+tick are tested. Two bounded FIR banks that agree on all length-$N$
+words agree at every length, even for words with no accepted extension.
 
 **Sharpness for heads.** For $h\ge1$ and $q\ne1$, choose $p^a$
 with $a=e$. Use the following rows with a single common divisor
@@ -638,6 +653,18 @@ solve coefficient equations by integer division, compare indices
 with independently formed finite cokernels and maximal minors, check
 compiled signals and compare terminal grids against direct full
 history constraints. No finite sweep proves the uniform assertions.
+
+**Lifting a finite solution.** [Rond (2006), Theorem 3.1](https://arxiv.org/pdf/math/0502045#page=5),
+also stated in [Rond (2018), Theorem 3.32](https://journalofsingularities.com/volume17/rond.pdf#page=44),
+applies to the linear system of §3.1 over the Noetherian ring
+$\mathbb Z[t]$ with ideal $(t)$. Fix a rational presentation and let
+$c_0$ be the constant for its matrix $R$. Take $c=1$ in the theorem.
+Every polynomial input-output pair satisfying $Rz=0$ modulo
+$t^{c_0+1}$ lifts to an exact polynomial solution with the same
+constant block. Apply this to representatives of a basis of
+$\Lambda_{c_0+1}$. Their input columns supply condition 3 of §3.
+This gives existence for a known presentation. The residual algorithm
+in §3.1 supplies a stopping test without a prior value of $c_0$.
 
 **Other routes to necessity.** For $R=[U\mid -bI]$ the polynomial
 syzygy module over $\mathbb Z[t]$ is finitely generated. By

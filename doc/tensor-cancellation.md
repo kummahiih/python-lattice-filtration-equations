@@ -121,6 +121,11 @@ with $n_1,\ldots,n_m$ labels, put $d=\sum_j(n_j-1)$. If an order
 fails, **at most $d+1$ distinct comparisons suffice**. Each needs
 at most $d!$ copies. These are upper bounds. They can be loose.
 
+[Slinko, §3, Definitions 3–4 and Theorem 1](https://oeis.org/A217090/a217090.pdf#page=6)
+distinguishes width (distinct pairs) from cardinality (all copies)
+and attributes the $d+1$ width bound to [Fishburn (1997), pp. 157–167](https://link.springer.com/book/10.1007/978-3-642-60663-2).
+The bound on copies here applies separately to each pair.
+
 Here is a separate linear algebra argument for the bounds. Omit one
 label per factor from each comparison vector. The entries in a factor
 sum to zero, so this preserves balance. Fix one strict term of a
@@ -199,6 +204,11 @@ Four suffice on 3×5 and 4×4. On 4×5 some orders require six. This
 tests whether the category equations can detect a longer obstruction
 that disappears on every smaller grid. The general proof above uses
 none of these size bounds.
+
+[Li and Ng, p. 397](https://publi.math.unideb.hu/paper/2112/download/10_5486_PMD_2016_7547.pdf#page=9)
+obtain the same worst-case width of six on 3×6. These two shapes
+are incomparable under row and column deletion. We use 4×5 to
+compare directly with Ng's detection family for that shape.
 
 ## An impossible table with six repairs
 
@@ -469,6 +479,12 @@ on 4×5, allowing multiplicities. Our example and calculation recover
 this bound using disjoint pairs of unit weight. The strict success
 count agrees with Castillo and Labbé's
 [table on page 809](https://ems.press/content/serial-article-files/51425#page=23).
+[Ullrich and Wilson, Table 1, p. 626](https://three-mode.leidenuniv.nl/pdf/u/ullrichwilson1993jmp.pdf#page=3)
+print 152,934 in row 5, column 4. Transposition preserves realizability.
+Our three failure counts leave 152,933 strict successes. The cause of
+the difference of one is unresolved. The [source comparison](local-to-global.md#reading-the-published-counts)
+keeps both published counts visible.
+
 See the [survey](../neighbors.md#tensor-products-of-lattices-and-their-filtrations)
 for the link to additive measurement and realizable tableaux.
 

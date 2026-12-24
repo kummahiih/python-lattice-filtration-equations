@@ -271,6 +271,14 @@ See also [Araujo et al., Proposition 2.1 and Example 2.2](https://arxiv.org/pdf/
 for the general cancellation argument. Here the weak tests keep ties
 intact, as the canonical filtration requires.
 
+For a geometric reading of the strict case, [Black and Sanyal,
+Theorem 5](https://arxiv.org/pdf/2207.12221#page=4) pair a rectangular
+tableau with two permutations to specify a monotone path on a
+permutahedron. The path is coherent exactly when the tableau admits
+these additive scores. The 36 realizable strict tableaux count only
+the tableau component. The [path comparison](local-to-global.md#two-questions-about-permutation-paths)
+explains how the integral swaps in DSP IV differ.
+
 ## Reproduce the experiment
 
 ```bash
