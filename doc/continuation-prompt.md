@@ -1,5 +1,41 @@
 # Research continuation prompt
 
+## Extremal attachments
+
+**24 December 2026.** [CCXIX](planar-attachment.md) starts at main
+`77b71e835c0d583491f7694215c7b8158d918127` after
+[PR #374](https://github.com/kummahiih/python-lattice-filtration-equations/pull/374)
+and [DSP III, PR #375](https://github.com/kummahiih/python-lattice-filtration-equations/pull/375).
+[PR #376](https://github.com/kummahiih/python-lattice-filtration-equations/pull/376)
+develops DSP IV in parallel. Preserve its separate numbering and DSP V
+handoff. Check subsequent main, PRs and CI before assigning numbers.
+
+**Proposed CCXX — when does one attachment minimize both errors?**
+
+1. Hold the canonical planar grade semistable, first with equal
+   diagonal entries 2, mixed entry between −1 and 0, and squared
+   spacing 4. At the square the simultaneous half shift minimizes
+   both. At the triangular endpoint the three half periods minimize
+   covering and the two hole classes minimize mean. Determine the
+   transition parameters, including ties. Test whether the mean
+   minimizer moves before the half period loses local optimality.
+2. Start from the [continuous chamber proof](planar-attachment.md#7-extremal-translations).
+   Derive all feasibility walls from labeled line pairs. Compare
+   stationary points, boundaries and intersections of competing
+   covering values. Distinguish real optima from the rational torsion
+   classes that the API represents. The minimizing sets for the mean
+   are independent of spacing throughout the crossing regime. Test
+   whether covering shares that property.
+3. Prove reusable cleared polynomial sign and subdivision lemmas in
+   Lean before finalizing a certificate. Recheck [the proof limits](../lean/README.md#ccxix--planar-attachments).
+   Use independent bisectors and tetrahedra, typed transport of the
+   optimum sets, and equal graphs with different actions. Preserve
+   all CI jobs, rendering checks, dependency pins and DSP numbering.
+4. Only after resolving the planar optimization consider the reversed
+   grades or three lines. In higher rank the crossing criterion still
+   applies. Supply a covering hypothesis explicitly. Semistability
+   alone does not give the planar radius estimate in general.
+
 ## Planar cells and the next layer
 
 **24 December 2026.** [CCXVIII](planar-voronoi.md) starts at main
@@ -16,7 +52,7 @@ separates the two equality tests. The
 [Lean scope](../lean/README.md#ccxviii--planar-voronoi-cells) records the
 finite results. The geometric comparison is a written proof.
 
-**Proposed CCXIX — a planar canonical grade followed by a line.**
+**Completed in [CCXIX](planar-attachment.md).** Original proposal for a planar canonical grade followed by a line.
 
 1. Start with the triangular plane, squared layer spacing 4 and offset
    one third of the first generator plus two thirds of the second.

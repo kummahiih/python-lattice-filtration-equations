@@ -143,6 +143,50 @@ formal claims. These distinctions matter when comparing certificates.
 This comparison uses the linked statements and selected proofs.
 The external Lean projects were neither imported nor rebuilt here.
 
+### Planar attachments
+
+[CCXIX](doc/planar-attachment.md) holds a canonical plane and its
+projected line fixed while varying the lift. The following comparisons
+separate the underlying results from the calculations in that chapter.
+
+- [Coulangeon and Nebe, Theorem 1.5](https://arxiv.org/pdf/1806.04984#page=5)
+  state the Grayson–Stuhler filtration criterion and invariance.
+  Specialize to the rational field with Euclidean metric. Taking logs
+  preserves the strict order of the multiplicative slopes. The
+  semistability check on each projected quotient is essential.
+- [Regev and Stephens-Davidowitz, Claim 2.6, Lemma 2.8 and Corollary 2.9](https://arxiv.org/pdf/1611.05979#page=15)
+  use primitive sections, fundamental bodies and volume-preserving
+  reduction. [Agrell and Allen, Lemma 6 and Theorem 7](https://arxiv.org/pdf/2202.09605#page=6)
+  bound the normalized moment of a block triangular generator by
+  the product value. The comparison uses a successive quantizer
+  and equal determinants. Our vertical integral evaluates the
+  improvement for a line quotient under an explicit spacing test.
+- [Clark and Jagy, Theorem 5.1(a)](https://www.impan.pl/shop/publication/transaction/download/product/82085#page=23)
+  locate the deep vertices. [De Jong and Shokrieh, Example 8.3](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7D168E767FECB100AF1FCF3EA6EF81F9/S0008414X22000220a.pdf/tropical_moments_of_tropical_jacobians.pdf#page=25)
+  supplies a check on the three-conorm input mean. See the
+  [normalizations above](#planar-voronoi-cells-and-projected-quotients).
+  [Conway and Sloane, Fig. 7 and classification table](https://neilsloane.com/doc/fedorov.pdf#page=17)
+  give the five three-dimensional cell types. A type alone gives
+  neither the metric moments nor the position of a marked plane.
+- [Sloane and Beferull-Lozano, §§1–2](https://arxiv.org/pdf/math/0207147#page=5)
+  intersect Voronoi tessellations for several quantizers and use
+  simplex moments. Here the two tessellations are translates of
+  one another. Each intersection specifies which two sites compete
+  vertically. Its centroid is not the reconstruction point.
+- [Agrell, Pook-Kolb and Allen, equation (6) and following discussion](https://arxiv.org/pdf/2312.00481#page=2)
+  describe the group condition on cosets and more general gluing
+  than dual-lattice glue. For a rational attachment the relevant
+  common sublattice uses the first integral vertical multiple.
+  [Pook-Kolb, Agrell and Allen, §III and Fig. 5](https://arxiv.org/pdf/2411.19250#page=5)
+  track changes of Voronoi topology under parametric scaling.
+  CCXIX varies a translation and certifies the entire triangular
+  symmetry region using affine line intersections.
+
+The exact slab criterion, the deficit estimates and the comparison
+of triangular minimizers are derived in the chapter. This selected
+review makes no historical novelty claim.
+
+
 ## Sampled systems and digital filters
 
 [DSP I](doc/sampled-filter.md) starts a [parallel direction](doc/examples/sampled-systems.md).

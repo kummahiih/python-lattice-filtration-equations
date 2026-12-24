@@ -1,3 +1,5 @@
+import LatticeFiltration.AttachmentMoments
+import LatticeFiltration.LayerCrossing
 import LatticeFiltration.PlanarBisectors
 import LatticeFiltration.PlanarConorms
 import LatticeFiltration.ShiftedSections

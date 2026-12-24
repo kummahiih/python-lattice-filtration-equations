@@ -562,12 +562,10 @@ $2/3+1$. The nearest two layers have residuals $u$ and $u-t$,
 both deep vertices. All other layers cost at least 9 vertically.
 Thus radius equality coexists with strictly smaller mean.
 
-**Proposed CCXIX.** Develop an exact calculation for a semistable
-planar grade followed by a line. Test which translated deep vertices
-coincide, then integrate the cost of choosing between two neighboring
-layers on the common refinement of two planar cells. The
-[research handoff](continuation-prompt.md#planar-cells-and-the-next-layer)
-gives the reduction and test targets.
+[CCXIX](planar-attachment.md) computes the mean as 131/216, verifies
+the three-dimensional cell independently and classifies all shifts
+preserving the product covering bound. For this plane the two
+nonzero exceptions minimize the mean.
 
 ## 8. Category equations with a metric check
 

@@ -293,3 +293,10 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      inclusion and quotient graph. Run [planar_examples.py](../../src/lattice_filtration_equations/planar_examples.py)
      with `python -m lattice_filtration_equations.planar_examples`.
      See the [cell calculations and independent tests](lattice-concentration.md#planar-cells-and-projected-quotients).
+
+219. [CCXIX — Planar attachments and integral lifts](../planar-attachment.md#8-integral-maps-and-category-equations)
+     Compare sections with the same graph and extend signed grade isometries.
+     Run [attachment_examples.py](../../src/lattice_filtration_equations/attachment_examples.py)
+     with `python -m lattice_filtration_equations.attachment_examples`.
+     See the [typed checks](../../tests/test_attachment_examples.py) and
+     [geometric tests](../../tests/test_attachment.py).

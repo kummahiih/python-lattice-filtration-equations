@@ -1754,3 +1754,72 @@ are outside these proofs. No external development is imported.
 lake build
 lake env leanchecker -v LatticeFiltration.PlanarBisectors LatticeFiltration.PlanarMoments LatticeFiltration.PlanarConorms
 ```
+
+## CCXIX — Planar attachments
+
+[Chapter](../doc/planar-attachment.md) · [Certificate](../src/lattice_filtration_equations/planar_attachment.py) · [Independent calculations](../tests/test_attachment_reference.py)
+
+[LayerCrossing](LatticeFiltration/LayerCrossing.lean) clears the two
+horizontal squared distances and squared spacing H together. In a
+reduced semistable plane, `semistable_bound` bounds four times the
+squared radius by the conorm sum and its square by four times the
+determinant. Equality in the latter requires a square. Under the
+strict slope inequality, `canonical_bound` gives twice the squared
+radius strictly below H.
+
+- A sequence gives the horizontal squared cost in each integer layer
+  at one point. Normalized height s is represented by z = 2Hs.
+  `cost_scale` permits further common clearing. `endpoints_iff`
+  reduces all omitted comparisons on this integer grid to the two
+  endpoints. `all_layers` telescopes the bound H on absolute successive
+  differences. `binary_layers` also handles sequences taking only
+  the two retained values, with no bound on their difference.
+- `fiber_max` finds the maximum under the successive difference
+  hypothesis by proving a bound against every layer at the crossing
+  and exhibiting an upper witness at every height. `product_gap`
+  quantifies the deficit. `product_limit` treats the adjacent minimum
+  even without an interior crossing. Equality requires the midpoint
+  and both horizontal maxima.
+- `derivative`, `integrated`, `switch_excess`, `clipped_branches`
+  and `clipped_excess` use the formal primitive from CCXVIII. Divide
+  the integral by 24 times H squared for the vertical mean.
+  `correction` and `correlation` sum the unrestricted formula over
+  finite weighted lists. With positive weights and equal marginal
+  first moments, `product_mean` characterizes equality by pointwise
+  agreement on the list.
+
+[AttachmentMoments](LatticeFiltration/AttachmentMoments.lean) uses
+a separate point denominator in an integral planar Gram chart.
+
+- `cell_iff` reuses all CCXVIII distance comparisons. `touch_iff`
+  tests the midpoint at double denominator. `bounds` and `index_box`
+  place all possible overlap indices between −2 and 1 in each
+  coordinate after reduction modulo one in an obtuse chart with
+  positive first two conorms.
+- `difference`, `interpolate` and `inner_step` put the affine
+  difference on a single value axis. The planar outer primitive gives
+  `triangle_formula`. `rule` supplies the hypotheses of the finite
+  boundary and triangulation theorems of CCXVIII. `transport` retains
+  the determinant sign. `scaling` gives degree two in the Gram scaling
+  and six in the coordinate clearing. `rigidity` detects a nonzero
+  displacement on any oriented triangle of positive area for a
+  nonsingular form. `chord` gives the exact gap to linear interpolation
+  of the crossing cost. `segment_bound` uses nonnegative squared
+  length of the difference and nonnegative spacing.
+- `Triangular.centers`, `overlaps` and `covers` check the six
+  translates, parallelogram inequalities, point contacts and coverage
+  at arbitrary positive integral clearing. `evaluate` and `mean`
+  evaluate three supplied cycles and the planar hexagon.
+  `witness` compares the specified point with every integer triple
+  and `attained` checks the two distances.
+
+The passage to real coordinates and integration, identification of
+polygon cycles, disjoint interiors, convex hulls, translation on the
+torus, canonical filtration and equivalence to the Python algorithms
+remain written arguments or independent computations. The primitive
+identities alone make no claim about which layers minimize.
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.LayerCrossing LatticeFiltration.AttachmentMoments
+```
