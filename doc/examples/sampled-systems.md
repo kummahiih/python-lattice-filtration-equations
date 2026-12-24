@@ -27,6 +27,11 @@ initial state, observation and metric before computing a filtration.
    register at every finite window can fail to give one common circuit.
    [Sources and costs](../stream-equation-neighbors.md) · [Lean](../../lean/README.md#dsp-iii--one-category-equation-for-every-record-length)
 
+4. [DSP IV — Which category-equation rewrites are arithmetically possible?](../arithmetic-rewrites.md)
+   Prove prime-local path feasibility, exhibit integral disconnected endpoints
+   and necessary detours, and recover the endpoint domain by a sum of path grids.
+   [Sources and comparison](../arithmetic-rewrite-neighbors.md) · [Lean](../../lean/README.md#dsp-iv--arithmetic-rewrites)
+
 | Run with `python -m lattice_filtration_equations.` followed by | Source | Independent checks |
 | --- | --- | --- |
 | `filter_equations` | [Wiring and feedback](../../src/lattice_filtration_equations/filter_equations.py) | [Signals and state](../../tests/test_filter_equations.py) |
@@ -34,6 +39,7 @@ initial state, observation and metric before computing a filtration.
 | `delay_filtration` | [From a lattice to an equation](../../src/lattice_filtration_equations/delay_filtration.py) | [Character counts](../../tests/test_delay_filtration.py) |
 | `stream_equations` | [Rational equations](../../src/lattice_filtration_equations/stream_equations.py) | [Transfer certificates](../../tests/test_stream_equations.py) |
 | `stream_synthesis` | [Uniform inverse](../../src/lattice_filtration_equations/stream_synthesis.py) | [Polar and congruence checks](../../tests/test_stream_synthesis.py) |
+| `arithmetic_rewrites` | [Route certificates and domains](../../src/lattice_filtration_equations/arithmetic_rewrites.py) | [Independent observability and graph checks](../../tests/test_arithmetic_rewrites.py) |
 
 The [swap solver](../../src/lattice_filtration_equations/stream_swaps.py)
 runs in DSP III with [independent state tests](../../tests/test_stream_swaps.py).
@@ -49,18 +55,14 @@ runs in the chapter doctests and has [permutation checks](../../tests/test_secti
 
 ## Next experiments
 
-1. **DSP IV — Rewriting with state constraints.** Given a reachable
-   grid, find a route that keeps it integral throughout, or certify
-   failure. Compare the endpoint, the common grid for all paths and
-   the best individual path. See the [proof tasks](../continuation-prompt.md#parallel-direction--sampled-systems-and-digital-filters).
-2. **DSP V — Several inputs.** Find the matrix analogue of a polynomial
+1. **DSP V — Several inputs.** Find the matrix analogue of a polynomial
    generator and test whether the minimum register and channel counts
    remain simultaneously attainable.
-3. **DSP VI — Change the sampling clock.** Formalize the changing-pole
+2. **DSP VI — Change the sampling clock.** Formalize the changing-pole
    index recurrence in DSP I. Compare one input held for two ticks with
    independent inputs observed every second tick. Check whether the
    residual of an internal hold is observable.
-4. **Quantized state.** Fix a rounding rule with ties, find the smallest
+3. **Quantized state.** Fix a rounding rule with ties, find the smallest
    failure of additivity and test whether a periodic family of cosets
    describes the accepted inputs.
 

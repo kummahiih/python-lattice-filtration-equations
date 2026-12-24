@@ -185,6 +185,13 @@ presentations, postprocessing and exact costs. Its one-gain construction
 assumes free copying and addition. Fixed-width formal tap sequences
 can still fail rational realization.
 
+[DSP IV](doc/arithmetic-rewrites.md) studies integral rewrite paths.
+Its [comparison](doc/arithmetic-rewrite-neighbors.md) relates partial
+bijections, restriction categories, Coxeter length, prime-local sorting,
+linear realizations and conditional equality to the actual connector
+algebra. Local path feasibility does not imply a single global route;
+the sum of path domains nevertheless recovers the endpoint domain.
+
 The port threshold and endpoint results are derived in the chapter.
 These comparisons establish context only. Priority is unassessed.
 
