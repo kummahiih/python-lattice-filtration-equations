@@ -3,6 +3,8 @@ import LatticeFiltration.GlueExtension
 import LatticeFiltration.FullSections
 import LatticeFiltration.TensorGrades
 import LatticeFiltration.SampledFilter
+import LatticeFiltration.FilterWiring
+import LatticeFiltration.FilterSynthesis
 import LatticeFiltration.Sieve.TensorReadout
 import LatticeFiltration.Sieve.TensorMeans
 import LatticeFiltration.Sieve.TensorDiagonal
