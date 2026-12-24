@@ -281,3 +281,9 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.local_degrees`.
      See the [independent tests](../../tests/test_local_degrees.py)
      and [Lean proofs](../../lean/README.md#ccxvii--local-degree-ledgers).
+     [Section 9 — When is a common adapted basis possible?](../shifted-sections.md)
+     Run the [construction](../../src/lattice_filtration_equations/shifted_sections.py)
+     with `python -m lattice_filtration_equations.shifted_sections`.
+     Compare [section indices](../../tests/test_shifted_sections.py),
+     [canonical stages and typed squares](../../tests/test_shifted_geometry.py)
+     and [Lean proof scope](../../lean/README.md#shifted-sections).

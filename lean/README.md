@@ -1582,3 +1582,31 @@ Prime factorization and cardinalities of general exact sequences,
 logarithms, rational metric geometry, the two-flag adaptation criterion,
 canonical filtration and upstream real pairing theory are not new
 Lean theorems. Python checks are independent of Lean.
+
+### Shifted sections
+
+[CCXVII §9](../doc/shifted-sections.md) separates three arguments.
+
+- [ShiftedProfiles.lean](LatticeFiltration/ShiftedProfiles.lean) uses
+  the earlier finite integer prefix sum. `second_difference` counts
+  multiplicities. `square_gap` sums clipped linear functions over a
+  half-open integer interval for lists of equal rank and total, with
+  both lists in the closed interval. `square_rigidity` uses pointwise
+  dominance there to show equality of the quadratic sums is equivalent
+  to equality of profiles at every integer cut.
+- [ShiftedSections.lean](LatticeFiltration/ShiftedSections.lean) uses
+  CCXVI's numerator subgroups in a common integer chart with the first
+  coordinates forming the earlier stage. `split_iff_lift`,
+  `same_class_iff` and `section_iff` construct corrections and compare
+  images of intersections. `cut_balance`, `separating_cut` and
+  `section_bound` derive a partial-sum bound and its equality condition
+  from domination at one threshold separating the whole exponents.
+- Smith reduction, the exact-sequence proof of dominance, the existence
+  of simultaneous bases over the local ring and over the integers, and
+  the Euclidean stability application are written proofs. The
+  [Python construction](../src/lattice_filtration_equations/shifted_sections.py)
+  is checked independently by residues, minors, two-way transport and
+  the existing canonical solver.
+
+Run `lake build` followed by
+`lake env leanchecker -v LatticeFiltration.ShiftedProfiles LatticeFiltration.ShiftedSections`.

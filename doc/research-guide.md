@@ -16,7 +16,7 @@ state observations, clock changes and rounding.
 
 ## Tensor filtrations, full sections and finite glue
 
-Local degree changes now continue this sequence in CCXVII.
+CCXVII follows local degree changes from a fixed flag to a test for a common adapted basis.
 
 Read CCX–CCXIII to see how to test proposed stages. CCXIV and CCXV explain two ways a proposed stage can change. Equal slopes combine ranks, and saturation can change the covolume even when the rank stays fixed. CCXVI determines which block isometries survive that enlargement.
 
@@ -29,6 +29,7 @@ Read CCX–CCXIII to see how to test proposed stages. CCXIV and CCXV explain two
 - [CCXVI — Which block isometries survive enlargement?](glue-extension.md) Compare embedded glue, surviving symmetries and canonical stages.
 
 - [CCXVII — How do local degrees change along an adapted flag?](local-degrees.md) Compare signed primary lengths, projected covolumes and actual canonical directions.
+  [Section 9](shifted-sections.md) detects failed lifts by shifting the second lattice and bounds the degree change of every fixed-rank section.
 
 ## Topics by question
 
