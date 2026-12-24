@@ -200,6 +200,75 @@ theorem congruent_remainder (d : Int) (x y : Vec n) :
     simp only [add, scale]
     omega
 
+/-- The quotient operations are well-defined, not supplied by an
+abstract finite-group homomorphism hypothesis. -/
+def residueAdd (d : Int) (q r : Residue n d) : Residue n d :=
+  Quotient.liftOn₂ q r (fun x y => residue d (add x y)) (by
+    intro x y u v hx hy
+    apply Quotient.sound
+    apply (congruent_remainder d _ _).mpr
+    intro i
+    change (x i + y i) % d = (u i + v i) % d
+    rw [Int.add_emod (x i) (y i), Int.add_emod (u i) (v i),
+        (congruent_remainder d x u).mp hx i,
+        (congruent_remainder d y v).mp hy i])
+
+def residueScale (d a : Int) (q : Residue n d) : Residue n d :=
+  Quotient.liftOn q (fun x => residue d (scale a x)) (by
+    intro x y h
+    apply Quotient.sound
+    apply (congruent_remainder d _ _).mpr
+    intro i
+    change (a * x i) % d = (a * y i) % d
+    rw [Int.mul_emod a (x i), Int.mul_emod a (y i),
+        (congruent_remainder d x y).mp h i])
+
+theorem glue_zero (H : Numerators n d) :
+    glue H (residue d (fun _ => 0)) := by
+  apply (glue_preimage H _).mpr
+  have h := H.multiples (fun _ => 0)
+  have e : scale d (fun _ : Fin n => 0) = (fun _ => 0) := by
+    funext i
+    simp [scale]
+  rwa [e] at h
+
+theorem glue_add (H : Numerators n d) (q r : Residue n d)
+    (hq : glue H q) (hr : glue H r) : glue H (residueAdd d q r) := by
+  obtain ⟨x, hx, rfl⟩ := hq
+  obtain ⟨y, hy, rfl⟩ := hr
+  exact ⟨add x y, H.add_mem x y hx hy, rfl⟩
+
+theorem glue_scale (H : Numerators n d) (a : Int) (q : Residue n d)
+    (hq : glue H q) : glue H (residueScale d a q) := by
+  obtain ⟨x, hx, rfl⟩ := hq
+  exact ⟨scale a x, H.scale_mem a x hx, rfl⟩
+
+theorem induced_add (f : LinearIso n) (d : Int) (q r : Residue n d) :
+    induced f d (residueAdd d q r) =
+      residueAdd d (induced f d q) (induced f d r) := by
+  induction q using Quotient.inductionOn with
+  | _ x =>
+    induction r using Quotient.inductionOn with
+    | _ y => exact congrArg (residue d) (f.map_add x y)
+
+theorem induced_scale (f : LinearIso n) (d a : Int) (q : Residue n d) :
+    induced f d (residueScale d a q) = residueScale d a (induced f d q) := by
+  induction q using Quotient.inductionOn with
+  | _ x => exact congrArg (residue d) (f.map_scale a x)
+
+/-- A rational stage is entered after clearing denominators. A class
+lying in both images has a representative in their intersection.
+The stage predicate need not itself contain all denominator multiples. -/
+theorem stage_intersection (H : Numerators n d) (S : Vec n → Prop)
+    (q : Residue n d) :
+    (glue H q ∧ ∃ x, S x ∧ residue d x = q) ↔
+      ∃ x, H.mem x ∧ S x ∧ residue d x = q := by
+  constructor
+  · rintro ⟨h, x, hx, rfl⟩
+    exact ⟨x, (glue_preimage H x).mp h, hx, rfl⟩
+  · rintro ⟨x, hx, hs, rfl⟩
+    exact ⟨⟨x, hx, rfl⟩, x, hs, rfl⟩
+
 /-- A positive denominator gives a representative in the finite box
 0,...,d-1 in every coordinate. -/
 theorem bounded_representative (d : Int) (hd : 0 < d) (q : Residue n d) :
@@ -209,6 +278,34 @@ theorem bounded_representative (d : Int) (hd : 0 < d) (q : Residue n d) :
     refine ⟨fun i => y i % d, fun i => ⟨Int.emod_nonneg _ (by omega),
       Int.emod_lt_of_pos _ hd⟩, ?_⟩
     exact Quotient.sound ((congruent_remainder d _ _).mpr (fun i => Int.emod_emod _ _))
+
+theorem bounded_unique (d : Int) (x y : Vec n)
+    (hx : ∀ i, 0 ≤ x i ∧ x i < d) (hy : ∀ i, 0 ≤ y i ∧ y i < d)
+    (h : residue d x = residue d y) : x = y := by
+  funext i
+  have e := (congruent_remainder d x y).mp (Quotient.exact h) i
+  rw [Int.emod_eq_of_lt (hx i).1 (hx i).2,
+      Int.emod_eq_of_lt (hy i).1 (hy i).2] at e
+  exact e
+
+/-- Multiply representatives into a larger quotient, without losing
+any class of the original quotient. -/
+def rescaleResidue (k d : Int) (q : Residue n d) : Residue n (k*d) :=
+  Quotient.liftOn q (fun x => residue (k*d) (scale k x)) (by
+    intro x y h
+    rcases (show Congruent d x y from h) with ⟨z, rfl⟩
+    apply Quotient.sound
+    refine ⟨z, ?_⟩
+    funext i
+    simp [add, scale, Int.mul_add, Int.mul_assoc])
+
+theorem rescale_residue_injective (k d : Int) (hk : k ≠ 0)
+    (q r : Residue n d) (h : rescaleResidue k d q = rescaleResidue k d r) :
+    q = r := by
+  induction q using Quotient.inductionOn with
+  | _ x =>
+    induction r using Quotient.inductionOn with
+    | _ y => exact Quotient.sound ((rescale_congruent k d hk x y).mp (Quotient.exact h))
 
 /-- The numerators at a multiplied denominator are exactly the scaled old
 numerators. No new quotient elements appear. -/
@@ -235,6 +332,15 @@ theorem rescaled_mem_iff (H : Numerators n d) (k : Int) (hk : k ≠ 0) (x : Vec 
     rwa [scale_injective k hk x y e]
   · intro hx
     exact ⟨x, hx, rfl⟩
+
+theorem rescaled_glue_image (H : Numerators n d) (k : Int)
+    (q : Residue n (k*d)) :
+    glue (rescaled H k) q ↔ ∃ r, glue H r ∧ rescaleResidue k d r = q := by
+  constructor
+  · rintro ⟨_, ⟨x, hx, rfl⟩, h⟩
+    exact ⟨residue d x, ⟨x, hx, rfl⟩, h⟩
+  · rintro ⟨_, ⟨x, hx, rfl⟩, h⟩
+    exact ⟨scale k x, ⟨x, hx, rfl⟩, h⟩
 
 theorem denominator_invariance (f : LinearIso n) (H K : Numerators n d)
     (k : Int) (hk : k ≠ 0) :

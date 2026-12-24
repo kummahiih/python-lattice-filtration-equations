@@ -459,7 +459,17 @@ separates the following targets:
   receipts. The checked-results supplement contains a separate
   rank-one mixed count and a cofinal one-prime result. These are
   stronger source claims than the original root, not fresh local
-  replays. The original marked-prime theorem in
+  replays. In the four-count archive, `NoGlue55185ExactGlue`
+  derives the three trivial half-glue indices and the full top
+  generation using the two no-top-glue modules. `NoGlue55185ExactCount`
+  counts the model via a product of the cubic and relative
+  automorphism groups, using positive cubic scale below 128 and
+  the certified metric bands. Its final actual-field theorem
+  transports the count through norm-preserving charts.
+  `Half371CountCertified` uses a metric gap, complement map and
+  relative-block sign classification; `Mixed5355ExactCount` counts
+  the sixteen doubled sign actions and transfers them through the
+  actual doubled charts. The original marked-prime theorem in
   `PaperBActualMarkedMetric1610` takes an analytic rank-cap
   assumption; it is not the whole unconditional Section 10.
   We inspected the sources and archive scope without rebuilding
@@ -491,12 +501,18 @@ derives respect and reflection of the congruence from a supplied
 bijective integer-linear map; `induced_injective` and
 `induced_surjective` then prove the two properties separately.
 `preservation_iff`, `transport_iff` and `onto_iff` distinguish
-inclusion, equality and image-onto statements. The quotient
-has bounded representatives for positive denominators by
-`congruent_remainder` and `bounded_representative`.
+inclusion, equality and image-onto statements. The quotient operations are well-defined by the coordinate
+remainder criterion; the image glue contains zero and is closed under
+addition and integer scaling. The induced map respects both operations.
+The stage-intersection lemma proves equality of the two quotient images
+used in Section 3, at the level of denominator-cleared membership. The quotient
+has unique bounded representatives for positive denominators by
+`congruent_remainder` and `bounded_representative`, with `bounded_unique`.
 `rescale_congruent`, `rescaled_mem_iff` and
 `denominator_invariance` prove independence under further
 nonzero scaling (restrict to positive scaling for lattices).
+The rescaling map of quotients is injective, and its image on the
+old glue is proved to be the new glue.
 `equal_card_inclusion` proves the finite-list criterion using
 a new element to contradict the equality of lengths.
 

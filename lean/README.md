@@ -1521,9 +1521,13 @@ every denominator multiple. Its setoid quotient retains the embedding.
 The preimage theorem recovers the numerator from the quotient image.
 A supplied bijective integer-linear map induces a bijection on quotients;
 preservation, transport and onto-image equivalences follow by quotient
-induction. Coordinate remainders give bounded representatives for a
-positive denominator. Rescaling injects congruence classes and transports
-both numerator subgroups, and the finite-list criterion derives equality
+induction. Addition and integer scaling descend to the quotient, the
+glue image is closed under them and the induced map preserves them.
+The stage intersection lemma identifies the image intersection with the
+image of the simultaneous membership predicate. Coordinate remainders
+give unique bounded representatives for a positive denominator. Rescaling
+injects quotient classes and maps the old glue onto the rescaled glue;
+the finite-list criterion derives equality
 from inclusion and equal cardinality without assuming equality.
 
 [CCXVI](../doc/glue-extension.md) applies these results to lattices.

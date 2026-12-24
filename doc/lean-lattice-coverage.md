@@ -4,7 +4,7 @@
 
 **24 December 2026** · Original comparison with [main at 806d91b](https://github.com/kummahiih/python-lattice-filtration-equations/tree/806d91ba8de88d8989e4840a393b67ddec1b95c8).
 
-The source counts below retain that baseline. [CCXIV](tensor-grades.md)
+The source counts below retain that baseline. [CCXIV](tensor-grades.md),
 [CCXV](full-sections.md) and [CCXVI](glue-extension.md) are subsequent work on the first three priorities.
 
 The strongest overlap is in **finite calculations with a supplied metric or flag**.
