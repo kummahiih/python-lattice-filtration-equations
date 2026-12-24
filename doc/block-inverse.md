@@ -488,8 +488,9 @@ tests membership of a trajectory using all windows of a given length.
 [Kuijper, Pinto and Polderman, Example 3.1 and Theorem 3.1](https://mathweb.ucsd.edu/~helton/MTNSHISTORY/CONTENTS/2006KYOTO/CONFERENCEWEBSITE/papers/0466.pdf#page=4)
 compare kernels of polynomial shift operators on one-sided trajectories
 over prime-power residue rings. Here only the readings through the last
-tick are tested. Two bounded FIR banks that agree on all length-$N$
-words agree at every length, even for words with no accepted extension.
+tick are tested. Under the stated FIR bounds, agreement on all words
+of length $N$ implies agreement at every length, even when some
+accepted words have no accepted extension.
 
 **Sharpness for heads.** For $h\ge1$ and $q\ne1$, choose $p^a$
 with $a=e$. Use the following rows with a single common divisor
