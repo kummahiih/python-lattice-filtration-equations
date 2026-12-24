@@ -77,6 +77,33 @@ remains a written argument here.
   moment as input. Our [orthogonal cell calculations](doc/quantization.md)
   cover a different class of cells.
 
+## Sampled systems and digital filters
+
+[DSP I](doc/sampled-filter.md) starts a [parallel direction](doc/examples/sampled-systems.md).
+The following sources serve different parts of the construction.
+
+- [Steven Herbst, Stanford dissertation, Chapter 3, equations 3.1–3.3](https://www-vlsi.stanford.edu/people/alum/pdf/2106_Herbst_FPGAEmulationOfAnalogCircuits.pdf#page=24)
+  gives the RC dynamics and the zero-order hold update. Exact sampling
+  here assumes a constant input throughout each interval.
+- [Arm, CMSIS-DSP IIR lattice algorithm](https://arm-software.github.io/CMSIS-DSP/main/group__IIR__Lattice.html)
+  fixes the sign convention and the delayed backward signal. We specialize
+  the real equations to one stage with a negative reflection coefficient.
+  No claim about fixed-point or floating-point execution follows.
+- [Fagiolini, Greco, Bicchi, Piccoli and Marigo, Symbolic Control for Underactuated Differentially Flat Systems](https://www.centropiaggio.unipi.it/sites/default/files/quantized-ICRA06.pdf)
+  study lattice structure of reachable sets under quantized control.
+  We fix the observation horizon and distinguish whole records from
+  their scalar projections.
+- [Akiyama, Frougny and Sakarovitch, Powers of rationals modulo 1 and rational base number systems](https://perso.telecom-paristech.fr/jsaka/PUB/Files/RBNS-abs.html)
+  give a neighboring digit expansion problem. Our finite digit words
+  enumerate residue classes for a given pole and horizon.
+- [Regev and Stephens-Davidowitz, A Reverse Minkowski Theorem, §2.4](https://arxiv.org/pdf/1611.05979#page=12)
+  distinguish vertices of the canonical polygon from points on a
+  straight segment. The record lattices give examples where all
+  minimizing ranks lie on one such segment.
+
+The port threshold and endpoint results are derived in the chapter.
+These comparisons establish context only. Priority is unassessed.
+
 ## Lattice filtration and the pinned source
 
 - Anthropic, [Galactic quasi-polynomial quantum algorithms for integral

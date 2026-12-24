@@ -5,6 +5,15 @@
 Start with one small example. Guess what will happen before opening the calculation.
 A useful answer can be a pair of objects that look the same to the current test.
 
+## Can one reading reveal an entire sampled history?
+
+At successive poles 1/2 and 2/3, the integer inputs 1 and −1 give
+readings 1/2 and 0. What changes if we reverse the poles? For two
+coupled states, how many distinct fractional histories disappear when
+we observe only the final output?
+
+[Check the scalar example](../doc/sampled-filter.md#6-changing-the-clock-can-hide-a-fractional-reading) · [Parallel research direction](../doc/examples/sampled-systems.md)
+
 ## Can the possible counts be roots of a category equation?
 
 Two labels can have one outcome each or two each. Tick a box for

@@ -2,6 +2,7 @@ import LatticeFiltration.LocalDegrees
 import LatticeFiltration.GlueExtension
 import LatticeFiltration.FullSections
 import LatticeFiltration.TensorGrades
+import LatticeFiltration.SampledFilter
 import LatticeFiltration.Sieve.TensorReadout
 import LatticeFiltration.Sieve.TensorMeans
 import LatticeFiltration.Sieve.TensorDiagonal

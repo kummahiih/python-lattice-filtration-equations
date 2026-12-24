@@ -330,6 +330,7 @@ jobs:
       - run: python -m lattice_filtration_equations.discard_roots
       - run: python -m lattice_filtration_equations.word_cuts
       - run: python -m lattice_filtration_equations.filter_arrows
+      - run: python -m lattice_filtration_equations.sampled_filter
       - run: python -m lattice_filtration_equations.tensor_filters
       - run: python -m lattice_filtration_equations.tensor_subgrids
       - run: python -m lattice_filtration_equations.tensor_cancellation
@@ -373,6 +374,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build formalization
         run: lake build
+      - name: Replay the sampled filter lemmas in the Lean kernel
+        run: lake env leanchecker -v LatticeFiltration.SampledFilter
       - name: Replay the divisibility walk modules in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.DivisibilityFinite LatticeFiltration.DivisibilityWalk LatticeFiltration.DivisibilityMinimum
       - name: Replay the sieve equations and degree switches in the Lean kernel

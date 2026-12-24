@@ -80,6 +80,23 @@ exact-count archives remain external.
 5. Only then proceed to nonorthogonal planar Voronoi covering and
    quantization. No global density or number-field claim here.
 
+## Parallel direction — sampled systems and digital filters
+
+[DSP I](sampled-filter.md) starts from a zero-state RC filter with
+piecewise constant input and exact rational pole. Read the
+[sources](../neighbors.md#sampled-systems-and-digital-filters),
+[Lean scope](../lean/README.md#dsp-i--sampled-filters) and
+[experiment list](examples/sampled-systems.md#next-experiments).
+Keep the time grid, state coordinates and port metric distinct.
+
+**Next on this track** — Take two cascaded sections. State whether the
+second section reads the first section before or after its update.
+Compare final output, final state vector and entire state history.
+Prove the arithmetic criterion in Lean, then test exact quotients
+against independently enumerated fractional states. Include a case
+where one observation loses information. The primary research sequence
+continues independently.
+
 ## Full sections and index · 24 December 2026
 
 [CCXV](full-sections.md) continues [CCXIV](tensor-grades.md) from

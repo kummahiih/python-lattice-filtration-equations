@@ -56,6 +56,8 @@ C(L0) * C(L1) * C(L2)
 
 Use the [coverage map](doc/lean-lattice-coverage.md) for local results, [research neighbors](neighbors.md#ai-assisted-lattice-research-with-lean-proofs) for original sources and the [continuation prompt](doc/continuation-prompt.md) for the next experiment.
 
+**Parallel direction — [Sampled systems and digital filters](doc/examples/sampled-systems.md).** [DSP I](doc/sampled-filter.md) follows an RC circuit from its differential equation to a digital filter. When does one integer reading certify the entire record?
+
 [Research guide](doc/research-guide.md) · [Questions](research/questions.md) · [Observations](research/observations.md) · [Connections](research/connections.md) · [Failed ideas](research/failures.md)
 
 ## Research and worked examples for human reasoning
@@ -76,6 +78,7 @@ Start with [Chapter I](doc/worked-lattice-examples.md), [look up a chapter numbe
 | Study distances and cells | [Symbolic geometry](doc/examples/symbolic-lattice-geometry.md) · [Concentration and covering](doc/examples/lattice-concentration.md) |
 | Explore geometric models | [Crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) · [Music and composition](doc/examples/music.md) |
 | Connect arithmetic and geometry | [RH/GRH-inspired examples](doc/research-guide.md#riemann-hypothesis-rhgrh-research-examples) |
+| Trace a sampled signal | [Sampling, filters and integral records](doc/examples/sampled-systems.md) |
 
 <a name="symbolic-shortest-search-and-benchmarks"></a>
 <a name="symbolic-shortest-path-search"></a>

@@ -48,6 +48,28 @@ lake build
   formal proof of the Euclidean extension theorem or the symbolic
   checker or the real invariant-subspace exclusion in the equal-family proof.
 
+## DSP I — Sampled filters
+
+[SampledFilter.lean](LatticeFiltration/SampledFilter.lean) works in
+integer coordinates. Lists run newest first. The denominator is
+nonzero and coprimality is supplied by a Bézout identity.
+
+- `image_iff` identifies the bidiagonal image with a prescribed last
+  coordinate by one equation for the cleared numerator. `terminal_iff`
+  cancels the input gain and proves equivalence to integral image
+  coordinates of the entire record.
+- `port_energy` proves the weighted identity from the two cleared
+  section equations. `integral_ports_iff` parameterizes all four
+  integer port values and exchanges the two basis coefficients.
+  `port_gap` factors the binary determinant gap.
+
+[DSP I](../doc/sampled-filter.md) uses positive reduced poles below
+one for the physical model and positive metric. The ODE solution,
+cyclic quotient, duality, triangular minimizers, shortest-vector
+argument, sign test and varying-pole index law are written arguments.
+The kernel replay checks the Lean statements independently of the
+[Python tests](../tests/test_sampled_filter.py).
+
 ## Divisibility walk paper
 
 The [minimization follow-up](../doc/divisibility-minimum.md) has its own
