@@ -1653,3 +1653,53 @@ Lean theorems. Python checks are independent of Lean.
 
 Run `lake build` followed by
 `lake env leanchecker -v LatticeFiltration.ShiftedProfiles LatticeFiltration.ShiftedSections`.
+
+## CCXVIII — Planar Voronoi cells
+
+[Chapter](../doc/planar-voronoi.md) · [Examples](../src/lattice_filtration_equations/planar_examples.py) · [Reference calculations](../tests/test_planar_reference.py)
+
+The modules reuse [GaussReduction.norm](GaussReduction.lean) and
+[GuardedTransport.signedArea](GuardedTransport.lean). They work over
+integers with a common positive clearing for rational Gram entries
+and a separate one for rational points.
+
+- [PlanarBisectors](LatticeFiltration/PlanarBisectors.lean).
+  With nonpositive mixed entry and both Gram row sums nonnegative,
+  `split_iff` resolves the three bands into three bounded summands.
+  `bound` controls every integer pair and restricts equality.
+  `six_iff` and `nearest_iff` prove equivalence with all lattice
+  inequalities and with the distance comparisons at a point of
+  positive denominator. `faces` gives the three boundary intervals.
+  With positive row sums, `radius` identifies equality in the
+  adjugate quadratic bound and `corner_feasible` checks the listed
+  endpoints. `projected_gaps`, `gap_rigidity` and `marked_iff` give
+  the two factorizations, injectivity on the stated interval and
+  recovery up to exchange with the marked length and determinant fixed.
+- [PlanarMoments](LatticeFiltration/PlanarMoments.lean).
+  `primitive_step` separates the linear increment from a quadratic
+  remainder. The two formal derivative identities and endpoint
+  evaluation give `triangle_formula` and `cone_formula` with factor 12.
+  Signed area and moment weights satisfy the same boundary rule.
+  It implies subdivision, diagonal exchange, reversal, arbitrary
+  finite fans and `Boundary.triangulation` under a permutation
+  matching the directed sides with the boundary and internal pairs.
+  `transport` and `scaling` track signed determinants and both
+  clearings. `contract` and `entry_transport` treat the tensor.
+- [PlanarConorms](LatticeFiltration/PlanarConorms.lean).
+  In the chapter's conorm coordinates the vertex denominator is twice
+  the Gram determinant. `corners`, `wedges`, `area` and `moment`
+  evaluate the actual six-entry list, allowing adjacent repeats.
+  `factor` constructs the recovery cubic. `recover` identifies ordered
+  triples of positive determinant with the same determinant and both
+  error numerators. `same_radius` checks the two distinct triples
+  with equal determinant and covering numerator.
+
+Clearing and interpreting over the reals, existence of a reduced
+basis, convex faces, fundamental regions, integration, the splitting
+and canonical filtration arguments and correspondence with Python
+are outside these proofs. No external development is imported.
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.PlanarBisectors LatticeFiltration.PlanarMoments LatticeFiltration.PlanarConorms
+```

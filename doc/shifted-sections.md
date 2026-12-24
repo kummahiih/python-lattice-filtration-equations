@@ -452,4 +452,4 @@ lake env leanchecker -v LatticeFiltration.ShiftedProfiles LatticeFiltration.Shif
 ```
 
 Next, compare the actual cells of the two arithmetically split planes
-in [CCXVIII](continuation-prompt.md#local-degrees-and-adapted-filtrations--24-december-2026).
+in [CCXVIII](planar-voronoi.md#5-all-four-index-eight-planes).

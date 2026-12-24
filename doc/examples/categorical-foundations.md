@@ -287,3 +287,7 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      Compare [section indices](../../tests/test_shifted_sections.py),
      [canonical stages and typed squares](../../tests/test_shifted_geometry.py)
      and [Lean proof scope](../../lean/README.md#shifted-sections).
+
+Continue with [CCXVIII](lattice-concentration.md#planar-cells-and-projected-quotients)
+for the reduction square and the comparison of integral lifts on
+the same inclusion and quotient graph.

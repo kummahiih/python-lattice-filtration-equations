@@ -85,6 +85,64 @@ remains a written argument here.
   moment as input. Our [orthogonal cell calculations](doc/quantization.md)
   cover a different class of cells.
 
+### Planar Voronoi cells and projected quotients
+
+[CCXVIII](doc/planar-voronoi.md) asks what changes when the same
+projected lattices are joined by different integral lifts. Several
+parts of the calculation have direct precedents.
+
+- [Conway and Sloane, Theorems 2–3 and equation (5)](https://neilsloane.com/doc/fedorov.pdf#page=4)
+  distinguish touching a bisector from supporting a facet. The latter
+  requires a unique shortest pair in its class modulo twice the lattice.
+  Their proof uses Selling's sum of weighted squared differences for
+  an obtuse superbase. [Kurlin, Theorems 2.9 and 4.2](https://livrepository.liverpool.ac.uk/3166793/1/lattices2Dmaths.pdf#page=7)
+  gives existence in the plane and classifies planar lattices up to
+  isometry by the ordered square roots of the three conorms.
+- [Clark and Jagy, Theorem 5.1(a)](https://www.impan.pl/shop/publication/transaction/download/product/82085#page=22)
+  give the rectangular and hexagonal cases, with every vertex at
+  covering distance. Their reduced binary form has nonnegative mixed
+  coefficient twice the absolute Gram entry. Their squared distance
+  is twice the form, so divide their squared radius by two here.
+- [Conway and Sloane, Theorem 2, equations (14)–(15)](https://neilsloane.com/doc/Me82.pdf#page=3)
+  give simplex volume and mean squared norm about the origin.
+  [De Jong and Shokrieh, Example 8.3, pp. 1069–1070](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7D168E767FECB100AF1FCF3EA6EF81F9/S0008414X22000220a.pdf/tropical_moments_of_tropical_jacobians.pdf#page=25)
+  give the planar mean explicitly. Their three positive parallel edge
+  lengths are the conorms after a basis sign choice. Their tropical
+  moment uses probability measure on the cell. For the dimensionless
+  second moment divide it by twice the covolume.
+- [Regev and Stephens-Davidowitz, Claim 2.6 and Corollary 2.9](https://arxiv.org/pdf/1611.05979#page=15)
+  show why the product of projected quotient cells works as a fundamental
+  body along any primitive filtration. The Voronoi cell minimizes every
+  nondecreasing measurable radial cost integrated over such bodies.
+  [Agrell and Allen, Lemma 6 and Theorem 7](https://arxiv.org/pdf/2202.09605#page=6)
+  compare normalized moments by quantizing the quotient first. Zero
+  off-diagonal block suffices for equality. For necessity one must allow
+  integral changes of lifts. Adding one square basis vector to the other
+  gives a nonzero block and preserves the square lattice.
+
+The [coverage map](doc/lean-lattice-coverage.md) records the external
+formal claims. These distinctions matter when comparing certificates.
+
+- Li's [unit-ball convention](https://github.com/Felpix-Studios/sphere-packing/blob/7c17998e895690854512d486e44a824a00c4ee59/preprints/D4/lean/EndStatement.lean#L22-L65)
+  puts contacts at distance two. [Proposition 2.1](https://github.com/Felpix-Studios/sphere-packing/blob/7c17998e895690854512d486e44a824a00c4ee59/preprints/D4/lean/PaperStatements.lean#L15-L61)
+  bounds a weighted count that also includes more distant neighbors.
+  Reproducing one contact shell checks neither that bound nor rigidity.
+- Endres's [covering model](https://github.com/inSeas0n/lattice-covering-records/blob/f7f318e1eb2aafb28394758cc2976139ec451aa8/lean/LatticeCoverings/OpenCoverings.lean#L40-L65)
+  adjoins a common fractional shift to the integer lattice.
+  [Certificate soundness](https://github.com/inSeas0n/lattice-covering-records/blob/f7f318e1eb2aafb28394758cc2976139ec451aa8/lean/LatticeCoverings/OpenCoveringsBridge.lean#L2270-L2306)
+  bounds every point after symmetry reduction. Attaining the bound
+  requires separate evidence. His [quantizer comparison](https://github.com/inSeas0n/lattice-quantizer-records/blob/cbabae09c2312882bb87922d8059a2418b058e23/multishell_deeb/lean/LatticeQuantizer/D7PlusVsE7Dual.lean#L5418-L5452)
+  combines an exact periodic moment with a lower bound for a specified
+  lattice Gram matrix.
+- Graham's [cone decomposition](https://github.com/6/clank-lab/blob/4cc20f6b812c3a610041fc13d5ffb25661a4fa5c/results/locally-optimal-lattice-quantizers/lean/LatticeQuantizer/ConeDecomp.lean#L319-L364)
+  handles measure-zero overlaps. His [local optimality criterion](https://github.com/6/clank-lab/blob/4cc20f6b812c3a610041fc13d5ffb25661a4fa5c/results/locally-optimal-lattice-quantizers/lean/Challenge.lean#L81-L108)
+  needs lattice symmetries with a two-dimensional commutant on
+  symmetric operators and a strict moment bound. Computing a second
+  moment alone supplies no such optimality proof.
+
+This comparison uses the linked statements and selected proofs.
+The external Lean projects were neither imported nor rebuilt here.
+
 ## Sampled systems and digital filters
 
 [DSP I](doc/sampled-filter.md) starts a [parallel direction](doc/examples/sampled-systems.md).

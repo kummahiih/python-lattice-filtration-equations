@@ -35,6 +35,8 @@ Read CCX–CCXIII to see how to test proposed stages. CCXIV and CCXV explain two
 - [CCXVII — How do local degrees change along an adapted flag?](local-degrees.md) Compare signed primary lengths, projected covolumes and actual canonical directions.
   [Section 9](shifted-sections.md) detects failed lifts by shifting the second lattice and bounds the degree change of every fixed-rank section.
 
+- [CCXVIII — What does a projected flag forget about its Voronoi cell?](planar-voronoi.md) Recover a planar lattice from three numbers and compare a canonical transition with the actual facets.
+
 ## Topics by question
 
 | Question | Chapters |
@@ -63,7 +65,7 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 | [Crystals and quasicrystals](examples/crystals-and-quasicrystals.md) | LXXXIII–LXXXVII, CXX, CXXII |
 | [Music and composition](examples/music.md) | LXXXVIII, supplement, CLII |
 | [Exact bases and orthogonal geometry](examples/basis-geometry.md) | LXXXIX–CVII |
-| [Cells and concentration](examples/lattice-concentration.md) | CXXIII–CXXVIII, CLIII–CLIV, CLXXXVII |
+| [Cells and concentration](examples/lattice-concentration.md) | CXXIII–CXXVIII, CLIII–CLIV, CLXXXVII, CCXVIII |
 | [Sampled systems and digital filters](examples/sampled-systems.md) | DSP I–II |
 
 ## From observations to equations
@@ -285,6 +287,7 @@ mindmap
       Packing and covering
       Contact graphs and canonical filtrations
       Quantization and normalized moments
+        Planar Voronoi cells and projected quotients
       Canonical slope-stage concentration
         Effective concentration rank
     Planned lattice research
@@ -294,7 +297,7 @@ mindmap
         Discrete Gaussian concentration
         Arithmetic compatibility concentration
         Projected acceptance windows
-        Nonorthogonal Voronoi quantization
+        Covering equality for a plane and a line
         High-dimensional covering efficiency
         General lattice concentration inequalities
 ```

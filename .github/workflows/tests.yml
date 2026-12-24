@@ -344,6 +344,7 @@ jobs:
       - run: python -m lattice_filtration_equations.glue_extension
       - run: python -m lattice_filtration_equations.local_degrees
       - run: python -m lattice_filtration_equations.shifted_sections
+      - run: python -m lattice_filtration_equations.planar_examples
       - run: python -m lattice_filtration_equations.filtration_words
       - run: python -m lattice_filtration_equations.population_counts
       - run: python -m lattice_filtration_equations.rounded_roots
@@ -400,3 +401,5 @@ jobs:
         run: lake env leanchecker -v LatticeFiltration.LocalDegrees
       - name: Replay the shifted profiles and common lift lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.ShiftedProfiles LatticeFiltration.ShiftedSections
+      - name: Replay planar bisectors, polygon moments and conorm recovery
+        run: lake env leanchecker -v LatticeFiltration.PlanarBisectors LatticeFiltration.PlanarMoments LatticeFiltration.PlanarConorms

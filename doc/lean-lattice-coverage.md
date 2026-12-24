@@ -5,7 +5,8 @@
 **24 December 2026** · Original comparison with [main at 806d91b](https://github.com/kummahiih/python-lattice-filtration-equations/tree/806d91ba8de88d8989e4840a393b67ddec1b95c8).
 
 The source counts below retain that baseline. [CCXIV](tensor-grades.md),
-[CCXV](full-sections.md), [CCXVI](glue-extension.md) and [CCXVII](local-degrees.md) are subsequent work on the first four priorities.
+[CCXV](full-sections.md), [CCXVI](glue-extension.md), [CCXVII](local-degrees.md)
+and [CCXVIII](planar-voronoi.md) address the five priorities below.
 
 The strongest overlap is in **finite calculations with a supplied metric or flag**.
 Four of the ten works below have a concrete result or example we can
@@ -98,6 +99,13 @@ The resulting minimum distance is two, so unit balls touch.
 Thus the scaled lattice has covolume eight. Dividing the four-ball volume
 $\pi^2/2$ by eight gives $\pi^2/16$. This verifies the density calculation
 for this example. The bound on other packings is Li's contribution.
+
+The [CCXVIII shell check](planar-voronoi.md#9-a-separate-shell-check)
+also maps all 24 coefficient vectors to the signed two-coordinate
+roots. Its separate [planar calculation](planar-voronoi.md) evaluates
+a true nonorthogonal cell. It covers neither Endres's high-dimensional
+covering records and periodic quantizer comparison nor Graham's
+local deformation criterion. See the [primary source notes](../neighbors.md#planar-voronoi-cells-and-projected-quotients).
 
 ### An isometry and its integral numerator
 
@@ -237,10 +245,13 @@ checks the Python calculation independently.
    criterion in integer coordinates, finite differences and a sum of
    squares identity in Lean. The Smith interpretation and the sharp
    section bound for Euclidean stability are written arguments.
-5. **Next — move from one shell to one nonorthogonal cell.** First match the
-   [24 contacts](#a-packing-witness-in-four-dimensions) with the signed
-   two-coordinate roots. Then check one planar triangular Voronoi cell
-   by exact integration and a scaling test. Report its covering radius
-   and normalized second moment separately. Defer high-dimensional
-   records, global density bounds and analytic energy estimates. See the
-   [CCXVIII proposal](continuation-prompt.md#local-degrees-and-adapted-filtrations--24-december-2026).
+5. **Move from one shell to one nonorthogonal cell.** [CCXVIII](planar-voronoi.md)
+   separates the scaled contact shell from planar covering. The
+   [Lean proofs](../lean/README.md#ccxviii--planar-voronoi-cells) cover
+   all integral bisector comparisons, finite area and moment sums and
+   sorted conorm recovery. The real integration and splitting arguments
+   remain written. Independent checks use all potentially cutting
+   vectors in an explicit box and polynomial integration.
+6. **Next — compare adjacent layers.** [CCXIX proposal](continuation-prompt.md#planar-cells-and-the-next-layer)
+   asks how a nonintegral offset can preserve the covering radius of
+   a planar grade times a line while strictly improving mean error.

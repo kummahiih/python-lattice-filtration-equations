@@ -1,6 +1,6 @@
-# High-dimensional lattice cells and concentration
+# Lattice cells and concentration
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVIII, CLIII–CLIV and CLXXXVII.
+[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVIII, CLIII–CLIV, CLXXXVII and CCXVIII.
 
 123. [CXXIII — Fundamental-cell concentration in orthogonal lattices](../cell-concentration.md): Exact fractional central and boundary-layer volumes of orthogonal Voronoi cells, dimension dependence, and independent volume and inclusion–exclusion controls.
      Run `python -m lattice_filtration_equations.cell_concentration`.
@@ -36,3 +36,15 @@ See the [active research plan](../continuation-prompt.md) for subsequent distanc
      two marked subsets of its shell. Run
      [contact_graphs.py](../../src/lattice_filtration_equations/contact_graphs.py)
      with `python -m lattice_filtration_equations.contact_graphs`.
+
+## Planar cells and projected quotients
+
+218. [CCXVIII — What does a projected flag forget about its Voronoi cell?](../planar-voronoi.md)
+     Compute exact facets, deep vertices and second moments for the
+     four index-eight planes. Compare projected products and actual
+     canonical stages. Run [planar_examples.py](../../src/lattice_filtration_equations/planar_examples.py)
+     with `python -m lattice_filtration_equations.planar_examples`.
+     See the [certificate](../../src/lattice_filtration_equations/planar_voronoi.py),
+     [reference calculations](../../tests/test_planar_reference.py),
+     [regressions](../../tests/test_planar_voronoi.py) and
+     [Lean proofs](../../lean/README.md#ccxviii--planar-voronoi-cells).

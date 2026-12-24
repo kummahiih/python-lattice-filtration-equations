@@ -1,5 +1,47 @@
 # Research continuation prompt
 
+## Planar cells and the next layer
+
+**24 December 2026.** [CCXVIII](planar-voronoi.md) starts at main
+`545e87a18648b6bc2dfea320c6bdbbc6a33c0715` after
+[PR #373](https://github.com/kummahiih/python-lattice-filtration-equations/pull/373)
+on the parallel [DSP II](filter-equations.md) track. Inspect later
+commits, PRs and CI before assigning a number. Preserve DSP numbering.
+
+The index-eight half shift preserves adapted bases and projected metrics
+but lowers both squared covering radius and mean error. In rank two
+either equality with the projected product forces orthogonal integral
+splitting. The [rank-three counterexample](planar-voronoi.md#7-a-sharp-limitation-in-rank-three)
+separates the two equality tests. The
+[Lean scope](../lean/README.md#ccxviii--planar-voronoi-cells) records the
+finite results. The geometric comparison is a written proof.
+
+**Proposed CCXIX — a planar canonical grade followed by a line.**
+
+1. Start with the triangular plane, squared layer spacing 4 and offset
+   one third of the first generator plus two thirds of the second.
+   Reproduce the proper canonical plane, nonintegral orthogonal lift
+   and squared radius 5/3. Check the predicted mean 131/216 independently
+   before relying on it. Contrast the product mean 11/18.
+2. Prove a two-layer reduction first. Let H be squared spacing. Bound the
+   squared radius of a semistable planar grade strictly below H by its
+   reduced Gram and slope inequality. For normalized height s between
+   0 and 1 and planar squared distances A and B to the two translated
+   layers, compare A + Hs² with B + H(1−s)². Prove other layers cannot
+   win. Derive the crossing and integrate in height. Test the proposed
+   correction to product mean, the torus average of (A−B)² divided by 4H.
+   Characterize radius equality by differences of deep-hole classes.
+3. Prove cleared polynomial and subdivision identities in Lean. On the
+   overlap of two translated polygons A−B is affine. Use the existing
+   planar edge moments and prove completeness of the finite translate
+   list. Check against independent exact three-dimensional examples,
+   direct closest points, rational translations, basis changes and
+   degenerate overlaps. Compare typed maps on the section and quotient.
+4. Only then consider the reversed grade order and three successive
+   lines. Keep analytic deformation estimates and record searches
+   separate. Follow AGENTS.md, run the full workflow and inspect
+   GitHub rendering on the exact branch. Do not merge without approval.
+
 ## Local degrees and adapted filtrations · 24 December 2026
 
 [CCXVII](local-degrees.md) starts at main `aead4c9a65bc072244c22520748d9971ff150277`
@@ -18,7 +60,7 @@ from main `b442fdde0d34ba5f039bfb5517dbf1becf7214b7` after the parallel
 simultaneous Smith adaptation. The arithmetic certificate survives
 changes of metric. Canonical flags need their own geometric check.
 
-**Next priority — CCXVIII on nonorthogonal Voronoi covering and quantization**
+**Completed in [CCXVIII](planar-voronoi.md).** Original handoff for nonorthogonal covering and quantization
 
 1. Read the primary sources and proof limits in the [coverage map](lean-lattice-coverage.md).
    Start with the existing [packing/covering](packing-covering.md),
