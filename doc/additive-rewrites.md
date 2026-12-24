@@ -43,6 +43,15 @@ a cycle only removes tests. Simple paths suffice for the sum, for
 index gcds and for any existence question with a prescribed guard.
 With no path, even the zero state has no transport in this grammar.
 
+For distinct endpoints, assign each directed edge the intersection
+of its two vertex grids. The meet of the edge values on a path is
+then its domain, and the join over paths is $J$. Compare
+[Ghrist, Gould and Lopez, §2, Examples 2–3](https://arxiv.org/pdf/2410.00315#page=4).
+Even in a distributive lattice an individual path can fail to attain
+the join. Their path–cut duality requires distributivity for a
+universal equality. The parity example in §4 exhibits its failure
+for our subgroup operations.
+
 ## 2. Three exact tests
 
 Write $d_q=[E:L_q]$. For a prime $p$, let $V_q(p)$ be the **image**
@@ -327,6 +336,18 @@ True
 [[3, -1]]
 
 ```
+
+This order of operations also matters in data flow analysis.
+[Kam and Ullman, §4, Theorem 4 and Figure 2](https://janvitek.org/events/NEU/7580/papers/more-papers/1977-acta-kam-monotone.pdf#page=7)
+compare merging branches before a transfer with merging complete path
+results. Reverse the order on subgroups so their meet is our sum,
+and let the transfer intersect with $K$. Their nondistributivity
+test then has exactly the form of the strict inclusion above.
+[Esparza, Kiefer and Luttenberger, §8, Definition 8.1 and Proposition 8.4](https://archive.model.in.tum.de/um/bibdb/esparza/JACM-EKL.pdf#page=39)
+give a related iteration bound for subdistributive polynomial systems.
+Here the larger value has an execution witness. The two parts can
+be added before the final test because the allowed operations include
+recombination. This conclusion would fail for a choice of one path.
 
 Consequently lattice sum cannot serve as hom addition in a
 preadditive category with this composition. In particular a matrix

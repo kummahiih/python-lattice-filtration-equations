@@ -688,6 +688,14 @@ cyclic quotients and one-block filtrations. A bound on register
 dimension without a bound on the rational coefficients gives no
 compactness of rational realizations.
 
+The truncations above come from [Menken and Aşan, Example 1](https://www.ejpam.com/ejpam/article/download/1854/297#page=2)
+at $p=2$, omitting the term for $k=0$. The finite filters may change
+their numerical responses as the horizon grows. In [Tether, §§IV–V](https://people.duke.edu/~hpgavin/SystemID/References/Tether-IEEE-TAC-1970.pdf#page=3)
+a partial realization must instead match prescribed numerical Markov
+parameters. Only the accepted words must match here.
+[DSP V, §4.2](block-inverse.md#42-a-two-port-obstruction-invisible-to-scalar-annihilators)
+uses a second factorial series in a two-input example.
+
 No finite prefix can even distinguish this example from a rational
 one. More generally **every** finite compatible segment has a rational
 extension by DSP II synthesis at its last horizon and leading-zero

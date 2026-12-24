@@ -293,6 +293,13 @@ recurrence propagates agreement from tick two onwards, since the
 only possible discrepancy from tick zero has coefficient $ab$.
 Lean checks this as a relation closed under stepping (`observable_iff`).
 
+Section order also matters in finite-precision design.
+[Liu and Peled (1975), p. 464](https://doi.org/10.1109/TASSP.1975.1162714)
+optimize pole-zero pairing and section order to reduce roundoff under
+dynamic range constraints. Here arithmetic is exact. The question is
+which initial state to use after swapping two sections, and whether
+that state has integer coordinates.
+
 ### 3.2. The state map is forced
 
 We want a single map $S$ that makes the following square commute on

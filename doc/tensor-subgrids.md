@@ -230,6 +230,16 @@ lattice operations for individual calls to `Certificate.verify`.
 
 ### Relation to existing results
 
+* [Fishburn, Finite Linear Qualitative Probability](https://doi.org/10.1006/jmps.1996.0004)
+  gives a related failure after testing every deletion. For each
+  $n\ge5$ a nonrepresentable order on subsets can admit a probability
+  representation on every ground set of size $n-1$ obtained by
+  deleting one element. Here a deletion removes one level of either
+  factor and the witness specifies squared lengths on the surviving axes.
+* [Manivel, §2.3 and Example 3](https://www.mat.univie.ac.at/~slc/wpapers/s75manivel.pdf#page=11)
+  records 6,660 additive 4×4 tableaux and 457 maximal relaxations.
+  The latter satisfy an extra condition. Our total of 72,179 includes
+  all realizable weak orders with strictly ordered levels in each factor.
 * [Ullrich and Wilson, Table 1](https://three-mode.leidenuniv.nl/pdf/u/ullrichwilson1993jmp.pdf#page=3)
   report the strict totals and false positives for double cancellation.
   Taking logarithms converts the product comparisons to additive ones.
@@ -243,6 +253,9 @@ lattice operations for individual calls to `Certificate.verify`.
   gives $f(3,4)=f(4,4)=4$ for cancellation of weak orders. The present
   calculation supplies concrete lattice witnesses, category checks and
   a census with simultaneous arrivals. No priority claim is intended.
+
+See the [comparison of published counts](local-to-global.md#reading-the-published-counts)
+for the difference between the two 4×5 totals in the literature.
 
 The [Lean model](../lean/LatticeFiltration/TensorSubgrids.lean) proves
 restriction and cancellation for integer additive scores, a strict-sum

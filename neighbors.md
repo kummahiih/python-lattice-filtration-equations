@@ -187,6 +187,21 @@ of triangular minimizers are derived in the chapter. This selected
 review makes no historical novelty claim.
 
 
+## Local-to-global obstructions in tensor filtrations and digital filter cascades
+
+[Survey and source locations](doc/local-to-global.md) · [BibTeX](doc/local-to-global.bib)
+
+A 4×4 order can work after every single deletion. A cascade can be
+reordered separately at every prime. A two-input test can be realized
+through any finite horizon. In each example the choices made locally
+need not agree. The relevant comparison depends on what must agree.
+
+| Question | Closest results | Chapter |
+| --- | --- | --- |
+| Can one choice of lengths realize all comparisons? | [Scott](https://doi.org/10.1016/0022-2496%2864%2990002-1) on finite inequalities and [Black and Sanyal, Theorem 5](https://arxiv.org/pdf/2207.12221#page=4) on coherent permutation paths for strict tableaux | [CCXI](doc/tensor-subgrids.md), [CCXII](doc/tensor-cancellation.md) |
+| Can a sum of routes succeed when every path fails? | [Ghrist, Gould and Lopez, Example 3](https://arxiv.org/pdf/2410.00315#page=5) on unattained path joins and [Kam and Ullman, Theorem 4](https://janvitek.org/events/NEU/7580/papers/more-papers/1977-acta-kam-monotone.pdf#page=7) on merging before a transfer | [DSP IV](doc/arithmetic-rewrites.md), [DSP V](doc/additive-rewrites.md) |
+| Can one filter realize all the acceptance tests? | [Tether, §§IV–V](https://people.duke.edu/~hpgavin/SystemID/References/Tether-IEEE-TAC-1970.pdf#page=3) on finite numerical data and [Rond, Theorem 3.32](https://journalofsingularities.com/volume17/rond.pdf#page=44) on lifting polynomial relations | [DSP III](doc/stream-equations.md), [DSP V](doc/block-inverse.md) |
+
 ## Sampled systems and digital filters
 
 [DSP I](doc/sampled-filter.md) starts a [parallel direction](doc/examples/sampled-systems.md).
@@ -243,6 +258,16 @@ semantics, Hankel realization and essential poles](doc/block-equations.md),
 and [guarded additive programs](doc/additive-rewrites.md). The residual
 calculation gives an effective alternative to a completion argument.
 Joining guards can realize more states than a choice among paths.
+
+For cascade order, [Liu and Peled (1975)](https://doi.org/10.1109/TASSP.1975.1162714)
+optimize fixed-point roundoff. DSP IV asks whether every intermediate
+state stays integral under exact exchanges. The [route comparison](doc/local-to-global.md#when-a-sum-of-routes-succeeds)
+separates a path value from the ability to execute a sum of paths.
+
+For finite records, [Kuijper, Pinto and Polderman, Theorem 3.1](https://mathweb.ucsd.edu/~helton/MTNSHISTORY/CONTENTS/2006KYOTO/CONFERENCEWEBSITE/papers/0466.pdf#page=4)
+study polynomial kernels on one-sided trajectories over finite rings.
+The [bounded FIR test](doc/block-inverse.md#43-how-many-ticks-under-a-finite-impulse-response-promise)
+keeps the end of a record observable even when no continuation passes.
 
 The port threshold and endpoint results are derived in the chapter.
 These comparisons establish context only. Priority is unassessed.
@@ -414,6 +439,12 @@ at zero and use the integers as exponents of two to get Gram diagonals.
   covers linear orders. The closing remark discusses the extra work
   needed for ties.
 
+[Slinko, §3 and Theorem 1](https://oeis.org/A217090/a217090.pdf#page=6)
+credits the general bound on distinct comparisons to Fishburn (1997).
+[Li and Ng, p. 397](https://publi.math.unideb.hu/paper/2112/download/10_5486_PMD_2016_7547.pdf#page=9)
+also find width six on 3×6. Neither this shape nor 4×5 is a rectangular
+restriction of the other.
+
 **Follow-up.** [CCXII](doc/tensor-cancellation.md) constructs a 4×5
 example independently. Its six comparisons use every factor level.
 All nine single deletions work. The chapter translates cancellation
@@ -421,7 +452,12 @@ into category equations and reproduces the 152,933 strict realizations
 in Castillo and Labbé's table. It also examines which orders with ties
 still need six comparisons.
 
-This selective survey was checked on 23 December 2026 against papers,
+**Count discrepancy.** [Ullrich and Wilson, Table 1](https://three-mode.leidenuniv.nl/pdf/u/ullrichwilson1993jmp.pdf#page=3)
+print 152,934 for the transposed 5×4 case. The [comparison of strict
+counts](doc/local-to-global.md#reading-the-published-counts) records
+the one-order difference and separates these totals from tied orders.
+
+The tensor survey of 23 December 2026 was extended on 24 December using papers,
 preprints and publisher records. It focuses on Euclidean and Hermitian
 lattices, tensor semistability, realizable tableaux and cancellation.
 We compared statements and examples with local calculations. We did
