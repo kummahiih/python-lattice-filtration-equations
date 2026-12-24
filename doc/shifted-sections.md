@@ -386,11 +386,15 @@ objects in the new bases A and B, and in the original Hermite bases M
 and L. A to B is the diagonal inclusion. A to M and B to L are
 unimodular isometries since their Gram matrices are pulled back.
 The square asserts equality of integral maps in the two composites.
+In the term `O * C(A) * C(B, M) * C(L) * O`, the parallel middle
+objects form a set. Either print order represents the same branches.
 
 ```pycon
 >>> d, term = cases[2].diagram()
->>> print(term)
-O * C(A) * C(B, M) * C(L) * O
+>>> str(term) in ("O * C(A) * C(B, M) * C(L) * O", "O * C(A) * C(M, B) * C(L) * O")
+True
+>>> sorted((edge.source, edge.sink) for edge in term.operations)
+[('A', 'B'), ('A', 'M'), ('B', 'L'), ('M', 'L')]
 >>> d.maps['A','B'].matrix
 ((Fraction(4, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(2, 1)))
 >>> d.check_term(term), d.check_commutes(term)
