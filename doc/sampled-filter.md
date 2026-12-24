@@ -24,8 +24,8 @@ canonical filtration depends on which lattice we measure.
 
 The two-sided sampling times form the lattice $h\mathbb Z$ for $h\gt0$.
 A time offset gives a translate. A finite record uses a window of that
-grid. Taking every $m$-th sample restricts the clock to the index-$m$
-sublattice $mh\mathbb Z$ for a positive integer $m$. Timing alone says
+grid. Taking every $m$-th sample restricts the clock to the sublattice
+$mh\mathbb Z$ of index $m$ for a positive integer $m$. Timing alone says
 nothing about which amplitudes are possible.
 
 For an RC low-pass circuit, write $\tau=RC$ and let $y_j=y(jh)$.
@@ -128,7 +128,7 @@ K_N=H\mathbb Z^N,\qquad
 
 A single reading can distinguish $q^N$ cosets by its fractional part.
 This is one cyclic group, even for composite $q$. A constructive
-check uses all length-$N$ words of digits from 0 to $q-1$. Two words
+check uses all words of length $N$ with digits from 0 to $q-1$. Two words
 in the same class must agree at the first digit by reduction modulo
 $q$. Subtract that term, divide by $q$ and repeat.
 
@@ -152,14 +152,14 @@ $F_j\bmod q^j$ discards a carry. Keep the full numerator until the
 last reduction.
 
 **Duality by time reversal.** Let $J$ reverse a record. Since
-$JHJ=H^{\mathsf T}$ and $K_N^*=H^{-\mathsf T}\mathbb Z^N$, we obtain
-$T\mathbb Z^N=cJ K_N^*$. Reversing time here is an identity of
+$JHJ=H^{\mathsf T}$ and $K_N^{\ast}=H^{-\mathsf T}\mathbb Z^N$, we obtain
+$T\mathbb Z^N=cJ K_N^{\ast}$. Reversing time here is an identity of
 finite lattices, with no assertion about reversing a physical circuit.
 
 ## 4. Why these records have no intermediate canonical stage
 
 Imposing integrality on the first $j$ readings gives a descending
-chain of index-$q$ steps inside $\mathbb Z^N$. For each admissible
+chain inside $\mathbb Z^N$ with index $q$ at each step. For each admissible
 prefix, exactly one residue of the next input modulo $q$ works.
 Every subgroup in this chain has rank $N$. The proper ones are
 unsaturated. The [canonical filtration](introduction.md) uses saturated
@@ -170,7 +170,7 @@ There is a stronger statement in the ordinary Euclidean metric.
 The following proof works for any lower triangular real basis matrix
 $B$ with positive constant diagonal $d$.
 
-Take a basis of a rank-$r$ subgroup of $B\mathbb Z^N$. Use integer
+Take a basis of a subgroup of $B\mathbb Z^N$ of rank $r$. Use integer
 unimodular column operations on its coefficient vectors to obtain
 increasing first nonzero positions. This is ordinary integer echelon
 reduction by the Euclidean algorithm. Multiplication by $B$ keeps
