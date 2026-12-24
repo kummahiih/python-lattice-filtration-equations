@@ -235,8 +235,8 @@ span the full section: the lower-right triangular block is invertible,
 so a point in the first s coordinates must have all later coefficients
 zero. For the sum take HNF of the combined generators. For the
 intersection use the algebraic dual identity
-$(L\cap M)^*=L^*+M^*$, or equivalently
-$L\cap M=(L^*+M^*)^*$, where dual denotes integral linear functionals
+$(L\cap M)^{\ast}=L^{\ast}+M^{\ast}$, or equivalently
+$L\cap M=(L^{\ast}+M^{\ast})^{\ast}$, where dual denotes integral linear functionals
 and the basis is inverse transpose. The second identity follows directly
 from integrality on both summands and double duality; dualizing it gives
 the first. These operations need neither simultaneous adaptation nor a
