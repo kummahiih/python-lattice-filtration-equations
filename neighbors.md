@@ -14,6 +14,15 @@ orthogonal subspaces. In the square lattice, adding the two diagonal
 sections misses half the points. This is the same index correction that
 appears in our [degree inequality](doc/slope-source-audit.md).
 
+[CCXV](doc/full-sections.md) follows the missing cosets through a
+shared axis. In [Gu’s index lemma](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/fd20c5f3052ee6b67ca6705eae5bd2603ab1b82e/lattice-sphere-packing/lean/SpherePack/SecSubmodAux2.lean#L85-L138)
+the Gram determinant includes the square of a relative index.
+[Regev and Stephens-Davidowitz, Lemma 2.4](https://par.nsf.gov/servlets/purl/10526531#page=12)
+compare ordinary covolumes using the generated sum. Passing to the
+full section accounts for the difference. The [local Lean proof](lean/README.md#ccxv--full-sections)
+uses integral Hermite charts. The orthogonal projection estimate
+remains a written argument here.
+
 ### Filtrations and arithmetic lattices
 
 - Kevin M. Cooke, [Isometric log-unit lattices of totally real Gassmann fields](https://certxiv.org/abs/certxiv:2612.00117v2)

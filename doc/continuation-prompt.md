@@ -1,5 +1,35 @@
 # Research continuation prompt
 
+## Full sections and index · 24 December 2026
+
+[CCXV](full-sections.md) continues [CCXIV](tensor-grades.md) from
+[PR #365](https://github.com/kummahiih/python-lattice-filtration-equations/pull/365).
+The sum of two full sections can have finite index in the join.
+The [Lean proof](../lean/README.md#ccxv--full-sections) counts cosets
+and derives the squared-index factor. The executable chapter separates
+projection from index, gives a sharp bound on score deficits and shows
+that changing the integral lattice can reverse the canonical order.
+
+**Next priority — extension of block isometries through glue.** Start
+with [joint projectors](joint-projectors.md), the [coverage map](lean-lattice-coverage.md#what-to-process-next)
+and Cooke's [claim map](https://github.com/kmcooke22/Paper-B-Lean/blob/3c7c62a1efe1ffa25c35f7789051a2364b3cbbd7/CLAIMS.md).
+Keep the log-unit counting theorem external.
+
+1. For a supplied isometry of two block sums, choose a common positive
+   denominator clearing both enlargements. In Lean, model each enlargement
+   as the inverse image of a subgroup of the block sum modulo that
+   denominator, after scaling. Prove that the rational extension carries
+   one enlargement **onto** the other exactly when the induced map takes
+   the source subgroup onto the target. State the integrality, inverse
+   and metric hypotheses separately.
+2. Compare the finite test with direct integral basis transport in both
+   directions. In the square enlarged by half the first axis, accept a
+   sign flip and reject a swap. Accept the swap with the other enlargement
+   as target. Check the index against the subgroup order, then vary the
+   common denominator. A matching order alone cannot identify the subgroup.
+3. Only then proceed to [adapted degrees at one prime](one-prime-flags.md),
+   followed by the triangular Voronoi cell in the [research order](../README.md#research-directions).
+
 ## Tensor filtrations · 24 December 2026
 
 [CCXIV](tensor-grades.md) computes the jumps from supplied quotient
@@ -7,10 +37,8 @@ ranks and squared covolumes. A rank-six block and a rank-one block
 enter together. Two nonorthogonal tensor examples then separate the
 determinant calculation from the semistability check.
 
-Next in the [research order](../README.md#research-directions) is the
-[full-section index correction](lean-lattice-coverage.md#full-sections-and-index).
-Prove the determinant change under saturation, then test the two plane
-examples again after adding a shared axis.
+[CCXV](full-sections.md) takes up the two plane comparisons and
+adds a shared axis.
 
 ## Tensor products of sieve probability roots · 23 December 2026
 

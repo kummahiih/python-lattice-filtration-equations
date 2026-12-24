@@ -2,7 +2,10 @@
 
 [Research neighbors](../neighbors.md#ai-assisted-lattice-research-with-lean-proofs) · [Local Lean scope](../lean/README.md) · [Priorities](#what-to-process-next)
 
-**24 December 2026** · Compared with [main at 806d91b](https://github.com/kummahiih/python-lattice-filtration-equations/tree/806d91ba8de88d8989e4840a393b67ddec1b95c8).
+**24 December 2026** · Original comparison with [main at 806d91b](https://github.com/kummahiih/python-lattice-filtration-equations/tree/806d91ba8de88d8989e4840a393b67ddec1b95c8).
+
+The source counts below retain that baseline. [CCXIV](tensor-grades.md)
+and [CCXV](full-sections.md) are subsequent work on the first two priorities.
 
 The strongest overlap is in **finite calculations with a supplied metric or flag**.
 Four of the ten works below have a concrete result or example we can
@@ -61,6 +64,17 @@ Using just the generated sum in place of the full section would replace
 the second left side by four and hide the strict inequality.
 [Orthogonal decomposition](orthogonal-decomposition.md) rejects that
 pair as a basis of the square lattice.
+
+**CCXV update.** [The shared-axis example](full-sections.md#two-planes-sharing-an-axis)
+keeps the ratio at four with a rank-one intersection. Gu's
+[external index lemma](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/fd20c5f3052ee6b67ca6705eae5bd2603ab1b82e/lattice-sphere-packing/lean/SpherePack/SecSubmodAux2.lean#L85-L138)
+handles independent spanning lattice vectors. The new
+[local coordinate proof](../lean/LatticeFiltration/FullSections.lean)
+starts from two subgroups spanning the proposed join over the rationals
+and derives the squared-index change. The
+[Python calculation](../src/lattice_filtration_equations/full_sections.py)
+also checks projection for overlapping and oblique sections. The real
+submodularity theorem remains external.
 
 ### A packing witness in four dimensions
 
@@ -205,23 +219,13 @@ whether a small independent example can detect a mistake. Each step
 starts with a Lean statement of the invariant and its assumptions, then
 checks the Python calculation independently.
 
-1. **Merge equal tensor grades.** Given ranks and exact weights, prove
-   that each pair contributes the product of its ranks once and that
-   merged ranks sum to the product of total ranks. Compare with
-   [the tie test](#one-jump-for-a-tie). Add repeated ranks, then check
-   a supplied nonorthogonal block with an independent stability certificate.
-   Keep general adelic semistability external.
-   **Progress since the comparison above.** [CCXIV](tensor-grades.md)
-   proves the rank identities in Lean for supplied weights and checks
-   both a nonorthogonal flag and a failed prediction in Python.
-2. **Prove the full-section index correction.** Identify the saturated
-   sum with the full section under the spanning hypotheses. Derive
-   the determinant factor for finite index before using the conditional
-   degree inequality. Require both [plane controls](#full-sections-and-index)
-   and a three-block case with nonzero intersection. For example, append
-   a unit axis to the plane and include that axis in both subsets. The
-   squared ratio must stay at four for the diagonal pair.
-3. **Check extension from blocks to a larger lattice.** For a supplied
+1. **Merge equal tensor grades.** [CCXIV](tensor-grades.md) proves rank
+   conservation for supplied weights and checks a nonorthogonal flag
+   and a failed prediction. General adelic semistability stays external.
+2. **Prove the full-section index correction.** [CCXV](full-sections.md)
+   derives the determinant factor, checks both plane examples with and
+   without a shared axis and separates the two sources of degree gain.
+3. **Next — extend block isometries through glue.** For a supplied
    finite-index inclusion, prove that a block isometry extends exactly
    when its induced map on the ambient quotient carries the specified
    glue subgroup onto the target subgroup. Use a common denominator
