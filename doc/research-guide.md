@@ -19,8 +19,13 @@ identification and relates state cost to the clocked character groups.
 Compare [arithmetic contexts and cost models](stream-equation-neighbors.md).
 [DSP IV](arithmetic-rewrites.md) gives exact integral route and cut
 certificates, necessary detours, valuation-sort connectivity at one
-prime and the endpoint-domain join theorem. [Next experiments](examples/sampled-systems.md#next-experiments)
-start with multi-input realization modules and guarded extraction.
+prime and the endpoint-domain join theorem.
+[DSP V](block-inverse.md) reconstructs an equation from a polynomial
+basis and one boundary. Compare [numerical realization](block-equations.md)
+with [minimum observation width](block-characters.md), then
+[split and recombine a state](additive-rewrites.md).
+[Next experiments](examples/sampled-systems.md#next-experiments)
+start with minimum arithmetic state and changes of clock.
 
 <a name="tensor-filtrations-and-full-sections"></a>
 
@@ -74,7 +79,7 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 | [Music and composition](examples/music.md) | LXXXVIII, supplement, CLII |
 | [Exact bases and orthogonal geometry](examples/basis-geometry.md) | LXXXIX–CVII |
 | [Cells and concentration](examples/lattice-concentration.md) | CXXIII–CXXVIII, CLIII–CLIV, CLXXXVII, CCXVIII–CCXIX |
-| [Sampled systems and digital filters](examples/sampled-systems.md) | DSP I–III |
+| [Sampled systems and digital filters](examples/sampled-systems.md) | DSP I–V |
 
 ## From observations to equations
 

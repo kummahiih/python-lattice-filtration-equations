@@ -186,6 +186,47 @@ lake build
 lake env leanchecker -v LatticeFiltration.ArithmeticRewrites
 ```
 
+## DSP V — Multiple inputs
+
+[The chapter](../doc/block-inverse.md) uses four standard-library
+modules. All four are built and replayed in CI.
+
+- [BlockEquations](LatticeFiltration/BlockEquations.lean) uses finite
+  rational matrices. It proves additivity, unique trajectories,
+  restart of state and output, and convolution formulas for arbitrary
+  initial state.
+- [BlockCharacters](LatticeFiltration/BlockCharacters.lean) checks block
+  delay, nilpotence, the terminal polar test and an inclusion criterion
+  at a stable first image. `correct_lifts` and `uniform_classes` build
+  coherent character tuples given commuting surjections and the
+  finite quotient lifting step.
+- [BlockInverse](LatticeFiltration/BlockInverse.lean) proves persistence
+  of equality of consecutive reachable sets. `Relation.splice`
+  constructs a return path with unchanged first input under a
+  plateau and difference closure. `Tower.extend` and `Tower.lift`
+  give coherent lifts under head stabilization. For an accepted
+  action on constant blocks with injective constant map spanning
+  the required heads, `Witness.recur`, `determine`, `Witness.range`
+  and `Witness.unique` give peeling, finite determination and unique
+  convolution coordinates. Interpreting this as a module basis also
+  uses linearity of the action.
+- [AdditiveRewrites](LatticeFiltration/AdditiveRewrites.lean) proves
+  endpoint soundness, containment in closed tables, the span test
+  given an annihilating product, lifting by integral recombination,
+  binary superposition and the parity example including failure of
+  a clock-compatible split.
+
+Finite duality, the Noetherian and polynomial arguments, matrix
+normal forms, realization costs, denominator and localization results,
+canonical geometry and search termination remain written mathematics.
+These proofs do not certify the graph compiler or Python algorithms.
+See [runnable modules and independent tests](../doc/examples/sampled-systems.md).
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.BlockEquations LatticeFiltration.BlockCharacters LatticeFiltration.BlockInverse LatticeFiltration.AdditiveRewrites
+```
+
 ## Divisibility walk paper
 
 The [minimization follow-up](../doc/divisibility-minimum.md) has its own

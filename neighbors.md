@@ -236,6 +236,14 @@ linear realizations and conditional equality to the actual connector
 algebra. Local path feasibility does not imply a single global route;
 the sum of path domains nevertheless recovers the endpoint domain.
 
+[DSP V](doc/block-inverse.md) recovers ordered multiple-input equations
+from all finite acceptance tests. Compare [graphical and behavioral
+semantics, Hankel realization and essential poles](doc/block-equations.md),
+[finite characters, Fitting ideals and canonical flags](doc/block-characters.md)
+and [guarded additive programs](doc/additive-rewrites.md). The residual
+calculation gives an effective alternative to a completion argument.
+Joining guards can realize more states than a choice among paths.
+
 The port threshold and endpoint results are derived in the chapter.
 These comparisons establish context only. Priority is unassessed.
 

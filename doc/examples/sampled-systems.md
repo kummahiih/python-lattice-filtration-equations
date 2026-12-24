@@ -32,6 +32,11 @@ initial state, observation and metric before computing a filtration.
    and necessary detours, and recover the endpoint domain by a sum of path grids.
    [Sources and comparison](../arithmetic-rewrite-neighbors.md) · [Lean](../../lean/README.md#dsp-iv--arithmetic-rewrites)
 
+5. [DSP V — Which multiple-input category equations realize prescribed arithmetic behavior?](../block-inverse.md)
+   Recover an equation from a finite boundary, minimize its observed
+   width and compare single, parallel and nested state rewrites.
+   [Ordered interfaces](../block-equations.md) · [Characters, indices and geometry](../block-characters.md) · [Additive rewrites](../additive-rewrites.md) · [Lean](../../lean/README.md#dsp-v--multiple-inputs)
+
 | Run with `python -m lattice_filtration_equations.` followed by | Source | Independent checks |
 | --- | --- | --- |
 | `filter_equations` | [Wiring and feedback](../../src/lattice_filtration_equations/filter_equations.py) | [Signals and state](../../tests/test_filter_equations.py) |
@@ -40,6 +45,10 @@ initial state, observation and metric before computing a filtration.
 | `stream_equations` | [Rational equations](../../src/lattice_filtration_equations/stream_equations.py) | [Transfer certificates](../../tests/test_stream_equations.py) |
 | `stream_synthesis` | [Uniform inverse](../../src/lattice_filtration_equations/stream_synthesis.py) | [Polar and congruence checks](../../tests/test_stream_synthesis.py) |
 | `arithmetic_rewrites` | [Route certificates and domains](../../src/lattice_filtration_equations/arithmetic_rewrites.py) | [Independent observability and graph checks](../../tests/test_arithmetic_rewrites.py) |
+| `block_equations` | [State equations and ordered wiring](../../src/lattice_filtration_equations/block_equations.py) | [Independent recurrence and rank](../../tests/test_block_equations.py) |
+| `block_characters` | [Characters and output compression](../../src/lattice_filtration_equations/block_characters.py) | [Residues and canonical directions](../../tests/test_block_characters.py) |
+| `block_inverse` | [Uniform reconstruction](../../src/lattice_filtration_equations/block_inverse.py) | [Syzygies and terminal reach](../../tests/test_block_inverse.py) |
+| `additive_rewrites` | [Guarded parallel execution](../../src/lattice_filtration_equations/additive_rewrites.py) | [Residue closure and restart](../../tests/test_additive_rewrites.py) |
 
 The [swap solver](../../src/lattice_filtration_equations/stream_swaps.py)
 runs in DSP III with [independent state tests](../../tests/test_stream_swaps.py).
@@ -55,14 +64,16 @@ runs in the chapter doctests and has [permutation checks](../../tests/test_secti
 
 ## Next experiments
 
-1. **DSP V — Several inputs.** Find the matrix analogue of a polynomial
-   generator and test whether the minimum register and channel counts
-   remain simultaneously attainable.
-2. **DSP VI — Change the sampling clock.** Formalize the changing-pole
+1. **DSP VI — Minimum arithmetic state.** Combine the essential pole
+   obstruction with boundary costs. Determine when the two lower
+   bounds account for all registers.
+2. **Change the sampling clock.** Formalize the changing-pole
    index recurrence in DSP I. Compare one input held for two ticks with
    independent inputs observed every second tick. Check whether the
    residual of an internal hold is observable.
-3. **Quantized state.** Fix a rounding rule with ties, find the smallest
+3. **Nested rewrites.** Minimize the cost of a derivation subject to
+   input, update, filtration and metric requirements.
+4. **Quantized state.** Fix a rounding rule with ties, find the smallest
    failure of additivity and test whether a periodic family of cosets
    describes the accepted inputs.
 
