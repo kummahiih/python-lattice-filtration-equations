@@ -338,6 +338,7 @@ jobs:
       - run: python -m lattice_filtration_equations.tensor_grades
       - run: python -m lattice_filtration_equations.full_sections
       - run: python -m lattice_filtration_equations.glue_extension
+      - run: python -m lattice_filtration_equations.sampled_filter
       - run: python -m lattice_filtration_equations.filtration_words
       - run: python -m lattice_filtration_equations.population_counts
       - run: python -m lattice_filtration_equations.rounded_roots

@@ -99,4 +99,33 @@ theorem port_energy (p q u y v g : Int) (hv : q*v = q*u + p*y)
   rw [hg, hu]
   grind
 
+/-- In the integral two-port relation the coefficients of (q,0), (-p,q)
+are exchanged when the outgoing pair is read in the order (g,v). -/
+theorem integral_ports_iff {p q : Int} (h : CoprimeWitness p q) (hq : q ≠ 0)
+    (u y v g : Int) :
+    (q*v = q*u + p*y ∧ q*g = q*y - p*v) ↔
+      ∃ a b : Int, u = q*a - p*b ∧ y = q*b ∧ g = q*b - p*a ∧ v = q*a := by
+  constructor
+  · rintro ⟨hv,hg⟩
+    have ey : p*y = q^1*(v-u) := by rw [Int.pow_one]; grind
+    have ev : p*v = q^1*(y-g) := by rw [Int.pow_one]; grind
+    obtain ⟨b,hb⟩ := cancel_power h ey
+    obtain ⟨a,ha⟩ := cancel_power h ev
+    rw [Int.pow_one] at hb ha
+    refine ⟨a,b,?_,hb,?_,ha⟩
+    · apply Int.eq_of_mul_eq_mul_left hq
+      rw [ha,hb] at hv
+      grind
+    · apply Int.eq_of_mul_eq_mul_left hq
+      rw [ha,hb] at hg
+      grind
+  · rintro ⟨a,b,rfl,rfl,rfl,rfl⟩
+    constructor <;> grind
+
+/-- Binary Gram determinant minus the squared norm squared of the sum.
+Its sign is the sign of 5p-3q for 0 < p < q. -/
+theorem port_gap (p q : Int) :
+    q*q*(q*q-p*p) - (2*q*(q-p))*(2*q*(q-p)) =
+      q*q*(q-p)*(5*p-3*q) := by grind
+
 end LatticeFiltration.SampledFilter
