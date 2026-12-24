@@ -1,4 +1,4 @@
-"""CCXVII. Exact record and port lattices of a sampled one-pole filter.
+"""DSP I. Exact record and port lattices of a sampled one-pole filter.
 
 A sample is an integer in units of one input step. The initial state is
 zero and the state is never rounded. Basis vectors are returned as rows.
@@ -109,6 +109,21 @@ class OnePole:
         return ((q*q, -p*q), (-p*q, q*q))
 
 
+def record_indices(sections: Iterable[OnePole]) -> tuple[int, int]:
+    """Indices for integral last state and integral whole trace, respectively.
+
+    The pole can change from one held interval to the next. The empty
+    experiment imposes no conditions. No signal enumeration is needed.
+    """
+    endpoint = trace = 1
+    for section in sections:
+        if not isinstance(section, OnePole):
+            raise ValueError("expected one OnePole per sample")
+        endpoint = section.q * (endpoint // gcd(section.p, endpoint))
+        trace *= section.q
+    return endpoint, trace
+
+
 def main() -> None:
     from . import canonical_filtration, filtration_equations
 
@@ -120,6 +135,7 @@ def main() -> None:
         stages = canonical_filtration(section.port_gram())
         print("pole", section.pole, "port ranks", tuple(s.rank for s in stages),
               filtration_equations(stages).chain)
+    print("endpoint and trace indices", record_indices((half, OnePole(2, 3))))
 
 
 if __name__ == "__main__":

@@ -4,6 +4,14 @@
 
 For the next experiment, check the [continuation prompt](continuation-prompt.md) against recent changes. The [coverage map](lean-lattice-coverage.md) distinguishes results in the original papers from the finite statements proved or tested here.
 
+## Parallel direction — sampled systems and digital filters
+
+[DSP I](sampled-filter.md) derives a one-pole filter from a held-input
+RC equation. Complete records have one canonical jump, while the
+weighted lattice of port pairs can acquire a canonical line.
+[Next experiments](examples/sampled-systems.md#next-experiments) compare
+state observations, clock changes and rounding.
+
 <a name="tensor-filtrations-and-full-sections"></a>
 
 ## Tensor filtrations, full sections and finite glue
@@ -47,6 +55,7 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 | [Music and composition](examples/music.md) | LXXXVIII, supplement, CLII |
 | [Exact bases and orthogonal geometry](examples/basis-geometry.md) | LXXXIX–CVII |
 | [Cells and concentration](examples/lattice-concentration.md) | CXXIII–CXXVIII, CLIII–CLIV, CLXXXVII |
+| [Sampled systems and digital filters](examples/sampled-systems.md) | DSP I |
 
 ## From observations to equations
 
@@ -180,6 +189,10 @@ mindmap
       Duality and subquotients
       Parametric families and symmetry
       Flags and tensor powers
+    Sampled systems and digital filters
+      Held inputs and time grids
+      Integral records and endpoint indices
+      Weighted port reflections
     Symbolic category equations
       Typed lattice maps
       Ordered-kernel transformation certificates

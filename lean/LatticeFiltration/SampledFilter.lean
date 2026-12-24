@@ -1,7 +1,7 @@
 import Std.Tactic
 
 /-!
-CCXVII. Integer arithmetic for a held-input one-pole filter.
+DSP I. Integer arithmetic for a held-input one-pole filter.
 Lists are newest first, so dropping the head removes the last time step.
 We assume an explicit Bézout identity. No analysis or rounding model.
 -/
