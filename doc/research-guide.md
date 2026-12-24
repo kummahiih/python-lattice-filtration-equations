@@ -35,6 +35,8 @@ Read CCX–CCXIII to see how to test proposed stages. CCXIV and CCXV explain two
 - [CCXVII — How do local degrees change along an adapted flag?](local-degrees.md) Compare signed primary lengths, projected covolumes and actual canonical directions.
   [Section 9](shifted-sections.md) detects failed lifts by shifting the second lattice and bounds the degree change of every fixed-rank section.
 
+- [CCXVIII — What does a projected flag forget about its Voronoi cell?](planar-voronoi.md) Recover a planar lattice from three numbers and compare a canonical transition with the actual facets.
+
 ## Topics by question
 
 | Question | Chapters |
@@ -54,7 +56,7 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 | [Canonical filtrations and exact maps](examples/filtrations-and-maps.md) | I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI |
 | [Parametric families and symmetry](examples/parametric-families.md) | IX–XII |
 | [Incidence and deduction](examples/incidence-deduction.md) | XIII–XXI |
-| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXVII |
+| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXVIII |
 | [Slopes, degrees and duality](examples/slopes-and-duality.md) | XXX–XLVI |
 | [Gaussian mass and estimates](examples/gaussian-estimates.md) | XLVII–L |
 | [Module lattices and metric identities](examples/module-lattices.md) | LI–LXIII |
@@ -285,6 +287,7 @@ mindmap
       Packing and covering
       Contact graphs and canonical filtrations
       Quantization and normalized moments
+        Planar Voronoi cells and projected quotients
       Canonical slope-stage concentration
         Effective concentration rank
     Planned lattice research
@@ -294,7 +297,7 @@ mindmap
         Discrete Gaussian concentration
         Arithmetic compatibility concentration
         Projected acceptance windows
-        Nonorthogonal Voronoi quantization
+        Covering equality for a plane and a line
         High-dimensional covering efficiency
         General lattice concentration inequalities
 ```

@@ -1,3 +1,5 @@
+import LatticeFiltration.PlanarBisectors
+import LatticeFiltration.PlanarConorms
 import LatticeFiltration.ShiftedSections
 import LatticeFiltration.LocalDegrees
 import LatticeFiltration.GlueExtension

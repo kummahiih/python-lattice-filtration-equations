@@ -643,4 +643,4 @@ lake build
 lake env leanchecker -v LatticeFiltration.LocalDegrees
 ```
 
-Continue with [Section 9 on shifted sums and adapted Smith bases](shifted-sections.md), then the [CCXVIII proposal — nonorthogonal Voronoi covering and quantization](continuation-prompt.md#local-degrees-and-adapted-filtrations--24-december-2026).
+Continue with [Section 9 on shifted sums and adapted Smith bases](shifted-sections.md), then [CCXVIII on planar Voronoi covering and quantization](planar-voronoi.md).

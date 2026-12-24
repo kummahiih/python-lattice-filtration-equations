@@ -287,3 +287,9 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      Compare [section indices](../../tests/test_shifted_sections.py),
      [canonical stages and typed squares](../../tests/test_shifted_geometry.py)
      and [Lean proof scope](../../lean/README.md#shifted-sections).
+
+218. [CCXVIII — Planar Voronoi cells and projected flags](../planar-voronoi.md)
+     Check the reduction square and compare integral lifts on the same
+     inclusion and quotient graph. Run [planar_examples.py](../../src/lattice_filtration_equations/planar_examples.py)
+     with `python -m lattice_filtration_equations.planar_examples`.
+     See the [cell calculations and independent tests](lattice-concentration.md#planar-cells-and-projected-quotients).
