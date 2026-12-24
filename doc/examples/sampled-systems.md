@@ -2,9 +2,10 @@
 
 [Library application examples](../../README.md#library-application-examples) · [Research directions](../../README.md#research-directions) · [Primary sources](../../neighbors.md#sampled-systems-and-digital-filters)
 
-This parallel direction asks which discrete groups survive sampling,
-filtering and projection. Specify the clock, amplitude units, initial
-state, observation and metric before computing a canonical filtration.
+This parallel direction studies category equations through digital
+filters. Which equations have unique signal solutions? Which rewrites
+respect arithmetic and geometry? Specify the clock, amplitude units,
+initial state, observation and metric before computing a filtration.
 
 ## Worked chapter
 
@@ -15,6 +16,20 @@ state, observation and metric before computing a canonical filtration.
    Run `python -m lattice_filtration_equations.sampled_filter`.
    [Python](../../src/lattice_filtration_equations/sampled_filter.py) · [Tests](../../tests/test_sampled_filter.py) · [Lean](../../lean/README.md#dsp-i--sampled-filters)
 
+2. [DSP II — Digital lattice filters as category equations](../filter-equations.md)
+   Wire and solve a feedback equation, interchange sections and
+   reconstruct reflection stages. The output can hide a change of flag.
+   [Inverse problem](../delay-filtration.md) · [Literature and comparison](../filter-equation-neighbors.md) · [Lean](../../lean/README.md#dsp-ii--filter-equations)
+
+| Run with `python -m lattice_filtration_equations.` followed by | Source | Independent checks |
+| --- | --- | --- |
+| `filter_equations` | [Wiring and feedback](../../src/lattice_filtration_equations/filter_equations.py) | [Signals and state](../../tests/test_filter_equations.py) |
+| `reflection_equations` | [Analysis and synthesis](../../src/lattice_filtration_equations/reflection_equations.py) | [Reflection tests](../../tests/test_reflection_equations.py) |
+| `delay_filtration` | [From a lattice to an equation](../../src/lattice_filtration_equations/delay_filtration.py) | [Character counts](../../tests/test_delay_filtration.py) |
+
+The [section order solver](../../src/lattice_filtration_equations/section_order.py)
+runs in the chapter doctests and has [permutation checks](../../tests/test_section_order.py).
+
 | Object | What varies | Question answered in DSP I |
 | --- | --- | --- |
 | Sampling times | Clock spacing | What index does decimation give? |
@@ -24,22 +39,24 @@ state, observation and metric before computing a canonical filtration.
 
 ## Next experiments
 
-1. **Two state variables.** Cascade two rational first-order sections.
-   Compare the lattice of words with integral final state to the one
-   with an integral state at every time. First prove a denominator-cleared
-   condition in Lean for one backward step. Check short words by
-   enumerating fractional states independently and compute invariant
-   factors of the two quotients. Include a repeated pole and two
-   different poles. A scalar output can hide part of the state.
-2. **Change the sampling clock.** Formalize the changing-pole index
-   recurrence in DSP I. Compare holding one input for two ticks with
-   allowing two independent inputs and observing every second output.
-   Give both experiments the same clock at the output. Determine which
-   index detects the difference.
-3. **Quantized state.** Fix an exact rounding rule, including ties,
-   and exhibit the smallest failure of additivity. Test whether a
-   periodic family of cosets describes the accepted inputs. State
-   separately any result requiring infinite amplitude range.
+1. **DSP III — One equation for all horizons.** Given a compatible
+   family of admissible lattices, decide whether one finite rational
+   circuit realizes every member. Compare a bank synthesized separately
+   at each length with the least number of channels and registers for
+   one streaming realization. Begin with two poles and a repeated pole.
+   See the [proof tasks](../continuation-prompt.md#parallel-direction--sampled-systems-and-digital-filters).
+2. **DSP IV — Rewriting with state constraints.** Determine whether
+   adjacent section interchanges admit a route keeping every intermediate
+   state integral. Compare with the endpoint map and the two three-swap
+   paths. Separate state constraints during rewriting from those during
+   execution.
+3. **DSP V — Change the sampling clock.** Formalize the changing-pole
+   index recurrence in DSP I. Compare one input held for two ticks with
+   independent inputs observed every second tick. Check whether the
+   residual of an internal hold is observable.
+4. **Quantized state.** Fix a rounding rule with ties, find the smallest
+   failure of additivity and test whether a periodic family of cosets
+   describes the accepted inputs.
 
 These are proposed experiments. The [main research sequence](../lean-lattice-coverage.md#what-to-process-next)
 continues independently.
