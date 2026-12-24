@@ -8,6 +8,9 @@ The filtration work is inspired by Anthropic's November 2026 [lattice research](
 
 ## Research papers
 
+The [research neighbors](neighbors.md#ai-assisted-lattice-research-with-lean-proofs) page surveys recent AI-assisted lattice research with Lean proofs.
+The [coverage map](doc/lean-lattice-coverage.md) compares ten works with the library's Lean proofs and Python examples and lists [research priorities](doc/lean-lattice-coverage.md#what-to-process-next).
+
 | Paper | certXiv | Zenodo DOIs | Companion code |
 | --- | --- | --- | --- |
 | [Canonical filtrations of dyadic sieve probability roots](paper/root-tower/README.md) | [2612.00136v2](https://certxiv.org/abs/certxiv:2612.00136v2) | v2 [10.5281/zenodo.25516844](https://doi.org/10.5281/zenodo.25516844) | [Lean and Python](https://github.com/kummahiih/lattice-root-probability-prime-sieve/tree/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f) |
@@ -203,11 +206,12 @@ mindmap
 - [Canonical filtrations and exact lattice maps](doc/examples/filtrations-and-maps.md) — I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI
 - [Parametric families and symmetry](doc/examples/parametric-families.md) — IX–XII
 - [Incidence relations and equation deduction](doc/examples/incidence-deduction.md) — XIII–XXI
-- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCXIII
+- [Categorical foundations and equation solving](doc/examples/categorical-foundations.md) — XXII–XXIX, CLV–CLXXIII, CXCVIII–CCXIV
   - [CCX — Which tensor stages do the factor filters predict?](doc/tensor-filters.md) Try two diagonal factors and test all 197 candidate flags on a three-by-three grid.
   - [CCXI — Are 3×3 checks enough for a tensor filtration?](doc/tensor-subgrids.md) Try a 4×4 table that becomes possible after deleting any row or column.
   - [CCXII — Which tensor filtrations are possible on a finite grid?](doc/tensor-cancellation.md) Prove a necessary and sufficient rule by induction, then apply it to three factors and to a 4×5 grid.
   - [CCXIII — What do tensors reveal about sieve probability roots?](doc/sieve-tensors.md) Read several bits from one flag and compare jump lattices on independent and shared events.
+  - [CCXIV — How do equal slopes merge in a tensor filtration?](doc/tensor-grades.md) Count seven directions in one jump and test a nonorthogonal flag.
 - [Boundary values and integer lattices](doc/examples/categorical-foundations.md#boundary-values-and-integer-lattices) — CLXXIV–CLXXVI
 - [Signed Fourier samples and record lattices](doc/examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) — CLXXVII–CLXXXIII
 - [Random walks and port lattices](doc/examples/categorical-foundations.md#random-walks-and-port-lattices) — CLXXXIV–CLXXXVI, CXCII
@@ -312,6 +316,14 @@ residual risks. [AGENTS.md](AGENTS.md) links the research and security guidance
 for contributors and coding agents.
 
 ## Research directions
+
+The [coverage map](doc/lean-lattice-coverage.md#what-to-process-next) proposes this order for work on the AI-assisted lattice papers.
+
+1. **[Tensor filtrations](doc/tensor-grades.md)** — CCXIV merges equal slopes for supplied grades, counts ranks and checks a nonorthogonal example.
+2. **[Full sections and index](doc/lean-lattice-coverage.md#full-sections-and-index)** — Next, prove how saturation changes the determinant of a sum.
+3. **[Extending block isometries](doc/joint-projectors.md)** — Use the index calculation to test which maps preserve the glue subgroup of a larger lattice.
+4. **[Local degrees](doc/one-prime-flags.md)** — Compare degree shifts with direct index calculations at one prime in an adapted basis.
+5. **[Covering and quantization](doc/quantization.md)** — Verify the 24 contacts, then compute the covering radius and normalized second moment of a nonorthogonal planar cell.
 
 [Questions to try](research/questions.md) · [Observations](research/observations.md) · [Connections](research/connections.md) · [Failed ideas](research/failures.md)
 

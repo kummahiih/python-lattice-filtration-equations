@@ -211,6 +211,9 @@ checks the Python calculation independently.
    [the tie test](#one-jump-for-a-tie). Add repeated ranks, then check
    a supplied nonorthogonal block with an independent stability certificate.
    Keep general adelic semistability external.
+   **Progress since the comparison above.** [CCXIV](tensor-grades.md)
+   proves the rank identities in Lean for supplied weights and checks
+   both a nonorthogonal flag and a failed prediction in Python.
 2. **Prove the full-section index correction.** Identify the saturated
    sum with the full section under the spanning hypotheses. Derive
    the determinant factor for finite index before using the conditional

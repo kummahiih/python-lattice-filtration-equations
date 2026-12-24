@@ -1,5 +1,17 @@
 # Research continuation prompt
 
+## Tensor filtrations · 24 December 2026
+
+[CCXIV](tensor-grades.md) computes the jumps from supplied quotient
+ranks and squared covolumes. A rank-six block and a rank-one block
+enter together. Two nonorthogonal tensor examples then separate the
+determinant calculation from the semistability check.
+
+Next in the [research order](../README.md#research-directions) is the
+[full-section index correction](lean-lattice-coverage.md#full-sections-and-index).
+Prove the determinant change under saturation, then test the two plane
+examples again after adding a shared axis.
+
 ## Tensor products of sieve probability roots · 23 December 2026
 
 [CCXIII](sieve-tensors.md) recovers the bits of independent marked

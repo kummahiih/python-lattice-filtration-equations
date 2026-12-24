@@ -249,3 +249,12 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.sieve_tensors`.
      See the [integer checks](../../tests/test_sieve_tensors.py)
      and [Lean proofs](../../lean/README.md#ccxiii--sieve-tensors).
+
+214. [CCXIV — How do equal slopes merge in a tensor filtration?](../tensor-grades.md)
+     Compute the jumps from quotient ranks and squared covolumes.
+     Check a rank-12 tensor directly and compare two flags with the
+     same determinants but different semistability results.
+     Run the [example](../../src/lattice_filtration_equations/tensor_grades.py)
+     with `python -m lattice_filtration_equations.tensor_grades`.
+     See the [tests](../../tests/test_tensor_grades.py)
+     and [Lean proofs](../../lean/README.md#ccxiv--tensor-grades).
