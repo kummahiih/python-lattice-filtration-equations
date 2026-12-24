@@ -380,3 +380,5 @@ jobs:
         run: lake env leanchecker -v LatticeFiltration.Sieve.TensorReadout LatticeFiltration.Sieve.TensorMeans LatticeFiltration.Sieve.TensorDiagonal
       - name: Replay the tensor grade lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.TensorGrades
+      - name: Replay the full section and index lemmas in the Lean kernel
+        run: lake env leanchecker -v LatticeFiltration.FullSections
