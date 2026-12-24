@@ -1511,3 +1511,24 @@ gives the geometric interpretation, the equal-deficit family and the
 extension to several sections. The real spanning and projection arguments,
 logarithmic scores, filtration results and Python execution are outside
 the Lean proofs.
+
+
+## CCXVI — Finite glue extension
+
+[GlueExtension.lean](LatticeFiltration/GlueExtension.lean) works in
+finite-indexed integer coordinates with a numerator subgroup containing
+every denominator multiple. Its setoid quotient retains the embedding.
+The preimage theorem recovers the numerator from the quotient image.
+A supplied bijective integer-linear map induces a bijection on quotients;
+preservation, transport and onto-image equivalences follow by quotient
+induction. Coordinate remainders give bounded representatives for a
+positive denominator. Rescaling injects congruence classes and transports
+both numerator subgroups, and the finite-list criterion derives equality
+from inclusion and equal cardinality without assuming equality.
+
+[CCXVI](../doc/glue-extension.md) applies these results to lattices.
+Rational extension and metric preservation are written proofs, as are
+the orbit, prime and degree-shift laws. The Gram-index proof is CCXV
+(in a different coordinate representation). No formal link between
+these representations or to the Python implementation is asserted.
+Cooke's actual field-unit generation and isometry counts stay external.

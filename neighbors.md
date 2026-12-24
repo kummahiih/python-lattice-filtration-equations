@@ -28,8 +28,11 @@ remains a written argument here.
 - Kevin M. Cooke, [Isometric log-unit lattices of totally real Gassmann fields](https://certxiv.org/abs/certxiv:2612.00117v2)
   (22 December, v2). Which maps on orthogonal blocks extend through the
   finite glue to the full lattice? The [Lean claim map](https://github.com/kmcooke22/Paper-B-Lean/blob/3c7c62a1efe1ffa25c35f7789051a2364b3cbbd7/CLAIMS.md)
-  proves **at most 96** for the opening pair. The exact count needs
-  separate evidence. Compare [integral projectors](doc/joint-projectors.md).
+  proves **at most 96** for the opening pair. The exact count has
+  separate archived Lean evidence, not a result of that root.
+  [CCXVI](doc/glue-extension.md#6-source-audit-and-scope) reads
+  Theorems 4.1–4.2 and proves the general denominator-cleared
+  quotient criterion locally. Compare [integral projectors](doc/joint-projectors.md).
 - Alpöge, Anonymous and Claude, [Lean release](https://math.mit.edu/~drew/alpoge-anon-claude/release/),
   rewritten by Luke Sernau with Claude ([18 December](https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16)).
   The local height pairing relates two filtrations by the changes in

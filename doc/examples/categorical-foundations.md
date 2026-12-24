@@ -266,3 +266,11 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.full_sections`.
      See the [independent tests](../../tests/test_full_sections.py)
      and [Lean proofs](../../lean/README.md#ccxv--full-sections).
+
+
+216. [CCXVI — Which block isometries survive enlargement?](../glue-extension.md)
+     Test embedded finite glue, primary obstructions and surviving block symmetries.
+     Run the [example](../../src/lattice_filtration_equations/glue_extension.py)
+     with `python -m lattice_filtration_equations.glue_extension`.
+     See the [independent tests](../../tests/test_glue_extension.py)
+     and [Lean proofs](../../lean/README.md#ccxvi--finite-glue-extension).
