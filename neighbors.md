@@ -5,6 +5,61 @@ results we have reproduced. It separates sources the project reconstructs,
 standard tools it relies on, and neighboring approaches that ask a
 different question.
 
+## AI-assisted lattice research with Lean proofs
+
+**24 December 2026.** [Coverage map, four runnable comparisons and priorities](doc/lean-lattice-coverage.md)
+for ten recent works. The closest new connection to canonical filtrations
+is a step in a packing proof. Gu takes the full lattice in each sum of
+orthogonal subspaces. In the square lattice, adding the two diagonal
+sections misses half the points. This is the same index correction that
+appears in our [degree inequality](doc/slope-source-audit.md).
+
+### Filtrations and arithmetic lattices
+
+- Kevin M. Cooke, [Isometric log-unit lattices of totally real Gassmann fields](https://certxiv.org/abs/certxiv:2612.00117v2)
+  (22 December, v2). Which maps on orthogonal blocks extend through the
+  finite glue to the full lattice? The [Lean claim map](https://github.com/kmcooke22/Paper-B-Lean/blob/3c7c62a1efe1ffa25c35f7789051a2364b3cbbd7/CLAIMS.md)
+  proves **at most 96** for the opening pair. The exact count needs
+  separate evidence. Compare [integral projectors](doc/joint-projectors.md).
+- Alpöge, Anonymous and Claude, [Lean release](https://math.mit.edu/~drew/alpoge-anon-claude/release/),
+  rewritten by Luke Sernau with Claude ([18 December](https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16)).
+  The local height pairing relates two filtrations by the changes in
+  degree of their steps. See the [independent checks](https://math.mit.edu/~drew/abc-lean/)
+  and [19 December exposition](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/forty-one-theorems.pdf).
+  Our [one-prime flags](doc/one-prime-flags.md) give finite index examples.
+- Willy Nilsson, [Two nonisomorphic totally real fields with isometric log-unit lattices](https://certxiv.org/abs/certxiv:2612.00070v2)
+  (13 December, v2). The [two formal targets](https://github.com/WillyNilsson/isometric-unit-lattices-lean/blob/89eecfe1581616e975f68ff172aeda472eaa7bec/ExplicitTarget.lean)
+  separate a rational matrix of order three from the proof that it
+  carries every log unit onto the other lattice. Our
+  [matrix check](doc/lean-lattice-coverage.md#an-isometry-and-its-integral-numerator)
+  stops at the first target.
+- Chen and Yuan ([21 November, §§1.5–1.6](https://arxiv.org/pdf/2611.28474v1#page=8))
+  describe the AI-assisted formalization of the
+  [tensor filtration theorem](#tensor-products-of-lattices-and-their-filtrations).
+  The local test shows how two pairs with equal slope contribute one jump.
+
+### Packing, covering and quantization
+
+- Qiyuan Gu, [Lattice sphere packings in high dimensions](https://hexagonmath.org/pdf/2612.02192v5)
+  (v5, [23 December Lean revision](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/fd20c5f3052ee6b67ca6705eae5bd2603ab1b82e/lattice-sphere-packing/lean/SpherePack/Main.lean)).
+  Start with [submodularity for lattice sections](doc/lean-lattice-coverage.md#full-sections-and-index).
+- Jordan D. Endres, [Lattice and periodic vector quantizers](https://doi.org/10.5281/zenodo.25552938)
+  (23 December, v1.3.0) and [lattice covering and packing-covering records](https://doi.org/10.5281/zenodo.25109001)
+  (12 December, v1.0.0). A periodic set can outperform a lattice for
+  mean squared error. Covering asks about the worst error instead.
+- Toru Tanaka, sponsor, [A strict asymptotic upper bound for unrestricted sphere packing](https://hexagonmath.org/2612.05232v1)
+  (21 December). The proof includes nonperiodic sets. Our
+  [periodic motifs](doc/crystal-operations.md) describe particular configurations.
+- Kevin Li, [The sphere packing problem in dimension 4](https://hexagonmath.org/2612.02146v2)
+  ([16 December Lean release](https://github.com/Felpix-Studios/sphere-packing/tree/7c17998e895690854512d486e44a824a00c4ee59/preprints/D4)).
+  The density bound applies to all packings. Uniqueness concerns periodic
+  maximizers. Our [four-vector witness](doc/record-grams.md#a-four-vector-witness)
+  gives a Gram matrix for the attaining lattice.
+- Peter Graham, [E6, E7, their duals and Λ23 are locally optimal lattice quantizers](https://hexagonmath.org/2612.00937v1)
+  (9 December). The formal deformation criterion takes bounds on the
+  moment as input. Our [orthogonal cell calculations](doc/quantization.md)
+  cover a different class of cells.
+
 ## Lattice filtration and the pinned source
 
 - Anthropic, [Galactic quasi-polynomial quantum algorithms for integral
@@ -53,7 +108,7 @@ can enter in either order or together.
   of the factors, add their slopes and take the sums in decreasing order.
   By equation (7.1), all pairs with the same sum contribute to one grade.
   A pair of ranks $r,s$ contributes rank $rs$.
-  The authors' [Lean statements](https://github.com/YijunYuan/AdelicBostConjecture/blob/290aeed66c01138f66a39f50965bfb20d69da8b1/AdelicBostConjecture/Adelic/Induction/Bost.lean#L58-L89)
+  The authors' [Lean proofs](https://github.com/YijunYuan/AdelicBostConjecture/blob/290aeed66c01138f66a39f50965bfb20d69da8b1/AdelicBostConjecture/Adelic/Induction/Bost.lean#L34-L104)
   are separate from the [local proofs](lean/README.md#ccxi--tensor-subgrids).
 - Jean-Benoît Bost and Huayi Chen, [Concerning the semistability of tensor
   products in Arakelov geometry](https://doi.org/10.1016/j.matpur.2012.09.009)
@@ -584,28 +639,27 @@ are also available. Keep mathematical references pinned in implementation.
    The earlier selective geometry salvage is complete.
 2. [Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP](https://github.com/anthropics/formal-math/blob/main/lattices/papers/02-search-svp-to-sis-and-lwe.pdf).
    [Pinned statements](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/PaperDefs/P02.lean).
-   Candidate reading: definitions of minima filtration and classical basis/quotient geometry.
+   [CIX](doc/minima-filtration-examples.md) compares the short-span and canonical flags on planes.
 3. [A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates](https://github.com/anthropics/formal-math/blob/main/lattices/papers/03-converse-of-the-dual-attack.pdf).
    [Pinned statements](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/PaperDefs/P03.lean).
-   Candidate reading: reused minima and quotient definitions, standalone dual geometry.
+   [CIX](doc/minima-filtration-examples.md) uses the same minima definition as Paper 2. Count the example once.
 4. [Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus](https://github.com/anthropics/formal-math/blob/main/lattices/papers/04-pke-from-gapsvp-classical.pdf).
    [Pinned statements](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/PaperDefs/P04.lean).
-   Candidate reading: normalized determinants and orthogonal duality.
+   Compare [normalized covolume](doc/normalized-covolume-translation.md) and [duality](doc/dual-lattice-examples.md). The precise normalization still needs comparison.
 
 The pinned overview explicitly describes the results as asymptotic and
 not practical for ML-KEM/ML-DSA parameter sets. Its
 [departures ledger](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/docs/departures.md)
 records differences between printed and formal statements. This library
 does not reproduce the reduction algorithms or claim cryptographic
-consequences. The new [dated selective salvage checklist](doc/four-paper-geometry-salvage-2026-12-05.md)
+consequences. The [historical checklist](doc/four-paper-geometry-salvage-2026-12-05.md)
 tracks classical mathematical reuse, with source locators, scope and
-verification gates. PDF bodies were not independently inspected in this
-bibliographic update.
+verification gates. The [current coverage map](doc/lean-lattice-coverage.md#earlier-sources) records later work.
 
 ## Alpöge / Claude / Anthropic — GRH and arithmetic lattices
 
 - Levent Alpöge, with Claude, [original proof remarks](https://alpo.ge/remark.pdf);
-  Leonard Sernau and colleagues at Anthropic, [Lean 4 GRH research artifact](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/README.md)
+  Luke Sernau and colleagues at Anthropic, [Lean 4 GRH research artifact](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/README.md)
   (pinned revision [72fead102f66](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)).
   The repository reports proofs of RH and GRH for Dirichlet L-functions
   in Mathlib and independent machine checks. Its README says that the
