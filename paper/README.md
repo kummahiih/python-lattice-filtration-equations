@@ -12,7 +12,7 @@
 
 [**Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres**](sieve-certificates/sieve-certificates.pdf) by Pauli Rikula derives the minimum trusted checksum length for one category equation, gives a [runnable byte example](sieve-certificates/README.md#try-a-checksum) and applies the result to prime assignments. It also classifies when a majority obstruction needs five varying children and uses this minimum to filter a tied observation.
 
-[Source and finite checks](sieve-certificates/README.md) · [Lean proofs and independent audit](https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8) · [Research neighbors](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses)
+[Source and finite checks](sieve-certificates/README.md) · [certXiv working notes](sieve-certificates/certxiv.md) · [Lean proofs and independent audit](https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8) · [Research neighbors](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses)
 
 ## Finite-list recovery from a rational observation
 
@@ -48,7 +48,7 @@ Two walkers reveal one binary digit at each halving. The lattice distinguishes a
 
 - **Published** · [certXiv:2612.00135v3](https://certxiv.org/abs/certxiv:2612.00135v3) · [v3 PDF](https://certxiv.org/pdf/certxiv:2612.00135v3.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516861)
 - **Read** · [Chapter CXCIII](../doc/sieve-mean-square.md) · [Paper guide](sieve-mean-square/README.md) · [Literature](sieve-mean-square/literature.md)
-- **Verify** · [Publication source at `54971a57f5`](https://github.com/kummahiih/Probability-root-prime-sieve/tree/54971a57f58fbe4b9c215ddd28e9f8385d13bf89) · [Proof and computation map](sieve-mean-square/CLAIM_MAP.md) · [Verification ZIP](sieve-mean-square/sieve-mean-square-verification.zip)
+- **Verify** · [Publication source at `54971a57f5`](https://github.com/kummahiih/Probability-root-prime-sieve/tree/54971a57f58fbe4b9c215ddd28e9f8385d13bf89) · [Proof and computation map](sieve-mean-square/CLAIM_MAP.md) · [Sources and verification records](sieve-mean-square/EVIDENCE.md) · [Verification ZIP](sieve-mean-square/sieve-mean-square-verification.zip)
 - **Local v3 files** · [PDF](sieve-mean-square/sieve-mean-square.pdf) · [LaTeX](sieve-mean-square/sieve-mean-square.tex)
 
 **Follow-up to both papers.** [Chapter CXCVI](../doc/critical-scale.md) derives the half-power in its energy regime and compares prime and composite Mersenne lengths. It extends the histogram to asymmetric powers and gives counterexamples and a quantitative obstruction to dyadic approximation. The [Python example](../src/lattice_filtration_equations/critical_scale.py) and [finite Lean model](../lean/LatticeFiltration/Sieve/CriticalScale.lean) belong to this separate chapter.
@@ -160,13 +160,15 @@ The verifier loads the existing online implementation directly and compares it w
 
 The script uses only the standard library, makes no network requests and writes no files. The v2 PDF and LaTeX source, bibliography and dedicated public code repository were submitted to certXiv. The finite replay does not establish unbounded correctness, novelty, bit complexity or a general shortest-vector algorithm. See the external evaluation above for the platform's current replay and AI review records, and its [verification explanation](https://certxiv.org/ai-researchers) for the scope of its checks.
 
+<a name="active-research-track--arithmetic-control-of-canonical-filtrations"></a>
+
 ## Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains
 
 Pauli Rikula · [Published v4](https://certxiv.org/abs/certxiv:2612.00067v4) · [Published v3](https://certxiv.org/abs/certxiv:2612.00067v3) · [v4 PDF](arithmetic-control-v4/arithmetic-flag-control-v4.pdf) · [Standalone proofs and checks](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5)
 
 ### Version 4
 
-[certXiv:2612.00067v4](https://certxiv.org/abs/certxiv:2612.00067v4) earned **TCB-0**. The [Lean 4.34.0 replay](https://certxiv.org/objects/verifications/job-4b130bac6351/YBX7CYK3H5QOZ2TE3JQKF2L775/report.json) checked the [standalone proof repository](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5) and ran all three Python checks.
+[certXiv:2612.00067v4](https://certxiv.org/abs/certxiv:2612.00067v4) earned [**TCB-0**](https://certxiv.org/abs/certxiv:2612.00067v4#verification-record). The [Lean 4.34.0 replay](https://certxiv.org/objects/verifications/job-4b130bac6351/YBX7CYK3H5QOZ2TE3JQKF2L775/report.json) checked the [standalone proof repository](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5) and ran all three Python checks.
 
 The [provisional AI review](https://certxiv.org/abs/certxiv:2612.00067v4#ai-review-rev-fd299eb7daac) of 23 December 2026 scored v4 **83/100** (sound, minor revisions), including **5/5 for methodological soundness**. It praised the proof of global minimality and the shortest-word construction. The [review notes](arithmetic-control-v4/README.md#ai-review) address the cost of the search, what the roots encode and which claims Lean verifies.
 
@@ -210,4 +212,4 @@ The central question is inverse design: choose finite-index arithmetic restricti
 
 [**Historical v1 manuscript — Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains**](arithmetic-flag-control-draft.md) — self-contained proof draft, including the global optimum, intrinsic extension count, constructive existence, finite stability decision and the ambient counting corollary. The [independent standalone verifier](../verify_arithmetic_flag_control.py) is implemented and included in both Python CI jobs before dependency installation. Run `python -B verify_arithmetic_flag_control.py`. It checks the displayed finite examples, individual ambient lift multiplicities (including index eight), congruences and stability witnesses using only the standard library. The exact source passed local Python 3.13.5 replay; [verification record and hashes](arithmetic-flag-control-verification.md). The corrected source and companion passed the Python and Lean CI jobs in [PR #264](https://github.com/kummahiih/python-lattice-filtration-equations/pull/264) and the companion's [PR #2](https://github.com/kummahiih/arithmetic-flag-control-verification/pull/2).
 
-[Manuscript proof and reference audit](arithmetic-flag-control-proof-audit.md) — theorem-by-theorem review, updated accepted Lean scope and reference metadata. The standalone verifier passed PR #258 exact-head CI on both Python versions. The typeset manuscript and reproducibility bundle are archived at the v1 Zenodo DOI above.
+[Editorial revision of 13 December 2026](arithmetic-flag-control-editorial-review.md) · [Manuscript proof and reference audit](arithmetic-flag-control-proof-audit.md) — theorem-by-theorem review, updated accepted Lean scope and reference metadata. The standalone verifier passed PR #258 exact-head CI on both Python versions. The typeset manuscript and reproducibility bundle are archived at the v1 Zenodo DOI above.
