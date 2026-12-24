@@ -274,3 +274,10 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.glue_extension`.
      See the [independent tests](../../tests/test_glue_extension.py)
      and [Lean proofs](../../lean/README.md#ccxvi--finite-glue-extension).
+
+217. [CCXVII — Local degree changes and adapted filtrations at one prime](../local-degrees.md)
+     Compare signed primary lengths, projected quotient covolumes and canonical flags.
+     Run the [example](../../src/lattice_filtration_equations/local_degrees.py)
+     with `python -m lattice_filtration_equations.local_degrees`.
+     See the [independent tests](../../tests/test_local_degrees.py)
+     and [Lean proofs](../../lean/README.md#ccxvii--local-degree-ledgers).

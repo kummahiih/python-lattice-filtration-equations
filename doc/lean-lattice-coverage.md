@@ -5,7 +5,7 @@
 **24 December 2026** · Original comparison with [main at 806d91b](https://github.com/kummahiih/python-lattice-filtration-equations/tree/806d91ba8de88d8989e4840a393b67ddec1b95c8).
 
 The source counts below retain that baseline. [CCXIV](tensor-grades.md),
-[CCXV](full-sections.md) and [CCXVI](glue-extension.md) are subsequent work on the first three priorities.
+[CCXV](full-sections.md), [CCXVI](glue-extension.md) and [CCXVII](local-degrees.md) are subsequent work on the first four priorities.
 
 The strongest overlap is in **finite calculations with a supplied metric or flag**.
 Four of the ten works below have a concrete result or example we can
@@ -161,7 +161,7 @@ diagonals of arbitrary rank.
 | [Endres, quantizers v1.3.0](https://github.com/inSeas0n/lattice-quantizer-records/blob/cbabae09c2312882bb87922d8059a2418b058e23/README.md) · Gemini assistance | [`d7Plus_lt_e7Dual_concrete`](https://github.com/inSeas0n/lattice-quantizer-records/blob/cbabae09c2312882bb87922d8059a2418b058e23/multishell_deeb/lean/LatticeQuantizer/D7PlusVsE7Dual.lean#L5418-L5452) compares the normalized second moment of a periodic nonlattice with that of the dual of E7. Other estimated records require their own evidence. | [Periodic motifs](crystal-operations.md) and [orthogonal moments](quantization.md) are separate. The library does not integrate a periodic Voronoi partition. |
 | [Cooke v2](https://certxiv.org/abs/certxiv:2612.00117v2) · Muse, Claude and GPT | [`opening_ordinary_isometry_card_le_962010B`](https://github.com/kmcooke22/Paper-B-Lean/blob/3c7c62a1efe1ffa25c35f7789051a2364b3cbbd7/CLAIMS.md) bounds the count for the opening pair. The marked-prime separation result assumes an analytic rank hypothesis. | [Joint splitting](../src/lattice_filtration_equations/joint_projectors.py) measures an index and [`parity`](../lean/JointProjectors.lean) checks a two-coordinate obstruction. [CCXVI](glue-extension.md) proves the quotient criterion for supplied integral isomorphisms, with independent finite examples. None enumerates extensions to the two actual full unit lattices. The exact-count archives are separate from the original root. |
 | [Tanaka](https://hexagonmath.org/2612.05232v1) · Codex, Gemini and Claude | [`unrestricted`](https://github.com/tomato414941/truth-mines/blob/e2f7f237d30e357facb1d7e07cbbb0070087f13e/TruthMines/SpherePackingArc/Unrestricted.lean#L9-L20) gives a strict asymptotic upper bound over arbitrary packings. | [Contact graphs](contact-graphs.md) and [packing radii](packing-covering.md) concern specified lattices. They do not bound an unrestricted supremum. |
-| [Alpöge et al., Sernau rewrite](https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16) · Claude wrote the Lean text | [`shift_right`](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Filtration/FiltrationPairing.lean) calculates the effect of shifting jumps on a local height pairing. [`pair_sup_sub_pair_le`](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Filtration/QuotientVolume.lean) compares quotient changes under a monotonicity hypothesis. | [One-prime indices](one-prime-flags.md) and [relative heights](relative-lattice-height.md) are finite. In the external source a real filtration is a decreasing family in a valued order lattice. The Euclidean canonical flag alone supplies no such pairing. |
+| [Alpöge et al., Sernau rewrite](https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16) · Claude wrote the Lean text | [`shift_right`](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Filtration/FiltrationPairing.lean) calculates the effect of shifting jumps on a local height pairing. [`pair_sup_sub_pair_le`](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Filtration/QuotientVolume.lean) compares quotient changes under a monotonicity hypothesis. | [One-prime indices](one-prime-flags.md) and [relative heights](relative-lattice-height.md) are finite. In the external source a real filtration is a decreasing family in a valued order lattice. The Euclidean canonical flag alone supplies no such pairing. [CCXVII](local-degrees.md) proves finite signed length and weighted homothety laws, and tests the sum defect and projected covolumes. The real pairing and its comparison inequality remain external. |
 | [Endres, coverings v1.0.0](https://github.com/inSeas0n/lattice-covering-records/blob/f7f318e1eb2aafb28394758cc2976139ec451aa8/README.md) · Gemini assistance | [`end_to_end_Theta_13` and `end_to_end_gamma_13`](https://github.com/inSeas0n/lattice-covering-records/blob/f7f318e1eb2aafb28394758cc2976139ec451aa8/lean/LatticeCoverings/OpenCoveringsRecords.lean#L56-L139) certify specific covering and packing-covering bounds. They provide examples, without optimizing over every lattice. | [CXXVI](packing-covering.md) takes a rational orthogonal chart. Its radius formulas cannot certify these nonorthogonal cells. |
 | [Graham](https://hexagonmath.org/2612.00937v1) · OpenAI and Anthropic models | [`theoremB_spec` and `thmA`](https://github.com/6/clank-lab/blob/4cc20f6b812c3a610041fc13d5ffb25661a4fa5c/results/locally-optimal-lattice-quantizers/lean/README.md) give the criterion and second-order bound. The numerical moment bounds also rely on a written proposition and computer checks. | [`stage_moment_ledgers`](../lean/LatticeConcentration.lean) handles finite sums of weights. The missing steps include Voronoi facet integration and the deformation estimate. |
 
@@ -229,13 +229,15 @@ checks the Python calculation independently.
    proves the quotient preimage and transport criteria and invariance
    under denominator multiplication. Computations distinguish equal
    indices, prime components, symmetry stabilizers and canonical ranks.
-4. **Next — compare local degree changes.** Use the primary-stage
-   intersections and grade index ratios of CCXVI. Start with two integer
-   jumps in one adapted basis at a single prime; compare their degree
-   changes with direct integral indices. See the [prioritized handoff](continuation-prompt.md#finite-glue-extension--24-december-2026).
-5. **Move from one shell to one nonorthogonal cell.** First match the
+4. **Compare local degree changes.** [CCXVII](local-degrees.md) proves
+   finite signed length and composition, reference independence, and
+   weighted homothety laws, and compares actual grade determinants
+   with primary-stage orders. Identical profiles can attach to different
+   canonical flags.
+5. **Next — move from one shell to one nonorthogonal cell.** First match the
    [24 contacts](#a-packing-witness-in-four-dimensions) with the signed
    two-coordinate roots. Then check one planar triangular Voronoi cell
    by exact integration and a scaling test. Report its covering radius
    and normalized second moment separately. Defer high-dimensional
-   records, global density bounds and analytic energy estimates.
+   records, global density bounds and analytic energy estimates. See the
+   [CCXVIII proposal](continuation-prompt.md#local-degrees-and-adapted-filtrations--24-december-2026).
