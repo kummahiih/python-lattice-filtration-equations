@@ -1,5 +1,42 @@
 # Research continuation prompt
 
+## Finite glue extension · 24 December 2026
+
+[CCXVI](glue-extension.md) starts at main after
+[PR #366](https://github.com/kummahiih/python-lattice-filtration-equations/pull/366).
+It proves the denominator-cleared quotient preimage, transport and
+rescaling lemmas in Lean. Exact Python tests compare finite groups
+with direct basis transport in both directions. Equal index and
+canonical rank profiles can coexist with different stabilizers.
+At denominator six the two local transporter sets can both be
+nonempty with empty intersection. Cooke's field-specific proofs and
+exact-count archives remain external.
+
+**Next priority — local degree changes and adapted filtrations at one prime.**
+
+1. Read the original [Alpöge release](https://math.mit.edu/~drew/alpoge-anon-claude/release/)
+   and the pinned [Sernau filtration pairing](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Filtration/FiltrationPairing.lean)
+   and quotient-volume results. Record the actual hypotheses (valued
+   order lattice and real filtrations) separately from our finite
+   Euclidean example, including which statements the source checks.
+2. In one adapted integral basis use two lists of integer jumps at
+   one prime. Derive the cumulative and graded local index laws,
+   including equal jumps, unequal jumps, negative *relative* shifts,
+   and our degree sign and squared-volume factor. Formalize the
+   telescoping law and composition invariance before implementing.
+3. Reuse [one-prime flags](one-prime-flags.md), [relative heights](relative-lattice-height.md)
+   and CCXVI's stage glue intersections. Compare indices of
+   intersection/sum and actual projected grade determinants; include
+   two flags whose ranks agree but attachment differs and a
+   non-simultaneously-adapted control. Check when semistability and
+   strict slope ordering survive rather than assume the flag is canonical.
+4. Use typed path equality to check the composition of local changes;
+   distinguish local degree or index equality from equality of the
+   filtered maps, and from extension of an isometry at all primes.
+   Document exact limitations and independent reference checks.
+5. Only then proceed to nonorthogonal planar Voronoi covering and
+   quantization. No global density or number-field claim here.
+
 ## Full sections and index · 24 December 2026
 
 [CCXV](full-sections.md) continues [CCXIV](tensor-grades.md) from
@@ -10,7 +47,7 @@ and derives the squared-index factor. The executable chapter separates
 projection from index, gives a sharp bound on score deficits and shows
 that changing the integral lattice can reverse the canonical order.
 
-**Next priority — extension of block isometries through glue.** Start
+**Completed priority — extension of block isometries through glue.** See [CCXVI](glue-extension.md). Original handoff: Start
 with [joint projectors](joint-projectors.md), the [coverage map](lean-lattice-coverage.md#what-to-process-next)
 and Cooke's [claim map](https://github.com/kmcooke22/Paper-B-Lean/blob/3c7c62a1efe1ffa25c35f7789051a2364b3cbbd7/CLAIMS.md).
 Keep the log-unit counting theorem external.
