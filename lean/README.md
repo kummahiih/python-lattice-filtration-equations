@@ -1485,3 +1485,29 @@ the merged ranks sum to the product of the two total ranks.
 [CCXIV](../doc/tensor-grades.md) derives the exact comparison keys and
 checks the metric examples in Python. Ordering the weights, interpreting
 them as slopes and certifying semistability lie outside these lemmas.
+
+## CCXV — Full sections
+
+[FullSections.lean](LatticeFiltration/FullSections.lean) works in the
+integral coordinates of a proposed join. `saturation_iff` characterizes
+membership in the saturation of a sum by a decomposition with two
+positive denominators. Assuming this rational spanning property at
+every point, `section_index` obtains a normalized Hermite chart for the
+sum, a duplicate-free transversal with coverage and uniqueness, and the
+Gram determinant identity with the square of the transversal length.
+
+`first_column` and `mixed_symm` prove the column expansion and
+transposition rule for the signed expansion of
+[DeterminantAlternation.lean](DeterminantAlternation.lean), which
+`detRows_laplace` identifies with the Laplace determinant.
+`frame_det` proves the triangular row change by linearity and vanishing
+of repeated rows. `gram_index` applies it to both frames for a symmetric
+integer pairing satisfying `LinearRows`. Positivity is unnecessary here.
+
+`strengthened_bound` assumes the projection inequality for the generated
+sum. `near_optimal` proves the strict factor-four cutoff for scaled integer
+cost products with the supplied endpoint bound. [CCXV](../doc/full-sections.md)
+gives the geometric interpretation, the equal-deficit family and the
+extension to several sections. The real spanning and projection arguments,
+logarithmic scores, filtration results and Python execution are outside
+the Lean proofs.

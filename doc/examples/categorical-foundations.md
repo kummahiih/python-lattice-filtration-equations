@@ -258,3 +258,11 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.tensor_grades`.
      See the [tests](../../tests/test_tensor_grades.py)
      and [Lean proofs](../../lean/README.md#ccxiv--tensor-grades).
+
+215. [CCXV — What does a sum of full sections miss?](../full-sections.md)
+     Compute the index and projection factor for two overlapping planes.
+     Compare the canonical flags before and after saturation.
+     Run the [example](../../src/lattice_filtration_equations/full_sections.py)
+     with `python -m lattice_filtration_equations.full_sections`.
+     See the [independent tests](../../tests/test_full_sections.py)
+     and [Lean proofs](../../lean/README.md#ccxv--full-sections).

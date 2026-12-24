@@ -336,6 +336,7 @@ jobs:
       - run: python -m lattice_filtration_equations.tensor_census
       - run: python -m lattice_filtration_equations.sieve_tensors
       - run: python -m lattice_filtration_equations.tensor_grades
+      - run: python -m lattice_filtration_equations.full_sections
       - run: python -m lattice_filtration_equations.filtration_words
       - run: python -m lattice_filtration_equations.population_counts
       - run: python -m lattice_filtration_equations.rounded_roots
