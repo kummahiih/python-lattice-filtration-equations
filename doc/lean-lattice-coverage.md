@@ -233,7 +233,10 @@ checks the Python calculation independently.
    finite signed length and composition, reference independence, and
    weighted homothety laws, and compares actual grade determinants
    with primary-stage orders. Identical profiles can attach to different
-   canonical flags.
+   canonical flags. [Section 9](shifted-sections.md) adds a common-lift
+   criterion in integer coordinates, finite differences and a sum of
+   squares identity in Lean. The Smith interpretation and the sharp
+   section bound for Euclidean stability are written arguments.
 5. **Next — move from one shell to one nonorthogonal cell.** First match the
    [24 contacts](#a-packing-witness-in-four-dimensions) with the signed
    two-coordinate roots. Then check one planar triangular Voronoi cell

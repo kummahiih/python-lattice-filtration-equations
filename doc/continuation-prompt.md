@@ -11,7 +11,14 @@ flags. The upstream real filtration pairing and its comparison theorem
 remain external. Recheck main and later PRs before assigning the next
 chapter number.
 
-**Next priority — CCXVIII: nonorthogonal Voronoi covering and quantization.**
+[Section 9](shifted-sections.md) extends the merged
+[PR #370](https://github.com/kummahiih/python-lattice-filtration-equations/pull/370)
+from main `b442fdde0d34ba5f039bfb5517dbf1becf7214b7` after the parallel
+[DSP I](sampled-filter.md) chapter. Adjacent shifted sums detect
+simultaneous Smith adaptation. The arithmetic certificate survives
+changes of metric. Canonical flags need their own geometric check.
+
+**Next priority — CCXVIII on nonorthogonal Voronoi covering and quantization**
 
 1. Read the primary sources and proof limits in the [coverage map](lean-lattice-coverage.md).
    Start with the existing [packing/covering](packing-covering.md),
@@ -38,6 +45,13 @@ chapter number.
    equal rank/degree profiles with distinct cells. A typed chart isometry
    must transport actual vertices and facets; a graph or face-count
    equality does not prove a metric isometry.
+   Prioritize the [index-eight planes](shifted-sections.md#96-identical-arithmetic-different-canonical-flags)
+   with shear 0 and 2 in the metric with diagonal 2 and 7. Both have
+   the same shifted defect lengths and inherited projected determinants.
+   Use the rectangular cell as a reference. Decide how the shear changes
+   the active bisectors, farthest vertices and mean squared error.
+   Compare the full cell with the product of inherited quotient cells
+   and check whether the canonical line disappears at a change of facets.
 5. Document exact scope, negative controls and limits. Defer
    high-dimensional Voronoi records, global density bounds and analytic
    energy estimates. Work on a new branch, run all CI and inspect

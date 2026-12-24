@@ -340,6 +340,7 @@ jobs:
       - run: python -m lattice_filtration_equations.full_sections
       - run: python -m lattice_filtration_equations.glue_extension
       - run: python -m lattice_filtration_equations.local_degrees
+      - run: python -m lattice_filtration_equations.shifted_sections
       - run: python -m lattice_filtration_equations.filtration_words
       - run: python -m lattice_filtration_equations.population_counts
       - run: python -m lattice_filtration_equations.rounded_roots
@@ -392,3 +393,5 @@ jobs:
         run: lake env leanchecker -v LatticeFiltration.GlueExtension
       - name: Replay the local degree ledger lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.LocalDegrees
+      - name: Replay the shifted profiles and common lift lemmas in the Lean kernel
+        run: lake env leanchecker -v LatticeFiltration.ShiftedProfiles LatticeFiltration.ShiftedSections

@@ -44,6 +44,14 @@ remains a written argument here.
   proves the finite signed index and weighted homothety ledgers, and
   distinguishes the inherited Euclidean flag from real valued-order
   filtrations. No upstream cone or ultralimit theorem is re-proved.
+- [Gustafson, Roth’s theorems over commutative rings, Theorem 1](https://doi.org/10.1016/0024-3795(79)90106-X)
+  (1979) characterizes when a block above the diagonal can be removed
+  by solving a matrix equation. [Fulton, Theorem 9](https://arxiv.org/pdf/math/9908012#page=11)
+  discusses possible invariant factors over a principal ideal domain.
+  [CCXVII §9](doc/shifted-sections.md) compares the whole Smith list
+  with the lists of successive quotients along a fixed flag. The
+  individual shifted sections locate the failed lifts. These comparisons
+  concern arithmetic bases and do not determine canonical slopes.
 - Willy Nilsson, [Two nonisomorphic totally real fields with isometric log-unit lattices](https://certxiv.org/abs/certxiv:2612.00070v2)
   (13 December, v2). The [two formal targets](https://github.com/WillyNilsson/isometric-unit-lattices-lean/blob/89eecfe1581616e975f68ff172aeda472eaa7bec/ExplicitTarget.lean)
   separate a rational matrix of order three from the proof that it

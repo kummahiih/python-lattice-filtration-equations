@@ -50,7 +50,7 @@ C(L0) * C(L1) * C(L2)
 
 ## Research directions
 
-[CCXIV](doc/tensor-grades.md) groups equal slopes in tensor filtrations. [CCXV](doc/full-sections.md) shows how the index of a sum in its saturation changes squared covolume. [CCXVI](doc/glue-extension.md) characterizes which block isometries extend using the embedded glue subgroup. [CCXVII](doc/local-degrees.md) compares signed local lengths and inherited projected volumes, including flags that cease to be canonical.
+[CCXIV](doc/tensor-grades.md) groups equal slopes in tensor filtrations. [CCXV](doc/full-sections.md) shows how the index of a sum in its saturation changes squared covolume. [CCXVI](doc/glue-extension.md) characterizes which block isometries extend using the embedded glue subgroup. [CCXVII](doc/local-degrees.md) compares signed local lengths and inherited projected volumes, including flags that cease to be canonical. [Section 9](doc/shifted-sections.md) tests when two lattices admit a common adapted basis.
 
 **Next — [CCXVIII: covering and quantization](doc/continuation-prompt.md#local-degrees-and-adapted-filtrations--24-december-2026).** Check the 24 contacts in four dimensions, then compute the covering radius and normalized second moment of a nonorthogonal planar cell.
 

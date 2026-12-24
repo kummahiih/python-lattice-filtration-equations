@@ -2,6 +2,9 @@
 
 [CCXV: full sections](full-sections.md) · [CCXVI: finite glue](glue-extension.md) · [One-prime flags](one-prime-flags.md) · [General flag control](general-flag-control.md)
 
+[Section 9](shifted-sections.md) continues the rank-two calculation
+with an all-rank criterion and a construction of compatible bases.
+
 ## 1. Two rulers on a fixed flag
 
 Fix a prime $p$, a rational vector space $V$, a positive-definite metric
@@ -26,7 +29,8 @@ no monotonicity of the exponent lists is required. In this chapter
 Euclidean degree is $\deg X=-\log\mathrm{covol}(X)$; the library's
 slope is the **opposite** normalized degree, namely
 $\mu(X)=\log\mathrm{covol}(X)/\mathrm{rank}(X)$. Hence canonical
-slopes increase strictly. Do not confuse the flag's order with the
+slopes increase strictly. This reverses the degree-per-rank convention
+of CCXIV and CCXVI. Do not confuse the flag's order with the
 order of the powers of $p$.
 
 Let $K=L\cap M$ and $J=L+M$. Coordinatewise divisibility in the shared
@@ -357,8 +361,9 @@ are strictly increasing, by the existing [general flag criterion](general-flag-c
 Given semistability, the adjacent comparison can be checked without
 logs: compare the new squared determinant of grade i raised to
 $r_{i+1}$ with that of grade $i+1$ raised to $r_i$. Strict increase
-is equivalent to a strict inequality in this order; ties in consecutive
-semistable blocks merge by the equal-slope extension theorem of CCXIV.
+is equivalent to a strict inequality in this order. If all the semistable
+blocks are weakly increasing, consecutive ties merge by the
+[equal-slope extension argument](parametric-families.md#the-equality-wall).
 Uniform scaling of each inherited projected quotient preserves its
 semistability, but different scales can reorder the slopes. Uniform
 scaling of the entire lattice always preserves its canonical rational
@@ -562,6 +567,20 @@ b(x\vee y,z)-b(y,z)\le b(x,z')-b(x\wedge y,z')+E(w,z),
   imply the upstream inequality, and vice versa. No claim about the
   global theorems arising from that framework is made here.
 
+A closer comparison for the signed two-subspace identity in Section 4
+is the identity-map example of
+[`pair_indicator_add_index_le`](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Place/Pairing.lean#L317-L343).
+In our formula the initial saturation length bounds the sum of the two
+section changes minus the changes at meet and join. The exact slack is
+the final saturation length. The upstream theorem treats presented images
+and requires a map of Rees lattices and four finiteness hypotheses.
+Its [order valuation](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/ValuedLattice/Basic.lean)
+is a monotone modular dimension. Its
+[real filtrations](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/ValuedLattice/RealFiltration/Basic.lean)
+are decreasing, left-continuous and have finite second moment.
+Neither the four-point defect nor the pairing excess in those arguments
+is identified here with the [shifted section index](shifted-sections.md).
+
 The upstream results, elementary module theory, CCXV/CCXVI's local
 models and earlier [relative-height](relative-lattice-height.md) and
 [one-prime flag](one-prime-flags.md) results are the precedents. The
@@ -624,4 +643,4 @@ lake build
 lake env leanchecker -v LatticeFiltration.LocalDegrees
 ```
 
-Next: [CCXVIII proposal — nonorthogonal Voronoi covering and quantization](continuation-prompt.md#local-degrees-and-adapted-filtrations--24-december-2026).
+Continue with [Section 9 on shifted sums and adapted Smith bases](shifted-sections.md), then the [CCXVIII proposal — nonorthogonal Voronoi covering and quantization](continuation-prompt.md#local-degrees-and-adapted-filtrations--24-december-2026).
