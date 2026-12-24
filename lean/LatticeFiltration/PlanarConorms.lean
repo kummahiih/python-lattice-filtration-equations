@@ -1,3 +1,4 @@
+import LatticeFiltration.PlanarBisectors
 import LatticeFiltration.PlanarMoments
 
 /-! CCXVIII. Evaluate the signed polygon, then recover the sorted conorms.
@@ -22,6 +23,58 @@ def average (p q r : Int) := (p+q+r)*disc p q r + p*q*r
 
 theorem determinant (p q r : Int) :
     (p+r)*(q+r) - r*r = disc p q r := by unfold disc; grind
+
+/-- Membership of the represented point x / (2D), defined using all
+competitors in the lattice, without division or an enumeration bound. -/
+def nearest (p q r : Int) (x : Point) :=
+  ∀ m n : Int, sq (form p q r) x ≤
+    sq (form p q r) (x.1 - 2*disc p q r*m, x.2 - 2*disc p q r*n)
+
+private theorem nearest_of_corner {p q r : Int} {x : Point}
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (hd : 0 < disc p q r)
+    (hc : PlanarBisectors.Corner (2*disc p q r*(p+r)) (2*disc p q r*(-r))
+      (2*disc p q r*(q+r)) (2*((p+r)*x.1+(-r)*x.2)) (2*((-r)*x.1+(q+r)*x.2))) :
+    nearest p q r x ∧ nearest p q r (opposite x) := by
+  let d := 2*disc p q r
+  have h₁ : 0 ≤ p+r+ -r := by omega
+  have h₂ : 0 ≤ q+r+ -r := by omega
+  have h₃ : -r ≤ 0 := by omega
+  have h₄ : 0 < d := by unfold d; omega
+  have hp' : 0 ≤ d*(p+r)+d*(-r) := by
+    rw [← Int.mul_add]
+    exact Int.mul_nonneg (by omega) h₁
+  have hq' : 0 ≤ d*(q+r)+d*(-r) := by
+    rw [← Int.mul_add]
+    exact Int.mul_nonneg (by omega) h₂
+  have hr' : d*(-r) ≤ 0 := by
+    rw [Int.mul_neg]
+    exact Int.neg_nonpos_of_nonneg (Int.mul_nonneg (by omega) hr)
+  have f := PlanarBisectors.corner_feasible hp' hq' hr' hc
+  constructor
+  · exact (PlanarBisectors.nearest_iff h₁ h₂ h₃ x.1 x.2 d h₄).mpr f
+  · apply (PlanarBisectors.nearest_iff h₁ h₂ h₃ (-x.1) (-x.2) d h₄).mpr
+    rw [show 2*((p+r)* -x.1 + -r* -x.2) = -(2*((p+r)*x.1 + -r*x.2)) by grind,
+        show 2*(-r* -x.1 + (q+r)* -x.2) = -(2*(-r*x.1 + (q+r)*x.2)) by grind]
+    exact PlanarBisectors.antipodal.mpr f
+
+/-- Connect the three actual vertex numerators and their negatives
+to every integer distance comparison in the original quadratic form. -/
+theorem vertices_nearest {p q r : Int}
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (hd : 0 < disc p q r) :
+    ∀ x ∈ [X p q r, Y p q r, Z p q r], nearest p q r x ∧ nearest p q r (opposite x) := by
+  intro x hx
+  apply nearest_of_corner hp hq hr hd
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl | rfl
+  · left
+    simp only [X, disc]
+    constructor <;> grind
+  · right; left
+    simp only [Y, disc]
+    constructor <;> grind
+  · right; right; left
+    simp only [Z, disc]
+    constructor <;> grind
 
 /-- All three pairs of endpoints lie on the same ellipse. -/
 theorem corners (p q r : Int) :

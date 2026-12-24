@@ -1687,7 +1687,10 @@ and a separate one for rational points.
   clearings. `contract` and `entry_transport` treat the tensor.
 - [PlanarConorms](LatticeFiltration/PlanarConorms.lean).
   In the chapter's conorm coordinates the vertex denominator is twice
-  the Gram determinant. `corners`, `wedges`, `area` and `moment`
+  the Gram determinant. With nonnegative conorms and positive determinant,
+  `vertices_nearest` takes the explicit vertex numerators and proves all
+  six points satisfy every lattice distance comparison by applying
+  the first module. `corners`, `wedges`, `area` and `moment`
   evaluate the actual six-entry list, allowing adjacent repeats.
   `factor` constructs the recovery cubic. `recover` identifies ordered
   triples of positive determinant with the same determinant and both
