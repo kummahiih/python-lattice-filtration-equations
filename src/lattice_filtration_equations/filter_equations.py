@@ -232,10 +232,30 @@ def cascade(a: Scalar, b: Scalar, tags=("A", "B")) -> Circuit:
     if (len(tags) != 2 or tags[0] == tags[1]
             or any(type(t) is not str or not t for t in tags)):
         raise ValueError("expected two distinct section names")
-    first, left = _section(a, 1-a, "x", "u", tags[0]+".")
-    second, right = _section(b, 1-b, "link", "v", tags[1]+".")
-    return Circuit(("x",), ("v",), {**first, "link": Gate("wire"), **second},
-                   left * right)
+    return _series((a, b), tags, ("u", "v"))
+
+
+def _series(poles, tags, states):
+    gates = {}
+    for i, (a, tag, y) in enumerate(zip(poles, tags, states)):
+        x = "x" if i == 0 else f"link{i}"
+        section, factor = _section(a, 1-a, x, y, tag+".")
+        gates.update(section)
+        if i:
+            gates[x] = Gate("wire")
+            term = term * factor
+        else:
+            term = factor
+    return Circuit(("x",), (states[-1],), gates, term)
+
+
+def sections(poles: Sequence[Scalar]) -> Circuit:
+    """Cascade in the given order, with updated states s0, s1, ... ."""
+    values = tuple(map(exact, poles))
+    if not values:
+        raise ValueError("at least one pole is required")
+    names = tuple(f"s{i}" for i in range(len(values)))
+    return _series(values, names, names)
 
 
 def swap_scale(a: Scalar, b: Scalar) -> Fraction:

@@ -89,13 +89,40 @@ piecewise constant input and exact rational pole. Read the
 [experiment list](examples/sampled-systems.md#next-experiments).
 Keep the time grid, state coordinates and port metric distinct.
 
-**Next on this track** — Take two cascaded sections. State whether the
-second section reads the first section before or after its update.
-Compare final output, final state vector and entire state history.
-Prove the arithmetic criterion in Lean, then test exact quotients
-against independently enumerated fractional states. Include a case
-where one observation loses information. The primary research sequence
-continues independently.
+[DSP II](filter-equations.md) follows [PR #371](https://github.com/kummahiih/python-lattice-filtration-equations/pull/371).
+In this parallel sequence make category equations the mathematical
+object. A proposed construction should answer a question about their
+solutions, factorization, semantics, invariants or expressive power.
+Compare [the pinned operators with other theories](filter-equation-neighbors.md)
+and read the [Lean scope](../lean/README.md#dsp-ii--filter-equations).
+Keep connection equality, contextual substitution, typed signal maps,
+observation, grid transport and canonical flags separate. DSP II
+solves the two-section endpoint question for post-update timing.
+
+**DSP III priority — uniform synthesis.**
+
+1. Start with one rational input, zero prehistory, unit delay and
+   integral tests on every output tick. Reproduce the [fixed-length
+   synthesis](delay-filtration.md) and its isometric counterexample.
+   Write down the exact compatibility condition under adding a leading
+   zero. Determine what stronger hypotheses guarantee one finite
+   realization at every horizon.
+2. First prove in Lean the finite dual pairing or a denominator-cleared
+   substitute and the adjoint shift law. The current generator lifting
+   proof assumes the quotient generators are supplied. Then compare
+   Smith lifts with independently enumerated characters and lower
+   bounds on channel count. Keep the existing dependency policy.
+3. For transfers with a common polynomial denominator, track the
+   index correction as the horizon grows. Test eventual stabilization
+   for coprime data against a common-factor control. Compare the
+   fixed-horizon order search with the uniform precedence criterion
+   and characterize the first failing length.
+4. Ask how much state a minimum-channel design requires. Compare
+   ordinary reachable groups, integral reachable states and admissible
+   inputs. Include a repeated pole, changing clock and one observation
+   hiding a carry. See [later experiments](examples/sampled-systems.md#next-experiments).
+
+The primary research sequence continues independently.
 
 ## Full sections and index · 24 December 2026
 

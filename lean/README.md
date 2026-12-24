@@ -70,6 +70,49 @@ argument, sign test and varying-pole index law are written arguments.
 The kernel replay checks the Lean statements independently of the
 [Python tests](../tests/test_sampled_filter.py).
 
+## DSP II — Filter equations
+
+[DSP II](../doc/filter-equations.md) uses three new modules. The
+upstream Set identity, the fixed-connector graph model and the
+clocked rational interpretation have different scopes.
+
+- [FilterWiring](LatticeFiltration/FilterWiring.lean) checks a shared
+  destination factorization in GraphAlgebra, both exposed interfaces,
+  the five actual edges and the sum of incoming signals. `eliminate`
+  and `solve` characterize the output of this specific zero-initialized
+  wiring, including existence of all internal signals.
+- [FilterEquations](LatticeFiltration/FilterEquations.lean) proves
+  existence, uniqueness and finite-prefix agreement for guarded maps
+  on streams over any type with a supplied seed. Over the rationals
+  it proves scaled delay nilpotence on a prefix, the two inverse laws,
+  finite unfolding and shift commutation. `Commutes.word` transports
+  outputs and final states for arbitrary deterministic machines.
+  `observable_iff` compares the two post-update cascade orders on all
+  words. `square_exists_iff`, `swap_iff` and `swap_unique` separate
+  existence, the scalar test and uniqueness even among functions,
+  with the latter requiring the second pole nonzero and the first
+  different from one. `grid_domain` and `grid_range` use explicit
+  Bézout data. `braid_guards` distinguishes two routes despite equal
+  composites. `cascade_terminal_iff` reuses DSP I twice, reversing
+  newest-first input to run the chronological machine. The pivot
+  lemmas require supplied generators. Shift stability of images and
+  admissible inputs uses the stated commutation hypotheses.
+- [FilterSynthesis](LatticeFiltration/FilterSynthesis.lean) proves
+  closure and recovery for shifted tests. `lift_generators` proves
+  that generation modulo a nilpotent shift suffices under the
+  displayed closure hypotheses.
+
+The [inverse construction](../doc/delay-filtration.md), character
+duality, index and Smith counts, canonical tail theorem, section-order
+criteria, multistage reflection arguments and continuous sampling
+remain written mathematics. These modules do not verify Python, the
+search engine, general circuit compilation or numeric hardware.
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.FilterEquations LatticeFiltration.FilterWiring LatticeFiltration.FilterSynthesis
+```
+
 ## Divisibility walk paper
 
 The [minimization follow-up](../doc/divisibility-minimum.md) has its own

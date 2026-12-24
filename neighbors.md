@@ -101,6 +101,17 @@ The following sources serve different parts of the construction.
   straight segment. The record lattices give examples where all
   minimizing ranks lie on one such segment.
 
+[DSP II](doc/filter-equations.md) investigates which equation rewrites
+preserve solutions and the grids of admissible inputs. Its
+[comparison with signal-flow and realization theory](doc/filter-equation-neighbors.md)
+covers the pinned graph algebra, linear relations, guarded feedback,
+behavior, ring realizations, losslessness, lifting and relevant Mathlib
+results. The [inverse problem](doc/delay-filtration.md) combines the
+ordered filtration criterion of [Grayson](https://www.graysonfamily.org/dan/Papers/ReductionTheoryI.pdf#page=14)
+with the shift action in [Rossmann, Corollary 4.3](https://torossmann.github.io/files/cyclic.pdf#page=12).
+The action on characters distinguishes isometric lattices that need
+different numbers of filter outputs.
+
 The port threshold and endpoint results are derived in the chapter.
 These comparisons establish context only. Priority is unassessed.
 

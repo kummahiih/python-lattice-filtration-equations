@@ -3,6 +3,8 @@
 Matrices act on columns. The metric is ordinary sample energy. Smith form
 selects a minimum number of scalar FIR output channels for a fixed horizon.
 """
+from collections.abc import Sequence
+from graphlib import CycleError, TopologicalSorter
 from dataclasses import dataclass, field
 from fractions import Fraction
 from itertools import groupby
@@ -107,6 +109,25 @@ def cascade_indices(a: Scalar, b: Scalar, n: int) -> tuple[int, int, int]:
     right = gcd(s-b.numerator, q**n)
     size = (q*s)**n
     return size//left, size//right, size//(left*right)
+
+
+def uniform_order(poles: Sequence[Scalar]) -> tuple[int, ...] | None:
+    """Order the given section indices to lose no integer words at any horizon.
+
+    None means the precedence constraints cycle. This leaves fixed-horizon
+    feasibility open. Original indices distinguish repeated coefficients.
+    """
+    values = tuple(map(exact, poles))
+    if not values or any(not 0 < a < 1 for a in values):
+        raise ValueError("expected a nonempty list of RC poles")
+    graph = TopologicalSorter()
+    for i, a in enumerate(values):
+        graph.add(i, *(j for j, b in enumerate(values)
+                       if gcd(a.denominator, b.denominator-b.numerator) > 1))
+    try:
+        return tuple(graph.static_order())
+    except CycleError:
+        return None
 
 
 def main() -> None:

@@ -204,3 +204,39 @@ class CascadeTests(TestCase):
                 s = transition*(s-ones*x)+ones*x
                 self.assertEqual(s, Matrix([trace["u"][i], trace["v"][i]]))
             self.assertNotEqual(actual.observe(2), cascade(F(1, 2), F(1, 2**m)).observe(2))
+
+    def test_multi_order_and_cycle(self):
+        from itertools import permutations
+        from lattice_filtration_equations.delay_filtration import uniform_order
+        from lattice_filtration_equations.filter_equations import sections
+
+        a, b, c = F(1, 2), F(1, 3), F(1, 4)
+        self.assertIsNone(uniform_order((b, c)))
+        self.assertEqual(uniform_order((a, b)), (1, 0))
+        poles = (a, b, b)
+        order = uniform_order(poles)
+        self.assertEqual(set(order), {0, 1, 2})
+        self.assertEqual(order[-1], 0)
+        for values in (poles, (a, b, c)):
+            summed = zeros(2, 0)
+            dual = zeros(2, 0)
+            transfer = sections(values).observe(2)
+            for perm in set(permutations(values)):
+                net = sections(perm)
+                self.assertEqual(net.observe(2), transfer)
+                state = net.observe(2, ("s0", "s1", "s2"))
+                h = Matrix(state.integral_source().level.kernel)
+                summed = summed.row_join(h)
+                dual = dual.row_join(h.inv().T)
+            self.assertEqual(hermite_normal_form(summed), Matrix(transfer.integral_source().level.kernel))
+            # Intersection via the sum of the duals, using a common denominator.
+            common = eye(2)
+            for p in values:
+                common *= Matrix([[p.denominator, 0], [-p.numerator, p.denominator]])
+            scaled = common.T*dual
+            self.assertTrue(all(x.is_Integer for x in scaled))
+            self.assertEqual(hermite_normal_form(Matrix(scaled.tolist())), eye(2))
+        best = sections(tuple(poles[i] for i in order))
+        for n in (1, 2, 3):
+            self.assertEqual(best.observe(n).integral_source().level.kernel,
+                             best.observe(n, ("s0", "s1", "s2")).integral_source().level.kernel)
