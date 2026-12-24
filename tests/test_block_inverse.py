@@ -69,6 +69,23 @@ class InverseTests(TestCase):
                         self.assertTrue(code.accepts(x))
                         self.assertIsNotNone(solve(a, b, x))
 
+    def test_long_plateau_three_inputs(self):
+        # Dense coupled rows. Eliminate on the joint head and residual
+        # image, then reduce the character relations before taking Smith.
+        a = (Matrix([[-3, 4, 3], [4, -3, -2], [-4, -4, -2]]),
+             Matrix([[4, 1, 0], [-4, -3, 2], [4, 4, 3]]),
+             Matrix([[0, 2, 3], [1, -1, 0], [0, -1, -2]]))
+        b = (2, -3, 1)
+        code = BlockBehavior.from_fraction(a, b)
+        self.assertEqual((code.cutoff, code.ratio, code.channels), (7, 8, 3))
+        self.assertEqual([code.index(n) for n in range(8)], [4**n for n in range(8)])
+        self.assertEqual(code.index(8), 8*4**7)
+        original, rebuilt = from_fraction(a, b), code.synthesize()
+        for n in (7, 8, 10):
+            lattice = acceptance_lattice(original.observation(n))
+            self.assertEqual(code.lattice(n), lattice)
+            self.assertEqual(acceptance_lattice(rebuilt.observation(n)), lattice)
+
     def test_tilted_boundary_and_hidden_registers(self):
         a = (Matrix([[2, 2], [0, 0]]), Matrix([[0, 0], [1, -1]]))
         code = BlockBehavior.from_fraction(a, (4,))

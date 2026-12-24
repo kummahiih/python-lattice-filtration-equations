@@ -96,17 +96,23 @@ def _generators(relations):
     return u.inv()[:, indices]
 
 
+def _quotient_basis(b, shift):
+    # The relation lattice contains the columns of b.T, so its index
+    # divides |det b|. Reduce modulo that bound before Smith elimination.
+    return hermite_normal_form(b.T.row_join(shift.T), D=abs(int(b.det())))
+
+
 def block_width(K, m: int) -> int:
     """Minimum scalar channel count at one horizon, including zero."""
     b, shift = _delay_chart(K, m)
-    smith = smith_normal_form(b.T.row_join(shift.T), domain=ZZ)
+    smith = smith_normal_form(_quotient_basis(b, shift), domain=ZZ)
     return sum(1 for d in smith.diagonal() if abs(d) > 1)
 
 
 def terminal_bank(K, m: int) -> tuple[ImmutableMatrix, ...]:
     """Minimum FIR bank at this horizon. Reverse blocks, never individual ports."""
     b, shift = _delay_chart(K, m)
-    terminal = (_generators(b.T.row_join(shift.T)).T * b.inv()).applyfunc(lambda x: x % 1)
+    terminal = (_generators(_quotient_basis(b, shift)).T * b.inv()).applyfunc(lambda x: x % 1)
     return tuple(ImmutableMatrix(terminal[:, i-m:i]) for i in range(b.rows, 0, -m))
 
 

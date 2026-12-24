@@ -55,6 +55,13 @@ def fir_test_horizon(inputs: int, max_lag: int, denominator: int) -> int:
     return 1 + inputs*max_lag*max(factorint(denominator).values(), default=0)
 
 
+def _advance(coefficients, residuals, s):
+    """Append one relation block. Return admissible choices and their tails."""
+    candidates = residuals.col_join(zeros(s, residuals.cols)).row_join(coefficients)
+    choices, _, _ = _eliminate(candidates[:s, :])
+    return choices, candidates[s:, :]*choices
+
+
 def residual_chain(numerators, denominator) -> tuple[ImmutableMatrix, ...]:
     """Basis at time 0 through the first repeated residual group, inclusive.
 
@@ -68,25 +75,32 @@ def residual_chain(numerators, denominator) -> tuple[ImmutableMatrix, ...]:
     basis = zeros(coefficients.rows-s, 0)
     chain = [basis.as_immutable()]
     while True:
-        candidates = basis.col_join(zeros(s, basis.cols)).row_join(coefficients)
-        kernel, _, _ = _eliminate(candidates[:s, :])
-        basis = _hnf(candidates[s:, :]*kernel)
+        _, tails = _advance(coefficients, basis, s)
+        basis = _hnf(tails)
         chain.append(basis.as_immutable())
         if chain[-1] == chain[-2]:
             return tuple(chain)
 
 
 def _witness(a, b, cutoff):
-    """Short syzygies, including the final polynomial coefficients."""
+    """Carry one word per generator of the joint (input head, residual) image."""
     s, m = a[0].shape
-    relation = _relation(a, b)
-    n = cutoff+1
-    total = n+len(relation)-1
-    equations = block_convolution(relation, total)[:, :n*(s+m)]
-    kernel, _, _ = _eliminate(equations)
-    _, lifts, head = _eliminate(kernel[:m, :])
-    pairs = kernel*lifts
-    if head.shape != (m, m) or equations*pairs != zeros(equations.rows, m):
+    coefficients = Matrix.vstack(*_relation(a, b))
+    residuals = zeros(coefficients.rows-s, 0)
+    words = zeros(0, 0)
+    for _ in range(cutoff+1):
+        choices, tails = _advance(coefficients, residuals, s)
+        prefixes = words*choices[:residuals.cols, :]
+        candidates = prefixes.col_join(choices[residuals.cols:, :])
+        # Two histories with the same head and residual can be exchanged
+        # before any suffix. HNF dimensions stay bounded as the lifts grow.
+        _, lifts, image = _eliminate(candidates[:m, :].col_join(tails))
+        words = candidates*lifts
+        residuals = image[m:, :]
+    # Column HNF places the zero-residual generators first. At the
+    # certified cutoff splicing guarantees m independent such heads.
+    pairs = words[:, :m]
+    if pairs.cols != m or any(residuals[:, :m]) or not pairs[:m, :].det():
         raise ArithmeticError("incomplete polynomial witness")
     return tuple(pairs[i:i+m, :].as_immutable() for i in range(0, pairs.rows, s+m))
 

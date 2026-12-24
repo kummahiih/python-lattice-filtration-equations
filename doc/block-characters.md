@@ -96,6 +96,12 @@ the first nonunit factor gives the matching lower bound by reduction
 modulo that prime. Smith generators lifted by this map give the FIR
 bank below. The empty family imposes no conditions.
 
+Before Smith elimination the implementation takes a column Hermite
+basis of the relation lattice. Its index divides the absolute
+determinant of the input basis since the relations contain the
+columns of the transpose. This supplies a valid determinant multiple
+for modular Hermite reduction, even for an unreduced input basis.
+
 The other direction of the computation uses ordinary lattice duality.
 For a rational observation matrix $T$, the accepted column lattice
 is dual to $\mathbb Z^{mN}+T^{\mathsf T}\mathbb Z^{sN}$.

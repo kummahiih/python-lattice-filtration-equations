@@ -235,15 +235,28 @@ witness, even with polynomial output of degree at most $M$.
 Take a basis of these heads. This proves 3. The same proof works
 for a left matrix denominator with nonsingular constant block.
 
-The algorithm computes these witnesses in one step after finding
-$M$. Form the integral kernel for the entire product $Rz$, including
-the last $h$ coefficients. Project onto the input head and lift a
+One could compute these witnesses after finding $M$ by forming
+the integral kernel for the entire product $Rz$, including the
+last $h$ coefficients, projecting to the input head and lifting a
 column Hermite basis. For any integer matrix $T$, column HNF on
 the stacked matrix with blocks $I,T$ gives both ingredients. Columns
 with lower pivots give a basis of the image with explicit preimages.
 The other columns have zero bottom part and span the full integral
 kernel since the image pivots are independent. Using a rational
 nullspace and clearing its columns individually could lose solutions.
+
+The implementation instead repeats the transition while tracking
+the **joint image of head and residual**. Keep one lifted word per
+basis vector of that image. At each step append admissible blocks
+to combinations of the lifts, project to the joint image again
+and lift a new Hermite basis. This loses no solutions for any suffix.
+Two words with the same pair allow precisely the same extensions
+and give the same head and residual after extension. Order the
+residual below the head. The first columns of the final basis, those
+with zero residual, then give exactly the desired heads. The lifts
+grow in length while the matrices submitted to Hermite elimination
+for this step have dimensions bounded independently of the horizon.
+This does not bound the bit sizes of intermediate coefficients.
 
 ```pycon
 >>> U = (Matrix([[2, 2], [0, 0]]), Matrix([[0, 0], [1, -1]]))
