@@ -386,3 +386,5 @@ jobs:
         run: lake env leanchecker -v LatticeFiltration.FullSections
       - name: Replay the finite glue extension lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.GlueExtension
+      - name: Replay the sampled filter lemmas in the Lean kernel
+        run: lake env leanchecker -v LatticeFiltration.SampledFilter
