@@ -180,3 +180,23 @@ class ShiftedSectionsTests(unittest.TestCase):
                 a.defects(bad)
         with self.assertRaises(ValueError):
             adapted_smith(G, I, ((1, "x"), (0, 2)), 2, R)
+
+    def test_primary_glue_recovers_each_adjacent_defect(self):
+        # Reconstruct the quotient via two separate CCXVI enlargements.
+        # The unshifted global sum includes both 2- and 3-primary classes.
+        from lattice_filtration_equations.local_degrees import compare_local
+        right = Matrix([[1, F(1, 2), 0], [0, 1, F(1, 3)], [0, 0, 1]])
+        for p in (2, 3):
+            a = adapted_smith(rows(eye(3)), rows(eye(3)), rows(right), p, (0, 1, 2, 3))
+            self.assertEqual(a.defects(0), (0, 1, 0) if p == 2 else (0, 0, 1))
+            for t in (-1, 0, 1):
+                previous_order = 1
+                for i, length in enumerate(a.defects(t), 1):
+                    identity = rows(eye(i))
+                    ranks = tuple(range(i+1))
+                    shifted = rows(F(p)**(-t)*right[:i, :i])
+                    joined = compare_local(identity, identity, shifted, p, ranks).union_sum
+                    extension = compare_local(identity, identity, joined, p, ranks)
+                    orders = extension.primary_stage_orders()[1]
+                    self.assertEqual(orders[-2], previous_order*p**length)
+                    previous_order = orders[-1]

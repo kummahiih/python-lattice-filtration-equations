@@ -64,8 +64,8 @@ degree length of grade $i$ is **minus** the sum of its list.
 The two lattices may be nonnested.
 
 For an integer cut $t$ define the following quantities, writing
-$\ell$ for module length over $R$. On a finite quotient this is the
-base-$p$ logarithm of its order.
+$\ell$ for module length over $R$. For a finite quotient, take the logarithm of
+its order to base $p$.
 
 ```math
 P_c(t)=\sum_j\max(0,t-c_j),\qquad
@@ -91,7 +91,7 @@ can be represented in the preceding space by subtracting an element
 of $L_i$. Its freedom there is exactly $`L_{i-1}`$. The kernel thus has
 length $`\ell(A_{i-1}(t)/L_{i-1})+D_i(t)`$. Add the image length and
 telescope from zero. This also explains how to reconstruct $D_i$
-from [CCXVI's primary glue](local-degrees.md#2-arbitrary-charts-composition-and-glue).
+from [the primary part of CCXVI’s glue](local-degrees.md#2-arbitrary-charts-composition-and-glue).
 For the enlargement $`L_i\subseteq A_i(t)`$ take the primary order at
 the preceding subspace, then divide by the primary order of the
 separate enlargement $`L_{i-1}\subseteq A_{i-1}(t)`$. The ratio is
@@ -112,10 +112,11 @@ when the two lifts can be corrected to the same vector, which proves
 the kernel assertion. In particular $`D_i(t)=0`$ exactly when every
 common projected class lifts to the intersection.
 
-**Why use adjacent stages?** Take $L=\mathbb Z^3$ at two and $M$ with basis
+**Why use adjacent stages?** At the prime two take $L=\mathbb Z^3$
+and let $M$ have basis
 $2e_1,2e_2,e_1+2e_3$. At cut one, the extra horizontal half-step
-only becomes available at the last stage of the coordinate flag. Looking back from the final
-sum counts the same point at two different prefixes.
+appears at the last stage of the coordinate flag. Looking back from
+the final sum counts the same point at two different prefixes.
 
 ```pycon
 >>> I3 = ((1,0,0),(0,1,0),(0,0,1))
@@ -133,7 +134,8 @@ sum counts the same point at two different prefixes.
 ```
 
 For the metric $\mathrm{diag}(1,4,16)$ the projected lengths double
-from 1, 2, 4 to 2, 4, 8. The canonical flag survives despite the obstruction to a shared basis.
+from 1, 2, 4 to 2, 4, 8. The canonical flag survives despite the
+obstruction to a shared basis.
 
 ## 9.3 An exact test and a construction
 
@@ -317,7 +319,7 @@ introduce further obstructions.
 **Application to semistability.** Assume the change is prime-only.
 Use increasing log-covolume slopes, the convention of
 [§5](local-degrees.md#5-projected-volume-and-canonical-slopes).
-A sufficient old slope margin for every rank-$r$ competitor is
+For each competitor of rank $r$, the following old slope margin suffices.
 
 ```math
 \mu(L\cap T)-\mu(L)\ge
@@ -431,8 +433,8 @@ It checks the Smith decompositions, tests adjacent Hermite sums at
 the distinct graded cuts, solves the lift equations independently
 over both rings and verifies each returned basis by transport in both
 directions. The independent [arithmetic tests](../tests/test_shifted_sections.py)
-use minors, full residue boxes, changes of flag chart and rational
-nonnested examples. The [geometric tests](../tests/test_shifted_geometry.py)
+use minors, full residue boxes, primary glue enumeration, changes of
+flag chart and rational nonnested examples. The [geometric tests](../tests/test_shifted_geometry.py)
 compare the planar formula with the existing solver. These are finite
 checks. Large matrices and powers can be expensive. The solver's
 supported shapes and the earlier prime and glue limits still apply.
