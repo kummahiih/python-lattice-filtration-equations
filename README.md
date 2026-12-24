@@ -2,6 +2,10 @@
 
 Which lattice directions belong together? This Python library computes a **canonical filtration**, a nested sequence of sublattices, from a **Gram matrix** of basis inner products. It uses exact arithmetic and writes the inclusions between stages as **category equations**.
 
+> **Terminology.** A *canonical lattice filtration* is the chain of saturated sublattices $`0=L_0\subsetneq L_1\subsetneq\cdots\subsetneq L_k=L`$ computed from one lattice’s Gram matrix. Its successive quotients are semistable with strictly increasing slopes. The category equation terms `chain` and `adjacent` encode consecutive inclusions. `transitive` encodes all strict inclusions between stages.
+>
+> Combining two lattices requires a separate operation such as `tensor_product(A, B)`. In digital signal processing (DSP), a *canonical lattice filter* uses forward and backward recursions with reflection coefficients $`k_m`$ and unit delays $z^{-1}$. In order theory, a *lattice filter* is a nonempty upward-closed, meet-closed subset of a lattice.
+
 [Introduction](doc/introduction.md) · [API examples](#api-examples) · [Research directions](#research-directions) · [Worked chapters](#research-and-worked-examples-for-human-reasoning) · [Papers](#research-papers) · [Contributor guide](AGENTS.md)
 
 ## Install and run
