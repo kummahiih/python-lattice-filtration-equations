@@ -594,6 +594,8 @@ semistability and the upstream real pairing are not new Lean theorems.
 The [implementation](../src/lattice_filtration_equations/local_degrees.py)
 accepts exact rational square basis matrices, positive-definite rational
 metrics and full strictly increasing flag ranks in a common flag chart.
+It reuses the exact trial-division prime check and integer valuation
+from the local path gauge; trial division is intended for small primes.
 It checks HNF against both directions of rational transport, and the
 squared determinant identities by direct projection. The exponent
 entry point checks its closed-form ledger against the separate HNF

@@ -9,10 +9,11 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from math import lcm
 
-from sympy import Matrix, isprime
+from sympy import Matrix
 from sympy.matrices.normalforms import hermite_normal_form
 
 from .advanced_examples import matmul, projected_gram, transpose
+from .chain_gauge import _ord, _prime
 from .coupled_examples import certify_flag, units
 from .dual_examples import determinant, inverse, rational_filtration
 from .glue_extension import Enlargement, stage_glue
@@ -20,25 +21,9 @@ from .transformations import (Lattice, LatticeMap, TransformationDiagram,
                               exact_matrix)
 
 
-def _prime(p):
-    if type(p) is not int or not isprime(p):
-        raise ValueError("Expected a prime integer")
-    return p
-
-
 def _valuation(q, p):
     q = F(q)
-    if not q:
-        raise ValueError("Valuation of zero is not finite")
-    a, b = abs(q.numerator), q.denominator
-    v = 0
-    while a % p == 0:
-        a //= p
-        v += 1
-    while b % p == 0:
-        b //= p
-        v -= 1
-    return v
+    return _ord(q.numerator, p) - _ord(q.denominator, p)
 
 
 def _prefix(b, k):
