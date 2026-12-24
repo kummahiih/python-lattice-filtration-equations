@@ -1,6 +1,6 @@
 # Lattice cells and concentration
 
-[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVIII, CLIII–CLIV and CLXXXVII. See also [CCXVIII](#planar-cells-and-projected-quotients).
+[Back to example categories](../../README.md#library-application-examples) · Chapters CXXIII–CXXVIII, CLIII–CLIV and CLXXXVII. See also [CCXVIII–CCXIX](#planar-cells-and-projected-quotients).
 
 123. [CXXIII — Fundamental-cell concentration in orthogonal lattices](../cell-concentration.md): Exact fractional central and boundary-layer volumes of orthogonal Voronoi cells, dimension dependence, and independent volume and inclusion–exclusion controls.
      Run `python -m lattice_filtration_equations.cell_concentration`.
@@ -48,3 +48,12 @@ See the [active research plan](../continuation-prompt.md) for subsequent distanc
      [reference calculations](../../tests/test_planar_reference.py),
      [regressions](../../tests/test_planar_voronoi.py) and
      [Lean proofs](../../lean/README.md#ccxviii--planar-voronoi-cells).
+
+219. [CCXIX — A canonical plane followed by a line](../planar-attachment.md)
+     Compute exact overlaps, covering witnesses and moment corrections.
+     Run [attachment_examples.py](../../src/lattice_filtration_equations/attachment_examples.py)
+     with `python -m lattice_filtration_equations.attachment_examples`.
+     See the [certificate](../../src/lattice_filtration_equations/planar_attachment.py),
+     [3D reference](../../tests/test_attachment_reference.py),
+     [extrema](../../tests/test_attachment_extrema.py) and
+     [Lean proofs](../../lean/README.md#ccxix--planar-attachments).

@@ -5,8 +5,8 @@
 **24 December 2026** · Original comparison with [main at 806d91b](https://github.com/kummahiih/python-lattice-filtration-equations/tree/806d91ba8de88d8989e4840a393b67ddec1b95c8).
 
 The source counts below retain that baseline. [CCXIV](tensor-grades.md),
-[CCXV](full-sections.md), [CCXVI](glue-extension.md), [CCXVII](local-degrees.md)
-and [CCXVIII](planar-voronoi.md) address the five priorities below.
+[CCXV](full-sections.md), [CCXVI](glue-extension.md), [CCXVII](local-degrees.md),
+[CCXVIII](planar-voronoi.md) and [CCXIX](planar-attachment.md) address the first six priorities below.
 
 The strongest overlap is in **finite calculations with a supplied metric or flag**.
 Four of the ten works below have a concrete result or example we can
@@ -252,6 +252,14 @@ checks the Python calculation independently.
    sorted conorm recovery. The real integration and splitting arguments
    remain written. Independent checks use all potentially cutting
    vectors in an explicit box and polynomial integration.
-6. **Next — compare adjacent layers.** [CCXIX proposal](continuation-prompt.md#planar-cells-and-the-next-layer)
-   asks how a nonintegral offset can preserve the covering radius of
-   a planar grade times a line while strictly improving mean error.
+6. **Compare adjacent layers.** [CCXIX](planar-attachment.md) characterizes
+   product equality for a canonical plane and a line. The
+   [Lean proofs](../lean/README.md#ccxix--planar-attachments) bound the
+   radius from semistability, compare all layers, integrate formal
+   primitives, control overlap indices and evaluate triangular witnesses.
+   The torus argument, sharp global criterion, real integrals and
+   continuous extremal classification are written derivations.
+   [Independent tetrahedra](../tests/test_attachment_reference.py) and a
+   [polynomial check](../tests/test_attachment_extrema.py) test the formulas.
+7. **Next — extremal attachments.** [CCXX proposal](continuation-prompt.md#extremal-attachments)
+   asks when the two triangular optima separate as the planar metric varies.

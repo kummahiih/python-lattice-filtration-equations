@@ -347,6 +347,14 @@ jobs:
       - run: python -m lattice_filtration_equations.local_degrees
       - run: python -m lattice_filtration_equations.shifted_sections
       - run: python -m lattice_filtration_equations.planar_examples
+      - run: python -m lattice_filtration_equations.attachment_examples > "$RUNNER_TEMP/attachment-1"
+        env:
+          PYTHONHASHSEED: '1'
+      - name: Check planar attachment diagrams under a second hash seed
+        run: |
+          PYTHONHASHSEED=93 python -m lattice_filtration_equations.attachment_examples > "$RUNNER_TEMP/attachment-93"
+          cmp "$RUNNER_TEMP/attachment-1" "$RUNNER_TEMP/attachment-93"
+          cat "$RUNNER_TEMP/attachment-1"
       - run: python -m lattice_filtration_equations.filtration_words
       - run: python -m lattice_filtration_equations.population_counts
       - run: python -m lattice_filtration_equations.rounded_roots
@@ -407,3 +415,5 @@ jobs:
         run: lake env leanchecker -v LatticeFiltration.ShiftedProfiles LatticeFiltration.ShiftedSections
       - name: Replay planar bisectors, polygon moments and conorm recovery
         run: lake env leanchecker -v LatticeFiltration.PlanarBisectors LatticeFiltration.PlanarMoments LatticeFiltration.PlanarConorms
+      - name: Replay layer comparisons and attachment moments
+        run: lake env leanchecker -v LatticeFiltration.LayerCrossing LatticeFiltration.AttachmentMoments

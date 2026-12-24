@@ -54,7 +54,7 @@ C(L0) * C(L1) * C(L2)
 
 [CCXVIII — Planar Voronoi cells](doc/planar-voronoi.md) compares a rectangle and a hexagon with identical inherited quotient metrics. Their worst and mean squared errors recover different lattice shapes.
 
-**Next — [CCXIX: a plane and a line](doc/continuation-prompt.md#planar-cells-and-the-next-layer).** When can a nonsplit canonical flag attain the product covering bound?
+[CCXIX — A plane followed by a line](doc/planar-attachment.md) shows why the shift minimizing the mean error can preserve the worst error. [Next — CCXX](doc/continuation-prompt.md#extremal-attachments) asks when one shift minimizes both.
 
 Use the [coverage map](doc/lean-lattice-coverage.md) for local results, [research neighbors](neighbors.md#ai-assisted-lattice-research-with-lean-proofs) for original sources and the [continuation prompt](doc/continuation-prompt.md) for the next experiment.
 
