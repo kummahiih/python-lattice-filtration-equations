@@ -178,6 +178,13 @@ with the shift action in [Rossmann, Corollary 4.3](https://torossmann.github.io/
 The action on characters distinguishes isometric lattices that need
 different numbers of filter outputs.
 
+[DSP III](doc/stream-equations.md) asks which towers of integral tests
+come from one finite equation. The [literature comparison](doc/stream-equation-neighbors.md)
+relates numerical realization and Hankel rank to finite duality, ring
+presentations, postprocessing and exact costs. Its one-gain construction
+assumes free copying and addition. Fixed-width formal tap sequences
+can still fail rational realization.
+
 The port threshold and endpoint results are derived in the chapter.
 These comparisons establish context only. Priority is unassessed.
 

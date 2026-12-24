@@ -113,6 +113,54 @@ lake build
 lake env leanchecker -v LatticeFiltration.FilterEquations LatticeFiltration.FilterWiring LatticeFiltration.FilterSynthesis
 ```
 
+## DSP III — One category equation for every record length
+
+[StreamEquations](LatticeFiltration/StreamEquations.lean) pairs
+chronological integer words with rational terminal rows. Two rows
+represent the same character when their readings differ by an integer
+on every such word. The input to `Tower` is a triangular description
+of the family. The empty word passes. At length n+1 the first
+coordinate must be a multiple of a supplied positive pivot. Subtract
+that multiple of the supplied column and test the tail at length n.
+
+- `adjoint` proves the pairing identity for the two shifts.
+  `Tower.separate` proves the double annihilator test.
+  `Tower.surjective` extends a character by cancelling its reading
+  on the first column. `Tower.adj_image` identifies the shifted
+  annihilator with the previous one padded by zero.
+- `Tower.stable_iff_prefix` equates delay stability and prefix
+  closure. `Tower.finite_iff` characterizes finite bank existence
+  at a given length. `Tower.bank_iff` tests whether the terminal
+  rows separate the words whose delays pass, modulo accepted words.
+  `Tower.lift_generators` proves sufficiency of generators modulo
+  the adjoint image. `Tower.generators_previous` transfers that
+  hypothesis to the preceding length.
+- `Tower.represent`, `Tower.reps_ann` and `Tower.reps_unique` give
+  finite lists with one representative value per character.
+  `Tower.uniform` proves that exact banks of a fixed finite width
+  at every horizon exist precisely when one tuple of rational tap
+  streams of that width works at all horizons. Its finite branching
+  argument uses classical choice and gives no recurrence bound.
+
+[StreamDenominator](LatticeFiltration/StreamDenominator.lean) works
+on integer streams. Given translation invariance by multiples of a
+supplied stream, prefix restriction, leading-zero equivalence, the
+empty case and a first-coordinate divisibility bound at one length,
+`Witness.recur` peels a coefficient, `determine` reduces all lengths
+to one finite test, and `infinite_iff` removes the finite boundary
+test. It does not construct the witness or prove polynomiality.
+
+[DSP III](../doc/stream-equations.md) supplies the written bridges
+from full lattices to triangular data, from separation to generator
+counts via finite duality, and from recurrences to finite circuits.
+These Lean results do not verify Python, Smith reduction, the index
+formulas or the canonical filtration.
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.StreamEquations LatticeFiltration.StreamDenominator
+```
+
 ## Divisibility walk paper
 
 The [minimization follow-up](../doc/divisibility-minimum.md) has its own

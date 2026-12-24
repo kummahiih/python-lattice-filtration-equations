@@ -8,6 +8,8 @@ import LatticeFiltration.TensorGrades
 import LatticeFiltration.SampledFilter
 import LatticeFiltration.FilterWiring
 import LatticeFiltration.FilterSynthesis
+import LatticeFiltration.StreamEquations
+import LatticeFiltration.StreamDenominator
 import LatticeFiltration.Sieve.TensorReadout
 import LatticeFiltration.Sieve.TensorMeans
 import LatticeFiltration.Sieve.TensorDiagonal
