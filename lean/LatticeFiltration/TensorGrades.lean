@@ -70,8 +70,8 @@ private theorem tally_addGrade (f : K → Nat) (k : K) (r : Nat) (ps : List (K �
   | nil => simp [addGrade, tally]
   | cons p ps ih =>
     by_cases h : k = p.1
-    · rw [addGrade, if_pos h, tally, tally, h, Nat.mul_add, Nat.add_assoc]
-    · rw [addGrade, if_neg h, tally, tally, ih, Nat.add_left_comm]
+    · rw [addGrade, ite_eq_left h, tally, tally, h, Nat.mul_add, Nat.add_assoc]
+    · rw [addGrade, ite_eq_right h, tally, tally, ih, Nat.add_left_comm]
 
 /-- Grouping preserves every weighted rank sum, including cumulative ranks. -/
 theorem tally_groupGrades (f : K → Nat) (ps : List (K × Nat)) :
@@ -93,12 +93,12 @@ private theorem mem_addGrade (w k : K) (r : Nat) (ps : List (K × Nat)) :
   | nil => simp [addGrade]
   | cons p ps ih =>
     by_cases h : k = p.1
-    · simp only [addGrade, if_pos h, List.map_cons, List.mem_cons]
+    · simp only [addGrade, ite_eq_left h, List.map_cons, List.mem_cons]
       rw [h]
       constructor
       · exact Or.inr
       · exact fun hz => hz.elim Or.inl id
-    · simp only [addGrade, if_neg h, List.map_cons, List.mem_cons, ih]
+    · simp only [addGrade, ite_eq_right h, List.map_cons, List.mem_cons, ih]
       exact or_left_comm
 
 theorem mem_groupGrades (w : K) (ps : List (K × Nat)) :
@@ -115,9 +115,9 @@ private theorem nodup_addGrade (k : K) (r : Nat) (ps : List (K × Nat))
   | cons p ps ih =>
     rw [List.map_cons, List.nodup_cons] at hn
     by_cases h : k = p.1
-    · rw [addGrade, if_pos h, List.map_cons, List.nodup_cons]
+    · rw [addGrade, ite_eq_left h, List.map_cons, List.nodup_cons]
       exact hn
-    · rw [addGrade, if_neg h, List.map_cons, List.nodup_cons]
+    · rw [addGrade, ite_eq_right h, List.map_cons, List.nodup_cons]
       refine ⟨?_, ih hn.2⟩
       intro hm
       exact ((mem_addGrade _ _ _ _).mp hm).elim (fun e => h e.symm) hn.1
