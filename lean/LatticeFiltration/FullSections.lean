@@ -73,8 +73,8 @@ private theorem choose_mix (f g : I → List I → Int) (a : Int) (is : List I) 
   induction is generalizing f g with
   | nil => simp [chooseSum]
   | cons i is ih =>
-    rw [chooseSum, chooseSum f, chooseSum g,
-      ih (fun j js => f j (i::js)) (fun j js => g j (i::js))]
+    simp only [chooseSum]
+    rw [ih (fun j js => f j (i::js)) (fun j js => g j (i::js))]
     grind
 
 private theorem row_mix (pre post : List (I → Int)) (x y : I → Int)
@@ -145,8 +145,10 @@ theorem frame_det (H : Chart n) (hn : Normal H) (f : Vec n → I → Int)
     have h := ih hn.1 (fun x => f (x,0)) hf.1 (pre ++ [f (b,a)])
     simp only [List.append_assoc, List.singleton_append] at h
     have ha : (a.toNat : Int) = a := by omega
+    have dep := dependent_row _ hf.1 b pre [] cols
+    simp only [List.nil_append] at dep
     rw [frame, h, show f (b,a) = _ from funext (hf.2 b a), row_mix,
-      dependent_row _ hf.1 b pre [] cols, axes, pivotProduct, Int.natCast_mul, ha]
+      dep, axes, pivotProduct, Int.natCast_mul, ha]
     grind
 
 private theorem frame_map (H : Chart n) (f : Vec n → I) {V : Type} (g : I → V) :
