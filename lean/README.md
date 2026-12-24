@@ -161,6 +161,31 @@ lake build
 lake env leanchecker -v LatticeFiltration.StreamEquations LatticeFiltration.StreamDenominator
 ```
 
+## DSP IV — Arithmetic rewrites
+
+[ArithmeticRewrites.lean](LatticeFiltration/ArithmeticRewrites.lean)
+formalizes predicates in a common state chart: `pull_assoc`,
+`pull_id_left`, `pull_id_right`, `reverse_domain` and
+`inverse_graph` give the compositional guard laws; `domain_append`,
+`domain_mono` and `dominance` give conjunction and pruning.
+`suffix_swap` checks the coefficientwise swap identity given the
+ratio equation, and `local_swap` preserves an acceptance predicate
+given ring closure. `Route.start`, `cut` and `obstruction` prove
+soundness of a separating component for an induced graph.
+
+The [DSP IV chapter](../doc/arithmetic-rewrites.md) proves the chart
+invertibility, finite-index category laws, valuation sort, localization
+and join theorem, shortest-distance certificate and antichain
+termination by written arguments. The Lean model does not formalize
+HNF, the full polynomial chart, prime-local valuation sorting or
+Python. [Independent tests](../tests/test_arithmetic_rewrites.py)
+check actual circuit histories, graph certificates and domain bases.
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.ArithmeticRewrites
+```
+
 ## Divisibility walk paper
 
 The [minimization follow-up](../doc/divisibility-minimum.md) has its own

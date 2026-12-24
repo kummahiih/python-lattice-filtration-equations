@@ -12,6 +12,7 @@ import LatticeFiltration.FilterWiring
 import LatticeFiltration.FilterSynthesis
 import LatticeFiltration.StreamEquations
 import LatticeFiltration.StreamDenominator
+import LatticeFiltration.ArithmeticRewrites
 import LatticeFiltration.Sieve.TensorReadout
 import LatticeFiltration.Sieve.TensorMeans
 import LatticeFiltration.Sieve.TensorDiagonal

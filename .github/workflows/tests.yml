@@ -336,6 +336,7 @@ jobs:
       - run: python -m lattice_filtration_equations.delay_filtration
       - run: python -m lattice_filtration_equations.stream_equations
       - run: python -m lattice_filtration_equations.stream_synthesis
+      - run: python -m lattice_filtration_equations.arithmetic_rewrites
       - run: python -m lattice_filtration_equations.tensor_filters
       - run: python -m lattice_filtration_equations.tensor_subgrids
       - run: python -m lattice_filtration_equations.tensor_cancellation
@@ -395,6 +396,8 @@ jobs:
         run: lake env leanchecker -v LatticeFiltration.FilterEquations LatticeFiltration.FilterWiring LatticeFiltration.FilterSynthesis
       - name: Replay the DSP III character, lifting and denominator lemmas
         run: lake env leanchecker -v LatticeFiltration.StreamEquations LatticeFiltration.StreamDenominator
+      - name: Replay DSP IV arithmetic rewrite guards and obstruction
+        run: lake env leanchecker -v LatticeFiltration.ArithmeticRewrites
       - name: Replay the divisibility walk modules in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.DivisibilityFinite LatticeFiltration.DivisibilityWalk LatticeFiltration.DivisibilityMinimum
       - name: Replay the sieve equations and degree switches in the Lean kernel

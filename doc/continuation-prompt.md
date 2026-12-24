@@ -199,25 +199,39 @@ A finite boundary ideal then recovers every arithmetic test. See the
 and [literature](stream-equation-neighbors.md). A bounded number of
 registers fitting each finite window is insufficient.
 
-**DSP IV priority — choosing an integral rewrite route.**
+[DSP IV](arithmetic-rewrites.md) starts at main `77b71e8` following
+[PR #375](https://github.com/kummahiih/python-lattice-filtration-equations/pull/375)
+and independent CCXVIII [PR #374](https://github.com/kummahiih/python-lattice-filtration-equations/pull/374).
+The principal results are the prime-local sort and endpoint-domain
+join theorems, disconnected integral endpoints (three labels), a
+necessary detour (four labels), cut/shortest path certificates and
+incomparable path lattices of equal index. Lean proves the guarded
+composition and cut lemmas; the localization and search optimality
+arguments are written, with independent exact circuit checks.
+Inspect main, PRs and CI before further work.
 
-1. Start from the adjacent partial bijections and the all-order grid
-   in [DSP III](stream-equations.md#9-state-rewrites-at-every-length).
-   Restrict the initial states to a specified subgroup, then to the
-   reachable integral states of a given input history. Keep state
-   transport separate from integrality during execution.
-2. Prove the pullback composition law and the suffix-product chart
-   in Lean before implementing route search. Show precisely when a
-   fixed initial grid reduces path feasibility to connectivity of
-   admissible permutations. Prove a finite cut certificate for failure.
-3. Compare shortest feasible routes, maximal domains by inclusion and
-   minimum index. Search for incomparable optimal domains, necessary
-   detours and cases with an integral endpoint but no admissible path.
-   Check small examples against direct signal restarts on the actual
-   terms and all orders. Do not equate state costs with tree costs.
-4. Then attack two-input polynomial matrix witnesses and projected
-   block semistability. For changing clocks, formalize the repeated
-   pole hold semigroup and identify what a pair of clocks determines.
+**DSP V priority — multiple inputs and guarded extraction.**
+
+1. Start with fixed-clock rational observable state-space
+   realizations in common coordinates. Determine when a forced state
+   map exists, and what replaces the swap valuation sort for integral
+   basis changes. Keep nonobservable states and integral reachable
+   modules separate. Seek a counterexample to a general join theorem.
+2. Build small two-input rational matrix transfers using actual
+   upstream terms with ordered interfaces. Derive a finite
+   polynomial-matrix presentation of the accepted input module, not
+   just a numerical transfer denominator. Compare joint ideals,
+   saturation, boundary corrections and chronological pivots against
+   exact finite congruence kernels. Check the scalar principal-generator
+   assumptions before generalizing DSP III.
+3. Investigate minimum number of observation channels versus registers
+   and nonprincipal module obstructions. Formalize the reusable
+   finite pairing and composition lemmas before finalizing Python.
+4. Extend guarded extraction only with a precise context and
+   observation type. Test e-class merging against the DSP IV cut
+   and unequal domains; compare cost of one route, sum decomposition
+   and parallel execution. Preserve metrics and canonical flags only
+   where explicitly certified. Defer clock refinements to DSP VI.
 
 **Completed DSP III priority — original questions.**
 

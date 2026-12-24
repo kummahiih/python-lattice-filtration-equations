@@ -17,8 +17,10 @@ or compare [related theories](filter-equation-neighbors.md).
 every record length, gives a counterexample to bounded-window
 identification and relates state cost to the clocked character groups.
 Compare [arithmetic contexts and cost models](stream-equation-neighbors.md).
-[Next experiments](examples/sampled-systems.md#next-experiments)
-start with integral routes between state realizations.
+[DSP IV](arithmetic-rewrites.md) gives exact integral route and cut
+certificates, necessary detours, valuation-sort connectivity at one
+prime and the endpoint-domain join theorem. [Next experiments](examples/sampled-systems.md#next-experiments)
+start with multi-input realization modules and guarded extraction.
 
 <a name="tensor-filtrations-and-full-sections"></a>
 
