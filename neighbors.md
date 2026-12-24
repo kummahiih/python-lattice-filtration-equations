@@ -91,7 +91,7 @@ can enter in either order or together.
 | Given | Question | Where to start |
 | --- | --- | --- |
 | Two Gram matrices | What is the tensor metric? | [XCI](doc/tensor-geometry.md#1-ordinary-euclidean-tensors) |
-| Two filtrations with slopes | Which blocks enter together? | Chen and Yuan, Corollary 7.3 |
+| Two filtrations with slopes | [Which blocks enter together?](doc/tensor-grades.md) | Chen and Yuan, Corollary 7.3 |
 | Two marked diagonal flags without slopes | Which individual stages can occur? | [CCX](doc/tensor-filters.md#every-root-can-be-realized-separately) |
 | One proposed order of all tensor axes | Can a single pair of diagonal metrics realize it? | [CCXI](doc/tensor-subgrids.md) and the cancellation papers below |
 | Marked sieve readings and their jumps | What changes when factors use the same event? | [CCXIII](doc/sieve-tensors.md) |
@@ -109,7 +109,7 @@ can enter in either order or together.
   By equation (7.1), all pairs with the same sum contribute to one grade.
   A pair of ranks $r,s$ contributes rank $rs$.
   The authors' [Lean proofs](https://github.com/YijunYuan/AdelicBostConjecture/blob/290aeed66c01138f66a39f50965bfb20d69da8b1/AdelicBostConjecture/Adelic/Induction/Bost.lean#L34-L104)
-  are separate from the [local proofs](lean/README.md#ccxi--tensor-subgrids).
+  are separate from the [local rank proofs](lean/README.md#ccxiv--tensor-grades).
 - Jean-Benoît Bost and Huayi Chen, [Concerning the semistability of tensor
   products in Arakelov geometry](https://doi.org/10.1016/j.matpur.2012.09.009)
   (2013). [Problem 1.5](https://arxiv.org/pdf/1203.0216#page=7) asks
@@ -136,6 +136,10 @@ gives $-\tfrac12\log(a_i b_j)$. Thus decreasing slopes give exactly the
 increasing products used in CCX. With both Gram diagonals $(1,4)$ the
 products are $1,4,4,16$. The two middle axes enter together, so the
 ranks of the stages are $0,1,3,4$.
+
+[CCXIV](doc/tensor-grades.md) works through a tie between blocks of
+ranks six and one. It also checks a nonorthogonal flag and shows why
+matching the quotient determinants alone cannot certify semistability.
 
 ### Concrete lattices and other tensor constructions
 

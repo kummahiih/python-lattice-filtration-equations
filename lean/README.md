@@ -1468,3 +1468,20 @@ the free single classes from a constant and the jumps on the suffix.
 the tensor basis under the shears, and the restriction to a window
 with every class present. The Euclidean metrics, orthogonal merging
 of canonical flags and Python implementation are outside these lemmas.
+
+## CCXIV — Tensor grades
+
+[TensorGrades.lean](LatticeFiltration/TensorGrades.lean) pairs two lists
+of weights and natural-number ranks using a supplied rule for combining
+weights. `pairs_length` counts the pairs and `total_pairs` sums their
+rank products. `mem_groupGrades` and `nodup_groupGrades` show that each
+resulting weight occurs exactly once after grouping.
+
+`tally_groupGrades` preserves every weighted rank sum. Selecting one
+weight gives `rankAt_groupGrades`, and selecting all weights up to a
+cutoff gives the corresponding stage rank. `tensor_total` proves that
+the merged ranks sum to the product of the two total ranks.
+
+[CCXIV](../doc/tensor-grades.md) derives the exact comparison keys and
+checks the metric examples in Python. Ordering the weights, interpreting
+them as slopes and certifying semistability lie outside these lemmas.
