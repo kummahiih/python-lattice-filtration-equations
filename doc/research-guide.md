@@ -13,8 +13,12 @@ weighted lattice of port pairs can acquire a canonical line.
 its feedback loop, exchange two sections and find which integer words
 survive. [Synthesize a filter from a lattice](delay-filtration.md)
 or compare [related theories](filter-equation-neighbors.md).
+[DSP III](stream-equations.md) reconstructs a single equation for
+every record length, gives a counterexample to bounded-window
+identification and relates state cost to the clocked character groups.
+Compare [arithmetic contexts and cost models](stream-equation-neighbors.md).
 [Next experiments](examples/sampled-systems.md#next-experiments)
-start with one design for all record lengths.
+start with integral routes between state realizations.
 
 <a name="tensor-filtrations-and-full-sections"></a>
 
@@ -64,7 +68,7 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 | [Music and composition](examples/music.md) | LXXXVIII, supplement, CLII |
 | [Exact bases and orthogonal geometry](examples/basis-geometry.md) | LXXXIX–CVII |
 | [Cells and concentration](examples/lattice-concentration.md) | CXXIII–CXXVIII, CLIII–CLIV, CLXXXVII |
-| [Sampled systems and digital filters](examples/sampled-systems.md) | DSP I–II |
+| [Sampled systems and digital filters](examples/sampled-systems.md) | DSP I–III |
 
 ## From observations to equations
 
@@ -204,6 +208,7 @@ mindmap
       Weighted port reflections
       Category equations and state equivalence
       Delay-stable lattices and minimum filter banks
+      Uniform equations and arithmetic state
     Symbolic category equations
       Typed lattice maps
       Ordered-kernel transformation certificates

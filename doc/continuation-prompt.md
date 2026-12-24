@@ -113,7 +113,35 @@ Keep connection equality, contextual substitution, typed signal maps,
 observation, grid transport and canonical flags separate. DSP II
 solves the two-section endpoint question for post-update timing.
 
-**DSP III priority — uniform synthesis.**
+[DSP III](stream-equations.md) follows [PR #373](https://github.com/kummahiih/python-lattice-filtration-equations/pull/373)
+at `545e87a`. In the scalar-input rational linear model the eventual
+first pivot must occur as the constant term of an accepted polynomial.
+A finite boundary ideal then recovers every arithmetic test. See the
+[proof scope](../lean/README.md#dsp-iii--one-category-equation-for-every-record-length)
+and [literature](stream-equation-neighbors.md). A bounded number of
+registers fitting each finite window is insufficient.
+
+**DSP IV priority — choosing an integral rewrite route.**
+
+1. Start from the adjacent partial bijections and the all-order grid
+   in [DSP III](stream-equations.md#9-state-rewrites-at-every-length).
+   Restrict the initial states to a specified subgroup, then to the
+   reachable integral states of a given input history. Keep state
+   transport separate from integrality during execution.
+2. Prove the pullback composition law and the suffix-product chart
+   in Lean before implementing route search. Show precisely when a
+   fixed initial grid reduces path feasibility to connectivity of
+   admissible permutations. Prove a finite cut certificate for failure.
+3. Compare shortest feasible routes, maximal domains by inclusion and
+   minimum index. Search for incomparable optimal domains, necessary
+   detours and cases with an integral endpoint but no admissible path.
+   Check small examples against direct signal restarts on the actual
+   terms and all orders. Do not equate state costs with tree costs.
+4. Then attack two-input polynomial matrix witnesses and projected
+   block semistability. For changing clocks, formalize the repeated
+   pole hold semigroup and identify what a pair of clocks determines.
+
+**Completed DSP III priority — original questions.**
 
 1. Start with one rational input, zero prehistory, unit delay and
    integral tests on every output tick. Reproduce the [fixed-length

@@ -21,12 +21,22 @@ initial state, observation and metric before computing a filtration.
    reconstruct reflection stages. The output can hide a change of flag.
    [Inverse problem](../delay-filtration.md) · [Literature and comparison](../filter-equation-neighbors.md) · [Lean](../../lean/README.md#dsp-ii--filter-equations)
 
+3. [DSP III — One category equation for every record length](../stream-equations.md)
+   Recover a uniform filter from a denominator and a boundary lattice.
+   Compare formal taps with rational realizations and see why one
+   register at every finite window can fail to give one common circuit.
+   [Sources and costs](../stream-equation-neighbors.md) · [Lean](../../lean/README.md#dsp-iii--one-category-equation-for-every-record-length)
+
 | Run with `python -m lattice_filtration_equations.` followed by | Source | Independent checks |
 | --- | --- | --- |
 | `filter_equations` | [Wiring and feedback](../../src/lattice_filtration_equations/filter_equations.py) | [Signals and state](../../tests/test_filter_equations.py) |
 | `reflection_equations` | [Analysis and synthesis](../../src/lattice_filtration_equations/reflection_equations.py) | [Reflection tests](../../tests/test_reflection_equations.py) |
 | `delay_filtration` | [From a lattice to an equation](../../src/lattice_filtration_equations/delay_filtration.py) | [Character counts](../../tests/test_delay_filtration.py) |
+| `stream_equations` | [Rational equations](../../src/lattice_filtration_equations/stream_equations.py) | [Transfer certificates](../../tests/test_stream_equations.py) |
+| `stream_synthesis` | [Uniform inverse](../../src/lattice_filtration_equations/stream_synthesis.py) | [Polar and congruence checks](../../tests/test_stream_synthesis.py) |
 
+The [swap solver](../../src/lattice_filtration_equations/stream_swaps.py)
+runs in DSP III with [independent state tests](../../tests/test_stream_swaps.py).
 The [section order solver](../../src/lattice_filtration_equations/section_order.py)
 runs in the chapter doctests and has [permutation checks](../../tests/test_section_order.py).
 
@@ -39,18 +49,14 @@ runs in the chapter doctests and has [permutation checks](../../tests/test_secti
 
 ## Next experiments
 
-1. **DSP III — One equation for all horizons.** Given a compatible
-   family of admissible lattices, decide whether one finite rational
-   circuit realizes every member. Compare a bank synthesized separately
-   at each length with the least number of channels and registers for
-   one streaming realization. Begin with two poles and a repeated pole.
-   See the [proof tasks](../continuation-prompt.md#parallel-direction--sampled-systems-and-digital-filters).
-2. **DSP IV — Rewriting with state constraints.** Determine whether
-   adjacent section interchanges admit a route keeping every intermediate
-   state integral. Compare with the endpoint map and the two three-swap
-   paths. Separate state constraints during rewriting from those during
-   execution.
-3. **DSP V — Change the sampling clock.** Formalize the changing-pole
+1. **DSP IV — Rewriting with state constraints.** Given a reachable
+   grid, find a route that keeps it integral throughout, or certify
+   failure. Compare the endpoint, the common grid for all paths and
+   the best individual path. See the [proof tasks](../continuation-prompt.md#parallel-direction--sampled-systems-and-digital-filters).
+2. **DSP V — Several inputs.** Find the matrix analogue of a polynomial
+   generator and test whether the minimum register and channel counts
+   remain simultaneously attainable.
+3. **DSP VI — Change the sampling clock.** Formalize the changing-pole
    index recurrence in DSP I. Compare one input held for two ticks with
    independent inputs observed every second tick. Check whether the
    residual of an internal hold is observable.
