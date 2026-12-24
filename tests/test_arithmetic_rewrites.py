@@ -11,6 +11,7 @@ from sympy.matrices.normalforms import hermite_normal_form
 
 from lattice_filtration_equations.arithmetic_rewrites import ArithmeticRewrites, PartialTransport
 from lattice_filtration_equations.filter_equations import sections
+from lattice_filtration_equations.filtration import canonical_filtration
 from lattice_filtration_equations.semantics import context_equal
 from lattice_filtration_equations.stream_swaps import SwapPath, common_domain
 
@@ -147,6 +148,81 @@ class ArithmeticRewriteTests(TestCase):
             for j,s in enumerate(f):
                 if i != j:
                     self.assertFalse(integer(Matrix(s.basis).inv()*Matrix(r.basis)))
+
+    def test_frontier_exhaustive_fractional_image_oracle(self):
+        # Represent the common quotient by fractional *output-reconstructed*
+        # observation signatures, not by an HNF or the production chart.
+        p = problem((2,4,3,6))
+        t = (3,1,2,0)
+        orders = list(permutations(p.start))
+        oi = {s:i for i,s in enumerate(orders)}
+        source = observability(p.poles)
+        maps = [observability(tuple(p.poles[i] for i in s)).inv()*source for s in orders]
+        stack = Matrix.vstack(*maps)
+        d = lcm(*(F(x).denominator for x in stack))
+        columns = [tuple(int(d*x)%d for x in stack[:,j]) for j in range(p.n)]
+        zero = (0,)*stack.rows
+
+        def add(a,b):
+            return tuple((x+y)%d for x,y in zip(a,b))
+
+        signatures = {zero}
+        for v in columns:
+            cyclic = {zero}
+            w = v
+            while w not in cyclic:
+                cyclic.add(w)
+                w = add(w,v)
+            signatures = {add(a,b) for a in signatures for b in cyclic}
+        signatures = sorted(signatures)
+        self.assertEqual((d,len(signatures)),(18,324))
+        n = p.n
+        good = [sum(1<<j for j,sig in enumerate(signatures) if not any(sig[i*n:(i+1)*n]))
+                for i in range(len(orders))]
+        adj = [[oi[v] for v in neighbours(s)] for s in orders]
+        results = {}
+        count = 0
+
+        def dfs(i,used,mask,dist):
+            nonlocal count
+            if i == oi[t]:
+                count += 1
+                results[mask] = min(results.get(mask,dist),dist)
+                return
+            for v in adj[i]:
+                if not (used>>v)&1:
+                    dfs(v,used|1<<v,mask&good[v],dist+1)
+
+        # Enumerate *all* simple paths (cycle deletion was proved separately).
+        dfs(oi[p.start],1<<oi[p.start],good[oi[p.start]],0)
+        self.assertEqual((count,len(results)),(2528,7))
+        expected = {(m,k) for m,k in results.items()
+                    if not any((q!=m or j<k) and m&q==m and j<=k for q,j in results.items())}
+        actual = set()
+        for r in p.frontier(t):
+            mask = good[oi[p.start]]
+            for s in r.path:
+                mask &= good[oi[s]]
+            self.assertEqual(len(signatures)//mask.bit_count(),r.index)
+            actual.add((mask,len(r.path)-1))
+        self.assertEqual(actual,expected)
+        self.assertEqual(len(actual),3)
+
+    def test_canonical_flag_is_not_a_lattice_bijection_invariant(self):
+        p = problem((2,3))
+        arrow = p.partial((p.start,(1,0)))
+        B,H = Matrix(arrow.domain),arrow.range
+        self.assertEqual((abs(B.det()),abs(H.det())),(3,2))
+        relative = H.inv()*Matrix(arrow.matrix)*B
+        self.assertTrue(integer(relative))
+        self.assertEqual(abs(relative.det()),1)
+        def ranks(b):
+            gram = tuple(tuple(map(int,r)) for r in (b.T*b).tolist())
+            return [s.rank for s in canonical_filtration(gram)]
+        self.assertEqual(ranks(B),[0,1,2])
+        self.assertEqual(ranks(H),[0,2])
+        self.assertEqual(ranks(Matrix.diag(1,4)),[0,1,2])
+        self.assertEqual(ranks(Matrix.diag(2,2)),[0,2])
 
     def test_partial_composition_and_inverse(self):
         p = problem((2,3,10))

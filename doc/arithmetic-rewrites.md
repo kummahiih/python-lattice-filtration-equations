@@ -417,8 +417,12 @@ even without the length constraint, and the first two have equal index
 but distinct lattices. The exact HNF bases are tested for noninclusion
 in both directions. The three-dimensional case is independently
 exhausted by the two simple paths in the hexagon. Four-dimensional
-comparison uses exact antichain search and independent path-domain
-checks. Minimum index is attained by some inclusion-maximal domain
+comparison is independently exhaustive: the fractional image of the
+stacked state transports reconstructed from output histories has 324
+elements (clearing multiplier 18). Represent each domain by a subset
+of this image and enumerate all 2528 simple paths to 3120. Their seven
+distinct domain subsets give exactly the three frontier pairs above.
+This reference uses neither HNF nor the production suffix chart. Minimum index is attained by some inclusion-maximal domain
 but not all such domains; an index-only greedy label is unsound because
 a smaller index does not guarantee inclusion after another intersection.
 
@@ -444,7 +448,7 @@ state, and let $A_k$ read all the specified intermediate signals.
 The reached terminal integers are
 
 ```math
-T_k\{h\in\mathbb Z^k:T_kh\in\mathbb Z^n,\ A_kh\in\mathbb Z^m\}.
+T_k\lbrace h\in\mathbb Z^k:T_kh\in\mathbb Z^n,\ A_kh\in\mathbb Z^m\rbrace .
 ```
 
 Choose no rows for $A_k$ for terminal-only integrality; choose every
@@ -517,7 +521,7 @@ the quotient metrics only if geometry is part of the promised
 equivalence.
 
 For instance the swap scale $2/3$ has source lattice
-$D_3=\{(u,v):u-v\in3\mathbb Z\}$ and range $D_2$ with the same
+$D_3=\lbrace (u,v):u-v\in3\mathbb Z\rbrace $ and range $D_2$ with the same
 definition at two. In the ordinary Euclidean metric the shortest
 vector in $D_3$ is $(1,1)$ up to sign: other non-diagonal vectors have
 norm squared at least $9/2$. Its squared length two is less than
