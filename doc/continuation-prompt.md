@@ -7,8 +7,8 @@
 [PR #374](https://github.com/kummahiih/python-lattice-filtration-equations/pull/374)
 and [DSP III, PR #375](https://github.com/kummahiih/python-lattice-filtration-equations/pull/375).
 [PR #376](https://github.com/kummahiih/python-lattice-filtration-equations/pull/376)
-develops DSP IV in parallel. Preserve its separate numbering and DSP V
-handoff. Check subsequent main, PRs and CI before assigning numbers.
+developed DSP IV in parallel. Keep the independent
+[DSP V and VI handoff](#dsp-vi-priorities) separate from CCXX. Check subsequent main, PRs and CI before assigning numbers.
 
 **Proposed CCXX — when does one attachment minimize both errors?**
 
@@ -210,7 +210,40 @@ composition and cut lemmas; the localization and search optimality
 arguments are written, with independent exact circuit checks.
 Inspect main, PRs and CI before further work.
 
-**DSP V priority — multiple inputs and guarded extraction.**
+### DSP VI priorities
+
+[DSP V](block-inverse.md) starts at `f1b0873` after
+[DSP IV, PR #376](https://github.com/kummahiih/python-lattice-filtration-equations/pull/376)
+and independent [CCXIX, PR #377](https://github.com/kummahiih/python-lattice-filtration-equations/pull/377).
+Both main runs [51614931475](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/51614931475)
+and [51614851890](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/51614851890)
+passed. Recheck current branches and exact commits before continuing.
+Keep the upstream pin. See the [Lean scope](../lean/README.md#dsp-v--multiple-inputs)
+and [hypothesis ledger](block-inverse.md#6-which-questions-have-been-settled).
+
+1. Determine the minimum arithmetic state for a polynomial basis
+   and boundary. [Output mixing](block-characters.md) already gives
+   simultaneous minimum width for any register minimizer. It leaves
+   the value of the register minimum unknown. Test the
+   [essential pole and boundary lower bounds](block-equations.md)
+   on coupled examples with overlapping primes. Find a matching
+   construction or a certified gap.
+2. Compare lifted clocks under held inputs, subsampling and hidden
+   internal connections. Compute how first projections, residual
+   groups, poles and restart certificates transform. Keep the
+   changing-pole DSP I problem and quantization for separate work
+   if needed.
+3. For later chapters minimize the cost of [nested additive
+   rewrites](additive-rewrites.md). A maximum domain need not
+   have a cheapest derivation. Track independent input splitting,
+   synchrony, metric and canonical flags. Investigate extraction
+   across several observable charts and hidden-state families.
+4. Strengthen the Lean bridge from polynomial relations to the
+   residual transition and from finite duality to generator lifting.
+   Keep external results, local Lean, written proofs and exact Python
+   oracles separate. Use the existing dependency policy.
+
+**DSP V starting questions retained for comparison.**
 
 1. Start with fixed-clock rational observable state-space
    realizations in common coordinates. Determine when a forced state
