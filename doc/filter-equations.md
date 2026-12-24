@@ -86,7 +86,7 @@ output still needs a driver before execution.
 | Reflection | `synthesis_equation((k,)).term` | f1,d1 / g1,g0 | f1→f0→g0, d1→a1→f0→b1→g1, d1→g1 | signed two-port equations in section 5, reduced denominator $q$ gives index $`q^2`$ |
 
 All record statements here use zero prehistory. For a closed autonomous
-loop the input-free solution is understood relationally. `Circuit`
+loop read y as a wire, with an input from f. `Circuit`
 requires at least one external input. The next calculation shows why
 duplicating an edge never doubles a value. To subtract a signal, attach
 a gain of $-1$ before a sum.
@@ -248,8 +248,16 @@ instead refer to slots, the gate table alone changes.
 (False, False)
 >>> context_equal(ab.term, cascade(b, a).term)
 True
->>> sorted(ab.edges - ba.edges)
-[('A.drive', 'u'), ('A.loop', 'u'), ('B.drive', 'v'), ('B.loop', 'v'), ('link1', 'B.drive'), ('u', 'A.delay'), ('v', 'B.delay'), ('x', 'A.drive')]
+>>> for origin, target in sorted(ab.edges - ba.edges):
+...     print(origin, "->", target)
+A.drive -> u
+A.loop -> u
+B.drive -> v
+B.loop -> v
+link1 -> B.drive
+u -> A.delay
+v -> B.delay
+x -> A.drive
 >>> ab.observe(3) == ba.observe(3)
 True
 >>> ab.observe(3, ("u", "v")) == ba.observe(3, ("u", "v"))
@@ -298,15 +306,22 @@ X\oplus V & \xrightarrow{\delta_{ba}} & V\oplus Y
 \end{array}
 ```
 
-This is equality of typed composites. The sum symbol here denotes
-a product of coordinate spaces. Put
+The sum symbol here denotes a product of coordinate spaces.
+The required equality of typed composites is
+
+```math
+(S\oplus\mathrm{id}_Y)\circ\delta_{ab}
+=\delta_{ba}\circ(\mathrm{id}_X\oplus S).
+```
+
+To test this equality put
 
 ```math
 S_t(u,v)=(v+t(u-v),v),\qquad
 d=a(1-b)-tb(1-a).
 ```
 
-The upper-then-right route minus the other route has state discrepancy
+The top route minus the bottom route has state discrepancy
 $(d(u-x),d(u-v))$ and output discrepancy $d(u-v)$. Thus $`S_t`$
 works exactly when $d=0$. Induction composes commuting squares and
 transports final states and output words (`Commutes.comp`, `Commutes.word`).
@@ -510,7 +525,7 @@ $1/2,2/3$ give $t=1/2$ but neither order loses any words.
 Each full-history domain is delay stable. On a zero-prefixed word
 $(0,x)$ membership is exactly membership of $x$ one horizon shorter.
 Let $`I_j`$ be the index at length $j$, with $`I_0=1`$. The last $j$
-coordinates support a saturated rank-$j$ tail of covolume $`I_j`$.
+coordinates support a saturated tail of rank $j$ and covolume $`I_j`$.
 Its quotient by the shorter tail therefore has length $`I_j/I_{j-1}`$.
 These lengths are nondecreasing. Keep the **ends of runs of equal
 lengths** to obtain the canonical filtration. The

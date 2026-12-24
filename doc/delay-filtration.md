@@ -34,13 +34,13 @@ d_j\mathbb Z\subseteq d_{j+1}\mathbb Z,\qquad
 d_j/d_{j+1}\in\mathbb Z_{\ge1}.
 ```
 
-**Tail theorem.** The minimum rank-$r$ covolume is
+**Tail theorem.** The minimum covolume at rank $r$ is
 $`d_{N-r+1}\cdots d_N`$. At a strict gap
 $`d_{N-r}\gt d_{N-r+1}`$ the unique minimizer is $`L_{N-r+1}`$.
 The canonical filtration takes tails, starting from zero, adding
 one entire equal-length block at a time from the end.
 
-**Proof.** Within a rank-$r$ subgroup, take successively the first
+**Proof.** Within a subgroup of rank $r$, take successively the first
 nonzero coordinate and the kernel of that coordinate. Each image is
 a subgroup of the corresponding cyclic pivot group. Choose positive
 generator lifts. The minor on the increasing pivot rows has magnitude
