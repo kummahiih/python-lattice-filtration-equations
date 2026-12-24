@@ -115,7 +115,7 @@ See the [comparison with upstream](stream-equation-neighbors.md).
 
 Prefix commutation of the $T_N$ is necessary and sufficient for one
 causal map on streams. Each coordinate is defined by any prefix long
-enough to contain it. For linear maps also require commutation with
+enough to contain it. For time invariance of linear maps also require commutation with
 leading zero, delaying all outputs together. Each impulse column is
 then a translated first column, so the solutions are exactly convolutions
 by a column $h$ of formal rational-coefficient series. Conversely every
@@ -434,7 +434,7 @@ For a compatible tower the following are equivalent.
    characters in tap order at every length, with
    $`B_0^n/|W_n|`$ bounded independently of $n$.
 
-Equivalently in (3), the principal ideal of §3 must have a polynomial
+Equivalently in (3), the ideal of §3 must have a **nonzero** polynomial
 generator. This is stronger than finite generation over the power
 series ring.
 
@@ -506,15 +506,17 @@ contrast `from_bank` has the termination proof of §4.1.
 ## 6. Can minimum width and minimum state be attained together?
 
 Yes, in the scalar-input grammar here. Use the stripped denominator
-$B$ and the finite ideal of §5.1. In tap order, the quotient giving
+$B$ and the finite-index ideal of §5.1. In tap order, the quotient giving
 the minimum channels at length $n$ is
 
 ```math
-Q_n\simeq I/\big((B)+tI+(t^n)\big).
+Q_n\simeq \frac{I+(t^n)}{(B)+tI+(t^n)}.
 ```
 
 This follows by taking the preimage of the adjoint image under
-$a\mapsto a/B$ and reducing modulo $t^n$. Since $t^m\in I$, these
+$a\mapsto a/B$ and reducing modulo $t^n$. At short lengths one must
+reduce the numerator ideal too. For example $I=(2,t^3)$ does not
+contain $t$. From $n=m+1$ onward, $t^n\in tI$, so these
 quotients are **identical** from $m+1$ onward. Denote the stable one
 by $Q$. Any polynomial lifts of additive generators of $Q$ give
 uniform channels over $B$. Their classes generate every $Q_n$ and
@@ -695,6 +697,39 @@ elsewhere to the gain one half. The numerical column cannot obey an
 eventual recurrence, since arbitrarily long zero runs precede further
 ones. All tests are still just evenness.
 
+### 7.1. Is any polynomial annihilator enough?
+
+No. In the evaluation construction replace $r_n$ by the even root
+modulo $2^n$ of $P(t)=t^2+t+6$. Start at zero modulo 2. Exactly one
+of $r_n$ and $r_n+2^n$ lifts, since the derivative is odd. The root
+is 2 modulo 4 from length two on. All the previous compatibility,
+index and one-register window arguments still apply.
+
+```pycon
+>>> def P(x):
+...     return x*x + x + 6
+>>> def root(n):
+...     x = 0
+...     for i in range(1, n):
+...         x += ((P(x) >> i) % 2) << i
+...     return x
+>>> all(P(root(n)) % 2**n == 0 and root(n) % 4 == 2 for n in range(2, 33))
+True
+>>> [6**n // 2**n for n in range(1, 5)]
+[3, 9, 27, 81]
+
+```
+
+Now $P$ itself passes at every length. But its discriminant is
+$-23$, so it is irreducible over the rationals. Any other accepted
+polynomial must be a multiple of $P$. Otherwise an integer polynomial
+combination of the two would give a nonzero constant divisible by
+every $2^n$. Since $P$ is monic, divisibility holds over the integers.
+All accepted polynomial constants are multiples of 6, whereas the
+required first pivot is 2. Here the correction for this annihilator
+grows as $3^n$. Dropping boundedness in §5(4) would give a false
+positive even for this quadratic relation.
+
 ## 8. Evolution of the canonical flag
 
 Use ordinary sample energy. By the [tail theorem](delay-filtration.md)
@@ -786,10 +821,18 @@ P_i(z)=\prod_{j\gt i}(1+o_j z).
 It is invertible by reverse triangularity. An adjacent swap at $i$
 changes only row $i$, replacing $u$ by $v+(o_i/o_{i+1})(u-v)$
 with $v$ the next row. This is precisely the forced DSP II square.
-Consequently every state change from one order to another equals
+Consequently every composite of adjacent changes equals
 $P_{\mathrm{new}}P_{\mathrm{old}}^{-1}$, with the indices interpreted as
 order labels. This proves path independence over the rationals,
 including repetitions and the braid relation.
+
+Even among arbitrary maps commuting with each tick and preserving
+the last output, there is no other choice. Run $n$ zero-input ticks
+in the target order. Two consecutive values of stage $j$ determine
+the later value of stage $j-1$ by subtracting the pole times the
+earlier value and dividing by $1-a_j$. Repeating recovers the full
+state at tick $n$. The zero-input update is lower triangular with
+nonzero diagonal, so this recovers the initial state uniquely.
 
 On integer grids keep a partial bijection $(M,L)$ sending $L$ to
 $ML$ by $M$, both full sublattices of their respective grids.
@@ -879,7 +922,7 @@ $a_{h+k}=a_ha_k$ with continuity at zero and nontrivial decay gives
 the same assertion by taking logarithms. Rational coefficients at
 one clock need not stay rational at refinement. Halving the interval
 for pole one half gives $1/\sqrt2$. Conversely a nonzero algebraic
-$\lambda h$ gives transcendental $a_h$ by Hermite–Lindemann.
+$\lambda h$ gives transcendental $a_h$ by [Hermite–Lindemann](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Transcendental/Lindemann/Basic.html#Complex.transcendental_exp).
 
 For two identical stages in **continuous** cascade, set $a=a_h$ and
 $c=\lambda h a$. Solving under one constant input gives the affine
@@ -941,7 +984,7 @@ integrality bits or discrete energy identities follows.
 
 | Question | Conclusion and evidence |
 | --- | --- |
-| H9 | Compatible words give coherent characters and an infinite ideal. Dead ends can disappear from the ideal. Lean verifies the finite pairing and uniform tap argument. |
+| H9 | Compatible words give coherent characters and an ideal of streams. Dead ends can disappear from the ideal. Lean verifies the finite pairing and uniform tap argument. |
 | H10 | Finite Hankel rank characterizes numerical solutions. For arithmetic solutions it must hold for **some** lift. Section 5 gives an intrinsic polynomial witness instead. |
 | H11 | Section 7 proves failure even with one register on every window. The tests check initial instances, not the infinite obstruction. |
 | H12 | The joint ideal proves eventual geometric index growth and one growing final block. Lean proves the recurrence with supplied hypotheses. |
