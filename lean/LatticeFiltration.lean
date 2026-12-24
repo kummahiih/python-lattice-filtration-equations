@@ -13,6 +13,10 @@ import LatticeFiltration.FilterSynthesis
 import LatticeFiltration.StreamEquations
 import LatticeFiltration.StreamDenominator
 import LatticeFiltration.ArithmeticRewrites
+import LatticeFiltration.BlockEquations
+import LatticeFiltration.BlockCharacters
+import LatticeFiltration.BlockInverse
+import LatticeFiltration.AdditiveRewrites
 import LatticeFiltration.Sieve.TensorReadout
 import LatticeFiltration.Sieve.TensorMeans
 import LatticeFiltration.Sieve.TensorDiagonal
