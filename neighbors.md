@@ -593,8 +593,10 @@ as allowed sites for two logical states. [CLXXXVIII](doc/quantum-sieve.md),
 [CLXXXIX](doc/sieve-periods.md) and [CXC](doc/sieve-radius.md) develop the
 full-occupancy examples and bounds. [CXCI](doc/sieve-overlap.md) allows
 vacancies and asks how much it costs to distinguish the original errors.
+[CCXX](doc/orbit-overlap.md) uses the [v4 paper](https://certxiv.org/abs/certxiv:2612.00131v4)
+to explain [two steps in recent RH arguments](#sieve-overlap-and-two-rh-arguments).
 The [reproduction guide](paper/quantum-sieve/README.md#reproduction)
-links the Python replay and the Lean proofs.
+links the earlier v3 replay and proofs.
 
 The most direct precedent is
 **the same pair of six-component vectors** in Pirandola and coauthors.
@@ -667,7 +669,7 @@ the consequences of fixing the supports.
   the original Weyl operators and measures the largest phase moment.
   For optional occupancy on classes 3 and 5, position radii 7–9 and
   phase radius $B\ge1$, requiring orthogonal images costs exactly $B$
-  additional periods. [Section 13](https://certxiv.org/abs/certxiv:2612.00131v3)
+  additional periods. [Section 13](https://certxiv.org/abs/certxiv:2612.00131v4)
   separates this cost from the established recovery criterion.
 - [Knill, Laflamme and Viola, proof of Theorem 4](https://arxiv.org/pdf/quant-ph/9908066#page=3)
   use convex weights to match diagonal data. [Olarte and Santos,
@@ -683,7 +685,7 @@ the consequences of fixing the supports.
 ### Occupied supports and their lattices
 
 [CCIX](doc/quantum-supports.md) continues the optional-occupancy
-question. The published [quantum paper, Theorems 5–7 and Section 14](https://certxiv.org/abs/certxiv:2612.00131v3)
+question. The [v3 quantum paper, Theorems 5–7 and Section 14](https://certxiv.org/abs/certxiv:2612.00131v3)
 selects an alternating witness for existence and proves minimum
 lengths. It allows solutions with extra sites. Its count of 4,725
 at position radius 7 and phase radius 1 is after three necessary
@@ -882,6 +884,73 @@ does not reproduce the reduction algorithms or claim cryptographic
 consequences. The [historical checklist](doc/four-paper-geometry-salvage-2026-12-05.md)
 tracks classical mathematical reuse, with source locators, scope and
 verification gates. The [current coverage map](doc/lean-lattice-coverage.md#earlier-sources) records later work.
+
+## Sieve overlap and two RH arguments
+
+**27 December 2026.** [CCXX](doc/orbit-overlap.md) asks what can
+be explained using one six-site example. The two connections have
+different strengths. For the shortened Alpöge–Claude argument the
+same projection inequality applies directly. For the OpenAI argument
+we change the evaluation points and work through its introductory
+integer example.
+
+### From overlaps to enough independent vectors
+
+- Pauli Rikula, [Quantum Error Correction on Least-Prime-Factor
+  Supports, v4](https://certxiv.org/abs/certxiv:2612.00131v4).
+  [§§9–11, especially pp. 10–11](https://certxiv.org/pdf/certxiv:2612.00131v4.pdf#page=10)
+  give the sites, the minimum period counts and the Vandermonde
+  proof of full error Gram rank. The [v4 proof project](https://github.com/kummahiih/quantum-sieve-verification/tree/723a530f8e72829809d457c7481656d7cbb1c451)
+  covers the paper’s theorems. Our [earlier replay](paper/quantum-sieve/README.md)
+  preserves v3. The extra whole-period shifts and the two supports
+  with equal intersection counts are experiments in CCXX.
+- Michael O. Rubinstein, [An outline of the shortened proof of the
+  Riemann hypothesis, v1.5.15](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=46),
+  §13, equations (13.2)–(13.3) and part (4). The estimates for the
+  second moment and the dimension cancel a common mass factor.
+  A projection onto the span already built tells how to choose
+  another translate.
+- [FewTranslates.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/FewTranslates.lean#L263-L326),
+  `sq_sum_hilbertSchmidtNorm_orthoProj_comp_le` and
+  `isSpread_of_second_moment`. Here the finite group acts unitarily.
+  [SpanningTheorem.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L251-L303)
+  supplies a near-isometry and the required second moment for the
+  scaled Poincaré map. See how the result is used in
+  [ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448).
+  The sieve example explains the selection step. Its finite residue
+  counts cannot supply the automorphic estimates.
+- Donald A. Dawson and David Sankoff, [An inequality for
+  probabilities](https://doi.org/10.1090/S0002-9939-1967-0211424-0)
+  (1967). For a uniform site, take membership in each translate as
+  an event. In [Yang, Alajaji and Takahara, §2.1.1](https://arxiv.org/pdf/1710.07576#page=7)
+  the two inputs become $\theta_1=M_1/N$ and
+  $\theta_2=(M_2-M_1)/(2N)$. This gives the integer bound in CCXX
+  after multiplication by the register size $N$. The integrality
+  improvement concerns coordinate projections. General squared
+  Hilbert–Schmidt overlaps need not count intersections.
+
+### From phase nodes to integer nodes
+
+- OpenAI, [The extended Riemann hypothesis for Dedekind zeta
+  functions](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf),
+  11 December 2026, [§2.1 and its limitation](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L546-L585).
+  The phase nodes used for quantum recovery give independence over
+  the complex numbers. Evaluating instead at the integer site labels
+  gives a lattice on which a prime-dependent change of basis preserves
+  every degree prefix. The [reading guide, pp. 1–3](https://www.math.uwaterloo.ca/~mrubinst/openai_erh/openai-rh-guide.pdf)
+  explains why the full argument needs arithmetic tensor estimates.
+  The [formal statements](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/384.md)
+  include classical RH as well as the number-field result.
+
+**Evidence.** [Sutherland’s checks](https://math.mit.edu/~drew/shortgrh/)
+cover the shorter Lean release at `72fead10`.
+[Rubinstein’s checks](https://www.math.uwaterloo.ca/~mrubinst/openai_erh/)
+cover the separate OpenAI release. The
+[Clay Mathematics Institute update of 23 December](https://www.claymath.org/news/millennium-prize-problems-update-2/)
+distinguishes formal verification from the work of human understanding.
+We inspected the linked statements and arguments without replaying
+either external RH project. The [local Lean proofs](lean/README.md#ccxx--period-overlaps)
+concern finite multiplicities and two explicit unions.
 
 ## Alpöge / Claude / Anthropic — GRH and arithmetic lattices
 

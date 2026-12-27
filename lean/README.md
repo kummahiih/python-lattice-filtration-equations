@@ -1892,3 +1892,32 @@ identities alone make no claim about which layers minimize.
 lake build
 lake env leanchecker -v LatticeFiltration.LayerCrossing LatticeFiltration.AttachmentMoments
 ```
+
+## CCXX — Period overlaps
+
+[OrbitOverlap.lean](LatticeFiltration/OrbitOverlap.lean) treats a list
+of natural numbers as the multiplicities of covered sites in a family
+of translates. Compare [CCXX](../doc/orbit-overlap.md) and the existing
+Cauchy–Schwarz bound `LatticeConcentration.effective_upper` in
+[LatticeConcentration.lean](LatticeConcentration.lean).
+
+- `integer_bound` proves the cleared lower bound on the list length
+  for every natural $k$. The equality criterion `integer_bound_eq_iff`
+  requires every count to be $k$ or $k+1$.
+- `moment_identity` gives the correction for positive counts above
+  two. `binary_recovery` gives the length, number of doubles and
+  product when all entries are one or two. `five_period_counts`
+  evaluates the supplied list of 20 ones and five twos.
+- `equal_overlaps_different_ranks` checks the two lists of distinct
+  sites modulo 330, all eleven intersection counts and the sizes
+  55 and 66 of the actual unions of translates.
+
+The coordinate interpretation, quantum feasibility, rational phase
+bounds, Hilbert–Schmidt calculation, degree filtration and RH source
+comparisons are outside these declarations. See the [independent
+checks](../tests/test_orbit_overlap.py).
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.OrbitOverlap
+```

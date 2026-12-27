@@ -29,6 +29,11 @@ This chapter asks three questions about the same physical site bits.
 [Lean](../lean/LatticeFiltration/QuantumSupports.lean) ·
 [Related work](../neighbors.md#occupied-supports-and-their-lattices)
 
+[CCXX](orbit-overlap.md#4-the-first-ambiguity-among-minimal-supports)
+keeps one site per run. It asks whether knowing every intersection
+size under whole-period shifts determines the rank of the resulting
+lattice of site occurrences.
+
 ## A support with more than six sites
 
 The logical basis words $U,V$ live on a cyclic register of $N=30L$

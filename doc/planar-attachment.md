@@ -712,7 +712,8 @@ lake build
 lake env leanchecker -v LatticeFiltration.LayerCrossing LatticeFiltration.AttachmentMoments
 ```
 
-**Proposed [CCXX](continuation-prompt.md#extremal-attachments).**
+**[Next geometry question](continuation-prompt.md#extremal-attachments)**
+
 Which semistable planes have a shift simultaneously minimizing both
 errors? The square has one and the triangular plane has none. Locate
 the transition while preserving the canonical grades.

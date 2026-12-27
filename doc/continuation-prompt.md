@@ -1,5 +1,16 @@
 # Research continuation prompt
 
+## Period overlaps and RH
+
+**27 December 2026.** [CCXX](orbit-overlap.md) follows the sieve and
+RH chapters from main at [PR #381](https://github.com/kummahiih/python-lattice-filtration-equations/pull/381).
+Its two minimal supports at phase radius three have identical period
+overlaps and distinct ranks. Determine which triple intersections
+separate the possible residue multiplicities at higher radii. Compare
+against the full [CCIX census](quantum-supports.md) before assuming a
+bound remains sharp. Keep the [external RH arguments](../neighbors.md#sieve-overlap-and-two-rh-arguments)
+separate from the finite checks.
+
 ## Extremal attachments
 
 **24 December 2026.** [CCXIX](planar-attachment.md) starts at main
@@ -8,9 +19,9 @@
 and [DSP III, PR #375](https://github.com/kummahiih/python-lattice-filtration-equations/pull/375).
 [PR #376](https://github.com/kummahiih/python-lattice-filtration-equations/pull/376)
 developed DSP IV in parallel. Keep the independent
-[DSP V and VI handoff](#dsp-vi-priorities) separate from CCXX. Check subsequent main, PRs and CI before assigning numbers.
+[DSP V and VI handoff](#dsp-vi-priorities) separate from planar geometry. Check subsequent main, PRs and CI before assigning numbers.
 
-**Proposed CCXX — when does one attachment minimize both errors?**
+**Proposed geometry chapter — when does one attachment minimize both errors?**
 
 1. Hold the canonical planar grade semistable, first with equal
    diagonal entries 2, mixed entry between −1 and 0, and squared

@@ -56,7 +56,9 @@ C(L0) * C(L1) * C(L2)
 
 [CCXVIII — Planar Voronoi cells](doc/planar-voronoi.md) compares a rectangle and a hexagon with identical inherited quotient metrics. Their worst and mean squared errors recover different lattice shapes.
 
-[CCXIX — A plane followed by a line](doc/planar-attachment.md) shows why the shift minimizing the mean error can preserve the worst error. [Next — CCXX](doc/continuation-prompt.md#extremal-attachments) asks when one shift minimizes both.
+[CCXIX — A plane followed by a line](doc/planar-attachment.md) shows why the shift minimizing the mean error can preserve the worst error. The [next geometry question](doc/continuation-prompt.md#extremal-attachments) asks when one shift minimizes both.
+
+[CCXX — How much dimension can overlap hide?](doc/orbit-overlap.md) uses six sites from a quantum code to explain steps in two recent RH arguments. Two larger examples have the same period overlaps and category chain, yet their lattice ranks are 55 and 66.
 
 Use the [coverage map](doc/lean-lattice-coverage.md) for local results, [research neighbors](neighbors.md#ai-assisted-lattice-research-with-lean-proofs) for original sources and the [continuation prompt](doc/continuation-prompt.md) for the next experiment.
 

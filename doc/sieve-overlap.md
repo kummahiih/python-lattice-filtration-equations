@@ -8,7 +8,7 @@ For the two sieve classes below, **150 levels** suffice to recover an
 unknown qubit. Distinguishing all 45 errors perfectly requires **180 levels**.
 The extra 30 levels buy the ability to identify which error happened.
 
-[Paper, Sections 9–12](https://certxiv.org/abs/certxiv:2612.00131v3) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516976) ·
+[Paper v4, Sections 9–12](https://certxiv.org/abs/certxiv:2612.00131v4) · [Zenodo v4](https://doi.org/10.5281/zenodo.25693319) ·
 [Python example](../src/lattice_filtration_equations/sieve_overlap.py) ·
 [Exact checks](../paper/quantum-sieve/README.md#reproduction) ·
 [Lean scope](../lean/README.md#cxci--recovery-with-overlapping-errors)
@@ -85,6 +85,10 @@ There are 15 separate position blocks, so $G$ has rank 45.
 The displayed values are rounded. The [exact calculation](../paper/quantum-sieve/check_optional.py)
 clears interpolation denominators and works with integer polynomials.
 It checks both the matching moments and the presence of a nonzero overlap.
+
+[CCXX](orbit-overlap.md) recovers the rank by bounding the sum of
+squared overlaps inside each triple. This is the projection estimate
+in a finite example of a step in the shortened Alpöge–Claude argument.
 
 ## Why changing the weights cannot remove every overlap
 

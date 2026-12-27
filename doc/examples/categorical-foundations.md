@@ -108,7 +108,7 @@
 
 ## Quantum error correction
 
-Continue with [CCIX](../quantum-supports.md) for all feasible supports at the minimum in the overlap regime, their canonical filtration and their ordinary equations.
+Continue with [CCIX](../quantum-supports.md) for all feasible supports at the minimum in the overlap regime, their canonical filtration and their ordinary equations. [CCXX](../orbit-overlap.md) compares whole-period shifts and two recent RH arguments.
 
 188. [CLXXXVIII — Can a prime sieve protect a qubit?](../quantum-sieve.md) Find the alternating vector in a Fourier kernel, prove the six-block threshold for two fixed sieve supports and recover nine shift and phase errors. Run [quantum_sieve.py](../../src/lattice_filtration_equations/quantum_sieve.py) with `python -m lattice_filtration_equations.quantum_sieve`.
 
@@ -300,3 +300,12 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      with `python -m lattice_filtration_equations.attachment_examples`.
      See the [typed checks](../../tests/test_attachment_examples.py) and
      [geometric tests](../../tests/test_attachment.py).
+
+220. [CCXX — How much dimension can overlap hide?](../orbit-overlap.md)
+     Use a sieve code to study the second moment in the shortened
+     Alpöge–Claude proof and the integer determinant in OpenAI’s RH argument.
+     Run [orbit_overlap.py](../../src/lattice_filtration_equations/orbit_overlap.py)
+     with `python -m lattice_filtration_equations.orbit_overlap`.
+     Compare the [tests](../../tests/test_orbit_overlap.py),
+     [phase bounds](../../tests/test_phase_moment_bounds.py) and
+     [Lean proofs](../../lean/README.md#ccxx--period-overlaps).

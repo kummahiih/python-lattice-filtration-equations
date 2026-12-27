@@ -262,5 +262,5 @@ checks the Python calculation independently.
    continuous extremal classification are written derivations.
    [Independent tetrahedra](../tests/test_attachment_reference.py) and a
    [polynomial check](../tests/test_attachment_extrema.py) test the formulas.
-7. **Next — extremal attachments.** [CCXX proposal](continuation-prompt.md#extremal-attachments)
+7. **Next — extremal attachments.** [The proposed geometry chapter](continuation-prompt.md#extremal-attachments)
    asks when the two triangular optima separate as the planar metric varies.
