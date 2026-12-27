@@ -1,8 +1,8 @@
 # Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements
 
-Pauli Rikula · Version 4 draft · 23 December 2026
+Pauli Rikula · [Published v4 and earlier editions](../README.md#reconstructing-ordered-prime-sieves-from-stationary-random-walk-agreements)
 
-[PDF](sieve-family.pdf) · [LaTeX](sieve-family.tex) · [Bibliography](references.bib) · [Published v3](https://certxiv.org/abs/certxiv:2612.00128v3) · [Response to the v3 review](https://github.com/kummahiih/prime-sieve-functions/blob/2139568cdf086313be0a2c6f37333c6ac2a94167/v4-review.md)
+[PDF](sieve-family.pdf) · [LaTeX](sieve-family.tex) · [Bibliography](references.bib) · [Response to the v3 review](https://github.com/kummahiih/prime-sieve-functions/blob/2139568cdf086313be0a2c6f37333c6ac2a94167/v4-review.md)
 
 When 5 acts, the weight at 5 stays fixed and the next ranked weight drops. This one-step comparison recovers a finite stage $r$ from exactly $r+2$ leading ratios. With fixed slots and sufficiently small relative error, each substitution costs two additional entries and each marked erasure costs one.
 
@@ -10,7 +10,7 @@ With independent samples, the observer counts distinct locations within each bat
 
 ## Verification
 
-The [companion project](https://github.com/kummahiih/prime-sieve-functions/tree/2139568cdf086313be0a2c6f37333c6ac2a94167) pins the Lean 4.34.0 sources, tests, verifier and evidence. The [automated checks](https://github.com/kummahiih/prime-sieve-functions/actions/runs/51406218218) run Lean and Python separately. The journal assigns its own verification tier after replay. The linked v3 record covers the earlier Python verifier.
+The [companion project](https://github.com/kummahiih/prime-sieve-functions/tree/2139568cdf086313be0a2c6f37333c6ac2a94167) pins the Lean 4.34.0 sources, tests, verifier and evidence. The [automated checks](https://github.com/kummahiih/prime-sieve-functions/actions/runs/51406218218) run Lean and Python separately. The journal recorded TCB-0 for v4. The v3 replay covered the earlier Python verifier.
 
 - [Formal statements and assumptions](https://github.com/kummahiih/prime-sieve-functions/blob/2139568cdf086313be0a2c6f37333c6ac2a94167/CLAIM_MAP.md) cover the prefix threshold, the obstruction at full pruning, the scaled tolerance, and the finite risk inequality under their stated hypotheses.
 - [Evidence index](https://github.com/kummahiih/prime-sieve-functions/blob/2139568cdf086313be0a2c6f37333c6ac2a94167/evidence/index.json) maps 55 passages to source lines and PDF pages. Of these, 25 name a Lean theorem directly. The graph limits, statistical rate and finite concentration estimate have written proofs.

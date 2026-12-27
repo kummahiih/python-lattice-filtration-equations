@@ -2,7 +2,7 @@
 
 Literature survey · 24 December 2026 · [Survey BibTeX](local-to-global.bib) · [Research neighbors](../neighbors.md)
 
-The [published paper](https://certxiv.org/abs/certxiv:2612.00183v1) covers the tensor and cascade examples. The multiple-input problem below extends the survey beyond the paper. See the [article BibTeX](https://certxiv.org/cite/certxiv:2612.00183v1.bib) and [Lean verification guide](../paper/README.md#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades).
+The [paper index](../paper/README.md#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades) links to the article, BibTeX and Lean proofs for the tensor and cascade examples. The multiple-input problem below extends the survey beyond the paper.
 
 A choice that works on one part of a problem may have to change on
 another part. The three examples below differ in what one is allowed
