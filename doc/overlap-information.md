@@ -17,7 +17,8 @@ that settles a question about a lattice? And can we simplify a proof
 by keeping the overlap that matters until we have used it?
 
 [Equations](#two-ways-to-use-category-equations) ·
-[Sieve experiment](#one-extra-count-settles-the-rank) ·
+[Sieve probability roots](#two-sieve-rows-recover-one-cutoff) ·
+[Sieve supports](#one-extra-count-settles-the-rank) ·
 [Alpöge–Claude application](#restrict-first-in-theorem-b) ·
 [Sources and related ideas](../neighbors.md#information-from-overlaps)
 
@@ -131,6 +132,83 @@ Every surviving label is a concrete counterexample. To design a new
 measurement, start with the survivors and look for the cheapest set of
 available readings that removes them all. For a particular record, keep
 only pairs of states compatible with that record.
+
+## Two sieve rows recover one cutoff
+
+Suppose the cutoff $N$ has gone missing from a sieve experiment.
+We still have two rows from the **same run**. Which cutoffs could
+have produced both readings?
+
+At the [first sieve step](probability-root.md), each row counts
+retained and deleted arrivals. Divide each count by the total number
+of directed edges to get the square roots of the two agreement
+probabilities for independent walkers. When the counts tie, the two
+roots are equal. Different counts and totals can give the same fraction.
+
+| Sieve row | Retained root | Deleted root | All possible cutoffs |
+| --- | ---: | ---: | --- |
+| 3 | 1/36 | 1/36 | 38, 42 |
+| 9 | 1/126 | 1/126 | 42, 58 |
+
+Use the [tied-root decoder](tied-roots.md) to recover each list
+from its row number and common root. Give each candidate cutoff
+the same label in both lists. The category equation `A - (A - B)`
+removes from A every candidate ruled out by B.
+
+```pycon
+>>> from fractions import Fraction
+>>> from lattice_filtration_equations.tied_roots import recover
+>>> from lattice_filtration_equations.categorical_foundations import Frame
+>>> q3, q9 = Fraction(1, 36), Fraction(1, 126)
+>>> a, b = recover(3, q3), recover(9, q9)
+>>> a, b
+([38, 42], [42, 58])
+>>> C = Frame(sorted(set(a + b))).C
+>>> A, B = C(*a), C(*b)
+>>> common = A - (A - B)
+>>> common == C(42)
+True
+
+```
+
+**Only 42 survives.** At that cutoff there are 252 directed edges.
+Row 3 has seven arrivals of each kind and row 9 has two of each.
+The fractions are 7/252 and 2/252. Check them by reading the
+[marked lattice filtration](filter-arrows.md) at the recovered cutoff.
+
+```pycon
+>>> from lattice_filtration_equations.filter_arrows import sieve_network
+>>> cutoff, = common.sources
+>>> view = sieve_network(cutoff, [3, 9])
+>>> view.mass, view.roots(3) == (q3, q3), view.roots(9) == (q9, q9)
+(252, True, True)
+
+```
+
+What would we lose by saving just the [comparison bits](sieve-tensors.md)?
+At both 38 and 42 each row has a tie, so both bit records are `(0, 0)`.
+The exact row 9 root changes from 1/108 to 1/126. Keeping that fraction
+lets the second reading distinguish the two candidates left by the first.
+
+```pycon
+>>> from lattice_filtration_equations.probability_root import root_filter
+>>> for candidate in a:
+...     flag = root_filter(candidate, [3, 9])
+...     bits = flag.bit(3), flag.bit(9)
+...     print(candidate, bits, sieve_network(candidate, [9]).roots(9)[0])
+38 (0, 0) 1/108
+42 (0, 0) 1/126
+
+```
+
+**Research question.** What is the smallest collection of sieve
+probability readings that uniquely determines the underlying structure?
+Choose a range of cutoffs and a set of available rows. For each pair
+of cutoffs, mark which rows distinguish them. Can we select a few rows
+that separate every pair? If we only want a particular lattice
+invariant, we can ignore pairs that agree on it. The two rows above
+settle this particular record. A guarantee for every cutoff in a range
+requires checking all relevant pairs.
 
 ## What pair counts forget
 

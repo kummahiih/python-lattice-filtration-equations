@@ -29,6 +29,10 @@
 
 In the marked ticket construction of [CCI](population-counts.md), the two equal counts $h$ give two orthogonal axes with Gram matrix $(1+h)I_2$. Its determinant is $(1+h)^2$. The population family allows arbitrary positive multiples of 46. Requiring that the population really arise from the divisibility graph cuts the list down to precisely two. The marked quotient can resolve the scale when the probability roots alone cannot.
 
+Another way to recover the scale is to keep a second row from the
+same run. [Two sieve rows recover one cutoff](overlap-information.md#two-sieve-rows-recover-one-cutoff)
+intersects two ambiguous lists using a category equation.
+
 ## The exact inverse
 
 On vertices $1,\ldots,N$, join distinct integers if one divides the other. Count edges by their smaller endpoint. The directed population is twice the result.

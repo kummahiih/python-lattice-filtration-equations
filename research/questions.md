@@ -15,6 +15,15 @@ count if you already knew the pair readings?
 
 [Try the experiment](../doc/overlap-information.md) · [See the two maps](../doc/overlap-information.md#what-does-one-map-add)
 
+## How many sieve probability roots are enough?
+
+Row 3 allows cutoffs 38 and 42. Row 9 allows 42 and 58. Together they
+identify 42. Over a given range, what is the smallest set of rows whose
+exact probability roots determine the cutoff? Can fewer rows determine
+a chosen property of the lattice?
+
+[Run the category equation](../doc/overlap-information.md#two-sieve-rows-recover-one-cutoff) · [Recover one row](../doc/tied-roots.md)
+
 ## Can one reading reveal an entire sampled history?
 
 At successive poles 1/2 and 2/3, the integer inputs 1 and −1 give
