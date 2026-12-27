@@ -56,7 +56,7 @@ Read CCX–CCXIII to see how to test proposed stages. CCXIV and CCXV explain two
 | --- | --- |
 | How do boundary data determine a lattice? | [Boundary values](examples/categorical-foundations.md#boundary-values-and-integer-lattices) (CLXXIV–CLXXVI) · [Random walks and port lattices](examples/categorical-foundations.md#random-walks-and-port-lattices) (CLXXXIV–CLXXXVI, CXCII) |
 | What can a Fourier sample record? | [Signed samples and record lattices](examples/categorical-foundations.md#signed-fourier-samples-and-record-lattices) (CLXXVII–CLXXXIII) · [Kernel and Fourier examples](examples/categorical-foundations.md#kernel-and-fourier-examples) |
-| How do sieve supports affect observations? | [Quantum error correction](examples/categorical-foundations.md#quantum-error-correction) (CLXXXVIII–CXCI, [CCIX](quantum-supports.md)) · [Moving boundaries and probability roots](examples/categorical-foundations.md#from-moving-sieve-boundaries-to-the-critical-line) (CXCIII–CXCVI) |
+| How do sieve supports affect observations? | [Quantum error correction](examples/categorical-foundations.md#quantum-error-correction) (CLXXXVIII–CXCI, [CCIX](quantum-supports.md), [CCXX](orbit-overlap.md)) · [Moving boundaries and probability roots](examples/categorical-foundations.md#from-moving-sieve-boundaries-to-the-critical-line) (CXCIII–CXCVI) |
 | How do arithmetic restrictions change geometry? | [Quasicrystal moiré](quasicrystal-moire.md) (CXX) · [Arithmetic filtrations of parent lattices](quasicrystal-arithmetic.md) (CXXII) |
 | How do contacts constrain a filtration? | [Contact graphs and canonical filtrations](examples/lattice-concentration.md#contact-graphs-and-canonical-filtrations) (CLXXXVII) · [Packing and covering priorities](lean-lattice-coverage.md#what-to-process-next) |
 
@@ -69,7 +69,7 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 | [Canonical filtrations and exact maps](examples/filtrations-and-maps.md) | I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI |
 | [Parametric families and symmetry](examples/parametric-families.md) | IX–XII |
 | [Incidence and deduction](examples/incidence-deduction.md) | XIII–XXI |
-| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXIX |
+| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXX |
 | [Slopes, degrees and duality](examples/slopes-and-duality.md) | XXX–XLVI |
 | [Gaussian mass and estimates](examples/gaussian-estimates.md) | XLVII–L |
 | [Module lattices and metric identities](examples/module-lattices.md) | LI–LXIII |
@@ -123,7 +123,13 @@ and [all primes](all-prime-flags.md).
 
 ## Riemann hypothesis (RH/GRH) research examples
 
-These exact rational lattice examples draw on the
+[CCXX — How much dimension can overlap hide?](orbit-overlap.md)
+starts with six sites in a sieve code. Follow the projection estimate
+in the shortened Alpöge–Claude argument and the integer basis change
+in OpenAI’s separate argument for Dedekind zeta functions.
+See [sources and limits](../neighbors.md#sieve-overlap-and-two-rh-arguments).
+
+The earlier exact rational lattice examples draw on the
 [Alpöge/Claude GRH formalization](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
 They reconstruct selected arithmetic and geometric ingredients independently. They do not verify RH or GRH.
 

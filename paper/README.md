@@ -199,7 +199,7 @@ The first edition appeared as [*The Riemann Zeta Function as an Invariant of Ord
 
 ### Quantum Error Correction on Least-Prime-Factor Supports
 
-[Journal v4](https://certxiv.org/abs/certxiv:2612.00131v4) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00131v4.bib) · [Verification report](https://certxiv.org/objects/verifications/job-e402c7c9025b/NOMFYBQKHRHGBKCYLI3KGDTG3Y/report.json) · [Chapter CXCI](../doc/sieve-overlap.md)
+[Journal v4](https://certxiv.org/abs/certxiv:2612.00131v4) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00131v4.bib) · [Verification report](https://certxiv.org/objects/verifications/job-e402c7c9025b/NOMFYBQKHRHGBKCYLI3KGDTG3Y/report.json) · [Chapter CXCI](../doc/sieve-overlap.md) · [CCXX — Overlaps and RH](../doc/orbit-overlap.md)
 
 The [published v4 PDF](https://certxiv.org/pdf/certxiv:2612.00131v4.pdf) supersedes the [v3 journal PDF](https://certxiv.org/pdf/certxiv:2612.00131v3.pdf). This repository preserves the [v3 guide](quantum-sieve/README.md), [PDF](quantum-sieve/quantum-sieve.pdf), [LaTeX](quantum-sieve/quantum-sieve.tex), [verification ZIP](quantum-sieve/Quantum-Sieve-v3.zip) and [v3 companion](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911).
 

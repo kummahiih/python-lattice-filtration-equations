@@ -321,6 +321,7 @@ jobs:
       - run: python -m lattice_filtration_equations.sieve_radius
       - run: python -m lattice_filtration_equations.sieve_overlap
       - run: python -m lattice_filtration_equations.quantum_supports
+      - run: python -m lattice_filtration_equations.orbit_overlap
       - run: python -m lattice_filtration_equations.quantum_collision
       - run: python -m lattice_filtration_equations.sieve_zero_certificate
       - run: python -m lattice_filtration_equations.probability_root
@@ -409,7 +410,7 @@ jobs:
       - name: Replay the sieve equations and degree switches in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.HubEquation LatticeFiltration.Switches
       - name: Replay the quantum support lemmas in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.QuantumSupports
+        run: lake env leanchecker -v LatticeFiltration.QuantumSupports LatticeFiltration.OrbitOverlap
       - name: Replay the sieve tensor lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.Sieve.TensorReadout LatticeFiltration.Sieve.TensorMeans LatticeFiltration.Sieve.TensorDiagonal
       - name: Replay the tensor grade lemmas in the Lean kernel
