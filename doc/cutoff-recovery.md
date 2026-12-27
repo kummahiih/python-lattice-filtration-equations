@@ -192,7 +192,7 @@ Through one million the only repeated pairs of rows are
 The first 3 and 5 example already appears in the
 [tied-root paper, §10](../paper/tied-roots/tied-roots.tex).
 The other four row pairs remain sufficient through this bound.
-Whether any of those fixed pairs always works is open here.
+Three of them fail later, as the [larger examples](#further-witnesses-beyond-one-million) show.
 
 ## A bound on the change of scale
 
@@ -234,6 +234,59 @@ Consequently, a nonaligned record from these rows has at most one
 solution. To search for a collision of *all four*, it suffices to
 study $N=630k+r$ with $r=0,1,2$ and repeated values of $E(N)/k$.
 Alignment is necessary. It does not imply a collision.
+
+### Further witnesses beyond one million
+
+Fix two of the four rows. Write $a$ for the smaller row and $L$ for
+their least common multiple. Group the cutoffs $x=2Lk+r$, $0\le r\lt a$,
+by the reduced ratio $E(x)/k$. For $x\ge961$ the scale bound lets us
+discard many ratios before grouping. If a larger cutoff at index $l$
+matches, the denominator $d$ of this ratio divides $l-k$.
+Indeed $l\gt k$ by strict increase of $E$, and the same reduced
+denominator divides both indices. Substituting $t=l/k$ into the
+scale bound gives
+
+```math
+d(s-a+1)\le(l-k)(s-a+1)\le(a+1)k.
+```
+
+Since $s-a+1\ge\sqrt{x}/2$ and $2Lk\le x$, keep only
+$dL\le(a+1)\sqrt{x}$. This filter also keeps the larger endpoint
+because the right side increases. One can update the edge count
+by adding the number of divisors greater than one at each step.
+
+Here are three further collisions found this way. These are witnesses,
+with no claim of minimality. To check them independently, sum over
+intervals on which the quotient stays constant, then compare the
+forward readings and the complete joint inverse.
+
+```pycon
+>>> def by_intervals(z):
+...     i, total = 2, 0
+...     while i <= z:
+...         quotient = z // i
+...         last = z // quotient
+...         total += (last - i + 1) * quotient
+...         i = last + 1
+...     return total
+>>> witnesses = [(5, 7, 2197164, 2197233), (7, 9, 9509225, 9509347),
+...              (3, 7, 502971673, 502971799)]
+>>> for a, b, x, y in witnesses:
+...     roots = {n: pair(n, x)[0] for n in (a, b)}
+...     for z in (x, y):
+...         e = by_intervals(z)
+...         for n, q in roots.items():
+...             assert (z//n) % 2 == 0 and Q(z//n, 4*e) == q
+...             assert pair(n, z) == (q, q)
+...     print(a, b, *roots.values(), joint_ties(roots))
+5 7 7/1926 5/1926 [2197164, 2197233]
+7 9 9/3836 1/548 [9509225, 9509347]
+3 7 7/1612 3/1612 [502971673, 502971799]
+
+```
+
+This leaves **5 and 9** as the only pair of the original four for
+which we have neither a counterexample nor a proof of global recovery.
 
 ## A second row that always works
 

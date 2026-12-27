@@ -8,9 +8,10 @@ a fixed menu, the answer can change.
 
 1. For rows 3, 5, 7 and 9 together, search for repeated values of
    $E(630k+r)/k$ with $r=0,1,2$. Can one rule them out? First try
-   rows 3 and 7 with 42 in place of 630. The million-cutoff table
-   gives finite evidence only. Keep the known 3 and 9 collision as
-   a positive control.
+   rows 5 and 9 with 90 in place of 630 and remainders 0 through 4.
+   The [larger examples](cutoff-recovery.md#further-witnesses-beyond-one-million)
+   rule out the other five fixed pairs. Use the denominator bound there
+   and check that a search recovers the known collisions.
 2. Bound the smallest sufficient second row after a row-3 tie. Does
    some finite menu always contain a separator? Compare the guarantee
    of a tie with unrestricted exact pairs. Try rounded data separately.
