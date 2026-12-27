@@ -133,7 +133,6 @@ keeping all the pair records recovers the triple immediately. The
 support is a [unitrade](../neighbors.md#choosing-observations), meaning
 each coordinate line contains zero or two points.
 
-
 ## Reading unresolved pairs from the canonical filtration
 
 Let $m_s$ count fibers of size $s$. In the indicator basis the
@@ -151,8 +150,8 @@ D(R)=\sum_s m_s\binom{s}{2},\qquad
 \mathbb E |R^{-1}(R(x))|=1+\frac{2D(R)}{|X|}.
 ```
 
-Count pairs within each fiber for the first formula. Each size-$s$
-fiber contributes $s^2$ to the sum of list lengths. For an arbitrary
+Count pairs within each fiber for the first formula. Each fiber of
+size $s$ contributes $s^2$ to the sum of list lengths. For an arbitrary
 target, the number of unresolved labels is exactly
 $D(R)-D(R\vee q)$, since the second term counts just the pairs already
 sharing the target. For an extra reading take the difference of these
