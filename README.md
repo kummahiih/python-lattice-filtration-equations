@@ -6,7 +6,9 @@ Which lattice directions belong together? This Python library computes a **canon
 >
 > Combining two lattices requires a separate operation such as `tensor_product(A, B)`. In digital signal processing (DSP), a *canonical lattice filter* uses forward and backward recursions with reflection coefficients $`k_m`$ and unit delays $z^{-1}$. In order theory, a *lattice filter* is a nonempty upward-closed, meet-closed subset of a lattice.
 
-[Introduction](doc/introduction.md) · [API examples](#api-examples) · [Research directions](#research-directions) · [Worked chapters](#research-and-worked-examples-for-human-reasoning) · [Papers](#research-papers) · [Contributor guide](AGENTS.md)
+<a name="research-papers"></a>
+
+[Introduction](doc/introduction.md) · [**Research papers**](paper/README.md) · [API examples](#api-examples) · [Research directions](#research-directions) · [Worked chapters](#research-and-worked-examples-for-human-reasoning) · [Contributor guide](AGENTS.md)
 
 ## Install and run
 
@@ -94,12 +96,6 @@ Start with [Chapter I](doc/worked-lattice-examples.md), [look up a chapter numbe
 These chapters study the mathematics of the [lattice paper](https://github.com/anthropics/formal-math/tree/main/lattices). The library implements neither ML-KEM nor a cryptographic attack.
 
 [Slopes and duality](doc/examples/slopes-and-duality.md) · [Gaussian estimates](doc/examples/gaussian-estimates.md) · [Module lattices](doc/examples/module-lattices.md) · [Flags and tensor powers](doc/examples/flags-and-tensor-powers.md) · [Basis geometry](doc/examples/basis-geometry.md)
-
-## Research papers
-
-The [paper index](paper/README.md) collects manuscripts, [archived versions](paper/README.md#zenodo-archives), code and verification records. [Chapter CCIV](doc/category-equation-roots.md) connects six papers through category equations.
-
-[Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades](https://certxiv.org/abs/certxiv:2612.00183v1) · [Lean proofs and worked examples](paper/README.md#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades)
 
 ## Tests and verification
 

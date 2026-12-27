@@ -189,7 +189,7 @@ review makes no historical novelty claim.
 
 ## Local-to-global obstructions in tensor filtrations and digital filter cascades
 
-[Published paper](https://certxiv.org/abs/certxiv:2612.00183v1) · [Lean proofs and worked examples](paper/README.md#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades) · [Survey and source locations](doc/local-to-global.md) · [Survey BibTeX](doc/local-to-global.bib)
+[Paper, Lean proofs and worked examples](paper/README.md#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades) · [Survey and source locations](doc/local-to-global.md) · [Survey BibTeX](doc/local-to-global.bib)
 
 A 4×4 order can work after every single deletion. A cascade can be
 reordered separately at every prime. A two-input test can be realized
@@ -586,7 +586,7 @@ draws at one row to independent draws at different rows and sizes.
 
 ## Quantum error correction on sieve supports
 
-[Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v3)
+[Quantum Error Correction on Least-Prime-Factor Supports](paper/README.md#quantum-error-correction-on-least-prime-factor-supports)
 uses the first-divisor classes of the
 [ordered sieve, v3, Section 5](https://certxiv.org/abs/certxiv:2612.00128v3)
 as allowed sites for two logical states. [CLXXXVIII](doc/quantum-sieve.md),

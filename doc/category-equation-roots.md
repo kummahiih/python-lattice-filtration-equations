@@ -1,6 +1,6 @@
 # CCIV — Category equations and their roots
 
-[Collection paper (PDF)](../paper/category-equations/category-equations.pdf) · [LaTeX](../paper/category-equations/category-equations.tex) · [API example](../paper/category-equations/api_roots.py) · [Six published papers](../paper/README.md#zenodo-archives) · [Previous chapter](count-equations.md)
+[Collection paper (PDF)](../paper/category-equations/category-equations.pdf) · [LaTeX](../paper/category-equations/category-equations.tex) · [API example](../paper/category-equations/api_roots.py) · [Research papers](../paper/README.md) · [Previous chapter](count-equations.md)
 
 **Two different sieves can give the same probability at every named meeting place. Can their compatible assignments be exactly the roots of one category equation?**
 

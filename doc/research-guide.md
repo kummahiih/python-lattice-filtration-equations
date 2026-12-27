@@ -106,11 +106,11 @@ Find the exceptions, prescribe the roots and recover the gaps in a word.
 two words that agree on every pair count. Follow the probability roots
 through a lattice filtration to the category equations it generates.
 
-[**CCIV — Category equations and their roots**](category-equation-roots.md) applies root equations to the six papers in the [archive table](../paper/README.md#zenodo-archives). [Read the collection draft](../paper/category-equations/category-equations.pdf).
+[**CCIV — Category equations and their roots**](category-equation-roots.md) applies root equations to six of the [published papers](../paper/README.md#published-papers). [Read the collection draft](../paper/category-equations/category-equations.pdf).
 
 [**CCVI — Finite-list recovery from a tied sieve root**](tied-roots.md) connects [the component algorithm](component-roots.md) to cutoff recovery and error correction. [Read the paper](../paper/tied-roots/tied-roots.pdf) or [try the standalone decoders](../paper/tied-roots/README.md).
 
-See also the manuscripts on [ordered sieve pruning](../paper/sieve-family/README.md) and [stationary coincidences](../paper/divisibility-walk/README.md).
+See the [ordered sieve paper and its earlier editions](../paper/README.md#reconstructing-ordered-prime-sieves-from-stationary-random-walk-agreements) and the [stationary coincidences draft](../paper/README.md#other-manuscripts).
 
 ## Theta series and arithmetic constraints
 

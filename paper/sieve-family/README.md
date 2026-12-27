@@ -1,6 +1,8 @@
 # The Riemann Zeta Function as an Invariant of Ordered Prime Sieve Pruning
 
-Pauli Rikula · Independent researcher · 18 December 2026
+Pauli Rikula · 18 December 2026 · [certXiv v1](https://certxiv.org/abs/certxiv:2612.00128v1)
+
+This is the original edition of [Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](../README.md#reconstructing-ordered-prime-sieves-from-stationary-random-walk-agreements). The title changed in v2.
 
 [PDF](sieve-family.pdf) · [LaTeX](sieve-family.tex) · [BibTeX](references.bib) · [Proof and evidence map](CLAIM_MAP.md) · [Executable chapter](../../doc/sieve-family.md)
 
@@ -54,13 +56,11 @@ lake env leanchecker -v \
 ```
 
 The last line uses Bash brace expansion. The analytic proofs are written
-in the paper. No certXiv submission, assigned verification tier, priority
-or human peer review is claimed.
+in the paper. The [paper index](../README.md) links to the current edition and verification record.
 
 ## Typesetting and submission materials
 
 Run `pdflatex sieve-family.tex` twice from this directory. The single source
 includes the bibliography and the plot, which uses PGFPlots. The matching
 BibTeX is provided separately for reference checks. The manuscript discloses
-AI assistance. Its proposed certXiv category is Mathematics with reproducible
-computation (TCB-2). The online verification result is for certXiv to determine.
+AI assistance. The journal recorded TCB-2 for this edition.

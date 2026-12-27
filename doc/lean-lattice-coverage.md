@@ -198,9 +198,10 @@ diagonals of arbitrary rank.
 
 ## The project's own papers
 
-These five [README editions](../README.md#research-papers) have pinned
-Lean companions. The last column compares **source files**. The middle
-columns describe the mathematical overlap.
+This comparison covers five specific editions and their pinned Lean
+companions. See the [paper index](../paper/README.md) for current editions.
+The last column compares **source files**. The middle columns describe
+the mathematical overlap.
 
 | Edition | Local Lean evidence | Boundary | Matching files |
 | --- | --- | --- | ---: |
@@ -208,7 +209,7 @@ columns describe the mathematical overlap.
 | [Dyadic roots v2](https://certxiv.org/abs/certxiv:2612.00136v2) | [35 named statements](../lean/LatticeFiltration/Claims.lean) include results about jump arithmetic. [`schur_identity`](../lean/LatticeFiltration/Sieve/RootTower.lean) handles the compression step. | The [proof map](https://github.com/kummahiih/lattice-root-probability-prime-sieve/blob/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f/CLAIM_MAP.md) distinguishes aliases from new results. Eight additional claims have written proofs, including the passage to the global flag. | [16/18](https://github.com/kummahiih/lattice-root-probability-prime-sieve/tree/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f/lean) |
 | [Moving boundaries v3](https://certxiv.org/abs/certxiv:2612.00135v3) | [`walker_reconstruction`](../lean/LatticeFiltration/Sieve/MeanSquare.lean) recovers a bounded row length from bits. | The [analytic mean-square argument](https://github.com/kummahiih/Probability-root-prime-sieve/blob/54971a57f58fbe4b9c215ddd28e9f8385d13bf89/CLAIM_MAP.md) lies outside the finite identity. | [1/3](https://github.com/kummahiih/Probability-root-prime-sieve/tree/54971a57f58fbe4b9c215ddd28e9f8385d13bf89/lean) |
 | [Quantum sieve v3](https://certxiv.org/abs/certxiv:2612.00131v3) | [`compulsory_phase_overlap`](../lean/LatticeFiltration/SupportScope.lean) treats the specified support and error family. | Read the [domain restrictions](https://github.com/kummahiih/quantum-sieve-verification/blob/1baefa89b7eceb79ac48fecfc4ed6476cc73d911/CLAIM_MAP.md) separately from the [support lattice filtration](quantum-supports.md). | [14/15](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911/lean) |
-| [Ordered sieves v3](https://certxiv.org/abs/certxiv:2612.00128v3) | [`sieve_at_every_stage`](../lean/LatticeFiltration/Sieve/Stages.lean) treats finite pruning. | The [decoder](https://github.com/kummahiih/prime-sieve-functions/blob/99f171f802abaf054b9f870d349d0d259cf5821d/CLAIM_MAP.md) uses additional hypotheses and companion modules. The [v4 draft](../paper/sieve-family-v4/README.md) is a different snapshot. | [12/22](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d/lean) |
+| [Ordered sieves v3](https://certxiv.org/abs/certxiv:2612.00128v3) | [`sieve_at_every_stage`](../lean/LatticeFiltration/Sieve/Stages.lean) treats finite pruning. | The [decoder](https://github.com/kummahiih/prime-sieve-functions/blob/99f171f802abaf054b9f870d349d0d259cf5821d/CLAIM_MAP.md) uses additional hypotheses and companion modules. The [v4 release](../paper/sieve-family-v4/README.md) is a different snapshot. | [12/22](https://github.com/kummahiih/prime-sieve-functions/tree/99f171f802abaf054b9f870d349d0d259cf5821d/lean) |
 
 To reproduce the last column, run `git ls-tree -r REV -- lean/` in each
 checkout at the linked revision. Keep paths ending in `.lean`, including
