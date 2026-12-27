@@ -120,4 +120,94 @@ theorem equal_overlaps_different_ranks :
     covered leftSites = 55 ∧ covered rightSites = 66 := by
   decide
 
+/-- Inclusion-exclusion over a common list of sites. Repeated sites
+contribute with their multiplicity on both sides. -/
+theorem three_counts {α : Type} (xs : List α) (a b c : α → Bool) :
+    xs.countP (fun x => a x || b x || c x) +
+    xs.countP (fun x => a x && b x) + xs.countP (fun x => a x && c x) +
+    xs.countP (fun x => b x && c x) =
+    xs.countP a + xs.countP b + xs.countP c +
+    xs.countP (fun x => a x && b x && c x) := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.countP_cons]
+    cases a x <;> cases b x <;> cases c x <;> simp <;> omega
+
+private def triple (xs : List Nat) : List Nat × Nat :=
+  let shift (t : Nat) := xs.map fun x => (x + 30*t) % 330
+  let ys := shift 3
+  let zs := shift 6
+  (xs.filter (fun x => ys.contains x && zs.contains x), (xs ++ ys ++ zs).eraseDups.length)
+
+/-- The translates at periods 0, 3 and 6 have different intersections
+and cover different numbers of sites despite matching pair counts. -/
+theorem triple_distinguishes :
+    triple leftSites = ([185,235,255,275], 25) ∧
+    triple rightSites = ([165,185,235,255,275], 26) := by
+  decide
+
 end LatticeFiltration.OrbitOverlap
+
+namespace LatticeFiltration.Observations
+
+variable {α β γ δ : Type}
+
+/-- Every pair with the same observation agrees on the target. -/
+def Determines (read : α → β) (target : α → γ) : Prop :=
+  ∀ x y, read x = read y → target x = target y
+
+/-- There is no need to specify a decoder on records that never occur.
+Choosing one representative per attained value is noncomputable. -/
+theorem determines_iff_decoder (read : α → β) (target : α → γ) :
+    Determines read target ↔
+      ∃ decode : {b : β // ∃ x, read x = b} → γ,
+        ∀ x, decode ⟨read x, x, rfl⟩ = target x := by
+  constructor
+  · intro h
+    refine ⟨fun b => target (Classical.choose b.property), fun x => ?_⟩
+    exact h _ x (Classical.choose_spec (show ∃ y, read y = read x from ⟨x, rfl⟩))
+  · rintro ⟨decode, ok⟩ x y eq
+    rw [← ok x, ← ok y]
+    exact congrArg decode (Subtype.ext eq)
+
+theorem Determines.pair {read : α → β} {target : α → γ}
+    (h : Determines read target) (extra : α → δ) :
+    Determines (fun x => (read x, extra x)) target :=
+  fun x y eq => h x y (congrArg Prod.fst eq)
+
+/-- The two readings share the middle bit. Their XOR cancels it. -/
+theorem xor_pair :
+    let ab := fun (x : Bool × Bool × Bool) => Bool.xor x.1 x.2.1
+    let bc := fun (x : Bool × Bool × Bool) => Bool.xor x.2.1 x.2.2
+    let ac := fun (x : Bool × Bool × Bool) => Bool.xor x.1 x.2.2
+    Determines (fun x => (ab x, bc x)) ac ∧ ¬ Determines ab ac ∧ ¬ Determines bc ac := by
+  intro ab bc ac
+  refine ⟨?_, fun h => ?_, fun h => ?_⟩
+  · apply (determines_iff_decoder _ _).mpr
+    refine ⟨fun r => Bool.xor r.val.1 r.val.2, ?_⟩
+    rintro ⟨a, b, c⟩
+    cases a <;> cases b <;> cases c <;> rfl
+  · exact Bool.false_ne_true (h (false,false,false) (false,false,true) rfl)
+  · exact Bool.false_ne_true (h (false,false,false) (true,false,false) rfl)
+
+/-- In the ambient domain the restricted preimage is the intersection
+of the restricting predicate with the original preimage. -/
+theorem restricted_preimage (f : α → β) (R : α → Prop) (W : β → Prop) (x : α) :
+    (∃ z : {y // R y}, z.val = x ∧ W (f z.val)) ↔ R x ∧ W (f x) := by
+  constructor
+  · rintro ⟨z, rfl, hz⟩
+    exact ⟨z.property, hz⟩
+  · rintro ⟨hx, hw⟩
+    exact ⟨⟨x, hx⟩, rfl, hw⟩
+
+/-- For ambient dimension n, restricted dimension r, preimage dimension
+u and intersection dimension m, clear the denominators of the share bound. -/
+theorem restriction_share (n r u m : Nat) (hr : r ≤ n) (hm : m ≤ r) (hu : m ≤ u) :
+    m*n ≤ u*r + (n-r)*r := by
+  calc
+    m*n = m*r + (n-r)*m := by
+      rw [Nat.mul_comm (n-r) m, ← Nat.mul_add, Nat.add_sub_of_le hr]
+    _ ≤ u*r + (n-r)*r := Nat.add_le_add (Nat.mul_le_mul_right _ hu) (Nat.mul_le_mul_left _ hm)
+
+end LatticeFiltration.Observations

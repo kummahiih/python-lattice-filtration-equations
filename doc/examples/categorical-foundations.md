@@ -309,3 +309,12 @@ Continue with [CCIX](../quantum-supports.md) for all feasible supports at the mi
      Compare the [tests](../../tests/test_orbit_overlap.py),
      [phase bounds](../../tests/test_phase_moment_bounds.py) and
      [Lean proofs](../../lean/README.md#ccxx--period-overlaps).
+
+## Information from overlaps
+
+[What can overlapping observations tell us together?](../overlap-information.md)
+Use the [observation equations](../../src/lattice_filtration_equations/overlap_information.py)
+to find pairs of states that a new reading must distinguish. Run
+`python -m lattice_filtration_equations.overlap_information`.
+Compare the [independent census](../../tests/test_overlap_census.py)
+and the [common neighbors of two rows](../overlap-incidence.md).

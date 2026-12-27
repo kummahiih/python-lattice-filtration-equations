@@ -885,6 +885,47 @@ consequences. The [historical checklist](doc/four-paper-geometry-salvage-2026-12
 tracks classical mathematical reuse, with source locators, scope and
 verification gates. The [current coverage map](doc/lean-lattice-coverage.md#earlier-sources) records later work.
 
+## Information from overlaps
+
+**28 December 2026.** [The research direction](doc/overlap-information.md)
+asks which measurements jointly determine a target, such as a lattice
+rank. There are several established ways to describe the idea.
+
+- Paul L. Williams and Randall D. Beer, [Nonnegative Decomposition of
+  Multivariate Information](https://arxiv.org/pdf/1004.2515#page=2),
+  discuss XOR as an example of synergy. A pair of readings can reveal
+  an answer even if each reading alone gives no information about it.
+  Our exact recovery test needs no probability distribution.
+- [Rough Set Methods for Attribute Clustering and Selection](https://doi.org/10.1080/08839514.2014.883902)
+  discusses decision reducts. On a consistent table, the readings we
+  keep must distinguish every pair with different decisions. We
+  represent these pairs by ordinary category labels. Seeking the
+  smallest number of readings is stronger than asking that none
+  can be removed from a given solution.
+- The [sieve comparison](#sieve-overlap-and-two-rh-arguments) gives
+  the supports. The enumeration of 7,040 minimal supports and the
+  extra reading at shifts 0, 3 and 6 are local experiments. The
+  identity for three sets is inclusion–exclusion.
+
+Two applications use the shortened Alpöge–Claude development at
+[72fead1](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+The source links give the statements and existing proofs. The
+alternative derivations in this repository are written arguments.
+
+1. [Restrict before selection](doc/overlap-information.md#restrict-first-in-theorem-b).
+   In [Rubinstein §13, step 4](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=46),
+   the cost of restriction is summed after choosing the translates.
+   Transfer the [spread bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L332-L364)
+   to the allowed source by intersecting preimages. The [selection lemma](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/FewTranslates.lean#L475-L483)
+   then gives [Theorem B](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L405-L453)
+   directly on that source.
+2. [Count common neighbors](doc/overlap-incidence.md). For
+   [singular minors](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/PositiveType.lean#L148-L211),
+   weighted incidence rows have a Gram matrix determined by scalar
+   classes. This yields the norm bound needed in the [leading minor
+   calculation](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L327-L390).
+   Positivity and the stabilizer bounds remain essential inputs.
+
 ## Sieve overlap and two RH arguments
 
 **27 December 2026.** [CCXX](doc/orbit-overlap.md) asks what can

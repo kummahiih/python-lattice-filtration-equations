@@ -5,6 +5,16 @@
 Start with one small example. Guess what will happen before opening the calculation.
 A useful answer can be a pair of objects that look the same to the current test.
 
+## What should we measure next?
+
+Two sensors match a third sensor once each. Did they match the same
+signal? Keep the signal labels in a category equation and see how many
+new directions the third sensor adds. Can a single triple count still
+settle the rank at phase radius four? Would you choose a different
+count if you already knew the pair readings?
+
+[Try the experiment](../doc/overlap-information.md) · [See the two maps](../doc/overlap-information.md#what-does-one-map-add)
+
 ## Can one reading reveal an entire sampled history?
 
 At successive poles 1/2 and 2/3, the integer inputs 1 and −1 give

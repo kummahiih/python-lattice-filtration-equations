@@ -300,8 +300,11 @@ about equality of the original error Gram matrices.
 One more statistic separates this pair. The sums of cubes of the
 residue sizes are 146 and 158. Multiplication by 11 gives
 $\mathrm{tr}(S^3)$, which counts ordered triple intersections with
-repetition. Whether fewer selected triple intersections suffice for
-larger radii is a separate question.
+repetition. The [follow-up experiment](overlap-information.md#one-extra-count-settles-the-rank)
+uses just one triple intersection to recover the rank for all 7,040
+minimal supports here. It also shows how to [restrict the source
+before selecting translates](overlap-information.md#restrict-first-in-theorem-b)
+in the argument from §2.
 
 ## 5. The same sites as integers
 
