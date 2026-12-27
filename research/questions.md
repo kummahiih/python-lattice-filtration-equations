@@ -15,6 +15,13 @@ count if you already knew the pair readings?
 
 [Try the experiment](../doc/overlap-information.md) · [See the two maps](../doc/overlap-information.md#what-does-one-map-add)
 
+## When can three plausible reports be inconsistent?
+
+Try tied roots 1/72, 1/120 and 1/216 at rows 3, 5 and 9. If every
+pair has exactly one solution, must the reports describe one run?
+
+[Check the triple](../doc/cutoff-recovery.md#each-pair-has-a-unique-answer-and-the-triple-has-none)
+
 ## How many sieve probability roots are enough?
 
 Row 3 allows cutoffs 38 and 42. Row 9 allows 42 and 58. Together they
@@ -22,7 +29,7 @@ identify 42. Over a given range, what is the smallest set of rows whose
 exact probability roots determine the cutoff? Can fewer rows determine
 a chosen property of the lattice?
 
-[Run the category equation](../doc/overlap-information.md#two-sieve-rows-recover-one-cutoff) · [Recover one row](../doc/tied-roots.md)
+[See the four-row experiment](../doc/cutoff-recovery.md) · [Try a different target](../doc/observation-lattices.md) · [Run the category equation](../doc/overlap-information.md#two-sieve-rows-recover-one-cutoff) · [Recover one row](../doc/tied-roots.md)
 
 ## Can one reading reveal an entire sampled history?
 

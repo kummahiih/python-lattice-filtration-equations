@@ -318,3 +318,12 @@ to find pairs of states that a new reading must distinguish. Run
 `python -m lattice_filtration_equations.overlap_information`.
 Compare the [independent census](../../tests/test_overlap_census.py)
 and the [common neighbors of two rows](../overlap-incidence.md).
+
+221. [CCXXI — How many sieve rows recover the cutoff?](../cutoff-recovery.md)
+     Test the four rows, resolve a tie adaptively and compare the
+     [two lattices](../observation-lattices.md).
+     Run [cutoff_recovery.py](../../src/lattice_filtration_equations/cutoff_recovery.py)
+     with `python -m lattice_filtration_equations.cutoff_recovery`.
+     Compare the [independent checks](../../tests/test_cutoff_recovery.py),
+     [Lean proofs](../../lean/README.md#ccxxi--cutoff-recovery) and
+     [two proof applications](../overlap-audit.md).

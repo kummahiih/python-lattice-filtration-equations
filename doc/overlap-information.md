@@ -210,6 +210,11 @@ invariant, we can ignore pairs that agree on it. The two rows above
 settle this particular record. A guarantee for every cutoff in a range
 requires checking all relevant pairs.
 
+[CCXXI](cutoff-recovery.md) answers this question for four rows and
+gives a counterexample to unconditional recovery with 3 and 9.
+The [adaptive rule](cutoff-recovery.md#a-second-row-that-always-works)
+chooses a guaranteed tie after an ambiguous row-3 reading.
+
 ## What pair counts forget
 
 A sensor sees signals 1, 2 and 4. Another sees 2, 3 and 5. A third
@@ -374,6 +379,9 @@ in the proof. It makes no claim to a new proof of RH.
 A [second worked application](overlap-incidence.md) replaces a
 character sum in a singular matrix estimate by counting common
 neighbors of two rows in a category equation.
+
+[Follow-up calculations](overlap-audit.md) check both arguments and
+track the original errors through the selection step.
 
 ## Next experiment
 
