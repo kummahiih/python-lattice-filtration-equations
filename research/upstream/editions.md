@@ -236,7 +236,7 @@ write $D(H-A)\le V+2\delta+dK$.
   Indeed, [projection](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L56-L60)
   adds $x^{99}$ to the
   [auxiliary bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean#L186-L194), and
-  [each of the $2m^2$ squares](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean#L14-L18)
+  each of the $2m^2$ [squares](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean#L14-L18)
   costs $2T x^{999}$. The near-spanning estimate pays for completion
   in lines 54–55. Instead square the unrounded ratio and multiply by
   the inverse squared ratio of height at most $2D(2E-H)$.
@@ -247,7 +247,7 @@ Assume $B\ge128$ and the admissible scales above. In both cases
 $A\le2E$ and $K\le3x_1^2b^2$. Indeed $f\ge1$, $a\ge xb$,
 $x\ge B^{100}$, $x^{10^6}\le x_1$ and $x_1^{10^6}\le b$.
 In compact $m^2\le4x$ and
-[$T$ is five times the rank](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L80-L85),
+$T$ is [five times the rank](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L80-L85),
 so $T\le15x^5$ and $4m^2T x^{999}\le240x^{1005}\le b$.
 
 Set $h=D/(b x_1^2)$ and retain $s=2D/b^2$.
