@@ -18,6 +18,12 @@ The source links pin the shortened Alpöge–Claude development at
 rebuilding that project. These calculations supply no analytic estimate
 for RH.
 
+[CCXXIV](shared-obstructions.md#5-the-shortened-argument) now combines
+the rank and index choices. See also the [separate prime costs](index-allowance.md)
+for §4, the [equality criterion](projection-defect.md) for §6 and the
+[one-place obstruction and revised constants](fixer-audit.md) for §§5–8.
+The compact proof already states a simultaneous fixer bound.
+
 ## 1. Restricting the source
 
 Write $n$ for the full source dimension, $r$ for the dimension of

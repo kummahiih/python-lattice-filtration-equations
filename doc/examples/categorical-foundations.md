@@ -349,3 +349,10 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      [integer synthesis](../record-torsion.md#two-minima-without-enumerating-supports),
      [the trace estimate](../overlap-audit.md#6-a-finite-budget-for-random-subspaces)
      and [Lean scope](../../lean/README.md#ccxxiii--primitive-slopes).
+
+224. [CCXXIV — What does one more direction cost?](../shared-obstructions.md)
+     Compute the inclusion triangle for old and new rational rows.
+     Run [shared_obstructions.py](../../src/lattice_filtration_equations/shared_obstructions.py)
+     with `python -m lattice_filtration_equations.shared_obstructions`.
+     See [selection in the shortened argument](../shared-obstructions.md#5-the-shortened-argument)
+     and [Lean scope](../../lean/README.md#ccxxiv--shared-obstructions).

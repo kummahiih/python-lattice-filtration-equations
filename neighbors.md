@@ -1108,6 +1108,58 @@ uses the maximization inside the original
 [fixer proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L449-L513).
 The sharper conditional parameters are outside that source.
 
+## Rank and relative index
+
+**28 December 2026.** [CCXXIV](doc/shared-obstructions.md) studies
+a list of rational rows twice. After clearing a common denominator
+$q$, the same integer list gives rational rank and, by reduction
+modulo $qL$, a subgroup of a finite module. The quotient of this
+module by the chosen list determines the obstruction order by
+division. The embedded subgroup determines future intersections.
+
+- A. Fink and L. Moci, [Matroids over a ring](https://arxiv.org/pdf/1209.6571),
+  §2 and the discussion of realizations. Taking successive module
+  quotients is established machinery. The arithmetic multiplicity
+  obtained from torsion in a free ambient quotient differs from the
+  order of a subgroup of the fixed finite module above.
+- Fink and Moci, [Polyhedra and parameter spaces for matroids over
+  valuation rings](https://arxiv.org/pdf/1707.01026#page=5),
+  describe the minimum residual length after removing a given
+  number of generators. The largest-factor bound in §1 is its
+  elementary finite-group counterpart. The paper connects these
+  invariants to valuated matroids. A specification of just rational
+  basis weights would lose the cost of dependent observations.
+- P. Zanardo, [Multiplicative invariants and length functions over
+  valuation domains](https://doi.org/10.1216/JCA-2011-3-4-561),
+  gives the cyclic quotient formula with an infimum over the ideal.
+  The determinant argument in §3 keeps actual witnesses, because
+  an infimum can fail to be attained.
+- L. A. Wolsey, [An analysis of the greedy algorithm for the
+  submodular set covering problem](https://doi.org/10.1007/BF02579435),
+  treats additive costs. R. Iyer and J. Bilmes,
+  [Submodular optimization with submodular cover and submodular
+  knapsack constraints](https://arxiv.org/pdf/1311.2106#page=9),
+  §4.1, treat submodular costs. Our conclusion is an absolute
+  allowance from a local price condition. It gives no approximation
+  guarantee relative to an optimum. The worst embedding can break
+  submodularity even for a trivial twist.
+- P. R. Halmos, [Two subspaces](https://doi.org/10.1090/S0002-9947-1969-0251519-5),
+  Theorem 2, supplies the two-projection geometry behind the
+  [pair correction](doc/projection-defect.md). Compare the Tropp
+  bound above. The propagation argument uses the order of the
+  eigenvalues of the mean residual operator.
+
+[Rubinstein v1.5.15](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=37),
+§§9 and 12–14, explains the uniform local index, height and
+covolume comparison. Keep the arithmetic lower bound in §14.
+Compare the readable [selection and index](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L342-L446)
+with the compact [spread potential](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L90-L112)
+and [simultaneous fixer inequality](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L220-L257).
+The compact proof already incorporates ramification before selection.
+The relative selection bound, [accounting at individual primes](doc/index-allowance.md)
+and [identity at one place](doc/fixer-audit.md) are deductions to
+test against those sources. No priority claim is intended.
+
 ## Sieve overlap and two RH arguments
 
 **27 December 2026.** [CCXX](doc/orbit-overlap.md) asks what can
