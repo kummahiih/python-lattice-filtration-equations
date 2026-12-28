@@ -889,23 +889,20 @@ verification gates. The [current coverage map](doc/lean-lattice-coverage.md#earl
 
 **28 December 2026.** [The research direction](doc/overlap-information.md)
 asks which measurements jointly determine a target, such as a lattice
-rank. There are several established ways to describe the idea.
+rank. See also [choosing observations](#choosing-observations).
 
 - Paul L. Williams and Randall D. Beer, [Nonnegative Decomposition of
   Multivariate Information](https://arxiv.org/pdf/1004.2515#page=2),
-  discuss XOR as an example of synergy. A pair of readings can reveal
-  an answer even if each reading alone gives no information about it.
-  Our exact recovery test needs no probability distribution.
-- [Rough Set Methods for Attribute Clustering and Selection](https://doi.org/10.1080/08839514.2014.883902)
-  discusses decision reducts. On a consistent table, the readings we
-  keep must distinguish every pair with different decisions. We
-  represent these pairs by ordinary category labels. Seeking the
-  smallest number of readings is stronger than asking that none
-  can be removed from a given solution.
+  discuss XOR as an example of synergy. For two independent fair bits,
+  each bit has zero mutual information with their XOR. An ambiguous
+  sieve row can still rule out thousands of cutoffs. Joint recovery
+  alone gives no measure of synergy.
 - The [sieve comparison](#sieve-overlap-and-two-rh-arguments) gives
   the supports. The enumeration of 7,040 minimal supports and the
   extra reading at shifts 0, 3 and 6 are local experiments. The
-  identity for three sets is inclusion–exclusion.
+  identity for three sets is inclusion–exclusion. See Gian-Carlo Rota,
+  [Theory of Möbius Functions](https://doi.org/10.1007/BF00531932),
+  §3, corollary to Proposition 5, for the general subset formula.
 
 Two applications use the shortened Alpöge–Claude development at
 [72fead1](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
@@ -925,6 +922,63 @@ alternative derivations in this repository are written arguments.
    classes. This yields the norm bound needed in the [leading minor
    calculation](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L327-L390).
    Positivity and the stabilizer bounds remain essential inputs.
+
+[CCXXI's follow-up](doc/overlap-audit.md) checks both arguments
+and keeps the near-isometry and second moment errors separate.
+The resulting bound and the nullity estimates are local deductions
+under the stated hypotheses. They are outside the cited Lean sources.
+
+### Choosing observations
+
+The [cutoff experiment](doc/cutoff-recovery.md) treats each possible
+cutoff as one row of a table and each sieve measurement as one column.
+The following comparisons separate established recovery criteria from
+the arithmetic of these particular columns.
+
+- **Partitions.** Claude Shannon, [The lattice theory of information](https://doi.org/10.1109/TIT.1953.1188572),
+  distinguishes joint information from information available from
+  either source alone. With finer partitions higher, the joint record
+  is the join. The meet groups states connected by a chain of steps
+  that each preserve at least one of the two readings.
+- **Adding functions.** A. Kłopotowski and M. G. Nadkarni,
+  [Shift invariant measures and simple spectrum](https://repository.ias.ac.in/92049/1/39-Pub.pdf#page=3),
+  Theorem 2.9 and Remark 2.10, give the loop obstruction for sums of
+  two coordinate functions. The [finite lattice version](doc/observation-lattices.md)
+  keeps integer potentials and computes the quotient. For three
+  coordinates the example uses the zero-or-two line condition of
+  V. N. Potapov's [Multidimensional Latin bitrades](https://old.math.nsc.ru/~potapov/SMJ13.pdf).
+  We use a nonbipartite unitrade to exhibit the parity obstruction
+  for sums of pair functions. No priority claim for the support is intended.
+- **Index.** Terence Chan and Raymond Yeung,
+  [On a Relation Between Information Inequalities and Group Theory](https://doi.org/10.1109/TIT.2002.1013138),
+  Theorem 3.1. Suppose the joint kernel of the additive readings has
+  finite index. Sample uniformly on the lattice modulo that kernel.
+  The joint entropy in bits is the base-two logarithm of the index. There is
+  no uniform probability law on an infinite integer lattice.
+- **Keys and targets.** Tobias Bleifuß et al.,
+  [Discovering Functional Dependencies through Hitting Set Enumeration](https://doi.org/10.1145/3639298),
+  §§4–5. For each pair with different targets, list the columns that
+  distinguish it. Hitting every list gives a functional dependency on
+  this table. If the target is the cutoff itself, an inclusion-minimal
+  solution is a candidate key. Another key may use fewer columns.
+- **Rough sets.** In the language of [Pawlak, §2.1](https://bcpw.bg.pw.edu.pl/Content/1721/PDF/PawlakOriginal.pdf#page=2),
+  exact recovery means each target class has empty boundary. Compare
+  [Skowron and Rauszer's discernibility matrices](https://doi.org/10.1007/978-94-015-7975-9_21)
+  with [Janusz and Ślęzak's decision reducts](https://doi.org/10.1080/08839514.2014.883902).
+  A decision reduct preserves all the distinctions the full table
+  makes between different targets. If the table misses even one such
+  pair, exact recovery fails.
+- **Adaptive tests.** Daniel Golovin, Andreas Krause and Debajyoti Ray,
+  [Near-Optimal Bayesian Active Learning with Noisy Observations](https://arxiv.org/pdf/1010.3091#page=4),
+  §3. Their algorithm scores the expected weight of edges cut per unit
+  cost. Once a result arrives, a pair disappears if *either* endpoint
+  is ruled out, even if both predicted the same wrong answer.
+- **Gluing.** Samson Abramsky and Adam Brandenburger,
+  [The Sheaf-Theoretic Structure of Non-Locality and Contextuality](https://arxiv.org/pdf/1102.0264#page=5),
+  §§2–4. Compatible assignments of values to overlapping sets of
+  measurements glue uniquely as functions. Whether a cutoff realizes
+  that tuple and whether all such cutoffs share one target value are
+  two further questions.
 
 ## Sieve overlap and two RH arguments
 

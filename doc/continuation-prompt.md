@@ -1,5 +1,31 @@
 # Research continuation prompt
 
+## Cutoff recovery
+
+**28 December 2026.** [CCXXI](cutoff-recovery.md) proves a two-query
+rule on the entire range from 9. If the second row has to come from
+a fixed menu, the answer can change.
+
+1. For rows 3, 5, 7 and 9 together, search for repeated values of
+   $E(630k+r)/k$ with $r=0,1,2$. Can one rule them out? First try
+   rows 5 and 9 with 90 in place of 630 and remainders 0 through 4.
+   The [larger examples](cutoff-recovery.md#further-witnesses-beyond-one-million)
+   rule out the other five fixed pairs. Use the denominator bound there
+   and check that a search recovers the known collisions.
+2. Bound the smallest sufficient second row after a row-3 tie. Does
+   some finite menu always contain a separator? Compare the guarantee
+   of a tie with unrestricted exact pairs. Try rounded data separately.
+3. For [observation lattices](observation-lattices.md), characterize
+   which joint integer targets are sums of functions of proper
+   subrecords for three readings. The sixteen-state example has index
+   two. Can a small example have odd torsion or more than one
+   nontrivial invariant factor?
+   Distinguish the metric of the fiber indicators from the arrival axes.
+4. For the [translate argument](overlap-audit.md), formalize the
+   conditional expectation step. Test which arithmetic hypotheses
+   can exclude the scaled inclusion example before seeking a smaller
+   leading constant.
+
 ## Information from overlaps
 
 **28 December 2026.** [The general direction](overlap-information.md)

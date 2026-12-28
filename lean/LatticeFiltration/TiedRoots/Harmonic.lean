@@ -96,6 +96,37 @@ theorem square_corner (N m : Nat) : 2 * A N m ≤ E N + N + m*m := by
     ← transpose _ _ _ (by omega), fullA N (N+m) (by omega)] at s
   omega
 
+/-- At the integer square root the strips cover the whole region and
+their intersection is a full square. This computes E using only m divisions. -/
+theorem hyperbola {N m : Nat} (lo : m*m ≤ N) (hi : N < (m+1)*(m+1)) :
+    2 * A N m = E N + N + m*m := by
+  have exactStrips (K : Nat) :
+      A N (min m K) + total (fun j => min m (N / j)) K = A N K + m * min m K := by
+    induction K with
+    | zero => simp [total, A]
+    | succ K ih =>
+      rw [total, nextA N K]
+      by_cases h : m ≤ K
+      · have small : N / (K+1) ≤ m := by
+          have hM : N < (m+1)*(K+1) :=
+            Nat.lt_of_lt_of_le hi (Nat.mul_le_mul_left _ (by omega))
+          have := (Nat.div_lt_iff_lt_mul (by omega : 0 < K+1)).mpr hM
+          omega
+        rw [Nat.min_eq_left h] at ih
+        rw [Nat.min_eq_left (by omega : m ≤ K+1), Nat.min_eq_right small]
+        omega
+      · have large : m ≤ N / (K+1) :=
+          (Nat.le_div_iff_mul_le (by omega : 0 < K+1)).mpr
+            (Nat.le_trans (Nat.mul_le_mul_left m (by omega)) lo)
+        rw [Nat.min_eq_right (by omega : K ≤ m)] at ih
+        rw [Nat.min_eq_right (by omega : K+1 ≤ m), Nat.min_eq_left large,
+          nextA, Nat.mul_succ]
+        omega
+  have eq := exactStrips (N+m)
+  rw [Nat.min_eq_left (by omega : m ≤ N+m),
+    ← transpose _ _ _ (by omega), fullA N (N+m) (by omega)] at eq
+  omega
+
 private theorem one_term (N d i : Nat) (hi : 0 < i) :
     d / i * (N+1) ≤ d * (N / i + 1) := by
   calc
@@ -259,6 +290,7 @@ theorem mem_referenceList {N n a b : Nat} (hn : 0 < n) (ha : 0 < a) (hb : 0 < b)
     ⟨Nat.lt_succ_of_le (harmonic_cutoff hn ha hb red x _ _ pos), x⟩⟩
 
 #print axioms square_corner
+#print axioms hyperbola
 #print axioms harmonic_estimate
 #print axioms slope
 #print axioms harmonic_cutoff

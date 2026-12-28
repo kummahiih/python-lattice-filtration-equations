@@ -1942,3 +1942,53 @@ namespaces in [OrbitOverlap.lean](LatticeFiltration/OrbitOverlap.lean).
 The Python equations, the 7,040-support census and the application
 to linear maps are checked separately. Neither alternative derivation
 in the shortened RH argument is formalized here.
+
+## CCXXI — Cutoff recovery
+
+[Chapter](../doc/cutoff-recovery.md) · [Proof applications](../doc/overlap-audit.md)
+
+[ObservationRecovery.lean](LatticeFiltration/ObservationRecovery.lean)
+extends the earlier definition of `Determines`.
+
+- `unresolved_pair` identifies the pairs that survive one more test.
+  `determines_iff_cover` allows a family of tests with different output
+  types. `determines_iff_fibers` checks a second test chosen as a function
+  of the first reading on each fiber.
+- `determines_iff_at` reduces the test to one complete fiber on the whole
+  integer coordinate lattice. Equality of each reading and of the target
+  must be stable under translation. `stable_of_additive` verifies this
+  premise for additive maps. At zero, `determines_iff_kernel` gives the
+  joint kernel criterion. Application to the leaves of a decision tree
+  requires showing that each leaf contains the entire fiber of its tests.
+- `restricted_gain` transfers a supplied dimension inequality after clearing
+  denominators. `incidence_dot` counts the common neighbors of two integer
+  weighted rows on a list. `incidence_orthogonal` assumes the three required
+  incidence counts. The finite field counts, operator bounds, selection
+  argument and external RH development are outside these results.
+
+[RootCollisions.lean](LatticeFiltration/RootCollisions.lean) starts with
+the two rational count fractions and the edge sum from CCVI.
+
+- `collision_iff` and `triple_row_iff` characterize agreement across
+  distinct cutoffs above one, for one row and for rows $n$ and $3n$.
+  The exact square-root split `hyperbola` in
+  [Harmonic.lean](LatticeFiltration/TiedRoots/Harmonic.lean) gives
+  `edge_counts` and `collision_3_9` at 174097 and 174151.
+- `scale_bound` controls the edge ratio at a collision. For the lower
+  cutoff at least 961, `aligned_remainders` proves that two colliding
+  rows have the same remainder at each cutoff when the positive row
+  indices are at most seven and nine respectively.
+- `row_three_ratio` bounds the ratio of tied counts from cutoff nine.
+  Below 121, a ten-term strip bound puts the other cutoff below 166
+  before the kernel checks the integer products. `followup_count`
+  and `row_three_tied_followup` prove that a supplied least candidate
+  on a tied row-three fiber selects an odd second row with exactly
+  two origins and that its reading separates every candidate.
+
+The model assumes the sieve count formulas. The Python inverse, finite
+censuses and filtration computations are checked separately.
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.TiedRoots.Harmonic LatticeFiltration.ObservationRecovery LatticeFiltration.RootCollisions
+```
