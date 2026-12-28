@@ -69,7 +69,7 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 | [Canonical filtrations and exact maps](examples/filtrations-and-maps.md) | I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI |
 | [Parametric families and symmetry](examples/parametric-families.md) | IX–XII |
 | [Incidence and deduction](examples/incidence-deduction.md) | XIII–XXI |
-| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXXIII |
+| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXXIV |
 | [Slopes, degrees and duality](examples/slopes-and-duality.md) | XXX–XLVI |
 | [Gaussian mass and estimates](examples/gaussian-estimates.md) | XLVII–L |
 | [Module lattices and metric identities](examples/module-lattices.md) | LI–LXIII |
@@ -82,6 +82,12 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 | [Sampled systems and digital filters](examples/sampled-systems.md) | DSP I–V |
 
 ## From observations to equations
+
+[CCXXIV — What does one more direction cost?](shared-obstructions.md)
+Compute the quotient left after old denominators are removed. Compare
+[the two RH arguments for selecting forms](shared-obstructions.md#5-the-shortened-argument),
+[prime costs](index-allowance.md), [projection deficits](projection-defect.md)
+and [simultaneous stabilizers](fixer-audit.md).
 
 [CCXXIII — Which rows can still agree?](primitive-slopes.md)
 Find every failed row from a gcd, price an ordered list of tests and

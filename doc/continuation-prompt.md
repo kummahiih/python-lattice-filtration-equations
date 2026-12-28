@@ -1,5 +1,27 @@
 # Research continuation prompt
 
+## Rank and relative index
+
+**28 December 2026.** [CCXXIV](shared-obstructions.md) starts at
+`6500e8a` after [PR #386](https://github.com/kummahiih/python-lattice-filtration-equations/pull/386).
+The two editions at [`72fead1`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
+and Rubinstein v1.5.15 are the comparison points. Check for newer
+work before continuing.
+
+1. Replay [the external Lean proof](../lean/README.md#ccxxiv--shared-obstructions)
+   with the full import. Supply the one-step premise by taking a
+   basis of short images in the quotient. Compare the resulting
+   proof with both versions of `star_inequality`.
+2. Compute the local images modulo previously paid vectors at a
+   marked prime. Uniformity over embeddings can destroy submodularity.
+   Can the [degree and Hecke estimates](index-allowance.md) be ported
+   independently of any shared denominators?
+3. Try to bound mean intersection dimension for the
+   [projector correction](projection-defect.md). For
+   [simultaneous fixers](fixer-audit.md), separate the exact
+   one-place identity from the conditional arithmetic constants.
+   Check the proposed extraction inside the readable development.
+
 ## Primitive slopes and what a row can miss
 
 **28 December 2026.** [CCXXIII](primitive-slopes.md) starts at

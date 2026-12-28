@@ -2065,3 +2065,76 @@ computations as indicated in the chapters.
 lake build
 lake env leanchecker -v LatticeFiltration.PrimitiveSlopes LatticeFiltration.ProjectionBudget
 ```
+
+## CCXXIV — Shared obstructions
+
+[Chapter](../doc/shared-obstructions.md) · [Executable example](../src/lattice_filtration_equations/shared_obstructions.py)
+
+[SharedObstructions.lean](LatticeFiltration/SharedObstructions.lean)
+uses the finite rational averages of `ConditionalOverlap`. The theorem
+`jump` pays for several new dimensions at the price for the initial
+deficit. Theorem `select` reaches the target with a bound on cost plus
+remaining budget. It assumes every listed move gains rank at active
+states, and an average price inequality. Theorem `spread_price`
+checks the sufficient ratio from a spread bound and a block allowance.
+These proofs do not assume submodularity or compute any lattice index.
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.SharedObstructions
+```
+
+### Separate check with the readable GRH declarations
+
+[RelativeIndex.lean](../research/upstream/RelativeIndex.lean) targets
+the readable edition at [`72fead1`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+It uses that project's Lean 4.35.0 and pinned Mathlib. It is outside
+this package and adds no dependency to it.
+
+- `PrimePadicIso.Carries.extend` and `TwistedLattice.IndexLe.extend`
+  assemble lower triangular carriers with embedding-dependent correction
+  rows. `IndexLe.relative` takes zero correction.
+- `TwistedLattice.select` constructs an independent family with
+  a property of each vector, an index certificate and a bound on
+  the remaining budget. `select_of_spread` proves the explicit real
+  logarithmic bound in §4, including `potential_step` across the
+  stopping threshold. The one-step existence of enough independent
+  vectors at the given relative allowance is an assumption of that
+  general theorem.
+- `TwistedLattice.select_images` discharges that assumption for
+  linear maps satisfying the readable `New.IsSpread`. It restricts
+  them to a subspace of the prescribed dimension, chooses independent
+  extensions among the short images and pays the full source dimension
+  times the given allowance per block. The short sets must span the
+  restricted images and each independent list from one such set must
+  satisfy the stated `IndexLe`. No hypothesis bounds the total number
+  of blocks or their total restriction loss.
+
+With a clean pinned checkout and its Mathlib dependencies available,
+run from this repository's root, supplying the readable Lake directory.
+
+```bash
+research/upstream/check-relative.sh /path/to/grh-lean/grh
+```
+
+The [script](../research/upstream/check-relative.sh) checks the revision,
+manifest, toolchain and source files. It extracts the actual declarations
+of the places, valuation rings, `Carries`, `TwistedLattice`,
+`integralVectors`, `IndexLe`, its reindexing lemma and `IsSpread`.
+It builds two temporary modules with reduced Mathlib imports, compiles the separate
+proof file unchanged, replays it with `leanchecker` and prints axiom
+dependencies. This check passed with only `propext`,
+`Classical.choice` and `Quot.sound`. The full upstream dependency
+build stalled while importing Mathlib. A separate full-import check
+remains to be run from the readable project with the absolute path
+to this file.
+
+```bash
+lake build New.Reduction.Lattices.TwistedLattice New.Spanning.SecondMoment.FewTranslates
+lake env lean /path/to/python-lattice-filtration-equations/research/upstream/RelativeIndex.lean
+```
+
+Neither check instantiates the spread hypothesis for Poincaré maps.
+The compact types differ. The modified prime estimates, fixer patch,
+projection correction, rational quotient calculations and Python
+implementation are outside these Lean proofs.

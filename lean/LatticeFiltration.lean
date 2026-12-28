@@ -1,3 +1,4 @@
+import LatticeFiltration.SharedObstructions
 import LatticeFiltration.ObservationRecovery
 import LatticeFiltration.RootCollisions
 import LatticeFiltration.ShortSeparators
