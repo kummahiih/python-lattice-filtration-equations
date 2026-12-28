@@ -2,11 +2,49 @@
 
 [Paper](selected-rank.pdf) · [Primary references](references.bib) · [Source comparison](../../research/upstream/editions.md) · [Verification record](../../research/upstream/selected-replay.md)
 
-28 December 2026. This is an internal mathematical review. Separate AI
+Revised 29 December 2026. This is an internal mathematical review. Separate AI
 reviewers traced the two editions, checked related work and challenged
 the proofs. The checks below give independent derivations and record
 the limitations that survived revision. No human referee or author
 approval is implied.
+
+## Does the sieve really lead to the comparison?
+
+The revision gives a mathematical route to the proof. It makes no claim
+that the upstream authors used this route. Here are the checks that
+separate exact identifications from changes of model.
+
+- **Ordered sieve.** The equation uses flat terms. On every label the
+  three tests exclude an outside choice, a repeated choice and an
+  omitted new target. This forces the difference of the two rows.
+  The [term calculation](README.md#run-the-category-equation) agrees
+  with the independent set enumeration on all 4,096 possible trials.
+  It is a forward pruning problem. The earlier inverse problem of
+  recovering parents from stationary probabilities has different roots.
+- **Linear selection.** On axes, projecting away the old span is exactly
+  deletion of old coordinates. For general vectors, distinct candidates
+  can have the same class. The basis in the quotient need not be unique.
+  Choosing its representatives from the short list preserves shortness.
+- **Two spaces.** In the 150 site coordinates the union is the support
+  of the sum of five projections. Its nonzero multiplicities are twenty
+  ones and five twos. In the 30 occurrence coordinates the disjoint
+  indicators have those multiplicities as their squared lengths.
+  The nonzero spectra agree. The product is 32 and the sum of squares is
+  40. Cauchy–Binet gives the minimum squared volume at each rank, with
+  the first twenty axes attaining the minimum at the break. The overlap
+  estimate alone certifies 23 directions. The table gives 25. The average
+  over the three remaining shifts comes from the table.
+- **Cost.** The fractions on axes 27 and 75 are added to the model.
+  The new vector modulo the old lattice has order three. The two
+  inclusion paths induce the same map on coordinate columns. The
+  separate clearing matrix acts on the list of vectors and has
+  determinant six. Testing the map equality and the Gram determinant
+  separately guards against treating the graph as a metric certificate.
+- **Arithmetic.** The sieve gives neither the estimate on prime sums
+  nor the near-spanning threshold. The new determinant inequality
+  concerns a selected family under the hypotheses of §3. Only C uses
+  completion in the short comparison. No extra Lean verification of
+  the new illustrations is claimed.
 
 ## Is the extra inequality doing real work?
 
@@ -127,7 +165,7 @@ elaboration of either adapter would give no check of the other.
 
 The [annotated sources](../../neighbors.md#comparing-at-the-selected-rank)
 and [line references](../../research/upstream/editions.md) identify
-the antecedents. The ten bibliography entries use the versions in
+the antecedents. The fifteen bibliography entries use the versions in
 the manuscript. In particular Banks gives the mixed determinant,
 Nelson gives a model lower bound, and the previous two project
 chapters contain selection and sign-free comparison. Brox's terminal

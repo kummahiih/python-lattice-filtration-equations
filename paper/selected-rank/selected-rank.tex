@@ -6,6 +6,7 @@
 \usepackage[a4paper,top=25mm,bottom=25mm,left=26mm,right=26mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
 \usepackage{microtype,booktabs,tabularx,array,xcolor,fancyhdr}
 \usepackage[unicode=true,colorlinks,bookmarksopen=true]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
 \definecolor{ink}{HTML}{162D40}
 \definecolor{sea}{HTML}{00635F}
 \definecolor{slate}{HTML}{485F73}
@@ -18,11 +19,14 @@
 \newcommand{\running}{\sffamily\small\color{slate}}
 \fancyhead[L]{\running\bfseries\color{sea}\textls[70]{SELECTED-RANK COMPARISON}}
 \fancyhead[R]{\running\nouppercase{\rightmark}}
-\fancyfoot[L]{\running Pauli Rikula\enspace / \enspace Research draft\enspace / \enspace 28 December 2026}
+\fancyfoot[L]{\running Pauli Rikula\enspace / \enspace Research draft\enspace / \enspace 29 December 2026}
 \fancyfoot[R]{\running\bfseries\color{sea}\thepage}
 \renewcommand{\headrule}{\color{rulegray}\hrule width\headwidth height .5pt}
 \newcommand{\topic}[2]{\clearpage\markright{#1}\refstepcounter{section}\pdfbookmark[1]{\thesection. #2}{s\thesection}%
 {\noindent\Large\sffamily\bfseries\color{ink}\textcolor{sea}{\thesection}\quad #2\par}\vspace{5pt}}
+\newcommand{\routepage}[3]{\clearpage\markright{#1}\pdfbookmark[2]{#2}{route.#3}%
+{\noindent\Large\sffamily\bfseries\color{sea}#2\par}\vspace{5pt}}
+\newcommand{\repeatcell}[1]{\textcolor{sea}{\textbf{#1}}}
 \newcommand{\sub}[1]{\par\addvspace{6pt}{\noindent\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
 \newcommand{\key}[1]{\textbf{\color{ink}#1}}
 \newcommand{\R}{\mathbb R}
@@ -38,6 +42,7 @@
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\src}[2]{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/#1}{#2}}
 \newcommand{\brox}[2]{\href{https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/#1.md}{#2}}
+\newcommand{\project}[2]{\href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/446d8da62b1da19e95791797f989084d37c8a7a1/#1}{#2}}
 \newcommand{\repo}[2]{\href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/5752632c115ebc28d56f852f726788a3ed7acf9b/#1}{#2}}
 \newtheoremstyle{result}{6pt}{4pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
 \theoremstyle{result}
@@ -54,36 +59,245 @@
 \begin{document}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
-\markright{The comparison}
+\markright{The ordered sieve}
 \pdfbookmark[0]{Cancelling the main height}{title}
 {\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}
 Cancelling the main height at the selected rank\\
 in the shortened Alpöge--Claude argument\par}
 \vspace{4pt}
+{\large\itshape\color{sea} A route through ordered sieves and category equations\par}
+\vspace{3pt}
 {\large Pauli Rikula\par}
 \vspace{5pt}
 \begingroup\small
 \key{Abstract.}
-The final comparison in the shortened Alpöge--Claude argument uses an upper
-bound at rank \(M\) and a lower bound at dimension \(D\ge M\). We apply the
-product formula once more, to the untwisted Gram determinant of the selected
-family. The corrected bound is then nonnegative. Dividing it by \(M\)
-instead of \(D\) eliminates the main height without estimating it.
-The original rank and index estimates suffice in both editions. A cost \(K\)
-per missing direction contributes exactly \((D-M)K/D\) in the worst
-scalar case. We also give a conditional application in which the choice
-of stopping rank reflects that cost. All arithmetic input to the lower
-bound is retained.
+In an ordered prime sieve, a row contributes only the targets that earlier
+rows have missed. We use category equations to follow this calculation from
+sets of targets to independent vectors and then to denominators. This
+leads to a question in the shortened Alpöge--Claude argument. What can
+the selected vectors prove about their volume before we complete them to
+a basis? The product formula on their untwisted Gram determinant gives a
+nonnegative corrected bound. It lets us cancel the main height without
+estimating it. We retain the arithmetic lower bound of Theorem C.
 \par\endgroup
 
-\sub{1\quad The comparison in one line}
 \setcounter{section}{1}
-Suppose that an independent list of \(M\) vectors in a space of dimension
-\(D\) is short. For each vector, \(H-r+E\) bounds the logarithm of its
-squared length. Here \(H\) is a common main term, \(r\) is the quantity
-to be bounded above and \(E\) is the error. Hadamard gives a bound \(V\)
-for the logarithm of the Gram determinant. Clearing denominators costs
-\(\delta\) in logarithmic determinant units. Put \(W=V+2\delta\).
+\pdfbookmark[1]{1. From sieve rows to the final comparison}{route}
+\sub{1\quad From sieve rows to the final comparison}
+The part of the Riemann hypothesis (RH) argument we study bounds a
+remainder in a weighted sum over primes. A larger positive remainder
+lowers the upper bound for the lengths of certain vectors. To see why
+this limits the remainder, we need to know how many vectors are independent
+and how much it costs to clear their denominators. We can learn to ask
+both questions starting from the same sieve.
+
+\sub{1.1\quad What does row 3 add after row 2?}
+In the ordered sieve \cite{sieve}, draw an arrow from each divisor
+\(m>1\) to each of its strict multiples up to 12. Process the primes
+in order. Once a prime has claimed a target, later rows cannot claim
+it again. We omit the fixed arrows from 1 throughout.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}clll@{}}
+\toprule
+Row & Original targets & Already claimed & New targets\\
+\midrule
+2 & \(4,6,8,10,12\) & none & \(4,6,8,10,12\)\\
+3 & \(6,9,12\) & \(6,12\) & \(\mathbf{9}\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Write \(C(S)\) for the term exposing the labels in \(S\) on both sides,
+with no arrows. On these \emph{flat} terms \(+\) takes union and \(-\)
+takes set difference \cite{roots,code}. Let \(A,B\) be the flat terms
+for the original rows 2 and 3. Which flat term \(X\) should we keep
+from row 3? The following category equation tests three possible mistakes.
+\[
+ \underbrace{(X-B)}_{\text{outside row 3}}
+ +\underbrace{(X-(X-A))}_{\text{claimed twice}}
+ +\underbrace{(B-(A+X))}_{\text{missed target}}
+ =C(\varnothing).
+\]
+A union is empty exactly when every part is empty. The first two tests give
+\(X\subseteq B\setminus A\) on labels. The last gives the reverse inclusion.
+The unique solution is \(X=B-A=C(\{9\})\). For instance, trying
+\(C(\{6\})\) leaves 6 in the second test and 9 in the third.
+
+To draw the surviving row use the product \(C(\{3\})*X\). The product
+joins each exposed right label of the first factor to every exposed
+left label of the second, retaining the outer labels and all arrows.
+Here it draws just \(3\to9\). Equivalently, if \(P_m\) keeps the axes
+divisible by \(m\) and \(E_m\) keeps axis \(m\), the sieve projection
+\((I-E_3)P_3(I-P_2)\) keeps exactly axis 9.
+
+Give label \(i\) the coordinate vector \(e_i\). The first row spans
+five directions. The second row increases the rank to six. In this example the number of new labels is exactly the rank gain.
+What replaces subtraction of labels for linear combinations?
+
+\routepage{Counting directions}{1.2\quad Overlap, rank and the Gram matrix}{gain}
+In a finite-dimensional space \(Y\), let \(U\) be the span already covered
+and \(Z\) the span offered by a new row.
+A vector becomes zero in \(Y/U\) precisely when it belongs to \(U\).
+Thus the number of new independent directions is
+\begin{equation}\label{eq:gain}
+ g=\dim(U+Z)-\dim U=\dim Z-\dim(Z\cap U).
+\end{equation}
+This is rank--nullity for the map \(Z\to Y/U\). For coordinate spaces
+the common labels give a basis of \(Z\cap U\). Now offer the vectors
+\(e_9\) and \(e_9+e_6\) after row 2. Both lie outside \(U\), yet their
+difference belongs to \(U\). Together they add only one direction.
+
+The linear versions of the three tests in \S1.1 say to choose from the offered row, keep
+classes independent modulo \(U\), and span the whole image in \(Y/U\).
+That is exactly a basis of this image. Either vector works here.
+The choice can vary, but its size \(g\) is fixed.
+
+\sub{Five translates of one sieve support}
+Take the sites \(27,75,123\) of least prime factor 3 and \(5,55,95\)
+of least prime factor 5 from \cite{quantum}. We now include the primes
+themselves in their classes. Why shift by 30? Divisibility by 2, 3 and 5
+is unchanged, so the least prime factors stay fixed. In the separate
+experiment of \cite{orbit}, add \(30t\) modulo 150 to all six sites.
+How many coordinate directions do these translates span?
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}crrr|rrrcr@{}}
+\toprule
+ & \multicolumn{3}{c}{Factor 3} & \multicolumn{3}{c}{Factor 5}
+ & \multicolumn{2}{c}{Count}\\
+\(t\) & \multicolumn{3}{c}{Sites} & \multicolumn{3}{c}{Sites} & New & Total\\
+\midrule
+0 & 27&75&123&5&55&95&6&6\\
+1 & 57&105&3&35&85&125&6&12\\
+2 & 87&135&33&65&115&\repeatcell{5}&5&17\\
+3 & 117&15&63&\repeatcell{95}&145&\repeatcell{35}&4&21\\
+4 & 147&45&93&\repeatcell{125}&25&\repeatcell{65}&4&25\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Bold entries have appeared before. Each row uses the same equation as
+row 3, with \(A\) now the union of all earlier rows. For example, the
+entry 5 in row \(t=2\) was already present at \(t=0\).
+
+\sub{Keep the repetitions long enough to measure them}
+There are 25 sites but 30 entries. Now give each \emph{entry} its own
+orthonormal coordinate in \(\Z^{30}\). For each site \(x\) let \(b_x\)
+be the indicator of its entries. For instance, \(b_5\) has two ones.
+Different sites have disjoint supports. The Gram matrix, the table of
+inner products \(\langle b_x,b_y\rangle\), is therefore
+\[
+ G=\operatorname{diag}(I_{20},2I_5),\qquad \rank G=25,\qquad \det G=2^5=32.
+\]
+The filtration has category expression \(C(L_0)*C(L_1)*C(L_2)\), with
+one label for each lattice. The arrows are inclusions. Start at zero,
+take the integer span of the twenty unit vectors, then add all five
+repeated-site vectors. Why is the break at rank 20 canonical?
+
+For any \(j\) independent integer combinations of the \(b_x\), apply
+Cauchy--Binet to their coefficient matrix with weights from \(G\).
+The squared volume is a sum of squares of integral minors, each weighted
+by the product of \(j\) diagonal entries. At least one minor is nonzero.
+Thus the minimum is \(2^{\max(0,j-20)}\), attained by taking the shortest
+axes first. The minimum log squared volume changes slope just at 20.
+
+The squared volume is positive \emph{in their own span} although five
+directions are missing. What changes with fractions?
+
+\routepage{Inclusions and denominators}{1.3\quad What has already been paid for?}{cost}
+Keep \(u=b_{27}\) and \(v=b_{75}\) from the table. Both are unit coordinate
+vectors. To model denominators, deliberately replace them by
+\[
+ y_1=\tfrac12u,\qquad y_2=\tfrac12u+\tfrac13v .
+\]
+The sieve supplies the axes. We introduce the fractions. Vector \(y_2\) adds one
+direction modulo the line of \(y_1\). Taken alone it has denominator six.
+After \(y_1\) has been included, the difference \(y_2-y_1=v/3\) shows
+that the extra factor is only three.
+
+\sub{Two paths, one inclusion}
+Work in the plane with \(L=\Z u+\Z v\), \(E'=L+\Z y_1\) and
+\(F'=E'+\Z y_2\). The category expression for the two paths is
+\[
+ \mathrm C(L)*\mathrm C(E')*\mathrm C(F')+\mathrm C(L)*\mathrm C(F').
+\]
+Here \(C(L)\) exposes the single label \(L\). The two products draw
+\(L\to E'\to F'\) and \(L\to F'\). To check agreement we must supply
+the maps. In the bases \((u,v),(u/2,v),(u/2,v/3)\), the inclusion matrices
+act on coordinate columns and satisfy
+\[
+ \underbrace{\begin{pmatrix}1&0\\0&3\end{pmatrix}}_{E'\to F'}
+ \underbrace{\begin{pmatrix}2&0\\0&1\end{pmatrix}}_{L\to E'}
+ =\underbrace{\begin{pmatrix}2&0\\0&3\end{pmatrix}}_{L\to F'}.
+\]
+Taking determinants gives \([F':L]=[F':E'][E':L]=3\cdot2\).
+The graph alone cannot give these numbers. Replacing \(v/3\) by \(v/5\)
+in the construction keeps the diagram's shape and changes the index to ten.
+
+\sub{Two different quotients}
+Rank counts what survives modulo a vector space. Cost counts what survives
+modulo a lattice. The class of \(y_2\) in \(\Q^2/\Q y_1\) is nonzero. Its class
+modulo \(E'\) generates the finite group
+\[
+ F'/E'\simeq \Z y_2/(\Z y_2\cap E')\simeq\Z/3\Z .
+\]
+Indeed \(k y_2\in E'\) exactly when \(3\mid k\). Replacing \(y_2\) by
+\(u/2+v\) still adds one direction, now at index one. This distinction
+will matter when we charge for an extension in \S6.
+
+\sub{Why the index occurs twice}
+A different matrix acts on the \emph{list} of vectors to clear denominators.
+\[
+ T\binom{y_1}{y_2}=\binom{u}{v},\qquad
+ T=\begin{pmatrix}2&0\\-3&3\end{pmatrix},\qquad
+ G_y=\begin{pmatrix}1/4&1/4\\1/4&1/4+1/9\end{pmatrix}.
+\]
+Thus \(TG_yT^{\Tr}=I_2\). The area is \(1/6\) and the squared area
+is \(1/36\). Clearing changes the Gram determinant by \((\det T)^2\),
+so \(\log(1/36)+2\log6=0\). One copy of the logarithmic index would fail.
+
+More generally, take a Euclidean lattice \(L\) with integral pairings.
+For independent \(y_i\in L\otimes\Q\) put \(N=\sum_i\Z y_i\).
+The finite index \(I=[L+N:L]=[N:N\cap L]\) is the absolute determinant
+of the change from the given basis of \(N\) to a basis of \(N\cap L\).
+The latter basis has Gram determinant \(I^2\det G_y\), a positive integer.
+Hence
+\[
+ \boxed{\log\det G_y+2\log I\ge0.}
+\]
+
+\routepage{The comparison}{1.4\quad Why a sign about volume is enough}{compare}
+In the shortened Alpöge--Claude argument the vectors are forms. Think of
+each translate as offering a row of candidate vectors. Some of its images
+may already belong to the space we have covered. Others can be chosen
+to extend a short independent list. Track what changes at each step.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Question & Finite calculation & Arithmetic argument\\
+\midrule
+What is new? & Sites outside the old union & Independent images modulo the old span\\[2pt]
+What does it cost? & Index of the enlarged lattice over the old one & Extra allowance for clearing denominators at each prime\\[2pt]
+What is measured? & Squared volume in the selected span & Gram determinant of the untwisted lifts\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Write \(D\) for the target dimension and \(M\) for the selected rank.
+Let \(V\) bound the logarithm of the squared volume and let \(\delta\)
+cover the logarithmic index cost. Put \(W=V+2\delta\). For the 25 site
+vectors one can use \(W=\log32\). For the two fractional vectors one
+can use \(W=0\). Both computations concern the selected span.
+
+\sub{Where the prime sum enters}
+Write \(r\) for the weighted remainder, \(H\) for the main height and
+\(E\) for an error allowance. Theorem A bounds each log squared length
+by \(H-r+E\) and controls the cost per translate. Theorem B supplies
+enough translates at that cost. Hadamard's inequality bounds squared
+volume by the product of squared lengths, so we take \(V=M(H-r+E)\).
+
+Theorem C uses a completed basis to give \(D(H-3E)\le W\). Direct
+subtraction leaves a term \(-(D-M)H\) in the upper bound for \(Mr\).
+This explains why the sign of \(H\) mattered. Recall the 25 indicators
+in 30 coordinates. Their own determinant already gives
+\(0\le(\log32)/30\le(\log32)/25\). Can we make the same change of divisor
+for the forms? Section 3 proves \(W\ge0\) by the product formula.
 
 \begin{thm}[Selected rank]\label{th:main}
 Let \(0<M\le D\). For real \(H,r,E,A,V,\delta\), suppose
@@ -93,36 +307,20 @@ Let \(0<M\le D\). For real \(H,r,E,A,V,\delta\), suppose
 Then \(M(H-A)\le W\) and \(r\le E+A+2\delta/M\).
 \end{thm}
 \begin{proof}
-Since \(W\ge0\) and \(M\le D\),
-\begin{equation*}
+Divide the lower bound by \(D\). Since \(W\ge0\), the smaller divisor
+\(M\) can only increase the quotient. Thus
+\[
  H-A\ \le\ \frac{W}{D}\ \le\ \frac{W}{M}\
        \le\ H-r+E+\frac{2\delta}{M} .\qedhere
-\end{equation*}
+\]
 \end{proof}
+Taking \(A=3E\) gives \(r\le4E+2\delta/M\). Without \(W\ge0\), set
+\(D=M+1,\ A=E=\delta=0,\ H=-Mu,\ r=u,\ V=-M(M+1)u\) for \(u>0\).
+The other bounds are equalities for arbitrarily large \(u\). At \(M=D\)
+the middle inequality is automatic. Compare \cite[Workshop 5]{roz}. The sieve explains the selection
+and the volume calculation. The arithmetic theorems remain external
+inputs. We obtain no independent proof of the Riemann hypothesis.
 
-The middle inequality is the point. Without it, direct subtraction leaves
-\(-(D-M)H\). For example take \(D=M+1\), \(M\ge1\) integral,
-\(A=E=\delta=0\), \(H=-Mu\), \(r=u>0\) and \(V=-M(M+1)u\).
-Both other bounds are equalities, yet \(r\) can be arbitrarily large,
-even with \(M/D\) arbitrarily close to one. Compare \cite[Workshop 5]{roz}.
-At \(M=D\) the middle inequality is automatic.
-
-In the application \(W\ge0\) uses only the chosen vectors. The bound
-\(D(H-A)\le W\) uses a completion to a basis and arithmetic information
-about nontrivial twists. We retain that bound, Theorem C of \cite{ser,rub}.
-This note concerns a step in the deduction of the prime-sum inequality.
-It gives no independent proof of the Riemann hypothesis.
-
-\sub{The elementary model}
-Let \(L\) be an integral Euclidean lattice, \(y_i\in L\otimes\Q\)
-independent, \(N=\sum_i\Z y_i\), and \(I=[N:N\cap L]\).
-A basis of \(N\cap L\) is obtained from the list by an integral
-matrix of determinant \(\pm I\), by the elementary divisor theorem.
-Its Gram determinant \(I^2\det G_y\) is a positive integer. Thus
-\(\log\det G_y+2\log I\ge0\), even in a proper subspace.
-For \(L=\Z^3\) and \(y_1=(1/2,0,0),\,y_2=(1/2,1/3,0)\), doubling
-\(y_1\) and tripling \(y_2-y_1\) give the first two coordinate vectors.
-Here \(I=6\) and \(\det G_y=1/36\). The coefficient two is necessary.
 \topic{Arithmetic inputs}{The family supplied by the two editions}
 Work throughout with one admissible datum from one edition of \cite{ser}.
 We treat the two editions separately. Put
@@ -176,17 +374,17 @@ prime to \(\ell\). Readable uses one matrix per \(j\) for all these
 twists. Compact allows a matrix per twist and uses all embeddings into the completion. In both, the prime budgets are uniform.
 The untwisted consequence alone would not meet the hypothesis of C.
 
-\key{A.} A set of everywhere integral source forms spans the ramified
+\key{A. Shortness and cost.} A set of everywhere integral source forms spans the ramified
 source and satisfies \(\|\Theta_1P_g\phi\|_\sigma^2\le\exp(H-r+E)\)
 for every \(g,\sigma\). Any finite list of images of integral forms
 with \(g\in T\) has index allowance at most \(|T|n_*cE_0\).
 
-\key{B.} Some \(T\) has \(|T|n_*\le 5D\log(1+\lambda b^2)\), and its
+\key{B. Coverage.} Some \(T\) has \(|T|n_*\le 5D\log(1+\lambda b^2)\), and its
 images together span dimension at least \((1-4\eta)D\). The parameters
 \((n_*,c,\lambda)\) are (ramified dimension, \(2,2\)) in the readable
 edition and (full dimension, \(1,1\)) in the compact edition.
 
-\key{C.} For every independent family of \(M\ge(1-4\eta)D\) target forms
+\key{C. Arithmetic lower bound.} For every independent family of \(M\ge(1-4\eta)D\) target forms
 with index allowance \(\delta\) and log squared covolume bound \(V\),
 \[
                      D(H-3E)\le V+2\delta .
@@ -195,6 +393,8 @@ The lower bound contains the deep arithmetic of the argument. Its proof
 uses the determinant of the entire chain of lifts.
 
 \topic{The untwisted family}{A Gram determinant without completion}
+We now clear the two inputs in \S1.3 at conjugate embeddings.
+
 For \(y=(y_1,\ldots,y_M)\) write \(X\) for the matrix with columns the
 value coordinates of \(\Theta_1 y_i\). The metric on these coordinates
 is a rational positive definite matrix \(Q\). Thus the inner product is
@@ -263,14 +463,12 @@ or denominator of \(q\). The rational product formula gives
 \end{proof}
 
 \sub{Why completion is unnecessary here}
-Only the nonvanishing of the selected determinant uses independence.
-One may equivalently replace \(Y\) by the span of \(y\), take the
-same map in every slot of the determinant comparison and take
-the auxiliary list empty. The ratio of volumes on that span is one.
-In contrast, let the two maps on \(\C^2\) be the identity and
-\(\mathrm{diag}(1,3)\). The ratio of their squared volumes in the
-second-to-first order is nine on the plane and one on the first axis.
-The full-space ratio therefore cannot be substituted on a selected line. See also \cite[(8.24)--(8.26)]{rub}.
+Independence gives a nonzero determinant on the selected span. There
+the comparison uses the same map twice and no auxiliary vectors, so
+the volume ratio is one. A ratio for two different maps need not
+restrict this way. For \(\mathrm{diag}(1,3)\) relative to the identity
+on \(\C^2\), the squared-volume ratio is nine on the plane and one
+on the first axis. See also \cite[(8.24)--(8.26)]{rub}.
 \topic{The original index bounds}{Application with the original selection}
 \key{Checking the hypotheses.}
 The trivial twist has empty modulus, of norm one, and is allowed at
@@ -374,7 +572,10 @@ regardless of \(W\). The bound of \cite[Ch.~CCXXV]{local} instead
 uses \(0\le W+dK\) for \(K\ge0\), giving \(dK/M\). The improvement
 is \(d^2K/(MD)\). For a prescribed error \(L\) beyond \(E+A\), the
 sharp uniform test is \(2D\delta+MdK\le MDL\).
-Sharpness here concerns the three scalar inequalities alone.
+For example, with the dimensions \(M=25,D=30\) of the indicator
+lattice, the extra term is \(5K/30\) in place of \(5K/25\).
+We use only these counts here. Sharpness concerns the scalar
+inequalities alone.
 
 \sub{Before rounding in Theorem C}
 The proofs in \cite{ser} give the following intermediate inputs.
@@ -408,8 +609,9 @@ nonnegative height, giving \(0\le2(W+dK)+2D(2E-H)\). Division by
 two leaves the indicated \(K\).
 
 \topic{Relative index selection}{An optional selection argument}
-We now use earlier steps in A and B. These are additional inputs to
-a different choice of family. They play no role in Corollary~\ref{cor:abc}.
+We can also select one block at a time. This uses earlier steps in A
+and B, beyond Corollary~\ref{cor:abc}. The example in \S1.3 has
+\(U=(2),\,C=(-3),\,F=(3)\) in the following calculation.
 
 \sub{Adding a block}
 At a given prime and embedding write \(y,z\) as lists of old and new
@@ -481,8 +683,15 @@ and \(r\le12E\).
 \topic{Stopping and spread}{Where the selection estimates apply}
 \sub{One block at the current deficit}
 Take \(n>0\) to be the full source dimension and \(U\subset Y\) the
-current span of codimension \(t\). Compose a translate with the
-quotient \(Y\to Y/U\). From a spanning set of short images select
+current span of codimension \(t\). The analogue of row 3 in \S1.1 is
+a translate \(P\) on the allowed subspace \(R\). In \eqref{eq:gain}
+take \(Z=P(R)\). A direction has already been covered precisely when
+its input belongs to \(R\cap P^{-1}(U)\). Thus
+\[
+ g=\rank(R\xrightarrow{P}Y\longrightarrow Y/U)
+   =\dim R-\dim(R\cap P^{-1}(U)).
+\]
+From a spanning set of short images select
 a basis of its image in this quotient, retaining actual preimages
 in the set. This gives an independent extension. Lifting an arbitrary
 quotient basis would give no such control of length.
@@ -594,21 +803,66 @@ comparison or the product-formula argument.
 Theorems~\ref{th:main} and \ref{th:cost} and Lemma~\ref{lem:floor} have
 written proofs above. The applications use the stated external inputs.
 Lean 4.34 checked the rational scalar bounds in \code{GramFloor}.
-Lean 4.35 checked the real scalar bounds in \code{SelectedRank}.
-Kernel replay with reduced imports checked readable selection
-and the untwisted deduction with four upstream results as premises.
-The compact replay checked restriction to the span assuming
-\code{one\_determinant} and \code{HeightLe.nonneg}.
-Neither replay certifies the full arithmetic application.
+The \href{https://github.com/kummahiih/grh-lean-selected-rank/tree/8e3bbcbc5d6aeab51caaf00b6a855924f7afc64e}{verification project}
+uses Lean 4.35 for the real comparison, sharpness and constants.
+With reduced imports both editions replay the product formula and
+determinant proofs, including \code{one\_determinant} in compact.
+The applications still assume the relevant arithmetic hypotheses,
+including C. The \href{https://github.com/kummahiih/grh-lean-selected-rank/blob/8e3bbcbc5d6aeab51caaf00b6a855924f7afc64e/results/lean.txt}{51 axiom reports}
+describe declarations subject to these hypotheses.
 
 The source comparison identifies seven readable lemmas ending at
 \code{mainAmount\_nonneg} and the compact
 \code{abs\_mainHeight\_add\_remainder\_le} as candidates for removal.
-Both isolated edits passed a name search. The full builds did not finish. Downstream compatibility remains open. The remaining mathematical
+The isolated edits remove the names. We make no claim of
+full downstream verification. See the
+\href{https://github.com/kummahiih/grh-lean-selected-rank/actions/workflows/full.yml}{separate integration checks}.
+The remaining mathematical
 question is whether a restricted arithmetic comparison can dispense
 with completion itself.
 
-\topic{Source notes}{Normalizations and references}\label{sec:sources}
+\topic{Source notes}{Reading the two Lean editions}\label{sec:sources}
+\sub{Following a sieve row into the proof}
+In the finite model, the old row and the trial row are known. In the
+arithmetic problem we must first prove that at least one translate adds
+enough new directions. Here is why the overlaps between rows matter.
+
+For finitely many maps \(F_i\) between finite-dimensional Hermitian
+spaces with common target, put
+\(S=\sum_i F_i F_i^*\). Write \(P_U\) for orthogonal projection onto
+the span already selected. With \(\|F\|_{\rm HS}^2=\mathrm{tr}(F^*F)\),
+cyclicity of trace and Cauchy--Schwarz give
+\[
+ \left(\sum_i\|P_UF_i\|_{\rm HS}^2\right)^2
+ =\mathrm{tr}(P_US)^2
+ \le\dim U\,\mathrm{tr}(S^2)
+ =\dim U\sum_{i,j}\|F_i^*F_j\|_{\rm HS}^2.
+\]
+For the five shifts of \S1.2 take \(F_i\) to insert six unit vectors
+into the \emph{150 site coordinates}. Each squared norm on the right
+counts common sites. The diagonal entries of \(S\) are the multiplicities
+of the sites, including zeros. The nonzero entries are precisely the diagonal
+of \(G\) in \S1.2. Hence \(\mathrm{tr}(S^2)=20+5\cdot2^2=40\).
+For \(U\) the total span we get \(30^2\le40\dim U\), hence at least
+23 dimensions. The full table gives 25.
+
+Now take \(U\) to be the span of the first two rows. The last three
+rows meet their union in 1, 2 and 1 sites. Even knowing only the average
+\(4/3\) of these three counts would suffice. Some row repeats at most
+one site and adds at least five.
+
+For an isometry \(F_i\) with \(n\) columns, choose an orthonormal basis
+of its image starting with a basis of the intersection with \(U\).
+Each of those first vectors contributes one to the projected squared
+norm. Thus \eqref{eq:gain} gives \(g_i\ge n-\|P_UF_i\|_{\rm HS}^2\).
+A bound on the average projection now guarantees a row of large gain.
+This is the idea behind the
+\src{grh/src/New/Spanning/SecondMoment/FewTranslates.lean\#L263-L326}{projection estimate}.
+In the arithmetic proof the
+\src{grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean\#L251-L303}{second moment of the scaled Poincaré map}
+and control of norm loss are essential extra estimates. The finite counts
+cannot supply them.
+
 \sub{Reading the arithmetic notation}
 In \eqref{eq:heights} write \(\overline{\log w}=f^{-1}\sum_\tau\log w(\tau)\).
 The places \(\Phi\) are identified with the units modulo \(q_1\)
@@ -657,6 +911,25 @@ The index definitions are
 \src{grh/src/New/Reduction/Lattices/TwistedLattice.lean\#L151-L167}{here for readable}
 and \src{grh-compact/src/New/Endgame/ShortAndEnough.lean\#L127-L133}{here for compact}.
 
+\clearpage\markright{Sources and checks}
+\pdfbookmark[1]{Sources and reproducible checks}{sourceschecks}
+{\noindent\Large\sffamily\bfseries\color{sea}Reproducing the finite calculations\par}\vspace{5pt}
+Run \code{python3 -I -S -B verify.py} with Python 3.10 or later.
+Compare the result with \code{expected-output.txt}. The script checks
+all \(2^{12}\) possible
+sets of targets in \S1.1. It builds the 30 coordinates of \S1.2 and uses the
+columns for 27 and 75 to check the inclusions and clearing matrix of
+\S1.3. It also checks equality cases, counterexamples and selection with
+variable block sizes.
+
+The corresponding library calculations are
+\project{src/lattice_filtration_equations/sieve_family.py}{\code{stage\_rows}},
+\project{src/lattice_filtration_equations/orbit_overlap.py}{\code{five\_period\_orbit}}
+and \project{src/lattice_filtration_equations/shared_obstructions.py}{\code{extension}}.
+The first removes covered targets, the second constructs the filtration
+and the third checks the typed inclusion diagram. These computations
+illustrate the argument. They do not prove the arithmetic hypotheses.
+
 \begingroup\small
 \renewcommand{\refname}{\sffamily\color{sea}\large References}
 \begin{thebibliography}{10}
@@ -684,6 +957,22 @@ and \href{https://ultronozm.github.io/grh-workbook/20261126T031100--theorem-c-an
 \bibitem{local} \emph{Canonical lattice filtration equations}.
 \repo{doc/shared-obstructions.md}{Ch.~CCXXIV} and
 \repo{doc/gram-floor.md}{Ch.~CCXXV}. Revision \code{5752632}, 28 December 2026.
+\bibitem{roots} \project{paper/category-equations/category-equations.pdf}{\emph{Category equations and their roots}}.
+Collection draft, 22 December 2026, \S\S1, 3, 12. See also
+\project{doc/overlap-information.md}{\emph{What can overlapping observations tell us together?}}
+\bibitem{code} P. Rikula.
+\href{https://github.com/kummahiih/python-category-equations/tree/77fe468c8b05159eb74de25540d649afc9f26395}{\code{python-category-equations}},
+v1.1.0, revision \code{77fe468}.
+\bibitem{sieve} P. Rikula.
+\href{https://certxiv.org/abs/certxiv:2612.00128v4}{Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements}.
+certXiv:2612.00128v4, 2026. See also
+\project{doc/sieve-family.md}{the row projections}.
+\bibitem{quantum} P. Rikula.
+\href{https://certxiv.org/abs/certxiv:2612.00131v4}{Quantum Error Correction on Least-Prime-Factor Supports}.
+certXiv:2612.00131v4, 2026. The six sites are listed in \cite[\S12]{roots}.
+\bibitem{orbit} \project{doc/orbit-overlap.md}{\emph{How much dimension can overlap hide?}}
+Ch.~CCXX, 27 December 2026, \S\S1--3. The five period shifts are a
+separate experiment on the support of \cite{quantum}.
 \bibitem{roz} G. Rozsavolgyi with Claude.
 \href{https://aleph1.fr/maths/rh-grh/synthese_en.html}{Understanding Alpöge's formal proof of the Generalized Riemann Hypothesis: Five mathematical questions}. Version 5.26, 22 December 2026.
 \bibitem{rub} M. O. Rubinstein.
