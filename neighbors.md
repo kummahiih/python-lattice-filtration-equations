@@ -1110,6 +1110,17 @@ The sharper conditional parameters are outside that source.
 
 ## Comparing at the selected rank
 
+**29 December 2026.** The [new opening of the paper](paper/selected-rank/README.md#from-the-sieve-to-the-determinant)
+starts with the [ordered sieve](doc/sieve-family.md#keep-the-prime-test).
+It solves a forward [category equation](paper/category-equations/README.md)
+for a surviving row. The problem of reconstructing parents from agreement
+probabilities is a separate inverse question. The [five period shifts](doc/orbit-overlap.md#3-a-lattice-from-whole-period-shifts)
+turn the row calculation into a rank and a Gram determinant. The
+[inclusion triangle](doc/shared-obstructions.md#execute-the-inclusion-triangle)
+then distinguishes the number of new directions from the index paid
+for them. The [verification project](https://github.com/kummahiih/grh-lean-selected-rank/tree/8e3bbcbc5d6aeab51caaf00b6a855924f7afc64e/proofs)
+checks the arithmetic comparison subject to its stated inputs.
+
 **28 December 2026.** The [manuscript](paper/selected-rank/README.md)
 follows [#387](https://github.com/kummahiih/python-lattice-filtration-equations/pull/387)
 and [#388](https://github.com/kummahiih/python-lattice-filtration-equations/pull/388).

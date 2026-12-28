@@ -1,12 +1,96 @@
 """Finite, exact checks for the selected-rank note. Standard library only."""
 from fractions import Fraction as Q
 from itertools import product
-from math import ceil
+from math import ceil, prod
 
 
 def require(condition):
     if not condition:
         raise ArithmeticError("selected-rank check failed")
+
+
+def inner(u, v):
+    return sum(a*b for a, b in zip(u, v, strict=True))
+
+
+def sieve():
+    # Compute the targets of the two proper-divisor rows before pruning.
+    row2, row3 = (set(range(2*p, 13, p)) for p in (2, 3))
+    require(row2 == {4, 6, 8, 10, 12} and row3 == {6, 9, 12})
+    require(row3 - row2 == {9} and len(row2 | row3) - len(row2) == 1)
+    print(f"Sieve through 12: row 2 retains {sorted(row2)}, "
+          f"row 3 adds {sorted(row3-row2)}")
+
+    # On bare labels + is union and - is difference. Test every X on the
+    # whole frame, including candidates outside the proposed second row.
+    A, B = row2, row3
+    roots, within = [], 0
+    for bits in product((0, 1), repeat=12):
+        X = {i for i, bit in enumerate(bits, 1) if bit}
+        within += int(X <= B)
+        residual = (X - B) | (X - (X - A)) | (B - (A | X))
+        if not residual:
+            roots.append(X)
+    require(within == 8 and roots == [{9}])
+    print(f"Label equation: {2**12} candidates, {within} subsets of row 3, "
+          f"unique root {roots[0]}")
+
+    sites = (27, 75, 123, 5, 55, 95)
+    shifts = [{(x + 30*t) % 150 for x in sites} for t in range(5)]
+    # The least prime factor is unchanged by each shift of these six sites.
+    for x in sites:
+        p = 3 if x in (27, 75, 123) else 5
+        for t in range(5):
+            y = (x + 30*t) % 150
+            require(y % p == 0 and all(y % j for j in range(2, p)))
+    covered, gains = set(), []
+    for block in shifts:
+        gains.append(len(block - covered))
+        covered.update(block)
+    require(gains == [6, 6, 5, 4, 4])
+    require(shifts[2] & (shifts[0] | shifts[1]) == {5})
+    require([len(shifts[0] & block) for block in shifts] == [6, 0, 1, 1, 0])
+
+    # Each occurrence (shift, site) has its own coordinate. Form the actual
+    # columns and check their Gram entries before multiplying the diagonal.
+    occurrences = [(t, x) for t, block in enumerate(shifts) for x in sorted(block)]
+    columns = {x: tuple(int(y == x) for _, y in occurrences) for x in covered}
+    require(len(occurrences) == 30 and len(columns) == 25)
+    require(all(inner(columns[x], columns[y]) == 0
+                for x in covered for y in covered if x != y))
+    diagonal = [inner(v, v) for v in columns.values()]
+    require(sorted(diagonal) == [1]*20 + [2]*5 and prod(diagonal) == 32)
+    require(sum(c*c for c in diagonal) == 40)
+    print(f"Five shifts: gains {gains}, {len(occurrences)} occurrences, "
+          f"rank {len(columns)}, Gram determinant {prod(diagonal)}")
+    return columns[27], columns[75]
+
+
+def triangle(u, v):
+    require(inner(u, u) == inner(v, v) == 1 and inner(u, v) == 0)
+
+    def multiply(A, B):
+        return tuple(tuple(inner(row, col) for col in zip(*B, strict=True)) for row in A)
+
+    def det(A):
+        return A[0][0]*A[1][1] - A[0][1]*A[1][0]
+
+    # Bases are columns in the (u,v) plane. Other coordinates are unchanged.
+    L = ((1, 0), (0, 1))
+    E = ((Q(1, 2), 0), (0, 1))
+    F = ((Q(1, 2), 0), (0, Q(1, 3)))
+    LE, EF, LF = ((2, 0), (0, 1)), ((1, 0), (0, 3)), ((2, 0), (0, 3))
+    require(multiply(E, LE) == L and multiply(F, EF) == E and multiply(F, LF) == L)
+    require(multiply(EF, LE) == LF and det(EF)*det(LE) == det(LF) == 6)
+
+    # The separate clearing matrix acts on the two selected rows.
+    Y = multiply(((Q(1, 2), 0), (Q(1, 2), Q(1, 3))), (u, v))
+    clear = ((2, 0), (-3, 3))
+    require(multiply(clear, Y) == (u, v) and det(clear) == det(LF))
+    gram = multiply(Y, tuple(zip(*Y, strict=True)))
+    require(det(gram) == Q(1, 36) and det(clear)**2 * det(gram) == 1)
+    print(f"Sites 27 and 75: commuting inclusions, indices {det(LE)} * {det(EF)} "
+          f"= {det(LF)}, cleared Gram determinant {det(clear)**2 * det(gram)}")
 
 
 def lattice():
@@ -75,6 +159,7 @@ def reserves():
 
 
 if __name__ == "__main__":
+    triangle(*sieve())
     lattice()
     scalars()
     reserves()
