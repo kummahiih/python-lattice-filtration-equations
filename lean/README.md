@@ -2033,3 +2033,35 @@ lake env leanchecker -v LatticeFiltration.TiedRoots.Harmonic LatticeFiltration.O
 lake build
 lake env leanchecker -v LatticeFiltration.ShortSeparators LatticeFiltration.ObservationDecisions LatticeFiltration.RecordTorsion LatticeFiltration.ConditionalOverlap
 ```
+
+## CCXXIII — Primitive slopes
+
+[Chapter](../doc/primitive-slopes.md) · [Large fibers](../doc/large-fibers.md) ·
+[Trace estimate](../doc/overlap-audit.md#6-a-finite-budget-for-random-subspaces)
+
+- [PrimitiveSlopes.lean](LatticeFiltration/PrimitiveSlopes.lean) proves
+  `primitive_scale` and `primitive_step` for proportional integer pairs.
+  `primitive_alignment` and `all_live_iff` deduce the exact gcd criterion
+  from the first collision and a quadratic bound on its index gap.
+  The explicit divisor estimate and small prefix check supplying that
+  bound are separate. `OneBlock.sum_iff` splits a jointly recoverable
+  integer function for two readings, each with at most one ambiguous
+  block. Iterate on their intersection for a nonempty finite menu.
+- [ProjectionBudget.lean](LatticeFiltration/ProjectionBudget.lean)
+  proves `rearrange` for paired rational terms and `horizon` for a
+  supplied conditional comparison. `two_moments` bounds residual
+  powers of a rational list in the unit interval. `budget` produces
+  a reachable state. `link_bound`, `mass_bound` and `error_bound`
+  check the final polynomial estimates under the indicated assumptions.
+  The operator comparison, real spectral argument, finite field
+  incidence, arithmetic hypotheses and external Lean development
+  are outside this model.
+
+The window bounds, large-value estimates, tied-row construction,
+decision optimization and new support minima are written proofs or
+computations as indicated in the chapters.
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.PrimitiveSlopes LatticeFiltration.ProjectionBudget
+```

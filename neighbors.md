@@ -1002,6 +1002,30 @@ stronger bound on the number of ambiguous states.
   one copy of the cutoff. The segmented scan through 20 billion
   uses the elementary scale estimate instead.
 
+### Primitive slopes and large fibers
+
+[CCXXIII](doc/primitive-slopes.md) combines the explicit bounds above
+with coprime counts to remove the size restriction on the second row.
+Its rational spacing argument comes from the earlier tied-roots paper.
+For the [list-size moment](doc/large-fibers.md) the additional inputs are
+as follows.
+
+- A. Ivić and W. Zhai, [On the Dirichlet divisor problem in short
+  intervals](https://arxiv.org/pdf/1209.0872#page=4), Theorem 1 (3.4)
+  and Corollary 3.1, count separated large changes of the divisor
+  error. One change per long fiber suffices here. Equation (2.5) is a
+  conjecture, used only in the conditional comparison.
+- X. Li and X. Yang, [An improvement on Gauss’s circle problem and
+  Dirichlet’s divisor problem](https://arxiv.org/pdf/2308.14859#page=2),
+  Theorem 1.2 and Definition 1.1. Substituting their pointwise exponent
+  into the earlier pair estimate is separate from the moment argument.
+- U. Feige, L. Lovász and P. Tetali, [Approximating min sum set
+  cover](https://tetali.math.gatech.edu/PUBLIS/mssc_final.pdf#page=1).
+  In the [one-block case](doc/primitive-slopes.md#3-a-decision-tree-from-the-ranks),
+  leaving the block corresponds to first coverage. A residual singleton
+  or a constant target also stops the clock. Knowing the joint ranks
+  suffices for the uniform optimization because only one branch continues.
+
 ### Decisions and integer targets
 
 Compare the [earlier reading list](#choosing-observations) with
@@ -1042,6 +1066,18 @@ image of an integral linear map.
   to build torsion efficiently. Our addition chains count records with
   one ternary reading. Realization of torsion itself is classical.
 
+The [small-support proofs](doc/record-torsion.md#two-nonunit-factors-first-occur-at-28)
+use the two-dimensional Griesmer bound by counting projective lines.
+See G. Solomon and J. J. Stiffler, [Algebraically punctured cyclic
+codes](https://www.sciencedirect.com/science/article/pii/S001999586590080X)
+for the finite-field generalization. The extra exclusions here use the
+pair graph. For [graphs with cycles](doc/record-torsion.md#a-graph-with-cycles)
+compare R. Bacher, P. de la Harpe and T. Nagnibeda,
+[The lattice of integral flows and the lattice of integral cuts on a
+finite graph](https://numdam.org/articles/10.24033/bsmf.2303/).
+The integer potential differences are the classical cut lattice.
+Projecting the record lattice supplies its specific edge weights.
+
 ### Measuring missing directions
 
 The [updated audit](doc/overlap-audit.md#4-what-the-arithmetic-adds)
@@ -1062,6 +1098,15 @@ simultaneous stabilizers of the group action. The rank identities
 come from counting subspaces. The scalar projection and positivity
 bounds provide the inequalities. None of these comparisons establishes
 priority or verifies the external RH development.
+
+The [finite-horizon comparison](doc/overlap-audit.md#6-a-finite-budget-for-random-subspaces)
+for independent projectors also follows by a limit in J. A. Tropp,
+[User-friendly tail bounds for sums of random matrices](https://arxiv.org/pdf/1004.4389#page=11),
+Lemma 3.4. The elementary argument gives a deterministic choice
+at each step. The [distinct-place calculation](doc/overlap-audit.md#7-simultaneous-stabilizers-at-different-places)
+uses the maximization inside the original
+[fixer proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L449-L513).
+The sharper conditional parameters are outside that source.
 
 ## Sieve overlap and two RH arguments
 

@@ -1,6 +1,7 @@
 # Choosing one row for an entire fiber
 
 [CCXXII](short-separators.md) · [Earlier two-query rule](cutoff-recovery.md) ·
+[All live rows](primitive-slopes.md#2-every-live-second-row) ·
 [Observation lattices](observation-lattices.md) · [Python](../src/lattice_filtration_equations/observation_decisions.py) ·
 [Tests](../tests/test_observation_decisions.py) · [Lean](../lean/LatticeFiltration/ObservationDecisions.lean) ·
 [Research neighbors](../neighbors.md#choosing-observations)

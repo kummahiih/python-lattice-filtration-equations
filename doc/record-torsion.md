@@ -1,6 +1,7 @@
 # When does a joint integer function split into pair functions?
 
 [CCXXII](short-separators.md) ·
+[CCXXIII](primitive-slopes.md) ·
 [Observation lattices](observation-lattices.md) ·
 [Python](../src/lattice_filtration_equations/record_torsion.py) ·
 [Tests](../tests/test_record_torsion.py) ·
@@ -16,7 +17,7 @@ q(a,b,c)=u(a,b)+v(a,c)+w(b,c).
 Keeping all the pairs always reveals the triple. **Adding** three
 integer lookups imposes an extra condition. On the 24 triples below,
 three times any target splits, but a single point indicator does not.
-On 32 triples there can be two independent parity conditions. In fact
+On 28 triples there can be two independent parity conditions. In fact
 every finite abelian group occurs as the obstruction with just three
 instruments, one of them ternary. With three instruments, even one binary
 reading rules out torsion.
@@ -221,8 +222,204 @@ have index two, the smallest on 16 records. These counts include
 possible isomorphic supports. As a positive control the same
 enumeration for shape $(3,3,4)$ through 24 finds nine candidates of
 size 24 and index three. The explicit signed examples give the
-two upper bounds independently. The lower bounds rely on this finite
-enumeration, outside the Lean proofs.
+two upper bounds independently. The original lower bounds used this
+finite enumeration. The next argument removes that dependence.
+
+### Two minima without enumerating supports
+
+Write $V=a+b+c$ and let $F$ count the attained pairs of all three
+types. For a pair $e$ let $d_e$ count its extensions. Keep the
+rationally independent rows with a full-support modular dependence
+as above. The same cycle-space inequality gives
+
+```math
+F\ge N+V-1,\qquad
+h=\sum_e(d_e-2)=3N-2F\le N-2(V-1).
+```
+
+Since $V\ge9$ and $h\ge0$, **16 records are necessary**.
+
+For an odd prime, lift the coefficients to integers centered at zero
+and take the oriented triangle boundary. This is a **nonzero cycle**
+on the pair graph by rational independence and boundary cancellation
+at vertices. It vanishes on every doubleton since the two lifts are
+opposites. Thus $h\ge3$. When $h=3$ the three exceptional pairs
+form a triangle, with three extensions each. If $a=3$, this triangle
+is itself attained since the pair of the last two letters has all
+three possible extensions. Subtracting a multiple of that triangle
+would kill the boundary, contradicting rational independence.
+
+Suppose $N\le23$. Then $V\le11$, so $a=3$. For $V=11$ we already
+have $h\le3$. For $V=9$ the complete ternary support has rational
+rank at most $27-9+1=19$ by its pair graph, again giving $h\le3$.
+For $V=10$ the shape is $(3,3,4)$. The first two readings have at
+most nine pairs, contributing at least $N-18$ to $h$, exactly its
+upper bound. All other pairs are doubletons so $N$ is even.
+Only $N=22$ remains.
+
+Here $h=4$. The exceptional pairs must contain a cycle, hence are a
+rectangle $T$ of four pairs of degree three. The four slices at the
+last letter are simple 2-regular graphs inside the complete $3$ by
+$3$ bipartite graph. Their lengths must be $4,6,6,6$. Write $U$ for
+the first rectangle. The last three slices omit perfect matchings
+whose summed indicators equal $1+1_U-1_T$, by counting extensions.
+Each row and column sums to three, hence $U=T$. The three matchings
+therefore partition all nine pairs. Their pairwise differences sum
+cyclically to zero, each supported on a different six-cycle. Put each
+difference on its slice to get a rational dependence. This proves
+the **24-record minimum for odd torsion**.
+
+### Two nonunit factors first occur at 28
+
+Two nonunit Smith factors share a prime $p$. On a rational row basis
+choose a two-dimensional space of dependencies modulo $p$. Retain
+only its active records. Every pair still extends at least twice.
+Each record occurs in exactly $p$ of the $p+1$ projective words
+(one nonzero dependence per line). Hence
+
+```math
+pN\ge(p+1)d,\qquad
+d=16\text{ for }p=2,\quad d=24\text{ otherwise}.
+```
+
+This is the dimension-two Griesmer bound. Suppose $N\le27$. The
+union is connected since any component carrying a dependence needs
+at least 16 records.
+
+**Odd primes.** We need $p\ge11$ and $N\ge25$. Thus $V\ge11$ by
+the pair-graph rank bound for the complete shapes $(3,3,3)$ and
+$(3,3,4)$. Consequently $h\le7$. Use the doubleton relations to
+write the coefficients of a dependence as signed copies of one
+variable per connected component of the doubleton graph on records.
+A sign conflict would kill an active variable modulo $p$.
+
+The remaining boundary is a cycle on at most seven exceptional edges.
+Its values on edges outside a spanning forest determine it over any
+field, by leaf elimination. There are at most three such edges. A
+connected simple graph on at most four vertices has cycle rank at
+most three, and with at least five vertices the edge budget suffices.
+Two cyclic components use at least three edges each and have total
+cycle rank at most two.
+
+Thus the remaining matrix has at most three rows, full column rank
+over the rationals and nullity at least two modulo $p$. A nonzero
+maximal minor must be divisible by $p^2$. But each row has absolute
+sum at most $d_e$, and the selected degrees sum to at most
+$h+2\cdot3\le13$. Hadamard and the arithmetic-geometric mean bound
+the determinant by at most $(13/3)^3\lt121$ for three rows and
+$(13/2)^2$ for two. This excludes every odd prime.
+
+**Parity.** The three weights are even and sum to $2N\le54$.
+The two smallest are therefore each 16 or 18. Each support is
+minimal since two disjoint parity words would need 32 records.
+Up to relabeling and permuting readings each size has a unique form.
+
+- At 16 the shape is $(3,3,3)$ and each attained pair is a doubleton.
+  Each pair projection misses one edge joining the two letters that
+  occur four times. Each such letter has all four combinations of
+  ordinary letters in the other positions. On the ordinary binary
+  cube this leaves one point per line, a parity class.
+- At 18 the possible shapes are $(3,3,3)$ and $(3,3,4)$. All pairs
+  have even degree, hence degree two by the ternary limit
+  in the first case and the excess bound in the second. On the ternary cube the missing
+  points form a Latin square. Cycling its symbols forward and backward
+  gives two disjoint squares on the support, whose difference is a
+  rational dependence. For $(3,3,4)$ the last-letter slices are three
+  rectangles and a six-cycle. Each first and second letter occurs
+  six times, so the rectangles omit each row and each column once.
+  Their omitted row-column pairs form the matching missed by the
+  six-cycle.
+
+Call these forms $P,R$. The [finite check](../tests/test_record_minima.py)
+identifies a subset of letters of the second word with distinct
+letters of the first, independently in each position. Unmatched
+letters are fresh. Some triple must be shared, so the three partial
+matches are nonempty. Keep unions of size at most 27 whose symmetric
+difference is at least as large as the second word. The table counts
+all such matches, including isomorphic copies. The last two cases
+distinguish whether the four-letter readings coincide.
+
+| Words | Matches | Minimum $V-F+N$ |
+| --- | ---: | ---: |
+| $P,P$ | 4240 | 2 |
+| $P,R$ | 1776 | 2 |
+| $R,R$, aligned | 504 | 2 |
+| $R,R$, crossed | 192 | 2 |
+
+Rational independence requires $V-F+N\le1$. This **computer-assisted**
+exclusion is sharp. Glue two copies of $P$ along the four triples
+containing one fixed four-occurrence letter. Identify only that letter
+and the four ordinary letters on this rectangle. The two parity sums
+are independent, and the raw column Hermite determinant is four.
+Thus the 28 records have quotient $(\mathbb Z/2)^2$.
+
+### Equal histograms can hide different canonical ranks on 21 records
+
+Read each three-digit word as a triple. These two examples have equal
+fiber-size histograms for every subset of readings.
+
+```pycon
+>>> def triples(words):
+...     return {tuple(map(int, word)) for word in words.split()}
+>>> P = triples("100 110 200 210 001 011 101 121 211 221 002 012 112 122 202 222")
+>>> R = triples("000 010 100 110 001 021 201 221 112 122 212 222 013 023 103 123 203 213")
+>>> copy = {(a+2 if a else a, 3 if b == 2 else b, c or 3) for a,b,c in P}
+>>> len(P | copy), quotient(P | copy)
+(28, (0, (2, 2)))
+>>> X = P | triples("003 020 023 033 123")
+>>> Y = R | triples("002 011 131")
+>>> quotient(X), quotient(Y)
+((0, (2,)), (0, (2,)))
+
+```
+
+The [tests](../tests/test_record_minima.py) compute the histograms
+and independently check both indices. Each core has even pair counts,
+so parity on that core is the only condition. For core size $t$ the
+lattice is the orthogonal sum of $21-t$ unit axes and the even-sum
+lattice on $t$ axes. The latter is semistable by signed permutation
+symmetry. Its normalized squared covolume is $4^{1/t}\gt1$.
+Thus the canonical ranks are **0, 5, 21** and **0, 3, 21**.
+
+**Minimality for finite quotients.** Suppose $N\le20$. A trivial
+quotient fixes the lattice. Any nontrivial finite quotient has a
+single parity word by the bounds above. Write $t$ for its weight.
+All rows are rationally independent. Peel records having a singleton
+pair, which supplies the corresponding unit, so each peeling splits
+off one unit axis. The parity support stays intact.
+
+We claim no other records remain. Its core size $t$ is 16, 18 or 20.
+For 16 and 18 the core already has $F=t+V-1$. If there are $j$
+extra records, they must introduce at least $j$ fresh pairs.
+Indeed each connected component needs at least four records since
+every used letter does, and four alone would force every letter to
+be constant. Thus the remaining support is connected, and the same
+cycle-space bound applies.
+
+- One or two extras cannot cover that many fresh pairs twice, since
+  two different records share at most one pair.
+- Three or four extras require the core $P$. A fresh letter requires
+  four records and they form a rectangle. It adds four pairs at the
+  letter, but the increase in $V$ requires a fifth fresh pair. Any
+  fresh opposite pair is a singleton.
+- Without fresh letters only three missing pairs are available.
+  To cover all three twice with three records is impossible. A record
+  covering two covers all three, and there is only one such record.
+
+Hence the lattice always has the described unit axes and even-sum
+part. Indeed the core has only doubletons except possibly at $t=20$,
+where $V\ge10$ and $h\le2$ allow one quadruple. Its indicator is
+redundant. Sum all indicators of another pair type, then subtract
+all doubletons of the quadruple’s type. The doubleton test now applies.
+
+Finally the histograms determine $t$. Adding two distinct records
+to an 18-core spoils evenness in some projection, unlike a 20-core.
+To match either larger core, $P$ needs a fourth letter occurring at
+least four times in one reading. All four extras must use that letter,
+creating four odd fibers on the opposite pair. A larger core plus at
+most two extras has at most two there. This proves the claimed minimum
+for equal histograms and isomorphic finite quotients with different
+canonical rank sequences.
 
 ## What happens when blocks share readings?
 
@@ -337,6 +534,94 @@ groups differ. For 184 even the abstract quotients agree, of order
 cases. The ranks and volumes of the separate observation lattices
 could not do that.
 
+### A graph with cycles
+
+After the same sign changes, the vector of block sums in the sum
+lattice runs through
+
+```math
+\bigl(m_e(f(u)-f(v))\bigr)_{e=(u,v)},\qquad f\in\mathbb Z^{V(G)}.
+```
+
+This follows from the vertex relations. The kernel consists of the
+ordinary sum-zero lattices on the separate blocks. Projection to the
+block constants gives the quotient metric
+$\sum_e(m_e/8)(f(u)-f(v))^2$.
+
+**If every weight is at least nine**, take all the kernel grades
+first, sorted and with ties merged. Then append the filtration of
+this weighted graph lattice modulo functions constant on components.
+Indeed each kernel grade has normalized squared covolume at most
+$72^{1/71}\lt9/8$, by monotonicity of $n^{1/(n-1)}$. Every rank-$r$
+sublattice of the quotient has squared covolume at least $(9/8)^r$
+by Cauchy–Binet, since its integer difference matrix has a nonzero
+minor of order $r$. This separates the two sets of slopes.
+
+**Arbitrary weights.** Put $n_e=8m_e$ and $w_e=m_e/8$. The following
+reduction uses only block subsets and smaller weighted graph lattices.
+For each subset $J$ take the sum-zero hyperplanes on its blocks,
+then allow potential differences supported in $J$. This contracts
+the edges outside $J$, since their endpoints must have equal potential.
+For each rank $r$ in the resulting difference lattice with metric
+$\sum w_e z_e^2$, let $D_r$ be the minimum squared covolume there.
+Keep the candidate of rank and squared covolume
+
+```math
+R=\sum_{e\in J}(n_e-1)+r,\qquad
+D=\Bigl(\prod_{e\in J}n_e\Bigr)D_r.
+```
+
+The corners of the lower convex hull of $(R,\log D)$ give the
+canonical stages, using the [polygon criterion](slope-polygon-criterion-translation.md)
+with log squared covolume equal to minus twice the degree. Each candidate
+is attained by taking the preimage on the selected blocks, zero
+elsewhere. It suffices to show every canonical corner occurs.
+
+At each canonical corner choose $t\gt0$ with $t\ne16$ so that
+the stage minimizes $D/t^R$. The supporting slopes $\log t$ contain
+an open interval.
+Its span contains the sum-zero hyperplanes for a set $J$ of blocks
+and is constant on every remaining block. This follows by subtracting
+a transposition within a block. If $t\gt16$, adjoining any missing
+hyperplane and saturating strictly improves the score, since
+$n_e^{1/(n_e-1)}\lt16$. If $t\lt16$, project onto the omitted
+blocks.
+A nonzero rank-$s$ image has squared covolume at least $16^s$
+by Cauchy–Binet on the common integer entries, repeated at least
+16 times per block. Passing to the kernel would improve the score,
+since the projected volume times the kernel volume bounds the
+original volume from below. Thus the stage is supported on $J$.
+It contains the entire selected kernel by saturation. Its image in
+the contracted lattice must therefore attain $D_r$.
+
+**Single cycle, including parallel edges.** Orient around the cycle
+by negating whole blocks as needed. Integer differences are exactly
+the vectors summing to zero. Set $D_0=1$. For $1\le r\lt |J|$ let
+$T$ consist of the $r+1$ lightest edges of $J$. Then
+
+```math
+D_r=\Bigl(\prod_{e\in T}w_e\Bigr)\sum_{e\in T}1/w_e.
+```
+
+Indeed put any $r$ independent vectors in the rows of an integer
+matrix. Its columns sum to zero. Choose a basis of columns. Each
+basis column can be replaced by some outside column, since the
+others alone cannot span it. In Cauchy–Binet retain the basis minor
+and one such replacement for each column. Each squared minor is at
+least one. Lower-bound the replacing weights by the lightest outside
+weight. The result is the sum of all $r$-fold products on the basis
+plus that extra edge, at least the displayed value by monotonicity.
+The ordinary sum-zero lattice on $T$ attains it by coordinate
+differences from a fixed edge. The formula also works cycle by cycle
+when no edge belongs to two simple cycles, since the cycle equations
+then have disjoint supports.
+
+For example, the parallel weights $(2,5)$ and $(3,4)$ both give
+56 records, identical histograms and free quotient $\mathbb Z$.
+The [exact comparisons](../tests/test_record_minima.py) give ranks
+$(0,39,55)$ and $(0,31,55)$ respectively. The larger block contributes
+its hyperplane first in both cases.
+
 ## Fewer records for a large order
 
 **Proposition.** If $m$ can be made from one by $k$ additions of
@@ -393,6 +678,38 @@ binary construction](https://arxiv.org/pdf/1707.09271#page=5)
 for simplicial complexes, which measures vertices. Here each
 step uses just rectangles and one reading stays ternary.
 
+### Sharing slices in an addition chain
+
+**Improvement.** The same addition chain with $k\ge1$ steps needs
+only $12k+5$ records. The [executable check](../tests/test_record_minima.py)
+includes 77 records giving order 64. Use the same variables, but allow
+several cycles per slice. After fitting a spanning tree by row and
+column potentials, the alternating sums around the fundamental cycles
+are independent integer coordinates of the residual. As before we
+transpose the resulting square matrix.
+
+Keep base column zero and two columns $L_i,R_i$ for each of the $k$
+terms before the final term, numbered from $i=0$. A column of type
+$x,y,z$ in a slice uses the row pair $(1,0),(2,0),(1,2)$ respectively.
+
+1. In one slice use all three rows at the base, type $z$ at every
+   $L_i$ and type $y$ at every $R_i$. The $2k$ rectangles through
+   the base impose $z_{L_i}=y_{R_i}=0$.
+2. One rectangle equates $x_{L_0}=x_{R_0}$, the initial generator.
+3. For step $t$ adding terms $i,j$, use type $y$ at $L_i$ and
+   type $z$ at $R_j$. For an internal step add type $x$ at both
+   $L_t,R_t$. The hexagon through $L_t$ and the rectangle through
+   both outputs impose
+   $x_{L_t}=y_{L_i}+z_{R_j}=x_{R_t}$.
+   For the final step use only type $x$ at the base as output.
+   This sets the final sum to zero.
+
+In step 3 remove one edge at $L_i$ and one at $R_t$ if present to
+obtain a tree, verifying the cycle basis. Since each stored term has
+$y_{L_i}=x_{L_i}=x_{R_i}=z_{R_i}$, elimination gives the required
+order. There are $4k$ relations on $4k$ variables. The record count
+is $(4k+3)+4+8(k-1)+6$.
+
 ## Scope and next questions
 
 [Lean](../lean/LatticeFiltration/RecordTorsion.lean) proves the binary
@@ -412,8 +729,9 @@ itself has much more general [topological constructions](https://arxiv.org/pdf/1
 We give explicit records with a direct signed test and track the
 metric. No priority claim is intended.
 
-What is the smallest support for two independent parity conditions?
-Which addition chains
-or smaller collections of rectangles reduce the constant in the
-logarithmic bound? For graphs with cycles, how does the geometry of
-the weighted incidence image affect the canonical filtration?
+Can one remove the finite overlap check at 28? What is the smallest
+support for three independent parity conditions, or for a cyclic group
+of order five? Can sharing slices improve the constant 12 further?
+On one cycle can the score $D/t^R$ be minimized by sorting blocks
+and checking only polynomially many subsets? For overlapping cycles
+can one compute the contracted graph minima efficiently?

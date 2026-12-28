@@ -340,3 +340,12 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      with `python -m lattice_filtration_equations.record_torsion`.
      See [Lean scope](../../lean/README.md#ccxxii--short-separators) and
      [the translate audit](../overlap-audit.md#4-what-the-arithmetic-adds).
+
+223. [CCXXIII — Which rows can still agree?](../primitive-slopes.md)
+     Use one gcd to identify every failed row, then choose tests and
+     split a recovered integer target. Run [primitive_slopes.py](../../src/lattice_filtration_equations/primitive_slopes.py)
+     with `python -m lattice_filtration_equations.primitive_slopes`.
+     See [large fibers and tied queries](../large-fibers.md),
+     [integer synthesis](../record-torsion.md#two-minima-without-enumerating-supports),
+     [the trace estimate](../overlap-audit.md#6-a-finite-budget-for-random-subspaces)
+     and [Lean scope](../../lean/README.md#ccxxiii--primitive-slopes).

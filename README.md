@@ -66,6 +66,8 @@ C(L0) * C(L1) * C(L2)
 
 [CCXXII — How rare are ambiguous sieve readings?](doc/short-separators.md) A short row separates an entire interval. Test [finite menus](doc/observation-decisions.md) and see why [integer sums of pair readings](doc/record-torsion.md) can miss a target that the pairs determine.
 
+[CCXXIII — Which rows can still agree?](doc/primitive-slopes.md) One gcd identifies every live row that fails on a pair. Use the resulting blocks to price a decision tree or [bound large candidate lists](doc/large-fibers.md).
+
 Use the [coverage map](doc/lean-lattice-coverage.md) for local results, [research neighbors](neighbors.md#ai-assisted-lattice-research-with-lean-proofs) for original sources and the [continuation prompt](doc/continuation-prompt.md) for the next experiment.
 
 **Parallel direction — [Sampled systems and digital filters](doc/examples/sampled-systems.md).** [DSP I](doc/sampled-filter.md) samples an RC circuit. [DSP II](doc/filter-equations.md) asks when exchanging two filter equations preserves the output but changes the canonical filtration. [DSP III](doc/stream-equations.md) reconstructs one equation from the integer records it accepts at every length. [DSP IV](doc/arithmetic-rewrites.md) tests whether equivalent implementations admit an integral rewrite route. [DSP V](doc/block-inverse.md) recovers multiple-input equations and shows when a state can travel by several routes together.
