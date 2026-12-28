@@ -327,3 +327,16 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      Compare the [independent checks](../../tests/test_cutoff_recovery.py),
      [Lean proofs](../../lean/README.md#ccxxi--cutoff-recovery) and
      [two proof applications](../overlap-audit.md).
+
+222. [CCXXII — How rare are ambiguous sieve readings?](../short-separators.md)
+     Bound unresolved pairs, choose a short second row and search by
+     reduced denominator. Run [short_separators.py](../../src/lattice_filtration_equations/short_separators.py)
+     with `python -m lattice_filtration_equations.short_separators`.
+     Compare [optimal decisions](../observation-decisions.md) with
+     [integer sums of proper records](../record-torsion.md).
+     Run [observation_decisions.py](../../src/lattice_filtration_equations/observation_decisions.py)
+     with `python -m lattice_filtration_equations.observation_decisions`
+     and [record_torsion.py](../../src/lattice_filtration_equations/record_torsion.py)
+     with `python -m lattice_filtration_equations.record_torsion`.
+     See [Lean scope](../../lean/README.md#ccxxii--short-separators) and
+     [the translate audit](../overlap-audit.md#4-what-the-arithmetic-adds).

@@ -504,4 +504,7 @@ assumes a supplied least candidate. The earlier finite inverse gives
 a way to find it. The Python search and the numerical census have
 independent tests.
 
+[CCXXII](short-separators.md) gives shorter second rows, a bound on
+unresolved pairs and new finite checks for 5 and 9.
+
 [Next experiments](continuation-prompt.md#cutoff-recovery)

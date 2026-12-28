@@ -1,5 +1,35 @@
 # Research continuation prompt
 
+## Short separators and integer targets
+
+**28 December 2026.** [CCXXII](short-separators.md) follows the merge of
+[PR #384](https://github.com/kummahiih/python-lattice-filtration-equations/pull/384)
+at `55aa713`. Check later main and PRs before using the bounds below.
+
+1. The aligned period-90 search covers all slopes through 20 billion
+   and reduced denominators through seven up to one trillion. A
+   period-630 hit gives a period-90 hit with slope divided by seven.
+   Can short sums of divisor counts and the square parity test bound
+   repeated slopes **without** an endpoint limit? The earlier paper
+   bounds ambiguous states. Can a short-interval estimate improve the
+   new bound for unresolved pairs within large fibers?
+2. [Finite menus](observation-decisions.md#when-does-a-finite-menu-exist)
+   are equivalent to an odd modulus missing from all common divisors
+   of colliding row-3 indices. Try 105. Requiring a tied follow-up
+   is stronger. Can one give an effective sub-square-root bound with
+   small constants? Separate the cost of inversion from the row price.
+   Keep the four-point fiber at $1/310$ as a control.
+3. [Integer sums](record-torsion.md) give 16 and 24 as the
+   computer-assisted minima for any torsion and odd torsion respectively.
+   Can one prove them without enumeration? What is the least support
+   for two nonunit factors? Compare actual canonical stages as well
+   as groups, including cases with identical subrecord histograms.
+4. [Audit §4](overlap-audit.md#4-what-the-arithmetic-adds) gives a
+   conditional translate bound. Verify the stronger parameters through
+   the two upstream estimates in their original Lean types. The local
+   finite rational averaging proofs do not check them. Test the
+   simultaneous stabilizers in §5 for the actual arithmetic frames.
+
 ## Cutoff recovery
 
 **28 December 2026.** [CCXXI](cutoff-recovery.md) proves a two-query

@@ -1992,3 +1992,44 @@ censuses and filtration computations are checked separately.
 lake build
 lake env leanchecker -v LatticeFiltration.TiedRoots.Harmonic LatticeFiltration.ObservationRecovery LatticeFiltration.RootCollisions
 ```
+
+## CCXXII — Short separators
+
+[Chapter](../doc/short-separators.md) · [Decisions](../doc/observation-decisions.md) ·
+[Proper records](../doc/record-torsion.md) · [Conditional estimates](../doc/overlap-audit.md)
+
+- [ShortSeparators.lean](LatticeFiltration/ShortSeparators.lean) proves
+  `grid_steps` for two given reduced-ratio hits, `collision_width` for
+  actual root pairs and `separates_interval` for an enclosing interval.
+  At integer square root at least 32, `short_diameter` bounds the row-3
+  fiber above a supplied witness. `shortRow_count` gives a live odd
+  query of index at most 18 times the integer square root, with one
+  positive even count on that entire tail. Apply `separates_interval`
+  for recovery. The sharper asymptotic result and grid enumeration
+  depend on external divisor estimates and written arguments.
+- [ObservationDecisions.lean](LatticeFiltration/ObservationDecisions.lean)
+  gives the divisibility test for small second rows, `menu_iff` under
+  the stated common multiple property and `finite_menu_iff`. The latter
+  relates bounded fiber separation to omission of an odd common divisor
+  among all row-3 collisions. Its two implications pass through the
+  weaker pair test and a bound of $96M$ from an omitted modulus $M$.
+  It does not prove such a modulus exists. `Decisions.common_answers`
+  gives a decision-tree obstruction for uncertain responses. The finite
+  cost optimization and rounding calculations are separate.
+- [RecordTorsion.lean](LatticeFiltration/RecordTorsion.lean) proves the
+  two-slice fitting criterion `binary_iff` and a signed divisibility
+  criterion `signed_iff` given the unit relations, necessity and one
+  attainable weight. The support constructions, topological interpretation,
+  minimum sizes, Smith factors and canonical flags are outside Lean.
+- [ConditionalOverlap.lean](LatticeFiltration/ConditionalOverlap.lean)
+  uses rational expectations over nonempty finite successor lists,
+  with multiplicities. `tower`, `conditional`, `geometric`,
+  `tangent_of_gain`, `square_bound` and `exists_le_expect` handle
+  averaging, iteration and existence from given inequalities. The
+  operator estimates, real exponential budget, arithmetic inputs,
+  finite field counts and the external RH project are separate.
+
+```bash
+lake build
+lake env leanchecker -v LatticeFiltration.ShortSeparators LatticeFiltration.ObservationDecisions LatticeFiltration.RecordTorsion LatticeFiltration.ConditionalOverlap
+```

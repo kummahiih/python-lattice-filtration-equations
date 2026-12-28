@@ -7,7 +7,10 @@
 Two checks of [PR #383](https://github.com/kummahiih/python-lattice-filtration-equations/pull/383)
 lead to stronger bounds under the same mathematical inputs. The first
 keeps the two errors separate while selecting translates. The second
-counts only nonzero kernel vectors. Both arguments below are on paper.
+counts only nonzero kernel vectors. Sections 1–3 are written arguments.
+Section 4 adds a local Lean proof of finite averaging and a conditional
+arithmetic refinement. Section 5 separates the constant part of the
+incidence matrix.
 The source links pin the shortened Alpöge–Claude development at
 `72fead1`. We inspected the statements and proof steps without
 rebuilding that project. These calculations supply no analytic estimate
@@ -227,8 +230,409 @@ respectively fix the first column and first row of the identity.
 
 ```
 
-**Next check.** Can the actual translates rule out a nearly invariant
-image like the scaled inclusion? To improve the leading constant one
-needs information beyond the two Hilbert–Schmidt estimates. For the
-minor bound, can the two sums of square roots be estimated directly
-for the frame vectors in the arithmetic application?
+## 4. What the arithmetic adds
+
+The scaled inclusion from §2 fails an earlier test. There
+$\|B^*B-I\|^2/n=25/b^8$. The [identity estimate](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L468-L507)
+requires at most $1/b^{12}$. The distinction is between the map
+*before* projecting to the good forms and its projection.
+
+Here is a stronger **conditional** calculation for the arithmetic
+setting. With the inputs below, for $b\ge1000$ the same budget gives
+
+```math
+|T|r\le5D\log(1+2b^2),\qquad \delta_T\le21/b^9.
+```
+
+We use earlier inequalities inside the pinned proofs, including
+the two bounds just before rounding $2^{-\varrho}$ up to $b^{-6}$.
+The final two statements quoted in §2 alone cannot give this conclusion.
+The estimates below are a paper derivation, without modifying or
+rebuilding the external project.
+
+### A reusable estimate on the missing directions
+
+Retain the spaces, group and maps of §2. Use nonnegative errors
+
+```math
+\|B^*B-I\|\le\tau\sqrt n,\qquad
+\|(I-P)B\|^2\le(\varepsilon-\tau)n,\qquad
+D\mathbb E_g\|B^*gB\|^2\le(1+\nu)n^2.
+```
+
+Set $A=\mathbb E_g[gBB^*g^*]$. Averaging over two independent
+group elements and taking traces gives
+$\|A\|^2=\mathbb E_g\|B^*gB\|^2$. The first two inputs give
+$\mathrm{tr}(PA)=\|PB\|^2\ge(1-\varepsilon)n$ by pairing
+$B^*B-I$ with the identity. Subtract the uniform operator on the target.
+
+```math
+\|A-(n/D)P\|^2\le(n^2/D)(\nu+2\varepsilon).
+```
+
+Let $Q$ project onto the missing part of the target, orthogonal
+to the current span. Its squared norm is $D\delta$. Pairing with
+$Q$ now gives an error proportional to $\sqrt\delta$.
+
+```math
+\mathbb E_g\|QgB\|^2=\mathrm{tr}(QA)
+\ge n(\delta-\sigma\sqrt\delta),\qquad
+\sigma=\sqrt{\nu+2\varepsilon}.
+```
+
+For each $g$ let $J$ project onto the orthogonal complement of
+$\ker(QgB)$ in the full source. Then $QgB=QgBJ$ and
+
+```math
+\|QgB\|^2\le\|BJ\|^2
+=\mathrm{rank}(J)+\mathrm{tr}((B^*B-I)J)
+\le\mathrm{rank}(QgB)+\tau n.
+```
+
+Restriction to $R$ costs at most $\rho n$ in this rank.
+Thus the mean gain divided by $n$ is at least
+$\max(0,\delta-\sigma\sqrt\delta-\eta)$ for $\eta=\rho+\tau$.
+
+Take any $p\in(0,1)$ with $p(p-\sigma)\ge\eta$ and
+$2a=\min(1,n/D)$. For $\sqrt\delta\ge p$ we can absorb $\eta$
+into $(p-\sigma)\sqrt\delta$. Below $p$ use nonnegative gain.
+Sample each new translate uniformly and independently. For each
+history the next missing share $\delta'$ therefore satisfies
+
+```math
+\mathbb E(\delta'\mid W)\le(1-2a)\delta+2ap\sqrt\delta.
+```
+
+For any $u\gt0$ use $2u\sqrt\delta\le\delta+u^2$. After multiplying
+by $u$ the right side is bounded by
+$((1-2a)u+ap)\delta+apu^2$. If $\mathbb E\delta\le u^2$, averaging
+and cancelling $u$ yields
+
+```math
+\mathbb E\delta'\le(1-2a)u^2+2apu
+\le((1-a)u+ap)^2.
+```
+
+Starting at $u=1$ gives $\mathbb E\delta_k\le(p+(1-a)^k(1-p))^2$.
+Some sequence attains at most this mean. Repeated translates can
+be deleted from its span.
+
+The [local Lean model](../lean/LatticeFiltration/ConditionalOverlap.lean)
+uses nonempty lists of successors with equal weight per entry.
+A state can include the entire history. In the namespace
+`LatticeFiltration.ConditionalOverlap.Kernel`, `tower` averages
+conditional means. `conditional` and `geometric` prove the affine
+iteration of §2 with a supplied multiplier $c$ between
+$\max(0,1-a)$ and 1. `square_bound` proves the last iteration from
+the inequality for all positive $u$. `exists_le_expect` produces
+a reachable state at or below the mean. These are rational results.
+The operator estimates, real parameters and logarithms are separate.
+
+### Tracing the arithmetic inputs
+
+Write $x=1/b$. We will use $\rho\le x^9$, $\tau=2x^{15}$,
+$\varepsilon=4x^9$ and $\nu=8x^9$. The following checks spell
+out where the extra information enters. In source notation use
+$h=\varrho+1$ for frame length, $K$ for the source's parameter
+`𝔰.k`, $f$ for the number of infinite places, and $s=K+2h-1$
+for the matrix size. These differ from the dimensions $n,r,D$.
+The source writes $\mathcal D_{\mathrm{main}}$ for $n^2$ divided
+by the product of the Bessel degree and the mass. Its identity
+second moment is $n$ times the order of the reduced Bessel subgroup.
+
+**Restriction and mass at the identity.** The
+[parameter bounds](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Setup.lean#L89-L146)
+give $2000h\le K\le f$, $200f\le b^{1/1000}$ (the root discriminant
+is at least one), and $p_i\ge b^{10}$ for both primes.
+The [level](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L204-L207)
+$N$ exceeds the primes, so
+[restriction](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L942-L960)
+costs at most $f/(N-1)\le x^9$.
+
+Let $X_i$ be the complementary central idempotent at prime $i$,
+with coefficients $c_i(t)$ in its group algebra. Its identity
+coefficient $d_i=c_i(1)$ equals $\sum_t|c_i(t)|^2$ by
+[self-adjoint idempotence](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L680-L689).
+The [bound before rounding](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L218-L237)
+is $d_i\le f(1+q_2+2s)/p_i+x^9$. Since
+[$q_2\le b^{1/9}$](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L590-L600)
+and $s\le2f$, the numerator is at most
+$6b^{1/1000+1/9}/200\le b/2$. Thus $d_0+d_1\le3x^9$.
+
+**Bad projections.** In the [local mass integral](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FiniteShells.lean#L685-L698)
+use exponent $h$ as in the
+[conjugacy calculation](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L930-L960).
+On the chosen places and their conjugates we can use $b^9$ for
+the parameter called $Q$ there. The
+[nonunit volume and modulus bounds](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FixedLines.lean#L325-L357)
+give precisely its hypothesis. The rank requirement
+$h+2\cdot10^9h^4\le K$ is unchanged. For the compact group of
+integral points of volume $v\ge2^{-h}$, cancellation of the
+congruence volume now gives the following bound on the
+[conjugacy average](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L991-L1022) $\psi$.
+
+```math
+\sum_g|\psi(g)|^2\le1+x^{9h}/v\le1+x^{16}.
+```
+
+Indeed $h\ge2$ and $2x^9\le x^8$. The identity already
+contributes one. Away from the identity the two factor subgroups
+are disjoint. In the [two trace sums](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L1040-L1074)
+bound the identity parts separately and apply Cauchy–Schwarz once
+to the combined remaining entries. After division by $n$ the
+total is at most $3x^9+\sqrt{3x^9\cdot x^{16}}$.
+
+The [near-subgroup calculation](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/SquareExpansion.lean#L677-L693)
+bounds the square root of the error sum by $2x^{15}$ times the
+square root of the identity second moment, before squaring and
+rounding. The [identity argument](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L480-L507)
+and the [contraction by each idempotent](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L607-L664)
+both divide the squared estimate by the subgroup order. This gives
+$\tau=2x^{15}$ and the same error times $\sqrt n$ in the norm of
+each remainder operator. Its trace divided by $n$ costs at most
+$\tau$. By the [trace decomposition](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L1121-L1159)
+and the [product projection inequality](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L1194-L1210),
+
+```math
+\tau+\|(I-P)B\|^2/n
+\le 3\tau+3x^9+\sqrt{3x^{25}}\le4x^9.
+```
+
+**Second moment.** Here one must distinguish the actual arithmetic
+data from the weaker interface `Filling`. With $z=2^{-\varrho}$,
+the latter only requires $z\le x^6$. The
+[logarithmic lower bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/FillingData.lean#L448-L455)
+on $2^\varrho$ for the actual data gives $z\le x^{10}$. Two
+factors in the open part can retain $1+z$.
+
+1. For the [Siegel estimate](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/SiegelTopBound.lean#L423-L448)
+   the ideal zeta factor is bounded by $1+z$. This factor multiplies
+   the [sphere integral](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/SiegelTopBound.lean#L792-L812)
+   and passes through the [normalization](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/SiegelTopBound.lean#L935-L966)
+   unchanged.
+2. At the [bottom of the sieve](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/FiniteSieveSystem.lean#L64-L85)
+   the upper bound on the volume plus the shell error is
+   $1+2\cdot2^{-h}=1+z$. Keep the same
+   [comparison with the fixer](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/FiniteSieveSystem.lean#L165-L203).
+   With $j$ places fixed, the resulting mass bound is
+   $(1+z)b^{-6Kj}$. The [sieve theorem](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/GlobalSieve.lean#L1145-L1164)
+   takes this mass as a parameter. Its error term is independent of it.
+
+Thus with $C_j=b^{-6Kj}\mathcal D_{\mathrm{main}}$, the
+[coefficient calculation](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/EnergyEstimate.lean#L293-L345)
+bounds the open link contribution, after dividing by the squared
+unipotent covolume, by $L C_j$ where
+
+```math
+L=(1+x^{10})\big((1+x^9)^2(1+x^{10})+x^{10}\big)\le1+3x^9.
+```
+
+Here the two $1+x^9$ factors bound the scaled Siegel constant
+and the product over infinite places. The additive $x^{10}$
+bounds the decay term separately. For the inequality, expand the
+polynomial. After $1+2x^9$ the coefficients sum to 15 and their
+degrees are at least ten. The [passage to link sums](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/EnergyEstimate.lean#L631-L681)
+uses this one common bound on every finite partial sum.
+
+At each of $j$ selected places above the first prime, choose
+one frame vector or covector. For the weight $\|B^*gB\|^2$,
+[maximize](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L449-L513)
+the mass of the common stabilizer (the fixer) times $b^{6Kj}$
+over all such choices, including the empty set. If every place
+is selected, its mass is already at most $C_j$. Otherwise the
+[open part](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L270-L299)
+has mass at most $(\sqrt L+x^{15})^2C_j\le(1+4x^9)C_j$,
+since the identity second moment is at most $C_j$.
+Adding one vector at a remaining place shows that each stabilizer
+there has at most $b^{-6K}$ of the current mass. A non-open element
+has a vanishing leading minor of size below $h$ at that place.
+By §3 and the
+[prime power bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L305-L339),
+the non-open share is at most $2h/(p_0-1)\le3x^9$ by a union
+bound. Hence the fixer mass is at most
+
+```math
+\frac{1+4x^9}{1-3x^9} C_j\le(1+8x^9) C_j.
+```
+
+Comparing to the empty set of places cancels $b^{-6Kj}$.
+The [dimension calculation](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L283-L303)
+cancels the common degree and mass factors, giving $\nu=8x^9$.
+
+### Closing the estimate
+
+Now $\sigma\le4x^{9/2}$ and $\eta\le2x^9$, so
+$p=(9/2)x^{9/2}$ works. Take
+$k=\lceil10\log b\max(1,D/n)\rceil$.
+Then $(1-a)^k\le e^{-ak}\le x^5$ and
+
+```math
+\mathbb E\delta_k\le (9/2+\sqrt x)^2x^9\le21x^9.
+```
+
+For the budget, $\|PB\|^2\ge(1-\varepsilon)n$ and the rank
+comparison with $Q=P$ gives $\|PB\|^2\le D+\tau n$. Thus
+$n\le D/(1-5x^9)$. Consequently
+
+```math
+kr\le kn\le D\frac{10\log b+1}{1-5x^9}
+\le D(10\log b+3)\le5D\log(1+2b^2).
+```
+
+The penultimate inequality follows from $\log b\le b$ and
+$b\ge1000$. Neither the power nor the constant is claimed optimal.
+The key remaining formal check is to carry the parameter $z$ through
+the two separate estimates in the upstream setting.
+
+## 5. Removing the constant part of incidence
+
+There is another improvement to §3 when both frame matrices
+are injective and $n\ge1$. Put $B_0=q^n-1$, now using the
+matrix dimensions of §3. Delete the zero row and column of the
+normalized incidence matrix. The remaining matrix has every
+row and column sum equal to $-1$ and norm at most $q^{n/2}$.
+For fixed nonzero $y,v$, the two lists of
+[orbit sums](overlap-incidence.md#recover-the-singular-minor-bound)
+both sum to $U=\sum_a u_a$, with $\|U\|^2=|G|M$.
+Subtract $U/B_0$ from each entry in both lists. The squared
+norms drop from $|G|Y_i$ to $|G|(Y_i-M/B_0)$.
+The constant parts contribute $-|G|M/B_0$ to the bilinear sum
+and both mixed terms vanish. Consequently
+
+```math
+\left|\sum_s\Theta(s)h(y^TZ_sv)+M/B_0\right|
+\le q^{n/2}\sqrt{(Y_1(y)-M/B_0)(Y_0(v)-M/B_0)}.
+```
+
+So in §3 replace the two stabilizer weights inside the square
+roots by their excesses over $M/B_0$. Replace the first term
+$(1-Q^{-1})M$ by $(Q-1)(q^n-Q)M/(QB_0)$.
+If a frame has a kernel, the corresponding orbit may be zero
+and this deletion would be invalid.
+
+For uniform weight and transitive action on nonzero vectors
+(and on nonzero covectors), the excesses vanish. Check every
+invertible four-by-four binary matrix, using its first two
+columns and first two rows. Bits encode coordinates, starting
+with the low bit. Count nonzero kernel vectors directly, then
+check all nine signed incidence sums independently.
+
+```pycon
+>>> from collections import Counter
+>>> def independent(columns):
+...     span = {0}
+...     for x in columns:
+...         if x in span:
+...             return False
+...         span |= {a ^ x for a in span}
+...     return True
+>>> matrices = [g for g in product(range(1, 16), repeat=4) if independent(g)]
+>>> def images(g):
+...     a, b = g[:2]
+...     return (a, b, a ^ b)
+>>> hist = Counter(sum((z & 3) == 0 for z in images(g)) for g in matrices)
+>>> len(matrices), sorted(hist.items())  # (nonzero kernel vectors, matrices)
+(20160, [(0, 9216), (1, 10368), (3, 576)])
+>>> sum(k*c for k,c in hist.items()) == F(3*(16-4), 4*15)*len(matrices)
+True
+>>> first_sums = [sum((-1)**((images(g)[v] & y).bit_count()) for g in matrices)
+...               for y in range(1, 4) for v in range(3)]
+>>> set(first_sums)
+{-1344}
+
+```
+
+Here $-1344=-20160/15$. The equality determines a weighted sum
+of the two positive nullity counts. To separate them, count ordered
+independent pairs of kernel vectors.
+
+### All nullities from ordered frames
+
+Continue with injective frames and $0\le j\le m$. Let
+$F_j(d)=\prod_{i=0}^{j-1}(q^d-q^i)$ count ordered independent
+$j$-tuples in dimension $d$. It vanishes when $j\gt d$. Write
+$C(j,t)$ for the number of $t$-dimensional subspaces in dimension
+$j$. Define the following two sums, where $Y,V$ run over full
+column rank $m$ by $j$ matrices.
+
+```math
+K_j=\sum_s\Theta(s)F_j(d_s),\qquad
+H_j=\sum_{Y,V}\sum_s\Theta(s)h(\mathrm{tr}(Y^T Z_s V)).
+```
+
+For $j=0$ both sums are $M$. The relation is triangular.
+
+```math
+Q^j K_j=\sum_{t=0}^j C(j,t)\frac{F_j(m)}{F_t(m)}H_t.
+```
+
+Indeed, keep $V$ independent and first allow **all** $Y$.
+Summing over $Y$ gives $Q^j$ for $Z_sV=0$ and zero otherwise.
+For the terms of rank $t$, fix a basis matrix $C$ of their row
+space and write $Y=Y'C$. The trace now pairs $Y'$ with $Z_s V C^T$.
+Each $Y'$ is an independent $t$-frame. Each independent $t$-frame
+$VC^T$ occurs equally often since a basis of the image of $C^T$
+can be extended to a basis of the domain. This gives the displayed
+ratio. Knowing all $K_j$ determines all the nullity weights by
+back substitution, since $F_j(j)\gt0$.
+
+This is related to the classical rank distribution transform of
+[Delsarte](https://doi.org/10.1016/0097-3165(78)90015-8).
+For comparison, take a uniform probability distribution on a linear
+space of square matrices $Z$ in the triangular identity. Each
+rank-$t$ matrix $YV^T$ occurs $F_t(t)$ times, once for each basis
+of its column space. The mean of $h$ is one if the trace pairing
+with every $Z$ vanishes and zero otherwise. Thus $H_t/F_t(t)$
+counts rank-$t$ matrices in the orthogonal space. Also
+$K_j/F_j(j)$ is the mean number of $j$-subspaces of the kernel.
+Dividing through by $F_j(j)$ gives the square-matrix case of
+[Ravagnani, Theorem 31](https://arxiv.org/pdf/1410.1333#page=9)
+since $C(j,t)C(m,j)/C(m,t)=C(m-t,j-t)$ by counting flags.
+The application here retains general weights and uses the two
+group actions to bound the sums.
+
+For bounds, apply the same incidence matrix to the $nj$ entries
+of a tuple. Restrict its rows and columns to independent frames
+in dimension $n$. The norm is at most $q^{nj/2}$. The row and
+column sums are the same constant $s_j$ by transitivity of the
+full general linear group, with the dual action on the other side.
+One has $s_0=1$ and $\sum_{t=0}^j C(j,t)s_t=0$ for $j\gt0$ by
+summing over all rows against one independent frame and splitting
+by row space as above. In particular $s_1=-1$ and $s_2=q$.
+
+Let $Y_{1,j}(Y),Y_{0,j}(V)$ be the weights of the stabilizers
+fixing **all** the columns of $A_1Y$ and
+$A_0V$, under the two actions of §3. Put $B_j=F_j(n)$ and
+$S_{i,j}=\sum_U\sqrt{Y_{i,j}(U)-M/B_j}$ over independent
+$j$-frames in dimension $m$. Subtracting the constant parts exactly
+as above gives
+
+```math
+\left| H_j-s_j F_j(m)^2 M/B_j\right|\le q^{nj/2} S_{1,j} S_{0,j}.
+```
+
+The usefulness of this bound depends on the simultaneous stabilizer
+weights. Bounds for individual vectors alone may be too weak.
+For uniform weight on the full group all the excesses vanish.
+Check $j=2$ on the same matrices. A two-frame is an ordered pair
+of distinct nonzero vectors in the binary plane.
+
+```pycon
+>>> frames = [(a,b) for a,b in product(range(1,4), repeat=2) if a != b]
+>>> def pair_sum(g):
+...     w = images(g)
+...     return sum((-1)**((w[v-1] & y).bit_count() + (w[u-1] & z).bit_count())
+...                for v,u in frames for y,z in frames)
+>>> H2 = sum(map(pair_sum, matrices))
+>>> H2, F(2 * len(frames)**2 * len(matrices), 15*14)
+(6912, Fraction(6912, 1))
+>>> H1 = sum(first_sums)
+>>> K2 = F(6*len(matrices) + 3*2*H1 + H2, 4**2)
+>>> K2 / 6 == hist[3]
+True
+
+```
+
+The next arithmetic question is whether the choice of a maximizing
+fixer also controls simultaneous stabilizers strongly enough to make
+the higher estimates useful.
