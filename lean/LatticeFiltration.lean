@@ -2,8 +2,10 @@ import LatticeFiltration.ObservationRecovery
 import LatticeFiltration.RootCollisions
 import LatticeFiltration.ShortSeparators
 import LatticeFiltration.ObservationDecisions
+import LatticeFiltration.PrimitiveSlopes
 import LatticeFiltration.RecordTorsion
 import LatticeFiltration.ConditionalOverlap
+import LatticeFiltration.ProjectionBudget
 import LatticeFiltration.OrbitOverlap
 import LatticeFiltration.AttachmentMoments
 import LatticeFiltration.LayerCrossing

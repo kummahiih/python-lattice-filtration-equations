@@ -10,7 +10,9 @@ keeps the two errors separate while selecting translates. The second
 counts only nonzero kernel vectors. Sections 1–3 are written arguments.
 Section 4 adds a local Lean proof of finite averaging and a conditional
 arithmetic refinement. Section 5 separates the constant part of the
-incidence matrix.
+incidence matrix. [Sections 6–8](#6-a-finite-budget-for-random-subspaces)
+give a finite selection rule, simultaneous bounds at different places
+and a conditional error of $b^{-10+o(1)}$ for the arithmetic scales.
 The source links pin the shortened Alpöge–Claude development at
 `72fead1`. We inspected the statements and proof steps without
 rebuilding that project. These calculations supply no analytic estimate
@@ -260,7 +262,7 @@ Retain the spaces, group and maps of §2. Use nonnegative errors
 D\mathbb E_g\|B^*gB\|^2\le(1+\nu)n^2.
 ```
 
-Set $A=\mathbb E_g[gBB^*g^*]$. Averaging over two independent
+Set $A=\mathbb E_g[gBB^\ast g^\ast]$. Averaging over two independent
 group elements and taking traces gives
 $\|A\|^2=\mathbb E_g\|B^*gB\|^2$. The first two inputs give
 $\mathrm{tr}(PA)=\|PB\|^2\ge(1-\varepsilon)n$ by pairing
@@ -355,8 +357,8 @@ coefficient $d_i=c_i(1)$ equals $\sum_t|c_i(t)|^2$ by
 [self-adjoint idempotence](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L680-L689).
 The [bound before rounding](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L218-L237)
 is $d_i\le f(1+q_2+2s)/p_i+x^9$. Since
-[$q_2\le b^{1/9}$](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L590-L600)
-and $s\le2f$, the numerator is at most
+[the lift bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L590-L600)
+gives $q_2\le b^{1/9}$ and $s\le2f$, the numerator is at most
 $6b^{1/1000+1/9}/200\le b/2$. Thus $d_0+d_1\le3x^9$.
 
 **Bad projections.** In the [local mass integral](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FiniteShells.lean#L685-L698)
@@ -580,10 +582,10 @@ This is related to the classical rank distribution transform of
 [Delsarte](https://doi.org/10.1016/0097-3165(78)90015-8).
 For comparison, take a uniform probability distribution on a linear
 space of square matrices $Z$ in the triangular identity. Each
-rank-$t$ matrix $YV^T$ occurs $F_t(t)$ times, once for each basis
+matrix $YV^T$ of rank $t$ occurs $F_t(t)$ times, once for each basis
 of its column space. The mean of $h$ is one if the trace pairing
 with every $Z$ vanishes and zero otherwise. Thus $H_t/F_t(t)$
-counts rank-$t$ matrices in the orthogonal space. Also
+counts matrices of rank $t$ in the orthogonal space. Also
 $K_j/F_j(j)$ is the mean number of $j$-subspaces of the kernel.
 Dividing through by $F_j(j)$ gives the square-matrix case of
 [Ravagnani, Theorem 31](https://arxiv.org/pdf/1410.1333#page=9)
@@ -636,3 +638,299 @@ True
 The next arithmetic question is whether the choice of a maximizing
 fixer also controls simultaneous stabilizers strongly enough to make
 the higher estimates useful.
+
+## 6. A finite budget for random subspaces
+
+[CCXXIII](primitive-slopes.md) · [Local Lean model](../lean/LatticeFiltration/ProjectionBudget.lean) ·
+[Independent exact checks](../tests/test_projection_budget.py)
+
+**28 December 2026.** The [shortened development](https://github.com/lsernau/grh-lean/commits/main/)
+still has head `72fead102f66` and [Rubinstein's outline](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
+still lists v1.5.15. We checked the readable source again. Sections
+6–8 give a different selection proof and a stronger **conditional**
+arithmetic bound. We have not built a modified upstream development.
+
+Imagine one axis for each pair of states with different targets. A test
+covers the axes of the pairs it separates. If a random test covers axis
+$i$ with probability $a_i$, then $k$ independent draws leave
+$\sum_i(1-a_i)^k$ unresolved pairs in expectation. What survives when
+the tests provide subspaces in arbitrary directions?
+
+**Proposition.** Draw a subspace $V$ of a $D$-dimensional inner product
+space from a finite distribution. With each draw take a positive
+semidefinite contraction $C$ supported on $V$, for instance its
+orthogonal projector. Write $A=\mathbb E C$, $H=I-A$, $T=\mathrm{tr}(A)$
+and $U=\mathrm{tr}(A^2)$. If $T\gt0$ and $U/T\le q\le1$, the dimension
+$D_k$ missed by the span of $k$ independent draws satisfies
+
+```math
+\mathbb E D_k\le\mathrm{tr}(H^k)
+\le D-\frac{T}{q}\left(1-(1-q)^k\right).
+```
+
+Both bounds are equalities for a uniformly chosen coordinate axis
+among $m$ of the $D$ axes with $q=1/m$ and $C$ the projector.
+
+**Elementary proof and selection rule.** Let $Q$ be the orthogonal
+projector onto the current missing space. After the next draw, $Q-Q'$
+projects onto $QV$. Hence $QCQ\le Q-Q'$. With $j$ draws left after
+this one, the conditional mean of $\mathrm{tr}(Q'H^j)$ is at most
+
+```math
+\mathrm{tr}(QHQH^j)\le\mathrm{tr}(QH^{j+1}).
+```
+
+In an eigenbasis of $H$ with eigenvalues $u_i$, use $Q^2=Q$.
+The right trace minus the left trace is exactly
+
+```math
+\sum_{i\lt l}|Q_{il}|^2(u_i-u_l)(u_i^j-u_l^j)\ge0.
+```
+
+Iterate from $Q=I$ to $j=0$. Choosing the next subspace minimizing
+$\mathrm{tr}(Q'H^j)$ gives the same guarantee deterministically.
+For the second inequality let $a_i=1-u_i$. The function
+$F(a)=\sum_{j=0}^{k-1}(1-a)^j$ is convex and nonincreasing on $[0,1]$.
+Average it with weights $a_i/T$. Then
+$D-\mathrm{tr}(H^k)\ge T F(U/T)\ge T F(q)$.
+
+The first bound for projectors also follows from
+[Tropp, Lemma 3.4](https://arxiv.org/pdf/1004.4389#page=11).
+Apply it to $k$ independent projectors with parameter $-t$. The
+upper bound is $\mathrm{tr}((I-(1-e^{-t})A)^k)$. As $t$ tends to
+infinity the trace exponential of the sum counts its kernel.
+The elementary proof gives a score for every possible next draw.
+[Lean](../lean/LatticeFiltration/ProjectionBudget.lean) checks the
+paired inequality, finite iteration and two-moment bound for rational
+data, given the scalar comparison with the compressed operator.
+
+Even the entire mean projector can lose information. In the plane
+draw uniformly from the two axes, or uniformly from both axes and
+both diagonals. Both mean projectors equal $I/2$. Two draws miss a
+dimension precisely when they pick the same line, with probabilities
+$1/2$ and $1/4$ respectively.
+
+### Applying the bound to translates
+
+Use the hypotheses of §2 with $\lambda=1-\rho-\varepsilon\ge1/2$.
+Set $L=PB|_R$. Cap each eigenvalue of $LL^\ast$ at one and translate
+the resulting operator by $g$. This gives $C$ supported on $gL(R)$.
+The total deficit below one among the $r$ eigenvalues of $L^\ast L$ is
+at most $\varepsilon n$ by applying §2 to their deficient eigenspace.
+Thus $T\ge r-\varepsilon n=\lambda n$. Moreover
+$A\le P\mathbb E_g[gBB^\ast g^\ast]P$. By eigenvalue monotonicity,
+contractivity of compression and the trace identity in §4,
+$U\le(1+\nu)n^2/D$.
+
+Use $q=\min(1,(1+\nu)n/(\lambda D))$ and
+$k=\lceil10(D/n)\log b\rceil$. If $q=1$ the first draw already
+gives mean dimension at least $\lambda n\ge\lambda^2 D/(1+\nu)$.
+Otherwise $kq\ge10\log b$. In both cases some set of translates
+$\mathcal T$ satisfies
+
+```math
+\delta_{\mathcal T}\le 1-\frac{\lambda^2}{1+\nu}+b^{-10},
+\qquad
+|\mathcal T|r\le kr\le D(10\log b+2)\le5D\log(1+2b^2),
+```
+
+since $\lambda n\le T\le D$. The first two terms are exactly the
+all-translates bound from §2. Under §4's inputs alone this gives
+$18/b^9+1/b^{10}$, since $\varepsilon+\rho\le5/b^9$ and
+$\nu\le8/b^9$. Indeed the first two norm estimates in §4 imply
+§2's subspace estimate by pairing $B^\ast B-I$ with the subspace
+projector and subtracting the entire loss outside the target.
+
+## 7. Simultaneous stabilizers at different places
+
+There is a useful distinction between fixing two columns at one place
+and fixing one column at each of two places. Retain the arithmetic
+notation of §4, with matrix size $s$, $q=p_0$ and $h$ frame vectors.
+Write $M_\star=(1+9/b^4)\mathcal D_{\mathrm{main}}$. The original
+[maximization and bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L449-L513)
+give, for any set $J$ of **distinct** chosen places above $p_0$,
+
+```math
+\Theta(\mathrm{Fix}(J))
+\le M_\star b^{-6K|J|}.
+```
+
+Here $\mathrm{Fix}(J)$ fixes one specified nonzero linear combination
+of the frame vectors or of the frame covectors at each place in $J$.
+Use the original second moment weight $\Theta$. Indeed the proof bounds the
+maximum of the left side times $b^{6K|J|}$. Compare with that maximum
+for arbitrary $J$, extending the choices arbitrarily elsewhere. The
+published theorem uses only the comparison for $J$ empty.
+
+**Consequence.** Specify a positive leading minor size $m_i\lt h$
+at each of $a$ distinct places. Write $d_i$ for the nullities. For
+positive integers $j_i$,
+
+```math
+\Theta(d_i\ge j_i\text{ for every }i)
+\le M_\star\prod_i\frac{2}{q^{j_i}-1}.
+```
+
+To see this, put $Q_i=q^{m_i}$. Section 3 expresses $q^{d_i}-1$ as
+$1-1/Q_i$ plus $1/Q_i$ times a sum of $(Q_i-1)^2$ incidence entries.
+Multiply over all places. For any subset $J$ taking incidence entries,
+apply the [orbit-sum proof](overlap-incidence.md#recover-the-singular-minor-bound)
+to the **tuple** of points, one at each place in $J$. The pairing
+matrix is the tensor product of the individual incidence matrices,
+with norm $q^{s|J|/2}$. The stabilizers on each side are simultaneous
+fixers by the [vector and form identifications](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L345-L381).
+Thus the absolute value of each weighted sum of products is at most
+$M_\star(q^{s/2}b^{-6K})^{|J|}$, also valid for $J$ empty. Summing gives
+
+```math
+\sum_g\Theta(g)\prod_i(q^{d_i(g)}-1)
+\le M_\star\prod_i\left(1-Q_i^{-1}+
+\frac{(Q_i-1)^2}{Q_i}q^{s/2}b^{-6K}\right)\le 2^a M_\star
+```
+
+by the [prime power estimate](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L305-L320).
+Nonnegativity gives the claim without independence across places.
+
+An element is [non-open](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Climbing.lean#L268-L276)
+only if **every** chosen place above $p_0$ has some singular minor.
+A union bound over the choices therefore gives non-open mass at most
+$M_\star(2h/(q-1))^f$. This lets us sharpen just the open estimate
+for the whole group. We can keep the old estimates for all nonempty
+fixers.
+
+**Why simultaneous estimates matter.** Use the group and the
+incidence function $h$ of §3. Give weight one to pairs $(g,\pm g)$
+and zero to all other pairs. This is a subgroup indicator, hence a
+positive type weight by taking coordinate vectors of left cosets.
+
+```pycon
+>>> joint = [(g, tuple(sign*x % 3 for x in g)) for g in group for sign in (1, -1)]
+>>> len(joint), sum(g[::2] == (1,0) for g,u in joint)
+(96, 12)
+>>> sum(g[::2] == u[::2] == (1,0) for g,u in joint)
+6
+>>> sum(g[:2] == u[:2] == (1,0) for g,u in joint)
+6
+>>> sum(h(g[0])*h(u[0]) for g,u in joint)
+Fraction(42, 1)
+
+```
+
+The tensor estimate gives $42\le 9\cdot6$. Multiplying the marginal
+shares would give the false bound $9\cdot 12^2/96=13.5$.
+
+**Why the same proof stops at one place.** On $`\mathrm{GL}_s(\mathbb F_q)`$
+give weight one to multiplication maps by nonzero elements of
+$`\mathbb F_{q^s}`$ in a field basis and zero elsewhere. This subgroup
+indicator again has positive type. Only the identity in the subgroup
+fixes any prescribed nonzero vector or covector, since multiplication by $c-1$ is invertible for
+$c\ne1$. The share fixing an entire nonempty frame is consequently
+$1/(q^s-1)$, just as for one column. With the prime and rank ranges
+of §4 this lies between $b^{-12K}$ and $b^{-6K}$, since
+$K\le s\le(1+1/1000)K$. Product weights give multiplicative savings
+at distinct places. This example tests the abstract stabilizer
+hypotheses. Stronger same-place estimates for the actual weight
+remain open.
+
+## 8. Keeping the dependence on the field and the rank
+
+Here is a **conditional** refinement for the actual parameter ranges.
+Assume the earlier inputs traced in §4 and the unrounded bounds
+specified below. Put
+
+```math
+C=1+f(1+q_2+2s),\qquad t=C b^{-10}.
+```
+
+Then the budget of §6 suffices for $\delta_{\mathcal T}\le17t$.
+In particular $C\le b$ by the numerator estimate in §4. In the actual
+scales $C=b^{o(1)}$, so the bound is $b^{-10+o(1)}$. This is a
+written implication. The external Lean statements about spread and
+second moments by themselves give only the coarser inputs.
+
+**Scales.** Write $X$ for the upstream `D.x` and $B=\log b$.
+The [data](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L96-L122)
+and [size estimates](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L120-L157)
+give $B^{100}\le X$, $\log X\le B^{1/6}$, $s\le3X^5$,
+$X^{11}\le f\le X^{12}$ and $q_2\le X^{33q_0d}$. Even allowing
+$q_0,d$ to vary, [both are at most](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean#L53-L84)
+$\log B$. Thus $\log C=O((1+\log^2 B)B^{1/6})=o(B)$.
+
+**Projection.** Use $10B$ in the [tuple bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/BadTypes.lean#L228-L236).
+Its condition holds because
+
+```math
+2s(2s\log p_i+1)10B\le 4020 X^{10} B^2\le X^{11}\le f.
+```
+
+Here $p_i\le b^{11}$ and $B\ge\log 1000$. Each identity coefficient
+$d_i$ in §4 is now at most $t$. For the conjugacy estimate there is
+a simpler choice. Keep the original $Q=2$ in the
+[shell theorem](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FiniteShells.lean#L693-L698)
+and use exponent $3h$, allowed by $3h+2\cdot10^9 h^4\le K$ from
+`pow_chain`. In §4's notation this bounds the off-identity sum of
+squares by $2^{-3h}/v\le2^{-2h}\le b^{-20}$.
+The same trace comparison now gives
+$\varepsilon\le 3\tau+2t+\sqrt{2t b^{-20}}\le3t$,
+using $\tau=2b^{-15}$. Also $\rho\le f b^{-10}\le t$.
+
+**Two places where the upstream proof rounds.** In the readable
+source the field `half_pow_le_inv_pow_six` is used for these
+two comparisons. The similarly named locals obtained from `pow_chain`
+are integer rank bounds. The following replacements keep
+$z=2^{-\varrho}$ as a real quantity through the open estimate.
+
+- In [`SiegelTopBound`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/SiegelTopBound.lean#L430-L447),
+  omitting the rewrite at line 437 leaves exactly the conclusion of
+  [`idealZeta_intAdeles_pow_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Mass.lean#L420-L425)
+  with power one. Use `ENNReal.ofReal (1 + z)` through
+  `siegel_constant_eq` and the sphere bound, then $1+z$ in the
+  real bound after `toReal_mono`.
+- In [`FiniteSieveSystem`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/FiniteSieveSystem.lean#L72-L85),
+  keep only `h_main_term` at line 80. The last equality already gives
+  `ENNReal.ofReal (1 + z)`. Use the same factor in
+  `norm_floorForm_zero_div_massRatio_le` and its two existential
+  consequences, with zero places fixed. The real parameter `mass_T`
+  in [`sieve`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/GlobalSieve.lean#L1145-L1164)
+  then receives $1+z$.
+
+These substitutions give the two factors in `h_siegel` and
+`h_sieve` of [`EnergyEstimate`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/EnergyEstimate.lean#L596-L614).
+Use $z\le b^{-10}$ from the actual data only at this stage.
+One more factor must change to improve the power. The [sphere mass
+ratios](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FrameMass.lean#L217-L278)
+cost at most $2(s-K)z$ in the logarithm, plus
+$4f/N$ from the
+[level factor](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FrameMass.lean#L40-L61).
+Use their exponential in place of $1+b^{-9}$ in the
+[scaled Siegel bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L452-L587).
+The transfer there only multiplies by nonnegative factors and replaces
+$N^K-1$ by $N^K$ in an upper bound. Including $(1+b^{-10})^f$,
+the total log cost is at most $7f b^{-10}\le t$, since $s-K\le f$
+and $C\ge7f$.
+
+**Conclusion.** Since $t\le b^{-9}\le1/1000$, the combined factor
+is at most $e^t\le1+2t$. Including both $1+z$ factors and the
+unchanged additive decay error in §4 gives
+
+```math
+L\le(1+t)((1+2t)(1+t)+t)\le1+6t,
+\qquad (\sqrt L+b^{-15})^2\le1+7t.
+```
+
+This bounds the open mass divided by $\mathcal D_{\mathrm{main}}$.
+Section 7 bounds the non-open part in the same units by
+$2t^2\le t$, since $2h/(q-1)\le3h b^{-10}\le t$ and $f\ge2$.
+Thus $\nu\le8t$. Section 6 gives $1-(1-4t)^2/(1+8t)+b^{-10}\le17t$.
+
+The [local Lean checks](../lean/LatticeFiltration/ProjectionBudget.lean)
+`link_bound`, `mass_bound` and `error_bound` verify the last polynomial
+bounds over the rationals. The middle check takes a nonnegative $l$
+satisfying the bound on $l^2=L$, a nonnegative error at most $t/10$
+and other mass at most $2t^2$. The last starts after clearing $1+8t$.
+
+The outstanding formal task is to check the modified declarations in
+the upstream Lean 4.35.0 and Mathlib project, including transport of
+the sharper scaled Siegel inequality separately from the weaker
+`IsAdmissible` field. The local rational model does not check these
+changes or any analytic input to RH.

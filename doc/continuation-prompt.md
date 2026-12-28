@@ -1,5 +1,36 @@
 # Research continuation prompt
 
+## Primitive slopes and what a row can miss
+
+**28 December 2026.** [CCXXIII](primitive-slopes.md) starts at
+`16a34e9` after [PR #385](https://github.com/kummahiih/python-lattice-filtration-equations/pull/385).
+Check subsequent main and PRs before reusing this checkpoint.
+
+1. For period 90 and width five the unrestricted scan still stops
+   at 20 billion. The exact windows now exclude denominators through
+   14 up to one trillion, hence through two at period 630. Can the
+   signed short divisor sum rule out a second hit given the first?
+   Relate the [large-fiber tail](large-fibers.md) to the full second
+   moment. The $3/2$ moment alone leaves room for a single large list.
+2. On row 3, every live failure divides three times the gcd of the
+   two indices. Omitting an odd $M$ gives a menu through $3M$.
+   Test whether failures are cofinal under odd divisibility, especially
+   at 15 and 105. Distinguish the [individual tie test](tied-endpoints.md)
+   from simultaneous ties. Find a useful effective row bound without
+   enumerating the inverse. Account for the cost of inversion.
+3. [Three readings](record-torsion.md) now give direct minima of 16 for
+   torsion, 24 for odd torsion and 28 for two nonunit factors. Can the
+   overlap count handle three independent parity relations? Determine
+   the minimum for a cyclic group of order four and improve the
+   $12k+5$ bound for $k$ additions.
+   Can the contracted graph calculation avoid all block subsets?
+   The 21-record minimum for equal histograms concerns finite quotients.
+4. [Audit §§6–8](overlap-audit.md#6-a-finite-budget-for-random-subspaces)
+   use a trace potential and simultaneous stabilizers at distinct places.
+   Check the two unrounded factors and the sharper frame mass comparison
+   in upstream Lean before relying on the conditional arithmetic bound.
+   Seek simultaneous estimates for several vectors at the same place.
+
 ## Short separators and integer targets
 
 **28 December 2026.** [CCXXII](short-separators.md) follows the merge of

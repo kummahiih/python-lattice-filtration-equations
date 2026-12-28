@@ -325,6 +325,7 @@ jobs:
       - run: python -m lattice_filtration_equations.overlap_information
       - run: python -m lattice_filtration_equations.cutoff_recovery
       - run: python -m lattice_filtration_equations.short_separators
+      - run: python -m lattice_filtration_equations.primitive_slopes
       - run: python -m lattice_filtration_equations.observation_decisions
       - run: python -m lattice_filtration_equations.record_torsion
       - run: python -m lattice_filtration_equations.quantum_collision
@@ -420,6 +421,8 @@ jobs:
         run: lake env leanchecker -v LatticeFiltration.TiedRoots.Harmonic LatticeFiltration.ObservationRecovery LatticeFiltration.RootCollisions
       - name: Replay short separators, decisions, integer sums and averaging
         run: lake env leanchecker -v LatticeFiltration.ShortSeparators LatticeFiltration.ObservationDecisions LatticeFiltration.RecordTorsion LatticeFiltration.ConditionalOverlap
+      - name: Replay primitive slopes, integer synthesis and trace bounds
+        run: lake env leanchecker -v LatticeFiltration.PrimitiveSlopes LatticeFiltration.ProjectionBudget
       - name: Replay the sieve tensor lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.Sieve.TensorReadout LatticeFiltration.Sieve.TensorMeans LatticeFiltration.Sieve.TensorDiagonal
       - name: Replay the tensor grade lemmas in the Lean kernel

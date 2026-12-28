@@ -40,7 +40,7 @@ private theorem half_count {x j : Nat} (hj : 3 ≤ j) (tie : x/3%2 = 0)
   omega
 
 /-- Shared multiples suffice even without the size restriction. -/
-private theorem shared_row {x y j : Nat} (hx : 9 ≤ x) (lt : x < y)
+theorem shared_row {x y j : Nat} (hx : 9 ≤ x) (lt : x < y)
     (hj : 3 ≤ j) (eq : roots 3 x = roots 3 y)
     (dx : j ∣ 3*(x/6)) (dy : j ∣ 3*(y/6)) : roots j x = roots j y := by
   have h : 1 < x := by omega

@@ -79,7 +79,7 @@ void scan(Integer period, Integer width, Integer limit) {
     report(kept);
 }
 
-// Read (p,d,first,last) from ratio_windows.py. At k divisible by d
+// Read (p,d,first,last) from ratio_windows.py or primitive_windows.py. At k divisible by d
 // only the five cutoffs starting at 90*k can hit E = p*(k/d).
 void windows() {
     constexpr Integer limit = 1000000000000LL;
@@ -88,7 +88,7 @@ void windows() {
     Window w;
     while (std::cin >> w.p) {
         if (!(std::cin >> w.d >> w.first >> w.last) ||
-            w.d < 1 || w.d > 7 || w.p < 1 || w.p > 100000 ||
+            w.d < 1 || w.d > 14 || w.p < 1 || w.p > 100000 ||
             w.first < 1 || w.first > w.last || w.last > limit/90 ||
             w.last-w.first > 30000 || w.first % w.d || w.last % w.d ||
             std::gcd(w.p, w.d) != 1) std::abort();

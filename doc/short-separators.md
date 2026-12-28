@@ -1,5 +1,6 @@
 # CCXXII — How rare are ambiguous sieve readings?
 
+[Next chapter · CCXXIII](primitive-slopes.md) ·
 [Previous chapter](cutoff-recovery.md) · [Choosing a row](observation-decisions.md) ·
 [Integer targets](record-torsion.md) · [Translate estimates](overlap-audit.md#4-what-the-arithmetic-adds) ·
 [Python](../src/lattice_filtration_equations/short_separators.py) ·
