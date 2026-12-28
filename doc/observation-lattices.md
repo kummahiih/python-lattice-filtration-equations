@@ -133,6 +133,10 @@ keeping all the pair records recovers the triple immediately. The
 support is a [unitrade](../neighbors.md#choosing-observations), meaning
 each coordinate line contains zero or two points.
 
+The [CCXXII extension](record-torsion.md) tests arbitrary integer
+targets, realizes odd and multiple invariant factors, and compares
+equal quotients with different canonical ranks.
+
 ## Reading unresolved pairs from the canonical filtration
 
 Let $m_s$ count fibers of size $s$. In the indicator basis the

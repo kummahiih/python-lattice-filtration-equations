@@ -980,6 +980,89 @@ the arithmetic of these particular columns.
   that tuple and whether all such cutoffs share one target value are
   two further questions.
 
+### Arithmetic of repeated readings
+
+[CCXXII](doc/short-separators.md) uses the [tied-roots paper](paper/tied-roots/tied-roots.tex),
+especially Propositions 3 and 5b, Theorem 4 and §10. The paper
+already gives the global density result, rational spacing, a segmented
+inverse for one supplied fraction and eventual separation by a tied
+query. The present search proposes the fractions themselves and
+counts unresolved pairs. The new price calculation uses Theorem 4's
+stronger bound on the number of ambiguous states.
+
+- M. N. Huxley, [Exponential sums and lattice points III](https://doi.org/10.1112/S0024611503014485),
+  abstract. We use the divisor exponent $131/416$ with an arbitrary
+  positive exponent loss. The passage from divisor error to a common
+  even quotient uses forward differences of $x/j$ on odd indices.
+- D. Berkane, O. Bordellès and O. Ramaré,
+  [Explicit upper bounds in the divisor problem](https://ramare-olivier.github.io/Maths/Divisors-mcom2535.pdf#page=1),
+  Theorems 1.1–1.2. These supply numerical constants for the
+  denominator and search intervals. Their error concerns the sum
+  of all divisor counts, so the main term for the edge count loses
+  one copy of the cutoff. The segmented scan through 20 billion
+  uses the elementary scale estimate instead.
+
+### Decisions and integer targets
+
+Compare the [earlier reading list](#choosing-observations) with
+[one row for a whole fiber](doc/observation-decisions.md).
+Functional dependencies and rough-set discernibility identify the
+pairs a collection must separate. They do not require the collection
+to contain **one** test working on a whole fiber. Joint recovery
+can occur with informative individual readings, unlike the independent
+fair XOR example in information decomposition. Sheaf gluing asks
+whether consistent local data extend. The sum of **integer functions**
+on the attained records raises a different question, about the
+image of an integral linear map.
+
+- F. Cicalese, E. Laber and A. M. Saettler,
+  [Diagnosis determination](https://proceedings.mlr.press/v32/cicalese14.html),
+  study class targets with priced tests and simultaneous worst and
+  expected cost guarantees. Compare the exact recursion on small
+  tables with [Alkhalid, Chikalov and Moshkov, §4](https://www.scitepress.org/papers/2011/36549/36549.pdf).
+  [Jia, Nagarajan, Navidi and Ravi](https://papers.neurips.cc/paper_files/paper/2019/hash/85f007f8c50dd25f5a45fca73cad64bd-Abstract.html)
+  treat persistent noise with a prior. Our uncertainty sets allow
+  any sequence of answers compatible with a fixed state. Only the
+  deterministic examples use a mean price.
+- D. I. Bernstein and C. O'Neill, [Unimodular hierarchical models
+  and their Graver bases](https://arxiv.org/pdf/1704.09018#page=8),
+  Proposition 4.2(2), identify the all-pairs model with three
+  levels per variable as minimally nonunimodular. The matrix in
+  [integer targets](doc/record-torsion.md) is the transpose of the
+  pair-margin map restricted to attained cells. We count the
+  minimum number of cells producing torsion and inspect the
+  quotient and metric on a specified support. The established
+  classification has a different notion of minimality.
+- L. Venturello, [Balanced triangulations on few vertices](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v26i3p61),
+  studies vertex counts with a coloring constraint, including the
+  projective plane. The support census allows arbitrary complexes
+  built from triples of differently colored vertices. It counts triangles.
+  A. Newman, [Small simplicial complexes with prescribed torsion in
+  homology](https://arxiv.org/abs/1707.09271), uses binary expansion
+  to build torsion efficiently. Our addition chains count records with
+  one ternary reading. Realization of torsion itself is classical.
+
+### Measuring missing directions
+
+The [updated audit](doc/overlap-audit.md#4-what-the-arithmetic-adds)
+uses the same pinned shortened Alpöge–Claude sources as above.
+The [identity estimate](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L468-L507)
+excludes the abstract equality example. The [local mass integral](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FiniteShells.lean#L685-L698)
+and [logarithmic parameter bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/FillingData.lean#L448-L455)
+are earlier inputs to the proposed conditional estimate. The pinned
+[energy proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/EnergyEstimate.lean#L300-L345)
+uses coarser factors. The local rational Lean iteration does not
+verify the substitution through those upstream proofs.
+
+For the [ordered frame counts](doc/overlap-audit.md#5-removing-the-constant-part-of-incidence)
+compare [Delsarte](https://doi.org/10.1016/0097-3165(78)90015-8)
+and [Ravagnani, Theorem 31](https://arxiv.org/pdf/1410.1333#page=9)
+on rank distributions. The weighted calculation here retains the
+simultaneous stabilizers of the group action. The rank identities
+come from counting subspaces. The scalar projection and positivity
+bounds provide the inequalities. None of these comparisons establishes
+priority or verifies the external RH development.
+
 ## Sieve overlap and two RH arguments
 
 **27 December 2026.** [CCXX](doc/orbit-overlap.md) asks what can
