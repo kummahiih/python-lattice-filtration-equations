@@ -83,6 +83,11 @@ The [README](../README.md#research-and-worked-examples-for-human-reasoning) grou
 
 ## From observations to equations
 
+[What can overlapping observations tell us together?](overlap-information.md)
+Start with three hidden switches. Turn unresolved questions into pairs
+of labels, choose a measurement and see how the same idea helps in
+[Theorem B](overlap-information.md#restrict-first-in-theorem-b).
+
 [Can counts be roots of a category equation?](count-equations.md)
 Start with [two rounded readings](rounded-roots.md). Find the
 possible counts and see when the two-root equation works.

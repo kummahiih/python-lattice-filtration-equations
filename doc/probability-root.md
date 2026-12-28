@@ -6,6 +6,10 @@ At arrival 3 the first sieve step keeps origins 1 and 9 and deletes 6 and
 12. Add origin 15 and the retained row becomes longer. Add 18 and the
 deleted row catches up. The canonical filtration records these changes.
 
+What if the cutoff is missing? [Two sieve rows recover one cutoff](overlap-information.md#two-sieve-rows-recover-one-cutoff)
+shows why the exact roots at rows 3 and 9 distinguish two cutoffs
+even when both comparison bits agree.
+
 Run the example after installing the library.
 
 ```bash

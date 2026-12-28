@@ -1,5 +1,20 @@
 # Research continuation prompt
 
+## Information from overlaps
+
+**28 December 2026.** [The general direction](overlap-information.md)
+follows [CCXX](orbit-overlap.md). For the 7,040 minimal supports at
+radii (7, 3), one triple count at shifts 0, 3 and 6 resolves the only
+pair record with two ranks. At (7, 4), group by pair record before
+enumerating ambiguous pairs. Compare a fixed list of triples with a
+list chosen after seeing the record. Save a witness for each failed
+choice. Test rank and residue multiplicities separately.
+
+For the [two proof applications](../neighbors.md#information-from-overlaps),
+the next check is to formalize restriction of the spread estimate on
+subspaces and the weighted incidence identity over finite fields.
+Keep the external hypotheses explicit.
+
 ## Period overlaps and RH
 
 **27 December 2026.** [CCXX](orbit-overlap.md) follows the sieve and

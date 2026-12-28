@@ -1921,3 +1921,24 @@ checks](../tests/test_orbit_overlap.py).
 lake build
 lake env leanchecker -v LatticeFiltration.OrbitOverlap
 ```
+
+## Information from overlaps
+
+The [research direction](../doc/overlap-information.md) uses two
+namespaces in [OrbitOverlap.lean](LatticeFiltration/OrbitOverlap.lean).
+
+- In `LatticeFiltration.Observations`, `determines_iff_decoder` uses
+  classical choice on attained records. `Determines.pair` preserves
+  recovery with another reading. `xor_pair` checks both individual
+  failures and joint success. `restricted_preimage` identifies the
+  intersection of two predicates. `restriction_share` proves the
+  dimension inequality after clearing denominators, given three
+  inequalities between natural numbers.
+- In `LatticeFiltration.OrbitOverlap`, `three_counts` proves
+  inclusion–exclusion for three predicates on a list, counting repeated
+  entries with multiplicity. `triple_distinguishes` checks the actual
+  triple intersections and union sizes 25 and 26 for two supports.
+
+The Python equations, the 7,040-support census and the application
+to linear maps are checked separately. Neither alternative derivation
+in the shortened RH argument is formalized here.

@@ -322,6 +322,7 @@ jobs:
       - run: python -m lattice_filtration_equations.sieve_overlap
       - run: python -m lattice_filtration_equations.quantum_supports
       - run: python -m lattice_filtration_equations.orbit_overlap
+      - run: python -m lattice_filtration_equations.overlap_information
       - run: python -m lattice_filtration_equations.quantum_collision
       - run: python -m lattice_filtration_equations.sieve_zero_certificate
       - run: python -m lattice_filtration_equations.probability_root
