@@ -1108,6 +1108,34 @@ uses the maximization inside the original
 [fixer proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L449-L513).
 The sharper conditional parameters are outside that source.
 
+## The selected rank and common classes
+
+**28 December 2026.** [CCXXV](doc/gram-floor.md) uses the readable
+and compact sources at [the same revision](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+For the current argument the most useful comparison is between
+the proofs of the lower bounds, before they round the cost of
+completing a basis.
+
+- [Readable pairing, index and height](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L444-L509)
+  and [the final application](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L156).
+  The height estimate for a Gram determinant already works for an
+  incomplete list. Specialize it once more with no auxiliary vectors.
+- [Compact determinant](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L124-L149)
+  and [the last comparison](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L145).
+  Here the determinant lemma expects a basis. Restrict its domain
+  to the selected span and use the same lift at every place. The
+  nontrivial volume comparison remains a full-space calculation.
+- [Readable flag propagation](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Climbing.lean#L915-L1037)
+  and [compact flag construction](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/BoxPartition.lean#L184-L212)
+  supply the transvections for the [common-vector test](doc/frame-separation.md).
+  The new use of the two opposite shears requires an eigenvector
+  for both groups. A nonzero inner product does not suffice.
+
+The determinant and character arguments use familiar product
+formula and elementary group calculations. The proposed changes
+concern their use in this proof. No priority claim or independent
+verification of the two complete developments is intended.
+
 ## Rank and relative index
 
 **28 December 2026.** [CCXXIV](doc/shared-obstructions.md) studies

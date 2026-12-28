@@ -4,6 +4,10 @@
 [Weighted incidence](overlap-incidence.md) ·
 [Source notes](../neighbors.md#information-from-overlaps)
 
+Later work uses [the rank actually selected](gram-floor.md) and
+[separates pairs by unipotent characters](frame-separation.md).
+The latter controls intersections, while §6 concerns projections.
+
 Two checks of [PR #383](https://github.com/kummahiih/python-lattice-filtration-equations/pull/383)
 lead to stronger bounds under the same mathematical inputs. The first
 keeps the two errors separate while selecting translates. The second

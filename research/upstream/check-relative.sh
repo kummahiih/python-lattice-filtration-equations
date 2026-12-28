@@ -7,6 +7,7 @@ cd "${1:?supply the path to grh-lean/grh}"
 rev=72fead102f663d5c7a407964a13dc0cf9d977207
 test "$(git rev-parse HEAD)" = "$rev"
 git diff --exit-code "$rev" -- lake-manifest.json lean-toolchain \
+  src/Lib/General/LinearAlgebra/GramDeterminant.lean \
   src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean src/Lib/General/Algebra/AdicCompletion.lean \
   src/Lib/ClassField/Places/ValuationSubrings.lean src/New/Reduction/Lattices/{Heights,TwistedLattice}.lean \
   src/New/Spanning/SecondMoment/FewTranslates.lean
@@ -44,12 +45,55 @@ LEAN
 # Shadow just these two modules inside an isolated subprocess. Do not write
 # any reduced declarations to the upstream checkout or its Lake cache.
 cp "$proof" "$root/RelativeIndex.lean"
-cat > "$root/Check.lean" <<'LEAN'
+# The short determinant argument can be checked conditionally. Keep the
+# definitions and turn four upstream theorem statements into explicit
+# arguments, specializing the ambient lattice. No axioms or sorry terms.
+floor="${proof%/*}/Untwisted.lean"
+twisted=src/New/Reduction/Lattices/TwistedLattice.lean
+heights=src/New/Reduction/Lattices/Heights.lean
+{
+  cat <<'LEAN'
 import RelativeIndex
+import Mathlib.Analysis.InnerProductSpace.GramMatrix
+noncomputable section
+namespace New
+open Matrix Real Finset
+LEAN
+  sed -n '41,48p' "$heights"
+  sed -n '97,101p' src/Lib/General/LinearAlgebra/GramDeterminant.lean
+  echo 'namespace TwistedLattice'
+  echo 'section'
+  sed -n '261,276p' "$twisted"
+  echo 'end'
+  echo 'open Submodule'
+  sed -n '/^theorem untwisted_floor /,/^    {L :/p' "$floor" | sed 's/untwisted_floor/conditional_floor/'
+  # Convert each final result colon into a dependent function arrow.
+  sed -n '450,456p' "$twisted" | sed '1s/^lemma \([^ ]*\) /    (\1 : ∀ /; s/) :$/),/; s/ := by$/)/'
+  sed -n '225,226p' "$heights" | sed "1s/^lemma [^ ]* /    (product : ∀ {c c' : ℝ} /; s/) : -c/), -c/; s/ := by$/)/"
+  for spec in '294,295p upper' '330,332p append'; do
+    sed -n "${spec% *}" "$twisted" |
+      sed "1s/^lemma [^ ]* /    (${spec#* } : ∀ {S : Type} [Fintype S] [DecidableEq S] /; s/) :$/),/; s/ := by$/)/"
+  done
+  # The hypotheses are local functions, so use direct calls in place
+  # of the three method calls. The fourth call already uses direct syntax.
+  sed -n '/^    (inj :/,/^end New.TwistedLattice/{ /^end /!p; }' "$floor" |
+    sed 's/hc.sumElim (z := z) (h := 0)/append (z := z) (h := 0) hc/;
+         s/height.neg_le_of_norm_map_le ne bound.norm_map_det_gram_le/product height ne (upper bound)/'
+  printf '%s\n' 'end TwistedLattice' 'end New' 'end'
+} > "$root/ConditionalFloor.lean"
+
+cat > "$root/Check.lean" <<'LEAN'
+import ConditionalFloor
+#print axioms New.TwistedLattice.conditional_floor
 #print axioms New.TwistedLattice.IndexLe.extend
 #print axioms New.TwistedLattice.select
 #print axioms New.TwistedLattice.select_of_spread
 #print axioms New.TwistedLattice.select_images
+#print axioms New.TwistedLattice.reserve_average
+#print axioms New.TwistedLattice.compare_at_rank
+#print axioms New.TwistedLattice.log_price
+#print axioms New.TwistedLattice.compare_images
+#print axioms New.TwistedLattice.round_loss
 LEAN
 
 lake env bash -eu -c '
@@ -57,9 +101,9 @@ lake env bash -eu -c '
   export LEAN_PATH="$root:$LEAN_PATH"
   opts=(-R "$root" -DmaxHeartbeats=4000000 -DmaxSynthPendingDepth=3
         -DautoImplicit=false -DrelaxedAutoImplicit=false)
-  for mod in New/Reduction/Lattices/TwistedLattice New/Spanning/SecondMoment/FewTranslates RelativeIndex; do
+  for mod in New/Reduction/Lattices/TwistedLattice New/Spanning/SecondMoment/FewTranslates RelativeIndex ConditionalFloor; do
     lean "${opts[@]}" -o "$root/$mod.olean" "$root/$mod.lean"
   done
-  leanchecker -v RelativeIndex
+  leanchecker -v RelativeIndex ConditionalFloor
   lean "${opts[@]}" "$root/Check.lean"
 ' check-relative "$root"

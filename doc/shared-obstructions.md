@@ -4,6 +4,10 @@
 [Tests](../tests/test_shared_obstructions.py) · [Lean scope](../lean/README.md#ccxxiv--shared-obstructions) ·
 [Sources](../neighbors.md#rank-and-relative-index)
 
+[CCXXV](gram-floor.md) retains the unused reserve in §4 and replaces
+the last comparison of §5. It no longer needs a lower bound for
+the main height. See also [when two translates separate](frame-separation.md).
+
 Two vectors can span different lines and have **the same fractional
 part**. Then the second line is new and the second denominator is
 free. The relevant comparison is between two quotients. One forgets

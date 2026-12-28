@@ -4,6 +4,10 @@
 [Earlier overlap audit](overlap-audit.md) ·
 [Rubinstein §13](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=46)
 
+[The common-vector test](frame-separation.md#the-first-line-forces-the-whole-flag)
+forces the first line in both actions. It uses a stronger premise
+than the nonzero matrix coefficient studied here.
+
 For the second moment in the shortened Alpöge–Claude argument,
 fixing the first frame vector constrains the image of **every**
 later one. At a residue field of size $q$, the share of the remaining

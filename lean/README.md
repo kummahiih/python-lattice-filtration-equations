@@ -2138,3 +2138,69 @@ Neither check instantiates the spread hypothesis for Poincaré maps.
 The compact types differ. The modified prime estimates, fixer patch,
 projection correction, rational quotient calculations and Python
 implementation are outside these Lean proofs.
+
+## CCXXV — Selected rank and sign kernels
+
+[Chapter](../doc/gram-floor.md) · [Involutions](../doc/involution-cost.md) ·
+[Frame separation](../doc/frame-separation.md)
+
+**Local Lean 4.34.** [GramFloor](LatticeFiltration/GramFloor.lean)
+proves `restrict_bound`, `cancel` and `completion` for rational
+bounds, including the case of negative main height. The corrected
+lower bound and the cost of completion are hypotheses.
+`sum_of_kernels` and `twice_mem` prove the predicate calculations
+with the displayed additive identities. Deriving these predicates
+from an integral involution is a written argument. The
+[Python calculations](../src/lattice_filtration_equations/involution_cost.py)
+and [residue tests](../tests/test_involution_cost.py) are independent.
+
+**Reduced Lean 4.35.** In [RelativeIndex](../research/upstream/RelativeIndex.lean)
+`reserve_average` bounds cost by the rank chosen times the initial
+average. The bounds of `select_of_spread` and `select_images` now
+use the selected rank. `compare_at_rank` and `log_price` handle
+the real inequalities. `compare_images` accepts full and restricted
+maps, the range identity, short spanning, a one-block index bound
+and two determinant bounds for the selected family. It deduces
+the factor 16 without a sign assumption on the main term.
+`round_loss` proves just the scalar inequality for the optional
+rounding change. It assumes the stated support alternative.
+
+The [reduced check](../research/upstream/check-relative.sh) also
+tests the proof of [Untwisted](../research/upstream/Untwisted.lean)
+as `conditional_floor`. It extracts the actual definitions of height,
+form Gram matrix and covolume. It turns the statements of
+`heightLe_pow_mul_det_gram`, `HeightLe.neg_le_of_norm_map_le`,
+`CovolumeLe.norm_map_det_gram_le` and `CovolumeLe.sumElim` into
+explicit function arguments, with the three method calls changed
+to direct calls. These four proofs are **not** replayed.
+The reduced check compiles the original `RelativeIndex.lean`
+unchanged. Both reduced modules passed kernel replay with only
+`propext`, `Classical.choice` and `Quot.sound` in the axiom reports.
+
+**Full imports and actual maps.** The
+[full check](../research/upstream/check-full.sh) builds the original
+two modules, compiles `RelativeIndex` and `Untwisted` and replays
+them. The optional second stage builds the imports of the readable
+main inequality. It checks [Poincare](../research/upstream/Poincare.lean)
+with the actual `goodPoincare` and `normalizedPoincare` maps.
+The one-translate proof retains the existing normalization and
+the full source dimension. The candidate uses the published C,
+without the optional changes to rounding or completion. It does
+not import the published main inequality. No compact adapter is
+included.
+
+From this repository, after preparing the pinned readable project
+and its Mathlib cache, run the following. The last command includes
+the preceding full check.
+
+```bash
+research/upstream/check-relative.sh /path/to/grh-lean/grh
+research/upstream/check-full.sh /path/to/grh-lean/grh
+research/upstream/check-full.sh /path/to/grh-lean/grh --application
+```
+
+The full dependency build was attempted here. Neither full check
+has a verified result yet. Treat the two files at that level as
+candidates. In particular no reduced check certifies a new
+application of the Poincaré maps. The local arithmetic estimates,
+stability and common-vector argument are written deductions.

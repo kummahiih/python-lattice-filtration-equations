@@ -3,6 +3,10 @@
 [Shared obstructions and selection](shared-obstructions.md) ·
 [Earlier overlap audit](overlap-audit.md)
 
+[CCXXV](gram-floor.md#rounding-and-the-determinant-are-different-charges)
+gives a shorter route if the goal is to omit a rounding estimate
+without improving the prime sums.
+
 The local argument in Theorem A pays for two things. The amount
 divided out of a lift depends on how much divisibility survives.
 The index measures the determinant needed to move the inputs into
