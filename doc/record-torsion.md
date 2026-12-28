@@ -164,7 +164,7 @@ after relabeling. The tests check the bijection.
 
 ## How many triples are necessary?
 
-**Computer-assisted result.** For three readings, torsion first occurs
+**Original computer-assisted result.** For three readings, torsion first occurs
 on 16 distinct triples. Torsion divisible in order by an odd prime
 first occurs on 24. These minima concern the number of records,
 allowing arbitrary finite alphabets. Here is the reduction used by
@@ -330,14 +330,84 @@ Up to relabeling and permuting readings each size has a unique form.
   Their omitted row-column pairs form the matching missed by the
   six-cycle.
 
-Call these forms $P,R$. The [finite check](../tests/test_record_minima.py)
-identifies a subset of letters of the second word with distinct
-letters of the first, independently in each position. Unmatched
-letters are fresh. Some triple must be shared, so the three partial
-matches are nonempty. Keep unions of size at most 27 whose symmetric
-difference is at least as large as the second word. The table counts
-all such matches, including isomorphic copies. The last two cases
-distinguish whether the four-letter readings coincide.
+Call these forms $P,R$. Both have Euler characteristic
+$\chi=V-F+N=1$. At each letter the slice on the other two readings
+is a single cycle of length four or six. Indeed all degrees there
+are two and two disjoint cycles would need eight edges.
+
+**Counting the overlap without enumeration.** Let $U,V'$ be the
+two smallest words, $W$ their symmetric difference and $S$ their
+union. The words overlap in at least five records. If a letter occurs
+in both words but in no shared record, rename it in the second word
+to a fresh letter. This preserves both parity relations and every
+word size. It also preserves rational row independence, since the
+old pair columns are sums of the refined columns. Hence we can assume
+that every common letter occurs in a shared record.
+
+Let $v,e$ count letters and pairs occurring in **all three** words.
+Every other letter and pair of $S$ occurs in exactly two words, as
+does each record. Counting with signs gives
+
+```math
+2\chi(S)=2+\chi(W)+e-v.
+```
+
+At a letter counted by $v$, the two slice cycles share an edge
+and are distinct. A nonempty common path maximal under inclusion
+has two different endpoints. At each endpoint the two cycles use
+different second edges. Thus the pair of the fixed letter and
+that endpoint occurs in all three words. Every vertex of the
+graph of these pairs has degree at least two, so $e\ge v$.
+The union is connected and rationally independent. Consequently
+$\chi(S)\le1$ forces $\chi(W)\le0$.
+
+The third weight is even and at most 22. We already treated 16
+and 18. At weight $w=20$ or $22$, let $u$ count letters in $W$
+and $c$ count pairs having four extensions there. All other pairs
+are doubletons since each of the two short words has only doubletons.
+Hence $\chi(W)=u-w/2+c$. We need $u\ge10$ by the rational rank
+bound on the ternary cube. With two ternary readings the nine
+available pairs force $c\ge w/2-9$, giving $\chi(W)\ge1$.
+This leaves only **22 records of shape $(3,4,4)$ with all pairs
+doubletons**. Both smaller words must be copies of $P$ sharing
+exactly five records.
+
+Call the unique letter of frequency four in each reading of $P$
+special. A letter of the union absent from $W$ has identical slices
+in both copies. Such a slice must be a special rectangle. There can
+be at most one, since two special letters in different readings never
+occur together.
+
+- If there is one, the union has 12 letters and the two copies share
+  six. The rectangle and the fifth common record force two shared
+  letters per reading. In the last two readings these are the
+  ordinary letters of the rectangle. At the second common letter
+  in the first reading, each parity class on the ordinary cube
+  supplies a diagonal of that rectangle. Two diagonals share zero
+  or two points, never one.
+- Otherwise the union has 11 letters and the shared alphabet sizes
+  are $(3,2,2)$. There are 16 possible pairs on these letters.
+  The union needs at least $27+11-1=37$ pairs. Each copy uses 24,
+  so at most 11 pairs are common. At least five of the 16 must be
+  missing in one copy or the other. The only omissions in each
+  copy join its special letters. Thus all three special letters
+  of each copy must be shared, since losing one leaves only one
+  omission. On the last two readings the omitted pair must coincide,
+  or at most two common pairs there could supply at most four records.
+  If the first special letters differ, each of the two pairs with
+  one special letter in the last two readings has only one common
+  extension, again giving at most four records. If they agree there
+  are only three omissions.
+
+This proves the lower bound. As an [independent check](../tests/test_record_minima.py),
+identify subsets of letters of the second word with distinct letters
+of the first, independently in each position. Unmatched letters
+are fresh. Keep nonempty matches in each coordinate with union
+size at most 27 and symmetric difference at least as large as the
+second word. The table counts all such matches, including isomorphic
+copies. The last two cases distinguish whether the four-letter
+readings coincide.
+
 
 | Words | Matches | Minimum $V-F+N$ |
 | --- | ---: | ---: |
@@ -346,8 +416,7 @@ distinguish whether the four-letter readings coincide.
 | $R,R$, aligned | 504 | 2 |
 | $R,R$, crossed | 192 | 2 |
 
-Rational independence requires $V-F+N\le1$. This **computer-assisted**
-exclusion is sharp. Glue two copies of $P$ along the four triples
+**Sharpness.** Glue two copies of $P$ along the four triples
 containing one fixed four-occurrence letter. Identify only that letter
 and the four ordinary letters on this rectangle. The two parity sums
 are independent, and the raw column Hermite determinant is four.
@@ -506,8 +575,8 @@ checkable from the tables.
 
 | Records per support | First tree | Second tree |
 | --- | --- | --- |
-| 136 | $\begin{pmatrix}0&0&6\cr 3&6&2\end{pmatrix}$ | $\begin{pmatrix}3&3&0\cr 0&3&8\end{pmatrix}$ |
-| 184 | $\begin{pmatrix}2&0&2\cr 0&7&12\end{pmatrix}$ | $\begin{pmatrix}0&4&0\cr 2&3&14\end{pmatrix}$ |
+| 136 | $`\begin{pmatrix}0&0&6\cr 3&6&2\end{pmatrix}`$ | $`\begin{pmatrix}3&3&0\cr 0&3&8\end{pmatrix}`$ |
+| 184 | $`\begin{pmatrix}2&0&2\cr 0&7&12\end{pmatrix}`$ | $`\begin{pmatrix}0&4&0\cr 2&3&14\end{pmatrix}`$ |
 
 Within each pair, the row sums and column sums agree. This forces
 identical fiber histograms for **every** coordinate subset. For
@@ -552,8 +621,8 @@ $\sum_e(m_e/8)(f(u)-f(v))^2$.
 first, sorted and with ties merged. Then append the filtration of
 this weighted graph lattice modulo functions constant on components.
 Indeed each kernel grade has normalized squared covolume at most
-$72^{1/71}\lt9/8$, by monotonicity of $n^{1/(n-1)}$. Every rank-$r$
-sublattice of the quotient has squared covolume at least $(9/8)^r$
+$72^{1/71}\lt9/8$, by monotonicity of $n^{1/(n-1)}$. Every sublattice of rank $r$
+in the quotient has squared covolume at least $(9/8)^r$
 by Cauchy–Binet, since its integer difference matrix has a nonzero
 minor of order $r$. This separates the two sets of slopes.
 
@@ -586,7 +655,7 @@ a transposition within a block. If $t\gt16$, adjoining any missing
 hyperplane and saturating strictly improves the score, since
 $n_e^{1/(n_e-1)}\lt16$. If $t\lt16$, project onto the omitted
 blocks.
-A nonzero rank-$s$ image has squared covolume at least $16^s$
+A nonzero image of rank $s$ has squared covolume at least $16^s$
 by Cauchy–Binet on the common integer entries, repeated at least
 16 times per block. Passing to the kernel would improve the score,
 since the projected volume times the kernel volume bounds the
@@ -729,7 +798,7 @@ itself has much more general [topological constructions](https://arxiv.org/pdf/1
 We give explicit records with a direct signed test and track the
 metric. No priority claim is intended.
 
-Can one remove the finite overlap check at 28? What is the smallest
+What is the smallest
 support for three independent parity conditions, or for a cyclic group
 of order five? Can sharing slices improve the constant 12 further?
 On one cycle can the score $D/t^R$ be minimized by sorting blocks

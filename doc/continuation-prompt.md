@@ -18,10 +18,11 @@ Check subsequent main and PRs before reusing this checkpoint.
    at 15 and 105. Distinguish the [individual tie test](tied-endpoints.md)
    from simultaneous ties. Find a useful effective row bound without
    enumerating the inverse. Account for the cost of inversion.
-3. [Three readings](record-torsion.md) now give direct minima 16 and
-   24 and a computer-assisted 28 for two nonunit factors. Remove the
-   last overlap enumeration. Determine the minimum for a cyclic group
-   of order four and improve the $12k+5$ bound for $k$ additions.
+3. [Three readings](record-torsion.md) now give direct minima of 16 for
+   torsion, 24 for odd torsion and 28 for two nonunit factors. Can the
+   overlap count handle three independent parity relations? Determine
+   the minimum for a cyclic group of order four and improve the
+   $12k+5$ bound for $k$ additions.
    Can the contracted graph calculation avoid all block subsets?
    The 21-record minimum for equal histograms concerns finite quotients.
 4. [Audit §§6–8](overlap-audit.md#6-a-finite-budget-for-random-subspaces)

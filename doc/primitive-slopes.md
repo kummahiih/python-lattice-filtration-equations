@@ -400,8 +400,8 @@ OMP_NUM_THREADS=4 /tmp/cutoff-scan windows < /tmp/primitive-windows
 - [Large fibers](large-fibers.md) bound the sum of the $3/2$ powers
   of list sizes. A uniform bound on one list remains open.
 - [Integer sums on general supports](record-torsion.md#two-minima-without-enumerating-supports)
-  give direct proofs of the minima 16 and 24. The 28-record minimum
-  for two factors includes a finite exclusion. On just 21 records
+  give direct proofs of the minima 16 for torsion, 24 for odd torsion
+  and 28 for two nonunit factors. On just 21 records
   equal histograms and equal finite quotients can hide different flags.
 - [Random subspaces](overlap-audit.md#6-a-finite-budget-for-random-subspaces)
   generalize the expected number of uncovered pairs. The application

@@ -262,7 +262,7 @@ Retain the spaces, group and maps of §2. Use nonnegative errors
 D\mathbb E_g\|B^*gB\|^2\le(1+\nu)n^2.
 ```
 
-Set $A=\mathbb E_g[gBB^*g^*]$. Averaging over two independent
+Set $A=\mathbb E_g[gBB^\ast g^\ast]$. Averaging over two independent
 group elements and taking traces gives
 $\|A\|^2=\mathbb E_g\|B^*gB\|^2$. The first two inputs give
 $\mathrm{tr}(PA)=\|PB\|^2\ge(1-\varepsilon)n$ by pairing
@@ -357,8 +357,8 @@ coefficient $d_i=c_i(1)$ equals $\sum_t|c_i(t)|^2$ by
 [self-adjoint idempotence](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L680-L689).
 The [bound before rounding](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L218-L237)
 is $d_i\le f(1+q_2+2s)/p_i+x^9$. Since
-[$q_2\le b^{1/9}$](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L590-L600)
-and $s\le2f$, the numerator is at most
+[the lift bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L590-L600)
+gives $q_2\le b^{1/9}$ and $s\le2f$, the numerator is at most
 $6b^{1/1000+1/9}/200\le b/2$. Thus $d_0+d_1\le3x^9$.
 
 **Bad projections.** In the [local mass integral](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FiniteShells.lean#L685-L698)
@@ -582,10 +582,10 @@ This is related to the classical rank distribution transform of
 [Delsarte](https://doi.org/10.1016/0097-3165(78)90015-8).
 For comparison, take a uniform probability distribution on a linear
 space of square matrices $Z$ in the triangular identity. Each
-rank-$t$ matrix $YV^T$ occurs $F_t(t)$ times, once for each basis
+matrix $YV^T$ of rank $t$ occurs $F_t(t)$ times, once for each basis
 of its column space. The mean of $h$ is one if the trace pairing
 with every $Z$ vanishes and zero otherwise. Thus $H_t/F_t(t)$
-counts rank-$t$ matrices in the orthogonal space. Also
+counts matrices of rank $t$ in the orthogonal space. Also
 $K_j/F_j(j)$ is the mean number of $j$-subspaces of the kernel.
 Dividing through by $F_j(j)$ gives the square-matrix case of
 [Ravagnani, Theorem 31](https://arxiv.org/pdf/1410.1333#page=9)
@@ -819,9 +819,9 @@ Fraction(42, 1)
 The tensor estimate gives $42\le 9\cdot6$. Multiplying the marginal
 shares would give the false bound $9\cdot 12^2/96=13.5$.
 
-**Why the same proof stops at one place.** On $\mathrm{GL}_s(\mathbb F_q)$
+**Why the same proof stops at one place.** On $`\mathrm{GL}_s(\mathbb F_q)`$
 give weight one to multiplication maps by nonzero elements of
-$\mathbb F_{q^s}$ in a field basis and zero elsewhere. This subgroup
+$`\mathbb F_{q^s}`$ in a field basis and zero elsewhere. This subgroup
 indicator again has positive type. Only the identity in the subgroup
 fixes any prescribed nonzero vector or covector, since multiplication by $c-1$ is invertible for
 $c\ne1$. The share fixing an entire nonempty frame is consequently
@@ -900,7 +900,8 @@ Use $z\le b^{-10}$ from the actual data only at this stage.
 One more factor must change to improve the power. The [sphere mass
 ratios](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FrameMass.lean#L217-L278)
 cost at most $2(s-K)z$ in the logarithm, plus
-[$4f/N$](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FrameMass.lean#L40-L61).
+$4f/N$ from the
+[level factor](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FrameMass.lean#L40-L61).
 Use their exponential in place of $1+b^{-9}$ in the
 [scaled Siegel bound](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L452-L587).
 The transfer there only multiplies by nonnegative factors and replaces
