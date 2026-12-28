@@ -1,0 +1,48 @@
+Selected-rank Lean checks, 28 December 2026
+Upstream: 72fead102f663d5c7a407964a13dc0cf9d977207
+Mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Running from research/upstream with GRH pointing to the pinned checkout.
+The following excerpts omit linter warnings and cache progress.
+
+bash check-relative.sh "$GRH/grh" (exit 0)
+replaying ConditionalFloor
+replaying RelativeIndex
+'New.TwistedLattice.conditional_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.IndexLe.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.select_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.select_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.reserve_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.compare_at_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.log_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.compare_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.round_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+bash check-compact.sh "$GRH/grh-compact" (exit 0)
+replaying SelectedRank
+replaying CompactFloor
+'compact_selected_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+timeout --kill-after=20s 1000s bash check-full.sh "$GRH/grh" --application (exit 124)
+⚠ [9047/9157] Built Lib.Speed (101s)
+✔ [9048/9157] Built Lib.Base (61s)
+✔ [9049/9157] Built Lib.Analytic.ZeroSymmetry (186s)
+✔ [9050/9157] Built Lib.GLn.SchurModule.Basic (205s)
+✔ [9051/9157] Built Lib.General.Geometry.LineBundles (233s)
+✔ [9052/9157] Built Lib.General.Algebra.AbsIntegrallyClosed (284s)
+✔ [9053/9157] Built Lib.General.Analysis.FiniteFourier (282s)
+✔ [9054/9157] Built Lib.ClassField.Places.GaloisDefs (500s)
+✔ [9055/9157] Built Lib.General.Measure.IdempotentKernel (314s)
+✔ [9056/9157] Built Lib.General.Algebra.AdicCompletion (330s)
+
+Separate source transformations with check-star.sh, both exit 0.
+The edited trees used the same pinned dependencies. Targeted builds follow.
+Readable, timeout --kill-after=20s 115s lake build New.Reduction.MainInequality (exit 124)
+⚠ [2070/2076] Built New.SelectedRank (45s)
+Compact, timeout --kill-after=20s 180s lake build New.Main (exit 124)
+⚠ [2071/2089] Built New.SelectedRank (93s)
+
+Neither modified build reached star_inequality. No downstream conclusion follows.

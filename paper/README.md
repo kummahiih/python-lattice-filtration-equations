@@ -32,6 +32,7 @@ Each title opens a PDF in this repository. The collection draft *Category equati
 
 | Manuscript | Files | Worked examples |
 | --- | --- | --- |
+| [Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument](selected-rank/selected-rank.pdf) | [Source and checks](selected-rank/README.md) · [Review](selected-rank/review.md) | [CCXXV](../doc/gram-floor.md) · [Both editions](../research/upstream/editions.md) |
 | [Category equations and their roots](category-equations/category-equations.pdf) | [Source and build](category-equations/README.md) | [CCIV](../doc/category-equation-roots.md) · [Root checks](category-equations/root_replay.py) |
 | [Finite-list recovery from a rational observation](tied-roots/tied-roots.pdf) | [LaTeX](tied-roots/tied-roots.tex) · [Guide](tied-roots/README.md) | [CCVI](../doc/tied-roots.md) · [Record codec](tied-roots/integrity.py) · [Assignment decoder](tied-roots/incidence.py) |
 | [Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres](sieve-certificates/sieve-certificates.pdf) | [Source and checks](sieve-certificates/README.md) · [Notes](sieve-certificates/certxiv.md) | [Checksum](sieve-certificates/README.md#try-a-checksum) · [Lean proofs](https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8) |

@@ -88,6 +88,10 @@ Compute a corrected Gram determinant, compare at the chosen rank
 and test for [shared denominators](frame-separation.md). The
 [involution examples](involution-cost.md) separate equality of
 canonical rank profiles from equality of embedded lattices.
+The [manuscript](../paper/selected-rank/README.md) and
+[comparison of the editions](../research/upstream/editions.md)
+distinguish the proof with unchanged A, B and C from the optional
+selection and completion estimates.
 
 [CCXXIV — What does one more direction cost?](shared-obstructions.md)
 Compute the quotient left after old denominators are removed. Compare

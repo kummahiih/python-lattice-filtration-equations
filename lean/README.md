@@ -2148,6 +2148,18 @@ implementation are outside these Lean proofs.
 proves `restrict_bound`, `cancel` and `completion` for rational
 bounds, including the case of negative main height. The corrected
 lower bound and the cost of completion are hypotheses.
+`weighted_completion` proves the cleared inequality with the sharper
+term $(D-M)K/D$ and signed $K$. Its conclusion does not divide by
+the rank. `weighted_budget` assumes positive rank for the final test.
+
+**Comparison in both editions.** See the [paper](../paper/selected-rank/README.md),
+[matched proof steps](../research/upstream/editions.md) and
+[replay instructions](../research/upstream/selected-replay.md).
+[SelectedRank](../research/upstream/SelectedRank.lean) treats the
+real scalar argument. The separate [compact replay](../research/upstream/check-compact.sh)
+tests restriction to the span with two explicit height results as inputs.
+Both [source replacements](../research/upstream/check-star.sh) remain
+experiments pending full downstream builds.
 `sum_of_kernels` and `twice_mem` prove the predicate calculations
 with the displayed additive identities. Deriving these predicates
 from an integral involution is a written argument. The

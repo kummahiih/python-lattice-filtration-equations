@@ -66,4 +66,31 @@ theorem completion {m d H R E F δ V K L : Rat} (hm : 0 < m) (hd : m ≤ d)
   have := Rat.mul_pos hm (show 0 < R-(E+F+L) by grind)
   grind
 
+/-- Weight the long inequality by m and the independent determinant
+bound by D-m. The missing-direction term has denominator D, even
+when K is signed. The conclusion clears the two positive denominators. -/
+theorem weighted_completion {m D H R E A δ V K : Rat} (hm : 0 ≤ m) (hd : m ≤ D)
+    (floor : 0 ≤ V + 2*δ)
+    (long : D*(H-A) ≤ V + 2*δ + (D-m)*K)
+    (short : V ≤ m*(H-R+E)) :
+    D*m*(R-E-A) ≤ D*(2*δ) + m*(D-m)*K := by
+  have full := Rat.mul_le_mul_of_nonneg_left long hm
+  have rest := Rat.mul_nonneg (show 0 ≤ D-m by grind) floor
+  have upper := Rat.mul_le_mul_of_nonneg_left short (Rat.le_trans hm hd)
+  grind
+
+/-- A terminal test with separate denominators for index and completion. -/
+theorem weighted_budget {m D H R E A δ V K L : Rat} (hm : 0 < m) (hd : m ≤ D)
+    (floor : 0 ≤ V + 2*δ)
+    (long : D*(H-A) ≤ V + 2*δ + (D-m)*K)
+    (short : V ≤ m*(H-R+E))
+    (terminal : D*(2*δ) + m*(D-m)*K ≤ D*m*L) :
+    R ≤ E+A+L := by
+  have bound := Rat.le_trans (weighted_completion (Rat.le_of_lt hm) hd floor long short) terminal
+  apply Classical.byContradiction
+  intro bad
+  have := Rat.mul_pos (Rat.mul_pos (show 0 < D by grind) hm)
+    (show 0 < R-(E+A+L) by grind)
+  grind
+
 end LatticeFiltration.GramFloor

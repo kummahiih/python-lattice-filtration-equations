@@ -70,7 +70,7 @@ C(L0) * C(L1) * C(L2)
 
 [CCXXIV — What does one more direction cost?](doc/shared-obstructions.md) Compare two families of equal rank, then select short forms while certifying their joint arithmetic index.
 
-[CCXXV — What can the selected forms pay for?](doc/gram-floor.md) Cancel the main height at the selected rank and test when [two translates](doc/frame-separation.md) can share a denominator.
+[CCXXV — What can the selected forms pay for?](doc/gram-floor.md) [Cancel the main height at the selected rank](paper/selected-rank/README.md) and test when [two translates](doc/frame-separation.md) can share a denominator.
 
 Use the [coverage map](doc/lean-lattice-coverage.md) for local results, [research neighbors](neighbors.md#ai-assisted-lattice-research-with-lean-proofs) for original sources and the [continuation prompt](doc/continuation-prompt.md) for the next experiment.
 
