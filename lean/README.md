@@ -2099,7 +2099,16 @@ this package and adds no dependency to it.
   the remaining budget. `select_of_spread` proves the explicit real
   logarithmic bound in §4, including `potential_step` across the
   stopping threshold. The one-step existence of enough independent
-  vectors at the given relative allowance is an assumption.
+  vectors at the given relative allowance is an assumption of that
+  general theorem.
+- `TwistedLattice.select_images` discharges that assumption for
+  linear maps satisfying the readable `New.IsSpread`. It restricts
+  them to a subspace of the prescribed dimension, chooses independent
+  extensions among the short images and pays the full source dimension
+  times the given allowance per block. The short sets must span the
+  restricted images and each independent list from one such set must
+  satisfy the stated `IndexLe`. No hypothesis bounds the total number
+  of blocks or their total restriction loss.
 
 With a clean pinned checkout and its Mathlib dependencies available,
 run from this repository's root, supplying the readable Lake directory.
@@ -2111,16 +2120,17 @@ research/upstream/check-relative.sh /path/to/grh-lean/grh
 The [script](../research/upstream/check-relative.sh) checks the revision,
 manifest, toolchain and source files. It extracts the actual declarations
 of the places, valuation rings, `Carries`, `TwistedLattice`,
-`integralVectors`, `IndexLe` and its reindexing lemma. It replaces the
-large import tree with four Mathlib imports, appends the proof body and
-prints axiom dependencies. This check passed with only `propext`,
+`integralVectors`, `IndexLe`, its reindexing lemma and `IsSpread`.
+It builds two temporary modules with reduced Mathlib imports, compiles the separate
+proof file unchanged, replays it with `leanchecker` and prints axiom
+dependencies. This check passed with only `propext`,
 `Classical.choice` and `Quot.sound`. The full upstream dependency
 build stalled while importing Mathlib. A separate full-import check
 remains to be run from the readable project with the absolute path
 to this file.
 
 ```bash
-lake build New.Reduction.Lattices.TwistedLattice
+lake build New.Reduction.Lattices.TwistedLattice New.Spanning.SecondMoment.FewTranslates
 lake env lean /path/to/python-lattice-filtration-equations/research/upstream/RelativeIndex.lean
 ```
 

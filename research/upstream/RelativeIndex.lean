@@ -1,4 +1,5 @@
 import New.Reduction.Lattices.TwistedLattice
+import New.Spanning.SecondMoment.FewTranslates
 
 /-! For the readable edition of lsernau/grh-lean at 72fead1.
 A new block can be carried modulo the *old vectors*, even when the
@@ -185,3 +186,75 @@ theorem select_of_spread (L : TwistedLattice V T) (P : V → Prop) (D : ℕ)
 
 end TwistedLattice
 end New
+
+namespace New.TwistedLattice
+open Module Submodule Real
+variable {V T W S : Type} [AddCommGroup V] [Module ℂ V] [One T] [FiniteDimensional ℂ V]
+  [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] [Nontrivial W]
+
+/-- Selection directly from spread maps and short images of a large subspace.
+The block allowance only needs to hold for independent lists of short forms.
+The full source dimension occurs on both sides, so it cancels. -/
+theorem select_images (L : TwistedLattice V T) (A : S → W →ₗ[ℂ] V)
+    (R : Submodule ℂ W) (short : S → Set V) {ε η C : ℝ} (hC : 0 ≤ C)
+    (hη : 0 < η) (hsmall : 4*η < 1) (hD : 0 < finrank ℂ V)
+    (spread : IsSpread A ε)
+    (large : (1 + ε - η) * (finrank ℂ W : ℝ) ≤ finrank ℂ R)
+    (spans : ∀ i, R.map (A i) ≤ span ℂ (short i))
+    (charge : ∀ i (m : ℕ) (z : Fin m → V), LinearIndependent ℂ z →
+      (∀ j, z j ∈ short i) → L.IndexLe z (finrank ℂ W * C)) :
+    ∃ (k : ℕ) (y : Fin k → V) (δ : ℝ), LinearIndependent ℂ y ∧
+      (∀ i, ∃ s, y i ∈ short s) ∧ (1 - 4*η) * (finrank ℂ V : ℝ) ≤ k ∧ L.IndexLe y δ ∧
+      δ ≤ 2 * finrank ℂ V * C * (2 + log ((1-2*η)/(2*η))) := by
+  let D := finrank ℂ V
+  have pos : 0 < (D : ℝ) := by exact_mod_cast hD
+  have small : 2 * (2*η*D) < (D : ℝ) := by nlinarith
+  obtain ⟨k, y, δ, ind, mem, stop, idx, bound⟩ :=
+    L.select_of_spread (fun v ↦ ∃ s, v ∈ short s) D (by positivity) hC small (by
+      intro k y ind _ _
+      let U := span ℂ (Set.range y)
+      have dim : finrank ℂ U = k := by simp [U, finrank_span_eq_card ind]
+      obtain ⟨i, hi⟩ := spread U
+      let F := U.mkQ.comp ((A i).domRestrict R)
+      let Z := span ℂ (U.mkQ '' short i)
+      have sub : LinearMap.range F ≤ Z := by
+        dsimp only [Z]
+        rw [Submodule.span_image]
+        rintro _ ⟨r, rfl⟩
+        exact ⟨A i r, spans i ⟨r, r.prop, rfl⟩, rfl⟩
+      have ker : finrank ℂ (LinearMap.ker F) ≤ finrank ℂ (U.comap (A i)) := by
+        let j : LinearMap.ker F →ₗ[ℂ] U.comap (A i) :=
+          (R.subtype.comp (LinearMap.ker F).subtype).codRestrict _ fun x ↦
+            (Submodule.Quotient.mk_eq_zero U).mp x.prop
+        exact LinearMap.finrank_le_finrank_of_injective (f := j) fun _ _ h ↦ by
+          have eq := congrArg Subtype.val h
+          exact Subtype.ext (Subtype.ext eq)
+      have count : (finrank ℂ R : ℝ) ≤ finrank ℂ Z + (finrank ℂ (U.comap (A i)) : ℝ) := by
+        exact_mod_cast (F.finrank_range_add_finrank_ker.ge.trans (Nat.add_le_add (finrank_mono sub) ker))
+      obtain ⟨w, hw, -, iw⟩ := exists_fun_fin_finrank_span_eq ℂ (U.mkQ '' short i)
+      choose z hz e using hw
+      have li : LinearIndependent ℂ (Sum.elim y z) :=
+        (linearIndependent_span ind).sumElim_of_quotient z (by
+          change LinearIndependent ℂ (U.mkQ ∘ z)
+          rwa [show U.mkQ ∘ z = w from funext e])
+      have fits : k + finrank ℂ Z ≤ D := by simpa [D, Z] using li.fintype_card_le_finrank
+      have iz : LinearIndependent ℂ z := li.comp Sum.inr Sum.inr_injective
+      refine ⟨finrank ℂ Z, z, finrank ℂ W, by exact_mod_cast finrank_pos, fits, li,
+        fun j ↦ ⟨i, hz j⟩, (charge i _ z iz hz).relative y, ?_⟩
+      change (finrank ℂ (U.comap (A i)) : ℝ) ≤ ((1 + (finrank ℂ U : ℝ) / D) / 2 + ε) *
+        (finrank ℂ W : ℝ) at hi
+      rw [dim] at hi
+      rw [Nat.cast_sub (by omega : k ≤ D)]
+      have h := mul_le_mul_of_nonneg_left hi pos.le
+      have e : (D : ℝ) * ((k : ℝ) / D) = k := by field_simp
+      nlinarith [mul_le_mul_of_nonneg_left (large.trans count) pos.le,
+        congrArg (· * (finrank ℂ W : ℝ)) e])
+  refine ⟨k, y, δ, ind, mem, ?_, idx, ?_⟩
+  · have le : k ≤ D := by simpa [D] using ind.fintype_card_le_finrank
+    rw [Nat.cast_sub le] at stop
+    change (1 - 4*η) * (D : ℝ) ≤ k
+    linarith
+  · rw [show ((D : ℝ)-2*η*D)/(2*η*D) = (1-2*η)/(2*η) by field_simp] at bound
+    exact bound
+
+end New.TwistedLattice

@@ -498,7 +498,7 @@ determinants to the Gram matrix.
 | --- | --- | --- |
 | Readable [Theorem B](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L410-L441) | Select on the full source, convert a count, then bound lost dimensions for the whole set. | Restrict one quotient map. Bypass `IsSpread.exists_few_le_finrank_iSup_range`, `five_halves_mul_one_add_log_le`, `h_loss` and `finrank_biSup_range_le` on this route. |
 | Readable [A and B together](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L138) | Choose a basis of a union. Use `indexLe_normalizedPoincare` via `indexLe_card_mul`, with a factor two from `finrank_sourceForm_le_two_mul`. | Extend the basis in the quotient and carry its index in the same step. Keep $n$ in both inequalities. No conversion to ramified dimension for the index. |
-| Compact [selection](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L90-L112) and [basis](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78-L94) | Ramify first, apply `exists_few_translates` and `enough_forms`, then choose a basis in `exists_family_covolumeSq_le`. | Replace the count potential with the price condition. Basis extraction moves inside selection. Either keep `IndexDvd.sup` in `short_forms` or supply the local triangular extension. |
+| Compact [selection](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L90-L112) and [basis](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78-L92) | Ramify first, apply `exists_few_translates` and `enough_forms`, then choose a basis in `exists_family_covolumeSq_le`. | Replace the count potential with the price condition. Basis extraction moves inside selection. Either keep `IndexDvd.sup` in `short_forms` or supply the local triangular extension. |
 | Compact [last comparison](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L145) | Bound the negative of the entire shortness exponent, including the remainder. | Move the remainder before estimating the missing dimensions. No bound on the absolute remainder enters this step. |
 
 The readable route loses a separate postselection estimate.
@@ -516,9 +516,13 @@ determinants are replaced by finite examples.
   proves selection from a rational conditional average. The
   [external Lean file](../research/upstream/RelativeIndex.lean)
   proves the triangular extension, real selection and the explicit
-  logarithmic bound using the readable declarations. See
-  [replay and limits](../lean/README.md#ccxxiv--shared-obstructions).
-  The arithmetic instantiation in §5 is written mathematics.
+  logarithmic bound using the readable declarations. Its
+  `select_images` corollary also proves the passage from `IsSpread`,
+  the allowed codimension, short spanning sets and a uniform
+  one-block `IndexLe` to an independent family with the target
+  dimension and index. See [replay and limits](../lean/README.md#ccxxiv--shared-obstructions).
+  The identification of these inputs for the actual Poincaré
+  maps in §5 is written mathematics.
 - [Independent tests](../tests/test_shared_obstructions.py) enumerate
   residue subgroups at denominator four, reconstruct their relative
   invariant factors from order and exponent and check projected
