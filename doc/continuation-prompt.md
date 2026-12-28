@@ -1,5 +1,21 @@
 # Research continuation prompt
 
+## Checking the two final comparisons
+
+**28 December 2026.** The [selected-rank manuscript](../paper/selected-rank/README.md)
+uses [main at 5752632](https://github.com/kummahiih/python-lattice-filtration-equations/commit/5752632c115ebc28d56f852f726788a3ed7acf9b)
+after [PR #388](https://github.com/kummahiih/python-lattice-filtration-equations/pull/388).
+Recheck subsequent research before continuing. Start with the
+[proof comparison](../research/upstream/editions.md) and
+[verification record](../research/upstream/selected-replay.md).
+There are now two reduced replays and two isolated source replacements.
+Run both edited projects through their final theorems with full dependencies.
+The separate readable application tests a stronger selection theorem.
+For earlier stopping, extract the unrounded lower bounds with an arbitrary
+independent family as input before changing the rank threshold.
+The [weighted completion bound](gram-floor.md#paying-directly-for-missing-directions)
+handles the scalar step. The previous checkpoint follows for context.
+
 ## The selected rank and common obstruction classes
 
 **28 December 2026.** [CCXXV](gram-floor.md) starts at

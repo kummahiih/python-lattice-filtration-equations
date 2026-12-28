@@ -277,7 +277,31 @@ the second bound in the proposition by
 D(H-A)\le V+2\delta+dK.
 ```
 
-The same two cases give $M(r-E-A)\le2\delta+dK$. To prove
+**Sharp bound.** For $0\lt M\le D$ put $W=V+2\delta\ge0$. Compare
+the two denominators before adding the completion cost.
+
+```math
+H-A\le\frac{W}{D}+\frac{dK}{D}
+\le\frac{W}{M}+\frac{dK}{D}
+\le H-r+E+\frac{2\delta}{M}+\frac{dK}{D}.
+```
+
+This works even for signed $K$. Equivalently weight the completed
+bound by $M/D$ and $0\le W$ by $d/D$. The best uniform test for
+$r\le E+A+L$ from these scalar assumptions is
+
+```math
+2D\delta+MdK\le MDL.
+```
+
+Indeed $V=-2\delta$, $H=A+dK/D$, $r=H+E+2\delta/M$ give equality
+throughout the comparison. This says nothing about attainability by
+the arithmetic families. See the [paper](../paper/selected-rank/README.md),
+[the two stopping rules](../research/upstream/editions.md#stopping-earlier-with-the-unrounded-completion-cost)
+and [Lean checks](../research/upstream/selected-replay.md).
+
+**Earlier sufficient test.** For $K\ge0$ the original two cases
+give $M(r-E-A)\le2\delta+dK$. To prove
 $r\le E+A+L$ with a chosen extra allowance $L$, it suffices to have
 
 ```math

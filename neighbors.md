@@ -1108,6 +1108,46 @@ uses the maximization inside the original
 [fixer proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L449-L513).
 The sharper conditional parameters are outside that source.
 
+## Comparing at the selected rank
+
+**28 December 2026.** The [manuscript](paper/selected-rank/README.md)
+follows [#387](https://github.com/kummahiih/python-lattice-filtration-equations/pull/387)
+and [#388](https://github.com/kummahiih/python-lattice-filtration-equations/pull/388).
+See the [source comparison](research/upstream/editions.md) for what
+changes in the two Lean editions. The point is to use the untwisted
+determinant on the selected span *alongside* the completed comparison.
+The resulting denominator for the cost of a missing direction is the
+ambient dimension. The scalar equality case need not be arithmetic.
+
+- [Rubinstein, version 1.5.15](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf),
+  §§8–9 and 12–14, especially (9.14)–(9.17), and
+  [Banks](https://arxiv.org/abs/2612.09198v1), Propositions 4.1 and 8.1.
+  The mixed determinant and its two finite-place clearing factors
+  already occur here. The last comparisons use a sign estimate.
+- [Brox, determinant route](https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/lsernau-mathematical-extraction-2026-11-26.md),
+  §§3–4, keeps the rank discrepancy in (4.2). His
+  [complement calculation](https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/lsernau-global-budget-and-complement.md)
+  §2 charges the missing directions and only needs the auxiliary images
+  to span the quotient. His [partial-rank proposal](https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/lsernau-partial-rank-comparison.md)
+  would also replace the arithmetic comparison. See the
+  [transport note](https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/lsernau-terminal-comparator-transport.md)
+  for the difference between a linear identity and integral estimates.
+- [Holtz](https://arxiv.org/abs/2612.03144v1), Proposition 5.1 and
+  (7)–(12), treats arbitrary rank with additional signed estimates.
+  The observation about selecting columns on p. 6 does not by itself
+  give the precise threshold used in the original Theorem C.
+- [Nelson, GRH 7](https://ultronozm.github.io/grh-workbook/20261126T030100--a-twist-for-each-prime__workbook.html),
+  Problem 7.3.7, gives a model for the zero lower bound.
+  [GRH 42](https://ultronozm.github.io/grh-workbook/20261126T031100--theorem-c-and-the-main-inequality__workbook.html),
+  Problems 42.1.4–5, uses the sign. See also
+  [Rozsavolgyi with Claude](https://aleph1.fr/maths/rh-grh/synthese_en.html),
+  Workshop 5, for the scalar obstruction.
+
+These precedents and the two earlier chapters preclude attributing
+novelty to the product formula, the general idea of comparison at
+partial rank or the reserve argument in isolation. The note records
+the precise combination and its limits. It makes no priority claim.
+
 ## The selected rank and common classes
 
 **28 December 2026.** [CCXXV](doc/gram-floor.md) uses the readable

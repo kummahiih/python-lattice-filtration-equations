@@ -1,0 +1,4 @@
+Plane in Z^3: I=6, Gram determinant=1/36, corrected=1
+Scalar data: 12636 cases, 612 equalities
+Counterexamples without the floor: all 1 <= M < D <= 12
+Variable-size blocks: 21807 transitions, 1642 terminal checks
