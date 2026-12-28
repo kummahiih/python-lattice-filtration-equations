@@ -3,6 +3,10 @@
 [Shared obstructions](shared-obstructions.md) ·
 [Trace bound in §6](overlap-audit.md#6-a-finite-budget-for-random-subspaces)
 
+[Frame separation](frame-separation.md#consequences-and-limits)
+gives a positive lower bound for the pair correction in both
+shortened arguments. Its size after many steps remains an issue.
+
 Two distinct lines span a plane even when the angle between them is tiny.
 A squared projection length can count them as almost coincident. The
 discrepancy after **two** independent observations gives a guaranteed

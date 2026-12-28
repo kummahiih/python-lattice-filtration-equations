@@ -356,3 +356,11 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      with `python -m lattice_filtration_equations.shared_obstructions`.
      See [selection in the shortened argument](../shared-obstructions.md#5-the-shortened-argument)
      and [Lean scope](../../lean/README.md#ccxxiv--shared-obstructions).
+
+225. [CCXXV — What can the selected forms pay for?](../gram-floor.md)
+     Use the Gram determinant of the selected list, then compare the
+     [two sign kernels](../involution-cost.md) of an involution.
+     Run [involution_cost.py](../../src/lattice_filtration_equations/involution_cost.py)
+     with `python -m lattice_filtration_equations.involution_cost`.
+     See [frame separation](../frame-separation.md) and
+     [Lean scope](../../lean/README.md#ccxxv--selected-rank-and-sign-kernels).

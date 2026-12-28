@@ -1,5 +1,41 @@
 # Research continuation prompt
 
+## The selected rank and common obstruction classes
+
+**28 December 2026.** [CCXXV](gram-floor.md) starts at
+[`38bbea0`](https://github.com/kummahiih/python-lattice-filtration-equations/commit/38bbea0c71691f1eaafcea88691078a188e2c9d2)
+after [PR #387](https://github.com/kummahiih/python-lattice-filtration-equations/pull/387).
+Check later main and PRs, both [Lean editions](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
+and the [primary references](../neighbors.md#the-selected-rank-and-common-classes)
+before continuing. Preserve the distinction between the local build,
+the reduced replay and the [full imports](../lean/README.md#ccxxv--selected-rank-and-sign-kernels).
+
+1. Run `research/upstream/check-full.sh /path/to/grh-lean/grh --application`
+   with the pinned Mathlib cache and adequate memory. Check the
+   actual normalized maps in `Poincare.lean`, including all instances
+   and the trivial lift. Replay the kernel and check axioms. Then try
+   deleting the [seven sign lemmas](gram-floor.md#which-estimates-disappear)
+   in an isolated checkout. Does the complete endgame still build?
+   Port just the span-restricted determinant comparison to compact first.
+2. Can [the completion test](gram-floor.md#paying-directly-for-missing-directions)
+   replace both stopping and rounding in a single selection lemma?
+   Keep the cost before rounding in each edition. Check what happens
+   when a block jumps across the stopping boundary.
+3. At a charged prime, test three translates in **different** parabolic
+   cosets. Does a nonzero relation in the quotient force a new flag
+   coincidence? Inside the [exceptional subgroup](frame-separation.md),
+   separate scalar actions and the middle block. Look for an actual
+   shared class with positive rank gain and a positive minimal cost
+   at an embedding governing the uniform allowance. Pairwise zero
+   intersections alone do not control the cost of a long list.
+4. Formalize [the sign kernels](involution-cost.md) for a valuation
+   ring, including the defect at two. Can a canonical stage detect
+   movement more cheaply than computing the whole coefficient kernel?
+   A preserved rank profile alone is insufficient.
+5. In readable A try the [explicit loss](gram-floor.md#rounding-and-the-determinant-are-different-charges)
+   before trying sharper prime sums. Keep the original witnesses
+   on each branch. Compact already uses the opposite rounding.
+
 ## Rank and relative index
 
 **28 December 2026.** [CCXXIV](shared-obstructions.md) starts at
