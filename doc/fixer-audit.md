@@ -27,7 +27,7 @@ over the residue fields at the chosen places.
 
 Use the weight `secondMoment (S.amplitudeSum .full Set.univ) {g}`
 with **all** rational terms and the uncut Bessel function. For
-[$B$ the scaled Poincaré map](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L120-L178)
+$B$ the [scaled Poincaré map](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L120-L178)
 on the full source and the action `D.levelRepresentation`,
 the [amplitude blocks](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L90-L150) give
 
@@ -171,9 +171,9 @@ $\Theta(H)\ge\Theta(G)/[G:H]$. Hence
 
 This also contradicts a bound expressed in the usual main term.
 Write $n$ for the full source dimension, $P$ for good projection,
-$D$ for its rank and $M_0=n^2/(\mathrm{deg}\cdot\mathrm{mass}_s)$.
+$D$ for its rank and $`M_0=n^2/(\mathrm{deg}\cdot\mathrm{mass}_s)`$.
 The original [near-isometry and dimension comparison](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L251-L303)
-give $\|PB\|_{\mathrm{HS}}^2\ge(1-5b^{-4})n$ and
+give $`\|PB\|_{\mathrm{HS}}^2\ge(1-5b^{-4})n`$ and
 $D\le |G|\mathrm{deg}\cdot\mathrm{mass}_s$. With
 $A=\mathbb E_g[gBB^\ast g^\ast]$, we have
 
@@ -183,7 +183,7 @@ D \Theta(G)/|G|=D \mathrm{tr}(A^2)
 ```
 
 Thus $\Theta(G)\ge(1-5b^{-4})^2 M_0$. Since
-[$q\le b^{11}$, $2000h\le K$ and $b\ge1000$](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Setup.lean#L88-L145),
+$q\le b^{11}$, $2000h\le K$ and $b\ge1000$ by the [parameter bounds](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Setup.lean#L88-L145),
 $q^{s+1}\le b^{11.011K}$. In particular
 
 ```math
@@ -246,7 +246,7 @@ and restriction to any source subspace $R$.
 Indeed block covariance at the identity gives
 $B^\ast\bar u B=\chi(u) B^\ast B$ with $\chi$ the unitary character
 in the agreement condition, using the conjugate of the amplitude
-matrix. Expanding $\|\bar u Bx-\chi(u)Bx\|^2$ gives zero.
+matrix. Expanding $`\|\bar u Bx-\chi(u)Bx\|^2`$ gives zero.
 Since $P$ commutes with the action, $L=PB|_R$ obeys the same
 eigenrelation. If $\bar u g=g\bar u'$ and the two character values
 differ, computing $L^\ast\bar u g L$ in two ways gives
@@ -412,7 +412,7 @@ The [frame product](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a4
 is $(N^K)^f S_\infty$. Divide the
 [exact expression before the final comparison](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L571-L587)
 by its positive scale and $M_0$. Substitute
-[$n_X=H(N^K-1)^f\mu_K$](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L431-L441).
+$n_X=H(N^K-1)^f\mu_K$ from the [class count](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L431-L441).
 
 ```math
 \frac{H n_X (N^K)^f S_\infty d^2/\mathrm{deg}}
@@ -454,7 +454,7 @@ of degree and mass.
 
 **Conditional missing share.** Write $r=\dim R$, $\rho=1-r/n$ for
 the restricted source and take $\varepsilon$ such that
-$\|PB P_V\|_{\mathrm{HS}}^2\ge\dim V-\varepsilon n$ for every
+$`\|PB P_V\|_{\mathrm{HS}}^2\ge\dim V-\varepsilon n`$ for every
 subspace $V$ of the source with projection $P_V$. Keep the
 [projection estimates](overlap-audit.md#8-keeping-the-dependence-on-the-field-and-the-rank)
 for this ramified restriction. In particular use the bad-type tuple

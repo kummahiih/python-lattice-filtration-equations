@@ -192,7 +192,7 @@ For example, let a cyclic group of order eight act on $\mathbb C^2$.
 Let its generator rotate by $90$ or $45$ degrees using the real
 rotation matrix. Use the first coordinate inclusion, the entire source
 and the identity target projector. Both examples have exact isometry,
-$D=2$, $n=1$, $A=I/2$ and $D\mathbb E_g\|L^*gL\|^2=1$.
+$D=2$, $n=1$, $A=I/2$ and $`D\mathbb E_g\|L^*gL\|^2=1`$.
 They give respectively the two axes and the four lines of §6. The
 first saturates the independent bound for all $k$. The second has a
 positive pair correction. Here is a check by direct ranks, with

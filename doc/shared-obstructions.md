@@ -101,7 +101,7 @@ to see sufficiency. Under componentwise inclusion,
 
 These are the least upper and greatest lower bounds by compatibility.
 This lattice need not be modular. Take $U,V$ the lines of $(1/p,0)$
-and $(1/p,1)$, and $H$ their common order-$p$ subgroup. For
+and $(1/p,1)$, and $H$ their common subgroup of order $p$. For
 $X=(U,0)\le Z=(U,H)$ and $Y=(V,H)$, one has
 $X\vee(Y\wedge Z)=X$ while $(X\vee Y)\wedge Z=Z$.
 
@@ -375,7 +375,7 @@ in the active region, $\lambda=5C$ works. Taking $C=1$ and
 charging $n$ per translate recovers the compact count
 $|T|n\le5D\log(1+1/\eta)$ for fixed $n$. The compact proof already
 uses this logarithmic potential. The linear continuation above
-gives a smaller budget in the intended small-$\eta$ range and the
+gives a smaller budget for sufficiently small $\eta$ and the
 relative theorem can charge only the retained vectors.
 
 ### An exact greedy experiment
