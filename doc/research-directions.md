@@ -1,0 +1,200 @@
+# Research directions
+
+[README](../README.md) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
+
+The vectors `(1, 1)` and `(1, −1)` each generate every integer point on
+their own line. Together they reach exactly the points whose two
+coordinates have the same parity. Where else does that lattice appear?
+
+At the last tick of the [two-input digital filter](block-inverse.md).
+Its first output is the half-sum of the inputs. To make that output
+an integer, the inputs must have the same parity. The second output
+is a quarter of the **previous** input difference. At every earlier
+tick the difference must therefore be divisible by four. The
+[full sections problem](full-sections.md) and the filter share a
+lattice, but the filter also has a clock.
+
+## How the questions connect
+
+Arrows show what to follow from one problem to the next. Dotted
+arrows compare questions in different settings.
+
+[Choosing a row](#from-a-sieve-reading-to-a-choice-of-experiment) · [Integer records](#from-knowing-an-answer-to-constructing-it-with-integers) · [Glue and geometry](#from-the-number-of-cosets-to-their-position) · [Rank and index](#where-rank-and-index-meet)
+
+```mermaid
+flowchart TD
+    S["Sieve observations"] -->|new sites| R["Rank gain"]
+    S -.->|combine readings| I["Integer records"]
+    D["Digital filters"] -->|allowed inputs| I
+    D -.->|test a swap| G["Glue and shifts"]
+    I -->|missing cosets| X["Lattice index"]
+    I -->|group equal slopes| T["Tensor grades"]
+    X -->|which cosets?| G
+    G -->|shift a fiber| H["Theta series"]
+    G -->|move a layer| V["Voronoi cells"]
+    X -->|denominator cost| F["Selected forms"]
+    R -->|independence| F
+```
+
+### From a sieve reading to a choice of experiment
+
+In the [ordered sieve](sieve-family.md#keep-the-prime-test), each row
+retains a set of labels. Now reverse the question. Which cutoffs
+could have produced a given reading? In the [two-row example](overlap-information.md#two-sieve-rows-recover-one-cutoff),
+row 3 allows 38 or 42 and row 9 allows 42 or 58. The category
+equation `A - (A - B)` keeps the shared label **42**.
+
+At cutoffs [174097 and 174151](cutoff-recovery.md), each of those
+rows gives the same answer at both cutoffs. This time [row 55 separates them](short-separators.md).
+Why commit to a second row before seeing the [first answer](cutoff-recovery.md#a-second-row-that-always-works)?
+Can a [fixed menu](observation-decisions.md#when-does-a-finite-menu-exist)
+work for every pair? A [gcd test](primitive-slopes.md) gives all the
+rows that fail on a given pair.
+
+### From knowing an answer to constructing it with integers
+
+Knowing all three pairs of a triple identifies it. Can every integer
+score on the triples be written as a sum of three integer scores on
+the pairs? In the [24-record example](record-torsion.md), a point
+indicator fails, although three times that indicator works. The
+missing functions are visible in the quotient by the lattice of
+attainable scores. To [find the canonical stages of the record lattice](record-torsion.md#what-the-canonical-filtration-detects),
+the calculation returns to [tensor grades](tensor-grades.md) to compare
+slopes exactly and merge ties.
+
+The [filter exchange](filter-equations.md) raises a similar question.
+Both orders take input 3 to output 1. Their intermediate values are
+3/2 and 2. A rewrite that must preserve integer states therefore needs
+an extra test. The [shared middle lattice](path-lattices.md) gives
+another example where agreement at the endpoints leaves an intermediate
+constraint unresolved. The
+[geometric comparison](arithmetic-rewrites.md#7-geometry-and-canonical-filtrations)
+asks what survives when the metric is fixed as well.
+
+### From the number of cosets to their position
+
+Enlarge the square lattice by half a step along one axis. Reflection
+in either axis preserves the enlargement. Swapping the axes moves the added
+coset. [Finite glue](glue-extension.md) records where that coset sits.
+[Shifted sections](shifted-sections.md) ask when two lattices admit
+a common adapted basis.
+
+Even when each lattice admits such a basis with the ambient lattice,
+a [planar shift](planar-voronoi.md) can keep the section and projected
+quotient metrics fixed and change a rectangle into a hexagon. The
+[theta series example](theta-fibers.md) detects a shift by counting
+points instead. Two points expected at squared norm 19/4 in the split
+model appear at 5 in the actual lattice.
+
+In the [stack of triangular layers](planar-attachment.md),
+a shift can minimize mean error while leaving worst error unchanged.
+The chapter returns to [glue and index](planar-attachment.md#8-integral-maps-and-category-equations)
+to test which maps respect the attachment.
+
+### Where rank and index meet
+
+The [words](word-origins.md) `ababa` and `baaab` have the same counts
+of ordered letter pairs, allowing gaps. Two observers each pick an
+`a` independently and report whether it lies to the left or right
+of the **same** hidden `b`. They always agree in `baaab` and can
+disagree in `ababa`.
+
+A similar loss of information occurs for [sieve supports](orbit-overlap.md).
+Two supports can have identical pair counts yet cover
+**55 or 66** sites across their translates. In the [finite census](overlap-information.md#one-extra-count-settles-the-rank),
+one carefully chosen triple count separates those ranks. Each site
+here labels an independent coordinate. For general vectors, count
+the dimension gained [modulo the old span](overlap-information.md#what-does-one-map-add).
+
+The [inclusion triangle](shared-obstructions.md#execute-the-inclusion-triangle)
+then asks a second question. Start with the integer plane and adjoin
+`(1/5, 0)`. Either `(1/5, 1)` or `(0, 1/5)` adds one direction to
+the span of the chosen vectors. The first reuses a fractional class,
+so the index stays at 5. The second raises it to 25.
+
+The [selected-rank paper](../paper/selected-rank/README.md) needs
+both quantities. Rank counts the independent forms. The index allowance
+pays for denominators in the [Gram determinant](gram-floor.md#the-corrected-gram-determinant).
+The sieve suggests keeping track of the same family in both bounds.
+The arithmetic estimates still come from Theorems A, B and C.
+
+## The README record
+
+These entries keep the wording, order and links of the
+[section before the move](https://github.com/kummahiih/python-lattice-filtration-equations/blob/afe9d7060e070e8e57019a461069f8407c52d6f1/README.md#research-directions).
+The headings group them for reading. The digital filter work ran
+alongside the geometry chapters, as the [dated snapshots](#history-by-date) show.
+
+### Filtrations and geometry
+
+[CCXIV](tensor-grades.md) groups equal slopes in tensor filtrations. [CCXV](full-sections.md) shows how the index of a sum in its saturation changes squared covolume. [CCXVI](glue-extension.md) characterizes which block isometries extend using the embedded glue subgroup. [CCXVII](local-degrees.md) compares signed local lengths and inherited projected volumes, including flags that cease to be canonical. [Section 9](shifted-sections.md) tests when two lattices admit a common adapted basis.
+
+[CCXVIII — Planar Voronoi cells](planar-voronoi.md) compares a rectangle and a hexagon with identical inherited quotient metrics. Their worst and mean squared errors recover different lattice shapes.
+
+[CCXIX — A plane followed by a line](planar-attachment.md) shows why the shift minimizing the mean error can preserve the worst error. The [next geometry question](continuation-prompt.md#extremal-attachments) asks when one shift minimizes both.
+
+### Overlapping observations and sieve rows
+
+[CCXX — How much dimension can overlap hide?](orbit-overlap.md) uses six sites from a quantum code to explain steps in two recent RH arguments. Two larger examples have the same period overlaps and category chain, yet their lattice ranks are 55 and 66.
+
+**[What can overlapping observations tell us together?](overlap-information.md)** Use category equations to find the missing measurement, recover the rank in the sieve example and simplify two steps in the shortened Alpöge–Claude argument.
+
+[CCXXI — How many sieve rows recover the cutoff?](cutoff-recovery.md) Any pair of the four rows works through 4095. Rows 3 and 9 fail later. A [second row chosen from the first answer](cutoff-recovery.md#a-second-row-that-always-works) always works from cutoff 9.
+
+[CCXXII — How rare are ambiguous sieve readings?](short-separators.md) A short row separates an entire interval. Test [finite menus](observation-decisions.md) and see why [integer sums of pair readings](record-torsion.md) can miss a target that the pairs determine.
+
+[CCXXIII — Which rows can still agree?](primitive-slopes.md) One gcd identifies every live row that fails on a pair. Use the resulting blocks to price a decision tree or [bound large candidate lists](large-fibers.md).
+
+### Index and the selected rank
+
+[CCXXIV — What does one more direction cost?](shared-obstructions.md) Compare two families of equal rank, then select short forms while certifying their joint arithmetic index.
+
+[CCXXV — What can the selected forms pay for?](gram-floor.md) [Cancel the main height at the selected rank](../paper/selected-rank/README.md) and test when [two translates](frame-separation.md) can share a denominator.
+
+### Research tools and digital filters
+
+Use the [coverage map](lean-lattice-coverage.md) for local results, [research neighbors](../neighbors.md#ai-assisted-lattice-research-with-lean-proofs) for original sources and the [continuation prompt](continuation-prompt.md) for the next experiment.
+
+**Parallel direction — [Sampled systems and digital filters](examples/sampled-systems.md).** [DSP I](sampled-filter.md) samples an RC circuit. [DSP II](filter-equations.md) asks when exchanging two filter equations preserves the output but changes the canonical filtration. [DSP III](stream-equations.md) reconstructs one equation from the integer records it accepts at every length. [DSP IV](arithmetic-rewrites.md) tests whether equivalent implementations admit an integral rewrite route. [DSP V](block-inverse.md) recovers multiple-input equations and shows when a state can travel by several routes together.
+
+[Research guide](research-guide.md) · [Questions](../research/questions.md) · [Observations](../research/observations.md) · [Connections](../research/connections.md) · [Failed ideas](../research/failures.md)
+
+## History by date
+
+The first entry proposed an exact low-rank solver or a bounded search
+for candidates, followed by a comparison of the original category
+equation with simplified expressions.
+
+**One change of direction is easy to miss.** On [24 December](https://github.com/kummahiih/python-lattice-filtration-equations/blob/2cc68342e1e66d68dfbc7b6b54d1869ffc516d83/README.md#research-directions)
+the proposed CCXX asked when one layer shift minimizes both mean and
+worst error. On [28 December](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e6680098f12b760cb7171b0734445a903eeba135/README.md#research-directions)
+CCXX became the chapter on period overlaps. The geometry question
+survives in [Extremal attachments](continuation-prompt.md#extremal-attachments).
+The [research notebooks](../research/questions.md) keep individual
+questions, observations, connections and failed ideas.
+
+Each link below opens the **Research directions** section as it appeared
+on that date. These are all 55 changes to the section along the
+first-parent history of `main` through the [last README before this move](https://github.com/kummahiih/python-lattice-filtration-equations/blob/afe9d7060e070e8e57019a461069f8407c52d6f1/README.md#research-directions).
+Read across each row from left to right. The link labels summarize changes.
+The snapshots preserve the wording and the priorities at the time,
+including questions that later moved into the [research guide](research-guide.md).
+
+| December 2026 | Changes to the directions, in order |
+| --- | --- |
+| 2 Dec | [Low-rank solvers](https://github.com/kummahiih/python-lattice-filtration-equations/blob/87af7ac401a281961a40975e3fb388c29a0f7c61/README.md#research-directions) · [Guided candidates](https://github.com/kummahiih/python-lattice-filtration-equations/blob/255d4871bd5d186cd48134486746bfeb39a42250/README.md#research-directions) · [Equality saturation](https://github.com/kummahiih/python-lattice-filtration-equations/blob/f43db2f1be3f0d4862e4650d392d74e51b74ab1a/README.md#research-directions) · [Category algebra](https://github.com/kummahiih/python-lattice-filtration-equations/blob/b81cb0b36c44593532a346b26e0009a6bac45911/README.md#research-directions) · [Parametric families](https://github.com/kummahiih/python-lattice-filtration-equations/blob/955f39fd5b5c80fc285eace60955efa4a21f4129/README.md#research-directions) · [Unified examples](https://github.com/kummahiih/python-lattice-filtration-equations/blob/a0f8dac18a9d087ec0e558a4571facf8129c018f/README.md#research-directions) |
+| 4 Dec | [Research neighbors](https://github.com/kummahiih/python-lattice-filtration-equations/blob/ea7fc24251c73d109dab46517d9fbe4619e5e6b0/README.md#research-directions) · [Source proofs](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e228d763c2bcea5dc648041bbd4002b1ca8388e3/README.md#research-directions) |
+| 5 Dec | [Geometry plan](https://github.com/kummahiih/python-lattice-filtration-equations/blob/b380b6851c7d8089e313a0de9ccd9cd05f7a9c91/README.md#research-directions) |
+| 6 Dec | [Pause in the plan](https://github.com/kummahiih/python-lattice-filtration-equations/blob/9e676bcfe87a787c56bcfb978544ec60544860e7/README.md#research-directions) · [Boundary conditions](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c33d74308a9c323a50cee43d0da9363e86acd10c/README.md#research-directions) · [Arithmetic plan](https://github.com/kummahiih/python-lattice-filtration-equations/blob/499262e3ab6efd517ab6ea2530eb824a2bfedac9/README.md#research-directions) · [Covering and quantization](https://github.com/kummahiih/python-lattice-filtration-equations/blob/56b272084f4edef5711378ecf56a093875f20e0b/README.md#research-directions) · [Retired experiments](https://github.com/kummahiih/python-lattice-filtration-equations/blob/a5e2e013191f2ec0ffdc56bec1a7e9e35498c3dd/README.md#research-directions) |
+| 13 Dec | [Theta roadmap](https://github.com/kummahiih/python-lattice-filtration-equations/blob/7bb822ba1f4c41764e04f0642c8dbe8d76528cac/README.md#research-directions) |
+| 14 Dec | [Theta fibers](https://github.com/kummahiih/python-lattice-filtration-equations/blob/ba75c4e7cd8d8417b0665187d43ab6c626487cc2/README.md#research-directions) · [Weighted kernels](https://github.com/kummahiih/python-lattice-filtration-equations/blob/1b62050f4fc4a583e907304d78723bd0daead18c/README.md#research-directions) · [Groupoid spans](https://github.com/kummahiih/python-lattice-filtration-equations/blob/ec0d5f839f3deec88b40ac45b759c6e62b4e6c54/README.md#research-directions) · [Fourier squares](https://github.com/kummahiih/python-lattice-filtration-equations/blob/d732c44dc0ae63c22c6a47130e0c6fe0a09f9378/README.md#research-directions) · [Chart agreement](https://github.com/kummahiih/python-lattice-filtration-equations/blob/5d951ca34108a4e8e668208ef7c2d26240b7a06d/README.md#research-directions) |
+| 15 Dec | [Matrix Gauss sums](https://github.com/kummahiih/python-lattice-filtration-equations/blob/cb638c99a79b501a017403198b66100545cf14bd/README.md#research-directions) · [Lattice domains](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e5576a8a8c8d23f66cb37d567e0d971310ff77ed/README.md#research-directions) · [Nine-element examples](https://github.com/kummahiih/python-lattice-filtration-equations/blob/110b76c8b46ecf0ba575938ac1b5428663f6f034/README.md#research-directions) |
+| 15 Dec | [Chain bounds](https://github.com/kummahiih/python-lattice-filtration-equations/blob/242c8eee024a15f577062b2fbbe56e96fe4a209a/README.md#research-directions) · [Shared middle lattice](https://github.com/kummahiih/python-lattice-filtration-equations/blob/de7315c797bf1ec37d82ef481fd9c42f57ed462f/README.md#research-directions) · [One prime](https://github.com/kummahiih/python-lattice-filtration-equations/blob/d01024d479bf0832f067ae9fdeb477a23e71d628/README.md#research-directions) · [Several primes](https://github.com/kummahiih/python-lattice-filtration-equations/blob/0c4428b4d027e5b0e9e09b6c0cffc4a5693141f1/README.md#research-directions) · [All primes](https://github.com/kummahiih/python-lattice-filtration-equations/blob/ade4492e23728adabec8f7ad932b5f5ee34dc7ae/README.md#research-directions) |
+| 21 Dec | [Word observations](https://github.com/kummahiih/python-lattice-filtration-equations/blob/8d8192b0e121ba5b50673530f684ede5e1d90cd0/README.md#research-directions) · [Selection roots](https://github.com/kummahiih/python-lattice-filtration-equations/blob/739998c2ca9e6c8d5be0b50551fc18ad2bc2a77e/README.md#research-directions) · [Directed arrows](https://github.com/kummahiih/python-lattice-filtration-equations/blob/eef88ede28d5c70fe2198dfc303c13fee0c44ed5/README.md#research-directions) · [Filtration words](https://github.com/kummahiih/python-lattice-filtration-equations/blob/cd628b3cae03118c46b62704e4a87148eaa88083/README.md#research-directions) · [Missing denominators](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c9e98f8aa6254c57444e19ddc300ebbc699039ae/README.md#research-directions) |
+| 22 Dec | [Rounded counts](https://github.com/kummahiih/python-lattice-filtration-equations/blob/d87f7f300a8ef6a0c34b6bc0834c55a859b264ea/README.md#research-directions) |
+| 24 Dec | [Tensor grades](https://github.com/kummahiih/python-lattice-filtration-equations/blob/f8e3d88ad1a0936c6ad13cedfeb97bb6a7ee290e/README.md#research-directions) · [Full sections and the proposed order](https://github.com/kummahiih/python-lattice-filtration-equations/blob/b8ab0d6854221730b5214570f8f7f81ec9a939ea/README.md#research-directions) · [Shorter README](https://github.com/kummahiih/python-lattice-filtration-equations/blob/3b9472da8cf57d038627a94fce68f371b4ff8923/README.md#research-directions) · [Finite glue](https://github.com/kummahiih/python-lattice-filtration-equations/blob/562946793c62434422015daeec6b0d63ca0d0660/README.md#research-directions) · [Local degrees](https://github.com/kummahiih/python-lattice-filtration-equations/blob/a8d27ca69791abbae884499e1924e5b6286f0afd/README.md#research-directions) |
+| 24 Dec | [DSP I](https://github.com/kummahiih/python-lattice-filtration-equations/blob/b442fdde0d34ba5f039bfb5517dbf1becf7214b7/README.md#research-directions) · [Shifted sections](https://github.com/kummahiih/python-lattice-filtration-equations/blob/61b667c01161c2cbaefbaa5619d3c7e21c64d59a/README.md#research-directions) · [DSP II](https://github.com/kummahiih/python-lattice-filtration-equations/blob/545e87a18648b6bc2dfea320c6bdbbc6a33c0715/README.md#research-directions) · [Planar cells](https://github.com/kummahiih/python-lattice-filtration-equations/blob/37e3691dd9ba55e0ad4d1c568bcf1359ad409b23/README.md#research-directions) |
+| 24 Dec | [DSP III](https://github.com/kummahiih/python-lattice-filtration-equations/blob/77b71e835c0d583491f7694215c7b8158d918127/README.md#research-directions) · [Layer attachments](https://github.com/kummahiih/python-lattice-filtration-equations/blob/2cc68342e1e66d68dfbc7b6b54d1869ffc516d83/README.md#research-directions) · [DSP IV](https://github.com/kummahiih/python-lattice-filtration-equations/blob/f1b0873a8c8a3ce3873e55e38546be46ad612219/README.md#research-directions) · [DSP V](https://github.com/kummahiih/python-lattice-filtration-equations/blob/cf184f22adee76cac8cbc95c45c5aa3d7935f1a2/README.md#research-directions) |
+| 28 Dec | [Period overlaps](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e6680098f12b760cb7171b0734445a903eeba135/README.md#research-directions) · [Joint observations](https://github.com/kummahiih/python-lattice-filtration-equations/blob/f28ea2f108654fa77bfa6b5ab8d8ca1095352bdd/README.md#research-directions) · [Cutoff recovery](https://github.com/kummahiih/python-lattice-filtration-equations/blob/55aa713495fc80a6361de43f123bbda4e30ec615/README.md#research-directions) · [Short separators](https://github.com/kummahiih/python-lattice-filtration-equations/blob/16a34e98374d39177c2a054fe53250860a4202b8/README.md#research-directions) |
+| 28 Dec | [Primitive slopes](https://github.com/kummahiih/python-lattice-filtration-equations/blob/6500e8a2a6bf208a07c45b2737e57812a1396735/README.md#research-directions) · [Shared obstructions](https://github.com/kummahiih/python-lattice-filtration-equations/blob/38bbea0c71691f1eaafcea88691078a188e2c9d2/README.md#research-directions) · [Selected rank](https://github.com/kummahiih/python-lattice-filtration-equations/blob/5752632c115ebc28d56f852f726788a3ed7acf9b/README.md#research-directions) |
+| 29 Dec | [Paper and proof guide](https://github.com/kummahiih/python-lattice-filtration-equations/blob/446d8da62b1da19e95791797f989084d37c8a7a1/README.md#research-directions) |

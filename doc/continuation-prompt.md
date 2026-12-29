@@ -506,7 +506,7 @@ Keep the log-unit counting theorem external.
    as target. Check the index against the subgroup order, then vary the
    common denominator. A matching order alone cannot identify the subgroup.
 3. Only then proceed to [adapted degrees at one prime](one-prime-flags.md),
-   followed by the triangular Voronoi cell in the [research order](../README.md#research-directions).
+   followed by the triangular Voronoi cell in the [research order recorded on 24 December](https://github.com/kummahiih/python-lattice-filtration-equations/blob/b8ab0d6854221730b5214570f8f7f81ec9a939ea/README.md#research-directions).
 
 ## Tensor filtrations · 24 December 2026
 

@@ -1,6 +1,6 @@
 # CCXIV — How do equal slopes merge in a tensor filtration?
 
-[Python](../src/lattice_filtration_equations/tensor_grades.py) · [Tests](../tests/test_tensor_grades.py) · [Lean](../lean/LatticeFiltration/TensorGrades.lean) · [Research directions](../README.md#research-directions)
+[Python](../src/lattice_filtration_equations/tensor_grades.py) · [Tests](../tests/test_tensor_grades.py) · [Lean](../lean/LatticeFiltration/TensorGrades.lean) · [Research directions](research-directions.md)
 
 One lattice has two short axes and one long axis. Another has one
 short axis and three long axes. In both, the short axes have length

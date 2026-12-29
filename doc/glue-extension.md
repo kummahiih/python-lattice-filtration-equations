@@ -1,6 +1,6 @@
 # CCXVI — Which block isometries survive enlargement?
 
-[Python](../src/lattice_filtration_equations/glue_extension.py) · [Tests](../tests/test_glue_extension.py) · [Lean](../lean/LatticeFiltration/GlueExtension.lean) · [Research directions](../README.md#research-directions)
+[Python](../src/lattice_filtration_equations/glue_extension.py) · [Tests](../tests/test_glue_extension.py) · [Lean](../lean/LatticeFiltration/GlueExtension.lean) · [Research directions](research-directions.md)
 
 Start with the square lattice, and add half of the first unit vector.
 Reflection in either axis preserves the enlarged lattice.

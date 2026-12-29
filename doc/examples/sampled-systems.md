@@ -1,6 +1,6 @@
 # Sampled systems and digital filters
 
-[Library application examples](../../README.md#library-application-examples) · [Research directions](../../README.md#research-directions) · [Primary sources](../../neighbors.md#sampled-systems-and-digital-filters)
+[Library application examples](../../README.md#library-application-examples) · [Research directions](../research-directions.md) · [Primary sources](../../neighbors.md#sampled-systems-and-digital-filters)
 
 This parallel direction studies category equations through digital
 filters. Which equations have unique signal solutions? Which rewrites
