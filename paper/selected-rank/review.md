@@ -8,6 +8,10 @@ the proofs. The checks below give independent derivations and record
 the limitations that survived revision. No human referee or author
 approval is implied.
 
+The published v2 paper lists the revised readable replacement as pending
+on page 13. The [subsequent build log](https://github.com/kummahiih/grh-lean-selected-rank/blob/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe/results/full.txt) records its successful
+completion through `Main`.
+
 ## Does the sieve really lead to the comparison?
 
 The revision gives a mathematical route to the proof. It makes no claim

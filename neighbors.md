@@ -1110,8 +1110,7 @@ The sharper conditional parameters are outside that source.
 
 ## Comparing at the selected rank
 
-**29 December 2026.** The [journal article](https://certxiv.org/abs/certxiv:2612.00210v1)
-has a [proposed revision](paper/selected-rank/selected-rank.pdf).
+**29 December 2026.** [Journal v2](https://certxiv.org/abs/certxiv:2612.00210v2) · [Published PDF](https://github.com/kummahiih/python-lattice-filtration-equations/blob/87c6d396bdbb19a47c717451716e2ab17a9e35e3/paper/selected-rank/selected-rank.pdf)
 The short comparison now comes first. Page 7 derives nonnegative
 prime charges from the compact clearing certificate. Page 13 separates
 the full builds from the journal replay and reduced checks.
