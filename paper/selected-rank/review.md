@@ -1,6 +1,6 @@
 # Referee checks on the selected-rank paper
 
-[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md) · [Verification record](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/results/lean.txt)
+[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/PROOFS.md) · [Verification record](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/results/lean.txt)
 
 Revised 29 December 2026. This is an internal mathematical review. Separate AI
 reviewers traced the two editions, checked related work and challenged
@@ -207,7 +207,7 @@ of the log weights. The program checks 1,620 coefficients before weighting.
   its prime subset. No charge at a nonprime is assumed nonnegative.
 - Comparing the two v1 snapshots gives differences only in article files.
   Every earlier Lean source at the integration revision is unchanged.
-  The revised readable patch needs its own full check. The new
+  The revised readable patch passed its own full check. The new
   CompactBudget module belongs to the reduced check only.
 - The three arcs splitting at 27, 75 and 123 are in the published
   third edition of the quantum paper, proof of Theorem 6. The translation
@@ -243,5 +243,6 @@ needed when C is retained.
 in the RH proof. The completion coefficient is optimal under the scalar
 hypotheses. Priority and arithmetic optimality remain open. The compact
 replacement and the separate Poincaré application passed the full checks.
-The revised readable replacement still needs an end-to-end pass. The
-verification guide records the scope of each job.
+The revised readable replacement also passed through `Main` with nine
+axiom reports, including the revised inequality and the five public
+conclusions. The verification guide records the scope of each job.
