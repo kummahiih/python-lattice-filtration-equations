@@ -41,7 +41,7 @@
 \newcommand{\rem}{\mathrm{rem}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\joblink}[2]{\href{https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/#1}{#2}}
-\newcommand{\prooflink}[2]{\href{https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/#1}{#2}}
 \newtheoremstyle{result}{6pt}{4pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
 \theoremstyle{result}
 \newtheorem{thm}{Theorem}
@@ -890,7 +890,7 @@ remove the premises of an implication. In particular the real inequalities
 alone neither construct the forms nor prove C.
 
 \sub{Which version was checked?}
-The table separates the default project from additional tests with
+The \prooflink{results/full.txt}{build records} and table separate the default project from additional tests with
 Lean 4.35.0. The letters below denote revisions of
 \code{grh-lean-selected-rank}. Both editions of the arithmetic development
 are fixed at the same revision by the \prooflink{scripts/upstream.sh}{checkout script}.
@@ -918,10 +918,11 @@ Passed with six reports including \code{New.Data.selected\_inequality}.
 This alternative selection proof imports the unmodified readable
 dependencies. It leaves the original final proof in place.\\[5pt]
 \joblink{52420306473/job/162154278021}{Readable replacement}, V &
-At I the proof of admissibility of twist one failed at a
-coprimality goal. At V the patch unfolds \code{TameChar.normQ}.
-The new job was pending on 29 December 2026. Deletion of the seven lemmas
-ending in \code{mainAmount\_nonneg} remains unverified.\\
+Passed through \code{Main}, with nine reports including
+\code{New.star\_inequality} and the five public conclusions.
+Unfolding \code{TameChar.normQ} resolves the failed coprimality
+step at I. The seven sign lemmas ending in
+\code{mainAmount\_nonneg} are absent.\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -929,7 +930,7 @@ ending in \code{mainAmount\_nonneg} remains unverified.\\
 I\quad Initial integration & \code{60678d248a979b33d2c01153b40fb407c83b4549}\\
 P\quad Article v1 links & \code{725798693d7997cc67951f0f37ce80d632d160c8}\\
 V\quad Article v1 replay & \code{e38634f2af87e9525de9690fab08334c81bb32b2}\\
-B\quad Budget proof & \code{f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c}\\
+B\quad Proofs and logs & \code{b738c6420e2011a7289d6441b3a15de5337eaa4b}\\
 Upstream & \code{72fead102f663d5c7a407964a13dc0cf9d977207}
 \end{tabular}
 
@@ -1234,7 +1235,7 @@ the inequality. The subsequent analytic argument is unchanged.
 \pdfbookmark[1]{Proof files and references}{sourceschecks}
 {\noindent\Large\sffamily\bfseries\color{ink}Proof files and reproducible calculations\par}\vspace{5pt}
 The \prooflink{PROOFS.md}{guide} compares the editions line by line. All proof links target\\
-\code{grh-lean-selected-rank}, revision \code{f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c}.
+\code{grh-lean-selected-rank}, revision \code{b738c6420e2011a7289d6441b3a15de5337eaa4b}.
 \sub{From the paper to Lean}
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}X@{}}

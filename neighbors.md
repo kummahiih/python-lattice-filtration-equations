@@ -1114,7 +1114,8 @@ The sharper conditional parameters are outside that source.
 has a [proposed revision](paper/selected-rank/selected-rank.pdf).
 The short comparison now comes first. Page 7 derives nonnegative
 prime charges from the compact clearing certificate. Page 13 separates
-the full builds from the journal replay and reduced checks.
+the full builds from the journal replay and reduced checks. The revised
+readable replacement passed through `Main` without the seven sign lemmas.
 The [route to the proof](paper/selected-rank/README.md#start-with-the-ordered-sieve)
 starts with the [ordered sieve](doc/sieve-family.md#keep-the-prime-test).
 It solves a forward [category equation](paper/category-equations/README.md)
@@ -1125,7 +1126,7 @@ turn the row calculation into a rank and a Gram determinant. The
 then distinguishes the number of new directions from the index paid
 for them. Section 9 uses the same category equation on reduced residue
 classes. Centering the translated hit counts gives the correction in
-the weighted prime sum. The [verification project](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md)
+the weighted prime sum. The [verification project](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/PROOFS.md)
 checks the arithmetic comparison subject to its stated inputs.
 
 **28 December 2026.** The [manuscript](paper/selected-rank/README.md)

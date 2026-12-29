@@ -1,6 +1,6 @@
 # Why the main height cancels
 
-[Paper (19 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md)
+[Paper (19 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/PROOFS.md)
 
 *Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument*
 
@@ -268,33 +268,34 @@ proof of the Riemann hypothesis.
 
 ## From the paper to Lean
 
-The [proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md) collects both comparisons line by line,
+The [proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/PROOFS.md) collects both comparisons line by line,
 the exact assumptions and the locations of the original declarations.
 The paper gives the mathematical definitions. You can read the proof
 without installing Lean or obtaining the sources of the arithmetic development.
 
 | Question | Where to look |
 | --- | --- |
-| Why does the corrected bound have the right sign? | [Readable proof on the selected span](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/SpanFloor.lean) and [compact determinant proof](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/CompactFloor.lean) |
-| Can compact prime charges be negative? | [CompactBudget.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/CompactBudget.lean) proves that each prime charge is nonnegative when twist one has level norm one. Charges at nonprimes may be set to zero. |
-| How does the main height cancel? | [SelectedRank.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/SelectedRank.lean), especially `completion` at $K=0$ |
-| How do the two editions reach the target? | [ReadableBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/ReadableBound.lean), [CompactBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/CompactBound.lean) and [Bounds.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/Bounds.lean) |
-| Can the completion cost be improved from these inputs alone? | [Sharpness.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/Sharpness.lean) |
-| Which assumptions remain? | [Verification scope](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/README.md#what-the-proof-checks-cover) and [full upstream checks](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/README.md#full-upstream-checks) |
+| Why does the corrected bound have the right sign? | [Readable proof on the selected span](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/proofs/SpanFloor.lean) and [compact determinant proof](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/proofs/CompactFloor.lean) |
+| Can compact prime charges be negative? | [CompactBudget.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/proofs/CompactBudget.lean) proves that each prime charge is nonnegative when twist one has level norm one. Charges at nonprimes may be set to zero. |
+| How does the main height cancel? | [SelectedRank.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/proofs/SelectedRank.lean), especially `completion` at $K=0$ |
+| How do the two editions reach the target? | [ReadableBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/proofs/ReadableBound.lean), [CompactBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/proofs/CompactBound.lean) and [Bounds.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/proofs/Bounds.lean) |
+| Can the completion cost be improved from these inputs alone? | [Sharpness.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/proofs/Sharpness.lean) |
+| Which assumptions remain? | [Verification scope](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/README.md#what-the-proof-checks-cover) and [full upstream checks](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/README.md#full-upstream-checks) |
 
-[Sieve.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/Sieve.lean) proves the set equation and the
+[Sieve.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/proofs/Sieve.lean) proves the set equation and the
 weighted coset identity. The paper derives the residue criterion and
-the centered remainder. The [58 short axiom reports](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/results/lean.txt)
+the centered remainder. The [58 short axiom reports](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/results/lean.txt)
 cover twelve default declarations and 46 reports from three reduced
 replays. The two new reports concern compact prime budgets. The journal
 replayed the v1 default targets. Its check does not cover the reduced
 imports.
 
-The [full results](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md#full-checks-at-the-cited-upstream-revision)
-distinguish the successful compact replacement from the separate
-Poincaré application with unmodified readable dependencies. The first
-full readable replacement stopped at the trivial twist. Its revised
-proof still needs a successful full build.
+The [full results](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/PROOFS.md#full-checks-at-the-cited-upstream-revision)
+distinguish three successful tests. Both replacements built through
+`Main`. The revised readable proof removed seven sign lemmas after the
+trivial twist check was fixed. The separate Poincaré application used
+unmodified readable dependencies. The [build records](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/results/full.txt)
+identify the exact versions and axiom lists.
 
 ## Reproduce the examples and the PDF
 
