@@ -1,6 +1,6 @@
 # Research guide
 
-[README](../README.md) · [Research directions](research-directions.md) · [Current priorities](lean-lattice-coverage.md#what-to-process-next) · [Chapter numbers](#chapter-numbers) · [Papers](../paper/README.md) · [Lean scope](#lean-formalization) · [Mind map](#library-mind-map)
+[README](../README.md) · [Documentation index](../INDEX.md) · [API examples](../INDEX.md#api-examples) · [Research directions](research-directions.md) · [Current priorities](lean-lattice-coverage.md#what-to-process-next) · [Chapter numbers](#chapter-numbers) · [Papers](../paper/README.md) · [Lean scope](#lean-formalization) · [Mind map](#library-mind-map)
 
 For the next experiment, check the [continuation prompt](continuation-prompt.md) against recent changes. The [coverage map](lean-lattice-coverage.md) distinguishes results in the original papers from the finite statements proved or tested here.
 
@@ -62,7 +62,7 @@ Read CCX–CCXIII to see how to test proposed stages. CCXIV and CCXV explain two
 
 ## Chapter numbers
 
-The [README](../README.md#research-and-worked-examples-for-human-reasoning) groups examples by task. This table lists the same indexes in order of their first chapter. Later chapters return to earlier topics.
+The [research chapters](../INDEX.md#research-chapters) connect examples by question. The [full list](../INDEX.md#all-markdown-files) links directly to individual chapters. This table orders the topic guides by their first chapter. Later chapters return to earlier topics.
 
 | Topic index | Chapters |
 | --- | --- |

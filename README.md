@@ -8,7 +8,9 @@ Which lattice directions belong together? This Python library computes a **canon
 
 <a name="research-papers"></a>
 
-[Introduction](doc/introduction.md) · [**Research papers**](paper/README.md) · [API examples](#api-examples) · [Research directions](doc/research-directions.md) · [Worked chapters](#research-and-worked-examples-for-human-reasoning) · [Contributor guide](AGENTS.md)
+[**Documentation index**](INDEX.md) · [API examples](INDEX.md#api-examples) · [Research chapters](INDEX.md#research-chapters) · [All Markdown files](INDEX.md#all-markdown-files)
+
+[Introduction](doc/introduction.md) · [Research papers](paper/README.md) · [Research directions](doc/research-directions.md) · [Contributor guide](AGENTS.md)
 
 ## Install and run
 
@@ -37,14 +39,7 @@ C(L0) * C(L1) * C(L2)
 
 `L2` is the stage of rank 3. The labels count stages, and `*` connects successive stages. [Compare three equations](doc/api-examples.md#equations) to see why identical edges can expose different inputs and outputs.
 
-**What if the basis is skew?** The difference of the two basis vectors has squared length 1 and generates the first nonzero stage.
-
-```pycon
->>> line = canonical_filtration([[5, 6], [6, 8]])[1]
->>> print(line.basis, line.det_squared)
-((1, -1),) 1
-
-```
+[Try a skew basis](doc/api-examples.md#a-skew-basis) where the shortest direction is the difference of two basis vectors. The [API examples](INDEX.md#api-examples) link each calculation to the chapter that explains it.
 
 ### Mathematics and exactness
 
@@ -62,21 +57,14 @@ The [original entries](doc/research-directions.md#the-readme-record) and
 
 <a name="library-mind-map"></a>
 
-Start with [Chapter I](doc/worked-lattice-examples.md), [look up a chapter number](doc/research-guide.md#chapter-numbers) or browse the [mind map](doc/research-guide.md#library-mind-map). Each topic index pairs chapters with runnable Python modules.
+Start with [Chapter I](doc/worked-lattice-examples.md), [browse the research chapters](INDEX.md#research-chapters) or [look up a chapter number](doc/research-guide.md#chapter-numbers). The [mind map](doc/research-guide.md#library-mind-map) shows how the library fits together.
 
 ### Library application examples
 
 <a name="music-and-composition"></a>
 <a name="riemann-hypothesis-rhgrh-research-examples"></a>
 
-| Goal | Chapter indexes |
-| --- | --- |
-| Compute a filtration or compare maps | [Filtrations and exact maps](doc/examples/filtrations-and-maps.md) · [Families and symmetry](doc/examples/parametric-families.md) |
-| Solve equations | [Incidence and deduction](doc/examples/incidence-deduction.md) · [Categorical foundations and applications](doc/examples/categorical-foundations.md) |
-| Study distances and cells | [Symbolic geometry](doc/examples/symbolic-lattice-geometry.md) · [Concentration and covering](doc/examples/lattice-concentration.md) |
-| Explore geometric models | [Crystals and quasicrystals](doc/examples/crystals-and-quasicrystals.md) · [Music and composition](doc/examples/music.md) |
-| Connect arithmetic and geometry | [RH/GRH-inspired examples](doc/research-guide.md#riemann-hypothesis-rhgrh-research-examples) |
-| Trace a sampled signal | [Sampling, filters and integral records](doc/examples/sampled-systems.md) |
+Follow [filtrations and exact maps](doc/examples/filtrations-and-maps.md) into [category equations](doc/examples/categorical-foundations.md). The [application index](INDEX.md#library-application-examples) connects the runnable examples across geometry, music, digital filters and arithmetic.
 
 <a name="symbolic-shortest-search-and-benchmarks"></a>
 <a name="symbolic-shortest-path-search"></a>
@@ -89,7 +77,7 @@ Start with [Chapter I](doc/worked-lattice-examples.md), [look up a chapter numbe
 
 These chapters study the mathematics of the [lattice paper](https://github.com/anthropics/formal-math/tree/main/lattices). The library implements neither ML-KEM nor a cryptographic attack.
 
-[Slopes and duality](doc/examples/slopes-and-duality.md) · [Gaussian estimates](doc/examples/gaussian-estimates.md) · [Module lattices](doc/examples/module-lattices.md) · [Flags and tensor powers](doc/examples/flags-and-tensor-powers.md) · [Basis geometry](doc/examples/basis-geometry.md)
+Start with [slopes and duality](doc/examples/slopes-and-duality.md) or [browse all five topic guides](INDEX.md#ml-kem-paper-examples).
 
 ## Tests and verification
 
