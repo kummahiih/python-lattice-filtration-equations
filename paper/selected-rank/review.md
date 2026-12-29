@@ -1,6 +1,6 @@
 # Referee checks on the selected-rank paper
 
-[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md) · [Verification record](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/results/lean.txt)
+[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md) · [Verification record](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/results/lean.txt)
 
 Revised 29 December 2026. This is an internal mathematical review. Separate AI
 reviewers traced the two editions, checked related work and challenged
@@ -190,13 +190,39 @@ places is $-\lvert T_b\rvert/\varphi(q)$. The sign follows by subtracting
 the expected sum. This agrees with a separate expansion of the mean
 of the log weights. The program checks 1,620 coefficients before weighting.
 
+## Checks specific to the revision
+
+- The opening states all three inequalities. The completion theorem
+  restates them with the extra term charged only in the completed
+  lower bound. In the example at the end of §8 one can keep the error
+  positive and still see why the arithmetic lower bound is essential.
+- The compact certificate bounds every finite subsum. At a prime choose
+  the trivial twist and one embedding. Integrality bounds the determinant
+  norm by one. The lower bound forces a nonnegative prime charge. In the
+  reverse direction, extension by zero takes a finite sum to the sum on
+  its prime subset. No charge at a nonprime is assumed nonnegative.
+- Comparing the two v1 snapshots gives differences only in article files.
+  Every earlier Lean source at the integration revision is unchanged.
+  The revised readable patch needs its own full check. The new
+  CompactBudget module belongs to the reduced check only.
+- The three arcs splitting at 27, 75 and 123 are in the published
+  third edition of the quantum paper, proof of Theorem 6. The translation
+  calculation here is separate. The residue-class count in §9.3
+  re-expresses Rubinstein (9.7) and the proof of Holtz, Lemma 4.1.
+  Banks uses the centered estimate just before (8.3).
+- In Banks the squared norm and index are in Theorem 7.1, the rank in
+  Theorem 7.2 and the completed lower bound in Theorem 7.3. Proposition
+  8.1 enlarges the positive term before division. Rubinstein (9.16)
+  retains the selected rank in one error term. This explains the different
+  old constants on page 8. Both calculations assume the sign of the height.
+
 ## Prior work and disposition
 
 Nelson’s Theorem 5.4.3 already gives the independent-family determinant
 bound. His hint to Problem 42.1.5 uses positivity of the main height.
 The present comparison uses the former at the latter step. The example
-of Rozsavolgyi with Claude in Workshop 5 is a special case of the scalar
-counterexample. Both precedents are now credited in the paper.
+of Rozsavolgyi with Claude in Workshop 5 tests a different omitted
+hypothesis. Its numbers give the first instance of our scalar family. Both precedents are now credited in the paper.
 
 The [bibliography](references.bib) lists the papers used for comparison
 and the two published sieve examples. Banks's Theorems 7.1–7.3 give

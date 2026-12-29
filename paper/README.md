@@ -10,6 +10,7 @@ Each title links to the journal article. The PDF and Zenodo links open the same 
 
 | Article | PDF | Zenodo DOI | Code |
 | --- | --- | --- | --- |
+| [Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument](https://certxiv.org/abs/certxiv:2612.00210v1) | [v1](https://certxiv.org/pdf/certxiv:2612.00210v1.pdf) | — | [Lean 4](https://github.com/kummahiih/grh-lean-selected-rank/tree/e38634f2af87e9525de9690fab08334c81bb32b2) |
 | [Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades](https://certxiv.org/abs/certxiv:2612.00183v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00183v2.pdf) | [v2](https://doi.org/10.5281/zenodo.25693330) | [Lean 4](https://github.com/kummahiih/tensor-cascade-obstructions/tree/4f97313daf4a30ddcd1b557a48491f3ec37b88ab) |
 | [Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](https://certxiv.org/abs/certxiv:2612.00067v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00067v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517259) | [Lean 4](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5) |
 | [Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants](https://certxiv.org/abs/certxiv:2612.00054v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00054v2.pdf) | [v3](https://doi.org/10.5281/zenodo.24988676) | [Python](https://github.com/kummahiih/online-word-lattice-verification/tree/da1286352aacd66cb896fe2a86dc48ab40957958) |
@@ -18,7 +19,7 @@ Each title links to the journal article. The PDF and Zenodo links open the same 
 | [Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](https://certxiv.org/abs/certxiv:2612.00128v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00128v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517082) | [Lean 4](https://github.com/kummahiih/prime-sieve-functions/tree/2139568cdf086313be0a2c6f37333c6ac2a94167) |
 | [Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00131v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25693319) | [Lean 4](https://github.com/kummahiih/quantum-sieve-verification/tree/723a530f8e72829809d457c7481656d7cbb1c451) |
 
-certXiv awarded **TCB-0** for kernel-checked Lean proofs in six papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
+certXiv awarded **TCB-0** for kernel-checked Lean proofs in seven papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
 
 <a name="related-manuscripts"></a>
 <a name="collection-draft"></a>
@@ -32,7 +33,6 @@ Each title opens a PDF in this repository. The collection draft *Category equati
 
 | Manuscript | Files | Worked examples |
 | --- | --- | --- |
-| [Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument](selected-rank/selected-rank.pdf) | [Source and checks](selected-rank/README.md) · [Review](selected-rank/review.md) | [Sieve and category equation](selected-rank/README.md#start-with-the-ordered-sieve) · [CCXXV](../doc/gram-floor.md) · [Both editions](../research/upstream/editions.md) |
 | [Category equations and their roots](category-equations/category-equations.pdf) | [Source and build](category-equations/README.md) | [CCIV](../doc/category-equation-roots.md) · [Root checks](category-equations/root_replay.py) |
 | [Finite-list recovery from a rational observation](tied-roots/tied-roots.pdf) | [LaTeX](tied-roots/tied-roots.tex) · [Guide](tied-roots/README.md) | [CCVI](../doc/tied-roots.md) · [Record codec](tied-roots/integrity.py) · [Assignment decoder](tied-roots/incidence.py) |
 | [Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres](sieve-certificates/sieve-certificates.pdf) | [Source and checks](sieve-certificates/README.md) · [Notes](sieve-certificates/certxiv.md) | [Checksum](sieve-certificates/README.md#try-a-checksum) · [Lean proofs](https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8) |
@@ -57,6 +57,12 @@ For a specific edition, use a **version DOI** from the [published papers](#publi
 Zenodo numbers editions independently. For word lattices, Zenodo v3 matches certXiv v2 and Zenodo v2 matches certXiv v1. For ordered prime sieves, Zenodo v1 matches certXiv v3.
 
 ## Sources and examples
+
+### Cancelling the main height at the selected rank
+
+[Journal v1](https://certxiv.org/abs/certxiv:2612.00210v1) · [Proposed revision](selected-rank/selected-rank.pdf) · [Source and checks](selected-rank/README.md) · [Review](selected-rank/review.md)
+
+The [sieve and category equation](selected-rank/README.md#start-with-the-ordered-sieve) explain what a new row contributes. See [CCXXV](../doc/gram-floor.md) and the [comparison of both editions](../research/upstream/editions.md). The revision distinguishes the default journal replay from the reduced determinant tests and full builds.
 
 ### Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades
 
