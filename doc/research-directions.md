@@ -1,6 +1,6 @@
 # Research directions
 
-[README](../README.md) · [Documentation index](../INDEX.md) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
+[README](../README.md) · [Documentation index](../INDEX.md) · [Next direction](#next-research-direction) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
 
 The vectors `(1, 1)` and `(1, −1)` each generate every integer point on
 their own line. Together they reach exactly the points whose two
@@ -13,6 +13,122 @@ is a quarter of the **previous** input difference. At every earlier
 tick the difference must therefore be divisible by four. The
 [full sections problem](full-sections.md) and the filter share a
 lattice, but the filter also has a clock.
+
+## Next research direction
+
+### Excess entropy and canonical filtrations of observation lattices
+
+Toss a fair coin once to choose **even** or **odd**. At each tick draw
+a fresh pair of bits uniformly from the chosen parity class. A single
+pair looks like two independent fair bits. Yet after seeing the first
+pair you can predict the parity of every later pair. Tossing the
+coin at every tick gives the same one-pair distribution and removes
+that one bit of memory.
+
+The two classes are the cosets of the same-parity lattice above,
+viewed modulo two.
+**How many coordinates must we observe to recover each bit of shared
+information? Can the canonical stages tell us which coordinates to keep?**
+
+[Pauli Rikula’s thesis](../neighbors.md#excess-entropy-and-observation-lattices)
+calls excess entropy *ylijäämäentropia*. Write $H_n$ for the entropy in
+bits of $n$ consecutive observations. Definitions 3.6.6–3.6.7 give
+
+```math
+h_\mu=\lim_{n\to\infty} H_n/n,
+\qquad E=\lim_{n\to\infty}(H_n-nh_\mu).
+```
+
+The entropy rate is the slope of the asymptotic line. When finite,
+the excess entropy is its intercept. In the coin example $H_n=n+1$
+for $n\ge1$. The first pair gives the parity and one fresh bit.
+Every later pair adds one fresh bit.
+
+#### Draw the coset once
+
+Take the [lattice of integer scores](record-torsion.md) $M$ of finite
+index in $\mathbb Z^d$. Choose a positive integer $m$ with
+$m\mathbb Z^d\subseteq M$. Work in the finite group
+$G=(\mathbb Z/m\mathbb Z)^d$ with subgroup $B=M/m\mathbb Z^d$.
+Choose one hidden coset uniformly in $Q=G/B$. Conditional on that
+choice, draw independently and uniformly from it at every tick.
+
+One observation identifies the coset. Given the coset, there are
+$|B|^n$ equally likely blocks of length $n$. The chain rule
+therefore gives, for $n\ge1$,
+
+```math
+H_n=\log_2|Q|+n\log_2|B|,
+\qquad h_\mu=\log_2|B|,
+\qquad E=\log_2[\mathbb Z^d:M].
+```
+
+For a nonuniform prior the intercept becomes the entropy of the
+chosen coset. A prescribed coset gives zero. Resampling the coset
+independently at each tick also gives zero. The index alone cannot
+specify a process. [Two-part minimum description length (MDL)](../neighbors.md#excess-entropy-and-observation-lattices)
+also charges for describing the model if the reader does not know it.
+
+#### Three bits on 37 records
+
+Take three copies of the [16-triple support](record-torsion.md#equal-histograms-can-hide-different-canonical-ranks-on-21-records).
+Each pair of copies shares four triples and only `100` belongs to all
+three. Build the indicator matrix with one row per triple and one
+column per tagged pair. Its Smith factors check the quotient for this
+example. Whether fewer records suffice is a separate question.
+
+```pycon
+>>> from sympy import Matrix, ZZ
+>>> from sympy.matrices.normalforms import invariant_factors
+>>> P = "100 110 200 210 001 011 101 121 211 221 002 012 112 122 202 222".split()
+>>> def copy(f, g, h):
+...     return {f[int(a)] + g[int(b)] + h[int(c)] for a, b, c in P}
+>>> A, B, C = set(P), copy("103", "023", "310"), copy("213", "130", "203")
+>>> len(A & B), len(A & C), len(B & C), sorted(A & B & C)
+(4, 4, 4, ['100'])
+>>> records = sorted(A | B | C)
+>>> def pairs(t):
+...     return {(i, t[:i] + t[i+1:]) for i in range(3)}
+>>> labels = sorted(set().union(*(pairs(t) for t in records)))
+>>> matrix = Matrix([[int(e in pairs(t)) for e in labels] for t in records])
+>>> factors = [abs(x) for x in invariant_factors(matrix, domain=ZZ)]
+>>> matrix.shape, factors == [1]*34 + [2]*3
+((37, 48), True)
+
+```
+
+Here each observation is a complete **binary score table** on the
+37 triples. The three independent parity checks give eight cosets,
+each with $2^{34}$ tables. Taking $m=2$ gives $H_n=34n+3$. The
+hidden choice survives across time even though any one table is
+uniform over all $2^{37}$ possibilities.
+
+#### What survives a restricted view?
+
+Keep the same coordinate set $J$ at every tick. Projection $\pi_J$
+sends a uniform coset to a uniform coset of $\pi_J B$ because all
+fibers have equal size. The projected hidden class is itself uniform.
+Repeating the calculation gives
+
+```math
+E_J=\log_2[\pi_J G:\pi_J B].
+```
+
+Start with the [two 21-record supports](record-torsion.md#equal-histograms-can-hide-different-canonical-ranks-on-21-records).
+Both have one shared bit. To see it we must keep every coordinate in
+the parity check, since any omitted bit there can complete either
+parity. The smallest views have sizes 16 and 18. The first canonical
+stages have ranks 5 and 3, precisely the numbers of coordinates we
+can drop in these two cases.
+
+**Next experiment.** With several checks, find the smallest view
+retaining at least $j$ bits for each $j$. Compare these sizes with
+the codimensions of canonical stages in the unit coordinate metric.
+Can two supports have the same quotient and canonical ranks but
+different smallest views? Try arbitrary subsets first, then contiguous
+windows in a stated record order. The thesis varies window length
+along a sequence. Here the number of ticks and the number of visible
+coordinates are separate variables.
 
 ## How the questions connect
 

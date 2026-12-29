@@ -1,5 +1,19 @@
 # Research continuation prompt
 
+## Excess entropy and observation lattices
+
+**30 December 2026.** [Next research direction](research-directions.md#next-research-direction)
+· [Thesis and related sources](../neighbors.md#excess-entropy-and-observation-lattices)
+· [Integer score lattices](record-torsion.md)
+
+Start with the two 21-record examples and the 37-record construction.
+For a fixed view, compare the projected index with a direct count of
+observable parity checks. Include both a single random coset reused
+over time and independent resampling as a control. For several checks,
+test whether the smallest views retaining successive bits can be
+chosen nested. Keep the coordinate order explicit for sliding windows.
+Record a counterexample if the canonical stages miss a threshold.
+
 ## Checking the two final comparisons
 
 **29 December 2026.** Start with [published v2](https://certxiv.org/abs/certxiv:2612.00210v2),
