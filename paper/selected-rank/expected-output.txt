@@ -1,7 +1,10 @@
 Sieve through 12: row 2 retains [4, 6, 8, 10, 12], row 3 adds [9]
 Label equation: 4096 candidates, 8 subsets of row 3, unique root {9}
+Surviving arrow 3 -> 9, quotient rank gain of e9 and e9 + e6 = 1
+Site scan: D=150, repeated [0, 0, 1, 2, 2], tr(S^2)=40, overlaps with the first two rows [1, 2, 1]
 Five shifts: gains [6, 6, 5, 4, 4], 30 occurrences, rank 25, Gram determinant 32
 Sites 27 and 75: commuting inclusions, indices 2 * 3 = 6, cleared Gram determinant 1
+Residue correction: 1620 coefficients, q=3, N=9, nu=4,3,2,7 give 1/4, 7/10, 6/5, 3/70
 Plane in Z^3: I=6, Gram determinant=1/36, corrected=1
 Scalar data: 12636 cases, 612 equalities
 Counterexamples without the floor: all 1 <= M < D <= 12

@@ -52,6 +52,39 @@ The projector calculation chooses edges before forming the positive
 category expression. It introduces no subtraction inside the term.
 Take the symmetric closure for the walk.
 
+### Check the surviving row with a category equation
+
+With the project installed, use the actual terms on the 12 labels.
+The second test removes everything new from the trial set, leaving
+exactly its overlap with row 2. Compare the unique root with the row
+returned by the ordered sieve. The [selected-rank paper](../paper/selected-rank/README.md)
+gives a second, independent implementation using only the Python
+standard library.
+
+```pycon
+>>> from itertools import combinations
+>>> from lattice_filtration_equations.categorical_foundations import Frame
+>>> from lattice_filtration_equations.semantics import context_equal
+>>> from lattice_filtration_equations.sieve_family import stage_rows
+>>> frame = Frame(range(1, 13))
+>>> C = frame.C
+>>> rows = stage_rows(12, 0)
+>>> A, B = C(*rows[2]), C(*rows[3])
+>>> def root(labels):
+...     X = C(*labels)
+...     errors = (X - B) + (X - (X - A)) + (B - (A + X))
+...     return context_equal(errors, C())
+>>> trials = (s for k in range(13) for s in combinations(frame.labels, k))
+>>> solutions = [s for s in trials if root(s)]
+>>> solutions
+[(9,)]
+>>> frozenset(solutions[0]) == stage_rows(12, 3)[3]
+True
+>>> frame.state(C(3) * C(9)).edges
+frozenset({(3, 9)})
+
+```
+
 ## Read the probabilities from the lattice
 
 Sample $k$ independent stationary walks at one instant and condition on

@@ -1,6 +1,6 @@
-# Referee checks on the selected-rank draft
+# Referee checks on the selected-rank paper
 
-[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Source comparison](../../research/upstream/editions.md) · [Verification record](../../research/upstream/selected-replay.md)
+[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md) · [Verification record](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/results/lean.txt)
 
 Revised 29 December 2026. This is an internal mathematical review. Separate AI
 reviewers traced the two editions, checked related work and challenged
@@ -17,10 +17,10 @@ separate exact identifications from changes of model.
 - **Ordered sieve.** The equation uses flat terms. On every label the
   three tests exclude an outside choice, a repeated choice and an
   omitted new target. This forces the difference of the two rows.
-  The [term calculation](README.md#run-the-category-equation) agrees
+  The [term calculation](verify.py) agrees
   with the independent set enumeration on all 4,096 possible trials.
-  It is a forward pruning problem. The earlier inverse problem of
-  recovering parents from stationary probabilities has different roots.
+  The trial is accepted only if both exposed label sets and the arrow set
+  are empty. This is the forward problem of pruning a row.
 - **Linear selection.** On axes, projecting away the old span is exactly
   deletion of old coordinates. For general vectors, distinct candidates
   can have the same class. The basis in the quotient need not be unique.
@@ -43,8 +43,8 @@ separate exact identifications from changes of model.
 - **Arithmetic.** The sieve gives neither the estimate on prime sums
   nor the near-spanning threshold. The new determinant inequality
   concerns a selected family under the hypotheses of §3. Only C uses
-  completion in the short comparison. No extra Lean verification of
-  the new illustrations is claimed.
+  completion in the short comparison. The default Lean build includes five finite
+  sieve lemmas. The Gram projection argument is a written proof.
 
 ## Is the extra inequality doing real work?
 
@@ -161,14 +161,47 @@ elaboration of either adapter would give no check of the other.
   Changing the stopping point requires the intermediate comparison,
   since the final rank need no longer satisfy the stated C.
 
+## How do the projections and prime weights enter?
+
+The estimate in §9.1 requires two assumptions. Cauchy–Schwarz bounds the
+mean squared projection by $n\sqrt{\alpha(1+\varepsilon)}$. On the preimage
+of the old span, projecting to the old span and projecting to the target
+agree. The assumed lower bound on squared length there contributes exactly
+one further $\varepsilon n$ to the upper bound on the preimage dimension.
+Arithmetic estimates are still needed to meet both assumptions.
+
+In §9.2 reduction of unit classes modulo $q$ is a homomorphism. Its
+kernel is the set of top places. Multiplication by a unit carries this
+kernel bijectively to one coset. A positive integer congruent to one
+modulo $q$ is a unit modulo $N$ since both moduli have the same prime
+divisors. Nonunits have been assigned the identity, which differs from
+minus one since $q\gt2$. Thus the correction counts each designated
+place exactly once or counts none. Only the nominal weight enters this
+count. For the constant, the logarithmic derivative of the regularized
+zeta function at one is Euler's constant. The remaining shift by minus
+one is part of the normalization.
+
+In the modulus-nine example the four rows give coefficients
+$6/5$, $7/10$, $1/4$ and $3/70$ before weighting. Multiplying by
+the prime weight kills the row for 4 because 4 is a square modulo 11.
+The row for 7 has weight $2\log 7$. In the centered identity, the
+coefficient of $\log(x/x_1)$ after multiplying by the number of top
+places is $-\lvert T_b\rvert/\varphi(q)$. The sign follows by subtracting
+the expected sum. This agrees with a separate expansion of the mean
+of the log weights. The program checks 1,620 coefficients before weighting.
+
 ## Prior work and disposition
 
-The [annotated sources](../../neighbors.md#comparing-at-the-selected-rank)
-and [line references](../../research/upstream/editions.md) identify
-the antecedents. The fifteen bibliography entries use the versions in
-the manuscript. In particular Banks gives the mixed determinant,
-Nelson gives a model lower bound, and the previous two project
-chapters contain selection and sign-free comparison. Brox's terminal
+Nelson’s Theorem 5.4.3 already gives the independent-family determinant
+bound. His hint to Problem 42.1.5 uses positivity of the main height.
+The present comparison uses the former at the latter step. The example
+of Rozsavolgyi with Claude in Workshop 5 is a special case of the scalar
+counterexample. Both precedents are now credited in the paper.
+
+The [bibliography](references.bib) lists the papers used for comparison
+and the two published sieve examples. Banks's Theorems 7.1–7.3 give
+the readable hypotheses. The compact bounds and the optional intermediate
+estimates are separately stated assumptions. Brox's terminal
 identity implies the displayed adjoint identity by taking the
 adjoint product and dividing by the squared modulus of the scalar.
 Taking determinants on the selected span gives the ratio in §8.
@@ -176,8 +209,9 @@ The integral, operator and signed estimates would still need proof.
 Holtz also separates the signed arithmetic input. Neither route is
 needed when C is retained.
 
-**Recommendation.** Circulate for specialist comment as an expository
-simplification after author review. The scalar completion coefficient
-is optimal under the stated assumptions. Priority and arithmetic
-optimality are open. A claim of a shorter formally checked upstream
-development must wait for both full builds and downstream checks.
+**Assessment.** This is an expository simplification of the last comparison
+in the RH proof. The completion coefficient is optimal under the scalar
+hypotheses. Priority and arithmetic optimality remain open. The compact
+replacement and the separate Poincaré application passed the full checks.
+The revised readable replacement still needs an end-to-end pass. The
+verification guide records the scope of each job.
