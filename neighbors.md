@@ -1118,7 +1118,9 @@ probabilities is a separate inverse question. The [five period shifts](doc/orbit
 turn the row calculation into a rank and a Gram determinant. The
 [inclusion triangle](doc/shared-obstructions.md#execute-the-inclusion-triangle)
 then distinguishes the number of new directions from the index paid
-for them. The [verification project](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/PROOFS.md)
+for them. Section 9 uses the same category equation on reduced residue
+classes. Centering the translated hit counts gives the correction in
+the weighted prime sum. The [verification project](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md)
 checks the arithmetic comparison subject to its stated inputs.
 
 **28 December 2026.** The [manuscript](paper/selected-rank/README.md)
@@ -1147,7 +1149,9 @@ ambient dimension. The scalar equality case need not be arithmetic.
   (7)–(12), treats arbitrary rank with additional signed estimates.
   The observation about selecting columns on p. 6 does not by itself
   give the precise threshold used in the original Theorem C.
-- [Nelson, GRH 7](https://ultronozm.github.io/grh-workbook/20261126T030100--a-twist-for-each-prime__workbook.html),
+- [Nelson, GRH 5, Theorem 5.4.3](https://ultronozm.github.io/grh-workbook/tag/227E.html)
+  gives the untwisted Gram bound itself.
+  [GRH 7](https://ultronozm.github.io/grh-workbook/20261126T030100--a-twist-for-each-prime__workbook.html),
   Problem 7.3.7, gives a model for the zero lower bound.
   [GRH 42](https://ultronozm.github.io/grh-workbook/20261126T031100--theorem-c-and-the-main-inequality__workbook.html),
   Problems 42.1.4–5, uses the sign. See also

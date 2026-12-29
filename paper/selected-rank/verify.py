@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from fractions import Fraction as Q
 from itertools import product
-from math import ceil, prod
+from math import ceil, gcd, prod
 
 
 def require(condition):
@@ -47,6 +47,49 @@ def errors(A, B, X):
     return (X - B) + (X - (X - A)) + (B - (A + X))
 
 
+def scan_shifts(rows):
+    """Scan 150-dimensional unit vectors, independently of set subtraction."""
+    D = 150
+    axes = [tuple(int(i == j) for i in range(D)) for j in range(D)]
+    basis, covered = [], set()
+    repeats, gains = [], []
+    for row in rows:
+        # A proposed axis projects onto the current orthonormal basis with
+        # squared length either 1 (already present) or 0 (a new pivot).
+        pivots = []
+        for site in row:
+            axis = axes[site]
+            projected = sum(inner(axis, v)**2 for v in basis)
+            require(projected in (0, 1))
+            if projected == 0:
+                pivots.append(site)
+                basis.append(axis)
+        A, B, X = C(*covered), C(*row), C(*pivots)
+        require(X == B - A and errors(A, B, X) == C())
+        covered.update(row)
+        require(len(basis) == len(covered))
+        repeats.append(len(row) - len(pivots))
+        gains.append(len(pivots))
+    require(repeats == [0, 0, 1, 2, 2] and gains == [6, 6, 5, 4, 4])
+
+    # S is diagonal in site coordinates. Count ordered row pairs as a
+    # separate check on the sum of squares of its diagonal entries.
+    blocks = [set(row) for row in rows]
+    diagonal = [sum(x in block for block in blocks) for x in range(D)]
+    trace2 = inner(diagonal, diagonal)
+    require(trace2 == sum(len(A & B) for A in blocks for B in blocks) == 40)
+    require(sum(diagonal) == 30 and sum(x > 0 for x in diagonal) == len(basis) == 25)
+    require(ceil(Q(sum(diagonal)**2, trace2)) == 23)
+
+    # Compare each remaining row with the *same* first two rows.
+    old = blocks[0] | blocks[1]
+    overlaps = [len(old & block) for block in blocks[2:]]
+    require(overlaps == [1, 2, 1] and Q(sum(overlaps), len(overlaps)) == Q(4, 3))
+    require(max(len(block - old) for block in blocks[2:]) >= 5)
+    print(f"Site scan: D={D}, repeated {repeats}, tr(S^2)={trace2}, "
+          f"overlaps with the first two rows {overlaps}")
+
+
 def sieve():
     # Compute the targets of the two proper-divisor rows before pruning.
     row2, row3 = (set(range(2*p, 13, p)) for p in (2, 3))
@@ -89,7 +132,9 @@ def sieve():
     print("Surviving arrow 3 -> 9, quotient rank gain of e9 and e9 + e6 = 1")
 
     sites = (27, 75, 123, 5, 55, 95)
-    shifts = [{(x + 30*t) % 150 for x in sites} for t in range(5)]
+    rows = [tuple((x + 30*t) % 150 for x in sites) for t in range(5)]
+    scan_shifts(rows)
+    shifts = [set(row) for row in rows]
     # The least prime factor is unchanged by each shift of these six sites.
     for x in sites:
         p = 3 if x in (27, 75, 123) else 5
@@ -121,6 +166,45 @@ def sieve():
     print(f"Five shifts: gains {gains}, {len(occurrences)} occurrences, "
           f"rank {len(columns)}, Gram determinant {prod(diagonal)}")
     return columns[27], columns[75]
+
+
+def residue_correction():
+    """Check each coefficient before multiplying by the prime weight."""
+    a, x, x1 = 90, 5, 10
+    count, example = 0, {}
+    for q, N in ((3, 9), (6, 18), (5, 5)):
+        top = tuple(t for t in range(1, N, q) if gcd(t, N) == 1)
+        for bits in product((0, 1), repeat=len(top)):
+            special = {(-t) % N for t, bit in zip(top, bits) if bit}
+            A = C(*special)
+            for nu in range(1, a + 1):
+                # Nonunits act by the identity. Compute the original sum
+                # directly over places, preserving multiplicities.
+                factor = -nu if gcd(nu, N) == 1 else 1
+                image = tuple((factor*t) % N for t in top)
+                direct = sum(max(0, Q(a, nu) - Q(a, x if t in special else x1))
+                             for t in image) / Q(a)
+
+                # The row equation leaves the default places. Its
+                # complement in the row consists of the hits.
+                B = C(*image)
+                default = B - A
+                hits = B - default
+                require(errors(A, B, default) == C() and len(B.left) == len(top))
+                require(hits == (A if nu % q == 1 else C()))
+                u, u1 = (max(0, Q(1, nu) - Q(1, z)) for z in (x, x1))
+                require(direct == len(default.left)*u1 + len(hits.left)*u)
+                correction = len(special)*(u - u1) if nu % q == 1 else 0
+                require(direct == len(top)*u1 + correction)
+                if (q, N) == (3, 9) and special == {2, 8} and nu in (4, 3, 2, 7):
+                    require(top == (1, 4, 7))
+                    example[nu] = (image, direct)
+                count += 1
+    require(example == {4: ((5, 2, 8), Q(1, 4)), 3: ((1, 4, 7), Q(7, 10)),
+                        2: ((7, 1, 4), Q(6, 5)), 7: ((2, 8, 5), Q(3, 70))})
+    values = ", ".join(str(example[nu][1]) for nu in (4, 3, 2, 7))
+    print(f"Residue correction: {count} coefficients, "
+          f"q=3, N=9, nu=4,3,2,7 give {values}")
 
 
 def triangle(u, v):
@@ -223,6 +307,7 @@ def reserves():
 
 if __name__ == "__main__":
     triangle(*sieve())
+    residue_correction()
     lattice()
     scalars()
     reserves()

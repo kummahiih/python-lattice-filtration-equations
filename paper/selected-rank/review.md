@@ -1,6 +1,6 @@
-# Referee checks on the selected-rank draft
+# Referee checks on the selected-rank paper
 
-[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/PROOFS.md) · [Verification record](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/results/lean.txt)
+[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md) · [Verification record](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/results/lean.txt)
 
 Revised 29 December 2026. This is an internal mathematical review. Separate AI
 reviewers traced the two editions, checked related work and challenged
@@ -43,8 +43,8 @@ separate exact identifications from changes of model.
 - **Arithmetic.** The sieve gives neither the estimate on prime sums
   nor the near-spanning threshold. The new determinant inequality
   concerns a selected family under the hypotheses of §3. Only C uses
-  completion in the short comparison. No extra Lean verification of
-  the new illustrations is claimed.
+  completion in the short comparison. The default Lean build includes five finite
+  sieve lemmas. The Gram projection argument is a written proof.
 
 ## Is the extra inequality doing real work?
 
@@ -181,7 +181,22 @@ count. For the constant, the logarithmic derivative of the regularized
 zeta function at one is Euler's constant. The remaining shift by minus
 one is part of the normalization.
 
+In the modulus-nine example the four rows give coefficients
+$6/5$, $7/10$, $1/4$ and $3/70$ before weighting. Multiplying by
+the prime weight kills the row for 4 because 4 is a square modulo 11.
+The row for 7 has weight $2\log 7$. In the centered identity, the
+coefficient of $\log(x/x_1)$ after multiplying by the number of top
+places is $-\lvert T_b\rvert/\varphi(q)$. The sign follows by subtracting
+the expected sum. This agrees with a separate expansion of the mean
+of the log weights. The program checks 1,620 coefficients before weighting.
+
 ## Prior work and disposition
+
+Nelson’s Theorem 5.4.3 already gives the independent-family determinant
+bound. His hint to Problem 42.1.5 uses positivity of the main height.
+The present comparison uses the former at the latter step. The example
+of Rozsavolgyi with Claude in Workshop 5 is a special case of the scalar
+counterexample. Both precedents are now credited in the paper.
 
 The [bibliography](references.bib) lists the papers used for comparison
 and the two published sieve examples. Banks's Theorems 7.1–7.3 give
@@ -194,8 +209,9 @@ The integral, operator and signed estimates would still need proof.
 Holtz also separates the signed arithmetic input. Neither route is
 needed when C is retained.
 
-**Recommendation.** Circulate for specialist comment as an expository
-simplification after author review. The scalar completion coefficient
-is optimal under the stated assumptions. Priority and arithmetic
-optimality are open. A claim of a shorter formally checked upstream
-development must wait for both full builds and downstream checks.
+**Assessment.** This is an expository simplification of the last comparison
+in the RH proof. The completion coefficient is optimal under the scalar
+hypotheses. Priority and arithmetic optimality remain open. The compact
+replacement and the separate Poincaré application passed the full checks.
+The revised readable replacement still needs an end-to-end pass. The
+verification guide records the scope of each job.

@@ -1,10 +1,16 @@
 # Why the main height cancels
 
-[Paper (14 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/PROOFS.md)
+[Paper (16 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md)
 
 *Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument*
 
-Pauli Rikula · Research draft, 29 December 2026
+Pauli Rikula · 29 December 2026
+
+**This paper simplifies the final comparison in the shortened Alpöge–Claude
+proof of the Riemann hypothesis.** One edition estimates the sign of the
+main height. The other estimates how big a term containing that height
+can be. Both can use the same short comparison without either estimate.
+Theorems A, B and C still do the arithmetic work.
 
 The first four pages follow a calculation from the ordered prime sieve
 to a bound on a sum over primes. To follow the mathematics, [start with
@@ -31,8 +37,8 @@ Read pages 1–4 in order. The first page solves the category equation.
 The second explains why selection among vectors means taking a basis
 modulo the old span. The third measures the cost of clearing denominators.
 The fourth puts rank and cost together. For the exact assumptions, use
-§§2–3. The last two mathematical pages give the overlap calculation and
-the definition of the weighted prime sum.
+§§2–3. Pages 12–15 connect the sieve to the arithmetic forms, then to the
+weighted prime sum.
 
 ## Start with the ordered sieve
 
@@ -95,8 +101,18 @@ vectors from the row whose classes form a basis of that row’s image in
 the quotient. These vectors cover all the new directions that row can
 supply. We keep the original short vectors. In the RH argument each
 translate offers a row of forms.
-Section 9 shows how an average overlap can identify a useful row even
-when we cannot list all the overlaps.
+
+Page 12 gives a rule we can actually run. Project each candidate onto
+the space perpendicular to everything we have kept. A zero result means
+it is already covered. Otherwise keep the original candidate and update
+the span before testing the next one. On distinct coordinate axes this
+is the same decision as solving the category equation.
+
+Why keep the original vector? Even the projection of $(1,0)$ perpendicular
+to $(1,1)$ is $(1/2,-1/2)$. It can introduce denominators. The available
+arithmetic estimates cover the original vectors. Each nonzero squared
+residual length tells us how much the Gram determinant grows. Section 9.1
+uses an average overlap to find a useful row.
 
 ## Why keep the repeated entries?
 
@@ -191,18 +207,23 @@ $0\le V+2\delta=W$.
 
 ## What does the sieve have to do with the prime sum?
 
-Return to the row calculation. In the first example, every target is
-tested to see whether an earlier row has reached it. On page 13 the
-objects being counted are residue classes. Each place starts with a
-default weight. Only the places in one designated set get a different
-weight.
+The same equation from row 3 appears in the prime sum on pages 14–15.
+The roles of the sets change. The row now consists of residue classes,
+and the set of places with a special weight stays fixed. The root is
+the part of the row that keeps the default weight.
 
-For each integer in the prime sum, multiplication moves the starting
-places into one residue class. Either that class contains the entire
-designated set or it misses the set. Section 9.2 counts the changed
-weights exactly and writes the prime sum as a default term plus a
-correction. This counting argument explains the shape of the remainder.
-Bounding it still needs the arithmetic hypotheses on page 5.
+For instance, take the three classes 1, 4 and 7 modulo 9. Give 2 and 8
+a special weight. Multiplication by $-7$ sends the three classes to
+2, 8 and 5. The category equation leaves **5** with the default weight.
+The other two entries get the special weight. With the cutoffs 5 and 10
+in the example, those two contributions vanish. The one left over gives
+$1/7-1/10=3/70$ before multiplication by the prime weight.
+
+This calculation explains the correction term. Start by counting every
+place at its default weight and add the difference only on the hits.
+The hits occur in a specific residue class. Summing and subtracting the
+expected value gives precisely the remainder bounded in Section 4.
+That bound is the input to the next analytic step of the RH proof.
 
 ## The cancellation in one line
 
@@ -253,32 +274,36 @@ proof of the Riemann hypothesis.
 
 ## From the paper to Lean
 
-The [proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/PROOFS.md) collects both comparisons line by line,
+The [proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md) collects both comparisons line by line,
 the exact assumptions and the locations of the original declarations.
 The paper gives the mathematical definitions. You can read the proof
 without installing Lean or obtaining the sources of the arithmetic development.
 
 | Question | Where to look |
 | --- | --- |
-| Why does the corrected bound have the right sign? | [Readable proof on the selected span](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/proofs/SpanFloor.lean) and [compact determinant proof](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/proofs/CompactFloor.lean) |
-| How does the main height cancel? | [SelectedRank.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/proofs/SelectedRank.lean), especially `completion` at $K=0$ |
-| How do the two editions reach the target? | [ReadableBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/proofs/ReadableBound.lean), [CompactBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/proofs/CompactBound.lean) and [Bounds.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/proofs/Bounds.lean) |
-| Can the completion cost be improved from these inputs alone? | [Sharpness.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/proofs/Sharpness.lean) |
-| Which assumptions remain? | [Verification scope](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/README.md#what-the-proof-checks-cover) and [full upstream checks](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/README.md#full-upstream-checks) |
+| Why does the corrected bound have the right sign? | [Readable proof on the selected span](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/SpanFloor.lean) and [compact determinant proof](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/CompactFloor.lean) |
+| How does the main height cancel? | [SelectedRank.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/SelectedRank.lean), especially `completion` at $K=0$ |
+| How do the two editions reach the target? | [ReadableBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/ReadableBound.lean), [CompactBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/CompactBound.lean) and [Bounds.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/Bounds.lean) |
+| Can the completion cost be improved from these inputs alone? | [Sharpness.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/Sharpness.lean) |
+| Which assumptions remain? | [Verification scope](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/README.md#what-the-proof-checks-cover) and [full upstream checks](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/README.md#full-upstream-checks) |
 
-Sections 8 and 9 distinguish the written proofs from the Lean checks. The sieve
-examples use exact Python calculations. The determinant proofs in this
-repository use reduced imports. The [51 axiom reports](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/results/lean.txt) describe the
-named declarations. The arithmetic assumptions are visible in their
-statements. Full builds test whether the replacements work in the complete
-upstream projects.
+[Sieve.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/Sieve.lean) proves the set equation and the
+weighted coset identity. The paper derives the residue criterion and
+the centered remainder. The [56 short axiom reports](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/results/lean.txt)
+cover the default Lean build and three reduced replays.
+
+The [full results](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md#full-checks-at-the-cited-upstream-revision)
+distinguish the successful compact replacement from the separate
+Poincaré application with unmodified readable dependencies. The first
+full readable replacement stopped at the trivial twist. Its revised
+proof still needs a successful full build.
 
 ## Reproduce the examples and the PDF
 
 Run the following from the directory containing the paper. The [calculation script](verify.py)
 uses the standard library of Python 3.10 or later. It checks the sieve
 equation, five shifts, inclusion triangle, plane example and finite sets of
-scalar and selection cases. The general proofs are in the paper.
+scalar and selection cases, as well as 1,620 residue coefficients. The general proofs are in the paper.
 
 ```bash
 python3 -I -S -B verify.py | diff -u expected-output.txt -
@@ -296,6 +321,5 @@ echo "$out/selected-rank.pdf"
 ```
 
 All files for the paper are in this directory, including the
-[expected output](expected-output.txt). An AI assistant prepared the
-draft, mathematical comparisons and computational checks for author
-review.
+[expected output](expected-output.txt). ChatGPT and Codex assisted with the
+mathematics, writing, proofs and checks.

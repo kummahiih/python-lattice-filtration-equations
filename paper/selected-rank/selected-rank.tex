@@ -12,14 +12,14 @@
 \definecolor{slate}{HTML}{485F73}
 \definecolor{rulegray}{HTML}{B5C9CB}
 \hypersetup{pdftitle={Cancelling the main height at the selected rank in the shortened Alpöge--Claude argument},
- pdfauthor={Pauli Rikula (draft for review)},linkcolor=sea,citecolor=sea,urlcolor=sea}
+ pdfauthor={Pauli Rikula},linkcolor=sea,citecolor=sea,urlcolor=sea}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
 \input{glyphtounicode}\pdfgentounicode=1
 \pagestyle{fancy}\fancyhf{}
 \newcommand{\running}{\sffamily\small\color{slate}}
 \fancyhead[L]{\running\bfseries\color{sea}\textls[70]{SELECTED-RANK COMPARISON}}
 \fancyhead[R]{\running\nouppercase{\rightmark}}
-\fancyfoot[L]{\running Pauli Rikula\enspace / \enspace Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[L]{\running Pauli Rikula\enspace / \enspace 29 December 2026}
 \fancyfoot[R]{\running\bfseries\color{sea}\thepage}
 \renewcommand{\headrule}{\color{rulegray}\hrule width\headwidth height .5pt}
 \newcommand{\topic}[2]{\clearpage\markright{#1}\refstepcounter{section}\pdfbookmark[1]{\thesection. #2}{s\thesection}%
@@ -40,7 +40,7 @@
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\rem}{\mathrm{rem}}
 \newcommand{\code}[1]{\texttt{\small #1}}
-\newcommand{\prooflink}[2]{\href{https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/#1}{#2}}
 \newtheoremstyle{result}{6pt}{4pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
 \theoremstyle{result}
 \newtheorem{thm}{Theorem}
@@ -68,20 +68,22 @@ in the shortened Alpöge--Claude argument\par}
 \vspace{5pt}
 \begingroup\small
 \key{Abstract.}
-In an ordered prime sieve, a row contributes only the targets that earlier
-rows have missed. We use category equations to follow this calculation from
-sets of targets to independent vectors and then to denominators. This
-leads to a question in the shortened Alpöge--Claude argument. What can
-the selected vectors prove about their volume before we complete them to
-a basis? The product formula on their untwisted Gram determinant gives a
-nonnegative corrected bound. It lets us cancel the main height without
-estimating it. We retain the arithmetic lower bound of Theorem C.
+We simplify the final comparison in the shortened Alpöge--Claude proof
+of the Riemann hypothesis. The upper bound counts selected vectors,
+while the arithmetic lower bound counts all target dimensions. Applying
+the product formula to the untwisted Gram determinant before completion
+lets us compare both bounds per selected vector. The main height then
+cancels without any estimate of its sign or size. We retain Theorems A,
+B and C, including the completion in C. An ordered sieve and a category
+equation explain both the selection of independent vectors and the
+residue-class correction in the resulting prime sum. We also obtain a
+sharp scalar bound for the cost of the missing directions.
 \par\endgroup
 
 \setcounter{section}{1}
 \pdfbookmark[1]{1. From sieve rows to the final comparison}{route}
 \sub{1\quad From sieve rows to the final comparison}
-The part of the Riemann hypothesis (RH) argument we study bounds a
+The step we study in the Riemann hypothesis (RH) proof bounds a
 remainder in a weighted sum over primes. A larger positive remainder
 lowers the upper bound for the lengths of certain vectors. To see why
 this limits the remainder, we need to know how many vectors are independent
@@ -315,9 +317,10 @@ Divide the lower bound by \(D\). Since \(W\ge0\), the smaller divisor
 Taking \(A=3E\) gives \(r\le4E+2\delta/M\). Without \(W\ge0\), set
 \(D=M+1,\ A=E=\delta=0,\ H=-Mu,\ r=u,\ V=-M(M+1)u\) for \(u>0\).
 The other bounds are equalities for arbitrarily large \(u\). At \(M=D\)
-the middle inequality is automatic. The sieve explains the selection
-and the volume calculation. The arithmetic theorems remain external
-inputs. We obtain no independent proof of the Riemann hypothesis.
+the middle inequality is automatic. For the case \(M=1,\ u=10\) see
+Rozsavolgyi \cite[Workshop 5]{roz}. The simplification concerns
+the passage from A, B and C to the prime-sum bound. It gives no
+independent proof of RH.
 
 \topic{Arithmetic inputs}{Exactly what the comparison assumes}
 The following is a conditional argument. We specify the data so that
@@ -460,7 +463,7 @@ logarithms at infinity and at that prime. This product formula gives
 \end{proof}
 
 \sub{Why completion is unnecessary here}
-Independence gives a nonzero determinant on the selected span. There
+Independence and injectivity give a nonzero determinant on the span. There
 the comparison uses the same map twice and no auxiliary vectors, so
 the volume ratio is one. A ratio for two different maps need not
 restrict this way. For \(\mathrm{diag}(1,3)\) relative to the identity
@@ -509,7 +512,7 @@ Apply C and Lemma~\ref{lem:floor} to this list. Theorem~\ref{th:main} gives
 since \(1+2b^2\le b^3\) and \(B\ge128\).
 \end{proof}
 
-\sub{What changes in the last comparison}
+\sub{How this simplifies the RH proof}
 Rubinstein \cite[(9.14)--(9.15)]{rub} gives precisely \(V\) and C
 above with \(n=M,\,h=H,\,c=V\) in his notation. His (9.16) is
 \[
@@ -526,7 +529,9 @@ writes \(Mh=Dh+(D-M)(-h)\) with \(h=H-r+E\).
 It bounds \(-h\le b^2x^{99}\) and pays \(4x^{99}\) after division by
 \(D\). In each case Theorem~\ref{th:main} replaces the step
 that changes rank. The inequality \(D\le2M\) now controls only the
-index contribution and ensures \(M>0\).
+index contribution and ensures \(M>0\). Thus the RH proof loses a
+separate sign estimate in one edition and a size estimate in the other.
+Section 9.3 derives the same input to the subsequent analytic argument.
 
 \sub{A small change inside the readable proof}
 Assume the intermediate count in the readable proof of B, namely
@@ -594,7 +599,7 @@ charge the auxiliary squared lengths in log units and their clearing
 factor. Rearrangement gives the required inequality.
 
 In compact the charges are projection, auxiliary length and the
-inverse squared clearing factor. For the family \(z\) of ratios of
+inverse squared clearing factor. For the family \(z\) of nonzero ratios of
 twisted to untwisted squared volumes on a full basis assume height
 bounds \(W+dK\) for \(z\) and \(2D(2E-H)\) for \(z^{-2}\).
 Here \(z=(z_j)\) is indexed by the isomorphisms of \S3.
@@ -698,7 +703,7 @@ in the set. This gives an independent extension. Lifting an arbitrary
 quotient basis would give no such control of length.
 
 For each translate take a linear map on the full source into
-\(Y\). The following extra hypotheses apply at every current \(U\).
+\(Y\). Assume the following bounds for every subspace \(U\subseteq Y\).
 Write \(s=2\eta D\). In readable suppose some such map has preimage
 dimension at most \(n(1-t/(2D)+3\eta/16)\). See \S9.1. Assume
 \(\dim R\ge n(1-b^{-8})\) and that restricting this map to \(R\) gives
@@ -755,16 +760,18 @@ shows that even \(dK/M\) would suffice for the rounded bound.
 
 \topic{Related arguments and verification}{What the comparison does and does not prove}
 \sub{Earlier determinant comparisons}
-The determinant calculation has close precedents. Banks
-\cite[Prop.~4.1, (4.7)--(4.8)]{banks} gives the mixed conjugate and
-finite-place estimates. Apply his argument on the selected span with
-the trivial twist, no auxiliary vectors and scalar one. Related
-explanations include P.~D.~Nelson's exercises on a single twist
-and G.~Rozsavolgyi's discussion of the final comparison. They provide
-historical context. The argument here includes its own proof.
+Nelson \cite[Theorem 5.4.3, tag 227E]{nelson} already gives the
+one-twist inequality \(0\le V+2\delta\) for independent images.
+The hint to his Problem 42.1.5 uses positivity of the main height.
+The change here is to use the former result at the latter step,
+together with C. Banks \cite[Prop.~4.1, (4.7)--(4.8)]{banks} gives
+the mixed determinant estimates. Section 3 includes a proof to make
+the quantifiers in both applications explicit.
 
-José Brox observed the role of the missing-rank term in his November
-2026 determinant analysis. His partial-rank proposal goes further.
+José Brox isolated the rank discrepancy in \emph{A determinant route
+to the prime-sum bound} (26 November 2026, \S4). His note
+\emph{Partial-rank comparison without a complement or spectral
+projection} (29 November 2026, \S1) goes further.
 It seeks to obtain
 the \emph{arithmetic} comparison on the smaller space. A sufficient
 identity, in his notation, is
@@ -812,18 +819,90 @@ The logical distinction is important. Neither the inequality
 volume inequalities hold, but C fails and so does \(r\le4E+2\delta/M\).
 This example concerns only the scalar implications.
 
-The \prooflink{PROOFS.md}{verification guide} records the checks in
-Lean 4.35. The checks replay the product formula and determinant
-proofs for both editions with reduced imports. The \prooflink{results/lean.txt}{51 axiom reports}
-leave the hypotheses of each declaration in force, including C in the
-applications. The isolated patches remove seven readable lemmas ending
-at \code{mainAmount\_nonneg} and the compact
-\code{abs\_mainHeight\_add\_remainder\_le}. We make no claim of full
-downstream verification. Whether one can dispense with completion
-itself remains a separate arithmetic question.
+The \prooflink{PROOFS.md}{verification guide} distinguishes
+\prooflink{results/lean.txt}{56 short axiom reports} in Lean 4.35
+from the full builds. The short checks include both determinant
+proofs with reduced imports. The full compact replacement built
+through \code{Main} without \code{abs\_mainHeight\_add\_remainder\_le}.
+The Poincaré application also passed with unmodified readable
+dependencies. It checks a separate proof using relative selection.
 
-\topic{From the sieve to the forms}{How overlap and prime weights enter the argument}\label{sec:sources}
-\sub{9.1\quad Finding a row without listing all the rows}
+The readable replacement removes seven lemmas ending at
+\code{mainAmount\_nonneg}. Its first full build stopped at the
+coprimality of the trivial modulus. The revised patch unfolds the
+modulus as in the passing application. We leave full verification
+of this replacement open. The saving is a height estimate.
+
+\topic{From rows to forms}{What survives when sieve rows become arithmetic forms?}\label{sec:sources}
+The same category equation has two uses here. In selecting forms we
+replace its set difference by a quotient. In the prime sum we can use
+the set difference itself.
+
+\sub{An ordered test for a new direction}
+Fix the old span \(U\) in a finite-dimensional Hermitian space.
+Offer a row \(v_1,\ldots,v_s\) in this order. Write \(U_0=U\) and
+\(U_i=U_{i-1}+\C v_i\). Let \(P_{i-1}\) be the orthogonal projection
+onto \(U_{i-1}\). At the \(i\)-th step compute
+\[
+ q_i=(I-P_{i-1})v_i,\qquad
+ X=\{i:q_i\ne0\}.
+\]
+\begin{prop}[The row test]\label{prop:row}
+The classes of \(v_i\) for \(i\in X\) form a basis of \(U_s/U\).
+For an orthonormal coordinate basis, let \(U\) have labels \(A\)
+and offer the vectors labelled by \(B\) once each. The retained
+labels are precisely the flat root \(B\setminus A\) of \S1.1.
+\end{prop}
+\begin{proof}
+A rejected vector belongs to \(U_{i-1}\). A retained one increases its
+dimension by one. Induction shows that the old span together with the
+retained vectors spans \(U_i\) after each step. A dependence modulo
+\(U\) would express the last retained vector with nonzero coefficient
+in terms of its predecessors and \(U\). This contradicts the test.
+In the orthonormal case a vector offered once projects to itself
+if its label belongs to \(A\) and to zero otherwise.
+\end{proof}
+After row 2, both \(e_9\) and \(e_9+e_6\) project to \(e_9\) in
+the original orthogonal complement. Once we retain the first,
+the residual of the second is zero. Reversing the order changes
+the squared length retained from one to two. The gain is still one.
+
+\sub{Why we keep the original vectors}
+Let \(w_1,\ldots,w_k\) be independent with span \(U\). For any new
+\(v\), subtraction of its projection is a triangular column operation
+with determinant one. Orthogonality then gives
+\[
+ \det G(w_1,\ldots,w_k,v)
+ =\det G(w_1,\ldots,w_k)\,\|(I-P_U)v\|^2 .
+\]
+Here \(G\) is the Gram matrix. The new determinant vanishes precisely
+when the row test rejects \(v\).
+
+Projection need not preserve an integral lattice. For example, with
+\(U=\C(1,1)\) the residual of \((1,0)\) is \((1/2,-1/2)\).
+In the arithmetic argument we use the test to choose indices only.
+Take the row to consist of \(P_g\phi\) for a finite spanning list of
+short generators \(\phi\) from A. The retained \emph{original} images
+still have A's simultaneous length bounds and its index certificate.
+No corresponding assertion about the residuals is needed.
+
+The matrix \(F\) with columns \(v_i\) gives the same count in one step.
+\[
+ |X|=\rank((I-P_U)F)=\rank\big(F^*(I-P_U)F\big).
+\]
+The first equality follows by projecting the offered span. The second
+holds since a matrix and its Gram matrix have the same kernel. For
+distinct coordinate vectors and old coordinate span, the diagonal
+records the sieve decisions. For general rows the rank of the full
+Gram matrix detects dependence.
+
+Finally, injectivity of the untwisted lift preserves all dependence
+tests on the selected span. Applying the determinant identity above
+to the successive lifted vectors, starting with the empty determinant
+\(1\), gives exactly the Gram determinant of \S3. No missing direction
+enters that calculation.
+
+\routepage{Finding a translate}{9.1\quad Finding a row without listing all the rows}{averages}
 In the finite model we saw the old row and the trial row. In the
 arithmetic problem we must first prove that at least one translate adds
 enough new directions. Here is why the overlaps matter.
@@ -958,25 +1037,99 @@ Thus the number of hits is \(|T_b|\) or zero. Writing
 \]
 Indeed every place contributes the default \(a u_{x_1}(\nu)\) before
 weighting by \(\lambda_\nu\). Each hit replaces it by \(a u_x(\nu)\).
-The subtraction prevents counting a place twice. By \eqref{eq:heights}
-and \S4 the displayed expression is at most
-\(|T_a|S_*/a+f(\log b)^5/m\).
+The subtraction prevents counting a place twice. We next recover
+this partition from the original category equation and evaluate
+the centered remainder.
+
+\routepage{From the row to the remainder}{9.3\quad The category equation inside the prime sum}{countagain}
+For fixed \(\nu\), the row offered to the sieve is now
+\(B_\nu=[-\nu]T_a\) and the set of labels with a special weight is
+\(A=T_b\). Use their flat terms in the equation of \S1.1. Its root
+\(X_\nu=B_\nu\setminus A\) is the set of places that keep the default
+weight. The complementary part is \(B_\nu\setminus X_\nu=B_\nu\cap A\).
+Unlike the growing set of earlier targets in \S1, \(A\) is fixed here.
+We test each \(\nu\) separately. Each hit replaces one weight.
+For arbitrary real \(u,u_1\) the resulting identity is
+\[
+ |X_\nu|u_1+|B_\nu\setminus X_\nu|u
+    = |B_\nu|u_1+|B_\nu\cap A|(u-u_1).
+\]
+Setting \(u=u_x(\nu)\), \(u_1=u_{x_1}(\nu)\) gives the coefficient
+of \(\lambda_\nu\) in \S9.2. The coset calculation there tells us
+exactly when the second count is nonzero if \(T_b\ne\varnothing\).
+
+In general let \(\pi:G\to H'\) be a group homomorphism with finite
+kernel \(K'\) and \(A\subseteq\pi^{-1}(c)\).
+For \(B=gK'\) a label \(t\) belongs to \(B\) exactly when
+\(\pi(g^{-1}t)=1\), or \(\pi(t)=\pi(g)\).
+Thus \(B\cap A=A\) if \(\pi(g)=c\) and is empty otherwise.
+Since \(|B|=|K'|\), the row identity holds with correction
+\(\mathbf1_{\pi(g)=c}|A|(u-u_1)\). Multiply by any real row weights
+and sum over finitely many rows. This proves the general version used
+in the Lean calculation, here with \(c=-1\bmod q\).
+
+\sub{A row with three places}
+To illustrate just the counting identity take \(q=3,\ N=9\),
+\(T_a=\{1,4,7\}\), \(T_b=\{2,8\}\), \(x=5,\ x_1=10,\ a=90\).
+These small parameters are outside the scale assumptions of \S2.
+The last column is the coefficient \emph{before} multiplication by
+\(\lambda_\nu\), with the sum over places divided by \(a\).
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rcccc@{}}
+\toprule
+\(\nu\) & Images of \(1,4,7\) & Default \(X_\nu\) & Hits & Coefficient\\
+\midrule
+2 & \(7,1,4\) & \(\{1,4,7\}\) & \(\varnothing\) & \(6/5\)\\
+3 & \(1,4,7\) & \(\{1,4,7\}\) & \(\varnothing\) & \(7/10\)\\
+4 & \(5,2,8\) & \(\{5\}\) & \(\{2,8\}\) & \(1/4\)\\
+7 & \(2,8,5\) & \(\{5\}\) & \(\{2,8\}\) & \(3/70\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The nonunit \(3\) acts by the identity. For \(7\) the two hits now
+contribute zero since \(7>5\), and the one surviving default term is
+\(1/7-1/10=3/70\). Taking \(p_*=11\), the nonzero squares modulo 11 are
+\(1,3,4,5,9\). Thus the row for \(7\) contributes \(3\log(7)/35\),
+whereas the row for \(4\) contributes zero despite its two hits.
+
+\sub{The estimate passed to the analytic argument}
+Write \(U_j(z)=\sum_{1\le\nu\le a,\ \nu\equiv1\bmod j}
+\lambda_\nu u_z(\nu)\) for \(j=1,q\), and
+\(\varphi(j)=|(\Z/j\Z)^\times|\) with \(\varphi(1)=1\).
+Set \(R_1(z)=U_1(z)-\log z+1+c_{\rm CS}\).
+Every unit modulo \(q\) lifts to a unit modulo \(N\) since the two
+integers have the same prime divisors. Hence
+\(|T_a|/f=1/\varphi(q)\). The two weights give
+\[
+ S_*/a=\log x_1-1-c_{\rm CS}+(|T_b|/f)\log(x/x_1).
+\]
+Subtract \(|T_a|S_*/a\) from the sum in \S9.2 and use \eqref{eq:heights}.
+Returning to the hypotheses of Corollary~\ref{cor:abc}, we obtain
+\[
+ \frac{r}{ma}
+ =|T_a|R_1(x_1)+|T_b|\left(U_q(x)-U_q(x_1)
+               -\frac{\log(x/x_1)}{\varphi(q)}\right)
+ \le \frac{f(\log b)^5}{m}.
+\]
+An additive constant in the centered progression sum cancels between
+the two cutoffs. This is the combination used in the next step
+of the RH proof \cite[\S8.1]{banks}. The sieve gives the identity.
+The selected-rank comparison gives the inequality. The subsequent
+analytic argument is unchanged.
 
 \clearpage\markright{Proof files and references}
 \pdfbookmark[1]{Proof files and references}{sourceschecks}
 {\noindent\Large\sffamily\bfseries\color{ink}Proof files and reproducible calculations\par}\vspace{5pt}
-The \prooflink{PROOFS.md}{verification guide} gives the correspondence
-with both editions and a line-by-line comparison of the last steps.
-All code links on these pages point to the same snapshot of
-\code{kummahiih/grh-lean-selected-rank}, revision
-\code{db3e9b400193ef4eb874d15bbffabdb8d5bf7d95}. The code is optional for reading the proofs.
-
+The \prooflink{PROOFS.md}{guide} compares the editions line by line. All proof links target\\
+\code{grh-lean-selected-rank}, revision \code{725798693d7997cc67951f0f37ce80d632d160c8}.
 \sub{From the paper to Lean}
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Part of the paper & Files and scope\\
 \midrule
+\S\S1, 9\enspace Sieve &
+\prooflink{proofs/Sieve.lean}{\code{Sieve}} proves the flat equation, the coset test and the weighted sum with arbitrary weights.\\[4pt]
 \S\S1, 4--5\enspace Scalars &
 \prooflink{proofs/SelectedRank.lean}{\code{SelectedRank}} and
 \prooflink{proofs/Sharpness.lean}{\code{Sharpness}} give cancellation,
@@ -1006,38 +1159,41 @@ The \prooflink{results/lean.txt}{short transcript} covers reduced imports and sc
 \end{center}
 
 \sub{Finite examples}
-In the \code{paper} directory use Python 3.10 or later. Run
-\prooflink{paper/verify.py}{\code{python3 -I -S -B verify.py}}
-and compare the result with
+Use Python 3.10 or later in \code{paper}. Compare the output of
+\prooflink{paper/verify.py}{\code{python3 -I -S -B verify.py}} with
 \prooflink{paper/expected-output.txt}{\code{expected-output.txt}}.
-The script implements the three sets in a term and checks its operations
-against the set calculation on all \(2^{12}\) candidate roots. It then
-constructs the 30 coordinates and checks the quotient, the lattice,
-the paths and the clearing matrix. The remaining tests include sharpness,
-counterexamples and variable block sizes. These exact finite tests do
-not establish the arithmetic assumptions.
+Tests cover \(2^{12}\) candidate roots, 1,620 residue coefficients,
+the lattice examples and the scalar and block bounds.
 
 \begingroup\small
 \renewcommand{\refname}{\sffamily\color{sea}\large Papers and expositions}
 \begin{thebibliography}{9}
-\setlength{\itemsep}{3.5pt}
+\setlength{\itemsep}{1.8pt}
 \bibitem{banks} W. D. Banks.
 \href{https://arxiv.org/abs/2612.09198v1}{The Alpöge--Claude proof of the Riemann hypothesis}.
 Preprint, arXiv:2612.09198v1, 5 December 2026. See \S\S4, 7--8.
 \bibitem{holtz} O. Holtz.
 \href{https://arxiv.org/abs/2612.03144v1}{The Riemann Hypothesis for humans}.
 Preprint, arXiv:2612.03144v1, 2 December 2026.
+\bibitem{nelson} P. D. Nelson (comp.).
+\href{https://ultronozm.github.io/grh-workbook/grh.html}{GRH via exercises}.
+Sheets 5 and 42, 26 November 2026, web edition of 24 December 2026.
+See also \href{https://ultronozm.github.io/grh-workbook/tag/227E.html}{tag 227E}.
 \bibitem{sieve} P. Rikula.
 \href{https://certxiv.org/abs/certxiv:2612.00128v4}{Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements}.
 \emph{J. Certif. Reprod. Sci.} \textbf{1}(12) (2026), certXiv:2612.00128v4.
 \bibitem{quantum} P. Rikula.
 \href{https://certxiv.org/abs/certxiv:2612.00131v4}{Quantum Error Correction on Least-Prime-Factor Supports}.
 \emph{J. Certif. Reprod. Sci.} \textbf{1}(12) (2026), certXiv:2612.00131v4.
+\bibitem{roz} G. Rozsavolgyi, with Claude.
+\href{https://aleph1.fr/maths/rh-grh/synthese_en.html}{Understanding Alpöge's
+Formal Proof of the Generalized Riemann Hypothesis: Five Mathematical Questions}.
+Version 5.26, 22 December 2026.
 \bibitem{rub} M. O. Rubinstein.
 \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{An outline of the shortened proof of the Riemann hypothesis}.
 Expository manuscript, version 1.5.15, 11 December 2026.
 \end{thebibliography}
-\textit{Draft disclosure.} An AI assistant prepared the manuscript, source comparisons and
-computational checks for author review.
+\textit{AI disclosure.} ChatGPT and Codex assisted with the mathematical arguments,
+writing, source comparisons, Lean proofs and computational checks.
 \par\endgroup
 \end{document}
