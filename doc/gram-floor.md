@@ -489,9 +489,12 @@ information on the joint relations modulo $L$, as in
   and equal canonical ranks can miss a change in the index.
 - [The reduced replay](../lean/README.md#ccxxv--selected-rank-and-sign-kernels)
   checks selection and the comparison over the reals. The determinant
-  step is checked with four explicit upstream hypotheses. The
-  [specialization to actual forms](../research/upstream/Poincare.lean)
-  awaits full verification.
+  step is checked with four explicit upstream hypotheses.
+- The [full checks](../research/upstream/selected-replay.md#full-checks-in-the-verification-project)
+  built the readable and compact replacements through `Main`. A separate
+  job checked the [Poincaré application](https://github.com/kummahiih/grh-lean-selected-rank/blob/60678d248a979b33d2c01153b40fb407c83b4549/proofs/Poincare.lean)
+  with the original readable dependencies. It uses the stronger selection
+  estimate. The two replacements retain the original selection bounds.
 - The [common-vector argument](frame-separation.md) rules out
   pairwise sharing outside the indicated cosets at each charged
   prime. This is a written deduction. Repeating a list up to a

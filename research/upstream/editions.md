@@ -2,9 +2,10 @@
 
 [Selected-rank argument](../../doc/gram-floor.md) · [Relative selection](../../doc/shared-obstructions.md#4-selection-with-relative-costs)
 
-All source links refer to [the same upstream commit](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
-This is a mathematical comparison and a source audit. The proposed replacements
-below require separate checks in each Lean project.
+Both editions use [the same upstream commit](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+The [verification project](selected-replay.md#full-checks-in-the-verification-project)
+built each replacement through `Main` and checked the optional readable
+selection proof separately.
 
 ## Dictionary
 

@@ -6,6 +6,34 @@ Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Each edition has
 its own Lake project. Run the following from the root of this repository,
 with `GRH` set to an absolute path to the checkout.
 
+## Full checks in the verification project
+
+**29 December 2026.** Both editions built through `Main` with the new
+comparison. A third job checked the stronger selection argument on
+the original readable dependencies. The [build log](https://github.com/kummahiih/grh-lean-selected-rank/blob/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe/results/full.txt)
+records the modules replayed and the declarations checked in each job.
+
+| Passing job | Verification source | What Lean checked |
+| --- | --- | --- |
+| [Readable replacement](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52420306473/job/162154278021) | [Patch at `e38634f`](https://github.com/kummahiih/grh-lean-selected-rank/blob/e38634f2af87e9525de9690fab08334c81bb32b2/upstream-patches/readable.patch) | The proof of `New.star_inequality` omits the [seven sign lemmas](../../doc/gram-floor.md#which-estimates-disappear). The build checked nine axiom reports, including the five public conclusions. |
+| [Compact replacement](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074225789) | [Patch at `60678d2`](https://github.com/kummahiih/grh-lean-selected-rank/blob/60678d248a979b33d2c01153b40fb407c83b4549/upstream-patches/compact.patch) | The proof of `star_inequality` omits `Data.abs_mainHeight_add_remainder_le`. The build checked eleven axiom reports, including the five public conclusions. |
+| [Readable Poincaré application](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226312) | [Application at `60678d2`](https://github.com/kummahiih/grh-lean-selected-rank/blob/60678d248a979b33d2c01153b40fb407c83b4549/proofs/Poincare.lean) | The separate proof of `New.Data.selected_inequality` uses the actual normalized maps and leaves the original final proof in place. The job checked six axiom reports. |
+
+The [first readable replacement](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226229)
+stopped at the proof that twist one is allowed. The revised proof unfolds
+`TameChar.normQ`. This is the build listed as pending on page 13 of
+[published v2](https://certxiv.org/abs/certxiv:2612.00210v2). The
+[updated manuscript](../../paper/selected-rank/README.md) records its success.
+The [journal replay](https://certxiv.org/objects/verifications/job-dc9a3823da0c/RY7567ZNGNL3IR75FYW5UBJFMB/report.json)
+checked 13 default declarations separately.
+
+To reproduce the three builds, use the [verification instructions](https://github.com/kummahiih/grh-lean-selected-rank/blob/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe/README.md#full-upstream-checks).
+The scripts below describe the earlier experiments in this repository.
+The inputs differ. For example, the verified compact proof uses
+[`CompactIndex.lean`](https://github.com/kummahiih/grh-lean-selected-rank/blob/60678d248a979b33d2c01153b40fb407c83b4549/proofs/CompactIndex.lean),
+and the verified application qualifies [`Matrix.fromBlocks`](https://github.com/kummahiih/grh-lean-selected-rank/blob/60678d248a979b33d2c01153b40fb407c83b4549/proofs/RelativeIndex.lean#L20)
+where the [local source](RelativeIndex.lean#L20) uses `fromBlocks`.
+
 ## Small checks
 
 ```bash
@@ -95,8 +123,8 @@ three axioms listed below.
 The two short edited builds used prepared dependency caches and
 targeted the modified modules directly. The `--build` commands above
 describe how to go further through the final statements. The time
-limits describe this run only. Neither sign-lemma deletion nor either
-replacement has a successful downstream build here.
+limits describe this run only. Neither local experiment reached the
+downstream results on 28 December.
 
 All reported declarations in the successful reduced checks depended
 only on `propext`, `Classical.choice` and `Quot.sound`. The readable
