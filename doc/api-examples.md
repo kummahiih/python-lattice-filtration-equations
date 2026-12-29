@@ -1,8 +1,13 @@
 # Using the filtration API
 
-[README](../README.md) · [Two short examples](../README.md#api-examples) · [Install](#install-and-run) · [Equations](#equations) · [Exactness](#mathematics-and-exactness) · [Search](#symbolic-shortest-search-and-benchmarks)
+[README](../README.md) · [API examples in the index](../INDEX.md#api-examples) · [Research chapters](../INDEX.md#research-chapters) · [Introduction](introduction.md)
 
-The default command and the Python example below use the same orthogonal lattice. First read off the four stages, then compare three ways of connecting them. See the [introduction](introduction.md) for definitions.
+Why does rank 2 disappear when one basis vector gets shorter?
+[Run the default example](#install-and-run), then shorten the last vector
+to create [tied slopes](#tied-slopes). Then use [a skew basis](#a-skew-basis)
+to find a pair of equal lengths hidden in a four-dimensional example.
+
+[Compare equations](#equations) · [Check solver limits](#mathematics-and-exactness) · [Search and benchmarks](#symbolic-shortest-search-and-benchmarks) · [Verification](#tests-and-verification)
 
 ## Install and run
 
@@ -30,8 +35,52 @@ L3 = Z e1 + Z e2 + Z e3
 
 Here the $`e_i`$ are coefficient vectors in the supplied basis. Their lengths depend on the Gram matrix. The successive quotient covolumes are 1, 2 and 4. Squared cumulative covolumes are 1, 1, 4 and 64.
 
+## Tied slopes
+
+Change the last diagonal entry from 16 to 4. The last two perpendicular
+basis vectors now both have length 2, so they enter together.
+
+```pycon
+>>> from lattice_filtration_equations import canonical_filtration, filtration_equations
+>>> stages = canonical_filtration([[1, 0, 0], [0, 4, 0], [0, 0, 4]])
+>>> [stage.rank for stage in stages]
+[0, 1, 3]
+>>> print(filtration_equations(stages).chain)
+C(L0) * C(L1) * C(L2)
+
+```
+
+`L2` labels the second nonzero stage. Its rank is 3.
+[Chapter I, §2](worked-lattice-examples.md#2-see-why-a-filtration-is-canonical-rather-than-merely-a-flag)
+tries inserting either of the tied axes first. Both choices split the
+same block into two steps of equal slope. The canonical filtration
+requires a strict increase.
+
+## A skew basis
+
+The second command-line example uses basis vectors of squared lengths
+5 and 8. Their difference has squared length 1 and generates the first
+nonzero stage.
+
+```pycon
+>>> from lattice_filtration_equations import canonical_filtration
+>>> line = canonical_filtration([[5, 6], [6, 8]])[1]
+>>> print(line.basis, line.det_squared)
+((1, -1),) 1
+
+```
+
+[Chapter I, §4](worked-lattice-examples.md#4-a-non-coordinate-short-direction)
+computes the projected quotient. Its generator has length 2. Now pair
+this lattice with a copy scaled by 2. In [§5](worked-lattice-examples.md#5-a-rank-four-lattice-with-hidden-orthogonal-blocks),
+a supplied change of basis reveals perpendicular directions of lengths
+1, 2, 2 and 4. Each copy contributes one length-2 direction to the
+[tied block](#tied-slopes). [Chapter II, §9](advanced-lattice-examples.md#9-select-the-canonical-chain-merging-equal-slopes-across-summands)
+shows how to merge equal slopes when combining two filtrations.
+
 ## Equations
 
+Return to the [default lattice](#install-and-run) with four stages.
 `filtration_equations` builds three terms using `from_operator`.
 
 ```python
@@ -63,6 +112,11 @@ The code constructs the transitive term in expanded pairwise form. The grouped e
 
 The upstream library names its exposed properties `.sinks` and `.sources` as shown. Distinguish them from the origin and destination of a directed edge passed to the connector. For k > 1, chain and adjacent have identical evaluated edge sets but different exposed interfaces, so they are not contextually equal. For k = 1, all three terms are contextually equal. Matching edge sets alone is not a valid rewrite criterion. `transitive` explicitly constructs all strict inclusion edges. The upstream library does not automatically compute graph closure. Node labels map to `Stage` objects containing the actual integer coefficient bases, squared covolumes and quotient ranks.
 
+What if the edges carry maps? In [Chapter VII, §35](transformation-calculus.md#35-a-counterexample-graph-equality-does-not-prove-commutativity),
+two expressions agree on edges and interfaces. The two-step route
+multiplies by 2 and then 3, while the direct map multiplies by 5.
+Checking that the diagram commutes requires comparing the maps.
+
 ## Mathematics and exactness
 
 For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\mathrm{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention, as used for the initial stage L0 of a positive-rank filtration. The original solver does not accept a standalone rank-zero Gram matrix.
@@ -74,11 +128,17 @@ The original `canonical_filtration` function accepts a nonempty square symmetric
 
 All determinant and threshold computations use Python integers and fractions, not floating-point logarithms. A rank-r quotient's squared covolume is stored as a rational number. Its slope is $\log(d)/(2r)$, where $d$ is its squared covolume. The graph uses the actual filtration stages as nodes. The filtration arithmetic determines canonical stages, then the graph equations encode them. The separate [lazy incidence constructor](lazy-lattice.md) takes a category equation as input and evaluates its metric directly.
 
-The separate `canonical_small_filtration` and `canonical_period_filtration` APIs also solve general positive definite rational Gram matrices up to rank three (subject to a certified enumeration budget). See [canonical crystal filtrations](crystal-filtration.md). General nonorthogonal canonical flag discovery in rank four or higher is not supported by these solvers, although special families admit exact symmetry certificates and supplied flags can be checked. Positive integer diagonal Gram matrices are supported at any positive rank by the original solver. This is not a general Harder–Narasimhan algorithm, a speedup claim, or a recreation of the paper's quantum sampler.
+The separate `canonical_small_filtration` and `canonical_period_filtration` APIs also solve general positive definite rational Gram matrices up to rank three (subject to a certified enumeration budget). In [Chapter LXXXV on crystal filtrations](crystal-filtration.md#results), rutile has the same ranks as the [tied example](#tied-slopes), 0, 1, 3. In graphite the basal plane enters first, giving ranks 0, 2, 3.
+
+General nonorthogonal canonical flag discovery in rank four or higher is not supported by these solvers, although special families admit exact symmetry certificates and supplied flags can be checked. Positive integer diagonal Gram matrices are supported at any positive rank by the original solver. This is not a general Harder–Narasimhan algorithm, a speedup claim, or a recreation of the paper's quantum sampler.
 
 The orthogonal method takes $O(n^2)$ input inspection and $O(n\log n)$ sorting. The graph closure uses $O(k^2)$ explicit edges for k stages. Graph term construction may cost more due to upstream implementation details.
 
 ## Symbolic shortest search and benchmarks
+
+What counts as short? In the [path example](#symbolic-shortest-path-search),
+three edges cover less distance than two. In the [vector example](#symbolic-shortest-vector-search),
+directions can cancel, as they did in the [skew basis](#a-skew-basis).
 
 ### Symbolic shortest-path search
 

@@ -1,6 +1,6 @@
 # Research directions
 
-[README](../README.md) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
+[README](../README.md) · [Documentation index](../INDEX.md) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
 
 The vectors `(1, 1)` and `(1, −1)` each generate every integer point on
 their own line. Together they reach exactly the points whose two
