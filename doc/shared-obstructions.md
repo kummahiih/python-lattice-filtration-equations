@@ -525,8 +525,10 @@ determinants are replaced by finite examples.
   the allowed codimension, short spanning sets and a uniform
   one-block `IndexLe` to an independent family with the target
   dimension and index. See [replay and limits](../lean/README.md#ccxxiv--shared-obstructions).
-  The identification of these inputs for the actual Poincaré
-  maps in §5 is written mathematics.
+  The [readable application](../research/upstream/selected-replay.md#full-checks-in-the-verification-project)
+  checks the inputs for the actual Poincaré maps with full imports.
+  It uses the stronger comparison in [CCXXV](gram-floor.md). The compact
+  selection argument in §5 remains a written proof.
 - [Independent tests](../tests/test_shared_obstructions.py) enumerate
   residue subgroups at denominator four, reconstruct their relative
   invariant factors from order and exponent and check projected

@@ -2124,17 +2124,18 @@ of the places, valuation rings, `Carries`, `TwistedLattice`,
 It builds two temporary modules with reduced Mathlib imports, compiles the separate
 proof file unchanged, replays it with `leanchecker` and prints axiom
 dependencies. This check passed with only `propext`,
-`Classical.choice` and `Quot.sound`. The full upstream dependency
-build stalled while importing Mathlib. A separate full-import check
-remains to be run from the readable project with the absolute path
-to this file.
+`Classical.choice` and `Quot.sound`. The local full dependency build
+on 28 December 2026 stalled while importing Mathlib. To retry that
+check on this copy of the file, run from the readable project.
 
 ```bash
 lake build New.Reduction.Lattices.TwistedLattice New.Spanning.SecondMoment.FewTranslates
 lake env lean /path/to/python-lattice-filtration-equations/research/upstream/RelativeIndex.lean
 ```
 
-Neither check instantiates the spread hypothesis for Poincaré maps.
+Neither command above instantiates the spread hypothesis for Poincaré
+maps. The [separate application](../research/upstream/selected-replay.md#full-checks-in-the-verification-project)
+checked that step with full readable imports on 29 December.
 The compact types differ. The modified prime estimates, fixer patch,
 projection correction, rational quotient calculations and Python
 implementation are outside these Lean proofs.
@@ -2158,8 +2159,12 @@ the rank. `weighted_budget` assumes positive rank for the final test.
 [SelectedRank](../research/upstream/SelectedRank.lean) treats the
 real scalar argument. The separate [compact replay](../research/upstream/check-compact.sh)
 tests restriction to the span with two explicit height results as inputs.
-Both [source replacements](../research/upstream/check-star.sh) remain
-experiments pending full downstream builds.
+The [full builds](../research/upstream/selected-replay.md#full-checks-in-the-verification-project)
+in the verification project reached `Main` in both editions. The readable
+patch removed seven sign lemmas. The compact patch removed
+`Data.abs_mainHeight_add_remainder_le`. The [local experiments](../research/upstream/check-star.sh)
+use different source edits.
+
 `sum_of_kernels` and `twice_mem` prove the predicate calculations
 with the displayed additive identities. Deriving these predicates
 from an integral involution is a written argument. The
@@ -2211,8 +2216,10 @@ research/upstream/check-full.sh /path/to/grh-lean/grh
 research/upstream/check-full.sh /path/to/grh-lean/grh --application
 ```
 
-The full dependency build was attempted here. Neither full check
-has a verified result yet. Treat the two files at that level as
-candidates. In particular no reduced check certifies a new
-application of the Poincaré maps. The local arithmetic estimates,
-stability and common-vector argument are written deductions.
+The [local run on 28 December](../research/upstream/selected-replay.md#results-on-28-december-2026)
+timed out before the application stage. The verification project later
+[replayed the full application](https://github.com/kummahiih/grh-lean-selected-rank/blob/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe/results/full.txt#L58-L72),
+including `New.Data.index_full_source` and `New.Data.selected_inequality`.
+It used [`Matrix.fromBlocks`](https://github.com/kummahiih/grh-lean-selected-rank/blob/60678d248a979b33d2c01153b40fb407c83b4549/proofs/RelativeIndex.lean#L20)
+in the selection proof. The local arithmetic estimates, stability and
+common-vector argument remain written deductions.

@@ -2,19 +2,25 @@
 
 ## Checking the two final comparisons
 
-**28 December 2026.** The [selected-rank manuscript](../paper/selected-rank/README.md)
-uses [main at 5752632](https://github.com/kummahiih/python-lattice-filtration-equations/commit/5752632c115ebc28d56f852f726788a3ed7acf9b)
-after [PR #388](https://github.com/kummahiih/python-lattice-filtration-equations/pull/388).
-Recheck subsequent research before continuing. Start with the
-[proof comparison](../research/upstream/editions.md) and
-[verification record](../research/upstream/selected-replay.md).
-There are now two reduced replays and two isolated source replacements.
-Run both edited projects through their final theorems with full dependencies.
-The separate readable application tests a stronger selection theorem.
+**29 December 2026.** Start with [published v2](https://certxiv.org/abs/certxiv:2612.00210v2),
+the [updated manuscript](../paper/selected-rank/README.md) and the
+[proof comparison](../research/upstream/editions.md). The
+[full checks](../research/upstream/selected-replay.md#full-checks-in-the-verification-project)
+resolve the build questions in the 28 December checkpoints below.
+Both replacements reached `Main`, including the readable proof without
+the seven sign lemmas. A separate job checked the stronger selection
+argument on the original readable Poincaré maps. These results concern
+the verification project's sources at the revisions listed there.
+
+Recheck subsequent research before continuing.
 For earlier stopping, extract the unrounded lower bounds with an arbitrary
 independent family as input before changing the rank threshold.
 The [weighted completion bound](gram-floor.md#paying-directly-for-missing-directions)
-handles the scalar step. The previous checkpoint follows for context.
+handles the scalar step.
+
+The earlier checkpoints record the questions as they stood at
+[main after PR #388](https://github.com/kummahiih/python-lattice-filtration-equations/commit/5752632c115ebc28d56f852f726788a3ed7acf9b)
+and at previous revisions.
 
 ## The selected rank and common obstruction classes
 

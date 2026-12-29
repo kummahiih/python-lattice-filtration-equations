@@ -1,6 +1,6 @@
 # Referee checks on the selected-rank paper
 
-[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/PROOFS.md) · [Verification record](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/results/lean.txt)
+[Updated manuscript](selected-rank.pdf) · [Primary references](references.bib) · [Manuscript proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/PROOFS.md) · [58 short checks at that revision](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/results/lean.txt) · [Full checks](../../research/upstream/selected-replay.md#full-checks-in-the-verification-project)
 
 Revised 29 December 2026. This is an internal mathematical review. Separate AI
 reviewers traced the two editions, checked related work and challenged
