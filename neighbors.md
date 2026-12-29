@@ -980,6 +980,58 @@ the arithmetic of these particular columns.
   that tuple and whether all such cutoffs share one target value are
   two further questions.
 
+### Excess entropy and observation lattices
+
+[Which part of a hidden coset can a window reveal?](doc/research-directions.md#next-research-direction)
+The [group entropy calculation](#choosing-observations) measures a
+single reading. To get memory across readings, choose one random
+coset and reuse it. This sampling rule and the lattice examples are
+the proposed experiment here.
+
+- Pauli Rikula, [Syntaksin ja toiminnan päättelyn matematiikasta](https://www.finna.fi/Record/oy.9911728373906252),
+  University of Oulu, master’s thesis in applied mathematics (2012,
+  in Finnish). Definitions 3.6.6–3.6.7, pp. 31–32, give the entropy
+  rate and excess entropy (*ylijäämäentropia*). Page 41 explains why
+  longer windows expose structure and also need more samples.
+  Compare §6.2.2, pp. 55–57, on local variation in estimated entropy
+  rate, and p. 33 on choosing a model.
+
+The numbers below refer to the thesis bibliography, pp. 67–69.
+
+- **[8]** David P. Feldman, Carl S. McTague and James P. Crutchfield,
+  [The organization of intrinsic computation](https://doi.org/10.1063/1.2991106),
+  *Chaos* 18, 043106 (2008). [Equations (12)–(14)](https://arxiv.org/pdf/0806.4789#page=5)
+  relate the information shared by past and future to the intercept
+  of block entropy. Equation (14) matches thesis equation (3.38).
+- **[13]** Peter Grünwald, [A tutorial introduction to the minimum
+  description length principle](https://arxiv.org/abs/math/0406077)
+  (2004), [equation (2.14)](https://arxiv.org/pdf/math/0406077#page=42).
+  A two-part code charges for the model and the data given that model.
+  The three bits in the 37-record example identify a coset once the
+  checks are known. Specifying the checks is a separate coding cost.
+- **[35], [34]** Ray J. Solomonoff, *A Formal Theory of Inductive
+  Inference*, [Part I](https://raysolomonoff.com/publications/1964pt1.pdf)
+  and [Part II](https://raysolomonoff.com/publications/1964pt2.pdf),
+  *Information and Control* 7 (1964), 1–22 and 224–254.
+  Part I relates prediction to descriptions of a sequence. Part II,
+  §4.2, considers constraints between symbols. Our experiment fixes
+  the observation law in advance.
+- **[9]** Bent Fuglede and Flemming Topsøe, [Jensen–Shannon divergence
+  and Hilbert space embedding](https://web.math.ku.dk/~topsoe/ISIT2004JSD.pdf)
+  (ISIT 2004). The square root of the two-distribution divergence is a
+  Hilbert space distance. Compare thesis §3.6.3 when measuring how two
+  windows differ. This distance alone cannot certify a lattice inclusion.
+- **[27]** Craig G. Nevill-Manning and Ian H. Witten,
+  [Identifying Hierarchical Structure in Sequences](https://doi.org/10.1613/jair.374),
+  *Journal of Artificial Intelligence Research* 7 (1997), 67–82.
+  SEQUITUR builds a grammar from repeated phrases. A useful comparison
+  is to reorder the same coordinates and see which repetitions survive.
+- **[37]** Svante Janson, Stefano Lonardi and Wojciech Szpankowski,
+  [On average sequence complexity](https://doi.org/10.1016/j.tcs.2004.06.023),
+  *Theoretical Computer Science* 326 (2004), 213–227. Their statistic
+  counts distinct contiguous substrings. Compare thesis §6.2.3 and
+  ask whether equal substring counts can hide different projected indices.
+
 ### Arithmetic of repeated readings
 
 [CCXXII](doc/short-separators.md) uses the [tied-roots paper](paper/tied-roots/tied-roots.tex),

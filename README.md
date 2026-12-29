@@ -47,6 +47,10 @@ C(L0) * C(L1) * C(L2)
 
 ## Research directions
 
+**Next research direction** · [Excess entropy and canonical filtrations of observation lattices](doc/research-directions.md#next-research-direction)
+
+How much of a hidden parity survives when we see only part of each record?
+
 [Follow the connections between chapters](doc/research-directions.md).
 Why does the same parity test appear in a square lattice and a digital filter?
 How do overlapping sieve rows lead to separate questions about rank and index?
