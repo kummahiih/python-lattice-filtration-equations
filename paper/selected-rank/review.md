@@ -1,6 +1,6 @@
 # Referee checks on the selected-rank draft
 
-[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Source comparison](../../research/upstream/editions.md) · [Verification record](../../research/upstream/selected-replay.md)
+[Paper](selected-rank.pdf) · [Primary references](references.bib) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/PROOFS.md) · [Verification record](https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/results/lean.txt)
 
 Revised 29 December 2026. This is an internal mathematical review. Separate AI
 reviewers traced the two editions, checked related work and challenged
@@ -17,10 +17,10 @@ separate exact identifications from changes of model.
 - **Ordered sieve.** The equation uses flat terms. On every label the
   three tests exclude an outside choice, a repeated choice and an
   omitted new target. This forces the difference of the two rows.
-  The [term calculation](README.md#run-the-category-equation) agrees
+  The [term calculation](verify.py) agrees
   with the independent set enumeration on all 4,096 possible trials.
-  It is a forward pruning problem. The earlier inverse problem of
-  recovering parents from stationary probabilities has different roots.
+  The trial is accepted only if both exposed label sets and the arrow set
+  are empty. This is the forward problem of pruning a row.
 - **Linear selection.** On axes, projecting away the old span is exactly
   deletion of old coordinates. For general vectors, distinct candidates
   can have the same class. The basis in the quotient need not be unique.
@@ -161,14 +161,32 @@ elaboration of either adapter would give no check of the other.
   Changing the stopping point requires the intermediate comparison,
   since the final rank need no longer satisfy the stated C.
 
+## How do the projections and prime weights enter?
+
+The estimate in §9.1 requires two assumptions. Cauchy–Schwarz bounds the
+mean squared projection by $n\sqrt{\alpha(1+\varepsilon)}$. On the preimage
+of the old span, projecting to the old span and projecting to the target
+agree. The assumed lower bound on squared length there contributes exactly
+one further $\varepsilon n$ to the upper bound on the preimage dimension.
+Arithmetic estimates are still needed to meet both assumptions.
+
+In §9.2 reduction of unit classes modulo $q$ is a homomorphism. Its
+kernel is the set of top places. Multiplication by a unit carries this
+kernel bijectively to one coset. A positive integer congruent to one
+modulo $q$ is a unit modulo $N$ since both moduli have the same prime
+divisors. Nonunits have been assigned the identity, which differs from
+minus one since $q\gt2$. Thus the correction counts each designated
+place exactly once or counts none. Only the nominal weight enters this
+count. For the constant, the logarithmic derivative of the regularized
+zeta function at one is Euler's constant. The remaining shift by minus
+one is part of the normalization.
+
 ## Prior work and disposition
 
-The [annotated sources](../../neighbors.md#comparing-at-the-selected-rank)
-and [line references](../../research/upstream/editions.md) identify
-the antecedents. The fifteen bibliography entries use the versions in
-the manuscript. In particular Banks gives the mixed determinant,
-Nelson gives a model lower bound, and the previous two project
-chapters contain selection and sign-free comparison. Brox's terminal
+The [bibliography](references.bib) lists the papers used for comparison
+and the two published sieve examples. Banks's Theorems 7.1–7.3 give
+the readable hypotheses. The compact bounds and the optional intermediate
+estimates are separately stated assumptions. Brox's terminal
 identity implies the displayed adjoint identity by taking the
 adjoint product and dividing by the squared modulus of the scalar.
 Taking determinants on the selected span gives the ratio in §8.

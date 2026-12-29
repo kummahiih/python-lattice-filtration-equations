@@ -40,10 +40,7 @@
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\rem}{\mathrm{rem}}
 \newcommand{\code}[1]{\texttt{\small #1}}
-\newcommand{\src}[2]{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/#1}{#2}}
-\newcommand{\brox}[2]{\href{https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/#1.md}{#2}}
-\newcommand{\project}[2]{\href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/446d8da62b1da19e95791797f989084d37c8a7a1/#1}{#2}}
-\newcommand{\repo}[2]{\href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/5752632c115ebc28d56f852f726788a3ed7acf9b/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/kummahiih/grh-lean-selected-rank/blob/db3e9b400193ef4eb874d15bbffabdb8d5bf7d95/#1}{#2}}
 \newtheoremstyle{result}{6pt}{4pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
 \theoremstyle{result}
 \newtheorem{thm}{Theorem}
@@ -106,11 +103,13 @@ Row & Original targets & Already claimed & New targets\\
 \bottomrule
 \end{tabular*}
 \end{center}
-Write \(C(S)\) for the term exposing the labels in \(S\) on both sides,
-with no arrows. On these \emph{flat} terms \(+\) takes union and \(-\)
-takes set difference \cite{roots,code}. Let \(A,B\) be the flat terms
-for the original rows 2 and 3. Which flat term \(X\) should we keep
-from row 3? The following category equation tests three possible mistakes.
+A \emph{term} is a triple \((L,R,J)\) of exposed left and right label
+sets and a set of directed arrows on one finite label set. Equality
+means equality of all three sets. Addition and subtraction take union
+and difference componentwise. Write \(C(S)=(S,S,\varnothing)\) for a
+flat term, \(C(i)\) for \(C(\{i\})\), and \(A,B\) for the flat original
+rows 2 and 3. Which flat \(X\) should row 3 keep? We seek the roots
+of this category equation.
 \[
  \underbrace{(X-B)}_{\text{outside row 3}}
  +\underbrace{(X-(X-A))}_{\text{claimed twice}}
@@ -119,19 +118,17 @@ from row 3? The following category equation tests three possible mistakes.
 \]
 A union is empty exactly when every part is empty. The first two tests give
 \(X\subseteq B\setminus A\) on labels. The last gives the reverse inclusion.
-The unique solution is \(X=B-A=C(\{9\})\). For instance, trying
+The unique flat root is \(X=B-A=C(\{9\})\). For instance, trying
 \(C(\{6\})\) leaves 6 in the second test and 9 in the third.
 
-To draw the surviving row use the product \(C(\{3\})*X\). The product
-joins each exposed right label of the first factor to every exposed
-left label of the second, retaining the outer labels and all arrows.
-Here it draws just \(3\to9\). Equivalently, if \(P_m\) keeps the axes
-divisible by \(m\) and \(E_m\) keeps axis \(m\), the sieve projection
-\((I-E_3)P_3(I-P_2)\) keeps exactly axis 9.
+The product \((L,R,J)*(L',R',J')=(L,R',J\cup J'\cup(R\times L'))\)
+joins every right label to every next left label. Thus \(C(3)*X\) draws
+just \(3\to9\). Equivalently, if \(P_m\) keeps the axes divisible by \(m\)
+and \(E_m\) keeps axis \(m\), then \((I-E_3)P_3(I-P_2)\) keeps only axis 9.
 
-Give label \(i\) the coordinate vector \(e_i\). The first row spans
-five directions. The second row increases the rank to six. In this example the number of new labels is exactly the rank gain.
-What replaces subtraction of labels for linear combinations?
+Give each label \(i\) its coordinate vector \(e_i\). The rank grows from
+five to six, exactly the gain in labels. What replaces subtraction of
+labels for linear combinations?
 
 \routepage{Counting directions}{1.2\quad Overlap, rank and the Gram matrix}{gain}
 In a finite-dimensional space \(Y\), let \(U\) be the span already covered
@@ -153,10 +150,10 @@ The choice can vary, but its size \(g\) is fixed.
 
 \sub{Five translates of one sieve support}
 Take the sites \(27,75,123\) of least prime factor 3 and \(5,55,95\)
-of least prime factor 5 from \cite{quantum}. We now include the primes
+of least prime factor 5 from \cite[p.~10]{quantum}. We now include the primes
 themselves in their classes. Why shift by 30? Divisibility by 2, 3 and 5
-is unchanged, so the least prime factors stay fixed. In the separate
-experiment of \cite{orbit}, add \(30t\) modulo 150 to all six sites.
+is unchanged, so the least prime factors stay fixed. We now make a
+separate calculation. Add \(30t\) modulo 150 to all six sites.
 How many coordinate directions do these translates span?
 \begin{center}
 \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}crrr|rrrcr@{}}
@@ -187,7 +184,7 @@ inner products \(\langle b_x,b_y\rangle\), is therefore
  G=\operatorname{diag}(I_{20},2I_5),\qquad \rank G=25,\qquad \det G=2^5=32.
 \]
 The filtration has category expression \(C(L_0)*C(L_1)*C(L_2)\), with
-one label for each lattice. The arrows are inclusions. Start at zero,
+one label per lattice. Give the arrows inclusion maps. Start at zero,
 take the integer span of the twenty unit vectors, then add all five
 repeated-site vectors. Why is the break at rank 20 canonical?
 
@@ -196,7 +193,8 @@ Cauchy--Binet to their coefficient matrix with weights from \(G\).
 The squared volume is a sum of squares of integral minors, each weighted
 by the product of \(j\) diagonal entries. At least one minor is nonzero.
 Thus the minimum is \(2^{\max(0,j-20)}\), attained by taking the shortest
-axes first. The minimum log squared volume changes slope just at 20.
+axes first. The break is the change of slope in the minimum
+log squared volume.
 
 The squared volume is positive \emph{in their own span} although five
 directions are missing. What changes with fractions?
@@ -317,118 +315,115 @@ Divide the lower bound by \(D\). Since \(W\ge0\), the smaller divisor
 Taking \(A=3E\) gives \(r\le4E+2\delta/M\). Without \(W\ge0\), set
 \(D=M+1,\ A=E=\delta=0,\ H=-Mu,\ r=u,\ V=-M(M+1)u\) for \(u>0\).
 The other bounds are equalities for arbitrarily large \(u\). At \(M=D\)
-the middle inequality is automatic. Compare \cite[Workshop 5]{roz}. The sieve explains the selection
+the middle inequality is automatic. The sieve explains the selection
 and the volume calculation. The arithmetic theorems remain external
 inputs. We obtain no independent proof of the Riemann hypothesis.
 
-\topic{Arithmetic inputs}{The family supplied by the two editions}
-Work throughout with one admissible datum from one edition of \cite{ser}.
-We treat the two editions separately. Put
+\topic{Arithmetic inputs}{Exactly what the comparison assumes}
+The following is a conditional argument. We specify the data so that
+the two versions can be read independently. For the readable case see
+Banks \cite[\S4, Thms.~7.1--7.3]{banks}.
+The compact case has its own bounds and quantifiers. See also
+Rubinstein \cite[\S\S9, 12--14]{rub} for the role of the three theorems.
+
+\sub{Scales and spaces}
+Take positive integers \(f,a,m\), real \(H,\rem\) and a positive scale
+\(b\). All logarithms are natural. Put
 \[
- B=\log b,\qquad \eta=b^{-2},\qquad E_0=faB^3,\qquad E=BE_0,
+ B=\log b\ge128,\quad \eta=b^{-2},\quad E_0=faB^3,\quad E=BE_0,
  \qquad r=m\,\rem .
 \]
-Here \(f\) counts the infinite places of the CM field, \(m\) counts the
-lifts, and \(a\) is the long differentiation order. We use \(B\ge128\),
-\(f\ge1\), \(a\ge xb\), \(B^{100}\le x\), \(x^{10^6}\le x_1\) and
-\(x_1^{10^6}\le b\). These follow from the
-\src{grh/src/New/Reduction/Data/Magnitudes.lean\#L56-L112}{readable}
-and \src{grh-compact/src/New/Data/AdmissibleData.lean\#L12-L34}{compact}
-scale conditions, including the lower bound \(10^{12}c_*\le\log B\)
-with \(c_*\ge1\). All logarithms are natural.
+Section 9 gives the prime sums defining \(H\) and \(\rem\) in the two
+applications. The comparison treats their values as real numbers.
 
-\sub{What is being cancelled}
-Write \(\Phi\) for the infinite places and \(T_a\) for the places over the
-identity residue class at the base level. With the prime weight
-\(\Lambda_K(\nu)=\Lambda(\nu)(1-\chi_K(\nu))\) of the imaginary quadratic
-field, set
+Work over \(\C\). Let \(R\) be a subspace of a source of dimension
+\(n>0\), \(Y\) a target of dimension \(D>0\), and \(P_g:R\to Y\)
+linear maps for \(g\) in a finite set \(\mathcal G\).
+In the application \(R\) is the ramified source, \(P_g\) the normalized
+projected Poincaré translates, and \(\mathcal I\subset R\) the source
+forms integral at every finite place. Only membership in the given
+subset \(\mathcal I\) is used. In compact, A rescales all the maps in
+B by one positive rational factor. This leaves every image subspace
+unchanged. We use the rescaled maps for both hypotheses.
+
+Each twist \(\xi\) is an index for a linear lift \(\Theta_\xi:Y\to Y_\xi\)
+with positive integer modulus norm \(\mathfrak n(\xi)\).
+It is allowed at a prime \(\ell\) if \(\ell\nmid\mathfrak n(\xi)\).
+The trivial twist \(1\) has \(\mathfrak n(1)=1\).
+
+\sub{Index allowance for a list}
+For each \(\ell\) take field isomorphisms \(j:\C\to\overline{\Q}_\ell\)
+in the readable case and all embeddings into its completion in the
+compact case. Use \(|z|_j=|j(z)|_\ell\), normalized by
+\(|\ell|_\ell=\ell^{-1}\), and \(\Oo_j=\{z:|z|_j\le1\}\).
+Fix \(\Oo_j\)-submodules \(\Lambda_{\xi,j}\subset Y_\xi\).
+A list \(y=(y_1,\ldots,y_M)\) has allowance \(\delta\) if there are
+\(e_\ell\ge0\), with \(\sum_{\ell\in F} e_\ell\le\delta\) for every finite
+set of primes \(F\), satisfying the following requirement. At each \(j\)
+we must be able to clear the list by an \(M\times M\) matrix \(U\) over
+\(\Oo_j\) with
 \[
- S(y,\tau)=\sum_{\nu=1}^{a}\Lambda_K(\nu)
-        \big(y/\nu-w([-\nu]\tau)\big)_+,\qquad u_+=\max(u,0).
+ |\det U|_j\ge e^{-e_\ell},\qquad
+ \Theta_\xi\Big(\sum_k U_{ik}y_k\Big)\in\Lambda_{\xi,j}\quad(1\le i\le M).
 \]
-Here \([-\nu]\) denotes the place class of \(-\nu\), with the identity
-used on nonunits. With \(J(j)=\log(j!)+j\log(G/\Omega)\), the two
-quantities entering the comparison are
-\begin{equation}\label{eq:heights}
- H=mk\sum_{\tau\in\Phi}\big[J(j_\tau)-S(w(\tau),\tau)\big],
- \qquad \rem=\sum_{\tau\in T_a}\big[S(a,\tau)-S_*\big].
-\end{equation}
-Here \(k\) counts idle directions, \(G\) is the product of the two level
-primes, \(\Omega\) is the period and \(S_*\) is the prescribed main term per
-place. The precise choices in \S\ref{sec:sources} matter. For example, the
-compact jet order \(j_\tau\) can differ from the weight \(w(\tau)\).
-No estimate of either sum in \eqref{eq:heights} enters the comparison in Theorem~\ref{th:main}.
+Readable requires one \(U\) for all allowed \(\xi\) at \(j\). Compact
+permits a separate \(U\) for each. The prime budget is uniform in both.
 
-\sub{External arithmetic input}
-Let \(Y\) denote the target space of dimension \(D>0\), and \(\Theta_\xi\)
-its linear lift at twist \(\xi\). The source is the ramified subspace of
-a full source. The maps \(P_g\) are the normalized projected Poincaré
-maps on the ramified source, indexed by a finite level group.
-We use the following results of \cite{ser}, in the terminology of
-\cite[\S\S9, 12--14]{rub}. Section 3 specifies the metric.
+\sub{The three arithmetic hypotheses}
+Use \((n_*,c,\lambda)=(\dim R,2,2)\) in readable and \((n,1,1)\) in
+compact. Section 3 defines the norms and squared covolumes.
 
-\key{Index convention.} In A and C, the index allowance always means
-the \emph{full} condition of the chosen edition. Require \eqref{eq:clear}
-with \(\Theta_\xi,\Lambda_{\xi,j}\) for every \(m\)-fold twist \(\xi\) of modulus
-prime to \(\ell\). Readable uses one matrix per \(j\) for all these
-twists. Compact allows a matrix per twist and uses all embeddings into the completion. In both, the prime budgets are uniform.
-The untwisted consequence alone would not meet the hypothesis of C.
+\key{A.} Some subset of \(\mathcal I\) spans \(R\) and each of its members
+\(\phi\) satisfies \(\|\Theta_1P_g\phi\|_\sigma^2\le e^{H-r+E}\) for all
+\(g,\sigma\). For every \(T\subseteq\mathcal G\), every finite list drawn
+from \(\bigcup_{g\in T}P_g(\mathcal I)\) has allowance \(|T|n_*cE_0\).
 
-\key{A. Shortness and cost.} A set of everywhere integral source forms spans the ramified
-source and satisfies \(\|\Theta_1P_g\phi\|_\sigma^2\le\exp(H-r+E)\)
-for every \(g,\sigma\). Any finite list of images of integral forms
-with \(g\in T\) has index allowance at most \(|T|n_*cE_0\).
+\key{B.} Some \(T\subseteq\mathcal G\) satisfies
+\(|T|n_*\le5D\log(1+\lambda b^2)\) and
+\(\dim\sum_{g\in T}P_g(R)\ge(1-4\eta)D\).
 
-\key{B. Coverage.} Some \(T\) has \(|T|n_*\le 5D\log(1+\lambda b^2)\), and its
-images together span dimension at least \((1-4\eta)D\). The parameters
-\((n_*,c,\lambda)\) are (ramified dimension, \(2,2\)) in the readable
-edition and (full dimension, \(1,1\)) in the compact edition.
-
-\key{C. Arithmetic lower bound.} For every independent family of \(M\ge(1-4\eta)D\) target forms
-with index allowance \(\delta\) and log squared covolume bound \(V\),
-\[
-                     D(H-3E)\le V+2\delta .
-\]
-The lower bound contains the deep arithmetic of the argument. Its proof
-uses the determinant of the entire chain of lifts.
+\key{C.} Every independent list in \(Y\) of size \(M\ge(1-4\eta)D\)
+with allowance \(\delta\) and log squared covolume bound \(V\)
+satisfies \(D(H-3E)\le V+2\delta\). This is the arithmetic lower bound
+obtained by completion. The index condition for A and C involves
+all allowed twists. Restricting it to the trivial twist suffices only
+for the additional inequality of \S3.
 
 \topic{The untwisted family}{A Gram determinant without completion}
-We now clear the two inputs in \S1.3 at conjugate embeddings.
-
-For \(y=(y_1,\ldots,y_M)\) write \(X\) for the matrix with columns the
-value coordinates of \(\Theta_1 y_i\). The metric on these coordinates
-is a rational positive definite matrix \(Q\). Thus the inner product is
-conjugate linear in the first variable. Write \(c_0\) for complex
-conjugation. For every field automorphism \(\sigma\) of \(\C\) put
+Assume the untwisted space \(Y_1\) has linear coordinates in
+\(\C^h\) with inner product \(u^*Qv\), where \(Q\) is a rational
+symmetric positive definite matrix. Let \(X\) have columns the
+coordinates of \(\Theta_1 y_i\). For any field automorphism \(\sigma\)
+of \(\C\) put \(X_\sigma=\sigma X\) entrywise and
 \[
- X_\sigma=\sigma X,\qquad
- \vol_\sigma(y)=\det(X_\sigma^* Q X_\sigma).
+  \vol_\sigma(y)=\det(X_\sigma^* Q X_\sigma),\qquad
+  \|\Theta_1 y_i\|_\sigma^2=(X_\sigma^*QX_\sigma)_{ii}.
 \]
-The bound at infinity means \(\vol_\sigma(y)\le e^V\) for all \(\sigma\).
-Only the coordinates are conjugated. No continuity of \(\sigma\) is assumed.
+A log squared covolume bound \(V\) means \(\vol_\sigma(y)\le e^V\)
+for every \(\sigma\). No continuity of \(\sigma\) is assumed.
 
-Use \(|\ell|_\ell=\ell^{-1}\). For every rational prime \(\ell\) and
-field isomorphism \(j:\C\to\overline{\Q}_\ell\), put
-\(|z|_j=|j(z)|_\ell\), \(\Oo_j=\{z:|z|_j\le1\}\) and \(\bar j=j c_0\).
-The integral modules \(\Lambda_j\) in the untwisted lift space satisfy
+Write \(c_0\) for complex conjugation. At each isomorphism
+\(j:\C\to\overline{\Q}_\ell\), set \(\bar j=j c_0\) and
+\(\Lambda_j=\Lambda_{1,j}\). In compact, compose these maps with
+the isometric inclusion into the completion when reading the modules.
+Assume the following integral pairing condition.
 \begin{equation}\label{eq:integral}
  u\in\Lambda_{\bar j},\ v\in\Lambda_j
        \quad\Longrightarrow\quad |\langle u,v\rangle|_j\le1 .
 \end{equation}
-The part of the index hypothesis needed here is the existence of
-\(e_\ell\) with \(\sum_{\ell\in F}e_\ell\le\delta\) for every finite
-set of primes \(F\), such that for every \(j\) there is a matrix
-\(U_j\in\mathrm{Mat}_M(\Oo_j)\) satisfying
+Apply the allowance of \S2 to twist \(1\), allowed at every prime.
+For each \(j\) there is a matrix \(U_j\in\mathrm{Mat}_M(\Oo_j)\)
+with the given prime budgets \(e_\ell\) such that
 \begin{equation}\label{eq:clear}
  |\det U_j|_j\ge e^{-e_\ell},\qquad
  \sum_k (U_j)_{ik}\Theta_1 y_k\in\Lambda_j\quad(1\le i\le M).
 \end{equation}
-In particular \(e_\ell\ge0\), since the determinant is integral.
 The matrices may vary with \(j\). The budget at a prime may not.
 
 \begin{lem}[Untwisted lower bound]\label{lem:floor}
-If \(y\) is independent and \(\Theta_1\) is injective on its span,
-then the preceding assumptions imply \(V+2\delta\ge0\).
+Let \(y\) be independent with log squared covolume bound \(V\)
+and allowance \(\delta\) for the trivial twist. Under \eqref{eq:integral},
+if \(\Theta_1\) is injective on its span, then \(V+2\delta\ge0\).
 \end{lem}
 \begin{proof}
 Set \(G_y=X^*QX\) and \(z=\det G_y>0\). For any \(\sigma\), set
@@ -446,6 +441,7 @@ products in the metric induced by \(Q\). At \(j\), apply
  |\det U_{\bar j}|_{\bar j}\,|z|_j\,|\det U_j|_j\le1,
  \qquad |z|_j\le e^{2e_\ell}.
 \]
+Here \(|c_0(\det U_{\bar j})|_j=|\det U_{\bar j}|_{\bar j}\).
 The two determinants explain the factor two.
 
 The uniform archimedean bound forces \(z\) to be algebraic. Otherwise
@@ -458,7 +454,8 @@ algebraically closed fields have cardinality continuum and hence
 transcendence degree continuum over the respective countable subfield.
 Multiplying over the \(N\) embeddings gives \(\log|q|\le NV\) and
 \(\log|q|_\ell\le2Ne_\ell\). Sum over the primes dividing the numerator
-or denominator of \(q\). The rational product formula gives
+or denominator of \(q\). Each prime power in \(q\) contributes opposite
+logarithms at infinity and at that prime. This product formula gives
 \(0\le N(V+2\delta)\).
 \end{proof}
 
@@ -470,27 +467,28 @@ restrict this way. For \(\mathrm{diag}(1,3)\) relative to the identity
 on \(\C^2\), the squared-volume ratio is nine on the plane and one
 on the first axis. See also \cite[(8.24)--(8.26)]{rub}.
 \topic{The original index bounds}{Application with the original selection}
-\key{Checking the hypotheses.}
-The trivial twist has empty modulus, of norm one, and is allowed at
-every prime. In the readable edition, \code{targetLattice} uses the
-lower chain restricted to target forms. The compact map is
-\code{iotaAtLevel} restricted to rows. The two ambient maps are
-injective. The coordinates are values at class representatives in
-the Weyl basis, with the rational Weyl metric and class weights.
-The final stabilizers are trivial, so the integral Weyl pairing gives
-\eqref{eq:integral} with no residual stabilizer denominator. These are
-external properties of the constructions, with source locations in
-\S\ref{sec:sources}.
+\key{Structural inputs for the forms.}
+For each edition assume the untwisted lift is injective, its
+coordinates have the rational metric of \S3, and its modules satisfy
+\eqref{eq:integral}. These are the properties needed from the arithmetic
+construction. The trivial character has modulus norm one. The readable
+lift is the lower chain restricted to target forms. In compact the
+chain of theta lifts takes values at the final level and its domain
+is restricted to the row space. In both, the coordinates are
+values at class representatives in a Weyl basis. The pairing is a
+sum of local values with weights reciprocal to stabilizer orders.
+At the final level the stabilizers are trivial. Thus integral pairings
+on the value lattices give \eqref{eq:integral} by addition.
 
-In readable \code{IndexLe}, a single integral recombination at \(j\)
-works for \emph{all} twists prime to \(\ell\). If its determinant has
-valuation at most \(a_\ell\), take \(e_\ell=a_\ell\log\ell\).
-Compact \code{IndexLe} quantifies over embeddings into the completed
-algebraic closure and permits a different matrix for each allowed
-twist. Compose \(j,\bar j\) with the inclusion into that completion
-and use twist one for both. Its \(e_\ell\) is already logarithmic and
-its finite sums are bounded over all finite subsets of \(\mathbb N\).
-Thus the same \(\delta\) as in C suffices in Lemma~\ref{lem:floor}.
+In readable, if a clearing determinant has valuation at most
+\(a_\ell\) in the normalization \(v_\ell(\ell)=1\), then
+\(|\det U_j|_j\ge\ell^{-a_\ell}\), so take \(e_\ell=a_\ell\log\ell\).
+The single matrix at \(j\) works in particular for twist 1.
+In compact, take the matrix for twist 1 at each of \(j,\bar j\)
+as in \S3. Restrict its logarithmic budgets to primes. Conversely a
+prime budget extends by zero to nonprimes. Thus the same \(\delta\)
+works in C and Lemma~\ref{lem:floor} even though the two editions use
+different quantifiers.
 
 \begin{cor}[Main inequality with unchanged A, B and C]\label{cor:abc}
 With the inputs of Section 2 and the preceding structural facts,
@@ -519,11 +517,11 @@ above with \(n=M,\,h=H,\,c=V\) in his notation. His (9.16) is
 \]
 Using \(H\ge0\) and \(D\le2M\) gives his (9.17), \(7E+4\delta/D\)
 as an upper bound for \(r\). Banks \cite[Prop.~8.1]{banks} and
-\src{grh/src/New/Reduction/MainInequality.lean\#L130-L156}{readable Lean}
+the readable edition
 instead enlarge \(M(H+E)\) to \(D(H+E)\), giving \(8E+4I\)
 with \(I=10\log(1+2b^2)E_0\).
 
-\src{grh-compact/src/New/Main.lean\#L121-L145}{Compact Lean}
+The compact edition
 writes \(Mh=Dh+(D-M)(-h)\) with \(h=H-r+E\).
 It bounds \(-h\le b^2x^{99}\) and pays \(4x^{99}\) after division by
 \(D\). In each case Theorem~\ref{th:main} replaces the step
@@ -531,10 +529,10 @@ that changes rank. The inequality \(D\le2M\) now controls only the
 index contribution and ensures \(M>0\).
 
 \sub{A small change inside the readable proof}
-If better constants are desired, its proof of B already constructs
-\(T\) with \(|T|n\le\frac52(1+\log(b^2/2))D\) for the full source
-dimension \(n\), before weakening the count. Keep the one-translate
-cost \(nE_0\) justified in Section 7. Group by translate and add the costs by block diagonal clearing.
+Assume the intermediate count in the readable proof of B, namely
+that its \(T\) satisfies \(|T|n\le\frac52(1+\log(b^2/2))D\) for the full source
+dimension \(n\). Assume also the one-translate cost \(nE_0\) of \S7.
+Group by translate and add the costs by block diagonal clearing.
 The rank estimate is unchanged. Hence \(\delta\le6ME\), since
 \(\frac52+5B\le6B(1-4\eta)\) at the stated scales. This also gives
 \(r\le16E\) without changing the selection.
@@ -568,9 +566,9 @@ More precisely, the slack on the right of \eqref{eq:cost} is
  \frac{W+dK-D(H-A)}D+\frac{dW}{MD}.
 \end{equation}
 For \(d>0\) equality forces \(W=0\). For \(d=0\) the last term vanishes
-regardless of \(W\). The bound of \cite[Ch.~CCXXV]{local} instead
-uses \(0\le W+dK\) for \(K\ge0\), giving \(dK/M\). The improvement
-is \(d^2K/(MD)\). For a prescribed error \(L\) beyond \(E+A\), the
+regardless of \(W\). If \(K\ge0\), applying Theorem~\ref{th:main}
+with allowance \(\delta+dK/2\) uses only \(0\le W+dK\). It gives
+\(dK/M\), larger by \(d^2K/(MD)\). For a prescribed error \(L\) beyond \(E+A\), the
 sharp uniform test is \(2D\delta+MdK\le MDL\).
 For example, with the dimensions \(M=25,D=30\) of the indicator
 lattice, the extra term is \(5K/30\) in place of \(5K/25\).
@@ -578,35 +576,38 @@ We use only these counts here. Sharpness concerns the scalar
 inequalities alone.
 
 \sub{Before rounding in Theorem C}
-The proofs in \cite{ser} give the following intermediate inputs.
-Write \(t_0\) for the compact parameter \code{Data.t}.
+Here are the additional intermediate bounds used in \S7. We state them
+as hypotheses at the rank in question. Take \(t_0=5\rho\) for the
+auxiliary rank \(\rho\) of \S9.2.
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Edition & \(A\) & \(K\) per missing direction\\
 \midrule
-\src{grh/src/New/Determinant/Twist/LongForms.lean\#L219-L248}{Readable}
- & \(E+b\) & \(2x_1^2b^2+b\)\\
-\src{grh-compact/src/New/Endgame/LongForms.lean\#L19-L71}{Compact}
- & \(2E\) & \(x^{99}+x_1^2b^2+4m^2t_0x^{999}\)\\
+Readable & \(E+b\) & \(2x_1^2b^2+b\)\\
+Compact & \(2E\) & \(x^{99}+x_1^2b^2+4m^2t_0x^{999}\)\\
 \bottomrule
 \end{tabular}
 \end{center}
-The readable proof extends the independent family by \(d\) auxiliary
-forms. Their squared lengths cost \(2x_1^2 b^2\) each in log units,
-and their clearing scalar costs \(b\) each. Its intermediate inequality
-is \(0\le W+dK+D(b+E-H)\). The rank threshold is used next,
-to replace \(dK\) by \(Db\).
+In readable assume \(0\le W+dK+D(b+E-H)\). The two terms of \(K\)
+charge the auxiliary squared lengths in log units and their clearing
+factor. Rearrangement gives the required inequality.
 
-In the compact proof, keep the bound before the monotonicity step
-in \code{heightLe\_volume\_rows}. Projection costs \(x^{99}\)
-above the auxiliary bound \(x_1^2b^2\). The inverse squared clearing
-scalar costs \(2m^2\) times \(2t_0x^{999}\).
-For \(Z_\xi=\det(\Theta_\xi^*\Theta_\xi)\), the resulting height
-bound for the family of squared-volume ratios \(Z_\xi/Z_1\) is \(W+dK\). Square the ratio and multiply by the inverse squared
-ratio of height at most \(2D(2E-H)\). The constant family one has
-nonnegative height, giving \(0\le2(W+dK)+2D(2E-H)\). Division by
-two leaves the indicated \(K\).
+In compact the charges are projection, auxiliary length and the
+inverse squared clearing factor. For the family \(z\) of ratios of
+twisted to untwisted squared volumes on a full basis assume height
+bounds \(W+dK\) for \(z\) and \(2D(2E-H)\) for \(z^{-2}\).
+Here \(z=(z_j)\) is indexed by the isomorphisms of \S3.
+A height bound \(c\) means there exist \(u\in\C^\times\),
+\(\alpha\in\R\) and signed \(b_\ell\in\R\) with
+\[
+ |\sigma u|\le e^\alpha,\quad |uz_j|_j\le e^{b_\ell},\quad
+ \alpha+\sum_{\ell<X}b_\ell\le c
+\]
+for all \(\sigma,j\) and all large \(X\), summing over primes.
+Multiplying witnesses adds bounds. For \(z=1\) the norm proof of \S3
+gives \(c\ge0\) once \(X\) exceeds every prime in the rational norm.
+Apply this to \(z^2z^{-2}\). Thus \(0\le2(W+dK)+2D(2E-H)\), as needed.
 
 \topic{Relative index selection}{An optional selection argument}
 We can also select one block at a time. This uses earlier steps in A
@@ -631,7 +632,7 @@ prime. Adding the budgets pointwise yields an index certificate for
 the enlarged list. Taking \(C=0\) permits separate payment for each
 block, which suffices below.
 
-\begin{prop}[Unused reserve, cf.~\cite{local}]\label{prop:reserve}
+\begin{prop}[Unused reserve]\label{prop:reserve}
 Start with the empty list in dimension \(D\). Fix \(0\le h<D\)
 and a nonnegative nonincreasing price \(p(1),\ldots,p(D)\). Write
 \(R(v)=\sum_{j=1}^v p(j)\) for integer \(v\).
@@ -696,41 +697,44 @@ a basis of its image in this quotient, retaining actual preimages
 in the set. This gives an independent extension. Lifting an arbitrary
 quotient basis would give no such control of length.
 
-In the \src{grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean\#L332-L340}{readable spread theorem},
-some full map has preimage of \(U\) of dimension at most
-\(n(1-t/(2D)+3\eta/16)\). The ramified source has dimension at least
-\(n(1-b^{-8})\). Restricting the quotient map can only decrease the
-kernel dimension. After projection, the normalized map has the same image as this
-restriction. Thus the gain is at least
+For each translate take a linear map on the full source into
+\(Y\). The following extra hypotheses apply at every current \(U\).
+Write \(s=2\eta D\). In readable suppose some such map has preimage
+dimension at most \(n(1-t/(2D)+3\eta/16)\). See \S9.1. Assume
+\(\dim R\ge n(1-b^{-8})\) and that restricting this map to \(R\) gives
+the same image as its normalized map. Restriction cannot increase the kernel, so
 \[
- n\big(t/(2D)-3\eta/16-b^{-8}\big)\ge n(t-s)/(2D).
+ g\ge n\big(t/(2D)-3\eta/16-b^{-8}\big)\ge n(t-s)/(2D).
 \]
-For its cost use the \src{grh/src/New/Reduction/ShortAndEnough.lean\#L342-L369}{one-translate proof}
-before replacing \(n\) by twice the ramified dimension. The
-determinant valuation budget is \(n\) times the divisibility error
-at each prime. The logarithmically weighted sum is at most \(nE_0\).
+In readable also assume each list from one translate of \(\mathcal I\) has
+a simultaneous certificate with valuation charges at most \(n a_\ell\)
+and \(\sum_{\ell\in F}a_\ell\log\ell\le E_0\) for each finite prime
+set \(F\). This gives cost \(nE_0\).
 
-The \src{grh-compact/src/New/Filling/FillingTheorem.lean\#L16-L40}{compact spread theorem}
-already includes the ramifying operator. Its preimage bound is
-\(n(1-t/(2D)+\eta)\). The composite image is contained in the
-normalized ramified image, since the normalizing scalar is nonzero.
-Rank--nullity therefore gives the same gain. Apply compact A to
-one translate for the \(nE_0\) cost. Both arguments use zero correction
-in the block matrix of Section 6.
+In compact assume some full source map has preimage dimension at
+most \(n(1-t/(2D)+\eta)\) and image contained in the corresponding
+normalized ramified image. Rank--nullity gives the same gain.
+Compact A gives cost \(nE_0\). Both arguments may use zero correction
+in the block matrix of \S6.
 
 \sub{The reserve in the compact proof}
-The proof of \src{grh-compact/src/New/Heights/OneDeterminant.lean\#L94-L112}{\code{exists\_few\_translates}}
-already maintains \(|T|n+\psi(t)\le\psi(D)\), where
-\(\psi(t)=5D\log(1+t/(\eta D))\) and \(t\) is the deficit for the
-composites. The actual deficit \(d\) is at most \(t\).
-Thus \(\psi(t)\ge\psi(d)\ge(d/D)\psi(D)\) by concavity.
-This gives \(\delta\le5M\log(1+b^2)E_0\), with leading coefficient
-\(10\) in units of \(ME\). At \(h=2s\), \eqref{eq:price} gives a uniform \(6\) and leading coefficient \(4\).
+For the fixed full source maps use the compact potential
+\(\psi(t)=5D\log(1+t/(\eta D))\) on deficits of sums of full source
+images. For \(t>4\eta D\), a step of gain
+\(g\ge n(t-s)/(2D)\) decreases it by at least
+\(g\psi'(t)\ge 5n(t-s)/(2(t+\eta D))\ge n\).
+At stopping, \(|T|n+\psi(t)\le\psi(D)\). Choose a basis of
+\(\sum_{g\in T}P_g(R)\) from A's short images. By containment its
+deficit \(d\le t\). Concavity gives \(\psi(t)\ge\psi(d)\ge(d/D)\psi(D)\),
+so A gives \(\delta\le5M\log(1+b^2)E_0\). The leading coefficient in
+units of \(ME\) is \(10\), compared with \(4\) in \eqref{eq:price}.
 
 \begin{cor}[Earlier stopping, conditional on the intermediate inputs]\label{cor:stop}
-Assume the structural facts of Section 4, the one-block inputs above
-with A's shortness and full index certificates, and the intermediate
-bounds of Section 5. Then one can stop at \(d\le h=D/(b x_1^2)\) and obtain \(r\le8E\).
+Assume the structural facts of \S4, the block hypotheses above,
+A's shortness and full index certificates, and the bounds of \S5 at
+every stopping rank. Assume \(B^{100}\le x\), \(x^{10^6}\le x_1\),
+\(x_1^{10^6}\le b\), \(a\ge xb\), \(t_0\le15x^5\) and \(m^2\le4x\).
+Then one can stop at \(d\le h=D/(b x_1^2)\) and obtain \(r\le8E\).
 \end{cor}
 \begin{proof}
 In both editions \(A\le2E\) and \(K\le3x_1^2 b^2\).
@@ -745,29 +749,23 @@ by \(\log x_1\le10^{-6}B\) and \(B\ge128\).
 Now \(dK/D\le3b\) and \(E\ge bB^4\).
 Equation \eqref{eq:cost} gives \(r\le3E+4.2E+3b\le8E\).
 \end{proof}
-The exported statements of C alone do not authorize this stopping rank.
-Here the numerical gain comes mainly from the smaller number of steps.
-Indeed \(h\le D/100\), so even the older \(dK/M\) would give \(8E\)
-after replacing \(3b\) by \(300b/99\). The advantage of
-\eqref{eq:cost} is its exact dependence on the two ranks.
+C alone need not apply at this rank. The gain comes mainly from
+stopping earlier. Since \(h\le D/100\), replacing \(3b\) by \(300b/99\)
+shows that even \(dK/M\) would suffice for the rounded bound.
 
 \topic{Related arguments and verification}{What the comparison does and does not prove}
 \sub{Earlier determinant comparisons}
 The determinant calculation has close precedents. Banks
 \cite[Prop.~4.1, (4.7)--(4.8)]{banks} gives the mixed conjugate and
 finite-place estimates. Apply his argument on the selected span with
-the trivial twist, no auxiliary vectors and scalar one. Nelson's
-workbook \cite[Problem 7.3.7]{nel} explicitly obtains the zero lower
-bound in a model. Its final comparison
-\cite[Problems 42.1.4--5]{nel} uses positivity of the main height.
-The selected-rank argument and the reserve in Section 6 already
-appear in the project notes \cite{local}.
+the trivial twist, no auxiliary vectors and scalar one. Related
+explanations include P.~D.~Nelson's exercises on a single twist
+and G.~Rozsavolgyi's discussion of the final comparison. They provide
+historical context. The argument here includes its own proof.
 
-Brox \cite[\S\S3--4]{brox} gives a common determinant calculation
-and keeps the missing-rank term in (4.2). In the CM formulation,
-taking the selected span as the entire space and using the same form
-at every place recovers Lemma~\ref{lem:floor} in that setting. His
-distinct partial-rank proposal \cite[\S1]{partial} would also obtain
+José Brox observed the role of the missing-rank term in his November
+2026 determinant analysis. His partial-rank proposal goes further.
+It seeks to obtain
 the \emph{arithmetic} comparison on the smaller space. A sufficient
 identity, in his notation, is
 \[
@@ -783,9 +781,10 @@ the adjoint product of the first. The mixed Gram determinants
 \(\Delta_\xi=\det(\langle\Theta_\xi y_i,U_\xi\Theta_\xi y_j\rangle)_{ij}\) then
 satisfy \(\Delta_1/\Delta_\xi=(|c_\xi|^2/|c_1|^2)^M\). One still
 needs integrality of the cleared mixed pairings, an archimedean
-operator bound and a signed height bound for this ratio. A complex
-linear extension alone does not give the requisite integral and height bounds
-\cite[\S\S2--4]{transport}.
+operator bound and a signed height bound for this ratio. For example, even on a line,
+multiplication by \(1/2\) is complex linear and fails to preserve
+the integer lattice at 2. A linear extension alone cannot certify
+the required arithmetic properties.
 
 Holtz \cite[Prop.~5.1 and (7)--(12)]{holtz} similarly compares
 volumes at any positive rank under a relation
@@ -800,44 +799,49 @@ need the spreading input. We claim no priority for partial-rank
 comparison or the product-formula argument.
 
 \sub{Verification and scope}
-Theorems~\ref{th:main} and \ref{th:cost} and Lemma~\ref{lem:floor} have
-written proofs above. The applications use the stated external inputs.
-Lean 4.34 checked the rational scalar bounds in \code{GramFloor}.
-The \href{https://github.com/kummahiih/grh-lean-selected-rank/tree/8e3bbcbc5d6aeab51caaf00b6a855924f7afc64e}{verification project}
-uses Lean 4.35 for the real comparison, sharpness and constants.
-With reduced imports both editions replay the product formula and
-determinant proofs, including \code{one\_determinant} in compact.
-The applications still assume the relevant arithmetic hypotheses,
-including C. The \href{https://github.com/kummahiih/grh-lean-selected-rank/blob/8e3bbcbc5d6aeab51caaf00b6a855924f7afc64e/results/lean.txt}{51 axiom reports}
-describe declarations subject to these hypotheses.
+The argument is conditional on the arithmetic estimates for the
+forms. We give their precise statements in \S\S2--4 and identify
+the optional stronger inputs in \S\S5--7. The expositions
+\cite{banks,holtz,rub} put them in context. The arithmetic setting
+comes from Alpöge and Claude and the corresponding Lean development
+by L.~Sernau, Anthropic colleagues and Claude.
 
-The source comparison identifies seven readable lemmas ending at
-\code{mainAmount\_nonneg} and the compact
-\code{abs\_mainHeight\_add\_remainder\_le} as candidates for removal.
-The isolated edits remove the names. We make no claim of
-full downstream verification. See the
-\href{https://github.com/kummahiih/grh-lean-selected-rank/actions/workflows/full.yml}{separate integration checks}.
-The remaining mathematical
-question is whether a restricted arithmetic comparison can dispense
-with completion itself.
+The logical distinction is important. Neither the inequality
+\(W\ge0\) nor the sieve gives \(D(H-3E)\le W\). For example take
+\(D=M=1,\ H=r=1,\ V=\delta=E=0\). The shortness and corrected
+volume inequalities hold, but C fails and so does \(r\le4E+2\delta/M\).
+This example concerns only the scalar implications.
 
-\topic{Source notes}{Reading the two Lean editions}\label{sec:sources}
-\sub{Following a sieve row into the proof}
-In the finite model, the old row and the trial row are known. In the
+The \prooflink{PROOFS.md}{verification guide} records the checks in
+Lean 4.35. The checks replay the product formula and determinant
+proofs for both editions with reduced imports. The \prooflink{results/lean.txt}{51 axiom reports}
+leave the hypotheses of each declaration in force, including C in the
+applications. The isolated patches remove seven readable lemmas ending
+at \code{mainAmount\_nonneg} and the compact
+\code{abs\_mainHeight\_add\_remainder\_le}. We make no claim of full
+downstream verification. Whether one can dispense with completion
+itself remains a separate arithmetic question.
+
+\topic{From the sieve to the forms}{How overlap and prime weights enter the argument}\label{sec:sources}
+\sub{9.1\quad Finding a row without listing all the rows}
+In the finite model we saw the old row and the trial row. In the
 arithmetic problem we must first prove that at least one translate adds
-enough new directions. Here is why the overlaps between rows matter.
+enough new directions. Here is why the overlaps matter.
 
-For finitely many maps \(F_i\) between finite-dimensional Hermitian
-spaces with common target, put
-\(S=\sum_i F_i F_i^*\). Write \(P_U\) for orthogonal projection onto
-the span already selected. With \(\|F\|_{\rm HS}^2=\mathrm{tr}(F^*F)\),
-cyclicity of trace and Cauchy--Schwarz give
+For a nonempty finite family of linear maps \(F_i\) between finite-dimensional
+Hermitian spaces with common target, put \(S=\sum_i F_i F_i^*\).
+Write \(P_U\) for orthogonal projection onto the span already selected.
+With \(\|F\|_{\rm HS}^2=\mathrm{tr}(F^*F)\), cyclicity of trace and
+Cauchy--Schwarz give
 \[
  \left(\sum_i\|P_UF_i\|_{\rm HS}^2\right)^2
- =\mathrm{tr}(P_US)^2
+ =\big(\mathrm{tr}(P_US)\big)^2
  \le\dim U\,\mathrm{tr}(S^2)
  =\dim U\sum_{i,j}\|F_i^*F_j\|_{\rm HS}^2.
 \]
+Indeed \(\mathrm{tr}(P_U^*P_U)=\dim U\). Expand \(S^2\) and cycle
+the last factor of each product to the front to obtain the last sum.
+
 For the five shifts of \S1.2 take \(F_i\) to insert six unit vectors
 into the \emph{150 site coordinates}. Each squared norm on the right
 counts common sites. The diagonal entries of \(S\) are the multiplicities
@@ -855,135 +859,185 @@ For an isometry \(F_i\) with \(n\) columns, choose an orthonormal basis
 of its image starting with a basis of the intersection with \(U\).
 Each of those first vectors contributes one to the projected squared
 norm. Thus \eqref{eq:gain} gives \(g_i\ge n-\|P_UF_i\|_{\rm HS}^2\).
-A bound on the average projection now guarantees a row of large gain.
-This is the idea behind the
-\src{grh/src/New/Spanning/SecondMoment/FewTranslates.lean\#L263-L326}{projection estimate}.
-In the arithmetic proof the
-\src{grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean\#L251-L303}{second moment of the scaled Poincaré map}
-and control of norm loss are essential extra estimates. The finite counts
-cannot supply them.
 
-\sub{Reading the arithmetic notation}
-In \eqref{eq:heights} write \(\overline{\log w}=f^{-1}\sum_\tau\log w(\tau)\).
-The places \(\Phi\) are identified with the units modulo \(q_1\)
-(readable) or \(N_1\) (compact). Those over one modulo \(q_0\) or
-\(N_0\), respectively, form \(T_a\). In \(S\), \(\chi_K(\nu)=(\nu/p_*)\)
-is the Legendre symbol for the datum's prime \(p_*=\code{P.d}\).
-The residue-class filter is at modulus one. In \cite{ser}, the following linked declarations fix
-the conventions independently.
+\sub{Allowing for loss of length}
+Here is a sufficient condition for the readable preimage estimate of
+\S7. Suppose \(F_i\) have a common \(n\)-dimensional source and their
+target contains \(Y\) of dimension \(D>0\). Put \(A_i=P_Y F_i\).
+Assume, for \(l\) maps and \(\varepsilon\ge0\), that
+\[
+ D\,\mathrm{tr}(S^2)\le l^2(1+\varepsilon)n^2,\qquad
+ \|A_i|_L\|_{\rm HS}^2\ge\dim L-\varepsilon n
+ \quad\text{for every source subspace }L\text{ and every }i .
+\]
+If \(U\subset Y\) has codimension \(t\) in \(Y\), set \(\alpha=1-t/D\).
+The trace estimate gives some \(i\) with
+\[
+ \|P_U F_i\|_{\rm HS}^2\le n\sqrt{\alpha(1+\varepsilon)}
+ \le n(\alpha+1+\varepsilon)/2 .
+\]
+On \(L=A_i^{-1}(U)\), the maps \(A_i\) and \(P_U F_i\) agree. Restricting
+to \(L\) only drops nonnegative terms in an adapted orthonormal basis.
+Hence \(\dim L\le n(1-t/(2D)+3\varepsilon/2)\).
+Taking \(\varepsilon=\eta/8\) gives the bound in \S7.
 
-\key{Readable.}
-In \src{grh/src/New/Reduction/Data/AdmissibleData.lean\#L214-L264}{\code{AdmissibleData}}
-and \src{grh/src/New/Reduction/PrimeSums.lean\#L62-L73}{\code{PrimeSums}},
-\(a=xb\), \(j_\tau=w(\tau)\), and \(w\) equals \(b\) on the designated
-\(b\)-places and \(a/x_1\) elsewhere, exactly since \(x_1\mid b\).
-\(S_*=a(\log a-\overline{\log w}+c_1)\), with \(c_1\) the real part
-of \code{logDerivMean} at modulus and argument one.
-The quantities are \code{mainAmount} and \code{totalRemainder}.
-See \src{grh/src/New/Determinant/Twist/FitTwists.lean\#L59-L72}{the trivial twist},
-\src{grh/src/New/Reduction/IntegralTargetForms.lean\#L61-L116}{the target lattice}
-and \src{grh/src/New/Reduction/Lattices/TwistedLattice.lean\#L444-L463}{the determinant height lemma}.
+For a unitary action \(g\mapsto\rho(g)\) of a finite group \(\mathcal G\) preserving
+\(Y\), take \(F_g=\rho(g)P\) for one map \(P\). The two tests reduce to
+estimates for a single row of overlaps and one projected map. Indeed,
+\[
+ \sum_{g,h}\|F_g^*F_h\|_{\rm HS}^2
+   =|\mathcal G|\sum_{s\in\mathcal G}\|P^*\rho(s)P\|_{\rm HS}^2
+\]
+since every \(s=g^{-1}h\) occurs \(|\mathcal G|\) times. Also \(P_Y\)
+commutes with \(\rho(g)\), so the projected lengths on \(L\) are
+independent of \(g\). Proving the bounds for the scaled Poincaré maps
+requires further arithmetic estimates.
 
-\key{Compact.}
-Let \(R_1(z)=N_1\lceil z/N_1\rceil\) for the auxiliary modulus \(N_1\).
-In \src{grh-compact/src/New/Data/AdmissibleData.lean\#L84-L151}{\code{AdmissibleData}}
-and \src{grh-compact/src/New/Endgame/ShortAndEnough.lean\#L29-L43}{\code{ShortAndEnough}},
-\(a=R_1(xb)\), \(w=a/x\) on the thick places and \(a/x_1\) elsewhere,
-\(j_\tau=R_1(w(\tau))+h_2\) for the half-gap \(h_2\).
-Here \(S_*=a(\log a-1-c_{\rm CS}-\overline{\log w})\) using
-\code{chowlaSelbergConst}. The quantities are \code{mainHeight} and
-\code{remainder}. See
-\src{grh-compact/src/New/Exchange/LValueRatio.lean\#L34-L44}{the trivial twist},
-\src{grh-compact/src/New/Exchange/ChainNorms.lean\#L50-L55}{injectivity},
-\src{grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L175-L233}{the pairing}
-and \src{grh-compact/src/New/Heights/OneDeterminant.lean\#L124-L149}{the determinant lemma}.
+\routepage{Prime sums}{9.2\quad Which prime sum does the comparison bound?}{primes}
+We give the two normalizations of \(H\) and \(r\) using only their
+numerical data. The arithmetic construction of forms satisfying A--C
+is a separate input \cite[\S\S5--7]{banks}. No such existence assertion
+for arbitrary parameters is intended here.
 
-\key{Inputs A, B and C.}
-For the readable edition see
-\src{grh/src/New/Reduction/ShortAndEnough.lean\#L254-L263}{shortness},
-\src{grh/src/New/Reduction/ShortAndEnough.lean\#L373-L381}{index},
-\src{grh/src/New/Reduction/ShortAndEnough.lean\#L410-L455}{selection} and
-\src{grh/src/New/Determinant/Twist/LongForms.lean\#L209-L248}{the lower bound}.
-For compact see
-\src{grh-compact/src/New/Endgame/ShortAndEnough.lean\#L130-L178}{A and B}
-and \src{grh-compact/src/New/Endgame/LongForms.lean\#L60-L71}{C}.
-The index definitions are
-\src{grh/src/New/Reduction/Lattices/TwistedLattice.lean\#L151-L167}{here for readable}
-and \src{grh-compact/src/New/Endgame/ShortAndEnough.lean\#L127-L133}{here for compact}.
+\sub{Places, weights and lengths}
+Take an integer \(q>2\) and a positive multiple \(N\) with the same prime divisors.
+Let \(\Phi=(\Z/N\Z)^\times\), \(f=|\Phi|\), \(T_a=\{\tau\in\Phi:
+\tau\equiv1\bmod q\}\) and fix \(T_b\subseteq -T_a\). The moduli
+are called \(q_0,q_1\) in readable and \(N_0,N_1\) in compact.
+Let \([v]\) be the class of \(v\) in \(\Phi\) for units, and the identity
+otherwise. The scales satisfy \(1<x\le x_1\le a\). Set \(w(\tau)=a/x\)
+on \(T_b\) and \(a/x_1\) elsewhere. With \(\rho\) a positive integer (the auxiliary rank),
+\(k=\rho+1-m>0\) and \(R_N(y)=N\lceil y/N\rceil\), the choices are
+\[
+\begin{array}{c|cc}
+ & a & j_\tau\\ \hline
+ \text{readable} & xb & w(\tau)\\
+ \text{compact} & R_N(xb)& R_N(w(\tau))+\rho^8
+\end{array}
+\]
+The readable data have integral orders. In compact only the derivative
+order \(j_\tau\) uses the extra rounding and half-gap. Both sums below
+use the nominal weight \(w\).
 
-\clearpage\markright{Sources and checks}
-\pdfbookmark[1]{Sources and reproducible checks}{sourceschecks}
-{\noindent\Large\sffamily\bfseries\color{sea}Reproducing the finite calculations\par}\vspace{5pt}
-Run \code{python3 -I -S -B verify.py} with Python 3.10 or later.
-Compare the result with \code{expected-output.txt}. The script checks
-all \(2^{12}\) possible
-sets of targets in \S1.1. It builds the 30 coordinates of \S1.2 and uses the
-columns for 27 and 75 to check the inclusions and clearing matrix of
-\S1.3. It also checks equality cases, counterexamples and selection with
-variable block sizes.
+Let \(p_*\equiv3\bmod4\) be prime with \(p_*\nmid N\) and
+\(\chi(\nu)=(\nu/p_*)\) the
+Legendre symbol. For the Dirichlet function \(L(s,\chi)\) and Euler's
+constant \(\gamma\), set \(c_{\rm CS}=\gamma-\Re(L'/L)(1,\chi)\).
+With \(F=\Q(\sqrt{-p_*},\zeta_N)\), \(\zeta_N\) a primitive \(N\)-th
+root of unity and \(\mathrm{disc}(F)\) the field discriminant, put \(\Omega=2\pi e^{c_{\rm CS}}/|\mathrm{disc}(F)|^{1/[F:\Q]}\).
+Let \(G\) be the product of the two given level primes. Set
+\[
+ J(j)=\log(j!)+j\log(G/\Omega),\qquad
+ S_*=a\Big(\log a-f^{-1}\sum_{\tau\in\Phi}\log w(\tau)-1-c_{\rm CS}\Big).
+\]
+The readable additive constant is the same. The logarithmic derivative
+of \((s-1)\zeta(s)=1+\gamma(s-1)+O((s-1)^2)\) at 1 is \(\gamma\).
+Subtracting it and 1 from \(\Re(L'/L)(1,\chi)\) gives \(-1-c_{\rm CS}\).
 
-The corresponding library calculations are
-\project{src/lattice_filtration_equations/sieve_family.py}{\code{stage\_rows}},
-\project{src/lattice_filtration_equations/orbit_overlap.py}{\code{five\_period\_orbit}}
-and \project{src/lattice_filtration_equations/shared_obstructions.py}{\code{extension}}.
-The first removes covered targets, the second constructs the filtration
-and the third checks the typed inclusion diagram. These computations
-illustrate the argument. They do not prove the arithmetic hypotheses.
+\sub{Counting the affected places}
+Write \(\Lambda(\nu)=\log p\) for \(\nu=p^j,\ j\ge1\) with \(p\) prime
+and zero otherwise. Put \(\lambda_\nu=\Lambda(\nu)(1-\chi(\nu))\),
+\(v_+=\max(v,0)\), and \(S(y,\tau)=\sum_{\nu=1}^a\lambda_\nu
+(y/\nu-w([-\nu]\tau))_+\). The quantities in \S2 are
+\begin{equation}\label{eq:heights}
+ H=mk\sum_{\tau\in\Phi}\big[J(j_\tau)-S(w(\tau),\tau)\big],
+ \qquad r=m\sum_{\tau\in T_a}\big[S(a,\tau)-S_*\big].
+\end{equation}
+Why does a residue class enter? As \(\tau\) runs through \(T_a\),
+\([-\nu]\tau\) runs once through a coset of the kernel \(T_a\) of
+reduction modulo \(q\). It is \(-T_a\) exactly when
+\(\nu\equiv1\bmod q\). Such \(\nu\) are units modulo \(N\), and nonunits
+give the identity class, distinct from \(-1\bmod q\).
+Thus the number of hits is \(|T_b|\) or zero. Writing
+\(u_z(\nu)=(1/\nu-1/z)_+\), we obtain directly
+\[
+ \frac1a\sum_{\tau\in T_a} S(a,\tau)
+ =|T_a|\sum_{\nu=1}^a\lambda_\nu u_{x_1}(\nu)
+ +|T_b|\!\!\sum_{\substack{1\le\nu\le a\\\nu\equiv1\bmod q}}
+ \lambda_\nu\big(u_x(\nu)-u_{x_1}(\nu)\big).
+\]
+Indeed every place contributes the default \(a u_{x_1}(\nu)\) before
+weighting by \(\lambda_\nu\). Each hit replaces it by \(a u_x(\nu)\).
+The subtraction prevents counting a place twice. By \eqref{eq:heights}
+and \S4 the displayed expression is at most
+\(|T_a|S_*/a+f(\log b)^5/m\).
+
+\clearpage\markright{Proof files and references}
+\pdfbookmark[1]{Proof files and references}{sourceschecks}
+{\noindent\Large\sffamily\bfseries\color{ink}Proof files and reproducible calculations\par}\vspace{5pt}
+The \prooflink{PROOFS.md}{verification guide} gives the correspondence
+with both editions and a line-by-line comparison of the last steps.
+All code links on these pages point to the same snapshot of
+\code{kummahiih/grh-lean-selected-rank}, revision
+\code{db3e9b400193ef4eb874d15bbffabdb8d5bf7d95}. The code is optional for reading the proofs.
+
+\sub{From the paper to Lean}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Part of the paper & Files and scope\\
+\midrule
+\S\S1, 4--5\enspace Scalars &
+\prooflink{proofs/SelectedRank.lean}{\code{SelectedRank}} and
+\prooflink{proofs/Sharpness.lean}{\code{Sharpness}} give cancellation,
+completion and the equality test.
+\prooflink{proofs/Bounds.lean}{\code{Bounds}} applies the numerical hypotheses.\\[4pt]
+\S\S3--4\enspace Readable &
+\prooflink{proofs/SpanFloor.lean}{\code{SpanFloor}} restricts the lift to the selected span.
+\prooflink{proofs/ReadableBound.lean}{\code{ReadableBound}} uses the index certificate, shortness and C.\\[4pt]
+\S\S3--4\enspace Compact &
+\prooflink{proofs/CompactFloor.lean}{\code{CompactFloor}},
+\prooflink{proofs/CompactIndex.lean}{\code{CompactIndex}} and
+\prooflink{proofs/CompactBound.lean}{\code{CompactBound}} combine the
+determinant and clearing arguments with the compact hypotheses.\\[4pt]
+\S\S6--7\enspace Selection &
+\prooflink{proofs/RelativeIndex.lean}{\code{RelativeIndex}} proves the
+block and reserve estimates.
+\prooflink{proofs/CompactReserve.lean}{\code{CompactReserve}}
+retains the compact potential. The fixed-block \(12E\) proof is written only.\\[4pt]
+\S8\enspace Integration &
+The \prooflink{upstream-patches/readable.patch}{readable} and
+\prooflink{upstream-patches/compact.patch}{compact} patches and
+\prooflink{proofs/Poincare.lean}{\code{Poincare}} have separate
+\prooflink{.github/workflows/full.yml}{full build tests}.
+The \prooflink{results/lean.txt}{short transcript} covers reduced imports and scalar checks.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\sub{Finite examples}
+In the \code{paper} directory use Python 3.10 or later. Run
+\prooflink{paper/verify.py}{\code{python3 -I -S -B verify.py}}
+and compare the result with
+\prooflink{paper/expected-output.txt}{\code{expected-output.txt}}.
+The script implements the three sets in a term and checks its operations
+against the set calculation on all \(2^{12}\) candidate roots. It then
+constructs the 30 coordinates and checks the quotient, the lattice,
+the paths and the clearing matrix. The remaining tests include sharpness,
+counterexamples and variable block sizes. These exact finite tests do
+not establish the arithmetic assumptions.
 
 \begingroup\small
-\renewcommand{\refname}{\sffamily\color{sea}\large References}
-\begin{thebibliography}{10}
-\setlength{\itemsep}{2.4pt}
+\renewcommand{\refname}{\sffamily\color{sea}\large Papers and expositions}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3.5pt}
 \bibitem{banks} W. D. Banks.
 \href{https://arxiv.org/abs/2612.09198v1}{The Alpöge--Claude proof of the Riemann hypothesis}.
-arXiv:2612.09198v1, 5 December 2026. See pp.~14--16, 31--32.
-\bibitem{brox} J. Brox.
-\brox{lsernau-mathematical-extraction-2026-11-26}{A determinant route to the prime-sum bound}.
-26 November 2026. This and the next two notes are in
-\href{https://github.com/JoseBrox/GRH_distillation/tree/16b62f13bdcc8694919d9224530a5400df5fe7b6}{\code{GRH\_distillation}}, revision \code{16b62f1}.
-\bibitem{partial} J. Brox.
-\brox{lsernau-partial-rank-comparison}{Partial-rank comparison without a complement or spectral projection}.
-29 November 2026. See (A) and (1)--(3).
-\bibitem{transport} J. Brox.
-\brox{lsernau-terminal-comparator-transport}{Terminal comparison: exact linear construction, integral obstruction, and transport law}.
-2026.
+Preprint, arXiv:2612.09198v1, 5 December 2026. See \S\S4, 7--8.
 \bibitem{holtz} O. Holtz.
 \href{https://arxiv.org/abs/2612.03144v1}{The Riemann Hypothesis for humans}.
-arXiv:2612.03144v1, 2 December 2026.
-\bibitem{nel} P. D. Nelson (compiler). \emph{GRH and more via exercises}.
-\href{https://ultronozm.github.io/grh-workbook/20261126T030100--a-twist-for-each-prime__workbook.html}{GRH 7}
-and \href{https://ultronozm.github.io/grh-workbook/20261126T031100--theorem-c-and-the-main-inequality__workbook.html}{GRH 42},
-26 November 2026, versions of 23--24 December.
-\bibitem{local} \emph{Canonical lattice filtration equations}.
-\repo{doc/shared-obstructions.md}{Ch.~CCXXIV} and
-\repo{doc/gram-floor.md}{Ch.~CCXXV}. Revision \code{5752632}, 28 December 2026.
-\bibitem{roots} \project{paper/category-equations/category-equations.pdf}{\emph{Category equations and their roots}}.
-Collection draft, 22 December 2026, \S\S1, 3, 12. See also
-\project{doc/overlap-information.md}{\emph{What can overlapping observations tell us together?}}
-\bibitem{code} P. Rikula.
-\href{https://github.com/kummahiih/python-category-equations/tree/77fe468c8b05159eb74de25540d649afc9f26395}{\code{python-category-equations}},
-v1.1.0, revision \code{77fe468}.
+Preprint, arXiv:2612.03144v1, 2 December 2026.
 \bibitem{sieve} P. Rikula.
 \href{https://certxiv.org/abs/certxiv:2612.00128v4}{Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements}.
-certXiv:2612.00128v4, 2026. See also
-\project{doc/sieve-family.md}{the row projections}.
+\emph{J. Certif. Reprod. Sci.} \textbf{1}(12) (2026), certXiv:2612.00128v4.
 \bibitem{quantum} P. Rikula.
 \href{https://certxiv.org/abs/certxiv:2612.00131v4}{Quantum Error Correction on Least-Prime-Factor Supports}.
-certXiv:2612.00131v4, 2026. The six sites are listed in \cite[\S12]{roots}.
-\bibitem{orbit} \project{doc/orbit-overlap.md}{\emph{How much dimension can overlap hide?}}
-Ch.~CCXX, 27 December 2026, \S\S1--3. The five period shifts are a
-separate experiment on the support of \cite{quantum}.
-\bibitem{roz} G. Rozsavolgyi with Claude.
-\href{https://aleph1.fr/maths/rh-grh/synthese_en.html}{Understanding Alpöge's formal proof of the Generalized Riemann Hypothesis: Five mathematical questions}. Version 5.26, 22 December 2026.
+\emph{J. Certif. Reprod. Sci.} \textbf{1}(12) (2026), certXiv:2612.00131v4.
 \bibitem{rub} M. O. Rubinstein.
-\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{An outline of the shortened proof of the Riemann Hypothesis}.
-Version 1.5.15, 11 December 2026.
-\bibitem{ser} L. Sernau, Anthropic colleagues and Claude.
-\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}{GRH for Dirichlet \(L\)-functions, in Lean 4}.
-Readable and compact editions, revision \code{72fead1}, 2026.
-Based on \href{https://alpo.ge/remark.pdf}{L. Alpöge's work with Claude}.
+\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{An outline of the shortened proof of the Riemann hypothesis}.
+Expository manuscript, version 1.5.15, 11 December 2026.
 \end{thebibliography}
 \textit{Draft disclosure.} An AI assistant prepared the manuscript, source comparisons and
 computational checks for author review.
-\endgroup
+\par\endgroup
 \end{document}

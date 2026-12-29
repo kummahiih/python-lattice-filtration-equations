@@ -1,4 +1,5 @@
 """Finite, exact checks for the selected-rank note. Standard library only."""
+from dataclasses import dataclass
 from fractions import Fraction as Q
 from itertools import product
 from math import ceil, prod
@@ -13,6 +14,39 @@ def inner(u, v):
     return sum(a*b for a, b in zip(u, v, strict=True))
 
 
+@dataclass(frozen=True)
+class Term:
+    """Ordinary terms on a common label set, with no identity pass-through.
+
+    Equality compares both exposed port sets and the set of directed arrows.
+    """
+    left: frozenset
+    right: frozenset
+    arrows: frozenset = frozenset()
+
+    def __add__(self, other):
+        return Term(self.left | other.left, self.right | other.right,
+                    self.arrows | other.arrows)
+
+    def __sub__(self, other):
+        return Term(self.left - other.left, self.right - other.right,
+                    self.arrows - other.arrows)
+
+    def __mul__(self, other):
+        cross = frozenset(product(self.right, other.left))
+        return Term(self.left, other.right, self.arrows | other.arrows | cross)
+
+
+def C(*labels):
+    """The flat term exposes all the given labels on each side."""
+    ports = frozenset(labels)
+    return Term(ports, ports)
+
+
+def errors(A, B, X):
+    return (X - B) + (X - (X - A)) + (B - (A + X))
+
+
 def sieve():
     # Compute the targets of the two proper-divisor rows before pruning.
     row2, row3 = (set(range(2*p, 13, p)) for p in (2, 3))
@@ -23,17 +57,36 @@ def sieve():
 
     # On bare labels + is union and - is difference. Test every X on the
     # whole frame, including candidates outside the proposed second row.
-    A, B = row2, row3
+    A, B = C(*row2), C(*row3)
     roots, within = [], 0
     for bits in product((0, 1), repeat=12):
         X = {i for i, bit in enumerate(bits, 1) if bit}
-        within += int(X <= B)
-        residual = (X - B) | (X - (X - A)) | (B - (A | X))
-        if not residual:
+        within += int(X <= row3)
+        residual = (X - row3) | (X - (X - row2)) | (row3 - (row2 | X))
+        bad = errors(A, B, C(*X))
+        require(bad == C(*residual))
+        if bad == C():
             roots.append(X)
     require(within == 8 and roots == [{9}])
+    require(errors(A, B, C(6)) == C(6, 9))
+    require(B - A == C(9))
+    surviving = C(3) * (B - A)
+    require(surviving == Term(frozenset({3}), frozenset({9}), frozenset({(3, 9)})))
+    require(C(3) * C() != C() and C() * C(9) != C())
+    require(C(3) * B - surviving == Term(frozenset(), frozenset({6, 12}),
+                                         frozenset({(3, 6), (3, 12)})))
     print(f"Label equation: {2**12} candidates, {within} subsets of row 3, "
           f"unique root {roots[0]}")
+
+    # Quotient by the span of row 2. Two distinct offers have the same
+    # nonzero image because their difference is the covered vector e_6.
+    labels = range(1, 13)
+    require({i for i in labels if i != 3 and i % 3 == 0 and i % 2 != 0} == roots[0])
+    offers = (tuple(int(i == 9) for i in labels),
+              tuple(int(i in (6, 9)) for i in labels))
+    images = [tuple(v[i-1] for i in labels if i not in row2) for v in offers]
+    require(offers[0] != offers[1] and images[0] == images[1] and any(images[0]))
+    print("Surviving arrow 3 -> 9, quotient rank gain of e9 and e9 + e6 = 1")
 
     sites = (27, 75, 123, 5, 55, 95)
     shifts = [{(x + 30*t) % 150 for x in sites} for t in range(5)]
@@ -45,6 +98,7 @@ def sieve():
             require(y % p == 0 and all(y % j for j in range(2, p)))
     covered, gains = set(), []
     for block in shifts:
+        require(errors(C(*covered), C(*block), C(*(block - covered))) == C())
         gains.append(len(block - covered))
         covered.update(block)
     require(gains == [6, 6, 5, 4, 4])
@@ -61,6 +115,9 @@ def sieve():
     diagonal = [inner(v, v) for v in columns.values()]
     require(sorted(diagonal) == [1]*20 + [2]*5 and prod(diagonal) == 32)
     require(sum(c*c for c in diagonal) == 40)
+    chain = C("L0") * C("L1") * C("L2")
+    require(chain == Term(frozenset({"L0"}), frozenset({"L2"}),
+                          frozenset({("L0", "L1"), ("L1", "L2")})))
     print(f"Five shifts: gains {gains}, {len(occurrences)} occurrences, "
           f"rank {len(columns)}, Gram determinant {prod(diagonal)}")
     return columns[27], columns[75]
@@ -68,6 +125,12 @@ def sieve():
 
 def triangle(u, v):
     require(inner(u, u) == inner(v, v) == 1 and inner(u, v) == 0)
+
+    # The expression records the two paths. Commutativity requires the
+    # separate check on the three inclusion matrices below.
+    diagram = C("L") * C("E'") * C("F'") + C("L") * C("F'")
+    require(diagram == Term(frozenset({"L"}), frozenset({"F'"}),
+                            frozenset({("L", "E'"), ("E'", "F'"), ("L", "F'")})))
 
     def multiply(A, B):
         return tuple(tuple(inner(row, col) for col in zip(*B, strict=True)) for row in A)
