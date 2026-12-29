@@ -6,11 +6,11 @@
 
 Pauli Rikula · *certXiv: Journal of Certified and Reproducible Science* · 2026
 
-Each title links to the journal article. The PDF and Zenodo links open the same edition, even when their version numbers differ. The code links point to the revisions checked by certXiv.
+Each title links to the journal article. Where a Zenodo DOI is listed, it points to the same edition as the PDF, even when the version numbers differ. The code links point to the revisions checked by certXiv.
 
 | Article | PDF | Zenodo DOI | Code |
 | --- | --- | --- | --- |
-| [Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument](https://certxiv.org/abs/certxiv:2612.00210v1) | [v1](https://certxiv.org/pdf/certxiv:2612.00210v1.pdf) | — | [Lean 4](https://github.com/kummahiih/grh-lean-selected-rank/tree/e38634f2af87e9525de9690fab08334c81bb32b2) |
+| [Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument](https://certxiv.org/abs/certxiv:2612.00210v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00210v2.pdf) | — | [Lean 4](https://github.com/kummahiih/grh-lean-selected-rank/tree/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe) |
 | [Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades](https://certxiv.org/abs/certxiv:2612.00183v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00183v2.pdf) | [v2](https://doi.org/10.5281/zenodo.25693330) | [Lean 4](https://github.com/kummahiih/tensor-cascade-obstructions/tree/4f97313daf4a30ddcd1b557a48491f3ec37b88ab) |
 | [Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](https://certxiv.org/abs/certxiv:2612.00067v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00067v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517259) | [Lean 4](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5) |
 | [Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants](https://certxiv.org/abs/certxiv:2612.00054v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00054v2.pdf) | [v3](https://doi.org/10.5281/zenodo.24988676) | [Python](https://github.com/kummahiih/online-word-lattice-verification/tree/da1286352aacd66cb896fe2a86dc48ab40957958) |
@@ -46,6 +46,7 @@ For a specific edition, use a **version DOI** from the [published papers](#publi
 
 | Paper | Earlier certXiv editions | Earlier Zenodo versions | Concept DOIs by Zenodo version |
 | --- | --- | --- | --- |
+| [Selected rank](#cancelling-the-main-height-at-the-selected-rank) | [v1](https://certxiv.org/abs/certxiv:2612.00210v1) | — | — |
 | [Tensors and cascades](#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades) | [v1](https://certxiv.org/abs/certxiv:2612.00183v1) | — | [v2](https://doi.org/10.5281/zenodo.25693329) |
 | [Arithmetic control](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) | [v3](https://certxiv.org/abs/certxiv:2612.00067v3) · [v2](https://certxiv.org/abs/certxiv:2612.00067v2) · [v1](https://certxiv.org/abs/certxiv:2612.00067v1) | [v2](https://doi.org/10.5281/zenodo.25158318) · [v1](https://doi.org/10.5281/zenodo.25157487) | [v4](https://doi.org/10.5281/zenodo.25517258) · [v1–v2](https://doi.org/10.5281/zenodo.25157486) |
 | [Word lattices](#online-lattice-geometry-of-words) | [v1](https://certxiv.org/abs/certxiv:2612.00054v1) | [v2](https://doi.org/10.5281/zenodo.24966040) · [v1](https://doi.org/10.5281/zenodo.24938394) | [v1–v3](https://doi.org/10.5281/zenodo.24938393) |
@@ -60,9 +61,11 @@ Zenodo numbers editions independently. For word lattices, Zenodo v3 matches cert
 
 ### Cancelling the main height at the selected rank
 
-[Journal v1](https://certxiv.org/abs/certxiv:2612.00210v1) · [Proposed revision](selected-rank/selected-rank.pdf) · [Source and checks](selected-rank/README.md) · [Review](selected-rank/review.md)
+[Journal v2](https://certxiv.org/abs/certxiv:2612.00210v2) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00210v2.bib) · [Verification report](https://certxiv.org/objects/verifications/job-dc9a3823da0c/RY7567ZNGNL3IR75FYW5UBJFMB/report.json) · [PDF in this repository](https://github.com/kummahiih/python-lattice-filtration-equations/blob/87c6d396bdbb19a47c717451716e2ab17a9e35e3/paper/selected-rank/selected-rank.pdf) · [LaTeX](https://github.com/kummahiih/python-lattice-filtration-equations/blob/87c6d396bdbb19a47c717451716e2ab17a9e35e3/paper/selected-rank/selected-rank.tex)
 
-The [sieve and category equation](selected-rank/README.md#start-with-the-ordered-sieve) explain what a new row contributes. See [CCXXV](../doc/gram-floor.md) and the [comparison of both editions](../research/upstream/editions.md). The revision distinguishes the default journal replay from the reduced determinant tests and full builds.
+The [sieve and category equation](selected-rank/README.md#start-with-the-ordered-sieve) explain what a new row contributes. See [CCXXV](../doc/gram-floor.md), the [comparison of the two arithmetic arguments](../research/upstream/editions.md), the [proof guide](selected-rank/README.md#from-the-paper-to-lean) and the [mathematical review](selected-rank/review.md).
+
+Earlier edition · [Journal v1](https://certxiv.org/abs/certxiv:2612.00210v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00210v1.pdf) · [Source](https://github.com/kummahiih/python-lattice-filtration-equations/tree/c698add7cf99809106f1b93c9018c9c872473bc4/paper/selected-rank) · [Lean 4](https://github.com/kummahiih/grh-lean-selected-rank/tree/e38634f2af87e9525de9690fab08334c81bb32b2) · [Verification report](https://certxiv.org/objects/verifications/job-cbaf8588b021/A7BRJZXH3IQZGY2TYJHHPKS5Z2/report.json)
 
 ### Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades
 
