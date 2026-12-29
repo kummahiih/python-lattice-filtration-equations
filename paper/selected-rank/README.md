@@ -1,6 +1,6 @@
 # Why the main height cancels
 
-[Paper (16 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md)
+[Paper (19 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md)
 
 *Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument*
 
@@ -12,10 +12,18 @@ main height. The other estimates how big a term containing that height
 can be. Both can use the same short comparison without either estimate.
 Theorems A, B and C still do the arithmetic work.
 
-The first four pages follow a calculation from the ordered prime sieve
-to a bound on a sum over primes. To follow the mathematics, [start with
-row 3](#start-with-the-ordered-sieve). To see the scalar step directly,
-[skip to the cancellation](#the-cancellation-in-one-line).
+[Journal v2](https://certxiv.org/abs/certxiv:2612.00210v2) · [Journal v1](https://certxiv.org/abs/certxiv:2612.00210v1) · [All research papers](../README.md#published-papers)
+
+The [published v2 PDF](https://github.com/kummahiih/python-lattice-filtration-equations/blob/87c6d396bdbb19a47c717451716e2ab17a9e35e3/paper/selected-rank/selected-rank.pdf) cites proof revision
+[`f90400a8a6ab`](https://github.com/kummahiih/grh-lean-selected-rank/tree/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c).
+For v2, certXiv [verified the default Lean targets](https://certxiv.org/objects/verifications/job-dc9a3823da0c/RY7567ZNGNL3IR75FYW5UBJFMB/report.json)
+at [`88e13c0cb409`](https://github.com/kummahiih/grh-lean-selected-rank/tree/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe) with Lean 4.35.0 (TCB-0).
+
+Page 1 gives the comparison and its three hypotheses. Pages 2–4 explain
+where the proof comes from. Start with [row 3](#start-with-the-ordered-sieve)
+or go straight to [the cancellation](#the-cancellation-in-one-line).
+Pages 7–8 compare the two arithmetic arguments. Page 13 separates the
+journal replay, the reduced checks and the three full builds.
 
 The goal is to bound an error in a weighted sum over primes. Call that error
 $r$. Two estimates contain the same quantity $H$, called the **main
@@ -30,15 +38,6 @@ the first estimate contains $2H$ and the second contains $3H$.
 Dividing a nonnegative number by two gives at least as much as dividing it
 by three. That small observation lets us compare the estimates at the same
 scale.
-
-## From the sieve to the determinant
-
-Read pages 1–4 in order. The first page solves the category equation.
-The second explains why selection among vectors means taking a basis
-modulo the old span. The third measures the cost of clearing denominators.
-The fourth puts rank and cost together. For the exact assumptions, use
-§§2–3. Pages 12–15 connect the sieve to the arithmetic forms, then to the
-weighted prime sum.
 
 ## Start with the ordered sieve
 
@@ -102,7 +101,7 @@ the quotient. These vectors cover all the new directions that row can
 supply. We keep the original short vectors. In the RH argument each
 translate offers a row of forms.
 
-Page 12 gives a rule we can actually run. Project each candidate onto
+Page 14 gives a rule we can actually run. Project each candidate onto
 the space perpendicular to everything we have kept. A zero result means
 it is already covered. Otherwise keep the original candidate and update
 the span before testing the next one. On distinct coordinate axes this
@@ -116,7 +115,7 @@ uses an average overlap to find a useful row.
 
 ## Why keep the repeated entries?
 
-Page 2 shifts six sieve sites around a circle of 150 positions. Each
+Page 3 shifts six sieve sites around a circle of 150 positions. Each
 step adds 30, which preserves divisibility by 2, 3 and 5. The five rows
 contribute 6, 6, 5, 4 and 4 new sites. That makes **25 distinct sites
 in 30 entries**.
@@ -207,7 +206,7 @@ $0\le V+2\delta=W$.
 
 ## What does the sieve have to do with the prime sum?
 
-The same equation from row 3 appears in the prime sum on pages 14–15.
+The same equation from row 3 appears in the prime sum on pages 16–17.
 The roles of the sets change. The row now consists of residue classes,
 and the set of places with a special weight stays fixed. The root is
 the part of the row that keeps the default weight.
@@ -274,29 +273,41 @@ proof of the Riemann hypothesis.
 
 ## From the paper to Lean
 
-The [proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md) collects both comparisons line by line,
+The [proof guide](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md) collects both comparisons line by line,
 the exact assumptions and the locations of the original declarations.
 The paper gives the mathematical definitions. You can read the proof
 without installing Lean or obtaining the sources of the arithmetic development.
 
 | Question | Where to look |
 | --- | --- |
-| Why does the corrected bound have the right sign? | [Readable proof on the selected span](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/SpanFloor.lean) and [compact determinant proof](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/CompactFloor.lean) |
-| How does the main height cancel? | [SelectedRank.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/SelectedRank.lean), especially `completion` at $K=0$ |
-| How do the two editions reach the target? | [ReadableBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/ReadableBound.lean), [CompactBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/CompactBound.lean) and [Bounds.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/Bounds.lean) |
-| Can the completion cost be improved from these inputs alone? | [Sharpness.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/Sharpness.lean) |
-| Which assumptions remain? | [Verification scope](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/README.md#what-the-proof-checks-cover) and [full upstream checks](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/README.md#full-upstream-checks) |
+| Why does the corrected bound have the right sign? | [Readable proof on the selected span](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/SpanFloor.lean) and [compact determinant proof](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/CompactFloor.lean) |
+| Can compact prime charges be negative? | [CompactBudget.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/CompactBudget.lean) proves that each prime charge is nonnegative when twist one has level norm one. Charges at nonprimes may be set to zero. |
+| How does the main height cancel? | [SelectedRank.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/SelectedRank.lean), especially `completion` at $K=0$ |
+| How do the two editions reach the target? | [ReadableBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/ReadableBound.lean), [CompactBound.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/CompactBound.lean) and [Bounds.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/Bounds.lean) |
+| Can the completion cost be improved from these inputs alone? | [Sharpness.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/Sharpness.lean) |
+| Which assumptions remain? | [Verification scope](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/README.md#what-the-proof-checks-cover) and [full upstream checks](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/README.md#full-upstream-checks) |
 
-[Sieve.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/proofs/Sieve.lean) proves the set equation and the
+[Sieve.lean](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/proofs/Sieve.lean) proves the set equation and the
 weighted coset identity. The paper derives the residue criterion and
-the centered remainder. The [56 short axiom reports](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/results/lean.txt)
-cover the default Lean build and three reduced replays.
+the centered remainder. The [58 short axiom reports](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/results/lean.txt)
+cover twelve default declarations and 46 reports from three reduced
+replays. The two new reports concern compact prime budgets. Page 13 describes the
+[v1 journal replay](https://certxiv.org/objects/verifications/job-cbaf8588b021/A7BRJZXH3IQZGY2TYJHHPKS5Z2/report.json).
+The reduced checks and full builds are separate from the journal replays.
 
-The [full results](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md#full-checks-at-the-cited-upstream-revision)
+### Full builds as recorded on page 13
+
+The [full results](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md#full-checks-at-the-cited-upstream-revision)
 distinguish the successful compact replacement from the separate
 Poincaré application with unmodified readable dependencies. The first
 full readable replacement stopped at the trivial twist. Its revised
 proof still needs a successful full build.
+
+### Subsequent build result
+
+The [later build log](https://github.com/kummahiih/grh-lean-selected-rank/blob/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe/results/full.txt) records a successful build
+of the revised readable replacement through `Main`. This was the check
+listed as pending on page 13 of the published v2 PDF.
 
 ## Reproduce the examples and the PDF
 

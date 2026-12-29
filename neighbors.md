@@ -1110,7 +1110,11 @@ The sharper conditional parameters are outside that source.
 
 ## Comparing at the selected rank
 
-**29 December 2026.** The [new opening of the paper](paper/selected-rank/README.md#start-with-the-ordered-sieve)
+**29 December 2026.** [Journal v2](https://certxiv.org/abs/certxiv:2612.00210v2) · [Published PDF](https://github.com/kummahiih/python-lattice-filtration-equations/blob/87c6d396bdbb19a47c717451716e2ab17a9e35e3/paper/selected-rank/selected-rank.pdf)
+The short comparison now comes first. Page 7 derives nonnegative
+prime charges from the compact clearing certificate. Page 13 separates
+the full builds from the journal replay and reduced checks.
+The [route to the proof](paper/selected-rank/README.md#start-with-the-ordered-sieve)
 starts with the [ordered sieve](doc/sieve-family.md#keep-the-prime-test).
 It solves a forward [category equation](paper/category-equations/README.md)
 for a surviving row. The problem of reconstructing parents from agreement
@@ -1120,7 +1124,7 @@ turn the row calculation into a rank and a Gram determinant. The
 then distinguishes the number of new directions from the index paid
 for them. Section 9 uses the same category equation on reduced residue
 classes. Centering the translated hit counts gives the correction in
-the weighted prime sum. The [verification project](https://github.com/kummahiih/grh-lean-selected-rank/blob/725798693d7997cc67951f0f37ce80d632d160c8/PROOFS.md)
+the weighted prime sum. The [verification project](https://github.com/kummahiih/grh-lean-selected-rank/blob/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c/PROOFS.md)
 checks the arithmetic comparison subject to its stated inputs.
 
 **28 December 2026.** The [manuscript](paper/selected-rank/README.md)
