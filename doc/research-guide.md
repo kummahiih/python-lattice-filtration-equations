@@ -1,6 +1,6 @@
 # Research guide
 
-[README](../README.md#research-directions) · [Current priorities](lean-lattice-coverage.md#what-to-process-next) · [Chapter numbers](#chapter-numbers) · [Papers](../paper/README.md) · [Lean scope](#lean-formalization) · [Mind map](#library-mind-map)
+[README](../README.md) · [Research directions](research-directions.md) · [Current priorities](lean-lattice-coverage.md#what-to-process-next) · [Chapter numbers](#chapter-numbers) · [Papers](../paper/README.md) · [Lean scope](#lean-formalization) · [Mind map](#library-mind-map)
 
 For the next experiment, check the [continuation prompt](continuation-prompt.md) against recent changes. The [coverage map](lean-lattice-coverage.md) distinguishes results in the original papers from the finite statements proved or tested here.
 
@@ -250,8 +250,9 @@ The [geometry plan of 5 December 2026](four-paper-geometry-salvage-2026-12-05.md
 
 ## Library mind map
 
-The map groups the implemented examples by mathematical subject. The
-research roadmap is shown separately from implemented results.
+This tree groups the examples by subject. The [connections between chapters](research-directions.md#how-the-questions-connect)
+show where one question draws on several subjects. The final branch
+lists planned work.
 
 ```mermaid
 mindmap

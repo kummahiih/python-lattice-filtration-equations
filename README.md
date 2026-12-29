@@ -8,7 +8,7 @@ Which lattice directions belong together? This Python library computes a **canon
 
 <a name="research-papers"></a>
 
-[Introduction](doc/introduction.md) · [**Research papers**](paper/README.md) · [API examples](#api-examples) · [Research directions](#research-directions) · [Worked chapters](#research-and-worked-examples-for-human-reasoning) · [Contributor guide](AGENTS.md)
+[Introduction](doc/introduction.md) · [**Research papers**](paper/README.md) · [API examples](#api-examples) · [Research directions](doc/research-directions.md) · [Worked chapters](#research-and-worked-examples-for-human-reasoning) · [Contributor guide](AGENTS.md)
 
 ## Install and run
 
@@ -52,31 +52,11 @@ C(L0) * C(L1) * C(L2)
 
 ## Research directions
 
-[CCXIV](doc/tensor-grades.md) groups equal slopes in tensor filtrations. [CCXV](doc/full-sections.md) shows how the index of a sum in its saturation changes squared covolume. [CCXVI](doc/glue-extension.md) characterizes which block isometries extend using the embedded glue subgroup. [CCXVII](doc/local-degrees.md) compares signed local lengths and inherited projected volumes, including flags that cease to be canonical. [Section 9](doc/shifted-sections.md) tests when two lattices admit a common adapted basis.
-
-[CCXVIII — Planar Voronoi cells](doc/planar-voronoi.md) compares a rectangle and a hexagon with identical inherited quotient metrics. Their worst and mean squared errors recover different lattice shapes.
-
-[CCXIX — A plane followed by a line](doc/planar-attachment.md) shows why the shift minimizing the mean error can preserve the worst error. The [next geometry question](doc/continuation-prompt.md#extremal-attachments) asks when one shift minimizes both.
-
-[CCXX — How much dimension can overlap hide?](doc/orbit-overlap.md) uses six sites from a quantum code to explain steps in two recent RH arguments. Two larger examples have the same period overlaps and category chain, yet their lattice ranks are 55 and 66.
-
-**[What can overlapping observations tell us together?](doc/overlap-information.md)** Use category equations to find the missing measurement, recover the rank in the sieve example and simplify two steps in the shortened Alpöge–Claude argument.
-
-[CCXXI — How many sieve rows recover the cutoff?](doc/cutoff-recovery.md) Any pair of the four rows works through 4095. Rows 3 and 9 fail later. A [second row chosen from the first answer](doc/cutoff-recovery.md#a-second-row-that-always-works) always works from cutoff 9.
-
-[CCXXII — How rare are ambiguous sieve readings?](doc/short-separators.md) A short row separates an entire interval. Test [finite menus](doc/observation-decisions.md) and see why [integer sums of pair readings](doc/record-torsion.md) can miss a target that the pairs determine.
-
-[CCXXIII — Which rows can still agree?](doc/primitive-slopes.md) One gcd identifies every live row that fails on a pair. Use the resulting blocks to price a decision tree or [bound large candidate lists](doc/large-fibers.md).
-
-[CCXXIV — What does one more direction cost?](doc/shared-obstructions.md) Compare two families of equal rank, then select short forms while certifying their joint arithmetic index.
-
-[CCXXV — What can the selected forms pay for?](doc/gram-floor.md) [Cancel the main height at the selected rank](paper/selected-rank/README.md) and test when [two translates](doc/frame-separation.md) can share a denominator.
-
-Use the [coverage map](doc/lean-lattice-coverage.md) for local results, [research neighbors](neighbors.md#ai-assisted-lattice-research-with-lean-proofs) for original sources and the [continuation prompt](doc/continuation-prompt.md) for the next experiment.
-
-**Parallel direction — [Sampled systems and digital filters](doc/examples/sampled-systems.md).** [DSP I](doc/sampled-filter.md) samples an RC circuit. [DSP II](doc/filter-equations.md) asks when exchanging two filter equations preserves the output but changes the canonical filtration. [DSP III](doc/stream-equations.md) reconstructs one equation from the integer records it accepts at every length. [DSP IV](doc/arithmetic-rewrites.md) tests whether equivalent implementations admit an integral rewrite route. [DSP V](doc/block-inverse.md) recovers multiple-input equations and shows when a state can travel by several routes together.
-
-[Research guide](doc/research-guide.md) · [Questions](research/questions.md) · [Observations](research/observations.md) · [Connections](research/connections.md) · [Failed ideas](research/failures.md)
+[Follow the connections between chapters](doc/research-directions.md).
+Why does the same parity test appear in a square lattice and a digital filter?
+How do overlapping sieve rows lead to separate questions about rank and index?
+The [original entries](doc/research-directions.md#the-readme-record) and
+[history by date](doc/research-directions.md#history-by-date) trace how the questions changed.
 
 ## Research and worked examples for human reasoning
 
