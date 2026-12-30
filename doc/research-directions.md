@@ -2,6 +2,29 @@
 
 [README](../README.md) · [Documentation index](../INDEX.md) · [Next direction](#next-research-direction) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
 
+## Overarching research question
+
+**Which observations determine a canonical filtration?** A lattice of
+domains specifies what we could observe. A cost assigns a number to
+each domain, such as log covolume on a subspace or entropy on a set
+of positions. With a strictly increasing modular integer rank and
+submodular cost on a bounded lattice, a classical theorem gives a
+canonical chain as the price per unit of rank varies.
+
+The [general question and proofs](structural-recovery.md) separate
+three tasks. Establish the chain, determine which stages the available
+readings force, and bound the errors that preserve them. Even a single
+missing entropy value can leave two different chains possible.
+Which extra structure of Euclidean lattices makes recovery possible
+from coordinate data alone?
+
+[Annotated primary sources](../neighbors.md#recovering-a-filtration-from-observations)
+· [Next theorem to seek](structural-recovery.md#6-next-theorem-to-seek)
+
+## Next research direction
+
+### Excess entropy and canonical filtrations of observation lattices
+
 The vectors `(1, 1)` and `(1, −1)` each generate every integer point on
 their own line. Together they reach exactly the points whose two
 coordinates have the same parity. Where else does that lattice appear?
@@ -13,10 +36,6 @@ is a quarter of the **previous** input difference. At every earlier
 tick the difference must therefore be divisible by four. The
 [full sections problem](full-sections.md) and the filter share a
 lattice, but the filter also has a clock.
-
-## Next research direction
-
-### Excess entropy and canonical filtrations of observation lattices
 
 Toss a fair coin once to choose **even** or **odd**. At each tick draw
 a fresh pair of bits uniformly from the chosen parity class. A single
@@ -121,14 +140,19 @@ parity. The smallest views have sizes 16 and 18. The first canonical
 stages have ranks 5 and 3, precisely the numbers of coordinates we
 can drop in these two cases.
 
-**Next experiment.** With several checks, find the smallest view
-retaining at least $j$ bits for each $j$. Compare these sizes with
-the codimensions of canonical stages in the unit coordinate metric.
-Can two supports have the same quotient and canonical ranks but
-different smallest views? Try arbitrary subsets first, then contiguous
-windows in a stated record order. The thesis varies window length
-along a sequence. Here the number of ticks and the number of visible
-coordinates are separate variables.
+**General result.** For every finite-index lattice in the standard
+coordinate metric, a view’s excess entropy equals the full log index
+minus the log covolume of the complementary section. The
+[comparison and rigidity theorem](structural-recovery.md#5-when-predictive-information-measures-a-lattice-section)
+shows exactly when the price-optimal views recover the canonical
+chain. A threshold at a prescribed number of bits can fall between
+its stages.
+
+**Next theorem.** Given only the projected readings, which stages
+must every compatible Euclidean lattice share? Seek a criterion
+valid across dimensions, with a bound for measurement error.
+The thesis varies window length along a sequence. Here the number
+of ticks and the number of visible coordinates are separate variables.
 
 ## How the questions connect
 

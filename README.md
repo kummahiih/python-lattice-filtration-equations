@@ -47,6 +47,10 @@ C(L0) * C(L1) * C(L2)
 
 ## Research directions
 
+**Overarching research question** · [Which observations determine a canonical filtration?](doc/structural-recovery.md)
+
+When we can measure only some sections of a lattice or some windows of a sequence, which stages can we recover? How much error can those conclusions tolerate?
+
 **Next research direction** · [Excess entropy and canonical filtrations of observation lattices](doc/research-directions.md#next-research-direction)
 
 How much of a hidden parity survives when we see only part of each record?

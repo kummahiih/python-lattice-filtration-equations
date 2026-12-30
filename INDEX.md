@@ -22,6 +22,8 @@ Can you still recognize the jump when neither direction is a basis vector?
 
 ## Research chapters
 
+[Overarching question](doc/structural-recovery.md) · [General theorems and related work](neighbors.md#recovering-a-filtration-from-observations)
+
 [Chapter numbers by topic](doc/research-guide.md#chapter-numbers) · [Research directions and their history](doc/research-directions.md) · [Papers](paper/README.md) · [Lean proofs](lean/README.md)
 
 ### Library application examples
@@ -419,6 +421,7 @@ CI checks this list and the link from the README.
 - [Paper 1 proof-translation index](doc/source-proof-index.md) · `doc/source-proof-index.md`
 - [Research note for CL — Strictly stable finite-index sublattices](doc/stable-sublattice-existence.md) · `doc/stable-sublattice-existence.md`
 - [DSP III · Which observations determine an equation?](doc/stream-equation-neighbors.md) · `doc/stream-equation-neighbors.md`
+- [Which observations determine a canonical filtration?](doc/structural-recovery.md) · `doc/structural-recovery.md`
 - [Research design: lattice-guided equality saturation](doc/structure-aware-symbolic-solver.md) · `doc/structure-aware-symbolic-solver.md`
 - [Simple symbolic shortest-vector search (paper-aligned)](doc/symbolic-shortest-vector.md) · `doc/symbolic-shortest-vector.md`
 - [LXXXVIII supplement: Tensor fractal rhythm and lyrics](doc/tensor-fractal-lyrics.md) · `doc/tensor-fractal-lyrics.md`
