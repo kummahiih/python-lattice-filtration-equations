@@ -1,18 +1,43 @@
 # Research continuation prompt
 
-## Excess entropy and observation lattices
+## Which observations determine a canonical filtration?
+
+**30 December 2026.** [Overarching question and proofs](structural-recovery.md)
+· [Primary literature](../neighbors.md#recovering-a-filtration-from-observations)
+· [Precise target](structural-recovery.md#6-next-theorem-to-seek)
+
+Begin with a quantified theorem candidate and a proof strategy.
+Check subsequent work on main. Keep the distinction between reproducing
+the polygon of one cost and identifying the stages common to every
+cost consistent with the readings. The former has an exact criterion
+in §2. Section 3 shows why no fixed collection missing even one
+domain can identify the chain for every submodular cost.
+
+Seek a criterion for the common stages of all finite-index lattices
+in the standard coordinate frame consistent with the given section
+costs. Start in arbitrary dimension. Can the readings alone bound
+the difference between the coordinate and full polygons tightly
+enough to apply the certificate in §2? Treat exact readings first,
+then bounded error. Separate necessary conditions, sufficient
+certificates and equivalences. State which hypotheses the proofs use.
+
+If a claim fails, identify the mechanism and prove the strongest
+replacement for an entire class. Use an example only to settle a
+specific implication, then return to the general proof. Leave searches
+for small supports, implementation and formalization for separate work.
+
+### Excess entropy and observation lattices
 
 **30 December 2026.** [Next research direction](research-directions.md#next-research-direction)
 · [Thesis and related sources](../neighbors.md#excess-entropy-and-observation-lattices)
 · [Integer score lattices](record-torsion.md)
 
-Start with the two 21-record examples and the 37-record construction.
-For a fixed view, compare the projected index with a direct count of
-observable parity checks. Include both a single random coset reused
-over time and independent resampling as a control. For several checks,
-test whether the smallest views retaining successive bits can be
-chosen nested. Keep the coordinate order explicit for sliding windows.
-Record a counterexample if the canonical stages miss a threshold.
+Use the [hidden-coset comparison](structural-recovery.md#5-when-predictive-information-measures-a-lattice-section)
+as the information-theoretic specialization. Separate the raw
+fixed-size optima from the concave majorant, and arbitrary views
+from windows in a specified order. Say whether a reading supplies
+a scalar entropy or a full law. State what assumptions on the source
+could overcome the impossibility result for scalar readings.
 
 ## Checking the two final comparisons
 

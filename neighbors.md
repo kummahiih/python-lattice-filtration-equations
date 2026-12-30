@@ -5,6 +5,8 @@ results we have reproduced. It separates sources the project reconstructs,
 standard tools it relies on, and neighboring approaches that ask a
 different question.
 
+[General theorems on recovery from observations](#recovering-a-filtration-from-observations) · [Excess entropy](#excess-entropy-and-observation-lattices)
+
 ## AI-assisted lattice research with Lean proofs
 
 **24 December 2026.** [Coverage map, four runnable comparisons and priorities](doc/lean-lattice-coverage.md)
@@ -884,6 +886,105 @@ does not reproduce the reduction algorithms or claim cryptographic
 consequences. The [historical checklist](doc/four-paper-geometry-salvage-2026-12-05.md)
 tracks classical mathematical reuse, with source locators, scope and
 verification gates. The [current coverage map](doc/lean-lattice-coverage.md#earlier-sources) records later work.
+
+## Recovering a filtration from observations
+
+[Overarching question and proofs](doc/structural-recovery.md)
+· [Group-valued readings](#choosing-observations)
+· [Rikula’s thesis and excess entropy](#excess-entropy-and-observation-lattices)
+
+The existence of a canonical chain is classical. Our question is what
+a specified collection of readings determines about that chain.
+The distinction matters even with exact data.
+
+### Canonical polygons and restriction
+
+- Hugues Randriambololona, [Harder–Narasimhan theory for linear codes](https://doi.org/10.1016/j.jpaa.2018.10.006)
+  (2019), [preprint, Lemma 5, Theorem 6 and Lemma 10](https://arxiv.org/pdf/1609.00738#page=8).
+  The general result applies to finite-length modular lattices with
+  their height rank. Every polygon vertex has a unique representative,
+  the representatives form a chain, and a competitor of the same
+  rank loses at least the adjacent slope gap. Negate the cost to use
+  his upper degree polygon. Lemma 10 also treats order reversal.
+- Christophe Cornut, [On Harder–Narasimhan filtrations and their
+  compatibility with tensor products](https://doi.org/10.5802/cml.49)
+  (2018), [§§2.1 and 2.4, Proposition 2.12](https://www.numdam.org/item/10.5802/cml.49.pdf#page=17).
+  A strictly increasing real modular rank is allowed. Semistability
+  of the graded intervals and a variational inequality characterize
+  the filtration. The metric projection onto a sublattice in §2.4.4
+  assumes a degree induced by a filtration. Arbitrary probes may
+  even fail to form a sublattice.
+- Oded Regev and Noah Stephens-Davidowitz, [A Reverse Minkowski
+  Theorem](https://arxiv.org/pdf/1611.05979#page=12), §2, Lemma 2.4,
+  credit Stuhler for the determinant inequality. Their proof removes
+  the intersection and projects orthogonally. Passing from a sum to
+  its saturation introduces the index in the
+  [defect formula](doc/structural-recovery.md#euclidean-lattice-sections).
+  See also [Grayson](#lattice-filtration-and-the-pinned-source).
+- The repository already covers the [strict local criterion](doc/slope-polygon-criterion-translation.md)
+  and [recovery from a finite candidate polygon](doc/slope-candidate-polygon-translation.md),
+  including the strict factor of two in the slope-gap test. The
+  [restriction argument](doc/structural-recovery.md#2-restriction-and-stability)
+  uses supporting lines and submodularity on the full domain. It also
+  accounts for errors in the observed costs.
+
+### Prices, entropy and ties
+
+- Donald M. Topkis, [Minimizing a Submodular Function on a Lattice](https://doi.org/10.1287/opre.26.2.305)
+  (1978), gives general conditions for monotone optimal choices as a
+  parameter varies. Paul Milgrom and Chris Shannon, [Monotone
+  Comparative Statics](https://web.stanford.edu/~milgrom/publishedarticles/Monotone%20Comparative%20Statics.pdf#page=8)
+  (1994), Corollary 2 and Theorem 4′, give the sublattice of ties
+  and monotonicity of every selection under strict single crossing.
+  Here the strict increase of rank supplies that crossing condition
+  when maximizing price times rank minus cost.
+- Satoru Fujishige, [Polymatroidal dependence structure of a set of
+  random variables](https://doi.org/10.1016/S0019-9958(78)91063-X)
+  (1978), relates entropy polymatroids to principal partitions.
+  See also [Theory of Principal Partitions Revisited](https://doi.org/10.1007/978-3-540-76796-1_7)
+  (2009), [author’s version](https://www.kurims.kyoto-u.ac.jp/~fujishig/Preprint010208.pdf),
+  Lemma 1, Theorem 2 and §4.1, Theorem 31. Tied minimizers of a
+  submodular set function form a distributive lattice. The strict
+  parameter comparison orders the choices across prices. Here the
+  domains are subsets of positions, and arbitrary unions of windows
+  need not be windows.
+- Chung Chan, Ali Al-Bashabsheh, Qiaoqiao Zhou and Tie Liu,
+  [Duality between Feature Selection and Data Clustering](https://arxiv.org/pdf/1609.08312#page=4)
+  (2016), equations (4.1)–(4.3), Proposition 4.1, Appendix B and
+  Theorem 5.1. Their feature-selection objective applies directly
+  to a uniform hidden coset. The target is the coset and the features
+  are the independent coordinates of one unconditional reading.
+  A price optimizer solves its fixed-size problem. The converse
+  can fail. Theorem 5.1 relates the optimizer to a block in an
+  optimal partition on the features together with the target.
+- Victor K. Wei, [Generalized Hamming weights for linear codes](https://doi.org/10.1109/18.133259)
+  (1991), and [Randriambololona, equation (48) and Lemma 31](https://arxiv.org/pdf/1609.00738#page=23).
+  For a prime alphabet, the successive information thresholds in
+  the [coset model](doc/structural-recovery.md#5-when-predictive-information-measures-a-lattice-section)
+  are generalized weights of the dual code. The canonical polygon
+  selects a nested subsequence. Simultaneous minimum supports at
+  every dimension require an additional chain condition.
+
+### Partial data and entropy realizations
+
+- Umang Bhaskar and Gunjan Kumar, [Partial Function Extension with
+  Applications to Learning and Property Testing](https://arxiv.org/pdf/1812.05821#page=9)
+  (2018 preprint), Theorem 7(2). For subsets they reduce existence
+  of a submodular extension to a family inside the lattice closure
+  of the observations. Our [identifiability question](doc/structural-recovery.md#3-what-the-readings-alone-determine)
+  asks which stages all compatible extensions share.
+- Deeparnab Chakrabarty and Zhiyi Huang, [Testing Coverage Functions](https://arxiv.org/pdf/1205.1587#page=3)
+  (2012), equations (1)–(2) and Theorem 1.1, give the invertible
+  transform between set values and coverage weights and characterize
+  coverage by nonnegative weights. It explains how the missing-domain
+  construction changes a single scalar reading.
+- Mahmoud Abo Khamis, Phokion G. Kolaitis, Hung Q. Ngo and Dan Suciu,
+  [Bag Query Containment and Information Theory](https://homes.cs.washington.edu/~suciu/bag-containment-pods-2020.pdf#page=16)
+  (2020), §3.3 and Corollary B.3. Nonnegative combinations of their
+  step functions are entropic. A shared random variable contributes
+  its entropy exactly when the observed set meets its support.
+  This realizes the two cost functions as joint entropy profiles.
+  Agreement of scalar entropies is weaker than agreement of laws.
 
 ## Information from overlaps
 
