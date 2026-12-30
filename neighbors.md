@@ -1086,8 +1086,11 @@ the arithmetic of these particular columns.
 [Which part of a hidden coset can a window reveal?](doc/research-directions.md#next-research-direction)
 The [group entropy calculation](#choosing-observations) measures a
 single reading. To get memory across readings, choose one random
-coset and reuse it. This sampling rule and the lattice examples are
-the proposed experiment here.
+coset and reuse it. [Chapter CCXXVI](doc/coordinate-excess-entropy.md)
+works out the resulting coordinate views. The [published paper (v2)](https://certxiv.org/abs/certxiv:2612.00225v2)
+relates the maximum loss to the semistability defects of the successive
+quotients. See the [verification record](paper/README.md#coordinate-excess-entropy-and-the-canonical-filtration-of-a-euclidean-lattice)
+for the scope of the Lean formalization.
 
 - Pauli Rikula, [Syntaksin ja toiminnan päättelyn matematiikasta](https://www.finna.fi/Record/oy.9911728373906252),
   University of Oulu, master’s thesis in applied mathematics (2012,

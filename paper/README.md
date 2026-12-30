@@ -10,6 +10,7 @@ Each title links to the journal article. Where a Zenodo DOI is listed, it points
 
 | Article | PDF | Zenodo DOI | Code |
 | --- | --- | --- | --- |
+| [Coordinate excess entropy and the canonical filtration of a Euclidean lattice](https://certxiv.org/abs/certxiv:2612.00225v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00225v2.pdf) | — | [Lean 4](https://github.com/kummahiih/coordinate-excess-entropy-lean/tree/f40660697751965c05fb87b21e1d7a5692984894) |
 | [Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument](https://certxiv.org/abs/certxiv:2612.00210v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00210v2.pdf) | — | [Lean 4](https://github.com/kummahiih/grh-lean-selected-rank/tree/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe) |
 | [Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades](https://certxiv.org/abs/certxiv:2612.00183v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00183v2.pdf) | [v2](https://doi.org/10.5281/zenodo.25693330) | [Lean 4](https://github.com/kummahiih/tensor-cascade-obstructions/tree/4f97313daf4a30ddcd1b557a48491f3ec37b88ab) |
 | [Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](https://certxiv.org/abs/certxiv:2612.00067v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00067v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517259) | [Lean 4](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5) |
@@ -19,7 +20,7 @@ Each title links to the journal article. Where a Zenodo DOI is listed, it points
 | [Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](https://certxiv.org/abs/certxiv:2612.00128v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00128v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517082) | [Lean 4](https://github.com/kummahiih/prime-sieve-functions/tree/2139568cdf086313be0a2c6f37333c6ac2a94167) |
 | [Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00131v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25693319) | [Lean 4](https://github.com/kummahiih/quantum-sieve-verification/tree/723a530f8e72829809d457c7481656d7cbb1c451) |
 
-certXiv awarded **TCB-0** for kernel-checked Lean proofs in seven papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
+certXiv awarded **TCB-0** for kernel-checked Lean proofs in eight papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
 
 <a name="related-manuscripts"></a>
 <a name="collection-draft"></a>
@@ -46,6 +47,7 @@ For a specific edition, use a **version DOI** from the [published papers](#publi
 
 | Paper | Earlier certXiv editions | Earlier Zenodo versions | Concept DOIs by Zenodo version |
 | --- | --- | --- | --- |
+| [Coordinate excess entropy](#coordinate-excess-entropy-and-the-canonical-filtration-of-a-euclidean-lattice) | [v1](https://certxiv.org/abs/certxiv:2612.00225v1) | — | — |
 | [Selected rank](#cancelling-the-main-height-at-the-selected-rank) | [v1](https://certxiv.org/abs/certxiv:2612.00210v1) | — | — |
 | [Tensors and cascades](#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades) | [v1](https://certxiv.org/abs/certxiv:2612.00183v1) | — | [v2](https://doi.org/10.5281/zenodo.25693329) |
 | [Arithmetic control](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) | [v3](https://certxiv.org/abs/certxiv:2612.00067v3) · [v2](https://certxiv.org/abs/certxiv:2612.00067v2) · [v1](https://certxiv.org/abs/certxiv:2612.00067v1) | [v2](https://doi.org/10.5281/zenodo.25158318) · [v1](https://doi.org/10.5281/zenodo.25157487) | [v4](https://doi.org/10.5281/zenodo.25517258) · [v1–v2](https://doi.org/10.5281/zenodo.25157486) |
@@ -58,6 +60,16 @@ For a specific edition, use a **version DOI** from the [published papers](#publi
 Zenodo numbers editions independently. For word lattices, Zenodo v3 matches certXiv v2 and Zenodo v2 matches certXiv v1. For ordered prime sieves, Zenodo v1 matches certXiv v3.
 
 ## Sources and examples
+
+### Coordinate excess entropy and the canonical filtration of a Euclidean lattice
+
+[Journal v2](https://certxiv.org/abs/certxiv:2612.00225v2) · [PDF](https://certxiv.org/pdf/certxiv:2612.00225v2.pdf) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00225v2.bib) · [Lean 4](https://github.com/kummahiih/coordinate-excess-entropy-lean/tree/f40660697751965c05fb87b21e1d7a5692984894) · [Verification report](https://certxiv.org/objects/verifications/job-ab4bea3010ba/LTKMDFOC5G4KZO24QNNG2GR4T2/report.json) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2612.00225/editions/2/evidence)
+
+[Chapter CCXXVI](../doc/coordinate-excess-entropy.md) compares a fixed coordinate budget with a price per coordinate. The [general recovery theorem](../doc/structural-recovery.md#2-restriction-and-stability) explains why contact at a vertex determines a stage. Section 7.1 of v2 shows that both bounds on the maximum information loss can be strict.
+
+The TCB-0 replay checked the Lean proofs at `f40660697751`. All 20 claims link to exact passages, including 15 with checked declarations. [Section 9](https://certxiv.org/pdf/certxiv:2612.00225v2.pdf#page=11) specifies the hypotheses and the written Euclidean and probabilistic arguments. The manuscript bundled with the proof commit is the first edition.
+
+Earlier edition · [Journal v1](https://certxiv.org/abs/certxiv:2612.00225v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00225v1.pdf)
 
 ### Cancelling the main height at the selected rank
 

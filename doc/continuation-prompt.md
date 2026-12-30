@@ -32,6 +32,12 @@ for small supports, implementation and formalization for separate work.
 · [Thesis and related sources](../neighbors.md#excess-entropy-and-observation-lattices)
 · [Integer score lattices](record-torsion.md)
 
+Start with [published v2](https://certxiv.org/abs/certxiv:2612.00225v2), [Chapter CCXXVI](coordinate-excess-entropy.md)
+and the [Lean proof scope](../paper/README.md#coordinate-excess-entropy-and-the-canonical-filtration-of-a-euclidean-lattice).
+The quotient defects bound the gap for a given lattice. Two lattices
+can have identical labeled readings and different gaps. For the next
+step, specify which inputs a proposed certificate actually uses.
+
 Use the [hidden-coset comparison](structural-recovery.md#5-when-predictive-information-measures-a-lattice-section)
 as the information-theoretic specialization. Separate the raw
 fixed-size optima from the concave majorant, and arbitrary views
