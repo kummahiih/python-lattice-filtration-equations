@@ -85,7 +85,7 @@ errors forces the meet and join to tie as well.
 
 At an interior vertex of rank $k$ choose two distinct prices strictly
 between its incident slopes. At both prices the supporting line singles
-out rank $k$. Any two rank-$k$ domains within $\eta$ of $P(k)$ qualify
+out rank $k$. Any two domains of rank $k$ within $\eta$ of $P(k)$ qualify
 in the estimate with $u=v=\eta$. If $2\eta\lt\mu-\lambda$, integrality
 forces them to be ordered, hence equal. Domains exist arbitrarily
 close to the infimum, so this one domain attains it. The endpoints
@@ -276,7 +276,7 @@ independence. The resulting chain is the principal sequence of
 subsets of an entropy polymatroid.
 
 For a stationary finite-alphabet process write $H_n$ for block entropy
-and $h$ for entropy rate. For two adjacent length-$n$ blocks the
+and $h$ for entropy rate. For two adjacent blocks of length $n$ the
 defect is $2H_n-H_{2n}$. If $H_n-nh\to E$ is finite, it tends to
 $2E-E=E$, the excess entropy. This limit measures information shared
 across a time boundary. It makes no claim that an optimal domain
@@ -395,8 +395,8 @@ from triples was assumed.
 For prime $m=p$, $E_J/\log_2 p$ is the dimension of the subspace
 of $B^\perp$ supported on $J$, by extending linear forms on the
 projection by zero. The first size reaching $j\log_2 p$ bits is
-therefore the $j$th [generalized Hamming weight](../neighbors.md#recovering-a-filtration-from-observations)
-of $B^\perp$, for $1\le j\le\dim B^\perp$. This concerns the raw
+therefore the [generalized Hamming weight](../neighbors.md#recovering-a-filtration-from-observations)
+of $B^\perp$ at dimension $j$, for $1\le j\le\dim B^\perp$. This concerns the raw
 profile. The polygon interpolates between the sizes at its vertices.
 
 ## 6. Next theorem to seek
