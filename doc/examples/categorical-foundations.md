@@ -364,3 +364,8 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      with `python -m lattice_filtration_equations.involution_cost`.
      See [frame separation](../frame-separation.md) and
      [Lean scope](../../lean/README.md#ccxxv--selected-rank-and-sign-kernels).
+
+226. [CCXXVI — Which coordinate views recover the canonical filtration?](../coordinate-excess-entropy.md)
+     Compare fixed-size and priced observations, then test whether the same
+     view indices can hide different stages. Run the exact count with
+     `python -m doctest doc/coordinate-excess-entropy.md`.

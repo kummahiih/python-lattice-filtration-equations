@@ -148,6 +148,11 @@ shows exactly when the price-optimal views recover the canonical
 chain. A threshold at a prescribed number of bits can fall between
 its stages.
 
+[Chapter CCXXVI](coordinate-excess-entropy.md) bounds the loss by the
+defects of the successive quotient lattices. The [published paper (v2)](https://certxiv.org/abs/certxiv:2612.00225v2)
+shows how two quotients can contribute at the same price. See the
+[proofs and verification record](../paper/README.md#coordinate-excess-entropy-and-the-canonical-filtration-of-a-euclidean-lattice).
+
 **Next theorem.** Given only the projected readings, which stages
 must every compatible Euclidean lattice share? Seek a criterion
 valid across dimensions, with a bound for measurement error.

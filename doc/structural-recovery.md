@@ -399,6 +399,12 @@ therefore the [generalized Hamming weight](../neighbors.md#recovering-a-filtrati
 of $B^\perp$ at dimension $j$, for $1\le j\le\dim B^\perp$. This concerns the raw
 profile. The polygon interpolates between the sizes at its vertices.
 
+[Chapter CCXXVI](coordinate-excess-entropy.md) measures the gap between
+these polygons using the quotients of the coordinate chain. The
+[published paper (v2)](https://certxiv.org/abs/certxiv:2612.00225v2) gives two lattices
+with the same excess entropy in every labeled view but different
+canonical polygons. This leaves a question about what the readings force.
+
 ## 6. Next theorem to seek
 
 **Which stages are forced by the measured values within a specified
