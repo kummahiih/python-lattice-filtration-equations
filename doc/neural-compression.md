@@ -86,6 +86,11 @@ G=DHD,\qquad M=H^{1/2}D\mathbb Z^d,\qquad
 C(S)=\tfrac12\ln\det G_{SS},\qquad C(\varnothing)=0.
 ```
 
+For a row transposed to a column $w$, a replacement on a grid
+$D\mathbb Z^d$ measures squared Euclidean distance from $H^{1/2}w$
+to the corresponding point of $M$. For pruning we instead use the
+same basis to label channel subsets.
+
 The basis columns indexed by $S$ generate the entire lattice section
 in their span, so $C$ is its log covolume. Let $P$ be the lower convex
 envelope of rank and log covolume over **all** saturated sublattices.
@@ -114,8 +119,8 @@ nondecreasingly. Its first $r$ indices form $F_r$.
 
 **When is this the Euclidean flag?** Equality of polygons is equivalent
 to every full stage being coordinate, or to semistability of each
-successive projected block. A rank-$n$ block of slope $\mu$ is
-semistable if every rank-$p$ sublattice has log covolume at least
+successive projected block. A block of slope $\mu$ is semistable
+if every sublattice of rank $p$ has log covolume at least
 $p\mu$. To see sufficiency, intersect a competing sublattice with
 the prefix spans. At each step projection off the entire previous
 span can only reduce volume compared with projection off the previous
@@ -157,7 +162,8 @@ normalized formula above.
 
 Put $s_i=1/(P_0)_{ii}=L(\lbrace i\rbrace)$,
 $E=\mathrm{diag}(\sqrt{s_i})$, $Q=E P_0 E$ and $V=UE$.
-Then $Q$ has unit diagonal, $G=E Q^{-1}E$ and
+Equivalently, $Q_{ij}=(P_0)_{ij}/\sqrt{(P_0)_{ii}(P_0)_{jj}}$.
+It has unit diagonal, $G=E Q^{-1}E$ and
 
 ```math
 L(R)=\mathrm{tr}(V_R Q_{RR}^{-1}V_R^\top).
@@ -250,13 +256,10 @@ For each fixed $K$ this also has $P=P_{\mathrm{coord}}$.
 ## How much does a slope gap buy?
 
 For a proper nonempty stage $S=S_j$ set
-$g_j=\exp(2(\mu_{j+1}-\mu_j))$. For $g\ge1$ restrict the supremum
-over layer and stage choices to such stages with $g_j\ge g$ and call it $A(K,g)$.
+$g_j=\exp(2(\mu_{j+1}-\mu_j))$. For $g\ge1$ let $A(K,g)$ be the
+supremum of $L(S_j)/L^\star(|S_j|)$ over such stages with $g_j\ge g$
+and all dimensions, input laws and weights satisfying Theorem 1.
 The final stage always has ratio one.
-
-The supremum ranges over all dimensions, input laws and weights
-satisfying the hypotheses of Theorem 1, with ratio
-$L(S_j)/L^\star(|S_j|)$.
 
 **Theorem 2 (sharp gap bound).** Put $w=h/g$. Then
 
@@ -607,6 +610,7 @@ polygon and $U$ can leave the best two deletions undecidable within
 any universal factor. Take three scalar unit output columns all
 positive. Let $Q$ have diagonal one and all off-diagonals
 $\rho\in(0,1)$, up to arbitrary diagonal signs, and take $s_i=1$.
+Use $W$ a row of ones and $H=Q^{-1}$.
 A same-sign pair costs $2/(1+\rho)$, an opposite-sign pair
 $2/(1-\rho)$. Any selected pair can be made opposite while some
 other pair is equal. The ratio diverges. For any proposed randomized
@@ -639,12 +643,12 @@ The loss $L$ is a different objective. For example Jacobi's identity
 gives $\det G_{RR}=\det G\det (P_0)_{TT}$, whereas loss uses a
 weighted inverse trace on the **deleted** block. Compare the
 [design criteria](../neighbors.md#pruning-and-matrix-comparisons).
-Allowing arbitrary rank-$p$ replacements is different again.
+Now allow any replacement of rank at most $p$.
 Right multiplication by $H^{1/2}$ preserves rank, so Eckart–Young
 gives the sum of squared singular values of $WH^{1/2}$ beyond $p$.
 This is a lower bound for keeping $p$ channels.
 
-**A price for actual storage.** Charge $\gamma\ge0$ per retained
+**A price per retained channel.** Charge $\gamma\ge0$ per retained
 channel. Minimize $T_r/a+\gamma(d-r)$ over ranks. This deletes all
 $\tau_i\lt a\gamma$ and can take either endpoint at equality, hence
 a stage. At every rank the proxy distortion is between $L(F_r)$
@@ -655,7 +659,7 @@ $\tfrac12\ln(a\gamma)$. This does not assert that a volume price
 solves the penalized regression exactly.
 
 **Can the filtration beat individual sorting?** Yes on some layers,
-even by the entire factor $K$. Fix $K\gt1$. In two independent
+by a factor approaching $K$. Fix $K\gt1$. In two independent
 blocks $S,B$ of size $n$ take normalized precisions with eigenvalues
 $b,a=b/K$ respectively on constants, and $(n-v)/(n-1)$ on contrasts
 for constant eigenvalue $v$. Choose $b\gt1$ sufficiently close to one
@@ -664,7 +668,7 @@ eigenvalues are $a,b$. Write $D_S,D_B$ for the two determinants.
 Since $\ln D\to\ln v+1-v$, we have $D_S\gt D_B$ eventually.
 
 Give $S$ unit scores and $B$ common score
-$\sigma=(D_B/D_S)^{1/(2n)}\lt1$. Use one output of all ones.
+$\sigma=(D_B/D_S)^{1/(2n)}\lt1$. Use $W$ a row of ones and $H=E Q^{-1} E$.
 The squared scales are $D_S^{-1/n}$ and $\sigma D_B^{-1/n}$ in
 strictly increasing order, with full agreement by symmetry.
 Deleting $S$ costs $n/b$. Any replacement of $l$ of its channels
@@ -905,18 +909,18 @@ all the floors at $B=k\ln 2$, so the bound still holds. Representing
 unbounded indices, overload on bounded grids, and transmitting an
 embedded stream require further analysis.
 
-For a fixed order, minimizing $J$ instead gives
-$b_i=(x_i-\theta')_+$ by equalizing active terms. At high enough
+For a fixed order, minimizing $J$ gives
+$b_i=\max(0,x_i-\theta')$ by equalizing active terms. At high enough
 precision all are active and every order can attain $J_0$ this way.
 WaterSIC uses inverse Cholesky diagonal spacings in its coding
 analysis. HAWQ-V2 uses layer Hessian traces. For a memoryless Gaussian
 source with covariance eigenvalues $v_i$ and squared error, reverse
 water filling gives distortion $\sum_i\min(v_i,t)$ at rate
-$\tfrac12\sum_i(\ln(v_i/t))_+$ nats per vector. It works in
+$\tfrac12\sum_i\max(0,\ln(v_i/t))$ nats per vector. It works in
 eigendirections. This follows by diagonalizing the covariance and
 minimizing the sum of the scalar Gaussian distortions $v_i\exp(-2r_i)$
-at nonnegative rates $r_i$ with fixed sum. The coordinate slopes come from determinants
-in a marked basis. In the last example the eigenvalues differ for
+at nonnegative rates $r_i$ with fixed sum. The coordinate slopes come
+from determinants in a marked basis. In the last example the eigenvalues differ for
 $h\gt1$ despite equal slopes. The [successive refinement theorem](../neighbors.md#quantization-and-training)
 concerns joint source descriptions attaining rate-distortion limits.
 Nested retained sets, grids and monotone allocations alone give no
