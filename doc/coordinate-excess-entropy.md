@@ -122,7 +122,7 @@ Consider the kernels of $x+ay$ modulo five for $a=1,2$. Both project onto each a
 
 For $a=1$, the vector $(1,-1)$ is shortest since no unit vector belongs. It gives a strict noncoordinate corner. For $a=2$, the vectors $(-2,1)$ and $(1,2)$ are orthogonal with squared lengths five and absolute determinant five. They form a basis, so $P=C$ is a chord. Both lattices have identical information for every view. Even in the second lattice $F(1)=0$ while $\widehat F(1)=\tfrac12\log_2 5$.
 
-For a prime modulus $p$, the checks supported on $J$ form $B^\perp\cap\mathbb F_p^J$. Their dimension is $E_J/\log_2 p$. The first view size attaining $j$ check units is therefore the $j$th [generalized Hamming weight](https://doi.org/10.1109/18.133259) of the check code. This uses the raw values. The [principal partition](https://doi.org/10.1016/0166-218X(80)90057-8) selects only supported sizes. Restricting the views to consecutive windows can break closure under unions, so its nesting question needs a separate argument.
+For a prime modulus $p$, the checks supported on $J$ form $B^\perp\cap\mathbb F_p^J$. Their dimension is $E_J/\log_2 p$. The first view size attaining $j$ check units is therefore the [generalized Hamming weight](https://doi.org/10.1109/18.133259) of the check code at dimension $j$. This uses the raw values. The [principal partition](https://doi.org/10.1016/0166-218X(80)90057-8) selects only supported sizes. Restricting the views to consecutive windows can break closure under unions, so its nesting question needs a separate argument.
 
 ## What is verified?
 
