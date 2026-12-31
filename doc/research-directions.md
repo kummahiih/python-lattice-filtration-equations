@@ -1,6 +1,6 @@
 # Research directions
 
-[README](../README.md) · [Documentation index](../INDEX.md) · [Next direction](#next-research-direction) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
+[README](../README.md) · [Documentation index](../INDEX.md) · [Papers and verification](#papers-and-verification) · [Open questions](#open-questions) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
 
 ## Overarching research question
 
@@ -12,16 +12,90 @@ submodular cost on a bounded lattice, a classical theorem gives a
 canonical chain as the price per unit of rank varies.
 
 The [general question and proofs](structural-recovery.md) separate
-three tasks. Establish the chain, determine which stages the available
-readings force, and bound the errors that preserve them. Even a single
-missing entropy value can leave two different chains possible.
-Which extra structure of Euclidean lattices makes recovery possible
-from coordinate data alone?
+three tasks. Establish the chain, determine which stages the readings
+force, and bound the errors that preserve them. Even a single missing
+entropy value can leave two different chains possible. What can we
+recover when the readings come from sections of a Euclidean lattice?
 
-[Annotated primary sources](../neighbors.md#recovering-a-filtration-from-observations)
-· [Next theorem to seek](structural-recovery.md#6-next-theorem-to-seek)
+<a name="next-research-direction"></a>
 
-## Next research direction
+## From excess entropy to finite price certificates
+
+**The same measurements can force a stage without telling us which
+price will expose it.** In [Chapter CCXXVII](forced-stages.md), seven
+readings guarantee a particular plane in every compatible lattice.
+They leave open whether the filtration visits a line before that plane.
+A second example shows that two compatible lattices can require
+disjoint ranges of prices for the same stage.
+
+### Papers and verification
+
+Read the four papers in order, or start with the fourth for the
+synthesis. Each Lean link opens the exact revision checked by certXiv.
+
+| Question | Published paper | Verification |
+| --- | --- | --- |
+| What survives a fixed view? | [Coordinate excess entropy and the canonical filtration of a Euclidean lattice](https://certxiv.org/abs/certxiv:2612.00225v2) (v2) | [Lean `f4066069`](https://github.com/kummahiih/coordinate-excess-entropy-lean/tree/f40660697751965c05fb87b21e1d7a5692984894) |
+| Which stages must occur? | [Which canonical lattice stages are forced by coordinate observations?](https://certxiv.org/abs/certxiv:2612.00231v1) (v1) | [Lean `19861543`](https://github.com/kummahiih/forced-lattice-stages-lean/tree/19861543b5d62e126016d1eae1be91f22d27f166) |
+| Which pairs can occur together? | [When can matroid representations be combined freely?](https://certxiv.org/abs/certxiv:2612.00232v1) (v1) | [Lean `f3bd9178`](https://github.com/kummahiih/matroid-representation-compatibility-lean/tree/f3bd9178f178acb9d3b33167e50b8a9e759ba8e1) |
+| How many prices suffice? | [Finite price certificates for canonical lattice stages](https://certxiv.org/abs/certxiv:2612.00233v1) (v1) | [Lean `9cc25730`](https://github.com/kummahiih/lattice-stage-price-certificates-lean/tree/9cc25730768f540dcaecfee4206e2d78d1450c36) |
+
+The [publication index](../paper/README.md#sources-and-examples) links the
+PDFs, claim evidence and replay reports. The reports identify the Lean
+declarations checked under their stated hypotheses. Each paper also
+explains which mathematical arguments it supplies in prose. For the
+first paper, read v2 on certXiv. The verified commit still bundles v1.
+See the [annotated primary sources](../neighbors.md#recovering-a-filtration-from-observations)
+for earlier work.
+
+### What the four papers establish
+
+1. **Observation.** In the [persistent coset experiment](#draw-the-coset-once),
+   fix the same labeled view at every tick. Its excess entropy is the
+   full log index minus the log index on the omitted coordinates.
+   In the standard metric the concave envelope of the best values
+   at each view size gives the coordinate polygon after reversing
+   rank and subtracting from the full log index. It recovers the
+   [full polygon](structural-recovery.md#5-when-predictive-information-measures-a-lattice-section)
+   exactly when every canonical stage is a coordinate section.
+2. **Forcing.** Keep all labeled readings and vary the lattice.
+   For each compatible lattice compare the last slope of its section
+   on the proposed axes with the first slope of the lattice projected
+   onto the remaining axes. The span is forced exactly when the first
+   number is strictly smaller in every realization. Combining the
+   worst slopes from different lattices can give the wrong answer.
+3. **Compatibility.** Over a prime field the two sides give a matroid
+   restriction and contraction. [Theorem A](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=3)
+   tests whether two representations extend together by intersecting
+   sets of certificates computed on the two sides separately.
+4. **Prices.** A price rewards each dimension when minimizing log
+   covolume minus price times rank. In a given lattice, every price
+   strictly between the two slopes singles out the stage. One list
+   chosen from the readings and the metric must hit every such open
+   interval. [Theorem 1.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=2)
+   gives the minimum list size. It equals the largest number of
+   pairwise disjoint intervals.
+
+A **rectangle** groups left and right choices for which every pairing
+is compatible. Describing the full relation and finding prices for
+pairs already known to be compatible are different tasks. In the
+[worked example](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22),
+the first task needs **81 rectangles**. The second needs **two prices**.
+The [general recovery note](structural-recovery.md#prices-for-a-forced-stage)
+also explains how far the prices can stay from a tie.
+
+### Open questions
+
+- **Price lists.** The readings determine the order of the finite
+  group shared by the two sides of a cut. [Theorem 1.2](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=3)
+  bounds the list size by this order alone. For [squarefree orders](forced-stages.md#when-does-the-distinction-matter)
+  one price suffices. For other orders, how large can the shortest
+  list be?
+- **Compatibility.** For a fixed prime field, [Theorem C](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=9)
+  gives the sharp worst-case rectangle count at connectivity two.
+  What is the corresponding maximum at [connectivity three](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23)?
+
+[Precise targets for further work](continuation-prompt.md#which-observations-determine-a-canonical-filtration)
 
 ### Excess entropy and canonical filtrations of observation lattices
 
@@ -149,28 +223,10 @@ chain. A threshold at a prescribed number of bits can fall between
 its stages.
 
 [Chapter CCXXVI](coordinate-excess-entropy.md) bounds the loss by the
-defects of the successive quotient lattices. The [published paper (v2)](https://certxiv.org/abs/certxiv:2612.00225v2)
-shows how two quotients can contribute at the same price. See the
-[proofs and verification record](../paper/README.md#coordinate-excess-entropy-and-the-canonical-filtration-of-a-euclidean-lattice).
-
-[Chapter CCXXVII](forced-stages.md) asks which stages every compatible
-lattice must share. The [forced stages paper](https://certxiv.org/abs/certxiv:2612.00231v1)
-uses mixed readings to decide which sides fit together. It also gives
-[certificates for bounded measurement error](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=21).
-
-The [matroid paper](https://certxiv.org/abs/certxiv:2612.00232v1) answers the prime-field question
-in [§12 of the first paper](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=22). At connectivity
-two it gives a sharp bound on the number of rectangles needed to cover
-the compatible pairs. Each rectangle is a set of left choices times a set
-of right choices for which every combination works.
-
-The [price paper](https://certxiv.org/abs/certxiv:2612.00233v1) asks how many prices suffice to expose a
-forced stage. [Theorem 1.2](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=3) bounds this number using
-only the order of the finite abelian boundary group. In the [worked example](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22)
-the compatibility relation needs 81 rectangles and the stage needs two prices.
-
-**Next question.** What is the sharp bound at
-[connectivity three](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23)?
+defects of the successive quotient lattices. It also gives two lattices
+with the same excess entropy in every labeled view and different full
+polygons. [Chapter CCXXVII](forced-stages.md) uses these lattices to
+separate recovery of a stage from recovery of the whole filtration.
 
 The thesis varies window length along a sequence. Here the number
 of ticks and the number of visible coordinates are separate variables.

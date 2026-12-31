@@ -128,4 +128,4 @@ For a prime modulus $p$, the checks supported on $J$ form $B^\perp\cap\mathbb F_
 
 The [Lean replay](https://certxiv.org/objects/verifications/job-ab4bea3010ba/LTKMDFOC5G4KZO24QNNG2GR4T2/report.json) checks finite counts, ordered comparison and rigidity, nesting, ties and the defect bounds under explicit hypotheses. [Section 9](https://certxiv.org/pdf/certxiv:2612.00225v2.pdf#page=11) explains how the lattice supplies those hypotheses. The entropy limits, Euclidean volume arguments and examples are proved in the paper.
 
-The bounds use the quotient lattices of a given $M$. [Chapter CCXXVII](forced-stages.md) adds one axis to the two examples above and proves that the readings force a common plane. It then asks which stages survive across all compatible lattices in any dimension.
+The bounds use the quotient lattices of a given $M$. [Chapter CCXXVII](forced-stages.md) adds one axis to the two examples above and proves that the readings force a common plane. It gives the [test in arbitrary dimension](structural-recovery.md#testing-one-stage) and shows why a forced stage may need [more than one price](forced-stages.md#how-many-prices-suffice).

@@ -2,31 +2,38 @@
 
 ## Which observations determine a canonical filtration?
 
-**31 December 2026.** [Chapter CCXXVII](forced-stages.md) illustrates
-[which lattice stages the readings force](https://certxiv.org/abs/certxiv:2612.00231v1).
-See the [price example](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=5)
-and the [compatibility theorem](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=10).
+**31 December 2026.** The [four papers and their verification records](research-directions.md#papers-and-verification)
+now cover the polygon comparison, the test for a forced stage, compatibility
+over a prime field and the [shortest price lists](structural-recovery.md#prices-for-a-forced-stage).
+Keep the distinction between describing all compatible pairs and exposing
+a stage in each realization. The [same example](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22)
+requires 81 rectangles and only two prices.
 
-The [follow-up paper](https://certxiv.org/abs/certxiv:2612.00232v1) answers the prime-field
-question posed in §12. [Theorem A](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=3)
-tests whether separately extendable classes combine freely.
-[Theorem C](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=9) gives the sharp
-rectangle cover bound at connectivity two.
+For further work, choose one of the following general questions.
 
-The [price paper](https://certxiv.org/abs/certxiv:2612.00233v1) resolves the finite-list question.
-[Theorem 1.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=2) gives the shortest list and
-[Theorem 8.5](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=19) gives the shortest list with optimal
-clearance. See the [proofs and claim map](../paper/README.md#finite-price-certificates-for-canonical-lattice-stages).
+- **Compatibility.** Fix a prime $p$. Among all finite matroids
+  representable over $\mathbb F_p$ and cuts of connectivity three,
+  determine the largest possible minimum rectangle cover of the
+  compatibility relation. Does restricting to rank three on both
+  the restriction and the dual of the contraction preserve that
+  maximum? Start with [§16](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23)
+  and the [sharp result at connectivity two](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=9).
+- **Prices.** Fix the boundary order $h$. For all dimensions, realizable
+  labeled tables and forced proper coordinate stages with that boundary
+  order in the standard metric, how large can the shortest list be?
+  Compare the [general upper bound](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=3)
+  with what the geometry can actually realize. Separate strict exposure
+  from [optimal clearance](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=19).
 
-**Next question from [§16](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23).**
-At connectivity three, what is the largest possible minimum number of
-rectangles covering the compatibility relation over a fixed prime field?
-Can that maximum be attained when the restriction and the dual of the
-contraction both have rank three? The earlier prompt follows for context.
+Begin with a quantified theorem and a proof strategy. Check subsequent
+work on main. Use examples to decide specific implications, then return
+to a proof or a replacement theorem for an infinite class.
+
+### Earlier checkpoint on common stages
 
 **30 December 2026.** [Overarching question and proofs](structural-recovery.md)
 · [Primary literature](../neighbors.md#recovering-a-filtration-from-observations)
-· [Precise target](structural-recovery.md#6-next-theorem-to-seek)
+· [Forcing criterion](structural-recovery.md#6-which-stages-do-all-compatible-lattices-share)
 
 Begin with a quantified theorem candidate and a proof strategy.
 Check subsequent work on main. Keep the distinction between reproducing
@@ -50,7 +57,7 @@ for small supports, implementation and formalization for separate work.
 
 ### Excess entropy and observation lattices
 
-**30 December 2026.** [Next research direction](research-directions.md#next-research-direction)
+**30 December 2026.** [Observation model](research-directions.md#excess-entropy-and-canonical-filtrations-of-observation-lattices)
 · [Thesis and related sources](../neighbors.md#excess-entropy-and-observation-lattices)
 · [Integer score lattices](record-torsion.md)
 
