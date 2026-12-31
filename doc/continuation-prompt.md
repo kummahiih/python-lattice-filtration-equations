@@ -2,6 +2,14 @@
 
 ## Which observations determine a canonical filtration?
 
+**31 December 2026.** [Chapter CCXXVII](forced-stages.md) addresses the
+exact Euclidean question below. Read the [price example](../paper/forced-stages/forced-stages.pdf#page=2)
+and the [compatibility theorem](../paper/forced-stages/forced-stages.pdf#page=6).
+For the next step, characterize when the separately extendable projective
+classes of the restriction and contraction can be combined freely.
+Start with connectivity two. Distinguish equality of worst gaps from
+agreement of their signs. The earlier prompt follows for context.
+
 **30 December 2026.** [Overarching question and proofs](structural-recovery.md)
 · [Primary literature](../neighbors.md#recovering-a-filtration-from-observations)
 · [Precise target](structural-recovery.md#6-next-theorem-to-seek)

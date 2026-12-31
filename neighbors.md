@@ -967,6 +967,18 @@ The distinction matters even with exact data.
 
 ### Partial data and entropy realizations
 
+- Petr Hliněný, [The Tutte polynomial for matroids of bounded branch-width](https://www.fi.muni.cz/~hlineny/plain/papers/bwtutte-cpc.pdf)
+  (2006), §§3–4 of the author's manuscript. Intersections with a shared
+  boundary determine the rank lost on combining two spans.
+  [Chapter CCXXVII](doc/forced-stages.md) fixes all mixed observations
+  and tests which pairs of subgroup arrangements realize them.
+- M. Baker, O. Lorscheid, Z. Walsh and T. Zhang,
+  [The foundation of generalized parallel connections, 2-sums, and
+  segment-cosegment exchanges of matroids](https://arxiv.org/abs/2404.10656),
+  Theorems A and C. Compare the gluing hypotheses with the
+  [question about projective classes](paper/forced-stages/forced-stages.pdf#page=17).
+  Our two sides need not share a labeled flat.
+
 - Umang Bhaskar and Gunjan Kumar, [Partial Function Extension with
   Applications to Learning and Property Testing](https://arxiv.org/pdf/1812.05821#page=9)
   (2018 preprint), Theorem 7(2). For subsets they reduce existence

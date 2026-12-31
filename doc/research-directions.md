@@ -153,9 +153,16 @@ defects of the successive quotient lattices. The [published paper (v2)](https://
 shows how two quotients can contribute at the same price. See the
 [proofs and verification record](../paper/README.md#coordinate-excess-entropy-and-the-canonical-filtration-of-a-euclidean-lattice).
 
-**Next theorem.** Given only the projected readings, which stages
-must every compatible Euclidean lattice share? Seek a criterion
-valid across dimensions, with a bound for measurement error.
+[Chapter CCXXVII](forced-stages.md) asks which stages every compatible
+lattice must share. The exact test uses the mixed readings to decide
+which sides fit together. The [note](../paper/forced-stages/forced-stages.pdf#page=16)
+also gives sufficient certificates for bounded measurement error.
+
+**Next theorem.** Over a prime field, when can every separately
+extendable representation of the restriction be combined with every
+separately extendable representation of the contraction, up to projective
+equivalence? Start with [connectivity two](../paper/forced-stages/forced-stages.pdf#page=17).
+
 The thesis varies window length along a sequence. Here the number
 of ticks and the number of visible coordinates are separate variables.
 

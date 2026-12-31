@@ -38,6 +38,7 @@ Each title opens a PDF in this repository. The collection draft *Category equati
 | [Finite-list recovery from a rational observation](tied-roots/tied-roots.pdf) | [LaTeX](tied-roots/tied-roots.tex) · [Guide](tied-roots/README.md) | [CCVI](../doc/tied-roots.md) · [Record codec](tied-roots/integrity.py) · [Assignment decoder](tied-roots/incidence.py) |
 | [Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres](sieve-certificates/sieve-certificates.pdf) | [Source and checks](sieve-certificates/README.md) · [Notes](sieve-certificates/certxiv.md) | [Checksum](sieve-certificates/README.md#try-a-checksum) · [Lean proofs](https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8) |
 | [Finite-size bias in stationary coincidences on the divisibility graph](divisibility-walk/divisibility-walk.pdf) | [LaTeX](divisibility-walk/divisibility-walk.tex) · [Guide](divisibility-walk/README.md) | [Chapter](../doc/divisibility-walk.md) · [Replay](../verify_divisibility_walk.py) |
+| [Which canonical lattice stages are forced by coordinate observations?](forced-stages/forced-stages.pdf) | [LaTeX](forced-stages/forced-stages.tex) · Research note | [CCXXVII](../doc/forced-stages.md) · [Two price intervals](forced-stages/forced-stages.pdf#page=2) |
 
 For background, see [strong components and assignment recovery](../doc/component-roots.md) and [related work on sieve equations](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses).
 
