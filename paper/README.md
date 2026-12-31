@@ -6,7 +6,7 @@
 
 Pauli Rikula · *certXiv: Journal of Certified and Reproducible Science* · 2026
 
-Each title links to the journal article. Where a Zenodo DOI is listed, it points to the same edition as the PDF, even when the version numbers differ. The code links point to the source revisions recorded by certXiv. Each article reports the outcome of its own verification checks.
+Each title links to the journal article. Where a Zenodo DOI is listed, it points to the same edition as the PDF, even when the version numbers differ. The code links point to the revisions checked by certXiv.
 
 | Article | PDF | Zenodo DOI | Code |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Each title links to the journal article. Where a Zenodo DOI is listed, it points
 | [Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](https://certxiv.org/abs/certxiv:2612.00128v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00128v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517082) | [Lean 4](https://github.com/kummahiih/prime-sieve-functions/tree/2139568cdf086313be0a2c6f37333c6ac2a94167) |
 | [Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00131v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25693319) | [Lean 4](https://github.com/kummahiih/quantum-sieve-verification/tree/723a530f8e72829809d457c7481656d7cbb1c451) |
 
-The journal distinguishes **TCB-0** for kernel-checked Lean proofs from **TCB-2** for reproducible computations. See [sources and examples](#sources-and-examples) for BibTeX, verification reports and the scope of each check.
+certXiv awarded **TCB-0** for kernel-checked Lean proofs in eleven papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
 
 <a name="related-manuscripts"></a>
 <a name="collection-draft"></a>
@@ -69,11 +69,11 @@ Zenodo numbers editions independently. For word lattices, Zenodo v3 matches cert
 
 ### Finite price certificates for canonical lattice stages
 
-[Journal v1](https://certxiv.org/abs/certxiv:2612.00233v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00233v1.bib) · [Lean 4](https://github.com/kummahiih/lattice-stage-price-certificates-lean/tree/9cc25730768f540dcaecfee4206e2d78d1450c36) · [Local replay record](https://github.com/kummahiih/lattice-stage-price-certificates-lean/blob/9cc25730768f540dcaecfee4206e2d78d1450c36/checks/RESULTS.md) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2612.00233/editions/1/evidence)
+[Journal v1](https://certxiv.org/abs/certxiv:2612.00233v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00233v1.bib) · [Lean 4](https://github.com/kummahiih/lattice-stage-price-certificates-lean/tree/9cc25730768f540dcaecfee4206e2d78d1450c36) · [Verification report](https://certxiv.org/objects/verifications/job-93df9e1e7fc2/2GILLFPQSNCMHOX7DZKJIVDUQS/report.json) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2612.00233/editions/1/evidence)
 
 [Chapter CCXXVII](../doc/forced-stages.md#why-a-single-price-can-fail) shows how a stage can be forced even when no single price works for every lattice. [Theorem 1.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=2) gives the length of a shortest list that works across the family. [Section 9.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22) shows why the example needs two prices even though covering the compatible pairs takes 81 rectangles.
 
-The [claim map](https://github.com/kummahiih/lattice-stage-price-certificates-lean/blob/9cc25730768f540dcaecfee4206e2d78d1450c36/CLAIMS.md) links 44 passages to Lean declarations at `9cc25730768f`. [Section 13](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=28) explains which hypotheses come from the written lattice arguments. The [journal record](https://certxiv.org/abs/certxiv:2612.00233v1) reports the independent replay and individual claim checks.
+The TCB-0 replay at `9cc25730768f` checked all 44 declarations in the [author’s claim map](https://github.com/kummahiih/lattice-stage-price-certificates-lean/blob/9cc25730768f540dcaecfee4206e2d78d1450c36/CLAIMS.md). The journal lists eight additional checked declarations. [Section 13](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=28) explains which hypotheses come from the written lattice arguments. See also the [local replay record](https://github.com/kummahiih/lattice-stage-price-certificates-lean/blob/9cc25730768f540dcaecfee4206e2d78d1450c36/checks/RESULTS.md).
 
 ### When can matroid representations be combined freely?
 
