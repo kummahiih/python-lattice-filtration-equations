@@ -28,6 +28,9 @@ Three results separate the issues.
    **every** monotone submodular cost. On a Boolean lattice this holds
    even for exact joint entropy values of finite random variables.
 
+[Sections 5 and 6](#5-when-predictive-information-measures-a-lattice-section)
+apply these distinctions to the [four papers on coordinate observations](research-directions.md#papers-and-verification).
+
 We give proofs to make the hypotheses visible. The first result is
 established theory. The subsequent bounds and constructions are
 deductions presented here without a priority claim. They are mathematical
@@ -403,15 +406,17 @@ profile. The polygon interpolates between the sizes at its vertices.
 these polygons using the quotients of the coordinate chain. The
 [published paper (v2)](https://certxiv.org/abs/certxiv:2612.00225v2) gives two lattices
 with the same excess entropy in every labeled view but different
-canonical polygons. This leaves a question about what the readings force.
+canonical polygons. We can still ask which stages they have in common.
 
-## 6. Next theorem to seek
+<a name="6-next-theorem-to-seek"></a>
+
+## 6. Which stages do all compatible lattices share?
 
 **Which stages are forced by the measured values within a specified
 class of models?** Fix a family $\mathcal S$, readings $c_S$ and
 error bound $\varepsilon$. Let $\mathcal C$ be the nonempty class of
 admissible costs satisfying $|C(S)-c_S|\le\varepsilon$ on every
-probe. Seek conditions on the data equivalent to
+probe. A stage is **forced** if
 
 ```math
 X\in\bigcap_{C\in\mathcal C}\mathrm{Stages}(C).
@@ -427,27 +432,111 @@ a reflected vector from the original isolates its component along
 that axis, so the common subspace must be coordinate. This argument
 concerns subspaces, since the lattice points on them may also vary.
 
-[Chapter CCXXVII](forced-stages.md) explains the [exact criterion](https://certxiv.org/abs/certxiv:2612.00231v1) for this
-Euclidean case with all labeled readings and no error. Compare the
-last slope of the proposed section with the first slope of the
-projection for every pair of sides that can coexist. The mixed readings
-decide which subgroup arrangements fit together. A single price that
-works for every lattice suffices, but a common stage can exist without
-such a price.
+### Testing one stage
 
-The [first paper](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=20) also gives sufficient bounds
-for noisy readings. For prime-exponent data, the [follow-up paper](https://certxiv.org/abs/certxiv:2612.00232v1)
-tests when all separately extendable representations of the restriction
-and contraction can be combined. This implies equality of the joint and
-separate worst gaps. For a fixed metric, [§10](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=16)
-shows that equality requires only one compatible pair attaining both
-extrema. The two gaps can even have the same sign and different values.
+Let $I$ be the set of axes. Fix a realizable table of all labeled
+section indices. The experiment in §5 gives it exactly.
 
-The [price paper](https://certxiv.org/abs/certxiv:2612.00233v1) asks for a single list from which each
-compatible lattice can use at least one price. [Theorem 1.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=2)
-gives the minimum list size. [Theorem 8.5](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=19)
-answers the same question when the list must also maximize the worst
-margin from a tie.
+```math
+n(A)=[\mathbb Z^A:N\cap\mathbb Z^A],
+\qquad \log_2 n(A)=E_I-E_{I\setminus A}.
+```
 
-For more general entropy models the problem still needs assumptions
-on the source or on the information supplied by each window, in view of §3.
+Here $N$ ranges over **all** lattices realizing the table. There are
+finitely many, since each contains $n(I)\mathbb Z^I$. Split $I$ into
+nonempty parts $S,T$. For each $N$ let $a_N$ be the last slope of the
+section $N\cap\mathbb Z^S$ and $b_N$ the first slope of the projection
+$\pi_T N$. Use log covolume and the standard metric as in §5.
+
+At price $\lambda$ the span of $S$ uniquely minimizes cost minus
+price times rank exactly when $a_N\lt\lambda\lt b_N$. Thus two
+different gaps answer two questions.
+
+```math
+g=\min_N(b_N-a_N),
+\qquad g_{\mathrm{sep}}=\min_N b_N-\max_N a_N.
+```
+
+- The span is a stage in every realization exactly when $g\gt 0$.
+- One price exposes it in every realization exactly when
+  $g_{\mathrm{sep}}\gt 0$.
+
+The [forcing criterion](https://certxiv.org/abs/certxiv:2612.00231v1)
+computes the first gap by matching the two sides using the mixed
+readings. [Chapter CCXXVII](forced-stages.md#which-two-sides-can-occur-together)
+explains the test for finite abelian groups. The gaps agree precisely
+when one realization attains both separate extrema. Over a prime field
+the [compatibility theorem](https://certxiv.org/abs/certxiv:2612.00232v1)
+tests which representations of the restriction and contraction can
+occur together. Free combination guarantees equality of the gaps for
+every metric in the test. For a [fixed metric](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=16)
+one compatible pair of optimizers suffices.
+
+### Prices for a forced stage
+
+Suppose $g\gt 0$. Choose a list using only the table and the metric.
+Each realization must have at least one winning price on the list.
+The [fourth paper](https://certxiv.org/abs/certxiv:2612.00233v1) gives
+two exact answers.
+
+- **Strict exposure.** The shortest list has as many prices as the
+  largest pairwise disjoint family of open intervals $(a_N,b_N)$.
+  Two intervals touching only at an excluded endpoint need two prices.
+- **Maximum clearance.** In each realization take the listed price
+  farthest inside its interval. The best possible worst distance from
+  a tie is $g/2$. The shortest list attaining it has size equal to
+  the largest number of pairwise disjoint **closed** intervals
+  $[a_N+g/2,b_N-g/2]$. Every original interval of width $g$ forces
+  its midpoint onto the list.
+
+Indeed, disjoint intervals require distinct prices. For open intervals,
+take the least right endpoint and choose a price just below it, above
+every left endpoint strictly below it. Finiteness makes this possible.
+Remove all intervals hit. Those remaining start at or beyond that right
+endpoint, so successive intervals selected by their right endpoints are
+disjoint. For closed intervals choose the endpoint itself. Shrinking
+by $g/2$ at both ends leaves every closed interval nonempty, and a
+narrowest interval rules out any larger clearance.
+
+Both list sizes admit a [bound depending only on the boundary order](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=3)
+
+```math
+h=\frac{n(S)n(T)}{n(I)}.
+```
+
+This counts classes modulo $N$ with a representative supported on $S$
+and another supported on $T$. When $h$ is [squarefree](forced-stages.md#when-does-the-distinction-matter),
+the boundary is cyclic, the gaps agree and one price suffices.
+The general bound applies to all finite abelian groups. Computing a
+shortest list may still require costly representation and volume tests.
+
+### Incomplete readings and complete flags
+
+**Missing or noisy labels.** Given a bound on the total index, retain
+all realizable tables satisfying the original measurement inequalities.
+Assume at least one remains. The stage is forced exactly when the
+joint test succeeds for every table. Apply the interval test to the
+union of their families.
+The individual size bounds add. The [argument in §10.2](https://certxiv.org/abs/certxiv:2612.00233v1)
+does not give a single-table bound for this union. See also the
+[direct bounds for uncertain readings](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=20).
+
+**The whole filtration.** For one exact table and a fixed diagonal
+metric, [§11](https://certxiv.org/abs/certxiv:2612.00233v1) gives three
+equivalent conditions.
+
+1. All compatible lattices have the same canonical flag of spans.
+2. Each full polygon equals the common coordinate polygon computed
+   with that metric.
+3. In every realization the successive quotients along the coordinate
+   flag are semistable.
+
+Indeed, reflections force a common flag to be coordinate. Now apply
+§2 in each realization and the [quotient criterion](coordinate-excess-entropy.md).
+The common polygon supplies one price per interior stage, chosen
+strictly between adjacent slopes. An individual forced stage need
+not have this property.
+
+These conclusions use the lattice model. For general entropy models
+§3 shows why window readings alone need additional assumptions on the
+source or the observations.

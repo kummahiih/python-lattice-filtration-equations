@@ -890,6 +890,7 @@ verification gates. The [current coverage map](doc/lean-lattice-coverage.md#earl
 ## Recovering a filtration from observations
 
 [Overarching question and proofs](doc/structural-recovery.md)
+· [Four papers and verification records](doc/research-directions.md#papers-and-verification)
 · [Group-valued readings](#choosing-observations)
 · [Rikula’s thesis and excess entropy](#excess-entropy-and-observation-lattices)
 
@@ -961,9 +962,11 @@ The distinction matters even with exact data.
   (1991), and [Randriambololona, equation (48) and Lemma 31](https://arxiv.org/pdf/1609.00738#page=23).
   For a prime alphabet, the successive information thresholds in
   the [coset model](doc/structural-recovery.md#5-when-predictive-information-measures-a-lattice-section)
-  are generalized weights of the dual code. The canonical polygon
-  selects a nested subsequence. Simultaneous minimum supports at
-  every dimension require an additional chain condition.
+  are generalized weights of the dual code. The vertices of the
+  concave envelope of the best information at each view size
+  select a nested subsequence of minimum supports. Simultaneous
+  minimum supports at every dimension require an additional chain
+  condition.
 
 ### Partial data and entropy realizations
 
@@ -1104,7 +1107,7 @@ the arithmetic of these particular columns.
 
 ### Excess entropy and observation lattices
 
-[Which part of a hidden coset can a window reveal?](doc/research-directions.md#next-research-direction)
+[Which part of a hidden coset can a window reveal?](doc/research-directions.md#what-survives-a-restricted-view)
 The [group entropy calculation](#choosing-observations) measures a
 single reading. To get memory across readings, choose one random
 coset and reuse it. [Chapter CCXXVI](doc/coordinate-excess-entropy.md)

@@ -51,13 +51,11 @@ C(L0) * C(L1) * C(L2)
 
 When we can measure only some sections of a lattice or some windows of a sequence, which stages can we recover? How much error can those conclusions tolerate?
 
-**Next research direction** · [Excess entropy and canonical filtrations of observation lattices](doc/research-directions.md#next-research-direction)
+**[From excess entropy to finite price certificates](doc/research-directions.md#from-excess-entropy-to-finite-price-certificates)**
 
-How much of a hidden parity survives when we see only part of each record? [Chapter CCXXVI](doc/coordinate-excess-entropy.md) works through the comparison in the [published paper (v2)](https://certxiv.org/abs/certxiv:2612.00225v2).
+The four papers trace what a partial view can reveal. [Chapter CCXXVI](doc/coordinate-excess-entropy.md) shows how much information survives across time. In [Chapter CCXXVII](doc/forced-stages.md), seven readings force a plane to occur in every compatible lattice, yet they leave an earlier line undecided.
 
-[Chapter CCXXVII](doc/forced-stages.md) shows how the readings can [force a plane](https://certxiv.org/abs/certxiv:2612.00231v1) while leaving an earlier line undecided. The [follow-up paper](https://certxiv.org/abs/certxiv:2612.00232v1) gives an exact test for combining the two sides of a stage over a prime field.
-
-When a stage is forced, [how many prices suffice](https://certxiv.org/abs/certxiv:2612.00233v1) to expose it in every compatible lattice? In [one example](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22), two prices suffice even though describing all compatible pairs takes 81 rectangles.
+The [final paper](https://certxiv.org/abs/certxiv:2612.00233v1) gives the shortest list of prices that can expose a forced stage across the whole family. [Papers and Lean proofs](doc/research-directions.md#papers-and-verification) · [Open questions](doc/research-directions.md#open-questions)
 
 [Follow the connections between chapters](doc/research-directions.md).
 Why does the same parity test appear in a square lattice and a digital filter?
