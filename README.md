@@ -57,6 +57,8 @@ How much of a hidden parity survives when we see only part of each record? [Chap
 
 [Chapter CCXXVII](doc/forced-stages.md) shows how the readings can [force a plane](https://certxiv.org/abs/certxiv:2612.00231v1) while leaving an earlier line undecided. The [follow-up paper](https://certxiv.org/abs/certxiv:2612.00232v1) gives an exact test for combining the two sides of a stage over a prime field.
 
+When a stage is forced, [how many prices suffice](https://certxiv.org/abs/certxiv:2612.00233v1) to expose it in every compatible lattice? In [one example](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22), two prices suffice even though describing all compatible pairs takes 81 rectangles.
+
 [Follow the connections between chapters](doc/research-directions.md).
 Why does the same parity test appear in a square lattice and a digital filter?
 How do overlapping sieve rows lead to separate questions about rank and index?

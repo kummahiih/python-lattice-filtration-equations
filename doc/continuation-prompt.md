@@ -13,6 +13,11 @@ tests whether separately extendable classes combine freely.
 [Theorem C](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=9) gives the sharp
 rectangle cover bound at connectivity two.
 
+The [price paper](https://certxiv.org/abs/certxiv:2612.00233v1) resolves the finite-list question.
+[Theorem 1.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=2) gives the shortest list and
+[Theorem 8.5](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=19) gives the shortest list with optimal
+clearance. See the [proofs and claim map](../paper/README.md#finite-price-certificates-for-canonical-lattice-stages).
+
 **Next question from [§16](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23).**
 At connectivity three, what is the largest possible minimum number of
 rectangles covering the compatibility relation over a fixed prime field?

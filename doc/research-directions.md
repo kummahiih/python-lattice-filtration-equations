@@ -164,6 +164,11 @@ two it gives a sharp bound on the number of rectangles needed to cover
 the compatible pairs. Each rectangle is a set of left choices times a set
 of right choices for which every combination works.
 
+The [price paper](https://certxiv.org/abs/certxiv:2612.00233v1) asks how many prices suffice to expose a
+forced stage. [Theorem 1.2](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=3) bounds this number using
+only the order of the finite abelian boundary group. In the [worked example](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22)
+the compatibility relation needs 81 rectangles and the stage needs two prices.
+
 **Next question.** What is the sharp bound at
 [connectivity three](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23)?
 
