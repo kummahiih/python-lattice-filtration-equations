@@ -443,5 +443,11 @@ separate worst gaps. For a fixed metric, [§10](https://certxiv.org/pdf/certxiv:
 shows that equality requires only one compatible pair attaining both
 extrema. The two gaps can even have the same sign and different values.
 
+The [price paper](https://certxiv.org/abs/certxiv:2612.00233v1) asks for a single list from which each
+compatible lattice can use at least one price. [Theorem 1.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=2)
+gives the minimum list size. [Theorem 8.5](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=19)
+answers the same question when the list must also maximize the worst
+margin from a tie.
+
 For more general entropy models the problem still needs assumptions
 on the source or on the information supplied by each window, in view of §3.

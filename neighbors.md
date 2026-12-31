@@ -982,6 +982,11 @@ The distinction matters even with exact data.
   [matroid follow-up](https://certxiv.org/abs/certxiv:2612.00232v1) answers the question for
   complementary minors over prime fields. [Section 16](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23)
   compares its criterion with generalized parallel connections and 2-sums.
+- Pauli Rikula, [Finite price certificates for canonical lattice stages](https://certxiv.org/abs/certxiv:2612.00233v1).
+  [Theorem 8.4](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=18) uses Gallai’s interval theorem to
+  count the prices needed for a forced stage. [Section 9.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22)
+  separates this number from the number of rectangles needed to cover
+  the compatibility relation.
 
 - Umang Bhaskar and Gunjan Kumar, [Partial Function Extension with
   Applications to Learning and Property Testing](https://arxiv.org/pdf/1812.05821#page=9)
