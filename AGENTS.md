@@ -23,6 +23,39 @@ executable documentation and the runnable example module.
 
 Use Lean as a mathematical design tool when integrating new mathematics: prove reusable invariants and soundness conditions before finalizing the Python design. State proof assumptions and limits explicitly. Keep Python independent of Lean; no bridge, code generation or runtime dependency. Validate Python separately with exact arithmetic, independently checked certificates, reference calculations and counterexample tests. A Lean proof of a model is not a proof of Python correctness.
 
+## Preparing a certXiv submission
+
+Check the current [submission form](https://certxiv.org/submit) and [developer guide](https://certxiv.org/developers) before each edition. The following workflow applies to papers prepared for certXiv.
+
+**Keep the research repository out of submissions and references.** Use the dedicated public verification repository for the proof or code URL, downloadable files and evidence. Exclude the research repository from the manuscript, BibTeX, claim links, form fields and verification archive. Check TeX comments, PDF links and ZIP contents for stray links and dependencies on the research checkout. Preserve required copyright and licence notices. Leave published editions intact.
+
+### Manuscript and references
+
+- Prepare matching TeX, PDF and BibTeX for the same edition. Date the first page. Compile from the submitted source and inspect the PDF (25 MB maximum, preferably under 5 MB). Supply copyable title, author details, subject, abstract, requested tier, short plain-language summary, keywords, tools and an accurate account of the author's contribution.
+- Read the primary source for each result used. Check the exact edition, theorem or page, hypotheses and corrections. Match authors, title, year and DOI or versioned arXiv ID to the original record. For certXiv papers use the cited edition's BibTeX. Prefer a published paper or a versioned archival DOI for software. Never invent an identifier or substitute a nearby title.
+- Supply the `.bib` separately. certXiv checks the supplied bibliography and manuscript source and misses PDF-only references. Resolve duplicate keys, missing citations and unused entries. Check the rendered bibliography and run the [citation checker](https://certxiv.org/audit). On the new submission form, importing a bibliography appends entries. Check for an earlier draft first.
+- Fix nonexistent identifiers and title mismatches before submission. Retry lookup failures. Manually check and disclose unresolved entries. A failed title search alone does not block publication. A registry match alone cannot establish that the source proves a claim.
+
+### Claims in one paste
+
+For each edition, prepare the optional mappings in the verification repository as `publication/certxiv-vN-claims.json`, with the edition number in place of `N`. Preserve earlier files. Give the author a direct raw link pinned to the release commit. On a phone, paste the **whole JSON array** into **Your claims as JSON** and select **Fill in the claims**. For the API, use that array as `claim_mappings`.
+
+- Validate against the [claim schema](https://certxiv.org/api/openapi.json). Use at most 64 distinct stable keys. Each object needs `key`, `statement` (up to 4096 UTF-8 bytes), `quote` and `dependencies`. Use `[]` for no prerequisites. Reject missing keys and cycles.
+- Match each decoded quote exactly against the final source outside TeX comments (up to 1024 UTF-8 bytes). Escape backslashes in JSON. Set one-based `occurrence` for repeated passages.
+- List `assumptions` where needed. Check `references` (support) and `background` (context) against BibTeX keys. Give the fully qualified Lean `declaration` only for the precise formal result. Leave offsets, digests and verification outcomes to certXiv. Recheck and resubmit every mapping to retain in each revision.
+
+### Which repository to submit
+
+Keep research notes here. For forced stages, use [the verification project](https://github.com/kummahiih/forced-lattice-stages-lean). See its [v1 claims](https://raw.githubusercontent.com/kummahiih/forced-lattice-stages-lean/19861543b5d62e126016d1eae1be91f22d27f166/publication/certxiv-v1-claims.json) for the import format. For a new edition, review each use of the v1 `main` citation. Cite a published source that supports the statement, supply a self-contained proof, or remove unsupported provenance claims. Update the surrounding text and remove obsolete links and keys.
+
+Give certXiv the verification repository root URL. The ZIP is for archiving. Keep the public checkout under 300 MB and independent of submodules. For TCB-0, build and replay every claimed Lean module and audit its axioms. For TCB-2, have a runnable verifier recompute the reported result and fail on disagreement. All checks selected by certXiv must pass. The root `certxiv.json` configures replay and is separate from the claims array.
+
+### Revision and publication
+
+- Use the existing article ID for revisions. Review the current edition and feedback, summarize changes, and supply the full 40-character verification commit SHA. For the API, preview with the reviewed `base_version` and `source_commit_sha`. A linked revision needs a passing certXiv replay of that commit. Preview again if the edition changes.
+- Show the author the exact draft, PDF and claim matches. Obtain explicit approval before permanent publication. Later editions retain the licence. Use secure authentication and keep private links, tokens and email codes out of chat, Git, logs and public materials.
+- Report the declared tier, actual replay outcome and individually checked claims separately. A local build, source scan or queued job cannot establish certification. A new article can display TCB-3 pending replay. The declared tier caps the award.
+
 ## Markdown mathematics
 
 Use GitHub-compatible Markdown mathematics in README files, research documentation and GitHub Wiki pages.
