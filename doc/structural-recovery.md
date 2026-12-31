@@ -427,7 +427,7 @@ a reflected vector from the original isolates its component along
 that axis, so the common subspace must be coordinate. This argument
 concerns subspaces, since the lattice points on them may also vary.
 
-[Chapter CCXXVII](forced-stages.md) gives an exact criterion for this
+[Chapter CCXXVII](forced-stages.md) explains the [exact criterion](https://certxiv.org/abs/certxiv:2612.00231v1) for this
 Euclidean case with all labeled readings and no error. Compare the
 last slope of the proposed section with the first slope of the
 projection for every pair of sides that can coexist. The mixed readings
@@ -435,9 +435,13 @@ decide which subgroup arrangements fit together. A single price that
 works for every lattice suffices, but a common stage can exist without
 such a price.
 
-The [research note](../paper/forced-stages/forced-stages.pdf#page=19)
-also gives sufficient bounds for noisy readings. A next question is
-when the two sides can be optimized independently from the structure
-of the represented matroid. For more general entropy models the problem
-still needs assumptions on the source or on the information supplied by
-each window, in view of §3.
+The [first paper](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=20) also gives sufficient bounds
+for noisy readings. For prime-exponent data, the [follow-up paper](https://certxiv.org/abs/certxiv:2612.00232v1)
+tests when all separately extendable representations of the restriction
+and contraction can be combined. This implies equality of the joint and
+separate worst gaps. For a fixed metric, [§10](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=16)
+shows that equality requires only one compatible pair attaining both
+extrema. The two gaps can even have the same sign and different values.
+
+For more general entropy models the problem still needs assumptions
+on the source or on the information supplied by each window, in view of §3.
