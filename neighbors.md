@@ -5,7 +5,7 @@ results we have reproduced. It separates sources the project reconstructs,
 standard tools it relies on, and neighboring approaches that ask a
 different question.
 
-[General theorems on recovery from observations](#recovering-a-filtration-from-observations) · [Excess entropy](#excess-entropy-and-observation-lattices)
+[General theorems on recovery from observations](#recovering-a-filtration-from-observations) · [Excess entropy](#excess-entropy-and-observation-lattices) · [Neural network compression](#neural-network-compression)
 
 ## AI-assisted lattice research with Lean proofs
 
@@ -1009,6 +1009,123 @@ The distinction matters even with exact data.
   its entropy exactly when the observed set meets its support.
   This realizes the two cost functions as joint entropy profiles.
   Agreement of scalar entropies is weaker than agreement of laws.
+
+## Neural network compression
+
+[Canonical lattice filtrations and neural network compression](doc/neural-compression.md)
+asks what the covolume filtration of a layer's input lattice tells us
+about the output error after compression.
+
+### Pruning and matrix comparisons
+
+- El Halabi, Srinivas and Lacoste-Julien, [Data-Efficient Structured
+  Pruning via Submodular Optimization](https://papers.neurips.cc/paper_files/paper/2022/file/ed5854c456e136afa3faa5e41b1f3509-Paper-Conference.pdf#page=3)
+  (NeurIPS 2022), equations (1)–(4) and Proposition 3.1. Samples are
+  rows. They jointly refit on retained columns and use weak
+  submodularity to approximate the explained part of the squared norm.
+- Kurtić, Frantar and Alistarh, [ZipLM: Inference-Aware Structured
+  Pruning of Language Models](https://proceedings.neurips.cc/paper_files/paper/2023/file/ced46a50befedcb884ccf0cbe8c3ad23-Paper-Conference.pdf#page=3)
+  (NeurIPS 2023), equations (1)–(4) and Algorithm 1. Samples are columns.
+  The inverse of a principal block of the inverse Hessian scores
+  simultaneous removals. The chapter uses an undamped population
+  second moment and charges one unit per retained channel.
+- Das and Kempe, [Approximate Submodularity and its Applications:
+  Subset Selection, Sparse Approximation and Dictionary Selection](https://jmlr.org/papers/volume19/16-534/16-534.pdf#page=17)
+  (JMLR 2018), Lemma 17 and Theorem 21. Their spectral estimate for
+  summed individual projections applies to the normalized dual
+  regressors. Their oblivious selection maximizes explained energy.
+  We minimize lost energy on the dual side.
+- Mariet and Sra, [Diversity Networks: Neural Network Compression
+  Using Determinantal Point Processes](https://arxiv.org/pdf/1511.05077v6)
+  (ICLR 2016), §§2.1–2.2. They sample a diverse retained set and
+  reweight it by projection. Determinant weighting there defines a
+  probability law on subsets.
+- Allen-Zhu, Li, Singh and Wang, [Near-Optimal Design of Experiments
+  via Regret Minimization](https://proceedings.mlr.press/v70/allen-zhu17e.html)
+  (ICML 2017), §2. A- and D-optimality compare inverse trace and
+  determinant criteria for sums of design matrices of fixed shape.
+  Deleting channels changes the size of the precision block.
+- Eckart and Young, [The Approximation of One Matrix by Another of
+  Lower Rank](https://doi.org/10.1007/BF02288367) (1936). Their
+  least-squares approximation gives a relaxation after absorbing the
+  square root of the input metric into the target.
+- Engel and Schneider, [Matrices Diagonally Similar to a Symmetric
+  Matrix](https://people.math.wisc.edu/hans/paper_archive/scanned_papers/hs062.pdf)
+  (Theorem 3.5). For real symmetric matrices, principal minors on
+  singletons, pairs and chordless cycles determine the matrix up to
+  diagonal sign conjugation. This underlies the chapter's test for
+  identifying the output loss.
+
+### Entropy and precision allocation
+
+- [Fujishige's principal partitions](#prices-entropy-and-ties),
+  [Theorems 16–18](https://www.kurims.kyoto-u.ac.jp/~fujishig/Preprint010208.pdf#page=14).
+  The breakpoints give a lexicographically optimal base. Adding a large
+  modular term makes a finite log determinant cost monotone and shifts
+  every breakpoint by the same amount.
+- Arie Tamir, [Least Majorized Elements and Generalized Polymatroids](https://www.math.tau.ac.il/~atamir/least_95.pdf)
+  (1995), Corollary 3.3 and §4. The fixed-sum case relates least
+  majorization to the lexicographically optimal base. CCXXVIII
+  proves the partial-sum comparison directly and tracks the full
+  lattice under changes of grid spacing.
+- Krause, Singh and Guestrin, [Near-Optimal Sensor Placements in
+  Gaussian Processes](https://jmlr.org/papers/v9/krause08a.html)
+  (JMLR 2008), §§2–3. Gaussian conditional variances determine entropy
+  increments. Their sensor objective uses mutual information between
+  observed and unobserved sites.
+
+### Quantization and training
+
+- Tseng, Chee, Sun, Kuleshov and De Sa, [QuIP#: Even Better LLM
+  Quantization with Hadamard Incoherence and Lattice Codebooks](https://proceedings.mlr.press/v235/tseng24a.html)
+  (ICML 2024), §§4.1–4.2. After randomized Hadamard preprocessing,
+  block rounding uses E8P, a finite codebook built from the E8 lattice.
+- Savkin, Porat, Ordentlich and Polyanskiy, [NestQuant: Nested Lattice
+  Quantization for Matrix Products and LLMs](https://proceedings.mlr.press/v267/savkin25a.html)
+  (ICML 2025), §3. Scaling a lattice by a positive integer gives a
+  sublattice of the same rank. The finite quotient labels codewords.
+  The canonical stages in our chapter increase in rank.
+- Zhang, Wu, Wang and Lin, [Learning Grouped Lattice Vector Quantizers
+  for Low-Bit LLM Compression](https://proceedings.neurips.cc/paper_files/paper/2025/hash/a0183ad2088503d707669e1d222bc8c4-Abstract-Conference.html)
+  (NeurIPS 2025), §3, equations (4)–(6) and (10)–(11). Given group
+  bit budgets, they learn generators and companding parameters from
+  layer reconstruction error.
+- Chen, Shabanzadeh, Crnčević, Hoefler and Alistarh, [The Geometry of
+  LLM Quantization: GPTQ as Babai's Nearest Plane Algorithm](https://arxiv.org/abs/2507.18553v4)
+  (ICLR 2026), Theorems 4–5. The equivalence requires matching the
+  processing orders. The absolute error bound assumes no clipping.
+  Section 4.5 explains why the pivot order matters.
+- Johann Birnick, [The Lattice Geometry of Neural Network Quantization:
+  A Short Equivalence Proof of GPTQ and Babai's Algorithm](https://proceedings.iclr.cc/paper_files/paper/2026/hash/a6a6891cf1dfc64d664f086cf5976e93-Abstract-Conference.html)
+  (ICLR 2026), §§2–3. A separate proof uses a QL decomposition.
+  Theorem 3.1 bounds squared error by one quarter of the sum of
+  squared Gram–Schmidt lengths.
+- Dong et al., [HAWQ-V2: Hessian Aware trace-Weighted Quantization
+  of Neural Networks](https://arxiv.org/abs/1911.03852v1) (2019 preprint),
+  equation (2.11) and Figure 4. They weight squared perturbations by
+  the mean Hessian eigenvalue of each layer and compare candidate
+  precisions on a Pareto frontier against model size.
+- Lifar, Savkin, Ordentlich and Polyanskiy, [WaterSIC: Information-Theoretically
+  (Near) Optimal Linear Layer Quantization](https://proceedings.mlr.press/v306/lifar26a.html)
+  (ICML 2026). Compare spectral water filling in
+  [§3.1 with equation (12) and Theorem 3.3](https://arxiv.org/html/2603.04956v2#S3).
+  PlainWaterSIC sets column spacings inversely proportional to Cholesky
+  diagonal entries. For independent identically distributed Gaussian
+  weights the rate gap is asymptotic. First let distortion tend to zero,
+  then let the row count tend to infinity.
+- Equitz and Cover, [Successive Refinement of Information](https://isl.stanford.edu/~cover/papers/paper94.pdf)
+  (1991), Theorem 2 and p. 273. Optimal coarse and fine descriptions
+  must admit a Markov coupling. The Gaussian squared-error result
+  concerns long source blocks. Nested channel sets alone supply no code.
+- Akramjit Singh Sandhu, [The Harder-Narasimhan Filtration of Training
+  Dynamics](https://arxiv.org/abs/2612.20162) (2026, v1), Definition 2.5
+  and Proposition 3.5. An additive charge on the Boolean lattice of
+  spectral modes groups equal decay rates. Section 3.1 defines learned
+  sets separately by thresholding residual energies along a trajectory.
+- Kohli, Dhavala, Gupta and Gaur, [Lattice-Based Vector Quantization
+  for Low-Bit Quantization-Aware Training](https://proceedings.mlr.press/v328/kohli26a.html)
+  (2026). They study how dynamic range affects overload when training
+  with block lattice projections and straight-through gradients.
 
 ## Information from overlaps
 

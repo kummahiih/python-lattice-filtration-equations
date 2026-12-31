@@ -17,6 +17,26 @@ force, and bound the errors that preserve them. Even a single missing
 entropy value can leave two different chains possible. What can we
 recover when the readings come from sections of a Euclidean lattice?
 
+## From a recovered flag to compression
+
+What can we do with the stages once we know them?
+[Chapter CCXXVIII](neural-compression.md) marks a lattice basis by
+the channels of a linear layer. The input second moment supplies the
+metric. Delete a prefix of channels and refit the retained weights.
+If the normalized inverse Gram has condition number at most $K$,
+the sharp simultaneous loss factor is $(K+1)^2/4$. Individual
+deletion scores give factor $K$. Even exact agreement with the full
+Euclidean polygon cannot improve the first worst-case bound.
+
+The [slope gap](neural-compression.md#how-much-does-a-slope-gap-buy)
+and [output directions](neural-compression.md#what-changes-with-the-output-directions)
+matter separately. The [observation test](neural-compression.md#which-observations-suffice)
+specifies what the determinants leave out. The same slopes also
+[allocate log precision](neural-compression.md#spending-precision-on-lattice-directions)
+for an unclipped grid. Which guarantees survive a fixed alphabet?
+See the [next questions](continuation-prompt.md#neural-network-compression)
+and [related work](../neighbors.md#neural-network-compression).
+
 <a name="next-research-direction"></a>
 
 ## From excess entropy to finite price certificates

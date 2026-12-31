@@ -69,7 +69,7 @@ The [research chapters](../INDEX.md#research-chapters) connect examples by quest
 | [Canonical filtrations and exact maps](examples/filtrations-and-maps.md) | I–VIII, CIX–CXIX, CXXI, CXXIX–CXXXV, CXXXVII–CXXXIX, CXLII–CLI |
 | [Parametric families and symmetry](examples/parametric-families.md) | IX–XII |
 | [Incidence and deduction](examples/incidence-deduction.md) | XIII–XXI |
-| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXXVII |
+| [Categorical foundations and equation solving](examples/categorical-foundations.md) | XXII–XXIX, CLV–CLXXXVI, CLXXXVIII–CXCVI, CXCVIII–CCXXVIII |
 | [Slopes, degrees and duality](examples/slopes-and-duality.md) | XXX–XLVI |
 | [Gaussian mass and estimates](examples/gaussian-estimates.md) | XLVII–L |
 | [Module lattices and metric identities](examples/module-lattices.md) | LI–LXIII |
@@ -82,6 +82,9 @@ The [research chapters](../INDEX.md#research-chapters) connect examples by quest
 | [Sampled systems and digital filters](examples/sampled-systems.md) | DSP I–V |
 
 ## From observations to equations
+
+[CCXXVIII — Canonical lattice filtrations and neural network compression](neural-compression.md)
+Read a distortion bound from the coordinate polygon, see why even exact recovery can leave signs unresolved and test an allocation of log precision.
 
 [CCXXVII — Which canonical stages do the readings force?](forced-stages.md)
 See why all compatible lattices can have the same stage even when they need different prices to reveal it.
