@@ -1,8 +1,10 @@
 # CCXXVII — Which canonical stages do the readings force?
 
-[Coordinate excess entropy](coordinate-excess-entropy.md) · [Structural recovery](structural-recovery.md) · [Research note (PDF)](../paper/forced-stages/forced-stages.pdf) · [LaTeX](../paper/forced-stages/forced-stages.tex)
+[Coordinate excess entropy](coordinate-excess-entropy.md) · [Structural recovery](structural-recovery.md)
 
-The [first two pages of the note](../paper/forced-stages/forced-stages.pdf#page=1) define index, covolume and slope. The two plots on [page 2](../paper/forced-stages/forced-stages.pdf#page=2) show why a line can be a stage in one plane lattice and absent in another.
+[Published paper (v1)](https://certxiv.org/abs/certxiv:2612.00231v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf) · [Proofs and sources](../paper/README.md#which-canonical-lattice-stages-are-forced-by-coordinate-observations) · [Matroid follow-up](https://certxiv.org/abs/certxiv:2612.00232v1)
+
+[Pages 2–3](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=2) define index, covolume and slope. The two plots on [page 3](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=3) show why a line can be a stage in one plane lattice and absent in another.
 
 **We can sometimes identify a plane in the canonical filtration even when we cannot tell whether the lattice has a line before that plane.** This chapter asks what all lattices with the same readings must share.
 
@@ -44,11 +46,11 @@ Fix a full-rank lattice $M\subseteq\mathbb Z^d$ in the standard metric. Split th
 | $a(M)$ | Set the $T$ coordinates to zero. Take the last slope of $M_S$. | Cost of finishing $S$. |
 | $b(M)$ | Drop $S$ from every point. Take the first slope of the projection $\pi_T M$. | Cost of starting beyond $S$. |
 
-Here $M_S=M\cap\mathbb Z^S$. A point with a nonzero $S$ part can still contribute to the projection. For one lattice, the [slope criterion](../paper/forced-stages/forced-stages.pdf#page=8) says the section wins uniquely exactly for $a(M)\lt\lambda\lt b(M)$. If the endpoints coincide there is a tie and no corner.
+Here $M_S=M\cap\mathbb Z^S$. A point with a nonzero $S$ part can still contribute to the projection. For one lattice, the [slope criterion](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=9) says the section wins uniquely exactly for $a(M)\lt\lambda\lt b(M)$. If the endpoints coincide there is a tie and no corner.
 
 **A forced stage** needs a nonempty interval for each compatible lattice. **A common price** needs all those intervals to overlap. These are different requirements. If we compare only coordinate sections, the entire price calculation is already fixed by the readings. The difference arises when slanted competitors enter.
 
-Here are two lattices with identical readings from [Theorem 7](../paper/forced-stages/forced-stages.pdf#page=17). The endpoints in bits per dimension are rounded. The [diagram on page 4](../paper/forced-stages/forced-stages.pdf#page=4) shows the open intervals.
+Here are two lattices with identical readings from [Theorem 7](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=18). The endpoints in bits per dimension are rounded. The [diagram on page 5](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=5) shows the open intervals.
 
 | Lattice | Start | End | Width |
 | --- | ---: | ---: | ---: |
@@ -88,7 +90,7 @@ Here is the exact test for any realizable table, in any dimension $d\ge2$.
 Q=(G\oplus J)/\lbrace(k,-\phi(k)):k\in K\rbrace.
 ```
 
-The groups embed and meet precisely in the identified subgroup. The overlap counts give every mixed reading. The left section is unchanged. A right vector lifts to a lattice point exactly when its value lies in $N$, because a left vector can then cancel it. This gives the kernel into $J/N$ with the ordinary coordinate metric. Thus the two extreme costs for a joined pair can actually occur together. See the [proof and equality cases](../paper/forced-stages/forced-stages.pdf#page=9).
+The groups embed and meet precisely in the identified subgroup. The overlap counts give every mixed reading. The left section is unchanged. A right vector lifts to a lattice point exactly when its value lies in $N$, because a left vector can then cancel it. This gives the kernel into $J/N$ with the ordinary coordinate metric. Thus the two extreme costs for a joined pair can actually occur together. See the [proof and equality cases](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=10).
 
 Thus a positive separate gap certifies a stage immediately. If the separate gap is zero or negative, check the joined pairs. A single joined pair with $\alpha_x\ge\beta_y$ shows that at least one compatible lattice lacks the stage.
 
@@ -102,7 +104,7 @@ In the two-interval example, $H$ is a plane over a field with $p$ elements. The 
 
 After fixing the first three directions to $[1:0],[0:1],[1:1]$, the latest start needs the fourth direction to be $[1:-1]$. The earliest finish needs $[2:1]$. At $p=83$ these are different lines. Each choice is allowed separately.
 
-[Sections 8–9](../paper/forced-stages/forced-stages.pdf#page=17) prove the bounds over every rank and every compatible realization. For the family there with $p^2\ge24q$, a prime $p\ge5$ and a positive integer $q$, the separate and actual gaps are respectively
+[Sections 8–9](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=18) prove the bounds over every rank and every compatible realization. For the family there with $p^2\ge24q$, a prime $p\ge5$ and a positive integer $q$, the separate and actual gaps are respectively
 
 ```math
 \log_2\frac{\sqrt{35}q}{p}
@@ -125,6 +127,12 @@ Check the signs without rounding for the two intervals above. The first comparis
 
 In the [hidden-coset experiment](coordinate-excess-entropy.md), the excess entropy $E_J$ measures information shared by two time blocks in view $J$. With $I$ the full set of axes, the labeled readings give $\log_2 n(A)=E_I-E_{I\setminus A}$. An observer can therefore certify a common stage without learning the whole lattice or finding one price that works for every lattice. Keeping just the best value at each view size loses the labels used in the test.
 
-The [direct bounds and error margins](../paper/forced-stages/forced-stages.pdf#page=19) can decide some cases without building the records. The exact test can still require hard representation and volume calculations. The [next question](../paper/forced-stages/forced-stages.pdf#page=21) is when each side can be chosen freely over a prime field. In matroid terms, which projective classes of the restriction and contraction extend together?
+The [direct bounds and error margins](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=20) can decide some cases without building the records. The exact test can still require hard representation and volume calculations.
 
-This is a research note. Run `python -m doctest doc/forced-stages.md` to check the integer comparisons. Build the note by running `pdflatex forced-stages.tex` twice in `paper/forced-stages/`. The proofs are in the manuscript and lie outside the [published Lean replay](../paper/README.md#coordinate-excess-entropy-and-the-canonical-filtration-of-a-euclidean-lattice).
+## When can the two sides be chosen freely?
+
+The [question in §12 of the first paper](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=22) concerns a prime field. Suppose a representation of the restriction and one of the contraction can each occur separately. [Theorem A of the follow-up](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=3) assigns each choice a set of certificates computed on its own side. The two choices can occur together exactly when they share a certificate.
+
+If every separately possible pair passes this test, we can optimize the two slope bounds independently. For a fixed metric it is enough that **one pair of optimizers** passes. [Section 10](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=16) explains why agreement of the two strict tests alone is weaker.
+
+Run `python -m doctest doc/forced-stages.md` to check the integer comparisons. See the [first paper’s verification record](../paper/README.md#which-canonical-lattice-stages-are-forced-by-coordinate-observations) and the [follow-up’s verification record](../paper/README.md#when-can-matroid-representations-be-combined-freely) for the Lean proofs and their scope.

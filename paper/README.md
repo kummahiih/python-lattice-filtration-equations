@@ -10,6 +10,8 @@ Each title links to the journal article. Where a Zenodo DOI is listed, it points
 
 | Article | PDF | Zenodo DOI | Code |
 | --- | --- | --- | --- |
+| [When can matroid representations be combined freely?](https://certxiv.org/abs/certxiv:2612.00232v1) | [v1](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf) | — | [Lean 4](https://github.com/kummahiih/matroid-representation-compatibility-lean/tree/f3bd9178f178acb9d3b33167e50b8a9e759ba8e1) |
+| [Which canonical lattice stages are forced by coordinate observations?](https://certxiv.org/abs/certxiv:2612.00231v1) | [v1](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf) | — | [Lean 4](https://github.com/kummahiih/forced-lattice-stages-lean/tree/19861543b5d62e126016d1eae1be91f22d27f166) |
 | [Coordinate excess entropy and the canonical filtration of a Euclidean lattice](https://certxiv.org/abs/certxiv:2612.00225v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00225v2.pdf) | — | [Lean 4](https://github.com/kummahiih/coordinate-excess-entropy-lean/tree/f40660697751965c05fb87b21e1d7a5692984894) |
 | [Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument](https://certxiv.org/abs/certxiv:2612.00210v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00210v2.pdf) | — | [Lean 4](https://github.com/kummahiih/grh-lean-selected-rank/tree/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe) |
 | [Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades](https://certxiv.org/abs/certxiv:2612.00183v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00183v2.pdf) | [v2](https://doi.org/10.5281/zenodo.25693330) | [Lean 4](https://github.com/kummahiih/tensor-cascade-obstructions/tree/4f97313daf4a30ddcd1b557a48491f3ec37b88ab) |
@@ -20,7 +22,7 @@ Each title links to the journal article. Where a Zenodo DOI is listed, it points
 | [Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](https://certxiv.org/abs/certxiv:2612.00128v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00128v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517082) | [Lean 4](https://github.com/kummahiih/prime-sieve-functions/tree/2139568cdf086313be0a2c6f37333c6ac2a94167) |
 | [Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00131v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25693319) | [Lean 4](https://github.com/kummahiih/quantum-sieve-verification/tree/723a530f8e72829809d457c7481656d7cbb1c451) |
 
-certXiv awarded **TCB-0** for kernel-checked Lean proofs in eight papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
+certXiv awarded **TCB-0** for kernel-checked Lean proofs in ten papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
 
 <a name="related-manuscripts"></a>
 <a name="collection-draft"></a>
@@ -38,7 +40,6 @@ Each title opens a PDF in this repository. The collection draft *Category equati
 | [Finite-list recovery from a rational observation](tied-roots/tied-roots.pdf) | [LaTeX](tied-roots/tied-roots.tex) · [Guide](tied-roots/README.md) | [CCVI](../doc/tied-roots.md) · [Record codec](tied-roots/integrity.py) · [Assignment decoder](tied-roots/incidence.py) |
 | [Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres](sieve-certificates/sieve-certificates.pdf) | [Source and checks](sieve-certificates/README.md) · [Notes](sieve-certificates/certxiv.md) | [Checksum](sieve-certificates/README.md#try-a-checksum) · [Lean proofs](https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8) |
 | [Finite-size bias in stationary coincidences on the divisibility graph](divisibility-walk/divisibility-walk.pdf) | [LaTeX](divisibility-walk/divisibility-walk.tex) · [Guide](divisibility-walk/README.md) | [Chapter](../doc/divisibility-walk.md) · [Replay](../verify_divisibility_walk.py) |
-| [Which canonical lattice stages are forced by coordinate observations?](forced-stages/forced-stages.pdf) | [LaTeX](forced-stages/forced-stages.tex) · Research note | [CCXXVII](../doc/forced-stages.md) · [Two price intervals](forced-stages/forced-stages.pdf#page=4) |
 
 For background, see [strong components and assignment recovery](../doc/component-roots.md) and [related work on sieve equations](../neighbors.md#sieve-equations-alternating-cycles-and-short-witnesses).
 
@@ -48,6 +49,8 @@ For a specific edition, use a **version DOI** from the [published papers](#publi
 
 | Paper | Earlier certXiv editions | Earlier Zenodo versions | Concept DOIs by Zenodo version |
 | --- | --- | --- | --- |
+| [Matroid representations](#when-can-matroid-representations-be-combined-freely) | — | — | — |
+| [Forced lattice stages](#which-canonical-lattice-stages-are-forced-by-coordinate-observations) | — | — | — |
 | [Coordinate excess entropy](#coordinate-excess-entropy-and-the-canonical-filtration-of-a-euclidean-lattice) | [v1](https://certxiv.org/abs/certxiv:2612.00225v1) | — | — |
 | [Selected rank](#cancelling-the-main-height-at-the-selected-rank) | [v1](https://certxiv.org/abs/certxiv:2612.00210v1) | — | — |
 | [Tensors and cascades](#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades) | [v1](https://certxiv.org/abs/certxiv:2612.00183v1) | — | [v2](https://doi.org/10.5281/zenodo.25693329) |
@@ -61,6 +64,24 @@ For a specific edition, use a **version DOI** from the [published papers](#publi
 Zenodo numbers editions independently. For word lattices, Zenodo v3 matches certXiv v2 and Zenodo v2 matches certXiv v1. For ordered prime sieves, Zenodo v1 matches certXiv v3.
 
 ## Sources and examples
+
+### When can matroid representations be combined freely?
+
+[Journal v1](https://certxiv.org/abs/certxiv:2612.00232v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00232v1.bib) · [Lean 4](https://github.com/kummahiih/matroid-representation-compatibility-lean/tree/f3bd9178f178acb9d3b33167e50b8a9e759ba8e1) · [Verification report](https://certxiv.org/objects/verifications/job-46cd5aff21e6/7S6JXYOYSFZTVPWCDMLHJJX7CA/report.json) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2612.00232/editions/1/evidence)
+
+[Theorem A](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=3) answers the [question at the end of the forced stages paper](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=22). Over a prime field, a representation of the restriction and one of the contraction extend together precisely when their sets of boundary certificates intersect. [Section 10](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=16) explains when the two worst slope bounds can be attained together.
+
+The TCB-0 replay at `f3bd9178f178` matched all 18 author mappings to kernel-checked Lean declarations. [Section 17](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=24) separates the verified rank criterion and supporting results from the written matroid and lattice arguments.
+
+### Which canonical lattice stages are forced by coordinate observations?
+
+[Journal v1](https://certxiv.org/abs/certxiv:2612.00231v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00231v1.bib) · [Lean 4](https://github.com/kummahiih/forced-lattice-stages-lean/tree/19861543b5d62e126016d1eae1be91f22d27f166) · [Verification report](https://certxiv.org/objects/verifications/job-6ec87626acef/JR2MSORG64W4OBLXVTMH2IWCI6/report.json) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2612.00231/editions/1/evidence)
+
+[Chapter CCXXVII](../doc/forced-stages.md) works through the [seven readings](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=4) that force a plane and the [two price intervals](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=5) that have no common price. The [compatibility theorem](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=10) determines which sides can occur in the same lattice. The [follow-up paper](#when-can-matroid-representations-be-combined-freely) treats the prime-field case.
+
+The TCB-0 replay at `19861543b5d6` matched all seven author mappings to kernel-checked Lean declarations. [Page 23](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=23) explains the dual-slope formulation and the written argument relating it to the canonical polygon.
+
+Earlier research note · [PDF](forced-stages/forced-stages.pdf) · [LaTeX](forced-stages/forced-stages.tex)
 
 ### Coordinate excess entropy and the canonical filtration of a Euclidean lattice
 

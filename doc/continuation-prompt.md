@@ -2,13 +2,22 @@
 
 ## Which observations determine a canonical filtration?
 
-**31 December 2026.** [Chapter CCXXVII](forced-stages.md) addresses the
-exact Euclidean question below. Read the [price example](../paper/forced-stages/forced-stages.pdf#page=4)
-and the [compatibility theorem](../paper/forced-stages/forced-stages.pdf#page=9).
-For the next step, characterize when the separately extendable projective
-classes of the restriction and contraction can be combined freely.
-Start with connectivity two. Distinguish equality of worst gaps from
-agreement of their signs. The earlier prompt follows for context.
+**31 December 2026.** [Chapter CCXXVII](forced-stages.md) illustrates
+[which lattice stages the readings force](https://certxiv.org/abs/certxiv:2612.00231v1).
+See the [price example](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=5)
+and the [compatibility theorem](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=10).
+
+The [follow-up paper](https://certxiv.org/abs/certxiv:2612.00232v1) answers the prime-field
+question posed in §12. [Theorem A](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=3)
+tests whether separately extendable classes combine freely.
+[Theorem C](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=9) gives the sharp
+rectangle cover bound at connectivity two.
+
+**Next question from [§16](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23).**
+At connectivity three, what is the largest possible minimum number of
+rectangles covering the compatibility relation over a fixed prime field?
+Can that maximum be attained when the restriction and the dual of the
+contraction both have rank three? The earlier prompt follows for context.
 
 **30 December 2026.** [Overarching question and proofs](structural-recovery.md)
 · [Primary literature](../neighbors.md#recovering-a-filtration-from-observations)

@@ -970,14 +970,18 @@ The distinction matters even with exact data.
 - Petr Hliněný, [The Tutte polynomial for matroids of bounded branch-width](https://www.fi.muni.cz/~hlineny/plain/papers/bwtutte-cpc.pdf)
   (2006), §§3–4 of the author's manuscript. Intersections with a shared
   boundary determine the rank lost on combining two spans.
-  [Chapter CCXXVII](doc/forced-stages.md) fixes all mixed observations
-  and tests which pairs of subgroup arrangements realize them.
+  [Chapter CCXXVII](doc/forced-stages.md) illustrates how the
+  [forced stages paper](https://certxiv.org/abs/certxiv:2612.00231v1) uses mixed observations
+  to test which pairs of subgroup arrangements can occur together.
 - M. Baker, O. Lorscheid, Z. Walsh and T. Zhang,
   [The foundation of generalized parallel connections, 2-sums, and
   segment-cosegment exchanges of matroids](https://arxiv.org/abs/2404.10656),
   Theorems A and C. Compare the gluing hypotheses with the
-  [question about projective classes](paper/forced-stages/forced-stages.pdf#page=21).
-  Our two sides need not share a labeled flat.
+  [question about projective classes](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=22).
+  Our two sides need not share a labeled flat. The
+  [matroid follow-up](https://certxiv.org/abs/certxiv:2612.00232v1) answers the question for
+  complementary minors over prime fields. [Section 16](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23)
+  compares its criterion with generalized parallel connections and 2-sums.
 
 - Umang Bhaskar and Gunjan Kumar, [Partial Function Extension with
   Applications to Learning and Property Testing](https://arxiv.org/pdf/1812.05821#page=9)
