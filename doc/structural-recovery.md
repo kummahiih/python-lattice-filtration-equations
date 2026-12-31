@@ -427,10 +427,17 @@ a reflected vector from the original isolates its component along
 that axis, so the common subspace must be coordinate. This argument
 concerns subspaces, since the lattice points on them may also vary.
 
-The remaining target is a criterion, in terms of the readings, for
-**which coordinate subspaces are forced**. One route is to bound the
-unseen loss from the readings and apply the measured-corner certificate
-in §2. For entropy the corresponding problem needs explicit
-assumptions on the source or on the information supplied by each
-window, in view of §3. Start with a theorem for a whole model class.
-Use individual examples only to decide a stated implication.
+[Chapter CCXXVII](forced-stages.md) gives an exact criterion for this
+Euclidean case with all labeled readings and no error. Compare the
+last slope of the proposed section with the first slope of the
+projection for every pair of sides that can coexist. The mixed readings
+decide which subgroup arrangements fit together. A single price that
+works for every lattice suffices, but a common stage can exist without
+such a price.
+
+The [research note](../paper/forced-stages/forced-stages.pdf#page=19)
+also gives sufficient bounds for noisy readings. A next question is
+when the two sides can be optimized independently from the structure
+of the represented matroid. For more general entropy models the problem
+still needs assumptions on the source or on the information supplied by
+each window, in view of §3.

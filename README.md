@@ -54,6 +54,7 @@ When we can measure only some sections of a lattice or some windows of a sequenc
 **Next research direction** · [Excess entropy and canonical filtrations of observation lattices](doc/research-directions.md#next-research-direction)
 
 How much of a hidden parity survives when we see only part of each record? [Chapter CCXXVI](doc/coordinate-excess-entropy.md) works through the comparison in the [published paper (v2)](https://certxiv.org/abs/certxiv:2612.00225v2).
+[Chapter CCXXVII](doc/forced-stages.md) shows how the readings can force a plane while leaving an earlier line undecided.
 
 [Follow the connections between chapters](doc/research-directions.md).
 Why does the same parity test appear in a square lattice and a digital filter?

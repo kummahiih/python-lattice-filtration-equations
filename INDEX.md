@@ -34,6 +34,7 @@ calculation can lead to different questions in other chapters.
 | Starting point | Follow the connection |
 | --- | --- |
 | [Coordinate excess entropy](doc/coordinate-excess-entropy.md) | Compare fixed-size and priced views, then test what [all view values can miss](doc/coordinate-excess-entropy.md#can-the-information-alone-detect-a-missing-stage). See the [paper and Lean proofs](paper/README.md#coordinate-excess-entropy-and-the-canonical-filtration-of-a-euclidean-lattice). |
+| [Forced canonical stages](doc/forced-stages.md) | Identify a plane from seven readings, then see why [one price can fail](doc/forced-stages.md#why-a-single-price-can-fail) even when every compatible lattice has the stage. |
 | [Filtrations and exact maps](doc/examples/filtrations-and-maps.md) | Vary a length in a [parametric family](doc/examples/parametric-families.md). Compare a tie in [two summands](doc/advanced-lattice-examples.md#9-select-the-canonical-chain-merging-equal-slopes-across-summands) with a tie in a [tensor product](doc/tensor-grades.md). |
 | [Incidence and deduction](doc/examples/incidence-deduction.md) | Use [category equations](doc/examples/categorical-foundations.md) to intersect the possible cutoffs from [two sieve readings](doc/overlap-information.md#two-sieve-rows-recover-one-cutoff). When does a [new row](doc/short-separators.md) help? |
 | [Sampled systems and digital filters](doc/examples/sampled-systems.md) | At the last tick, a [two-input filter](doc/block-inverse.md) imposes the same parity test as the [sum of two lattice sections](doc/full-sections.md). Which cosets are missing? |
@@ -64,7 +65,7 @@ CI checks this list and the link from the README.
 
 <!-- BEGIN generated Markdown catalog -->
 
-[Project and verification](#project-and-verification) · [Topic guides](#topic-guides) · [Chapters I to XXV](#chapters-i-to-xxv) · [Chapters XXVI to L](#chapters-xxvi-to-l) · [Chapters LI to LXXV](#chapters-li-to-lxxv) · [Chapters LXXVI to C](#chapters-lxxvi-to-c) · [Chapters CI to CXXV](#chapters-ci-to-cxxv) · [Chapters CXXVI to CL](#chapters-cxxvi-to-cl) · [Chapters CLI to CLXXV](#chapters-cli-to-clxxv) · [Chapters CLXXVI to CC](#chapters-clxxvi-to-cc) · [Chapters CCI to CCXXV](#chapters-cci-to-ccxxv) · [Chapters CCXXVI to CCXXVI](#chapters-ccxxvi-to-ccxxvi) · [Digital filters](#digital-filters) · [Guides and companion notes](#guides-and-companion-notes) · [Papers and reviews](#papers-and-reviews) · [Research notes and replays](#research-notes-and-replays)
+[Project and verification](#project-and-verification) · [Topic guides](#topic-guides) · [Chapters I to XXV](#chapters-i-to-xxv) · [Chapters XXVI to L](#chapters-xxvi-to-l) · [Chapters LI to LXXV](#chapters-li-to-lxxv) · [Chapters LXXVI to C](#chapters-lxxvi-to-c) · [Chapters CI to CXXV](#chapters-ci-to-cxxv) · [Chapters CXXVI to CL](#chapters-cxxvi-to-cl) · [Chapters CLI to CLXXV](#chapters-cli-to-clxxv) · [Chapters CLXXVI to CC](#chapters-clxxvi-to-cc) · [Chapters CCI to CCXXV](#chapters-cci-to-ccxxv) · [Chapters CCXXVI to CCXXVII](#chapters-ccxxvi-to-ccxxvii) · [Digital filters](#digital-filters) · [Guides and companion notes](#guides-and-companion-notes) · [Papers and reviews](#papers-and-reviews) · [Research notes and replays](#research-notes-and-replays)
 
 ### Project and verification
 
@@ -365,11 +366,12 @@ CI checks this list and the link from the README.
 - [CCXXIV — What does one more direction cost?](doc/shared-obstructions.md) · `doc/shared-obstructions.md`
 - [CCXXV — What can the selected forms pay for?](doc/gram-floor.md) · `doc/gram-floor.md`
 
-### Chapters CCXXVI to CCXXVI
+### Chapters CCXXVI to CCXXVII
 
 [Back to file groups](#all-markdown-files)
 
 - [CCXXVI — Which coordinate views recover the canonical filtration?](doc/coordinate-excess-entropy.md) · `doc/coordinate-excess-entropy.md`
+- [CCXXVII — Which canonical stages do the readings force?](doc/forced-stages.md) · `doc/forced-stages.md`
 
 ### Digital filters
 
