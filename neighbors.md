@@ -976,7 +976,7 @@ The distinction matters even with exact data.
   [The foundation of generalized parallel connections, 2-sums, and
   segment-cosegment exchanges of matroids](https://arxiv.org/abs/2404.10656),
   Theorems A and C. Compare the gluing hypotheses with the
-  [question about projective classes](paper/forced-stages/forced-stages.pdf#page=17).
+  [question about projective classes](paper/forced-stages/forced-stages.pdf#page=21).
   Our two sides need not share a labeled flat.
 
 - Umang Bhaskar and Gunjan Kumar, [Partial Function Extension with

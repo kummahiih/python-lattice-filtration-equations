@@ -372,5 +372,5 @@ and the [common neighbors of two rows](../overlap-incidence.md).
 
 227. [CCXXVII — Which canonical stages do the readings force?](../forced-stages.md)
      Identify a plane without knowing the earlier stages. Compare
-     the two price intervals in the [research note](../../paper/forced-stages/forced-stages.pdf#page=2).
+     the two price intervals in the [research note](../../paper/forced-stages/forced-stages.pdf#page=4).
      Run `python -m doctest doc/forced-stages.md` to check both gap signs.

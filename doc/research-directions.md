@@ -155,13 +155,13 @@ shows how two quotients can contribute at the same price. See the
 
 [Chapter CCXXVII](forced-stages.md) asks which stages every compatible
 lattice must share. The exact test uses the mixed readings to decide
-which sides fit together. The [note](../paper/forced-stages/forced-stages.pdf#page=16)
+which sides fit together. The [note](../paper/forced-stages/forced-stages.pdf#page=20)
 also gives sufficient certificates for bounded measurement error.
 
 **Next theorem.** Over a prime field, when can every separately
 extendable representation of the restriction be combined with every
 separately extendable representation of the contraction, up to projective
-equivalence? Start with [connectivity two](../paper/forced-stages/forced-stages.pdf#page=17).
+equivalence? Start with [connectivity two](../paper/forced-stages/forced-stages.pdf#page=21).
 
 The thesis varies window length along a sequence. Here the number
 of ticks and the number of visible coordinates are separate variables.

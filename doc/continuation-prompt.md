@@ -3,8 +3,8 @@
 ## Which observations determine a canonical filtration?
 
 **31 December 2026.** [Chapter CCXXVII](forced-stages.md) addresses the
-exact Euclidean question below. Read the [price example](../paper/forced-stages/forced-stages.pdf#page=2)
-and the [compatibility theorem](../paper/forced-stages/forced-stages.pdf#page=6).
+exact Euclidean question below. Read the [price example](../paper/forced-stages/forced-stages.pdf#page=4)
+and the [compatibility theorem](../paper/forced-stages/forced-stages.pdf#page=9).
 For the next step, characterize when the separately extendable projective
 classes of the restriction and contraction can be combined freely.
 Start with connectivity two. Distinguish equality of worst gaps from

@@ -435,7 +435,7 @@ decide which subgroup arrangements fit together. A single price that
 works for every lattice suffices, but a common stage can exist without
 such a price.
 
-The [research note](../paper/forced-stages/forced-stages.pdf#page=15)
+The [research note](../paper/forced-stages/forced-stages.pdf#page=19)
 also gives sufficient bounds for noisy readings. A next question is
 when the two sides can be optimized independently from the structure
 of the represented matroid. For more general entropy models the problem

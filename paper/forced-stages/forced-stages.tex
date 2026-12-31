@@ -48,41 +48,129 @@ pdfsubject={Identifiability of Euclidean Harder--Narasimhan stages}]{hyperref}
 {\sffamily\bfseries\color{ink}\fontsize{25}{28}\selectfont
 Which canonical lattice stages are\\forced by coordinate observations?\par}
 \vspace{4pt}
-\lead{Question}Suppose we know how densely a lattice meets every group of coordinate axes. If several lattices give exactly those readings, which steps of their canonical filtrations must they share?
+\lead{Question}Suppose we know how densely a lattice meets each axis, each coordinate plane and every higher-dimensional coordinate space. What can we infer about the directions the lattice fills most densely, including slanted ones?
 
-\hi{\textbf{\color{teal}Main result.}\enspace A step is guaranteed exactly when it passes the slope test for every pair of sides that can occur together. Testing the two worst sides separately can reject a guaranteed step. The readings can rule out the combination that would cause it to fail.}
+\hi{\textbf{\color{teal}Main result.}\enspace The readings can guarantee that a particular plane occurs in the lattice's sequence of stages while leaving an earlier line undecided. The exact test compares the cost of finishing a proposed stage with the cost of starting beyond it. Comparing the two worst costs can mislead us if no single lattice can have both.}
 
-\topic{What do we measure?}
-A lattice here is a repeating set of integer points of full dimension. Choose some coordinates, call them \(S\), and set all others to zero. The surviving lattice points form a \emph{section}. Its index \(n(S)\) tells us how many unit cells fit by volume into one repeating cell of that section. An index of 5 means the section has one fifth of the density of the integer grid in that plane. We know the index \emph{and} the coordinate labels for each choice.
+\topic{A lattice, its rank and its span}
+A \emph{lattice} \(L\) consists of all integer combinations of independent vectors \(v_1,\ldots,v_r\), called a basis. Their number \(r\) is the \emph{rank}, written \(\rk L\). Allowing real coefficients gives the \emph{span}, an \(r\)-dimensional space. We study lattices \(M\) of rank \(d\) inside the grid \(\Z^d\) of integer \(d\)-tuples, with the usual distances and perpendicular coordinate axes.
 
-The canonical filtration orders directions by how much log-volume they cost per added dimension. To see the steps, plot the smallest log-volume in each dimension, allowing slanted directions too. Take the lower convex boundary. A corner marks a stage. The space spanned by that stage is what we want to identify.
+\topic{An index counts classes of points}
+A \emph{sublattice} \(K\le L\) is a subgroup of \(L\). Put two points of \(L\) in the same class if their difference belongs to \(K\). The class of \(x\) is the \emph{coset} \(x+K\). The \emph{index} \([L:K]\) is the number of these classes. It is finite exactly when the two ranks agree. For equal ranks, clearing denominators in a change of basis gives \(mL\subseteq K\) for some positive integer \(m\). For unequal ranks, multiples of a vector of \(L\) outside the span of \(K\) give infinitely many classes.
 
-\topic{A plane we can certify without knowing the whole chain}
-Suppose the readings on \(x,y,xy\) are all 5, the reading on \(z\) is 4, and adding \(z\) to any subset of \(x,y\) multiplies its reading by 4. Every compatible lattice splits as its \(xy\)-section plus \(4\Z\) on the last axis. Indeed, the sum lies in the lattice and already has its full index \(5\cdot4=20\).
+For example, \(4\Z\) consists of multiples of four. Every integer has exactly one remainder on division by four. The four cosets are
+\[
+  4\Z,\quad 1+4\Z,\quad 2+4\Z,\quad 3+4\Z.
+\]
+Thus \([\Z:4\Z]=4\). Here the same number is also the spacing between successive lattice points.
 
-The section has cell area 5. If both directions enter at once, the cost per direction is \(\log_2\sqrt5\). If a line of spacing \(s\) enters first, the spacing perpendicular to that line is \(5/s\), since the two spacings multiply to the area. Neither unit vector belongs to the section, so \(s\ge\sqrt2\). In either case the final spacing is at most
-\(\max(\sqrt5,5/\sqrt2)<4\). The \(z\)-axis enters at length 4. \textbf{The \(xy\)-plane must be a stage.}
+\topic{Why the same number measures volume}
+A \emph{fundamental cell} consists of the sums \(\sum_i t_i v_i\) with \(0\le t_i<1\). Its translates by \(L\) tile the span. Its \(r\)-dimensional volume is the \emph{covolume} \(\vol L\). In ranks one and two this means spacing and area, respectively. If the rows of \(X\) are the basis vectors, the \emph{Gram matrix} \(XX^{\mathsf T}\) lists their pairwise dot products. The usual volume formula gives
+\[
+  \vol L=\sqrt{\det(XX^{\mathsf T})},\qquad
+  \vol K=[L:K]\vol L\quad\text{for finite index}.
+\]
+Indeed, one cell of \(L\) translated to each coset representative gives a region that tiles by \(K\). Its volume is the sum of those cell volumes. This also explains why the answer is independent of the basis. In a unit grid, the numerical value of a full-rank sublattice's covolume is its index.
 
-Yet \(x+y\equiv0\pmod5\) and \(x+2y\equiv0\pmod5\) both give the stated plane readings. The first section has an earlier line of spacing \(\sqrt2\). The second has the orthogonal basis \((-2,1),(1,2)\) of equal lengths \(\sqrt5\), so it has no earlier stage. These are the two planes from \cite[\S7]{riku} with one extra axis. The readings settle the plane even though they leave its internal structure open.
+\clearpage\markboth{From volume to stages}{}\phantomsection\pdfbookmark[1]{What is a slope?}{slopesintro}
+{\sffamily\bfseries\LARGE\color{ink}What is a slope?}\par
+A \emph{section} of \(L\) consists of all its points in a subspace spanned by lattice vectors. For example, the points \((k,k)\), \(k\in\Z\), form a rank-one section of the square grid. Its spacing is \(\sqrt2\). For each rank \(r\), find the smallest covolume of a section of that rank. Plot its base-two logarithm against \(r\). Start at \((0,0)\), since the zero lattice has volume 1. Include slanted sections even when the readings only describe coordinate sections.
 
-\clearpage\markboth{Reading the result}{}\phantomsection\pdfbookmark[1]{Why a single price can fail}{pricesintro}
-{\sffamily\bfseries\LARGE\color{ink}Why a single price can fail}\par
-For one candidate section, divide the coordinates into those kept, \(S\), and those left over, \(T\). The test has two numbers, both measured in bits per dimension.
+Draw the lower convex boundary, the highest polygonal line below or touching the points that never bends downward. For an edge joining the points for sections \(U,V\) of ranks \(r<s\), its \emph{slope} is the rise divided by the run,
+\[
+ \boxed{\quad \mu=\frac{\log_2\vol V-\log_2\vol U}{s-r}
+            =\log_2\!\left[\left(\frac{\vol V}{\vol U}\right)^{1/(s-r)}\right] . \quad}
+\]
+The slope measures the average increase in log-volume per added dimension, in bits. A slope of 1 means that volume doubles per dimension. A slope of 2 means it quadruples. In general \(2^\mu\) is the corresponding length scale. Successive edges have strictly increasing slopes. The first and last slopes belong to the leftmost and rightmost edges. A single edge supplies both.
+
+\topic{Two ways to reach area 5}
+Both plots end at \((2,\log_2 5)\). The horizontal axis is rank and the vertical axis is log-volume. The middle dot gives the log-length of a shortest nonzero vector. Labels are rounded.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(418,144)
+\small\sffamily
+\color{slate}
+\multiput(32,23)(215,0){2}{\line(1,0){166}}
+\multiput(32,23)(215,0){2}{\line(0,1){112}}
+\multiput(32,8)(215,0){2}{\makebox(0,10){0}}
+\multiput(108,8)(215,0){2}{\makebox(0,10){1}}
+\multiput(184,8)(215,0){2}{\makebox(0,10){2}}
+\multiput(27,118)(215,0){2}{\makebox(0,10)[r]{2.32}}
+\multiput(29,123)(215,0){2}{\line(1,0){6}}
+\put(103,46){\makebox(0,11)[r]{0.50}}
+\put(318,77){\makebox(0,11)[r]{1.16}}
+\color{teal}\linethickness{1.7pt}
+\qbezier(32,23)(70,33.77)(108,44.54)
+\qbezier(108,44.54)(146,83.77)(184,123)
+\put(32,23){\circle*{5}}\put(108,44.54){\circle*{6}}\put(184,123){\circle*{5}}
+\put(41,104){\makebox(0,11)[l]{\textbf{A corner}}}
+\color{ink}
+\qbezier(247,23)(323,73)(399,123)
+\put(247,23){\circle*{5}}\put(323,73){\circle*{6}}\put(399,123){\circle*{5}}
+\put(256,104){\makebox(0,11)[l]{\textbf{No corner}}}
+\end{picture}
+\end{center}
+\lead{Left}A shortest length \(\sqrt2\) gives slopes \(\log_2\sqrt2=0.50\) and \(\log_2(5/\sqrt2)\approx1.82\). A line enters first, then the plane.
+
+\lead{Right}A shortest length \(\sqrt5\) puts the middle dot exactly halfway up. The slope is \(\log_2\sqrt5\approx1.16\) throughout. The plane enters in one step.
+
+\hi{\textbf{\color{teal}Canonical filtration.}\enspace The sections at the vertices, including the two ends, form a nested sequence. Each is contained in the next. Each is a \emph{stage}. An interior point on a straight edge contributes no stage. Section 1 proves uniqueness and nesting. We ask which \emph{spans} of stages are shared by all lattices giving the readings.}
+
+\clearpage\markboth{A worked example}{}\phantomsection\pdfbookmark[1]{A plane forced by seven readings}{planeintro}
+{\sffamily\bfseries\LARGE\color{ink}A plane forced by seven readings}\par
+Let \(I=\{1,\ldots,d\}\) label the axes. For \(A\subseteq I\), the coordinate space \(\R^A\) has all entries outside \(A\) zero. Its integer grid is \(\Z^A\). Our reading is
+\[
+ M_A=M\cap\Z^A,\qquad n(A)=[\Z^A:M_A]=\vol M_A.
+\]
+We know which set gave each reading, including \(n(\varnothing)=1\). A table is \emph{realizable} if some \(M\) gives it. We call each such lattice \emph{compatible}. A span is \emph{forced} if every compatible lattice has a stage with that span.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Axes \(A\)& \(x\)& \(y\)& \(z\)& \(xy\)& \(xz\)& \(yz\)& \(xyz\)\\
+\midrule
+Index \(n(A)\)& 5& 5& 4& 5&20&20&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{What the readings fix}The plane lattice \(M_{xy}\) has area 5. The vertical lattice has spacing 4. Their orthogonal direct sum consists of all sums of one point from each. It lies in \(M\) and has volume \(5\cdot4=20\). Its index inside \(M\) is \(20/20=1\), so the sum is all of \(M\).
+
+\topic{Two different operations on coordinates}
+A \emph{section} sets the discarded coordinates to zero before taking points. A \emph{projection} \(\pi_T M\) keeps the coordinates in \(T\) of \emph{every} lattice point. For instance, in the lattice \(x+y\equiv0\pmod5\), setting \(y=0\) gives \(5\Z\) on the \(x\)-axis. Dropping \(y\) gives all of \(\Z\), since \((x,-x)\) is always allowed.
+
+\lead{The test}Put \(S=xy\), \(T=z\). Section 1a proves that \(S\) gives a stage exactly when the last slope of \(M_S\) is smaller than the first slope of \(\pi_T M\). In our example the projection is \(4\Z\). Both axis readings are 5, so neither unit vector lies in the plane lattice. Its shortest length \(s\) is at least \(\sqrt2\). If a line enters first, parallel rows of points are \(5/s\) apart, by base times height. Otherwise both directions enter at scale \(\sqrt5\). Write \(a\) for the last slope of \(M_S\) and \(b\) for the first slope of \(\pi_T M\). In either case
+\[
+ 2^a\le\max(\sqrt5,5/\sqrt2)<4=2^b,\qquad\text{so } a<b.
+\]
+\textbf{The plane is forced.} We still cannot say whether a line comes first.
+
+\topic{Where the two plots come from}
+Take the points with \(x+ay\equiv0\pmod5\), meaning that 5 divides \(x+ay\), and add any vertical multiple of 4. For \(a=1,2\), the remainder of \(x+ay\) gives five classes in the plane. On either axis the permitted entries are the multiples of 5. Thus both choices give all seven readings above.
 \begin{itemize}
-\item \(a\) is the cost of the last step needed to finish \(S\). Set the \(T\)-coordinates to zero to measure this side.
-\item \(b\) is the first cost in the projected \(T\) lattice. Drop the \(S\)-coordinates from every lattice point to measure this side. Dropping coordinates can keep points that setting them to zero would have lost.
+\item For \(a=1\), the vector \((1,-1)\) attains the lower bound \(\sqrt2\). This gives the corner in the left plot.
+\item For \(a=2\), the perpendicular vectors \((-2,1),(1,2)\) have length \(\sqrt5\) and enclose area 5. They form a basis by the index formula. Every nonzero integer combination has squared length \(5(u^2+v^2)\ge5\), where \(u,v\) are the coefficients. This gives the straight edge in the right plot.
 \end{itemize}
+The two plane lattices are from \cite[\S7]{riku}. The vertical axis lets us ask which later stage survives the ambiguity.
 
-A price \(\lambda\) rewards each dimension by \(\lambda\) bits. Minimize \(\log_2(\text{cell volume})-\lambda\cdot\text{dimension}\) over all lattice sections, including slanted ones. The candidate wins uniquely for \(a<\lambda<b\). This interval is nonempty exactly when the candidate is a stage. Equality gives a tie.
+\clearpage\markboth{Reading the result}{}\phantomsection\label{pricepage}\phantomsection\pdfbookmark[1]{Why a single price can fail}{pricesintro}
+{\sffamily\bfseries\LARGE\color{ink}Why a single price can fail}\par
+For a proposed set \(S\) of axes, let \(T\) contain all remaining axes. Write \(a\) for the last slope of the section \(M_S\) and \(b\) for the first slope of the projection \(\pi_T M\). In the plane example \(a\) can vary, but \(b=\log_2 4=2\) in every compatible lattice.
+
+A \emph{price} \(\lambda\) rewards each dimension by \(\lambda\) bits. Give each section \(U\), including every slanted one, the score
+\[
+  \log_2\vol U-\lambda\rk U.
+\]
+The lowest score wins. Raising the price favors higher ranks, since they receive a larger total reward. The section \(M_S\) wins uniquely exactly when \(a<\lambda<b\). This is its \emph{price interval}. The endpoints give ties when \(a\le b\). In the preceding example any price between \(\log_2(5/\sqrt2)\) and 2, say \(1.9\), works for every compatible lattice.
 
 \topic{Two questions that sound alike}
-\textbf{Is the stage forced?} Each compatible lattice must have some winning price.
+\textbf{Is the stage forced?} Each compatible lattice must have some price giving a unique win.
 \par
 \textbf{Is there a common price?} One price must give a unique win in every compatible lattice.
 
 The second condition implies the first. The converse fails. With only coordinate sections in the contest, every lattice has the same score table. The intervals below require the section to beat every slanted competitor too.
 
-These two lattices have identical readings. They come from Theorem 7 with \(p=83,\ q=14\). Open circles exclude ties. Only the displayed decimals are rounded.
+Consider a different table, in dimension 252. Theorem 7 gives two compatible lattices with \(p=83,\ q=14\). Open circles exclude ties. Values are rounded.
 \begin{center}
 \setlength{\unitlength}{1pt}
 \begin{picture}(418,104)
@@ -111,18 +199,20 @@ These two lattices have identical readings. They come from Theorem 7 with \(p=83
 \put(282.52,51){\makebox(0,10){3.18904}}\put(371.48,51){\makebox(0,10){3.19616}}
 \end{picture}
 \end{center}
-The two intervals have no point in common. If we take the latest start from B and the earliest finish from A, we get \(3.18904>3.18600\). That would be a failure if those values belonged to the same lattice. They cannot. Four labeled lines must fit together in both halves. The left extreme requires one arrangement of the lines and the right extreme requires a different one.
+Combining the latest start from B with the earliest finish from A gives \(3.18904>3.18600\). No common price exists. Yet these two extremes cannot belong to one lattice. The readings require four labeled lines to match across the two sides. The extremes require different placements of the fourth line.
 
-The two rows alone rule out a common price. To prove forcing we must still cover \emph{all} realizations. Sections 8--9 show that even the narrowest admissible interval has width about \(0.00712\) bits per dimension. The rows attain that minimum.
+To prove forcing we must still cover \emph{all} realizations. Sections 8--9 show that even the narrowest admissible interval has width about \(0.00712\) bits per dimension. The rows attain that minimum.
 
-\hi{\textbf{\color{teal}Practical implication.}\enspace A positive gap between separately computed extremes certifies a stage. If the test fails, compare the bounds within every allowed pair. One pair with a tie or a reversal disproves forcing.}
+\hi{\textbf{\color{teal}Practical implication.}\enspace If the largest \(a\) is smaller than the smallest \(b\), the stage is forced. If the test fails, compare the bounds within every allowed pair. One pair with a tie or a reversal disproves forcing.}
 
 \clearpage\markboth{Using the criterion}{}\phantomsection\pdfbookmark[1]{How to use the result}{howto}
 {\sffamily\bfseries\LARGE\color{ink}How to use the result}\par
 \topic{Why the mixed readings matter}
-In the finite quotient group, a coordinate step has a label. Two integer vectors have the same group value exactly when their difference belongs to the lattice. The steps on \(S\) generate a group of values, and so do the steps on \(T\). Some values can be made from either side. They form the common group \(H\).
+Add cosets of \(M\) by adding their representatives. They form the \emph{quotient group} \(Q=\Z^d/M\), with \(n(I)\) elements. A coordinate step is a move by one unit along a labeled axis. The cosets reachable by adding and subtracting steps on \(S\) form a subgroup \(Q_S\) of \(Q\). Each such coset has a representative in \(\Z^S\). Two representatives there differ by an element of \(M\) precisely when their difference belongs to \(M_S\). Thus \(|Q_S|=n(S)\).
 
-The readings give the number of common values. They also tell us how many values can be made both from a chosen subset \(A\) of the left coordinates and from a chosen subset \(B\) of the right coordinates. Those counts must hold \emph{simultaneously}. An identification of the two copies of \(H\) that works for one pair of subsets may fail for another.
+Some cosets can be reached from either side. They form \(H=Q_S\cap Q_T\). For the plane \(x+y\equiv0\pmod5\), split the two axes. Each axis reaches all five residues, so \(H\) has order (size) 5. This group is \emph{cyclic}, meaning that one element generates it by repeated addition.
+
+Mixed readings count the overlaps for every pair of subsets of the two sides. A single matching of the common groups must give all these counts at once.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
@@ -138,16 +228,16 @@ Some compatible pair has \(a\ge b\). & At least one lattice fails. Other compati
 \end{tabular}
 \end{center}
 \topic{A route through the proofs}
-\lead{Start with Sections 1--3}They give the single-lattice test, show how to combine compatible sides, and prove the exact rule. The word \emph{fiber} means the set of all lattices giving the readings. The \emph{trace} of a subgroup is its intersection with \(H\). A graph edge means that the two records can coexist.
+\lead{Start with Sections 1--3}They give the single-lattice test, show how to combine compatible sides, and prove the exact rule. The \emph{fiber} is the set of all lattices giving the readings. The \emph{trace} of a subgroup is its intersection with \(H\). A graph edge means that the two records can coexist.
 
 \lead{For a certificate from measurements}Go to Sections 10--11. These give bounds from the index table and tolerate explicit errors in the entropy readings. A bound can leave a case undecided. The exact rule may require solving further geometric problems.
 
-\lead{For the counterexample}Sections 5--7 explain how to control all dimensions, including slanted subspaces. Sections 8--9 use those bounds to prove the two intervals on page 2 are the narrowest possible. The next page states the original conjecture precisely and gives the two answers in symbols.
+\lead{For the counterexample}Sections 5--7 explain how to control all dimensions, including slanted subspaces. Sections 8--9 use those bounds to prove the two intervals on page~\pageref{pricepage} are the narrowest possible. The next page states the original conjecture precisely and gives the two answers in symbols.
 
 \clearpage\markboth{The conjecture}{}\phantomsection\pdfbookmark[1]{Candidate and resolution}{candidate}
 {\sffamily\bfseries\LARGE\color{ink}The conjecture and its resolution}\par
 \lead{Candidate}For every \(d\ge2\), every realizable labeled function \(n\) on \(2^I\), where
-\(I=\{1,\dots,d\}\), and every \(\varnothing\ne S\subsetneq I\), put \(T=I\setminus S\). In the standard Euclidean frame let
+\(I=\{1,\dots,d\}\), and every \(\varnothing\ne S\subsetneq I\), put \(T=I\setminus S\). A pair \(S,T\) is called a \emph{cut}. Here \(2^I\) means all subsets of \(I\). In the standard Euclidean frame let
 \[
   \C(n)=\{M\le\Z^d:[\Z^d:M]<\infty,\ [\Z^A:M\cap\Z^A]=n(A)\ \text{for all }A\subseteq I\}.
 \]
@@ -160,20 +250,20 @@ Write \(M_A=M\cap\Z^A\). Let \(a(M)\) be the last increasing log-covolume slope 
 \]
 \lead{Proof strategy}Fix the groups generated on the two sides. Record how each labeled subgroup meets the common subgroup \(H\). Determine which pairs of records admit an identification of \(H\) that preserves every mixed reading. Optimize separately within each compatible pair. To test necessity, look for records whose Euclidean optima impose conflicting conditions on that identification.
 
-\hi{\textbf{\color{teal}Resolution.}\enspace The equivalence holds whenever every possible \(H\) is cyclic. It fails already for \(H\simeq\F_p^2\). The exact general test is a strict inequality for \emph{each compatible pair} of subgroup arrangements (Theorem 1). The two extrema may occur on different pairs.}
+\hi{\textbf{\color{teal}Resolution.}\enspace The equivalence holds whenever every possible \(H\) is cyclic. It fails already for \(H\simeq\F_p^2\), a plane over the integers modulo a prime \(p\). The exact general test is a strict inequality for \emph{each compatible pair} of subgroup arrangements (Theorem 1). The two extrema may occur on different pairs.}
 
 All unmarked logarithms are base two. Define
 \[
  \cJ=\min_{M\in\C(n)}(b(M)-a(M)),\qquad
  \cI=\min_{M\in\C(n)}b(M)-\max_{M\in\C(n)}a(M).
 \]
-The left side is \(\cJ>0\), meaning each realization admits a strict exposing price. The right side is \(\cI>0\), meaning one price works for the entire fiber.
-For every sufficiently large prime \(p\) there is an integer \(q>0\) and a profile in dimension \(18q\) with
+The left side says \(\cJ>0\). Each lattice admits a price exposing the stage, that is, giving it a unique win. The right side says \(\cI>0\). One price must work for the whole fiber.
+For every sufficiently large prime \(p\) there is an integer \(q>0\) and a table of readings (a \emph{profile}) in dimension \(18q\) with
 \[
  \boxed{\quad \cI=\log\frac{\sqrt{35}\,q}{p}<0
    <\log\frac{\sqrt[4]{1260}\,q}{p}=\cJ .\quad}
 \]
-Here the mixed readings identify four labeled lines across the cut. Each side favors a different harmonic pairing of those lines. The intervals on page 2 have endpoints \(\log(p/U),\log L\) and \(\log(p/L),\log U\), respectively, with \(L,U\) as in Section 9. The proof controls sublattices of every rank. In this example a price certifying the stage must depend on the realization, even though its span is determined by the readings.
+Here the mixed readings identify four labeled lines across the cut. Each side favors a different harmonic pairing of those lines. The intervals on page~\pageref{pricepage} have endpoints \(\log(p/U),\log L\) and \(\log(p/L),\log U\), respectively, with \(L,U\) as in Section 9. The proof controls sublattices of every rank. In this example a price certifying the stage must depend on the realization, even though its span is determined by the readings.
 
 {\small\color{slate}\textsf{Guide}\quad
 \S\S1--4 give the exact cut criterion and independence tests.
@@ -181,50 +271,81 @@ Here the mixed readings identify four labeled lines across the cut. Each side fa
 \S\S8--9 settle the conjecture.
 \S\S10--12 give direct certificates, the entropy interpretation, scope and sources.}
 
-\partpage{1}{The price interval}{One lattice and the universal question}
-For a lattice \(L\) in its span, use the lower convex envelope of
-\((\rk U,\log\vol U)\) over saturated \(U=L\cap\operatorname{span}_{\R}U\), with
-\(\vol 0=1\). Volume means covolume in the span. Only vertices give stages. Rank minima exist here by integrality of squared Gram volumes after clearing denominators. The average change in log-volume per rank along an edge is its slope. A unique minimizer of
-\(q_\lambda(U)=\log\vol U-\lambda\rk U\) exposes a vertex. Conversely an interior price between incident slopes exposes its unique representative \cite{grayson,rand,riku}.
-
-\topic{The local criterion and its endpoints}
-Write
+\partpage{1}{The price interval}{Why the corners form a filtration}
+Here and below \(\log=\log_2\). For any sublattice \(U\le L\), its \emph{saturation} is
 \[
- \theta(L)=\min_{0\ne U\le L}\vol(U)^{1/\rk U}.
+ \operatorname{sat}_L U = L\cap\operatorname{span}_{\R} U .
 \]
-Saturation can only improve this minimum. The first slope is \(\log\theta(L)\) and the last is \(-\log\theta(L^\vee)\), where \(L^\vee\) is the Euclidean dual. Indeed, the last slope is the largest average log-volume of a nonzero orthogonal quotient by a saturated sublattice. The dual of that quotient is the section of \(L^\vee\) perpendicular to the sublattice. All saturated dual sections arise this way, and duality inverts volume.
+This fills in the missing lattice points in the same span. A sublattice equal to its saturation is \emph{saturated} or \emph{primitive} in \(L\). These are exactly the sections from the introduction. For example, the saturation of \(2\Z(1,1)\) in \(\Z^2\) is \(\Z(1,1)\). Saturation preserves rank and divides covolume by the finite index in the saturation.
 
-For \(K=M_S\), comparison with proper sublattices of \(K\) imposes \(\lambda\ge a(M)\). Comparison with strictly larger saturated sublattices imposes \(\lambda\le b(M)\), since lifting from \(M/K\) adds \(\log\vol K\). These comparisons suffice. For any saturated \(U\), submodularity gives
+\topic{A price selects points on the lower boundary}
+At each rank the minimum volume exists. For the lattices here, basis vectors can be chosen with rational coordinates. Multiplying by a common denominator makes the basis vectors integral. Squared volumes are then positive integer Gram determinants. Put \(\vol 0=1\) and define
 \[
- q_\lambda(K)+q_\lambda(U)\ \ge\
- q_\lambda(K\cap U)+q_\lambda(\operatorname{sat}_M(K+U)).
+ q_\lambda(U)=\log\vol U-\lambda\rk U.
 \]
-To see this, extend a common intersection basis in both lattices. After projecting off the intersection the joint volume is at most the product of the two remaining volumes. Saturation further divides by an index, and ranks add exactly. For \(U\ne K\) at least one of the two comparable terms differs from \(K\).
+At price \(\lambda\), move a line of slope \(\lambda\) up from below the plot. Its first contact minimizes \(q_\lambda\), the vertical intercept. Between successive slopes only one rank minimizes. At an edge slope both endpoints minimize. We now show why the minimizing section at a corner is unique, even though several sections can have the same rank.
 
-Thus the minimizing prices are \([a,b]\), and the uniquely minimizing prices are \((a,b)\), with reversed intervals empty. Both extreme secants are attained. At \(a=b\) the section lies inside a straight edge, tied with both a smaller and a larger section in the full plot. This is the classical cut criterion \cite[Cor.~1.31]{grayson}, also \cite[Prop.~8]{riku}. In particular
+\topic{Comparing two sections}
+For saturated \(U,V\), put \(W=U\cap V\) and \(D=\operatorname{sat}_L(U+V)\). Here \(U+V\) consists of all sums. The score satisfies the following inequality, called \emph{submodularity}.
+\[
+ q_\lambda(W)+q_\lambda(D)\le q_\lambda(U)+q_\lambda(V).
+\]
+Indeed \(W\) is saturated in both, so a basis of \(W\) extends to a basis of each. To see why, a quotient by a saturated subgroup has no nonzero element of finite order. Indeed, if a positive multiple of a vector lies in the subgroup, so does the vector. The structure theorem for finitely generated abelian groups then gives a basis of the quotient, which lifts to complete the chosen basis. Project the added vectors perpendicular to \(W\). Their combined volume is at most the product of the two separate volumes, since projecting the second list perpendicular to the first cannot increase volume. Thus \(\vol(W)\vol(U+V)\le\vol(U)\vol(V)\). Saturation only reduces the left side, and ranks add by the dimension formula. Indeed, the two real spans intersect in the span of \(W\), since their intersection is defined by rational equations and so has a basis of rational vectors that can be scaled into \(L\).
+
+If \(U,V\) minimize at the same price, so do \(W,D\). At a price selecting a single rank, \(W\) must then have that rank, forcing \(U=V\) by saturation. If \(U\) minimizes at \(\lambda\) and \(V\) at \(\mu>\lambda\), optimality and the inequality above give
+\[
+ 0\le q_\lambda(W)+q_\mu(D)-q_\lambda(U)-q_\mu(V)
+ \le -(\mu-\lambda)(\rk U-\rk W).
+\]
+Hence \(U=W\subseteq V\). The corner sections really do form a chain \cite{grayson,rand,riku}.
+
+\partpage{1a}{The price interval}{The slope test for a proposed stage}
+\lead{Quotient volume}For a saturated \(U\le L\), let \(L/U\) carry the metric obtained by projecting \(L\) perpendicular to the span of \(U\). Two points project to the same point exactly when their difference belongs to \(U\). Extend a basis of \(U\) to one of \(L\). In orthonormal coordinates adapted to the span, the basis matrix is block triangular. Taking determinants gives \(\vol L=\vol U\cdot\vol(L/U)\).
+
+\lead{First and last slopes}The \emph{normalized volume} of a positive-rank lattice is its volume raised to the reciprocal of its rank. The first slope is the smallest slope from the origin to any positive rank. The last is the largest slope from any smaller rank to the final point. Thus, writing \(r=\rk L>0\),
+\[
+ \theta(L)=\min_{0\ne U\le L}\vol(U)^{1/\rk U},\qquad
+ \mu_{\rm first}(L)=\log\theta(L),\qquad
+ \mu_{\rm last}(L)=\max_{U\subsetneq L}
+ \frac{\log\vol(L/U)}{r-\rk U},
+\]
+where the maximum uses saturated \(U\). Saturation can only improve the minimum.
+
+\lead{Duality}The \emph{dual lattice} \(L^\vee\) consists of vectors in the span of \(L\) with integer dot product against every point of \(L\). In orthonormal coordinates on that span its basis matrix is the inverse transpose of a basis matrix of \(L\). Hence its volume is reciprocal. The dual of \(L/U\) is the section of \(L^\vee\) perpendicular to \(U\), by the dot product definition. Conversely, imposing orthogonality to a basis of any saturated dual section gives integer equations in an \(L\)-basis. Their kernel spans the perpendicular space, so every such section occurs. This proves \(\mu_{\rm last}(L)=-\log\theta(L^\vee)\).
+
+\topic{Why the two endpoints suffice}
+Let \(K=M_S\), \(a=\mu_{\rm last}(K)\) and \(b=\mu_{\rm first}(\pi_T M)\). Compare \(K\) with any proper saturated \(U\subsetneq K\). Subtracting scores gives
+\[
+ q_\lambda(K)\le q_\lambda(U)
+ \ \Longleftrightarrow\
+ \lambda\ge\frac{\log\vol K-\log\vol U}{\rk K-\rk U}.
+\]
+Thus beating or tying every such \(U\) requires exactly \(\lambda\ge a\). Larger sections containing \(K\) correspond to sections of the projection \(M/K=\pi_T M\) by taking images and full inverse images. Volume factorization gives their score difference from \(K\) as the projected score. Hence we need \(\lambda\le b\).
+
+These comparisons suffice even for slanted competitors. Apply the preceding inequality for one price to \(K\) and any competing section. Their intersection lies in \(K\) and their saturated sum contains it. For a different competitor at least one inclusion is strict. Thus \(K\) minimizes on \([a,b]\) and wins uniquely on \((a,b)\), with reversed intervals empty. The extreme slopes are attained. At \(a=b\) a smaller and a larger section tie with \(K\), so there is no corner. This is the classical criterion \cite[Cor.~1.31]{grayson}, also \cite[Prop.~8]{riku}. In particular
 \begin{equation}
  b-a=\log\big(\theta((M_S)^\vee)\,\theta(\pi_T M)\big).
  \label{dual}
 \end{equation}
 
 \topic{Which cuts merit testing?}
-Every lattice in the fiber contains \(n(I)\Z^d\), so the fiber is finite. A common span is invariant under each coordinate sign change, since these preserve the fiber and the canonical chain has at most one stage of each rank. Subtracting a reflected vector isolates a coordinate. Thus all common spans are coordinate. Moreover, a full exposing price also exposes the same section among coordinates. Only the vertex sets of the lower plot \((|A|,\log n(A))\) can be forced \cite{riku,main}. This pruning step uses the labels. The actual sublattices on a forced span may vary.
+Every compatible lattice contains \(n(I)\Z^d\), by the order of the quotient group. Thus \(\C(n)\) is finite, since each lattice is specified by a subgroup modulo \(n(I)\). Each axis reflection preserves the readings and reflects the entire chain. A common span is invariant under each reflection, by uniqueness at its rank. Subtracting a reflected vector isolates a coordinate, so every common span is coordinate. A unique win among all sections also wins among coordinate sections. Only vertices of the lower plot \((|A|,\log n(A))\) can therefore supply forced spans \cite{riku,main}.
 
 \partpage{2}{Arbitrary finite quotients}{Gluing along a common subgroup}
-A realization is a finite abelian group \(Q\) with labeled generators \(q_i\). Take the kernel of \(e_i\mapsto q_i\), or conversely take \(Q=\Z^d/M\). Then \(n(A)=|Q_A|\) for \(Q_A=\ang{q_i:i\in A}\). For \(A\subseteq S,\ B\subseteq T\) put
+A realization is a finite abelian (commutative) group \(Q\) with labeled generators \(q_i\). The map sending the \(i\)-th unit vector \(e_i\) to \(q_i\) sends \(z\) to \(\sum_i z_i q_i\). Its \emph{kernel}, the set sent to zero, is \(M\). Conversely take \(Q=\Z^d/M\) and \(q_i=e_i+M\). Then \(n(A)=|Q_A|\) for \(Q_A=\ang{q_i:i\in A}\). For \(A\subseteq S,\ B\subseteq T\) put
 \[
  c(A,B)=\frac{n(A)n(B)}{n(A\cup B)},\qquad h=c(S,T).
 \]
-The product formula for subgroups gives \(c(A,B)=|Q_A\cap Q_B|\). All these intersections lie in \(H=Q_S\cap Q_T\), of order \(h\).
+Summing a pair in \(Q_A\times Q_B\) gives every element of \(Q_{A\cup B}\) equally often. The pairs summing to zero are \((x,-x)\) with \(x\in Q_A\cap Q_B\). Thus \(c(A,B)=|Q_A\cap Q_B|\). All these intersections lie in \(H=Q_S\cap Q_T\), of order \(h\).
 
-\lead{Local data}Form side realizations using only the following requirements.
+\lead{Local data}Subscripts denote subgroups generated by the indicated labels. Require only the following on each side.
 \begin{itemize}
 \item On \(S\) take a labeled generated group \(G\) and \(K\le G\) of order \(h\), with
 \(|G_A|=n(A)\) and \(|X_A|=c(A,T)\) for \(X_A=G_A\cap K\).
 \item On \(T\) take a labeled generated group \(J\) and \(N\le J\) of order \(h\), with
 \(|J_B|=n(B)\) and \(|Y_B|=c(S,B)\) for \(Y_B=J_B\cap N\).
 \end{itemize}
-A left vertex \(x\) is the isomorphism class of \((K,(X_A)_A)\) preserving every label. A right vertex \(y\) is defined by \((N,(Y_B)_B)\). Forget the ambient groups at this step. Join \(x\) to \(y\) precisely if some isomorphism \(\phi:K\to N\) satisfies
+A left vertex \(x\) records the isomorphism class of \((K,(X_A)_A)\) preserving every label. A right vertex \(y\) is defined by \((N,(Y_B)_B)\). Forget the ambient groups at this step. Join \(x\) to \(y\), written \(x\sim y\), precisely if some isomorphism (an addition-preserving bijection) \(\phi:K\to N\) satisfies
 \begin{equation}
  \big|\phi(X_A)\cap Y_B\big|=c(A,B)\qquad\text{for every }A,B .
  \label{match}
@@ -240,11 +361,11 @@ For a retained \(x\), let \(\alpha_x\) be the largest last slope among kernels o
 \]
 Every pair of side realizations over an edge can be combined without changing either indicated lattice. If only a section and projected lattice are specified, they coexist exactly when some local realizations inducing them have adjacent arrangements. Thus one need not fix a lift of the projected lattice in advance.
 
-\prooftext A global realization induces an edge via its actual common subgroup. Conversely use the abelian pushout
+\prooftext A global realization induces an edge via its actual common subgroup. Conversely identify each \(k\) with \(\phi(k)\) by forming the quotient
 \[
  Q=(G\oplus J)/\{(k,-\phi k):k\in K\}.
 \]
-Both factors inject, and their images meet exactly in the identified subgroup. The intersection of the images of \(G_A,J_B\) therefore has the size in \eqref{match}. Their sum has order \(n(A\cup B)\), covering every reading. Any global realization arises this way since the addition map from the two sides is onto with exactly this kernel.
+The relation subgroup meets either factor alone only at zero, so both embed. The images of \(g\) and \(j\) agree precisely when \((g,-j)=(k,-\phi k)\) for some \(k\). The intersection of the images of \(G_A,J_B\) therefore has the size in \eqref{match}. Their sum has order \(n(A\cup B)\), covering every reading. Any global realization arises this way since the addition map from the two sides is onto with exactly this kernel.
 
 \partpage{3}{Sharpness and equality}{The two gaps and the cyclic case}
 \textit{Proof of Theorem 1, continued.}\enspace
@@ -252,7 +373,7 @@ The section is \(\ker(\Z^S\to G)\) by injectivity. A \(T\)-vector lifts into the
 \[
  \pi_T M=\ker(\Z^T\longrightarrow J/N).
 \]
-The real span of \(M_S\) is all of \(\R^S\). Its orthogonal complement is the given \(\R^T\), so there is no metric parameter in this gluing. Replacing the representatives of an edge transports \(\phi\) by isomorphisms of the two arrangements. In particular the maximizing and minimizing representatives for that edge coexist. Apply \S1.\done
+The real span of \(M_S\) is all of \(\R^S\). Its orthogonal complement is the given \(\R^T\), so there is no metric parameter in this gluing. Replacing the representatives of an edge transports \(\phi\) by isomorphisms of the two arrangements. In particular the maximizing and minimizing representatives for that edge coexist. Apply \S1a.\done
 
 \topic{Equality and the order of quantifiers}
 Set \(\alpha_*=\max_x\alpha_x\) and \(\beta_*=\min_y\beta_y\) on retained vertices. Then
@@ -264,18 +385,41 @@ Set \(\alpha_*=\max_x\alpha_x\) and \(\beta_*=\min_y\beta_y\) on retained vertic
 The gaps are equal exactly when an edge joins the two extremizer sets. The strict tests disagree exactly when \(\cI\le0<\cJ\). For \(\cJ=0\) some realization ties and none reverses the slopes. For \(\cI=0\) there is one common weak price and no common strict price. Some realization then ties exactly when the extremizer sets are adjacent. More generally the intersection of open exposing intervals is \((\alpha_*,\beta_*)\). Universal forcing asks only that each interval be nonempty.
 
 \thm{Corollary 2}{Cyclic intersections and their detection}
-If \(H\) is cyclic in every compatible realization, the retained graph is complete bipartite and the gaps agree. In particular this holds for squarefree \(h\), including \(1\).
+If \(H\) is cyclic in every compatible realization, every retained left vertex joins every retained right vertex. Such a graph is \emph{complete bipartite}. The gaps agree. In particular this holds for squarefree \(h\) (no prime square divides it), including \(1\).
 
-\prooftext Every retained vertex occurs globally. Its group is cyclic of order \(h\), with exactly one subgroup of each prescribed order. On either side there is just one retained isomorphism class. Under any identification the mixed sizes are
+\prooftext Every retained vertex occurs globally by Theorem 1. Its group is cyclic of order \(h\), with exactly one subgroup of each prescribed order. On either side there is just one retained isomorphism class. Under any identification the mixed sizes are
 \(\gcd(c(A,T),c(S,B))\), necessarily \(c(A,B)\) by realizability. Thus even the local realizations with a cyclic marked group can all be used. Squarefree finite abelian groups are cyclic.\done
 
-There is a stronger observable sufficient test. For each prime \(p\mid h\), suppose some \(A\subset A'\subseteq S\) differing by one element satisfies
+Write \(v_p n\) for the exponent of \(p\) in \(n\), and \(p^{v_p n}\) for its \(p\)-part. The \(p\)-part of a finite abelian group consists of the elements of \(p\)-power order, including zero. Here is a stronger observable test. For each prime \(p\mid h\), suppose some \(A\subset A'\subseteq S\) differing by one element satisfies
 \[
  v_p c(A,T)=0,\qquad v_p c(A',T)=v_p h,
 \]
 or the analogous condition holds on \(T\). The choice of side may depend on \(p\). Then the \(p\)-part of \(H\) injects into \(Q_{A'}/Q_A\), a cyclic group, and hence is cyclic. Taking the product proves the hypothesis. Conversely, if the gcd identity above fails anywhere, no cyclic \(H\) is possible. This obstruction tests orders alone.
 
 For squarefree \(h\) the stronger test succeeds along any ordering of the generators on one side. Each \(p\)-valuation of the trace order goes from zero to one, so one step realizes the required jump.
+
+\clearpage\markboth{Background for Sections 4--9}{}\phantomsection\pdfbookmark[1]{From a finite group to a matrix}{algebra}
+{\sffamily\bfseries\LARGE\color{ink}From a finite group to a matrix}\par
+Theorem 1 works with groups of any finite order. Sections 4--9 study the geometry left over after the groups have been matched. Here is how their algebraic notation relates to the original lattice.
+
+\topic{A congruence describes a lattice}
+Fix a modulus \(m\ge2\), let \(R=\Z/m\Z\) be the ring of residues, and write \(\bar z\) for reduction modulo \(m\). A \emph{unit} in \(R\) is a residue with a multiplicative inverse, equivalently one coprime to \(m\). The set of units is \(R^\times\). For any finite coordinate set \(E\), the \emph{lift} of \(C\le R^E\) consists of all integer vectors reducing to elements of \(C\). For example, the lift of the multiples of \((1,-1)\) modulo 5 is exactly the plane lattice \(x+y\equiv0\pmod5\).
+
+If \(m=p\) is prime, \(R\) is the field \(\F_p\). A group killed by \(p\), meaning \(pg=0\) for all its elements, is a vector space over \(\F_p\). In a basis its labeled generators form the columns of a matrix \(A\). Now \(Q_B\) is a column span, so
+\[
+  n(B)=p^{\rk A_B},\qquad A_B=\text{the columns with labels in }B .
+\]
+This rank function specifies a \emph{represented matroid}. It records which columns are independent. Columns in the same nonzero direction are \emph{parallel}.
+
+\lead{The two minors}The \emph{restriction} to \(S\) keeps the columns in \(S\). The \emph{contraction} by \(S\) takes the columns in \(T\) modulo the span of those in \(S\). This removes the directions already supplied by \(S\). A set \(B\subseteq T\) then has rank \(\rk A_{S\cup B}-\rk A_S\). In particular, if its columns lie in the old span, its new rank is zero.
+
+\topic{Why the positions of lines matter}
+A projective point \([v]\) is the line of all multiples of a nonzero vector \(v\). In the plane the notation \([x:y]\) identifies all nonzero scalar multiples of \((x,y)\). There are \(p+1\) lines, namely \([1:t]\) for \(t\in\F_p\) and \([0:1]\). A \emph{projectivity} is the action of an invertible linear change of coordinates on the lines. We write \(\GL_k\) for the group of invertible \(k\times k\) matrices and \(\PGL_k\) for their actions on lines.
+
+Two full row rank representations are \emph{projectively equivalent} if a change of row basis and separate nonzero column scalings take one to the other, keeping the labels fixed. These changes preserve all ranks. A column scaling can change the lengths of integer vectors in a lift. This is why Section 5 still optimizes over scalings.
+
+\topic{Reading a matrix as a code}
+A linear \emph{code} is a subspace of \(\F_p^E\). A \emph{word} is a vector in it, and a \emph{subcode} is a subspace of the code. Its \emph{support} consists of the coordinates where at least one word is nonzero. The row code of \(A\) is the span of its rows. Its null code consists of all \(z\) with \(Az=0\). These spaces are orthogonal complements. A generator matrix has a basis of a code as its rows.
 
 \partpage{4}{When independence holds}{Beyond cyclic intersections}
 \lead{Primary decomposition}Replace every order in the data by its \(p\)-part. The graph in Theorem 1 is the product of those graphs, with adjacency required in every factor. Indeed every subgroup decomposes into primary parts, and isomorphisms respect them. Conversely, tuples of local generators in the product generate the products of the prescribed subgroups, since integer multiples can isolate one primary part at a time. This also proves the assertion after discarding isolated vertices. Completeness in every factor gives completeness globally. Euclidean slopes generally have to be evaluated on the recombined kernels.
@@ -309,7 +453,7 @@ for a subgroup \(C\le R^E\). Multiplication by \(u\) is coordinatewise. For the 
  C_-=\{(\chi(g_i))_{i\in S}:\chi\in\operatorname{Hom}(G,R)\},\qquad
  C_+=\ker(R^T\to J/N).
 \]
-Here \(g_i\) are the generators on \(S\). The first lift is \(m(M_S)^\vee\), the second is \(\pi_T M\). In fact \(z/m\) belongs to the dual precisely when the functional \(x\mapsto z\cdot x\bmod m\) factors through \(G\). Every element of \(m(M_S)^\vee\) is integral since \(m\Z^S\subseteq M_S\).
+Here \(g_i\) are the left generators and \(\operatorname{Hom}(G,R)\) denotes additive maps. The first lift is \(m(M_S)^\vee\), the second is \(\pi_T M\). In fact \(z/m\) belongs to the dual precisely when the functional \(x\mapsto z\cdot x\bmod m\) factors through \(G\). Every element of \(m(M_S)^\vee\) is integral since \(m\Z^S\subseteq M_S\).
 
 Replacing any generator by a unit multiple leaves every subgroup it generates unchanged, and hence preserves its entire arrangement. On \(C_-\) this multiplies the corresponding coordinate by that unit, and on \(C_+\) by its inverse. These changes can be made independently. It therefore suffices to keep the cyclic subgroup generated by each label on each side and optimize its choice of generator in \(\rho_m\). Any generator of a cyclic group of order dividing \(m\) is so obtained, by lifting units prime by prime.
 
@@ -323,14 +467,14 @@ For each \(x\) minimize \(\rho_m(C_-)\) over its local realizations to obtain \(
 Indeed, \(\alpha_x=\log(m/l_x)\) and \(\beta_y=\log r_y\) by \eqref{dual}. This optimizes over unit choices. A single such change need not preserve Euclidean lengths.
 
 \topic{Prime exponent}
-If all singleton orders divide a prime \(p\), take \(m=p\). Now \(r(A)=\log_p n(A)\) is a represented matroid rank and \(\dim H=r(S)+r(T)-r(I)\) is cut connectivity. The left group represents the restriction to \(S\). The images in \(J/N\) represent contraction by \(S\), of rank \(r(S\cup B)-r(S)\) on \(B\). Thus \(C_-\) is a row code for the restriction and \(C_+\) a null code for the contraction, representing its dual by rows. The quotient of \S2 also describes their amalgamation via the two uncontracted sides. Abstract representations of the two minors need not extend jointly.
+If all singleton orders divide a prime \(p\), take \(m=p\). Now \(r(A)=\log_p n(A)\) is the represented matroid rank. The \emph{connectivity} of the cut is \(r(S)+r(T)-r(I)=\dim H\). The left generators represent the restriction to \(S\). The images in \(J/N\) represent contraction by \(S\). Thus \(C_-\) is a row code for the restriction and \(C_+\) a null code for the contraction, representing its dual by rows. Section 2 tests which realizations of the uncontracted sides combine. Representations of the two minors need not extend jointly.
 
 If either minor has only one projective representation class over \(\F_p\), its optimized factor is constant across the retained vertices. Indeed, row operations preserve the associated code and column scalings are absorbed into \(\rho_p\). Equation \eqref{rho} gives equality of the gaps. It suffices that uniqueness hold among extendable representations. Over \(\F_2,\F_3\) the representations are unique up to rescaling \cite{bl}, and the units act by signs. Thus the whole fiber is isometric by sign reflections in those cases.
 
 \lead{Combining primes}Suppose that, for each prime part, either the arrangement graph is complete or that part has prime exponent and one of its two minors has a unique projective class. Then arbitrary extendable \emph{metric} sides coexist. At a rigid minor, start with a realization inducing the other requested side and rescale just the rigid side to obtain the desired kernel. Combine these choices prime by prime. Each global kernel is the intersection of its primary kernels. For the projection this follows by using the maps to \(J/N\). The rigid side can vary with the prime.
 
 \partpage{6}{Arbitrary modulus}{Compressing the Euclidean optimization}
-The side optimizations in \eqref{rho} can themselves be reduced using repeated coordinate maps. This step works over \(R=\Z/m\Z\), even with zero divisors. For a rational subspace \(W\) put \(P_W=W\cap\Z^E\) and \(\bar P_W=P_W\bmod m\). Attainment by \(W\) means that \(\Lambda_m(C')\cap W\) minimizes normalized volume in the chosen scaling \(C'\).
+The side optimizations in \eqref{rho} can themselves be reduced using repeated coordinate maps. This step works over \(R=\Z/m\Z\), even with zero divisors. For a rational subspace \(W\) (one spanned by integer vectors) put \(P_W=W\cap\Z^E\) and \(\bar P_W=P_W\bmod m\). Attainment by \(W\) means that \(\Lambda_m(C')\cap W\) minimizes normalized volume in the chosen scaling \(C'\).
 
 \thm{Theorem 5}{Structure of an optimal subspace}
 Let \(0\ne C\le R^E\). Choose a scaling \(C'=uC\) and a positive-dimensional \(W\) attaining \(\rho=\rho_m(C)\). Put \(D=C'\cap\bar P_W\). Then \(D\ne0\). Group the nonzero coordinate maps \(D\to R\) into classes up to multiplication by a unit.
@@ -340,7 +484,7 @@ Let \(0\ne C\le R^E\). Choose a scaling \(C'=uC\) and a positive-dimensional \(W
 \end{enumerate}
 In the first case, a class of size \(w\) satisfies \(w(\rho/m)^{2(w-1)}\ge1\).
 
-\prooftext For a basis matrix \(X\) of \(P_W\) with \(r\) rows, primitivity gives \(|\bar P_W|=m^r\). Counting in this group gives
+\prooftext Let \(X\) have a basis of \(P_W\) as its \(r\) rows. The Cauchy--Binet identity writes the squared volume as \(\det(XX^{\mathsf T})=\sum_{|B|=r}\det(X_B)^2\), with \(X_B\) the columns in \(B\). These determinants are the maximal minors. Since \(P_W\cap m\Z^E=mP_W\), the reduction \(\bar P_W\) has size \(m^r\). Exactly \(|D|\) classes lie in \(C'\). The section of the lift therefore has index \(m^r/|D|\) in \(P_W\). Taking the \(r\)-th root of its volume gives
 \begin{equation}
  \rho=m\left(\frac{\det XX^{\mathsf T}}{|D|^2}\right)^{1/(2r)}<m .
  \label{compress}
@@ -378,7 +522,7 @@ Only \(f+k>0\) is allowed. Repeating each column \(w_i\) times and adding the fr
 \(\rho_m(C)=m\min\{d_0^{-1/w},\sqrt w/d_0\}\), since both prefer \(D=C\). This is observable. For \(C_-,C_+\) the orders are \(n(S),m^{|T|}n(S)/n(I)\), respectively. The coordinate image orders are \(n(\{i\})\) on the left and \(m n(I\setminus\{j\})/n(I)\) on the right, by character extension and projection.
 
 \partpage{7}{Prime exponent}{When only full modular rank matters}
-Here is a separate reduction, with a direct proof that also supplies the all-rank bounds needed below. Let \(0\ne C\le\F_p^E\) have dimension \(k\). Let \(d_j\) be the smallest support size of a \(j\)-dimensional subcode, and \(D=d_1\). These are observable for the two codes in \S5. For a row code of matroid rank function \(r_C\), the dimension supported in \(A\) is \(k-r_C(E\setminus A)\). For a null code of a matrix of rank function \(r_0\) it is \(|A|-r_0(A)\).
+We now bound every rank to prepare for the counterexample. In Sections 7--9, \(h\) denotes a dimension after reduction modulo \(p\), and \(D\) a minimum support size. These letters are local to the argument. Let \(0\ne C\le\F_p^E\) have dimension \(k\). Let \(d_j\) be the smallest support size of a \(j\)-dimensional subcode, and \(D=d_1\). These are observable for the two codes in \S5. For a row code of matroid rank function \(r_C\), the dimension supported in \(A\) is \(k-r_C(E\setminus A)\). For a null code of a matrix of rank function \(r_0\) it is \(|A|-r_0(A)\).
 
 For \(U\le C\) of dimension \(h>0\), take a generator matrix, discard its zero columns and group the others by projective direction \(P_i\) with multiplicity \(w_i\). Define
 \[
@@ -472,7 +616,7 @@ They cannot all have absolute value one, since
 \(D_{12}D_{34}-D_{13}D_{24}+D_{14}D_{23}=0\).
 An absolute value above one adds at least \(3\cdot2q^2\). If it occurs anywhere except the light pair \(12\), it adds at least \(3\cdot3q^2\), giving \(38q^2>U^4\).
 
-In the remaining case the heavy columns form a unimodular basis. In that basis both light columns have entries \(\pm1\), and their lines differ. They are the two diagonals, giving exactly \(35q^2\). Reduction forces the harmonic pairing. Conversely, for that pairing take columns \((1,1),(1,-1),(1,0),(0,1)\) with the specified weights. This proves the claim, including attainment.
+In the remaining case the heavy columns form a unimodular basis (determinant \(\pm1\)). In that basis both light columns have entries \(\pm1\), and their lines differ. They are the two diagonals, giving exactly \(35q^2\). Reduction forces the harmonic pairing. Conversely, for that pairing take columns \((1,1),(1,-1),(1,0),(0,1)\) with the specified weights. This proves the claim, including attainment.
 
 \lead{Incompatibility}Return to the original labels. Normalize lines \(1,2,3\) to
 \([1:0],[0:1],[1:1]\). The left optimum \(12\mid34\) requires line \(4=[1:-1]\).
@@ -483,7 +627,7 @@ If \(p^2<24q\), every rank with \(r>h\) gives normalized volume at least \(p/2>\
 \hi{At \(q=1\) every prime \(p\ge5\) gives unequal gaps. Block dilation (\S4) therefore produces a strict failure for each such \(H=\F_p^2\), allowing general quotients. In prime exponent, connectivity below two forces cyclic \(H\).}
 
 \partpage{10}{Direct certificates}{Bounds from the readings alone}
-Theorem 1 is exact but may require solving representation problems. The following independent bounds use just the given numbers. For a full rational lattice \(L\subset\R^E\) set \(s(A)=\vol(L\cap\R^A)\). For \(\varnothing\ne B\subseteq U\subseteq E\) define
+Theorem 1 is exact but may require solving representation problems. The following bounds use only the section volumes. For a full-rank lattice \(L\subset\R^E\) with a rational basis set \(s(A)=\vol(L\cap\R^A)\). For \(\varnothing\ne B\subseteq U\subseteq E\) define
 \[
  P_U(B)=\frac{s(U)}{s(U\setminus B)},\qquad
  b_U(B)=P_U(B)^2+
@@ -520,14 +664,16 @@ A positive left bound certifies forcing. A nonpositive right bound rules out thi
 
 \partpage{11}{Information and error}{What the observer can infer}
 \topic{Two ways the group enters entropy}
-In the published hidden-coset experiment \cite{riku}, fix \(m\Z^d\subseteq M\), choose a uniform coset of \(M/m\Z^d\) once in \((\Z/m\Z)^d\), and take conditionally independent uniform samples in it. A fixed view \(J\) reveals its projected coset with the first sample. All cosets have equally many lifts, and conditioned on the projected coset, each tick is uniform within it. Hence for length \(t\ge1\)
+A finite random variable \(X\) with probabilities \(p_x\) has entropy \(H(X)=-\sum_{p_x>0}p_x\log p_x\) in bits. A uniform choice from \(N\) values has entropy \(\log N\). The mutual information \(I(X;Y)=H(X)+H(Y)-H(X,Y)\) measures what two observations share.
+
+In the published hidden-coset experiment \cite{riku}, fix \(m\Z^d\subseteq M\), choose a uniform coset of \(M/m\Z^d\) once in \((\Z/m\Z)^d\), and take conditionally independent uniform samples in it. A \emph{view} keeps the entries labeled by \(J\). Its first sample reveals the projected coset. All cosets have equally many lifts, and conditioned on the projected coset, each tick is uniform within it. For \(t\ge1\) the entropy \(H_t^J\) of the \(t\) projected samples is therefore
 \[
  H_t^J= E_J+t\log|\pi_J(M/m\Z^d)|,\qquad
  E_J=\log[\Z^J:\pi_J M]=\log n(I)-\log n(I\setminus J).
 \]
-The persistent intercept is the information shared by two nonempty disjoint time blocks of that view. In particular \(\log n(A)=E_I-E_{I\setminus A}\). The theorem uses labeled scalar readings. Taking only the best value at each size loses the labels.
+For disjoint blocks of lengths \(s,t\ge1\), their mutual information (the \emph{excess entropy} here) is \(H_s^J+H_t^J-H_{s+t}^J=E_J\). In particular \(\log n(A)=E_I-E_{I\setminus A}\). The theorem uses labeled scalar readings. Taking only the best value at each size loses the labels.
 
-There is also a dual experiment. For a uniform random character \(\chi\) of \(Q\), observe \(X_i=\chi(q_i)\). Every character of a subgroup extends, by decomposing the finite abelian groups or by adjoining one generator at a time and taking a root in the circle. Thus \(H(X_A)=\log n(A)\) and
+There is also a dual experiment. A character is a homomorphism from \(Q\) to the complex unit circle under multiplication. Choose one uniformly and observe \(X_i=\chi(q_i)\). A group of order \(N\) has \(N\) characters by decomposition into cyclic factors. Every subgroup character extends by adjoining one generator at a time and taking a root in the circle. Restriction therefore gives a uniform character of the subgroup. Thus \(H(X_A)=\log n(A)\) and
 \[
  I(X_S;X_T)=\log h=E_I-E_S-E_T .
 \]
@@ -550,7 +696,7 @@ An exact alternative when readings are sufficiently precise is to intersect the 
 
 \lead{Gluing and representation classes}The graph of the identifying isomorphism is classical Goursat data \cite{gou}. For represented matroids, Hlin\v{e}n\'y \cite[\S\S3--4]{hli} already uses boundary sums, the intersections of spans with the boundary, and rank losses from intersections of those marks. Baker and Lorscheid \cite{bl} treat projective rescaling and cross-ratios. Baker, Lorscheid, Walsh and Zhang \cite[Thms.~A, C]{blwz} describe foundations for certain generalized parallel connections and for 2-sums. Here there need be no common labeled flat. Every mixed rank or order is prescribed, and rescaling a column can alter the metric.
 
-\lead{Status}The pushout, scalar gap inequalities and entropy identities are direct deductions. The proposed contributions for verification are the exact optimization over prescribed trace arrangements, the compression and weighted lift results, and the obstruction of Theorem 7. A check of the cited main and proof repositories, the two editions, and searches by title, identifier and related terminology on 30 December 2026 located no direct sequel settling this problem. This is a limited literature check, with no priority or formal verification claim. The characterization leaves local realization and integer volume problems and gives no general efficiency guarantee.
+\lead{Status}The quotient construction, scalar gap inequalities and entropy identities are direct deductions. The proposed contributions for verification are the exact optimization over prescribed trace arrangements, the compression and weighted lift results, and the obstruction of Theorem 7. A check of the cited main and proof repositories, the two editions, and searches by title, identifier and related terminology on 30 December 2026 located no direct sequel settling this problem. This is a limited literature check, with no priority or formal verification claim. The characterization leaves local realization and integer volume problems and gives no general efficiency guarantee.
 
 \topic{A theorem to seek about the two minors}
 For a prime field, consider the relation on projective classes of the restriction and contraction obtained by extending to the full labeled matroid. Characterize, by intrinsic matroid conditions, when this relation is the full product of its projections. Such a theorem would imply gap equality for all such cuts by \eqref{rho}, even with many boundary arrangements. A first target is connectivity two, where \S4 reduces the residual compatibility test to projectivities. The open step is to describe which boundary configurations a fixed minor class can expose, without reconstructing the full representation.
