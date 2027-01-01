@@ -2,6 +2,8 @@
 
 [Structural recovery](structural-recovery.md) · [Coordinate views](coordinate-excess-entropy.md) · [Forced stages](forced-stages.md) · [Annotated sources](../neighbors.md#neural-network-compression)
 
+[Published paper (v1)](https://certxiv.org/abs/certxiv:2701.00007v1) · [PDF](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf) · [Proofs and sources](../paper/README.md#can-a-lattice-filtration-improve-channel-pruning) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2701.00007/editions/1/evidence)
+
 **Theorem candidate.** Fix $K\ge1$. In every finite linear layer with
 positive definite input second moment and normalized inverse Gram
 condition number at most $K$, delete channels in order of increasing
@@ -1154,8 +1156,9 @@ such conclusion.
 
 ## Held-out pruning on a pretrained network
 
+certXiv awarded **TCB-0** for the [Lean replay](https://certxiv.org/objects/verifications/job-f9d866b177b5/RHQDIYPEEDHOICEASQ73BXN75O/report.json).
 The [standalone verification project](https://github.com/kummahiih/guarded-lattice-pruning-lean) contains the
-[versioned manuscript](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.pdf),
+[publication files](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/publication),
 [Lean proofs](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/proof) and
 [43 claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-claims.json).
 Section 3 gives pseudocode for both orders, the guard, reverse
@@ -1164,7 +1167,7 @@ the measured eight-map example. The exact proofs cover the calibration
 comparison and conditional transfer. The inference results are separate
 measurements.
 
-The [paper](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.pdf) tests the
+The [published study](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf#page=11) tests the
 hierarchy on a frozen MNIST classifier. The [reproduction guide](../paper/neural-pruning/README.md)
 reports all 17 budgets, five disjoint calibration blocks and 10,000
 held-out images. The grouping here restricts the allowed sections to

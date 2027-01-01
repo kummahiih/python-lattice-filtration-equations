@@ -37,6 +37,8 @@ replacing any segment of the score order. The
 finds every attainable improvement simultaneously when each rank has
 just these two options. The proof uses the fact that both sequences
 are nested and the score path always remains available.
+See [Can a lattice filtration improve channel pruning?](https://certxiv.org/abs/certxiv:2701.00007v1),
+[Theorem 5](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf#page=7) and the [verified Lean project](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58).
 
 The [slope gap](neural-compression.md#how-much-does-a-slope-gap-buy)
 and [output directions](neural-compression.md#what-changes-with-the-output-directions)

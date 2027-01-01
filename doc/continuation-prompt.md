@@ -15,8 +15,9 @@ Changing the proposal to a block approximation preserves that comparison
 only because the guard still evaluates the full supplied moment.
 The small-instance optimum is a separate benchmark.
 
-The [standalone proof project](https://github.com/kummahiih/guarded-lattice-pruning-lean) includes the
-[paper and claim mappings](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/publication).
+The [published paper](https://certxiv.org/abs/certxiv:2701.00007v1) received TCB-0.
+The [replay report](https://certxiv.org/objects/verifications/job-f9d866b177b5/RHQDIYPEEDHOICEASQ73BXN75O/report.json) identifies the [verified commit](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58).
+See the [claim evidence](https://certxiv.org/api/v1/papers/certxiv:2701.00007/editions/1/evidence) and [publication files](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/publication).
 The [pretrained CNN tests](../paper/neural-pruning/README.md)
 find no guard improvement on the last convolution of MNIST-8. All nine
 segments were rejected. The [two-pass theorem](neural-compression.md#which-improvements-can-coexist)

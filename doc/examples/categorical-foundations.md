@@ -380,4 +380,4 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      Compare the coordinate flag, individual scores, the guarded hierarchy
      and the exact optimum. Run the [pruning module](../../src/lattice_filtration_equations/neural_pruning.py)
      with `python -m lattice_filtration_equations.neural_pruning --budget 8`.
-     See the [proof map](../../lean/README.md#neural-compression).
+     See the [published paper](https://certxiv.org/abs/certxiv:2701.00007v1) and [proof map](../../lean/README.md#neural-compression).

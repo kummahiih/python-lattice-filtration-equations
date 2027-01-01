@@ -53,7 +53,7 @@ When we can measure only some sections of a lattice or some windows of a sequenc
 
 **[CCXXVIII — Canonical lattice filtrations and neural network compression](doc/neural-compression.md)**
 
-[Test the pruning algorithm](doc/neural-compression.md#test-the-pruning-algorithm) against individual scores and optimal subsets. It uses the lattice to propose groups and guards against higher refitted loss at every budget. [Lean proof scope](lean/README.md#neural-compression)
+[Test the pruning algorithm](doc/neural-compression.md#test-the-pruning-algorithm) against individual scores and optimal subsets. It uses the lattice to propose groups and guards against higher refitted loss at every budget. [Published paper](https://certxiv.org/abs/certxiv:2701.00007v1) · [Lean proof scope](lean/README.md#neural-compression)
 
 **[From excess entropy to finite price certificates](doc/research-directions.md#from-excess-entropy-to-finite-price-certificates)**
 
