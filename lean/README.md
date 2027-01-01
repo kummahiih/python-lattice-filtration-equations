@@ -2377,6 +2377,10 @@ separately. No runtime bridge is required.
 
 ## CCXXIX — Arithmetic persistence
 
+See the [current verification matrix](../doc/arithmetic-verification.md#current-results),
+[Euclidean project](../geometry/README.md) and [chain law](../doc/prime-flags.md).
+The original reductions below remain available without Mathlib.
+
 [ArithmeticPersistence](LatticeFiltration/ArithmeticPersistence.lean)
 uses the ordered-field model of nested cost increments from
 [NeuralCalibration](LatticeFiltration/NeuralCalibration.lean).
@@ -2412,6 +2416,10 @@ lake env leanchecker -v LatticeFiltration.ArithmeticPersistence
 ```
 
 ## CCXXX — Extremal persistence
+
+See the [verification matrix](../doc/extremal-verification.md#changes-since-the-baseline)
+and [adaptive comparison](../doc/adaptive-flags.md) for the matrix bijections,
+uniform pushforward, geometric inputs and remaining gaps.
 
 [ExtremalPersistence](LatticeFiltration/ExtremalPersistence.lean)
 formalizes three implications in the

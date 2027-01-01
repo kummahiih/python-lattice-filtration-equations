@@ -1,0 +1,33 @@
+# Euclidean persistence proofs
+
+Start with the [CCXXIX matrix](../doc/arithmetic-verification.md#current-results) and the [CCXXX matrix](../doc/extremal-verification.md#changes-since-the-baseline). The matrices distinguish original results, general proofs, finite counting, conditional applications and examples. The principal entry point for the universal threshold is [Finiteness.lean](Persistence/Finiteness.lean), theorem `Persistence.persistence`.
+
+## Model
+
+The root project stays on Lean 4.34.0 with no external Lake packages. This directory is a separate project on the same toolchain. It imports the root counting proofs through a local path and pins Mathlib for real inner product spaces, integer modules, determinants, measure and logarithms. See the [dependency review](../doc/vulnerability-assessment.md#isolated-persistence-proofs). There is no Python bridge.
+
+- [Geometry](Persistence/Geometry.lean) works in a finite-dimensional real inner product space with its Borel structure. The lattice is a discrete integer submodule spanning the ambient space. `Full M U` is rationality with respect to the lattice. `sect` intersects with the real subspace. `slice` views the result inside the subspace so that `vol` uses its intrinsic Euclidean measure. `gram_vol` identifies the Gram determinant with the square of this covolume. A primitive rank-one step and induction give `compare` and `submodular`.
+- [Universal](Persistence/Universal.lean) uses lower supporting lines of the rank versus base-two log covolume polygon. `Vertex` requires support at two different prices. The optimization is over all rational subspaces. No optimizer, list of stages, exact metric encoding or second lattice is given to `persistence`. In [Finiteness](Persistence/Finiteness.lean), bounded sections are counted by passing to one-higher-dimensional spans and bounding the integer coefficients of hyperplane kernels.
+- [Quotient](Persistence/Quotient.lean) embeds projected lattices back in the original space. Full sections of a projected lattice are automatically within the projected block. [Splice](Persistence/Splice.lean) proves the inverse-image correspondence. [Boundary](Persistence/Boundary.lean) uses lists of cuts with separate start and next arguments. The last cut must be the whole space. The reconstructed output is the set of spans, with order determined by inclusion. [NoExtras](Persistence/NoExtras.lean) tests equality without refinements.
+- Read [prime flags](../doc/prime-flags.md) and [adaptive changes](../doc/adaptive-flags.md) for the finite experiment. [Chains](Persistence/Chains.lean) defines `Split.Walk` directly on embedded submodules using relative index. [Survival](Persistence/Survival.lean) counts surviving chains at a single cut. Its `Allowed` predicate tests actual projected supporting prices at every prefix. It makes no probabilistic assumption.
+
+## Reproduction
+
+Run from the repository root with the pinned toolchain. The cache step is optional if building dependencies from source.
+
+```bash
+lake build
+ci/check_persistence.sh root
+(cd geometry && lake exe cache get Mathlib.Algebra.Module.ZLattice.Covolume Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.InnerProductSpace.GramMatrix)
+ci/check_persistence.sh geometry
+```
+
+[The audit](../ci/PersistenceAudit.lean) checks every declaration originating in a local module in the import closure. It uses `Lean.collectAxioms` transitively and allows only `propext`, `Classical.choice` and `Quot.sound`. Local axioms and unexpected unsafe or partial definitions fail the audit. The exception for compiler-generated partial companions requires the matching safe definition in the same module. The script replays each identified proof module with `leanchecker` and checks its name in the output. A temporary theorem using an indirect compiler evaluation axiom must produce the expected rejection. The project umbrella only imports modules. Mathlib and Lean imports are part of the trusted build environment.
+
+For a focused check run `cd geometry`, then `lake env leanchecker -v Persistence.Finiteness`. To inspect statements in a local Lean file use `import Persistence` and `#check Persistence.persistence`, `#check Persistence.uniform_flag`, `#check Persistence.Split.surviving_fiber` or `#print axioms Persistence.Counting.cheap_sections`.
+
+## Scope of a paper
+
+A focused manuscript on the complete modulus interval and its Euclidean foundations is a candidate for independent statement review and clean-room replay. The combined chapters are **not ready** for a claim of full verification. The pending work includes the Smith orbit, simultaneous multigrade history transport, sharp four-space geometry, duality and cubic failures, the deformation and eventual rigidity, and the complete probability certificate. No external estimates, software correctness or certification status should be inferred from these builds.
+
+The determinant calculation in `gram_vol` adapts [SpherePack, SecSubmodAux2.lean](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/fd20c5f3052ee6b67ca6705eae5bd2603ab1b82e/lattice-sphere-packing/lean/SpherePack/SecSubmodAux2.lean) to the ambient section basis and this toolchain. See [the retained Apache 2.0 license](UPSTREAM-LICENSE).
