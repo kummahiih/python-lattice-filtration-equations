@@ -175,9 +175,9 @@ Adding gives the claim, extending the [one-prime section bounds](shifted-section
 
 **Theorem 3.2 (sharp test on a Smith orbit).** Fix $M$, **any** proper
 nonzero rational $V$ of rank $r$, and the factors, allowing all placements
-in bases of $M$. Define $`Q_j`$ as the largest old mean slope of a rank-$j$
-quotient of $`M_V`$, and $`H_l`$ as the smallest old mean slope of a rank-$l$
-section of $`M[E/V]`$. Put
+in bases of $M$. Define $`Q_j`$ as the largest old mean slope among
+quotients of $`M_V`$ of rank $j$. Define $`H_l`$ as the smallest old mean
+slope among sections of $`M[E/V]`$ of rank $l$. Put
 
 ```math
 A_*=\max_{1\le j\le r}(Q_j+S^+_j/j),
@@ -356,7 +356,7 @@ A prime layer of index $p^h$ has $l=0,u=\log p$ and total shift
 $h\log p$. Thus any $j$ shifts sum to at most $\min(j,h)\log p$.
 For ordered positions these estimates add over the layers of §3.
 For the geometric matching a third flag might require a different
-basis. Filter the $j$th exterior space by the span of wedges of vectors
+basis. Filter $\bigwedge^j E$ by the span of wedges of vectors
 from $`F_X(t_1'),\ldots,F_X(t_j')`$ with sum of entry bounds at most
 the filtration parameter. In an adapted basis this is exactly the
 span of basis wedges with label sum at most that parameter, by
@@ -696,7 +696,7 @@ on unimodular lattices, simultaneously in $1\le j\lt n$,
 v^{1/j}\ge (n/C_1)^{(n-j)/(2n)}
 ```
 
-for every rank-$j$ section. Choose $C$ large enough for positive
+for every section of rank $j$. Choose $C$ large enough for positive
 measure in every indicated rank and $`C\ge C_1`$. This implies the test
 of Theorem 7.1 with $m=p$. Every modified grade at every time then
 has both endpoints equal to its mean. Choose such shapes separately,
@@ -754,7 +754,7 @@ for its width.
 
 ### An integral basis for nearly minimal sections
 
-**Lemma 8.2.** In any unimodular semistable rank-$n$ lattice,
+**Lemma 8.2.** In any unimodular semistable lattice of rank $n$,
 $`n\le n_0`$, all rational subspaces of cost at most $\tau=n\epsilon$
 are simultaneously coordinate in one integral basis.
 
@@ -832,7 +832,7 @@ If $`b_L(W)\le\epsilon`$, an attaining section of rank $j$ has volume
 at most $2^{j\epsilon}\lt p$. Its index in the corresponding section
 of $L$ is a power of $p$ and the latter has volume at least one.
 The index is therefore one. In particular $`b_L(W)\le\epsilon`$ if and only if $W$
-contains the reduction of some nonzero old rank-$j$ section of cost
+contains the reduction of a nonzero old section of rank $j$ and cost
 at most $j\epsilon$. The reverse implication uses the old section
 itself. All such sections cost at most $\tau$.
 
@@ -882,8 +882,8 @@ necessity. At zero allowance the condition reduces to stability, which
 is dual invariant.
 
 For existence take the sum-zero sublattice $`A_n`$ in $\mathbb Z^{n+1}$,
-of covolume $\sqrt{n+1}$ by the basis $`e_j-e_{n+1}`$. Each rank-$j$
-section has squared volume at least $j+1$. In its integer row basis
+of covolume $\sqrt{n+1}$ by the basis $`e_j-e_{n+1}`$. Each section
+of rank $j$ has squared volume at least $j+1$. In its integer row basis
 choose $j$ independent columns. Each of them can be replaced by some
 outside column keeping independence, since the columns sum to zero.
 Use the resulting $j+1$ nonzero integral minors in Cauchy–Binet.
@@ -904,8 +904,8 @@ These grades attain the maximum. $\square$
 
 In a cubic grade of width $n$ let $A$ be the first drop count with
 a coordinate line in $`W_A^\circ`$, and $B$ the last with a coordinate
-line in $`W_B`$. At a vulnerable boundary the $`(B_{i+1}+1)`$st right
-drop must precede the $`A_i`$th left drop. Thus one only needs the joint
+line in $`W_B`$. At a vulnerable boundary, right drop number $`B_{i+1}+1`$
+must precede left drop number $`A_i`$. Thus one only needs the joint
 law of $(A,B)$ per grade and the word recurrence.
 
 Here is an explicit formula. Write $`[n,j]_p=G(j,n-j)`$ for the Gaussian
@@ -1126,8 +1126,8 @@ $A,B$, the gap is $\log(B^r/A^s)/(2rs)$. Thus the certificate checks
 B^r\gt m^{2rs}A^s .
 ```
 
-If $B^r/A^s=u/v$ in lowest terms, the greatest safe integer is the
-integer $2rs$th root rounded down of $\lfloor(u-1)/v\rfloor$.
+If $B^r/A^s=u/v$ in lowest terms, the greatest safe integer is
+$`\lfloor\sqrt[2rs]{\lfloor(u-1)/v\rfloor}\rfloor`$.
 Subtraction **before** division handles the open endpoint. Equivalently
 verify $A^s t^{2rs}\lt B^r\le A^s(t+1)^{2rs}$ for the reported $t$.
 Take the minimum across cuts, or `None` for an unbounded interval.
