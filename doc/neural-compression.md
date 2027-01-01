@@ -28,6 +28,12 @@ has sharp factor $K$. The advantage of the polygon is that its
 ordinates alone give a [distortion estimate for every budget](#what-the-polygon-predicts)
 and its slopes solve a [precision allocation problem](#spending-precision-on-lattice-directions).
 
+The [testable algorithm](#test-the-pruning-algorithm) uses the flag
+to propose a deletion order and compares it with individual scoring.
+It obtains a single hierarchy with the better worst-case bound $K$.
+An [information separation](#what-individual-sensitivities-cannot-see)
+shows why the proposal can help even when all individual scores agree.
+
 ## Which question is new here?
 
 [CCXXVI](coordinate-excess-entropy.md) and [CCXXVII](forced-stages.md)
@@ -60,9 +66,9 @@ The chain, reconstruction identity, spectral comparison and
 nearest-plane cell calculation are established tools. The proposed
 contributions here are the sharp comparisons for **deleting the
 coordinate stages**, the observation test for joint losses and the
-precision result below. These are mathematical proofs, with no claim
-of priority, Lean verification, accuracy on downstream tasks or runtime
-improvement. All logarithms are natural.
+precision result below. See the [Lean proof map](../lean/README.md#neural-compression)
+for exactly which steps have been checked. The chapter makes no priority
+or practical performance claim. All logarithms are natural.
 
 ## The layer and its lattice
 
@@ -678,6 +684,69 @@ at ratio $K\sigma\to K$. This proves sharpness of the baseline.
 In the opposite direction Theorem 2 at $g=1$ approaches $Kh\gt K$,
 so there is no uniform dominance.
 
+### What individual sensitivities cannot see
+
+**A separation with all individual readings fixed.** For every $K\gt1$
+there is a family of sixteen-channel layers with the same $W$, the
+same input diagonal and the same individual refitted scores. The first
+coordinate stage uniquely minimizes loss at budget eight on **every**
+member. Any deterministic eight-channel selector given only those
+readings and $K$ has ratio $K$ on some member. This includes any
+tie-breaking convention based on the input labels. A method that
+uses signed cross moments already has more information.
+
+**Construction.** Use two independent blocks of eight, $W$ a row of
+ones, $H=Q^{-1}$. Diagonalize both precision blocks in the orthonormal
+Walsh basis on the three-dimensional binary cube, constant first.
+Write
+
+```math
+p=\frac{2}{K+1},\quad q=Kp,\quad u=\frac{1+q}{2},\quad
+v=\frac{4-u}{3},\quad z=\frac{u+2}{2u+1},\quad x=uz.
+```
+
+Use these spectra, in order, for blocks $B$ and $A$,
+
+```math
+B:\ (p,q,u,1,1,v,v,v),\qquad A:\ (q,p,x,x,z,v,v,v).
+```
+
+We have $p\lt v\lt z\lt1\lt x\lt u\lt q$. The two lists have sum
+eight and equal reciprocal sums since
+$2x+z=u+2$ and $2/x+1/z=2+1/u$. Every squared basis entry is $1/8$.
+Thus $Q$ has unit diagonal, $H$ has constant diagonal and $s_i=1$
+throughout. In particular both the weight magnitudes and the errors
+without refitting a single deletion are constant too.
+
+Translations preserve each block and act transitively because each
+Walsh character acquires only a sign. At every price the greatest
+minimizer in a block is invariant, hence empty or full. Each block
+therefore contributes a single edge. Since
+
+```math
+(x^2z-u)(2u+1)^3=u(u-1)^3(u+1)\gt0,
+```
+
+$A$ has larger precision determinant and smaller log covolume.
+It enters first. The spectral lower bound for any eight deletions
+is $8/q$, attained on $A$ because its constant vector has eigenvalue
+$q$. To see strictness, write $t$ for the indicator of an eight-set
+$Y$, $r=|Y\cap B|$ and $E_Y=t^\top Q t$. The squared projection on
+the constant $B$ character is $r^2/8$. Bound the other eigenvalues
+by $q$, then test the inverse quadratic on $Y$ with $t_Y/q$ to get
+
+```math
+8E_Y+(q-p)r^2\le64q,\qquad q^2 L(Y)+E_Y\ge16q.
+```
+
+If $r\gt0$ then $L(Y)\gt8/q$. Thus $A$ is the unique optimum. Deleting
+$B$ costs $8/p$. Permute the inputs so the selector's fixed answer
+is $B$. The observed data stay fixed and the ratio is $q/p=K$.
+The stage follows the permutation. This argument concerns the
+coordinate polygon and needs no claim about the full polygon.
+
+### Limits of nesting
+
 **Even a fully informed hierarchy must sometimes lose.** In dimension
 three take positive equicorrelation $Q$ with off-diagonal
 $\rho=1-\delta$, $0\lt\delta\lt1$, scores $(\delta,1,1)$ and one
@@ -697,6 +766,118 @@ the sorting upper bound. Without conditioning no dimension-free
 constant works even here. Reversing any deletion chain gives nested
 retained sets of progressively finer approximations. We refit at
 each step, so previously stored coefficients may change.
+
+## Test the pruning algorithm
+
+Run the [reference implementation](../src/lattice_filtration_equations/neural_pruning.py)
+from an installed checkout. The default [two-block input](../src/lattice_filtration_equations/neural_fixture.py)
+uses $K=3$. Omit `--budget` for the entire curve.
+
+```bash
+python -m lattice_filtration_equations.neural_pruning --budget 8
+```
+
+| Rule | Deleted labels, zero-based | Refitted loss |
+| --- | --- | --- |
+| Coordinate flag | 8 through 15 | $16/3$ |
+| Individual scores, ties by index | 0 through 7 | $16$ |
+| Guarded hierarchy | 8 through 15 | $16/3$ |
+| Exact optimum | 8 through 15 | $16/3$ |
+
+**Algorithm.** The first two steps use only the marked Gram matrix.
+The third uses the actual output directions. The last is an optional
+benchmark. Neither the order nor the guard consults the optimum.
+
+1. For each connected component of the nonzero off-diagonal graph of
+   $H$, enumerate subsets $A$. Record the minimum of
+   $\det H_{AA}\prod_{i\in A}D_{ii}^2$ and a witness at each size.
+   Extending $A$ multiplies the determinant by the next Schur pivot
+   times the squared column norm. The full determinant divided by the
+   one omitting $i$ gives $s_i$.
+2. Take the lower hull in half-log coordinates, dropping collinear
+   interiors. A vertex at an interior price of its normal cone has
+   a unique winning set by the intersection and union argument above,
+   so arbitrary ties in recording witnesses cause no ambiguity. Compare
+   determinant ratios $v,w$ across lengths $p,q$ by comparing $v^q$
+   and $w^p$. Merge the component edges by slope and combine equal
+   slopes. This is exact because a fixed price minimizes independently
+   in each component. Use increasing input index within a simultaneous
+   entry and within each tie in the score order.
+3. Compute the two loss curves by eliminating channels from the **end**
+   of each order. After eliminating the retained suffix, the remaining
+   Schur complement is precisely the residual second moment of the
+   deleted prefix. At every rank where the two prefix **sets** agree,
+   end a segment. On a segment use the entire flag order if it costs
+   at most the score order at every rank there, otherwise use the
+   entire score order. Refit on the surviving inputs at the chosen rank.
+4. To check optimality independently of the choice rule, record also
+   the loss of deleting the **complement** of each enumerated $A$.
+   Minimize by deletion count. Combine local tables by minimizing the
+   sum over splits of a budget. Cross terms vanish between components,
+   even when the outputs are shared.
+
+**Guarantee for the guarded hierarchy.** The endpoints of each segment
+agree as sets. Splicing leaves each interior prefix identical to the
+chosen path there, hence yields a single nested order. Its loss never
+exceeds the individual baseline at any rank, so its simultaneous factor
+is at most $K$. It keeps a uniformly better proposal. This decision
+rule works for *any* candidate order. The extra information supplied
+by the flag is the candidate itself, as the separation above shows.
+For a single budget `compare` also offers `best_of_two`. Taking that
+minimum separately at each rank need not preserve nesting.
+
+```pycon
+>>> from lattice_filtration_equations.neural_fixture import walsh_layer
+>>> from lattice_filtration_equations.neural_pruning import compare, hierarchy, refit
+>>> W, H = walsh_layer()
+>>> path = hierarchy(W, H)
+>>> path.order[:8]
+(8, 9, 10, 11, 12, 13, 14, 15)
+>>> row = compare(W, H)[8]
+>>> row.flag.loss, row.scores.loss, path.loss[8], row.oracle.loss
+(16/3, 16, 16/3, 16/3)
+>>> all(x <= y for x, y in zip(path.loss, path.score_loss))
+True
+>>> from sympy import eye
+>>> shear = hierarchy(eye(3), [[1, 0, 0], [0, 2, 4], [0, 4, 11]])
+>>> shear.flag_loss[1], shear.score_loss[1], shear.loss[1]
+(1, 6/11, 6/11)
+
+```
+
+**Use your own layer.** Save this as `layer.json`. Each row of `X`
+is an input. Use `H` instead of `X` to supply a second moment directly.
+
+```json
+{"W": [[1, 1]], "X": [[1, 0], [1, 1]], "X_test": [[0, 1], [1, 0]]}
+```
+
+```bash
+python -m lattice_filtration_equations.neural_pruning layer.json --budget 1 --no-oracle
+```
+
+The program forms $H=X^\top X/N$ without centering. It checks positive
+definiteness on active channels. Use JSON numbers, read as exact
+rationals. The rows of `X` must span the active input space.
+The returned `keep` lists the input columns in the order expected by
+`weights`. Losses and weights are rational strings. In this example
+the guarded fit keeps input zero with weight $3/2$. Calibration loss
+is $1/4$. The optional `X_test` is used only to evaluate the already
+fitted weights and gives $5/8$. The guarantee concerns the supplied
+metric. A distribution shift can change the ranking.
+
+**Cost and limits.** For a component of size $n$, after forming the
+weight Gram matrix, enumeration takes $O(n^2 2^n)$ arithmetic operations
+before hull comparisons. The default component limit is 12. Skipping
+the oracle saves the subset loss tables. For a wider dense layer try
+`--group-size 6`. This explicitly proposes the flag of the block
+diagonal approximation on consecutive groups of six active inputs
+and skips the oracle. Global scores, the guard and refitting still use
+the original moment. With fixed group size the two full loss paths
+need $O(d^3+md^2)$ arithmetic operations. Exact rational bit sizes
+can grow. This is a small-layer test, with no speed or downstream
+accuracy claim. The following section quantifies the effect of using
+a measured metric.
 
 ## Calibration and persistence
 
@@ -941,6 +1122,20 @@ such conclusion.
    after charging for overload, scales and indices? Can one encoded
    stream attain the guarantee at every truncation?
 
-Run `python -m doctest doc/neural-compression.md` for the exact
-orthogonal calculation. The limiting families and arbitrary-dimensional
-bounds are proved above.
+## Verification
+
+Run the chapter and the independent checks from an installed checkout.
+
+```bash
+python -m doctest doc/neural-compression.md
+python -m unittest discover -s tests -p 'test_neural*.py' -v
+```
+
+The [algorithm tests](../tests/test_neural_pruning.py) reconstruct the
+hull by checking every chord and compute losses by direct inversion on
+small layers. The [command tests](../tests/test_neural_cli.py) include
+a chain that switches paths and a held-out check. The
+[Lean modules](../lean/README.md#neural-compression) verify the
+comparison arguments, hull and splicing rules under explicit hypotheses.
+Geometric realizations, analytic identities and the translation between
+models and Python have separate written arguments and tests.

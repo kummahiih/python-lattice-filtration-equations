@@ -84,7 +84,7 @@ The [research chapters](../INDEX.md#research-chapters) connect examples by quest
 ## From observations to equations
 
 [CCXXVIII — Canonical lattice filtrations and neural network compression](neural-compression.md)
-Read a distortion bound from the coordinate polygon, see why even exact recovery can leave signs unresolved and test an allocation of log precision.
+[Run the comparison](neural-compression.md#test-the-pruning-algorithm) on a layer with identical individual scores or supply your own calibration inputs. Read a distortion bound from the polygon and check [which arguments Lean verifies](../lean/README.md#neural-compression).
 
 [CCXXVII — Which canonical stages do the readings force?](forced-stages.md)
 See why all compatible lattices can have the same stage even when they need different prices to reveal it.

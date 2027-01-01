@@ -8,6 +8,13 @@ for the coordinate flag, including the [gap dependence](neural-compression.md#ho
 already holds when both polygons agree. Keep the second moment,
 marked channels, normalization and freedom to refit explicit.
 
+Start with the [runnable benchmark](neural-compression.md#test-the-pruning-algorithm)
+and [Lean proof map](../lean/README.md#neural-compression).
+The guarded hierarchy preserves the score bound at all budgets.
+Changing the proposal to a block approximation preserves that comparison
+only because the guard still evaluates the full supplied moment.
+The small-instance optimum is a separate benchmark.
+
 For a new theorem, fix $K\ge1$ and bound the worst over layers with
 $\kappa(Q)\le K$ of the best single ordering's maximum loss ratio
 over all positive budgets. [The known bounds](neural-compression.md#a-single-hierarchy-for-every-budget)

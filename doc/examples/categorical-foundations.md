@@ -377,6 +377,7 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      Run `python -m doctest doc/forced-stages.md` to check both gap signs.
 
 228. [CCXXVIII — Canonical lattice filtrations and neural network compression](../neural-compression.md)
-     Bound the residual after refitting at every deletion budget and
-     check when a slope gap forces optimality. Run the exact comparison
-     with `python -m doctest doc/neural-compression.md`.
+     Compare the coordinate flag, individual scores, the guarded hierarchy
+     and the exact optimum. Run the [pruning module](../../src/lattice_filtration_equations/neural_pruning.py)
+     with `python -m lattice_filtration_equations.neural_pruning --budget 8`.
+     See the [proof map](../../lean/README.md#neural-compression).

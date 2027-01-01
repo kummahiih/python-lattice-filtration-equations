@@ -28,6 +28,12 @@ the sharp simultaneous loss factor is $(K+1)^2/4$. Individual
 deletion scores give factor $K$. Even exact agreement with the full
 Euclidean polygon cannot improve the first worst-case bound.
 
+[Two Walsh blocks](neural-compression.md#what-individual-sensitivities-cannot-see)
+have identical individual sensitivities but different joint losses.
+The [executable hierarchy](neural-compression.md#test-the-pruning-algorithm)
+uses the flag to propose groups and checks their refitted losses before
+replacing any segment of the score order.
+
 The [slope gap](neural-compression.md#how-much-does-a-slope-gap-buy)
 and [output directions](neural-compression.md#what-changes-with-the-output-directions)
 matter separately. The [observation test](neural-compression.md#which-observations-suffice)

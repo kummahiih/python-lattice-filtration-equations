@@ -53,7 +53,7 @@ When we can measure only some sections of a lattice or some windows of a sequenc
 
 **[CCXXVIII — Canonical lattice filtrations and neural network compression](doc/neural-compression.md)**
 
-What can a known filtration tell us about the cost of deleting channels? The chapter gives a sharp error bound for every budget, compares it with individual scoring and shows how the slopes allocate precision.
+[Test the pruning algorithm](doc/neural-compression.md#test-the-pruning-algorithm) against individual scores and optimal subsets. It uses the lattice to propose groups and guards against higher refitted loss at every budget. [Lean proof scope](lean/README.md#neural-compression)
 
 **[From excess entropy to finite price certificates](doc/research-directions.md#from-excess-entropy-to-finite-price-certificates)**
 
