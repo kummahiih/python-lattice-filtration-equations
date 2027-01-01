@@ -1014,7 +1014,11 @@ The distinction matters even with exact data.
 
 [Canonical lattice filtrations and neural network compression](doc/neural-compression.md)
 asks what the covolume filtration of a layer's input lattice tells us
-about the output error after compression.
+about the output error after compression. Pauli Rikula,
+[Can a lattice filtration improve channel pruning?](https://certxiv.org/abs/certxiv:2701.00007v1) (certXiv, 2027),
+[Proposition 4 and Theorem 5](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf#page=6), separates what
+the polygon can determine from what the two refitted loss curves
+can certify. See the [Lean declarations checked for v1](https://certxiv.org/api/v1/papers/certxiv:2701.00007/editions/1/evidence).
 
 ### Pruning and matrix comparisons
 

@@ -1,15 +1,17 @@
 # Can a lattice filtration improve channel pruning?
 
-**Pauli Rikula · 1 January 2027 · Version 1** · [Chapter CCXXVIII](../../doc/neural-compression.md)
+**Pauli Rikula · 1 January 2027 · [certXiv:2701.00007v1](https://certxiv.org/abs/certxiv:2701.00007v1)** · [Chapter CCXXVIII](../../doc/neural-compression.md)
 
-The [public verification repository](https://github.com/kummahiih/guarded-lattice-pruning-lean) is the source for publication
-downloads. Its [verification snapshot](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58)
-contains the self-contained manuscript, Lean proofs and both experiments.
+[Journal PDF](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf) · [Cite this article](https://certxiv.org/cite/certxiv:2701.00007v1.bib) · [TCB-0 replay](https://certxiv.org/objects/verifications/job-f9d866b177b5/RHQDIYPEEDHOICEASQ73BXN75O/report.json) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2701.00007/editions/1/evidence)
+
+The [verification repository](https://github.com/kummahiih/guarded-lattice-pruning-lean) hosts the publication files.
+The [version checked by certXiv](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58) contains the self-contained
+paper, Lean proofs and both experiments.
 Pages 4 and 7 give five algorithms. Page 6 shows why knowing the full
 polygon still leaves the pruning decision open. Page 9 bounds the cost
 of both dense schedules. Page 12 traces the scalar experiment.
 
-[PDF](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.pdf) · [TeX](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.tex) · [BibTeX](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.bib) · [Claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-claims.json) · [Zenodo ZIP](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-zenodo.zip) · [Checksums](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-SHA256SUMS.txt)
+[PDF mirror](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.pdf) · [TeX](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.tex) · [Paper references](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.bib) · [Claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-claims.json) · [Zenodo ZIP](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-zenodo.zip) · [Checksums](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-SHA256SUMS.txt)
 
 ## What does the filtration contribute?
 
@@ -148,7 +150,7 @@ in selecting or fitting models.
 [Standalone replay](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/proof) · [43 claim mappings](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-claims.json) · [Proof guide](../../lean/README.md#grouped-pruning)
 
 The local archive is a small regression fixture for this checkout.
-Use the public project above for certXiv. To test the fixture, start
+To test the fixture, start
 in this directory and unpack into a fresh location. With Lean
 4.34.0 installed the project needs no external libraries.
 
@@ -168,9 +170,9 @@ keys. The Lean audit checks theorem dependencies including private
 declarations. The accepted foundational axioms are propositional
 extensionality, classical choice and quotient soundness.
 
-## Manuscript review
+## Published edition
 
-The local working copy uses a shorter BibTeX filename. Rebuild here
+The local TeX source uses a shorter BibTeX filename. Rebuild here
 with a TeX distribution including PGFPlots.
 
 ```bash
@@ -180,7 +182,11 @@ pdflatex -halt-on-error guarded-pruning.tex
 pdflatex -halt-on-error guarded-pruning.tex
 ```
 
-This edition targets certXiv TCB-0 for the exact mathematical claims.
+certXiv awarded **TCB-0** for the [Lean 4.34.0 replay](https://certxiv.org/objects/verifications/job-f9d866b177b5/RHQDIYPEEDHOICEASQ73BXN75O/report.json)
+at [`866414764a239ce77de14ea8d86f237bea8d4f58`](https://github.com/kummahiih/guarded-lattice-pruning-lean/commit/866414764a239ce77de14ea8d86f237bea8d4f58).
+The [edition evidence](https://certxiv.org/api/v1/papers/certxiv:2701.00007/editions/1/evidence) records 58 declaration checks,
+including the 43 named in the author’s claim map.
+
 The conditional transfer theorem requires a uniform quadratic comparison
 of designs. We make no such assumption about MNIST. The identification
 of the pivot sum with log covolume is proved in prose. Python execution,
@@ -190,8 +196,4 @@ the Lean proofs.
 The [citation audit](https://certxiv.org/audit) matched 12 of 13
 references, with no mismatches. The ONNX model card has no registry
 match. We checked it manually against the pinned model revision, hashes
-and example. No submission or certification has taken place.
-For the first edition use verification commit
-[`866414764a239ce77de14ea8d86f237bea8d4f58`](https://github.com/kummahiih/guarded-lattice-pruning-lean/commit/866414764a239ce77de14ea8d86f237bea8d4f58).
-Review the author contribution and claim matches before any submission.
-Only certXiv can award the tier after its own successful replay.
+and example.

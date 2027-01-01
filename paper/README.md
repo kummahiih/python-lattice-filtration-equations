@@ -4,12 +4,13 @@
 
 ## Published papers
 
-Pauli Rikula · *certXiv: Journal of Certified and Reproducible Science* · 2026
+Pauli Rikula · *certXiv: Journal of Certified and Reproducible Science* · 2026–2027
 
 Each title links to the journal article. Where a Zenodo DOI is listed, it points to the same edition as the PDF, even when the version numbers differ. The code links point to the revisions checked by certXiv.
 
 | Article | PDF | Zenodo DOI | Code |
 | --- | --- | --- | --- |
+| [Can a lattice filtration improve channel pruning?](https://certxiv.org/abs/certxiv:2701.00007v1) | [v1](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf) | — | [Lean 4](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58) |
 | [Finite price certificates for canonical lattice stages](https://certxiv.org/abs/certxiv:2612.00235v1) | [v1](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf) | — | [Lean 4](https://github.com/kummahiih/lattice-stage-price-certificates-lean/tree/d81802fcf7cdda21e3b9ec4effc7276d638861f3) |
 | [When can matroid representations be combined freely?](https://certxiv.org/abs/certxiv:2612.00232v1) | [v1](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf) | — | [Lean 4](https://github.com/kummahiih/matroid-representation-compatibility-lean/tree/f3bd9178f178acb9d3b33167e50b8a9e759ba8e1) |
 | [Which canonical lattice stages are forced by coordinate observations?](https://certxiv.org/abs/certxiv:2612.00231v1) | [v1](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf) | — | [Lean 4](https://github.com/kummahiih/forced-lattice-stages-lean/tree/19861543b5d62e126016d1eae1be91f22d27f166) |
@@ -23,7 +24,7 @@ Each title links to the journal article. Where a Zenodo DOI is listed, it points
 | [Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](https://certxiv.org/abs/certxiv:2612.00128v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00128v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517082) | [Lean 4](https://github.com/kummahiih/prime-sieve-functions/tree/2139568cdf086313be0a2c6f37333c6ac2a94167) |
 | [Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00131v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25693319) | [Lean 4](https://github.com/kummahiih/quantum-sieve-verification/tree/723a530f8e72829809d457c7481656d7cbb1c451) |
 
-certXiv awarded **TCB-0** for kernel-checked Lean proofs in eleven papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
+certXiv awarded **TCB-0** for kernel-checked Lean proofs in twelve papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
 
 <a name="related-manuscripts"></a>
 <a name="collection-draft"></a>
@@ -37,7 +38,6 @@ Each title opens a PDF. The collection draft *Category equations and their roots
 
 | Manuscript | Files | Worked examples |
 | --- | --- | --- |
-| [Can a lattice filtration improve channel pruning?](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.pdf) | [Verification repository](https://github.com/kummahiih/guarded-lattice-pruning-lean) · [Publication files](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/publication) · [Claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-claims.json) | [CCXXVIII](../doc/neural-compression.md) · [Two-pass guard and pretrained CNN test](neural-pruning/README.md) |
 | [Category equations and their roots](category-equations/category-equations.pdf) | [Source and build](category-equations/README.md) | [CCIV](../doc/category-equation-roots.md) · [Root checks](category-equations/root_replay.py) |
 | [Finite-list recovery from a rational observation](tied-roots/tied-roots.pdf) | [LaTeX](tied-roots/tied-roots.tex) · [Guide](tied-roots/README.md) | [CCVI](../doc/tied-roots.md) · [Record codec](tied-roots/integrity.py) · [Assignment decoder](tied-roots/incidence.py) |
 | [Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres](sieve-certificates/sieve-certificates.pdf) | [Source and checks](sieve-certificates/README.md) · [Notes](sieve-certificates/certxiv.md) | [Checksum](sieve-certificates/README.md#try-a-checksum) · [Lean proofs](https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8) |
@@ -51,6 +51,7 @@ For a specific edition, use a **version DOI** from the [published papers](#publi
 
 | Paper | Earlier certXiv editions | Earlier Zenodo versions | Concept DOIs by Zenodo version |
 | --- | --- | --- | --- |
+| [Channel pruning](#can-a-lattice-filtration-improve-channel-pruning) | — | — | — |
 | [Finite price certificates](#finite-price-certificates-for-canonical-lattice-stages) | — | — | — |
 | [Matroid representations](#when-can-matroid-representations-be-combined-freely) | — | — | — |
 | [Forced lattice stages](#which-canonical-lattice-stages-are-forced-by-coordinate-observations) | — | — | — |
@@ -67,6 +68,14 @@ For a specific edition, use a **version DOI** from the [published papers](#publi
 Zenodo numbers editions independently. For word lattices, Zenodo v3 matches certXiv v2 and Zenodo v2 matches certXiv v1. For ordered prime sieves, Zenodo v1 matches certXiv v3.
 
 ## Sources and examples
+
+### Can a lattice filtration improve channel pruning?
+
+[certXiv v1](https://certxiv.org/abs/certxiv:2701.00007v1) · [PDF](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf) · [Cite this article](https://certxiv.org/cite/certxiv:2701.00007v1.bib) · [Lean 4](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58) · [TCB-0 replay](https://certxiv.org/objects/verifications/job-f9d866b177b5/RHQDIYPEEDHOICEASQ73BXN75O/report.json) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2701.00007/editions/1/evidence)
+
+[Chapter CCXXVIII](../doc/neural-compression.md) compares a lattice order with individual deletion scores. [Theorem 5](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf#page=7) finds the best nested path among the two choices at each budget subject to the score baseline. [Theorem 8](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf#page=9) bounds the arithmetic cost of both guards.
+
+certXiv checked the Lean declarations for all 43 [author-mapped claims](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-claims.json) at [`866414764a23`](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58). The [pretrained CNN results](neural-pruning/README.md) are separate measurements. The [publication files](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/publication) include the TeX source, reference list and standalone archive.
 
 ### Finite price certificates for canonical lattice stages
 
