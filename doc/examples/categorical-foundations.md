@@ -381,3 +381,10 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      and the exact optimum. Run the [pruning module](../../src/lattice_filtration_equations/neural_pruning.py)
      with `python -m lattice_filtration_equations.neural_pruning --budget 8`.
      See the [published paper](https://certxiv.org/abs/certxiv:2701.00007v1) and [proof map](../../lean/README.md#neural-compression).
+
+229. [CCXXIX — Arithmetic persistence of canonical lattice filtrations](../arithmetic-persistence.md)
+     Compute exact [persistence certificates](../../src/lattice_filtration_equations/persistence.py).
+     Run [the projected reconstruction](../../src/lattice_filtration_equations/persistent_sections.py)
+     with `python -m lattice_filtration_equations.persistent_sections`.
+     Check the [exploratory counts](../../research/arithmetic_persistence.py)
+     with `python research/arithmetic_persistence.py`.

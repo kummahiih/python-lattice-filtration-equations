@@ -141,6 +141,11 @@ Explore [tensor subgrids](../doc/tensor-subgrids.md), [arithmetic rewrites](../d
 
 [Journal v4](https://certxiv.org/abs/certxiv:2612.00067v4) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00067v4.bib) · [Verification report](https://certxiv.org/objects/verifications/job-4b130bac6351/YBX7CYK3H5QOZ2TE3JQKF2L775/report.json) · [Local PDF](arithmetic-control-v4/arithmetic-flag-control-v4.pdf) · [LaTeX](arithmetic-control-v4/arithmetic-flag-control-v4.tex) · [Build guide](arithmetic-control-v4/README.md)
 
+[Research follow-up CCXXIX](../doc/arithmetic-persistence.md#12-sources-proof-scope-and-paper-potential)
+compares the exact-flag count with preservation along entire chains,
+allowing new stages. It also relates the forced-stage and finite-price
+criteria to prescribed quotient types.
+
 Follow the [research roadmap](../doc/arithmetic-flag-control-roadmap.md) from prescribed directions to marked flags. Compare the [claim map](arithmetic-control-v4/arithmetic-v4-claims.json), [Lean statements](https://github.com/kummahiih/arithmetic-flag-control-lean/blob/d8b218869bb19c357bb43aade12db5f62ae6e9b5/lean/AClaims.lean) and [review notes](arithmetic-control-v4/README.md#ai-review).
 
 <details>

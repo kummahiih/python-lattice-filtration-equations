@@ -5,7 +5,7 @@ results we have reproduced. It separates sources the project reconstructs,
 standard tools it relies on, and neighboring approaches that ask a
 different question.
 
-[General theorems on recovery from observations](#recovering-a-filtration-from-observations) · [Excess entropy](#excess-entropy-and-observation-lattices) · [Neural network compression](#neural-network-compression)
+[Arithmetic persistence](#arithmetic-persistence) · [General theorems on recovery from observations](#recovering-a-filtration-from-observations) · [Excess entropy](#excess-entropy-and-observation-lattices) · [Neural network compression](#neural-network-compression)
 
 The separate [OpenAI Math reading list](doc/openai-math-neighbors.md)
 pairs individual manuscript passages with the lattice problems they
@@ -891,6 +891,77 @@ does not reproduce the reduction algorithms or claim cryptographic
 consequences. The [historical checklist](doc/four-paper-geometry-salvage-2026-12-05.md)
 tracks classical mathematical reuse, with source locators, scope and
 verification gates. The [current coverage map](doc/lean-lattice-coverage.md#earlier-sources) records later work.
+
+## Arithmetic persistence
+
+[CCXXIX](doc/arithmetic-persistence.md) follows **marked rational
+spans** as the integral structure changes. The [OpenAI Math entry](doc/openai-math-neighbors.md#389-which-stages-survive-every-chain)
+locates the finite flag observation. The [paper comparison](doc/arithmetic-persistence.md#12-sources-proof-scope-and-paper-potential)
+links the three relevant certXiv editions and verification commits.
+
+### Comparison and modification
+
+- Daniel Grayson, [Reduction theory using semistability](https://www.graysonfamily.org/dan/Papers/ReductionTheoryI.pdf#page=14),
+  Corollaries 1.29–1.31. Restriction, quotient and splicing are classical.
+  The new computation uses certified arithmetic cuts to choose the
+  sections before invoking a solver. See also [the modular lattice results](#canonical-polygons-and-restriction).
+- Huayi Chen, [Convergence des polygones de Harder–Narasimhan](https://www.numdam.org/item/10.24033/msmf.432.pdf#page=44),
+  Proposition 2.2.4 and Corollary 2.2.6. A linear map shifts the
+  filtration by its height. Negate degree slopes and change the log
+  base. For the identity on the common rational space and a fixed
+  real metric the forward and reverse allowances are $\log_2 t_d$
+  and $-\log_2 t_1$. [Theorem 4.2](doc/arithmetic-persistence.md#displacements-matched-by-flag-position)
+  gives a layer proof and tracks sums for the relative positions.
+- Sébastien Boucksom and Dennis Eriksson, [Spaces of norms, determinant
+  of cohomology and Fekete points in non-Archimedean geometry](https://doi.org/10.1016/j.aim.2020.107501),
+  §§2.5–3.1. Compare their relative spectra, distances and majorization.
+  Our exterior powers carry the filtration induced by the two flags.
+  No compatibility of canonical lattice discovery with exterior powers
+  is assumed.
+- Yassine El Maazouz, Gabriele Nebe and Leonie Stanojkovski,
+  [Bolytrope orders](https://arxiv.org/pdf/2111.11244#page=4),
+  Definition 3.1, Remark 3.3 and Lemma 3.4. The local exponent spread
+  is the graph distance on vertices in the affine building. The global
+  weighted sum in CCXXIX also differs from the earlier [intersection
+  index height](doc/relative-lattice-height.md), which can change
+  under scaling just one lattice.
+- Serin Hong, [On nonemptiness of Newton strata](https://arxiv.org/pdf/2209.08374#page=19),
+  Proposition 3.3.4 and Theorem 3.3.5. For minuscule modifications
+  and distinct slopes more than one apart, the breakpoint abscissae
+  enter a nonemptiness criterion on the Fargues–Fontaine curve.
+  This is a close analogue in another category. Alex Eskin and Hee Oh,
+  [Ergodic theoretic proof of equidistribution of Hecke points](https://arxiv.org/pdf/math/0409507#page=2),
+  Theorem 1.2, consider growing-degree averages. Our law is finite
+  and constrains all intermediate times.
+- Michael Lesnick, [The Theory of the Interleaving Distance on
+  Multidimensional Persistence Modules](https://arxiv.org/pdf/1106.5305#page=9),
+  §2.2. Centering the two price shifts gives an interleaving by
+  inclusions of size half the spread. Arbitrary isomorphisms of
+  filtered vector spaces can forget the specified embedding.
+
+### Flag counts and shape estimates
+
+- Andrew Berget and Jia Huang, [Cyclic sieving of finite Grassmannians
+  and flag varieties](https://arxiv.org/pdf/1106.1928#page=14),
+  §4.4. Compare the echelon cells over parabolic data and freedom
+  outside the diagonal blocks. Alexander Gnedin and Grigori Olshanski,
+  [q-exchangeability via quasi-invariance](https://arxiv.org/pdf/0907.3275),
+  §§3, 5 and 9, treat weighted shuffles and invariant flags.
+  Reversing the inversion convention for deletion gives weights
+  proportional to $(1/p)^{\mathrm{inv}(w)}$.
+- I. G. Macdonald, [Symmetric Functions and Hall Polynomials](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=194),
+  second edition, Chapter II, §2. Hall products count module filtrations
+  with fixed quotient types. The [subgroup recurrence](doc/arithmetic-persistence.md#general-finite-quotients)
+  adds the test at each embedded state.
+- Uri Shapira and Barak Weiss, [A volume estimate for the set of stable
+  lattices](https://www.numdam.org/item/10.1016/j.crma.2014.08.019.pdf#page=2),
+  Proposition 3. Their stable means semistable in this chapter.
+  The simultaneous Rankin bounds imply [Corollary 7.2](doc/arithmetic-persistence.md#7-when-no-block-can-split).
+  In [Stable lattices and the diagonal group](https://arxiv.org/pdf/1609.08481#page=8),
+  Lemma 2.8 controls sums of nearly minimal subgroups. Compare
+  [Lemma 8.2](doc/arithmetic-persistence.md#an-integral-basis-for-nearly-minimal-sections),
+  which uses the angle defect to obtain a distributive family and
+  an integral basis for simultaneous primal and dual comparisons.
 
 ## Recovering a filtration from observations
 

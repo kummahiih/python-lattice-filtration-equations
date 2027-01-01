@@ -1,5 +1,6 @@
 """Small exact Euclidean lattice filtrations, with category-equation output."""
 from .filtration import Stage, canonical_filtration
+from .persistence import PersistenceBoundary, StagePersistence, stage_persistence
 from .equations import filtration_equations
 
 from .embedding import GraphEmbedding, embed_equation
@@ -11,6 +12,7 @@ from .saturation import SaturationResult, saturate
 from .semantics import context_key, context_equal
 
 __all__ = ["Stage", "canonical_filtration", "filtration_equations",
+           "PersistenceBoundary", "StagePersistence", "stage_persistence",
            "GraphEmbedding", "embed_equation", "lazy_lattice", "lazy_pair_lattice",
            "LazyIncidenceLattice", "LazyMetric", "LazyQuotient", "FactorCandidate",
            "lattice_candidates", "intersection_candidates", "EGraph", "NodeBudgetExceeded",
