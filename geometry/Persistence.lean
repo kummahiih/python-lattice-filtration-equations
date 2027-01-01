@@ -1,3 +1,6 @@
+import Persistence.AmbientMinimum
+import Persistence.Extensions
+import Persistence.Factorization
 import Persistence.Angles
 import Persistence.Certificate
 import Persistence.Chains

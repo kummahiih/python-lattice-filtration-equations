@@ -2379,6 +2379,9 @@ separately. No runtime bridge is required.
 
 See the [current verification matrix](../doc/arithmetic-verification.md#current-results),
 [Euclidean project](../geometry/README.md) and [chain law](../doc/prime-flags.md).
+[MarkedLaw](../geometry/Persistence/MarkedLaw.lean) derives the exact word law for
+arbitrary marked stages of a Euclidean lattice. [Factorization](../geometry/Persistence/Factorization.lean)
+proves independence for events on local group walks and the survival product.
 The original reductions below remain available without Mathlib.
 
 [ArithmeticPersistence](LatticeFiltration/ArithmeticPersistence.lean)
@@ -2436,7 +2439,9 @@ The separate [Euclidean project](../geometry/README.md) derives the
 four-space bounds, geometric incidence and actual cubic endpoint
 comparison. It uses the invertible adaptive changes and uniform history
 counts of the root project. Equality for the normalized endpoint law is in
-[Maxima](../geometry/Persistence/Maxima.lean). Sharp radii and Python
+[Maxima](../geometry/Persistence/Maxima.lean). [AmbientMinimum](../geometry/Persistence/AmbientMinimum.lean)
+constructs the ambient competitor and compares the survival probabilities
+of all old vertices with their equality criterion. Sharp radii and Python
 correctness remain open.
 
 ```bash

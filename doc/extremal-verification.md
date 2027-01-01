@@ -75,7 +75,7 @@ The research checks in [extremal_persistence.py](../research/extremal_persistenc
 
 ## Changes since the baseline
 
-The table below supersedes the corresponding baseline rows. The comparison uses the original embedded-chain count and the actual modified endpoints of a sequence of normalized grades. The general transfer from an arbitrary filtered ambient Euclidean lattice to this sequence is a separate obligation.
+The table below supersedes the corresponding baseline rows. The comparison uses the original embedded-chain count and the actual modified endpoints of a sequence of normalized grades. [AmbientMinimum.lean](../geometry/Persistence/AmbientMinimum.lean) transfers the comparison to all index-$p$ walks of the original Euclidean lattice and constructs an ambient cubic competitor.
 
 | Claim | Current scope | Status |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ The table below supersedes the corresponding baseline rows. The comparison uses 
 | 6.1, incidence | `FiniteIncidence.geometric_four` and `geometric_change` derive the required finite-field hypothesis and change from the numerical cutoff and normalized geometry. | Fully proved |
 | 6.1, coupling and minimum for normalized grades | `FiniteIncidence.coupling` and `cubic_minimum` compare the actual modified endpoints for selected cuts at every prefix. The cubic grades are constructed in the same Euclidean spaces. | Fully proved |
 | 6.1, equality for normalized grades | `FiniteIncidence.equality_maxima` equates the original embedded-chain count with that for the cube exactly for full lists with affordable opposite maxima. | Fully proved |
-| 6.1, complete statement | The general identification of all projected histories with the original canonical survival experiment remains open. | Unformalized in full |
+| 6.1, ambient comparison and equality | `Profile.local_minimum` treats selected qualifying endpoint tests. `Profile.ambient_probability` compares survival of every old stage on both ambient lattices and characterizes equality by the two opposite maxima. | Fully proved |
 
 ### Circuits and sharp examples
 
@@ -125,7 +125,9 @@ The bridge uses the namespace `Persistence.FiniteIncidence`.
 3. [GeometricIncidence.lean](../geometry/Persistence/GeometricIncidence.lean) lifts every mixed member to a rational span. `four_of_triples` applies since every lifted cost is strictly below $c_3$. Rank one uses only the full nonzero section of cost zero. [FiniteIncidence.lean](../geometry/Persistence/FiniteIncidence.lean) transports each resulting basis to the finite matrix coordinates. `observed_preimage` identifies the lifted residual with the actual subgroup state in integral coordinates.
 4. [Comparison.lean](../geometry/Persistence/Comparison.lean) takes the maximum incident allowance in `Qualifies.budgets`, with zero for unused grades. `simultaneous_failures` uses one product of bijections for all words, cuts and prefix counts. [Cubic.lean](../geometry/Persistence/Cubic.lean), [CubicModel.lean](../geometry/Persistence/CubicModel.lean) and [CubicEndpoint.lean](../geometry/Persistence/CubicEndpoint.lean) prove the geometry of the cube. `cubic_failure` in [Minimum.lean](../geometry/Persistence/Minimum.lean) gives both directions for cubic endpoints. Then `coupling` transfers simultaneous failures and `compare_history` cancels the common positive fiber multiplicity and sums counts over words. `cubic_minimum` has no incidence, comparison map, probability law or supplied extremizer premise.
 
-The event `survives` tests the incoming and outgoing slopes of modified normalized grades with the original slope gap restored. The count `PrimeFlags.NoMore` compares subsets of the same ambient experiment and hence has a common denominator. At a single split, `Split.surviving_fiber` separately treats actual Euclidean vertices. Extending that identification to every projected block at once remains open.
+The event `survives` tests both modified endpoints with the original slope gap restored. The [marked-flag law](prime-flags.md#scope-after-the-baseline) identifies those tests on one common history. `Profile.exists_profile` lists exactly the canonical vertices, even in dimension zero. [StageLaw.lean](../geometry/Persistence/StageLaw.lean) proves positivity, semistability after normalization and increasing means. The event `Profile.survivors` itself quantifies over every old vertex and every state of the ambient walk.
+
+[OrthogonalSum.lean](../geometry/Persistence/OrthogonalSum.lean) assembles the scaled normalized lattices in the orthogonal blocks. `Profile.competitor_vertices`, `reference_mean` and `reference_shape` certify the full cubic competitor on the same spans and with the original means. [DropSafe.lean](../geometry/Persistence/DropSafe.lean) removes automatically passing cuts and retains equality at the prime threshold. `Profile.local_minimum` compares the actual walks for a selected set of qualifying tests. `Profile.ambient_probability` compares the two all-vertex survival probabilities using `total_walks` for the common positive denominator. Its only mathematical restrictions are a prime, an exact enumeration of the canonical flag and the manuscript cutoff. The enumeration exists for every lattice.
 
 ### Necessity and sufficiency at equality
 

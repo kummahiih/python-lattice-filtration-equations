@@ -6,7 +6,11 @@
 
 The finite counting part of Theorem 5.1 is **fully proved in integral coordinates**. The domain is a free lattice with a chosen basis grouped by the marked flag, with arbitrary group sizes and arbitrary prime. The proof permits skew intermediate subgroups. All claims below are in `LatticeFiltration.PrimeFlags`. No distribution, basis of a random subspace, or count of hyperplanes is supplied.
 
-The [Euclidean project](../geometry/README.md) supplies an adapted integral basis, the section and projected identities for a split, and the separator theorem. Its single-cut result combines the finite and metric proofs. Transport of all recursive grades and times at once and the application to joint canonical histories remain open.
+The [Euclidean project](../geometry/README.md) connects these counts to all canonical stages of the ambient lattice. For marked stages only, use the blocks between the marks. They can have internal canonical vertices.
+
+1. [Tower.lean](../geometry/Persistence/Tower.lean) lifts any chosen grade coordinates into one integral chart. It allows arbitrary skew between the lifts. [OnGrades.lean](../geometry/Persistence/OnGrades.lean) identifies every projected state on the same downward clock. The stored word is in insertion order, so its reverse describes deletions.
+2. [StageLaw.lean](../geometry/Persistence/StageLaw.lean) proves both endpoint identities after restoring each original grade mean. `Profile.all_prefixes` covers every marked vertex on every state, including both ends. [MarkedLaw.lean](../geometry/Persistence/MarkedLaw.lean) partitions the actual lattice walks, proves the exact point probabilities and gives their weighted survival average. `Profile.projected` identifies the observed local lattice at each deletion time.
+3. [Factorization.lean](../geometry/Persistence/Factorization.lean) fixes one chart before quantifying over the events on group walks. `Profile.independent` includes events determined by the canonical histories on each local clock. `visit` finds every such local time in the ambient history. Splicing at the guaranteed cuts gives `Profile.factorization`.
 
 | Claim | Lean declarations | Evidence |
 | --- | --- | --- |
@@ -31,7 +35,7 @@ All cardinalities use `Count`, existence of an exhaustive list without duplicate
 | Word $w$ alone | $p^{c(w)}\prod_i f_{n_i}$ |
 | Local events, all words | $G\prod_i a_i$ |
 
-Here $f_d=\prod_{j=1}^d\frac{p^j-1}{p-1}$ and $G\prod_i f_{n_i}=f_d$. Dividing by the positive total gives independent uniform internal flags and the independent shuffle law. The Lean statements use integer counts throughout. They leave geometric cutoff tests and the Python traversal separate.
+Here $f_d=\prod_{j=1}^d\frac{p^j-1}{p-1}$ and $G\prod_i f_{n_i}=f_d$. Dividing by the positive total gives independent uniform internal flags and the independent shuffle law. The root statements use integer counts. The geometric project also proves the corresponding rational probability identities. They leave geometric cutoff tests and the Python traversal separate.
 
 ## Weighted recurrence and recombination
 
@@ -41,7 +45,7 @@ The declaration `weighted_recurrence` counts all ambient subgroup histories in a
 
 ## Precedence and obstructions
 
-- **CCXXIX 5.3.** `Endpoints` supplies ordered-field tables for fixed internal histories. It requires monotonicity on the allowed counts, strict initial separation and the same final translation of both endpoints in every grade. `Endpoints.terminal` derives feasibility after all right drops. `Endpoints.prerequisites` constructs the least passing count. `linear_extensions` proves that the transitive closure of the prescribed edges is irreflexive and a scheduled word passes exactly when each prefix is a lower ideal. `weighted_extensions` gives the number of ambient chains. This remains conditional on the endpoint hypotheses and their interpretation as actual stage tests.
+- **CCXXIX 5.3.** `Endpoints` supplies ordered-field tables for fixed internal histories. It requires monotonicity on the allowed counts, strict initial separation and the same final translation of both endpoints in every grade. `Endpoints.terminal` derives feasibility after all right drops. `Endpoints.prerequisites` constructs the least passing count. `linear_extensions` proves that the transitive closure of the prescribed edges is irreflexive and a scheduled word passes exactly when each prefix is a lower ideal. `weighted_extensions` gives the number of ambient chains. [DropEndpoints.lean](../geometry/Persistence/DropEndpoints.lean) proves the hypotheses for actual grade lattices. [Extensions.lean](../geometry/Persistence/Extensions.lean) identifies the test with survival on each ambient walk and gives the weighted survivor count for fixed internal flags.
 - **CCXXIX 6.1, lower bound.** `reverse_valid`, `reverse_pairs` and `reverse_count` give the exact count $\prod_i f_{n_i}$ for the reverse deletion word. `reverse_feasible` and `reverse_lower` prove passing and the lower bound for the endpoint model above.
 - **CCXXIX 6.1, complement.** At a split into ranks $n,m$, `ComplementAt` tests the actual section and projection in the original subgroup. `complement_iff` characterizes all occurrences on a complete path. They happen at ascending time $m$ exactly when all first-grade deletions precede all second-grade deletions. `complement_count` gives $f_n f_m p^{mn}$ such chains. `complement_obstruction` bounds any event known to avoid these chains. Relating avoidance to survival of a vulnerable Euclidean cut, proving the mean comparison and deriving the equality conditions remain separate obligations.
 
