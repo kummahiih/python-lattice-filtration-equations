@@ -59,6 +59,21 @@ class PretrainedPruningTests(unittest.TestCase):
         for row in self.data["budgets"][1:-1]:
             self.assertGreater(row["flag"]["loss"]["mean"], row["score"]["loss"]["mean"])
 
+    def test_conditional_transfer_diagnostics(self):
+        bounds = self.data["design_comparison"]
+        self.assertEqual([round(x["factor"], 2) for x in bounds],
+                         [140.72, 16.53, 16.00, 39.82, 12.81])
+        for i, x in enumerate(bounds):
+            lo, hi = x["lower"], x["upper"]
+            self.assertTrue(0 < lo <= hi and isfinite(hi))
+            self.assertAlmostEqual(x["factor"], hi/lo)
+            for row in self.data["budgets"]:
+                for result in row.values():
+                    train = result["train_by_fold"][i][0]
+                    test = result["by_fold"][i][0]
+                    self.assertLessEqual(lo*train, test + 1e-10)
+                    self.assertLessEqual(test, hi*train + 1e-10)
+
     def test_group_profiles_and_paths(self):
         data = self.data
         self.assertEqual((data["folds"], data["calibration_n"], data["width"]), (5, 4096, 16))

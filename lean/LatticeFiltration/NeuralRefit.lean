@@ -286,6 +286,52 @@ def gain (D l : List ι) (W : μ → ι → R) (j : μ) : ι → R :=
 def cost (O : List μ) (D l : List ι) (W : μ → ι → R) : R :=
   total O (fun j => quad D (W j) (sweep N x l))
 
+def weightGram (O : List μ) (W : μ → ι → R) (i k : ι) : R :=
+  total O fun j => W j i * W j k
+
+def contract (D : List ι) (B G : ι → ι → R) : R :=
+  total D fun i => total D fun k => B i k * G i k
+
+section Contraction
+omit [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R] [DecidableEq ι]
+
+private theorem total_add (D : List ι) (f g : ι → R) :
+    total D (fun i => f i + g i) = total D f + total D g := by
+  induction D with
+  | nil => simp only [total]; grind
+  | cons i D ih => rw [total, ih, total, total]; grind
+
+private theorem total_factor (D : List ι) (f : ι → R) (a : R) :
+    total D (fun k => a * f k) = a * total D f := by
+  induction D with
+  | nil => simp only [total]; grind
+  | cons k D ih => rw [total, ih, total]; grind
+
+/-- Precompute the weight Gram once. Each boundary then needs one
+entrywise contraction of the dropped block with the residual Gram. -/
+theorem contraction (O : List μ) (D l : List ι) (W : μ → ι → R) :
+    contract D (weightGram O W) (sweep N x l) = cost N x O D l W := by
+  induction O with
+  | nil =>
+    unfold contract cost
+    simp only [total]
+    exact zero_total fun i _ => zero_total fun k _ => by
+      simp only [weightGram, total]; grind
+  | cons j O ih =>
+    unfold cost at *
+    rw [total, ← ih]
+    unfold quad contract
+    rw [← total_add]
+    apply congr_total
+    intro i _
+    rw [← total_factor, ← total_add]
+    apply congr_total
+    intro k _
+    simp only [weightGram, total]
+    grind
+
+end Contraction
+
 theorem optimum (O : List μ) (D : List ι) {l : List ι} (nd : l.Nodup)
     (W b : μ → ι → R) :
     loss N x O D l W (gain N x D l W) = cost N x O D l W ∧

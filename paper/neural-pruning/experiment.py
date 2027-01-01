@@ -169,6 +169,32 @@ def group_fit(H, W, deleted, width):
     return keep, coeff, float(np.sum(error * (H @ error)))
 
 
+def sweep(H, weight_gram, order, width):
+    """All optimal losses without fitting coefficients, by reverse elimination."""
+    ix = indices(order, width)
+    remainder = H[np.ix_(ix, ix)]
+    gram = weight_gram[np.ix_(ix, ix)]
+    losses = [0.] * (len(order)+1)
+    for j in range(len(ix), 0, -1):
+        # The suffix already eliminated is the predictor set.
+        if j % width == 0:
+            losses[j//width] = float(np.sum(gram[:j, :j] * remainder))
+        p = j-1
+        remainder = (remainder[:p, :p] -
+                     np.outer(remainder[:p, p], remainder[p, :p]) / remainder[p, p])
+    return losses
+
+
+def design_comparison(H, test_moment):
+    """Post-fit diagnostic for Theorem 4. No certified roundoff bounds."""
+    L = np.linalg.cholesky(H)
+    left = np.linalg.solve(L, test_moment)
+    relative = np.linalg.solve(L, left.T).T
+    spectrum = np.linalg.eigvalsh((relative + relative.T)/2)
+    lo, hi = float(spectrum[0]), float(spectrum[-1])
+    return dict(lower=lo, upper=hi, factor=hi/lo if lo > 0 else None)
+
+
 def splice(flag, score, loss):
     order = []
     cuts = []
@@ -224,10 +250,13 @@ def schedule(Z, W, width):
                ridge=ridge, condition=float(np.linalg.cond(H)), orders=paths, segments=cuts,
                singletons=singleton, guard_source="full regularized training moment")
     fits = {}
+    weight_gram = W @ W.T
     for method, order in paths.items():
+        path_losses = sweep(H, weight_gram, order, width)
         for r in range(n+1):
             ids = order[:r]
             keep, coeff, train_loss = group_fit(H, W, ids, width)
+            np.testing.assert_allclose(path_losses[r], train_loss, atol=1e-9, rtol=1e-9)
             E = W.copy()
             E[indices(keep, width)] -= coeff
             residual = Z @ E
@@ -235,7 +264,7 @@ def schedule(Z, W, width):
             raw = float(np.sum(residual**2)/len(Z))
             np.testing.assert_allclose(raw + ridge*np.sum(E*E), train_loss, atol=1e-9, rtol=1e-9)
             fits[method, r] = (keep, coeff, train_loss, raw)
-    return fits, log, total
+    return fits, log, total, H
 
 
 def paired(a):
@@ -244,11 +273,13 @@ def paired(a):
                 image_se=float(a.mean(0).std(ddof=1)/np.sqrt(a.shape[1])))
 
 
-def evaluate(net, data, y, plans):
+def evaluate(net, data, y, plans, moments):
     X = net.features(data)
     original = X @ net.W + net.bias
     ref = original.argmax(axis=1)
+    test_moment = X.T @ X / len(X)
     summary = {"original_correct": int((ref == y).sum()), "test_n": len(y),
+               "design_comparison": [design_comparison(H, test_moment) for H in moments],
                "original_energy": float((original**2).sum()/len(y)), "budgets": []}
     for r in range(GROUPS+1):
         out = {}
@@ -283,15 +314,16 @@ def evaluate(net, data, y, plans):
 def run(root):
     net, sample_error = load_model(root)
     train = images(root, True)
-    plans, logs = [], []
+    plans, logs, moments = [], [], []
     for i, batch in enumerate(np.split(train, FOLDS)):
         Z = net.features(batch/255.)
-        fit, log, elapsed = schedule(Z, net.W, WIDTH)
+        fit, log, elapsed, H = schedule(Z, net.W, WIDTH)
+        moments.append(H)
         plans.append(fit)
         logs.append(log)
         print(f"Calibration {i}  flag search {elapsed:.2f} s  ranks {log['ranks']}", flush=True)
     # First access to official test images and labels, after all models are fixed.
-    report = evaluate(net, images(root, False)/255., labels(root), plans)
+    report = evaluate(net, images(root, False)/255., labels(root), plans, moments)
     report.update(calibrations=logs, reference_max_error=sample_error, hashes=DIGEST,
                   calibration_n=N, folds=FOLDS, width=WIDTH, methods=METHODS)
     return report

@@ -46,7 +46,8 @@ ranking of methods.
   masks, keeps rank minima, checks every chord against the lower hull
   and breaks within-stage ties by label. The manuscript derives the
   exponential cost, a linear bound on stack comparisons and a cheaper
-  sweep for evaluating a **given** order. No runtime speedup is inferred.
+  sweep for evaluating a **given** order. The experiment checks the sweep
+  against all 510 direct refits. No runtime speedup is inferred.
 - `score` sorts one-group removal losses with refitting, once.
   `greedy` repeats the comparison conditional on deletions so far.
   `magnitude` and `unrefitted` rank by weight size and uncompensated
@@ -105,9 +106,16 @@ by 100. The two entries in `train` are regularized and raw calibration
 loss. Orders and stage membership are in `calibrations`. Floating-point
 results may vary with BLAS and hardware. Data and weights stay outside Git.
 
+The post-fit `design_comparison` entries report the smallest and largest
+generalized eigenvalues of the test moment relative to the regularized
+calibration moment. Their ratios range from 12.81 to 140.72. This makes
+the uniform bound in Theorem 4 too loose to explain the observed equality.
+These are floating-point diagnostics on the two samples. They play no role
+in selecting or fitting models.
+
 ## Proof replay
 
-[Self-contained Lean archive](guarded-pruning-lean.zip) · [Twelve draft claim mappings](certxiv-v1-claims.json) · [Proof guide](../../lean/README.md#grouped-pruning)
+[Self-contained Lean archive](guarded-pruning-lean.zip) · [Fifteen draft claim mappings](certxiv-v1-claims.json) · [Proof guide](../../lean/README.md#grouped-pruning)
 
 Starting in this directory, unpack into a fresh location. With Lean
 4.34.0 installed the project needs no external libraries.

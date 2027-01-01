@@ -183,6 +183,9 @@ ones and subtracts the target's projection on that residual, skipping
 zero pivots. On the remaining Gram this updates $h_{jk}$ to
 $h_{jk}-h_{ji}h_{ik}/h_{ii}$ for a nonzero pivot $i$. Running the
 elimination in reverse order conditions every prefix on its suffix.
+At each group boundary the remaining matrix is the Schur complement
+in the trace formula above. Its entrywise inner product with the
+corresponding block of $W\st W$ gives the loss of that prefix.
 
 Each segment starts and ends with the same sets on both paths.
 Within the segment, appending the chosen labels therefore produces
@@ -330,6 +333,8 @@ For two prespecified orders a faster alternative precomputes $W\st W$
 and sweeps each order in reverse. Each sweep costs
 $3\sum_{j=0}^{d-1} j^2+2b^2\sum_{r=1}^n r^2$ operations for Schur
 updates and group-boundary contractions, or $17\,444\,992$ here.
+We charge one product, division and subtraction per Schur cell
+and a multiply and add per contraction cell, including the first.
 This counts loss paths, excluding construction of deployable weights.
 The streaming search and sweeps use $O(d^2)$ workspace apart from
 inputs, output matrices and saved fits. The Lean specification instead
@@ -406,6 +411,17 @@ errors $22.483$, $23.518$ and $20.994$. At 75\% removal greedy gave
 $75.909$ with $95.948\%$ accuracy. At ten deletions the flag had higher
 accuracy than static scoring despite higher error. Neither metric
 alone fully describes the downstream behavior.
+
+\topic{How much does Theorem 4 tell us?}
+After fixing all fits, we compared each regularized calibration
+moment with the unregularized test moment. Using the smallest and
+largest generalized eigenvalues of the test moment relative to the
+calibration moment as $l,u$ gave estimated ratios $u/l$ of
+140.72, 16.53, 16.00, 39.82 and 12.81. These numerical bounds are loose.
+Equality for the guard and score follows from choosing identical sets
+and fits. It does not require estimating these ratios.
+We also checked the reverse sweep against the direct calibration
+solves for all 510 combinations of path, budget and block.
 
 
 \newpage

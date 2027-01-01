@@ -158,5 +158,46 @@
     "references": [],
     "background": [],
     "declaration": "LatticeFiltration.NeuralCost.grouped_path_count"
+  },
+  {
+    "key": "residual-gram",
+    "statement": "Eliminating a list of columns from right to left by the Schur updates with zero pivots skipped computes the Gram entries of their projection residuals.",
+    "quote": "On the remaining Gram this updates $h_{jk}$ to\n$h_{jk}-h_{ji}h_{ik}/h_{ii}$ for a nonzero pivot $i$.",
+    "dependencies": [],
+    "assumptions": [
+      "Finite design over a field with zero division interpreted as zero."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralRefit.schur"
+  },
+  {
+    "key": "prefix-loss",
+    "statement": "At every cut in a deletion order the sum of output-row quadratic forms in the suffix sweep equals the minimum squared loss, attained by the fitted changes of coefficients.",
+    "quote": "Running the\nelimination in reverse order conditions every prefix on its suffix.",
+    "dependencies": [
+      "residual-gram"
+    ],
+    "assumptions": [
+      "Finite lists over a linearly ordered field with decidable comparisons and distinct input identifiers.",
+      "The deletion order has no repeated column."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralRefit.all_budgets"
+  },
+  {
+    "key": "contraction",
+    "statement": "Contracting the residual Gram with the precomputed weight Gram on the deleted block gives the sum of quadratic forms used for the prefix loss.",
+    "quote": "Its entrywise inner product with the\ncorresponding block of $W\\st W$ gives the loss of that prefix.",
+    "dependencies": [
+      "prefix-loss"
+    ],
+    "assumptions": [
+      "Finite design and weights over a field."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralRefit.contraction"
   }
 ]
