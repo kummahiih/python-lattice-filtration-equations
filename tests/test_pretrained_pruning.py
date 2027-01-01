@@ -44,6 +44,13 @@ class PretrainedPruningTests(unittest.TestCase):
                     if name != "LICENSE":
                         self.assertNotIn(b"python-lattice-filtration-equations", content)
 
+    def test_simultaneous_guard(self):
+        # Independent enumeration, exact strict gain and all six archived fits.
+        replay = runpy.run_path(str(PAPER / "reachability.py"))
+        replay["exhaustive"]()
+        replay["separation"]()
+        replay["replay"]()
+
     def test_exposed_budgets(self):
         differences = []
         for i, fold in enumerate(self.data["calibrations"]):

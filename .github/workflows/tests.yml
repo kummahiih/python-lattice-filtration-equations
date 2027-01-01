@@ -412,7 +412,7 @@ jobs:
           done
       - name: Replay the grouped pruning proof and audit its dependencies
         run: |
-          for module in Cost GroupFlag Refit Transfer Refinement Volume Buckets Certified
+          for module in Cost GroupFlag Refit Transfer Refinement Volume Buckets Reach Scan Witness Certified
           do
             lake env leanchecker -v "LatticeFiltration.Neural$module" || exit 1
           done

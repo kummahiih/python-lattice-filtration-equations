@@ -985,9 +985,9 @@ The distinction matters even with exact data.
   [matroid follow-up](https://certxiv.org/abs/certxiv:2612.00232v1) answers the question for
   complementary minors over prime fields. [Section 16](https://certxiv.org/pdf/certxiv:2612.00232v1.pdf#page=23)
   compares its criterion with generalized parallel connections and 2-sums.
-- Pauli Rikula, [Finite price certificates for canonical lattice stages](https://certxiv.org/abs/certxiv:2612.00233v1).
-  [Theorem 8.4](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=18) uses Gallai’s interval theorem to
-  count the prices needed for a forced stage. [Section 9.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22)
+- Pauli Rikula, [Finite price certificates for canonical lattice stages](https://certxiv.org/abs/certxiv:2612.00235v1).
+  [Theorem 8.4](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=18) uses Gallai’s interval theorem to
+  count the prices needed for a forced stage. [Section 9.1](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=22)
   separates this number from the number of rectangles needed to cover
   the compatibility relation.
 
@@ -1040,6 +1040,23 @@ about the output error after compression.
   (ICLR 2016), §§2.1–2.2. They sample a diverse retained set and
   reweight it by projection. Determinant weighting there defines a
   probability law on subsets.
+- Hu, Grubb, Bagnell and Hebert, [Efficient Feature Group Sequencing
+  for Anytime Linear Prediction](https://www.auai.org/uai2016/proceedings/papers/86.pdf)
+  (UAI 2016), equation (1) and Section 3. Reversing deletion gives
+  retained prefixes. Their objective specializes to regression against
+  the layer output. A factor on explained variance leaves an additive
+  term in residual loss. The two-pass theorem compares residuals to
+  one designated path at the same budgets.
+- Stanley, [The Descent Set and Connectivity Set of a Permutation](https://cs.uwaterloo.ca/journals/JIS/VOL8/Stanley/stanley80.pdf)
+  (2005), equation (1). Express the flag in score positions. Its
+  connectivity set is exactly the set of interior common cuts.
+  Adjacent-rank inclusions also permit switches away from a cut.
+- Nagano and Kawahara, [Structured Convex Optimization under Submodular
+  Constraints](https://auai.org/uai2013/prints/papers/151.pdf#page=7)
+  (UAI 2013), Section 5. Their decomposition algorithm takes at most
+  twice the ground-set size minus one maximal-minimizer calls.
+  A modular shift makes the section cost increasing and translates
+  the price. One such call can involve many determinant evaluations.
 - Allen-Zhu, Li, Singh and Wang, [Near-Optimal Design of Experiments
   via Regret Minimization](https://proceedings.mlr.press/v70/allen-zhu17e.html)
   (ICML 2017), §2. A- and D-optimality compare inverse trace and

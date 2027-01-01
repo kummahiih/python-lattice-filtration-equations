@@ -2238,7 +2238,7 @@ spectral theorem, Gaussian integration or the Python interpreter.
 
 ### Grouped pruning
 
-The [paper](../paper/neural-pruning/README.md) and [independent Lean replay](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/proof)
+The [paper](../paper/neural-pruning/README.md) and [independent Lean replay](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/proof)
 start from finite input columns, weights, a map to groups, scales and
 a positive rank unit. The input column identifiers are distinct.
 
@@ -2262,6 +2262,20 @@ a positive rank unit. The input column identifiers are distinct.
   two-sided design comparison. [NeuralCost](LatticeFiltration/NeuralCost.lean)
   counts operations under the paper's stated models. These exclude
   library optimizations, floating-point agreement and prediction accuracy.
+- [NeuralWitness](LatticeFiltration/NeuralWitness.lean) checks a four-column
+  design, integer price comparisons, a lower bound for weighted minors
+  and opposite decisions at the same scores. The Cauchy–Binet formula
+  connecting that bound to all sublattices is the written step.
+- [NeuralReach](LatticeFiltration/NeuralReach.lean) proves the forward
+  and backward test is exact. One nested selector attains every feasible
+  flag mask at once. The result requires pointwise safety and exactly the
+  two offered orders. The last example evaluates a strict improvement
+  over the segment guard. [NeuralCertified.pruneBest](LatticeFiltration/NeuralCertified.lean)
+  connects this theorem to the orders and fits computed from sample data.
+- [NeuralScan](LatticeFiltration/NeuralScan.lean) connects the rank
+  buckets to the cost model. `full_bounds` and `reach_bounds` prove
+  two-sided arithmetic and comparison bounds for both dense schedules
+  including the requested exports. These are counts of prescribed loops.
 
 ### What the algorithm verifies
 
@@ -2350,7 +2364,7 @@ Build and replay these modules from the project root.
 
 ```bash
 lake build
-for module in Algorithm Hierarchy Sensitivity Pruning Sharpness Gap Orthogonal Signs Calibration Precision
+for module in Algorithm Hierarchy Sensitivity Pruning Sharpness Gap Orthogonal Signs Calibration Precision Cost GroupFlag Refit Transfer Refinement Volume Buckets Reach Scan Witness Certified
 do
   lake env leanchecker -v "LatticeFiltration.Neural$module" || exit 1
 done

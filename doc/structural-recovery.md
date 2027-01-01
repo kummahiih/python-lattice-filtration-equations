@@ -476,7 +476,7 @@ one compatible pair of optimizers suffices.
 
 Suppose $g\gt 0$. Choose a list using only the table and the metric.
 Each realization must have at least one winning price on the list.
-The [fourth paper](https://certxiv.org/abs/certxiv:2612.00233v1) gives
+The [fourth paper](https://certxiv.org/abs/certxiv:2612.00235v1) gives
 two exact answers.
 
 - **Strict exposure.** The shortest list has as many prices as the
@@ -498,7 +498,7 @@ disjoint. For closed intervals choose the endpoint itself. Shrinking
 by $g/2$ at both ends leaves every closed interval nonempty, and a
 narrowest interval rules out any larger clearance.
 
-Both list sizes admit a [bound depending only on the boundary order](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=3)
+Both list sizes admit a [bound depending only on the boundary order](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=3)
 
 ```math
 h=\frac{n(S)n(T)}{n(I)}.
@@ -517,12 +517,12 @@ all realizable tables satisfying the original measurement inequalities.
 Assume at least one remains. The stage is forced exactly when the
 joint test succeeds for every table. Apply the interval test to the
 union of their families.
-The individual size bounds add. The [argument in §10.2](https://certxiv.org/abs/certxiv:2612.00233v1)
+The individual size bounds add. The [argument in §10.2](https://certxiv.org/abs/certxiv:2612.00235v1)
 does not give a single-table bound for this union. See also the
 [direct bounds for uncertain readings](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=20).
 
 **The whole filtration.** For one exact table and a fixed diagonal
-metric, [§11](https://certxiv.org/abs/certxiv:2612.00233v1) gives three
+metric, [§11](https://certxiv.org/abs/certxiv:2612.00235v1) gives three
 equivalent conditions.
 
 1. All compatible lattices have the same canonical flag of spans.

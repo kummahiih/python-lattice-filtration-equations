@@ -2,7 +2,7 @@
 
 [Coordinate excess entropy](coordinate-excess-entropy.md) · [Structural recovery](structural-recovery.md)
 
-[Published paper (v1)](https://certxiv.org/abs/certxiv:2612.00231v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf) · [Proofs and sources](../paper/README.md#which-canonical-lattice-stages-are-forced-by-coordinate-observations) · [Matroid follow-up](https://certxiv.org/abs/certxiv:2612.00232v1) · [Finite price certificates](https://certxiv.org/abs/certxiv:2612.00233v1)
+[Published paper (v1)](https://certxiv.org/abs/certxiv:2612.00231v1) · [PDF](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf) · [Proofs and sources](../paper/README.md#which-canonical-lattice-stages-are-forced-by-coordinate-observations) · [Matroid follow-up](https://certxiv.org/abs/certxiv:2612.00232v1) · [Finite price certificates](https://certxiv.org/abs/certxiv:2612.00235v1)
 
 [Pages 2–3](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=2) define index, covolume and slope. The two plots on [page 3](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=3) show why a line can be a stage in one plane lattice and absent in another.
 
@@ -137,6 +137,6 @@ If every separately possible pair passes this test, we can optimize the two slop
 
 ## How many prices suffice?
 
-[Section 9.1 of the price paper](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22) returns to the two disjoint intervals above. One price cannot lie in both. Their two midpoints cover every realization and give the largest possible margin from a tie. The [general test](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=2) finds the shortest list by counting how many required intervals can be pairwise disjoint. See the [proofs and claim map](../paper/README.md#finite-price-certificates-for-canonical-lattice-stages).
+[Section 9.1 of the price paper](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=22) returns to the two disjoint intervals above. One price cannot lie in both. Their two midpoints cover every realization and give the largest possible margin from a tie. The [general test](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=2) finds the shortest list by counting how many required intervals can be pairwise disjoint. See the [proofs and claim map](../paper/README.md#finite-price-certificates-for-canonical-lattice-stages).
 
 Run `python -m doctest doc/forced-stages.md` to check the integer comparisons. See the [first paper’s verification record](../paper/README.md#which-canonical-lattice-stages-are-forced-by-coordinate-observations) and the [follow-up’s verification record](../paper/README.md#when-can-matroid-representations-be-combined-freely) for the Lean proofs and their scope.

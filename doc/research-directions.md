@@ -32,7 +32,11 @@ Euclidean polygon cannot improve the first worst-case bound.
 have identical individual sensitivities but different joint losses.
 The [executable hierarchy](neural-compression.md#test-the-pruning-algorithm)
 uses the flag to propose groups and checks their refitted losses before
-replacing any segment of the score order.
+replacing any segment of the score order. The
+[two-pass guard](neural-compression.md#which-improvements-can-coexist)
+finds every attainable improvement simultaneously when each rank has
+just these two options. The proof uses the fact that both sequences
+are nested and the score path always remains available.
 
 The [slope gap](neural-compression.md#how-much-does-a-slope-gap-buy)
 and [output directions](neural-compression.md#what-changes-with-the-output-directions)
@@ -64,7 +68,7 @@ synthesis. Each Lean link opens the exact revision checked by certXiv.
 | What survives a fixed view? | [Coordinate excess entropy and the canonical filtration of a Euclidean lattice](https://certxiv.org/abs/certxiv:2612.00225v2) (v2) | [Lean `f4066069`](https://github.com/kummahiih/coordinate-excess-entropy-lean/tree/f40660697751965c05fb87b21e1d7a5692984894) |
 | Which stages must occur? | [Which canonical lattice stages are forced by coordinate observations?](https://certxiv.org/abs/certxiv:2612.00231v1) (v1) | [Lean `19861543`](https://github.com/kummahiih/forced-lattice-stages-lean/tree/19861543b5d62e126016d1eae1be91f22d27f166) |
 | Which pairs can occur together? | [When can matroid representations be combined freely?](https://certxiv.org/abs/certxiv:2612.00232v1) (v1) | [Lean `f3bd9178`](https://github.com/kummahiih/matroid-representation-compatibility-lean/tree/f3bd9178f178acb9d3b33167e50b8a9e759ba8e1) |
-| How many prices suffice? | [Finite price certificates for canonical lattice stages](https://certxiv.org/abs/certxiv:2612.00233v1) (v1) | [Lean `9cc25730`](https://github.com/kummahiih/lattice-stage-price-certificates-lean/tree/9cc25730768f540dcaecfee4206e2d78d1450c36) |
+| How many prices suffice? | [Finite price certificates for canonical lattice stages](https://certxiv.org/abs/certxiv:2612.00235v1) (v1) | [Lean `d81802fc`](https://github.com/kummahiih/lattice-stage-price-certificates-lean/tree/d81802fcf7cdda21e3b9ec4effc7276d638861f3) |
 
 The [publication index](../paper/README.md#sources-and-examples) links the
 PDFs, claim evidence and replay reports. The reports identify the Lean
@@ -98,14 +102,14 @@ for earlier work.
    covolume minus price times rank. In a given lattice, every price
    strictly between the two slopes singles out the stage. One list
    chosen from the readings and the metric must hit every such open
-   interval. [Theorem 1.1](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=2)
+   interval. [Theorem 1.1](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=2)
    gives the minimum list size. It equals the largest number of
    pairwise disjoint intervals.
 
 A **rectangle** groups left and right choices for which every pairing
 is compatible. Describing the full relation and finding prices for
 pairs already known to be compatible are different tasks. In the
-[worked example](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22),
+[worked example](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=22),
 the first task needs **81 rectangles**. The second needs **two prices**.
 The [general recovery note](structural-recovery.md#prices-for-a-forced-stage)
 also explains how far the prices can stay from a tie.
@@ -113,7 +117,7 @@ also explains how far the prices can stay from a tie.
 ### Open questions
 
 - **Price lists.** The readings determine the order of the finite
-  group shared by the two sides of a cut. [Theorem 1.2](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=3)
+  group shared by the two sides of a cut. [Theorem 1.2](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=3)
   bounds the list size by this order alone. For [squarefree orders](forced-stages.md#when-does-the-distinction-matter)
   one price suffices. For other orders, how large can the shortest
   list be?
