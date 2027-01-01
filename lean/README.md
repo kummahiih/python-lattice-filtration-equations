@@ -2223,3 +2223,111 @@ including `New.Data.index_full_source` and `New.Data.selected_inequality`.
 It used [`Matrix.fromBlocks`](https://github.com/kummahiih/grh-lean-selected-rank/blob/60678d248a979b33d2c01153b40fb407c83b4549/proofs/RelativeIndex.lean#L20)
 in the selection proof. The local arithmetic estimates, stability and
 common-vector argument remain written deductions.
+
+<a name="neural-compression"></a>
+
+## CCXXVIII — Neural network compression
+
+[Chapter](../doc/neural-compression.md) · [Pruning algorithm](../doc/neural-compression.md#test-the-pruning-algorithm) · [Python checks](../tests/test_neural_pruning.py)
+
+The Lean entry point imports the following modules. They use finite
+lists, functions and ordered fields. The hypotheses mark the boundary
+between a geometric construction in the chapter and the deductions
+checked by Lean. In particular there is no formalization here of the
+spectral theorem, Gaussian integration or the Python interpreter.
+
+### What the algorithm verifies
+
+- [NeuralAlgorithm](LatticeFiltration/NeuralAlgorithm.lean).
+  `rank_reduction` keeps the price lower bounds when we retain a minimum
+  at every rank. `hull_iff` proves the stack algorithm selects exactly
+  the strictly exposed vertices, including removal of collinear
+  interiors. `merge_prices` treats ties in independent components.
+  `merge_oracle` justifies one minimum-cost merge at fixed total rank.
+  Inputs include the log costs and component additivity. The determinant
+  recursion and the exact cross-power comparison are justified in prose.
+- [NeuralHierarchy](LatticeFiltration/NeuralHierarchy.lean).
+  `segment` identifies the acceptance test between common prefix sets.
+  `splice_chain`, `splice_le` and `retain` prove nesting, pointwise
+  comparison with the baseline and retention of a uniformly winning
+  candidate. `score_guarantee` combines the result with individual
+  scoring for every rival sublist. Sets are recorded in a common label
+  order. Both paths use the same loss function, even for an approximate
+  proposal. `splice_reject` and `splice_sharp` give the matching
+  lower bound when the two orders disagree through rank eight and
+  the stated rank-one and rank-eight loss formulas hold on a
+  one-sided interval. The determinant comparison in the chapter
+  supplies that interval.
+- [NeuralSensitivity](LatticeFiltration/NeuralSensitivity.lean).
+  `spectral_separation` proves the ordering, trace, reciprocal trace,
+  determinant comparison and loss ratio identities for the two Walsh
+  spectra. `transitive_greatest` gives the single-edge test.
+  `Blocks.unique` and `selector_separation` use the two quadratic
+  inequalities in the chapter, the two constant losses and the ability
+  to relabel the worse block as any eight-set. The chapter constructs
+  the orthonormal characters and the Gram matrices.
+
+### Theorem hypotheses and results
+
+- **Theorem 1.** [NeuralPruning](LatticeFiltration/NeuralPruning.lean)
+  encodes the endpoint comparisons and one-step Schur bounds as
+  `Endpoints`. `Layer` supplies coordinate spectral expansions of unit
+  diagonal and block spectra in the common band, with total mass equal
+  to the score sum. Loss is the inverse spectral moment.
+  `price_bounds`, `kantorovich`, `prefix_min`, `Layer.all_budgets`,
+  `Layer.score_order` and `Layer.penalized` prove the inequalities.
+  [NeuralSharpness](LatticeFiltration/NeuralSharpness.lean) proves
+  `Trial.sharp`, an equivalence for any family admitting the indicated
+  two single-mode block spectra for each sufficiently small positive
+  perturbation in `ThreeBlocks`. The Euclidean realization, full
+  polygon equality and semistability argument remain in the chapter.
+- **Theorem 2.** [NeuralGap](LatticeFiltration/NeuralGap.lean)
+  proves `metric_iff` for the two-vector order bounds and `gap_optimal`
+  for the extremum. `gap_formula` accepts nonnegative square roots
+  satisfying their defining equations. `score_exchange` and `layer_gap`
+  use the spectral model and supplied dual tests. `gap_sharp` needs a
+  family realizing arbitrarily close tests. Constructing the dual
+  vectors from the layer and realizing the asymptotic family are written
+  steps. [NeuralOrthogonal](LatticeFiltration/NeuralOrthogonal.lean)
+  proves `all_budgets` with the orthogonal spectral moment identity,
+  `threshold_iff_cubic` for the exact maximum and `spectral_exact`
+  from trace and increment data. `pair_sharp` and `threshold_necessary`
+  use the pair losses and a family approaching the extremal increment.
+- **Theorem 3.** [NeuralSigns](LatticeFiltration/NeuralSigns.lean).
+  `diagonal_signs` uses diagonal entries, pair minors and products on
+  chordless cycles. Deriving these products by determinant expansion
+  is external. Given inverse identities and the signed quadratic form,
+  `Inverses.support_iff`, `form_iff`, `Inverses.recover_iff` and
+  `Inverses.identifiable_iff` give the graph and recovery tests.
+  `Inverses.answer_bound` counts binary answers given visible edges
+  and a chosen set of free signs anchored in each component.
+- **Theorem 4.** [NeuralCalibration](LatticeFiltration/NeuralCalibration.lean).
+  `sandwich` and `entry_bounds` use greatest winners and nested
+  increment errors. `stable` and `persistence_iff` prove the price
+  test, assuming for necessity one allowed perturbation attaining
+  both opposite shifts. `refit`, `measured_order` and `measured_fit`
+  compare losses given the multiplicative comparisons. `sample_budget`
+  checks the last inequality after the fourth-moment calculation and
+  Markov bound.
+- **Theorem 5.** [NeuralPrecision](LatticeFiltration/NeuralPrecision.lean).
+  `threshold_exists` and `optimal_polygon` prove the allocation and
+  polygon comparison at all integer ranks from sorted labels, subset
+  bounds and equality at the original vertices. `full_polygon` uses
+  projected ranks, the semistability bounds and scaling data.
+  `precision_lower` and `precision_upper` take the appropriate log
+  pivot sums, convex support, deviation and endpoint data. The
+  exponential identities and nearest-plane cell calculation are
+  separate analytic arguments.
+
+Build and replay these modules from the project root.
+
+```bash
+lake build
+for module in Algorithm Hierarchy Sensitivity Pruning Sharpness Gap Orthogonal Signs Calibration Precision
+do
+  lake env leanchecker -v "LatticeFiltration.Neural$module" || exit 1
+done
+```
+
+Run the [independent Python checks](../doc/neural-compression.md#verification)
+separately. No runtime bridge is required.

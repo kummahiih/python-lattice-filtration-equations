@@ -375,3 +375,9 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      the two price intervals on [page 5 of the published paper](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=5).
      See [why the two midpoints suffice](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22) for every compatible lattice.
      Run `python -m doctest doc/forced-stages.md` to check both gap signs.
+
+228. [CCXXVIII — Canonical lattice filtrations and neural network compression](../neural-compression.md)
+     Compare the coordinate flag, individual scores, the guarded hierarchy
+     and the exact optimum. Run the [pruning module](../../src/lattice_filtration_equations/neural_pruning.py)
+     with `python -m lattice_filtration_equations.neural_pruning --budget 8`.
+     See the [proof map](../../lean/README.md#neural-compression).

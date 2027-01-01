@@ -51,6 +51,10 @@ C(L0) * C(L1) * C(L2)
 
 When we can measure only some sections of a lattice or some windows of a sequence, which stages can we recover? How much error can those conclusions tolerate?
 
+**[CCXXVIII — Canonical lattice filtrations and neural network compression](doc/neural-compression.md)**
+
+[Test the pruning algorithm](doc/neural-compression.md#test-the-pruning-algorithm) against individual scores and optimal subsets. It uses the lattice to propose groups and guards against higher refitted loss at every budget. [Lean proof scope](lean/README.md#neural-compression)
+
 **[From excess entropy to finite price certificates](doc/research-directions.md#from-excess-entropy-to-finite-price-certificates)**
 
 The four papers trace what a partial view can reveal. [Chapter CCXXVI](doc/coordinate-excess-entropy.md) shows how much information survives across time. In [Chapter CCXXVII](doc/forced-stages.md), seven readings force a plane to occur in every compatible lattice, yet they leave an earlier line undecided.

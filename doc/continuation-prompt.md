@@ -1,5 +1,34 @@
 # Research continuation prompt
 
+## Neural network compression
+
+**1 January 2027.** [CCXXVIII](neural-compression.md) compares
+refitted linear layers at equal deletion budgets. The exact supremum
+for the coordinate flag, including the [gap dependence](neural-compression.md#how-much-does-a-slope-gap-buy),
+already holds when both polygons agree. Keep the second moment,
+marked channels, normalization and freedom to refit explicit.
+
+Start with the [runnable benchmark](neural-compression.md#test-the-pruning-algorithm)
+and [Lean proof map](../lean/README.md#neural-compression).
+The guarded hierarchy preserves the score bound at all budgets.
+Changing the proposal to a block approximation preserves that comparison
+only because the guard still evaluates the full supplied moment.
+The small-instance optimum is a separate benchmark.
+
+For a new theorem, fix $K\ge1$ and bound the worst over layers with
+$\kappa(Q)\le K$ of the best single ordering's maximum loss ratio
+over all positive budgets. [The known bounds](neural-compression.md#a-single-hierarchy-for-every-budget)
+are linear in $K$ as it grows. Can one beat the leading constant
+from sorting individual scores? Allow the ordering to inspect both
+the signed Gram and the outputs. Then restrict the observations using
+[the sign test](neural-compression.md#which-observations-suffice).
+
+Alternatively, start from [the polygon allocation](neural-compression.md#spending-precision-on-lattice-directions)
+and specify a finite code, a source or bounded target set, and what
+the decoder knows. Charge for overload and side information before
+comparing with a rate-distortion curve. Check subsequent work and
+[primary sources](../neighbors.md#neural-network-compression) first.
+
 ## Which observations determine a canonical filtration?
 
 **31 December 2026.** The [four papers and their verification records](research-directions.md#papers-and-verification)
