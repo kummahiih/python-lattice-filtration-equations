@@ -7,6 +7,11 @@ different question.
 
 [General theorems on recovery from observations](#recovering-a-filtration-from-observations) · [Excess entropy](#excess-entropy-and-observation-lattices) · [Neural network compression](#neural-network-compression)
 
+The separate [OpenAI Math reading list](doc/openai-math-neighbors.md)
+pairs individual manuscript passages with the lattice problems they
+can address. Start with the [exact slope gap for a chain of index changes](doc/openai-math-neighbors.md#389-which-stages-survive-every-chain)
+or the [rank of a membership matrix](doc/openai-math-neighbors.md#382-how-much-rank-crosses-a-cut).
+
 ## AI-assisted lattice research with Lean proofs
 
 **24 December 2026.** [Coverage map, four runnable comparisons and priorities](doc/lean-lattice-coverage.md)
