@@ -2236,6 +2236,33 @@ between a geometric construction in the chapter and the deductions
 checked by Lean. In particular there is no formalization here of the
 spectral theorem, Gaussian integration or the Python interpreter.
 
+### Grouped pruning
+
+The [paper](../paper/neural-pruning/README.md) and [independent Lean replay](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/proof)
+start from finite input columns, weights, a map to groups, scales and
+a positive rank unit. The input column identifiers are distinct.
+
+- [NeuralVolume](LatticeFiltration/NeuralVolume.lean) proves
+  submodularity of the pivot sum for a nondecreasing logarithmic map on
+  positives. Scaled leave-one-out squared residuals must be positive.
+  The determinant interpretation and the choice of column norms as
+  scales remain mathematical arguments in the paper.
+- [NeuralGroupFlag](LatticeFiltration/NeuralGroupFlag.lean) proves
+  exposed set selection and nesting, including conditional perturbation
+  tests. [NeuralRefinement](LatticeFiltration/NeuralRefinement.lean)
+  constructs the two orders. [NeuralBuckets](LatticeFiltration/NeuralBuckets.lean)
+  enumerates all masks and checks the rank buckets.
+- [NeuralRefit](LatticeFiltration/NeuralRefit.lean) constructs least-squares
+  fits even with dependent columns. `guarded_orders` gives a nested
+  path and compares its fit with every fit on the baseline retained set.
+  [NeuralCertified.prune](LatticeFiltration/NeuralCertified.lean)
+  combines this with the two computed orders at every deletion budget.
+- [NeuralTransfer](LatticeFiltration/NeuralTransfer.lean) proves rigidity
+  for a uniquely greedy path and a held-out bound conditional on a
+  two-sided design comparison. [NeuralCost](LatticeFiltration/NeuralCost.lean)
+  counts operations under the paper's stated models. These exclude
+  library optimizations, floating-point agreement and prediction accuracy.
+
 ### What the algorithm verifies
 
 - [NeuralAlgorithm](LatticeFiltration/NeuralAlgorithm.lean).

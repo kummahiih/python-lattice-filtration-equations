@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,microtype,fancyhdr,pgfplots}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F43}
+\definecolor{teal}{HTML}{006862}
+\definecolor{rust}{HTML}{AC421F}
+\definecolor{faint}{HTML}{DBE4E6}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Pauli Rikula},
+ pdftitle={Can a lattice filtration improve channel pruning?},
+ pdfsubject={A verified guard for nested least-squares pruning and a held-out CNN test}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} LATTICE FILTRATIONS \enspace / \enspace CHANNEL PRUNING}
+\fancyhead[R]{\small\sffamily\color{ink} WORKING DRAFT \enspace 01 JAN 2027}
+\fancyfoot[L]{\small\sffamily\color{ink} Finite-sample guarantees and a pretrained CNN}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\st}{^{\mathsf T}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\proofend}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\newcounter{instruction}
+\newcommand{\kw}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\al}[2]{\stepcounter{instruction}{\color{teal}\sffamily\scriptsize\theinstruction}&\hspace*{#1em}#2\\}
+\newenvironment{algorithmblock}[2]{%
+\par\smallskip\begingroup\small\setcounter{instruction}{0}%
+\noindent\textbf{\sffamily\color{ink}Algorithm #1\enspace #2}\par\nobreak
+\noindent\renewcommand{\arraystretch}{1.03}%
+\begin{tabular}{@{}r@{\quad}p{\dimexpr\linewidth-2.2em\relax}@{}}\toprule
+}{\bottomrule\end{tabular}\par\endgroup}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Can a lattice filtration improve\\channel pruning?\par}
+\vspace{2mm}
+{\sffamily\large\color{teal}A verified guard for nested least-squares refits\par}
+{\sffamily\large Pauli Rikula}\enspace $\cdot$ \enspace
+{\small 1 January 2027 \enspace $\cdot$ \enspace Working manuscript}\par
+\medskip
+\begin{minipage}{.98\linewidth}
+\small\textbf{Abstract.}
+When a group of features spans a small volume, can a neural layer
+discard the group without a large change in its output?
+We construct two deletion paths, one from exposed coordinate sections
+and one from refitted singleton losses. We switch paths only between
+common prefix sets. The resulting order has no larger calibration loss
+than the singleton order at any budget. We prove that every nested
+rule with this guarantee must preserve a strictly greedy baseline.
+We formalize selection, refitting, the guard and operation counts in Lean.
+On a frozen MNIST classifier, the guard returned the singleton order in
+all five calibration runs. At half width the mean held-out squared
+logit error was 29.946 for the filtration and 20.935 for the baseline.
+The formal guarantee applies to the fitted layer on its calibration design.
+\end{minipage}
+
+\sect{Two ways to order a layer}
+For a linear layer $y=Wx$, let $W\in\R^{m\times d}$ be fixed and partition the $d=bn$ inputs
+into $n$ labelled groups of $b$ columns. A bias, if present, stays fixed.
+Let $X$ have one observation per row, with any normalization absorbed in
+the rows. Put $H=X\st X$. Write $J(A)$ for the columns in a set $A$
+of groups and $T$ for their complement. At budget $r=|A|$ the loss is
+\[
+  \calL(A)=\min_V\ \norm{XW\st-X_T V\st}_F^2 .
+\]
+Here $\|B\|_F^2=\sum_{ij} B_{ij}^2$, $X_T$ retains the columns in $T$
+and $V$ has $|T|$ input columns. The \emph{calibration design} $X$ contains
+the samples used to choose deletions and fit $V$. A held-out design uses
+new samples with the fitted weights fixed. A nested path deletes one
+additional group per step. Only the sets must be nested. Every surviving
+coefficient can be fitted again at every step.
+
+Throughout, \emph{path rank} $r$ counts deleted groups. The corresponding
+lattice rank is $br$. Matrix rank has its usual linear algebra meaning.
+
+The \textbf{score order} $S$ sorts $\calL(\{i\})$ increasingly.
+This charges each group for what the other groups cannot predict.
+The \textbf{flag order} $F$ sorts by the price at which a group enters
+a minimum log-covolume section. It can put several groups at the
+same price. We break ties in either order by increasing label.
+Use $F_r,S_r$ for the sets of the first $r$ labels.
+
+\topic{Position relative to prior work.}
+The flag uses the classical principal partition of a submodular
+function \cite{fujishige2009}. This partition collects labels entering at
+the same critical price. El Halabi, Srinivas and Lacoste-Julien
+study structured selection with refitting and demonstrate the importance
+of matching refits across methods \cite{elhalabi2022}. ZipLM uses
+inverse Hessian blocks and updates them after each removal
+\cite{ziplm2023}. We use a static ordering as the main reference and
+also measure a greedy update. Our question concerns an entire nested
+path and the cost of insisting on a comparison at every rank.
+
+\newpage
+\sect{From marked sections to executable orders}
+
+\topic{The marked lattice.}
+Assume the Gram matrix $H=X\st X$ is positive definite, meaning
+$a\st Ha>0$ for every nonzero $a$. Let $D$ be diagonal with
+$D_{ii}=\norm{W_{:i}}_2>0$. Write $Z=XD$. Its columns $z_i$ are
+independent. The lattice $Z\mathbb Z^d$ consists of their integer
+combinations. The \emph{marking} records this basis and its group labels.
+A mask $A$ selects whole groups. The lattice in the real span of $Z_{J(A)}$
+consists exactly of their integer combinations, by uniqueness of basis
+coordinates. This is a saturated section.
+
+The \emph{covolume} is the volume in that span of a basis parallelepiped.
+Its square is the determinant of the matrix of pairwise inner products.
+The section cost is its natural logarithm,
+\[
+ G=DHD,\qquad C(A)=\tfrac12\ln\det G_{J(A),J(A)},\qquad C(\varnothing)=0.
+\]
+We optimize over marked group sections. Arbitrary sublattices are outside
+this admissible family.
+
+\topic{Exposure and the filtration.}
+A \emph{stage} is the unique minimizer of $C(A)-\lambda b|A|$ for
+some real price $\lambda$. Its point $(b|A|,C(A))$ is a vertex of the
+lower convex hull of all mask points, the coordinate polygon for these
+groups. The slope of an edge is the price at which its endpoints tie.
+We omit points strictly inside edges. The nested list of exposed masks
+is the \emph{filtration}. Algorithm 1 refines it into an order.
+
+\topic{Volume from prediction.}
+Adding a column $z_i$ of $XD$ after predictors $B$ multiplies the
+squared volume by $p_i(B)=\min_a\norm{z_i-Z_B a}^2$, with $Z=XD$.
+Indeed subtract its projection, a triangular column operation of unit
+determinant, and take the determinant of the resulting block diagonal
+Gram. Additional predictors only lower the minimum by zero extension.
+Adding the same new columns to nested predictors and summing
+$\tfrac12\ln p_i$ therefore gives diminishing increments. In particular
+$C$ is submodular on the group masks.
+
+In symbols, submodularity means
+$C(A)+C(B)\ge C(A\cap B)+C(A\cup B)$. Apply diminishing increments to
+the labels of $B\setminus A$ starting at $A\cap B$ and at $A$ to obtain it.
+
+\topic{Proposition 1 (exposed sets).}
+The rank-minimum stack selects exactly the strictly price-exposed masks.
+They are strictly nested and the flag order visits each at its rank.
+
+\textit{Proof.}
+For a fixed price only the least cost at a given rank matters.
+Removing a middle point on or above its chord preserves every strict
+winner. Each remaining vertex admits a strict supporting price between
+its incident slopes, using a half-line at either end. To recover the
+labels, suppose two distinct sets of the same rank minimize at that
+price. Submodularity forces their intersection and union to minimize
+too, contradicting strict exposure of the rank. This also explains why
+an arbitrary choice among tied rank witnesses is harmless.
+
+For winners $A,B$ at $\lambda<\mu$, compete with $A\cap B$ and
+$A\cup B$, respectively. Adding the two optimality inequalities and
+using submodularity gives $(\mu-\lambda)b|A\setminus B|\le0$.
+Hence $A\subseteq B$. Sorting labels by the number of stages missing
+them places every member of a stage before every nonmember.\proofend
+
+\topic{Numerical separation.}
+If every computed cost differs from its true value by at most
+$\epsilon$, a measured best-to-second gap above $2\epsilon$ fixes a
+rank witness. A chord is a convex combination of two ordinates, so
+its difference from an interior ordinate changes by at most
+$2\epsilon$. These tests require an independent error bound.
+
+\newpage
+\sect{Pseudocode for one nested hierarchy}
+
+\textbf{Input.} A design $X$, weights $W$, ordered labels, equal-size groups
+and a set $\mathcal B\subseteq\{0,\ldots,n\}$ of budgets to export.
+Use the full-rank and positive-scale assumptions of Section 2 for the flag.
+An order $Q$ is a list. $Q_r$ is the \emph{set} of its first $r$ entries.
+Matrix indices start at one. List slices $Q[a:c]$ start at zero
+and exclude position $c$.
+
+\begin{algorithmblock}{1}{Construct the two orders}
+\al{0}{Form $H=X\st X$, $D$ and $G=DHD$. Set $c[0\ldots n]\gets+\infty$.}
+\al{0}{\kw{for each} subset $A$ of the group labels \kw{do}}
+\al{1}{$r\gets |A|$. Compute $v\gets C(A)$, using $v=0$ for the empty mask.}
+\al{1}{\kw{if} $v<c[r]$ \kw{then} store $c[r]\gets v$ and witness $M[r]\gets A$.}
+\al{0}{$K\gets[\,]$. Define $s(a,h)=(c[h]-c[a])/(b(h-a))$ for $a<h$.}
+\al{0}{\kw{for} $r=0,\ldots,n$ \kw{do}}
+\al{1}{\kw{while} $K$ has last two ranks $a,h$ and $s(a,h)\ge s(h,r)$ \kw{do} pop $h$.}
+\al{1}{Push $r$ onto $K$.}
+\al{0}{$F\gets[\,]$. For adjacent $a,h$ in $K$, append $M[h]\setminus M[a]$ in label order.}
+\al{0}{$S\gets$ labels sorted increasingly by $(\calL(\{i\}),i)$.}
+\al{0}{\kw{return} $F,S$ and the list of masks $M[r]$ for $r$ in $K$.}
+\end{algorithmblock}
+
+\begin{algorithmblock}{2}{Guard between common prefix sets}
+\al{0}{$f\gets\mathrm{Curve}(F)$, $s\gets\mathrm{Curve}(S)$, $P\gets[\,]$, $a\gets0$.}
+\al{0}{\kw{for} $c=1,\ldots,n$ \kw{do}}
+\al{1}{\kw{if} $F_c=S_c$ \kw{then}}
+\al{2}{\kw{if} $f[r]\le s[r]$ for every $a<r<c$ \kw{then} append $F[a:c]$ to $P$.}
+\al{2}{\kw{else} append $S[a:c]$ to $P$.}
+\al{2}{$a\gets c$.}
+\al{0}{\kw{for each} $r\in\mathcal B$ \kw{do} refit on the complement of $J(P_r)$ and save $V_r$.}
+\al{0}{\kw{return} $P$ and the requested refits. Test all ranks even for sparse $\mathcal B$.}
+\end{algorithmblock}
+
+\begin{algorithmblock}{3}{Curve$(Q)$ by reverse elimination}
+\al{0}{Permute $H$ and $W\st W$ on both axes to group order $Q$. Call them $R$ and $B$.}
+\al{0}{$e[0]\gets0$. \kw{For} $j=d,d-1,\ldots,1$ \kw{do}}
+\al{1}{\kw{if} $b$ divides $j$ \kw{then} $e[j/b]\gets\sum_{u,v=1}^j B_{uv}R_{uv}$.}
+\al{1}{\kw{if} $R_{jj}\ne0$ \kw{then} for $u,v<j$ set $R_{uv}\gets R_{uv}-R_{uj}R_{jv}/R_{jj}$.}
+\al{1}{Discard row and column $j$ even when the pivot vanishes.}
+\al{0}{\kw{return} $e$ with $e[r]=\calL(Q_r)$.}
+\end{algorithmblock}
+
+\begin{algorithmblock}{4}{Refit on retained columns $T$, including singular designs}
+\al{0}{$U\gets[\,]$. For each column position $j$ of $X_T$ \kw{do}}
+\al{1}{$u\gets (X_T)_{:j}$, $c\gets e_j$ (unit vector in $\mathbb R^{|T|}$).}
+\al{1}{\kw{for each} $(v,h)$ in $U$ \kw{do}}
+\al{2}{$a\gets v\st u/(v\st v)$, $u\gets u-av$, $c\gets c-ah$.}
+\al{1}{\kw{if} $u\st u>0$ \kw{then} append $(u,c)$ to $U$.}
+\al{0}{\kw{return} $V\st=\sum_{(u,c)\in U} c\,u\st (XW\st)/(u\st u)$, zero for an empty sum.}
+\end{algorithmblock}
+
+For Algorithm 1, use Algorithm 4 on the complement of each singleton
+group and evaluate the residual from Section 1. When $H_{TT}$ is
+invertible, solving $H_{TT}V\st=H_{T,:}W\st$ gives the same weights.
+
+\newpage
+\sect{What a guarded hierarchy can guarantee}
+
+For a retained index list $T$ define $\Pi_T$ as orthogonal projection
+onto $\mathrm{span}(X_T)$, the closest vector in that subspace for each
+target. With $J=J(A)$ the residual is
+$(I-\Pi_T)X_J W_{:J}\st$. Thus, writing $K=H^{-1}$ in the nonsingular case,
+\[
+ \calL(A)=\tr\!\left(W_{:J}
+ (H_{JJ}-H_{JT}H_{TT}^{-1}H_{TJ}) W_{:J}\st\right)
+ =\tr\!\left(W_{:J}K_{JJ}^{-1}W_{:J}\st\right).
+\]
+Here $\tr$ sums the diagonal entries. The matrix in parentheses is the
+\emph{Schur complement}, the Gram of $X_J$ after removing its projection
+onto $X_T$. Eliminating the $T$ block in $HK=I$ shows that its product
+with $K_{JJ}$ is the identity. Empty predictors give zero projection.
+The scale matrix $D$ enters only the section prices.
+
+\topic{Why the cuts matter.}
+A cut is a budget where the two prefix sets agree, even if their orders
+differ. The cuts include zero and $n$. On the interval between consecutive
+cuts both lists add the same labels. Algorithm 2 accepts the entire
+candidate segment only if it wins or ties at every interior budget.
+
+\topic{Theorem 2 (empirical guard).}
+For any two group orders the guarded path is nested.
+At each rank its refit minimizes the calibration distortion on its own
+retained columns and costs no more than any fit on the baseline retained columns.
+
+\textit{Proof.}
+In Algorithm 4 each pair satisfies $u=X_Tc$. Subtracting projections
+gives nonzero orthogonal vectors spanning the retained columns. Thus
+$X_TV\st$ is the orthogonal projection of $XW\st$. By orthogonality the error of any other fit is the squared
+residual plus the squared difference of predictions. For Algorithm 3,
+project remaining columns away from each nonzero residual pivot. On the remaining Gram this updates $h_{jk}$ to
+$h_{jk}-h_{ji}h_{ik}/h_{ii}$ for a nonzero pivot $i$. Running the
+elimination in reverse order conditions every prefix on its suffix.
+At each group boundary the remaining matrix is the residual Gram
+(the Schur complement when the design has full rank). Its entrywise inner product with the
+corresponding block of $W\st W$ gives the loss of that prefix.
+
+Each segment starts and ends with the same sets on both paths.
+Within the segment, appending the chosen labels therefore produces
+exactly its original prefix sets. At a cut the costs agree. At every
+other rank the decision rule gives the desired inequality between
+minima. The projection argument compares with every baseline fit.\proofend
+
+\topic{Theorem 3 (rigidity).}
+If every step of a baseline uniquely minimizes the loss among
+one-group extensions of its current set, any nested path that costs
+no more at every budget agrees with it everywhere.
+
+\textit{Proof.}
+Both paths start empty. If they agree at $r$, the next set of the
+competing path extends the same prefix. Its cost cannot exceed that
+of the unique minimizing extension. Hence they also agree at $r+1$.\proofend
+
+A \emph{strictly greedy} baseline satisfies the uniqueness condition at
+every step. Static scores need only minimize the first step. If that first
+minimum is strict and $F_1\ne S_1$, the guard rejects the entire
+first segment. A later winning rank in the same segment cannot undo
+that decision. Picking the cheaper order separately at each rank is a
+different decision rule and need not yield nested sets.
+
+
+\newpage
+\sect{Transfer and computational cost}
+
+\topic{Theorem 4 (conditional transfer).}
+Let $X'$ be a second design with the same columns. Assume, for all $a$,
+\[
+  l\norm{Xa}^2\le\norm{X'a}^2\le u\norm{Xa}^2,\qquad 0<l\le u .
+\]
+Write $E'$ for distortion on $X'$ with coefficients fixed. If $P_r$
+uses its calibration fit and $V$ is any fit on $S_r$, then
+\[
+  l E'(P_r)\le u E'(S_r,V).
+\]
+If $u\calL(P_r)\le l\calL(S_r)$ then $E'(P_r)\le E'(S_r,V)$.
+
+\textit{Proof.}
+For each row extend retained coefficients by zero and take $a$ to be
+the difference from the original row. Sum the design comparison over
+outputs. Then $E'(P_r)\le u\calL(P_r)\le u\calL(S_r)$ by Theorem 2,
+and $l\calL(S_r)\le E'(S_r,V)$. Combine the inequalities.\proofend
+
+For full-rank $X$, the tight constants are the minimum and maximum
+of $\|X'a\|^2/\|Xa\|^2$ over nonzero $a$. These are the extreme generalized
+eigenvalues, obtained by diagonalizing the symmetric matrix
+$L^{-1}(X')\st X'L^{-\mathsf T}$ with $LL\st=X\st X$. This follows by the
+change of variable $v=L\st a$ in the quotient. A lost direction gives $l=0$. The test results below use no asserted population bound.
+Even an error guarantee on logits need not order classification mistakes.
+
+\topic{Proposition 5 (enumeration cost).}
+Cholesky factorization writes a positive definite matrix as $LL\st$ with
+$L$ lower triangular and positive diagonal. Hence $C$ is the sum of the
+logarithms of its diagonal entries for the selected Gram block.
+Charge one operation per scalar addition, subtraction, multiplication,
+division or square root. A fresh dense right-looking Cholesky
+factorization for every group mask costs exactly
+\[
+ T(n,b)=\frac{2^n}{24}
+ \left[b^3 n^2(n+3)+3b^2n(n+1)+2bn\right].
+\]
+This counts the stated kernel, independent of any library optimizations.
+For $n=b=16$ it is
+$54\,974\,742\,528$ operations per calibration run.
+
+\textit{Proof.}
+At remaining dimension $j$ the algorithm takes one square root, performs
+$j-1$ divisions and updates $j(j-1)/2$ entries at two operations each.
+The total at dimension $p$ is $\sum_{j=1}^p j^2=p(p+1)(2p+1)/6$.
+Across all subsets the first three moments (sums, not means) of
+$p=b|A|$ are
+\[
+ 2^n bn/2,\qquad 2^n b^2n(n+1)/4,\qquad
+ 2^n b^3n^2(n+3)/8.
+\]
+Count ordered tuples of one, two or three elements of a subset,
+splitting by how many entries coincide. Substitution gives $T$.\proofend
+
+\topic{Costs outside the kernel.}
+The reference scan streams masks, extracts dense submatrices and takes
+$2^nbn/2$ diagonal logs. The stack uses at most $2n-2$ slope
+comparisons for $n\ge1$. Each successful pop removes one point forever,
+and each incoming point causes at most one unsuccessful test. Our
+independent check uses $(n^3-n)/6$ chords. At $n=16$ these counts are
+30 at most and 680, respectively. Neither step removes the exponential
+cost of enumeration. This is specific to exhaustive search.
+Other principal partition algorithms can have different costs.
+
+\topic{Scalar alternative.}
+The rational implementation traverses a subset tree by adding indices
+in increasing order. At a nonempty mask of size $k$ it updates
+$(n-k)^2$ remaining Schur cells. Summing over the tree gives
+$n(n+1)2^n/4-n^2$ cell updates. This is $\Theta(n^2 2^n)$ arithmetic
+for a dense scalar component. Rational bit complexity can be higher.
+
+\newpage
+\sect{What was measured}
+
+\topic{Inference and calibration.}
+A \emph{logit} is a class score before normalization. Top-1 accuracy counts
+images whose largest logit selects the true label. We used the frozen
+ONNX Model Zoo MNIST-8 classifier trained in CNTK
+\cite{onnx} and the official MNIST split \cite{mnist}. Pixels were
+divided by 255. We read the checkpoint's binary32 coefficients and
+computed in binary64. The maximum absolute logit difference on the
+publisher's example was $1.45\times10^{-5}$ or less. The original model
+classified 9,890 of 10,000 test images correctly.
+
+Both convolutions use $5\times5$ kernels with two pixels of zero padding
+on each side and activation $t\mapsto\max(0,t)$. Taking maxima over
+nonoverlapping complete squares of sides 2 and 3 gives $8\times14\times14$
+then $16\times4\times4$ activations. Deleting a final feature map removes
+one filter and its 16 columns of the ten-logit classifier. We refit all
+retained classifier weights, keep the bias and freeze the surviving filters.
+At eight deletions, 3,106 of 5,994 parameters remain. Direct convolutions
+and the classifier require $786\,560-39\,360r$ multiply-accumulates
+for $r$ deletions, excluding biases, pooling and activation functions.
+These are architecture counts. Evaluation reused frozen features and
+checked physical filter removal on a small batch.
+
+\topic{Five fits on disjoint calibration data.}
+Use consecutive blocks of 4,096 training images starting at index zero,
+without labels. For a block of flattened activations $Y$, set
+\[
+ H_0=Y\st Y/4096,\quad \eta=10^{-4}\tr(H_0)/256,\qquad
+ X=\begin{bmatrix} Y/64\\ \sqrt{\eta}\,I\end{bmatrix}.
+\]
+The second block had one identically zero feature and numerical rank
+255. The other four had rank 256. We used the same
+ridge rule in every comparison, before evaluating on test data. It
+penalizes the \emph{change} in weights by $\eta\|W-\widehat W\|_F^2$,
+where $\widehat W$ fills the deleted columns with zeros.
+We fixed all classifier fits before evaluating them on the same 10,000
+test images. The reported loss is the unregularized mean squared
+Euclidean difference from the original logits, summed over ten outputs.
+Accuracy uses the true labels, solely for evaluation. Each table entry
+averages the five fits, without ensembling.
+
+\topic{Baselines.}
+Besides the flag, guard and singleton score, we sorted by the classifier
+block's Frobenius norm and by the one-group loss without compensation.
+A backward greedy path chose the next deletion of least refitted loss
+given the current set. The ranking criterion varies. Every reported
+model gets the same least-squares refit.
+
+\topic{Running the comparison.}
+Forming the moment costs $O(Nd^2)$ for $N$ calibration examples.
+A direct normal-equation fit with $p$ retained columns costs
+$O(p^3+mp^2+md^2)$ including loss evaluation. Along a path,
+$\sum_{k=0}^n(bk)^3=b^3 n^2(n+1)^2/4$. The benchmark uses these
+separate solves. Greedy tests $n(n+1)/2$ extensions before caching.
+For two prespecified orders Algorithm 3 precomputes $W\st W$
+and sweeps each order in reverse. Each sweep costs
+$3\sum_{j=0}^{d-1} j^2+2b^2\sum_{r=1}^n r^2$ operations for Schur
+updates and group-boundary contractions, or $17\,444\,992$ here.
+We charge one product, division and subtraction per Schur cell
+and a multiply and add per contraction cell, including the first.
+This counts loss paths, excluding construction of deployable weights.
+The streaming search and sweeps use $O(d^2)$ workspace apart from
+inputs, output matrices and saved fits. The Lean specification instead
+materializes rank buckets. Its run time is outside this cost model.
+
+\newpage
+\sect{Held-out results}
+
+\textbf{The guard returned the score order in all five runs.}
+With labels starting at zero, the flag deleted group 3 first and the
+score chose 12. The next cut was rank 16 once and rank 14 four times.
+The flag lost on calibration at rank one and on each separate final
+segment at rank 15. The guard rejected all nine segments.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Mean squared logit error}&\multicolumn{3}{c}{Top-1 accuracy (\%)}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Removed & Share & Flag & Guard & Score & Flag & Guard & Score\\
+\midrule
+0 & 0\% & 0 & 0 & 0 &98.900&98.900&98.900\\
+2 & 12.5\% &5.296&2.316&2.316&98.858&98.802&98.802\\
+4 & 25\% &10.508&6.212&6.212&98.684&98.820&98.820\\
+6 & 37.5\% &15.783&12.943&12.943&98.498&98.580&98.580\\
+8 & 50\% &29.946&20.935&20.935&98.248&98.380&98.380\\
+10 & 62.5\% &49.199&45.801&45.801&97.612&97.372&97.372\\
+12 & 75\% &96.838&82.413&82.413&94.920&95.518&95.518\\
+14 & 87.5\% &203.491&194.983&194.983&86.700&87.302&87.302\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.99\linewidth,height=5.1cm,xmin=.6,xmax=15.4,ymin=-20,ymax=40,
+ axis lines=left,axis line style={color=ink!65},tick label style={font=\small},
+ xlabel={Feature maps removed},ylabel={Error minus score},
+ label style={font=\small\sffamily},grid=major,grid style={faint},xtick={1,...,15},
+ legend style={at={(.02,.96)},anchor=north west,draw=none,font=\small\sffamily},
+ legend columns=3]
+\addplot[teal,dashed,very thick] coordinates {(1,0)(15,0)};
+\addlegendentry{Guard}
+\addplot[rust,thick,mark=*,mark size=1.8pt] coordinates {(1,0.5241) (2,2.9805) (3,3.9804) (4,4.2968) (5,4.3875) (6,2.8400) (7,4.0311) (8,9.0108) (9,14.2842) (10,3.3977) (11,0.4883) (12,14.4251) (13,28.4147) (14,8.5079) (15,29.0623)};
+\addlegendentry{Flag}
+\addplot[ink,thick,mark=square*,mark size=1.6pt] coordinates {(1,0.0000) (2,0.0000) (3,0.0000) (4,0.0000) (5,0.0000) (6,-0.9232) (7,-0.6001) (8,0.0591) (9,0.0000) (10,-8.7254) (11,-10.1900) (12,-6.5047) (13,-5.2823) (14,-16.0958) (15,9.6711)};
+\addlegendentry{Greedy}
+\end{axis}
+\end{tikzpicture}
+
+{\small\itshape Differences in held-out squared error at all interior budgets.
+Below zero favors the alternative.}
+\end{center}
+
+\topic{Exposure and uncertainty.}
+Across the 40 interior stage occurrences, where order within an edge
+cannot affect the set, the flag had higher held-out squared error 36
+times and tied four times. In each nontrivial rank bucket the runner-up
+half-log cost exceeded the best by at least 0.0543. The smallest absolute strict-chord
+margin was above 0.0015. These are diagnostics, without a validated
+roundoff bound. Rank eight was exposed in every run.
+There the paired flag-minus-score error was $9.011$ with image
+standard error $0.204$. The accuracy difference was $-0.132$
+percentage points with standard error $0.101$. We averaged within
+each test image across fits before computing sample standard deviations
+divided by 100. These conditional summaries do not treat the five uses
+of the same test set as independent trials.
+
+\topic{Other rankings.}
+At half width the magnitude, uncompensated and greedy rankings gave
+errors $22.483$, $23.518$ and $20.994$. At 75\% removal greedy gave
+$75.909$ with $95.948\%$ accuracy. At ten deletions the flag had higher
+accuracy than static scoring despite higher error. Neither metric
+alone fully describes the downstream behavior.
+
+\topic{How much does Theorem 4 tell us?}
+After fitting, the test moment relative to each regularized calibration
+moment gave estimated generalized eigenvalue ratios $u/l$ of
+140.72, 16.53, 16.00, 39.82 and 12.81. These bounds are loose. Identical
+sets and fits explain the guard's equality with the baseline.
+The reverse sweep agreed with the 510 direct calibration solves
+across six paths, 17 budgets and five blocks.
+
+\newpage
+\sect{A direct test of the scalar algorithm}
+
+The first pooling layer permits a second experiment using the scalar
+algorithm with exact arithmetic. We stack the 25 offsets of the 16
+next-layer kernels as a $400\times8$ matrix and pool the first
+calibration block's input sites into one $8\times8$ moment. We convert
+the resulting binary64 entries and the checkpoint weights to their
+exact rational values. We apply no damping here. This probe fits each
+offset contribution against the local eight-vector. It omits cross-site
+terms in the squared convolution error. The calibration oracle enumerates
+all 256 masks for this \emph{local} objective. Its ranking need not
+minimize final logit error. We evaluate the actual reassembled CNN.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Local calibration loss}&\multicolumn{3}{c}{Held-out accuracy (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Removed & Flag & Score & Oracle & Flag & Score & Oracle\\
+\midrule
+1 &0.420&0.420&0.420&98.89&98.89&98.89\\
+2 &2.349&2.349&0.902&98.40&98.40&98.74\\
+3 &4.280&2.874&1.692&97.63&98.32&98.51\\
+4 &5.917&8.454&4.380&95.71&94.55&97.37\\
+5 &14.386&12.829&7.894&79.28&83.67&89.39\\
+6 &18.994&18.994&13.219&57.66&57.66&49.03\\
+7 &28.231&28.231&23.793&41.78&41.78&40.94\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here too the guard matched the score path. At four deletions the flag
+improved local calibration loss and accuracy. Yet the flag's held-out
+logit error was $168.375$ against $150.186$ for scoring. Rank four was
+inside an edge spanning ranks two to six. Higher local calibration
+loss at ranks three and five vetoed the rank-four gain.
+
+\topic{Tracing the decision at rank four.}
+On these eight maps, Algorithm 1 returned
+\[
+  F=(4,5,0,2,3,7,1,6),\qquad S=(4,5,7,3,2,0,1,6).
+\]
+The two prefix sets agree at ranks $0,1,2,6,7,8$. Between ranks two
+and six, the flag proposes $(0,2,3,7)$ in place of $(7,3,2,0)$.
+At three deletions its loss of $4.280$ exceeds $2.874$, so Algorithm 2
+keeps the score segment. Choosing the better rank-four mask separately
+would restore map 7, already deleted at rank three by the score path.
+That change would violate nesting.
+
+\topic{Interpreting the comparison.}
+The flag uses a volume computed from the design and the individual column
+norms. It discards the relative directions of the output columns.
+The contraction in Algorithm 3 retains these directions through
+$(W\st W)_{ij}=\langle W_{:i},W_{:j}\rangle$. Holding each column norm fixed
+can change the cross terms of the loss without changing a single flag
+price. The guard tests the actual fitted loss to recover this information.
+The experiment distinguishes three questions. A mask can win on the local
+objective, lose on logits, and still improve the number of correct labels.
+It need not belong to a nested path that passes the guard.
+
+\topic{Conclusion.}
+For this classifier the extra determinant search did not improve
+the guarded output. Testing proposals with more common prefix sets
+could reveal which gains survive a nested guard. Theorem 3 limits any
+such approach against a strictly greedy comparator. Another network,
+a different grouping or task-aware refitting requires a fresh evaluation.
+
+\newpage
+\sect{Formal statements and reproducibility}
+
+\topic{What the proofs take as input.}
+The formalization works over a linearly ordered field with exact
+comparisons. It uses finite lists of observations, distinct column
+identifiers, output indices and a map from columns to group labels.
+A positive rank unit $w$ assigns rank $w|A|$ to a mask $A$. For this
+paper $w=b$. For each scaled column $z_i$ the residual after projecting
+on all other scaled columns must have positive squared length. The
+logarithmic map $\phi$ on positive arguments obeys
+\[
+  0<a\le b\Rightarrow\phi(a)\le\phi(b),\qquad
+  \phi(ab)=\phi(a)+\phi(b)\quad(a,b>0).
+\]
+In the real instance $\phi(a)=\tfrac12\ln a$. The formal cost sums
+$\phi$ on successive squared residuals. The proof shows that swapping
+the order of residualization leaves the sum unchanged and that extending
+the predictor list cannot increase the next increment. This is the cost used
+to build the rank buckets.
+
+\topic{Verification boundary.}
+In Lean 4.34, \code{NeuralRefit.guarded\_orders} proves Theorem 2 for
+arbitrary orders, including dependent designs. With positive scaled
+residuals, \code{NeuralCertified.prune} takes sample columns, weights,
+scales, a group map, a positive rank unit and a nondecreasing logarithmic
+map on positive squared lengths. It enumerates masks, selects exposed
+sets, constructs both orders and proves their guarded guarantee.
+\code{NeuralTransfer.rigid} and
+\code{held\_out} prove Theorems 3 and 4. \code{NeuralCost} checks
+Proposition 5 and the discrete counts. The determinant interpretation
+of the pivot sum uses the geometric argument in Section 2. Real logarithms,
+floating-point execution, timings, model provenance and test statistics
+are outside these proofs.
+
+Lean fits the contribution of the deleted columns and adds the original
+retained weights. Algorithm 4 projects the entire target. Both produce
+the same fitted predictions by uniqueness of orthogonal projection.
+Coefficients may differ on dependent columns.
+
+\topic{How to check the work.}
+The standalone project is
+\href{https://github.com/kummahiih/guarded-lattice-pruning-lean}{\texttt{guarded-lattice-pruning-lean}} on GitHub.
+The file \code{certxiv.json} selects the directory \code{proof}.
+From that directory run \code{lake build}, \code{lake env leanchecker -v},
+\code{lake env lean Claims.lean} and \code{lake env lean Audit.lean}.
+The claim mappings identify exact passages and their fully qualified
+theorem names. The audit checks the axioms of each compiled project theorem,
+including private declarations.
+
+The separate \code{experiment} directory contains both measurement
+programs, checksums and per-budget results. It requires the public
+checkpoint and MNIST files for fresh inference. No weights or test
+images are needed to check the mathematical proofs.
+
+\begingroup\footnotesize
+\setlength{\parskip}{1pt}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}

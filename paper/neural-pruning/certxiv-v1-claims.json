@@ -1,0 +1,203 @@
+[
+  {
+    "key": "pivots",
+    "statement": "The grouped cost defined by summing the logarithmic transform of squared projection residuals is submodular. The determinant interpretation is a separate geometric argument.",
+    "quote": "Adding the same new columns to nested predictors and summing\n$\\tfrac12\\ln p_i$ therefore gives diminishing increments. In particular\n$C$ is submodular on the group masks.",
+    "dependencies": [],
+    "assumptions": [
+      "Finite lists over a linearly ordered field with decidable comparisons and distinct input identifiers.",
+      "Scaled input columns have positive residuals against the other columns. The scalar map is nondecreasing on positives and takes products of positives to sums. The rank unit is positive."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralVolume.volume_submod"
+  },
+  {
+    "key": "exposure",
+    "statement": "With a submodular objective the rank-minimum stack selects exactly the price-exposed masks and they are strictly nested.",
+    "quote": "The rank-minimum stack selects exactly the strictly price-exposed masks.\nThey are strictly nested",
+    "dependencies": [
+      "pivots"
+    ],
+    "assumptions": [
+      "Finite ranked domain with submodular cost and modular strictly increasing rank.",
+      "The input buckets cover every mask, are internally uniform in rank and arrive in strictly decreasing rank order in Lean."
+    ],
+    "references": [],
+    "background": [
+      "fujishige2009"
+    ],
+    "declaration": "LatticeFiltration.NeuralGroupFlag.group_flag"
+  },
+  {
+    "key": "guard",
+    "statement": "For any two group orders the guarded path is nested. At every rank the constructed fit minimizes its own squared error and costs no more on the calibration design than any fit using the baseline's retained columns.",
+    "quote": "For any two group orders the guarded path is nested.\nAt each rank its refit minimizes the calibration distortion on its own\nretained columns and costs no more than any fit on the baseline retained columns.",
+    "dependencies": [],
+    "assumptions": [
+      "Finite lists over a linearly ordered field with decidable comparisons and distinct input identifiers.",
+      "The two orders enumerate the same groups without repetition. Every retained coefficient is free."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralRefit.guarded_orders"
+  },
+  {
+    "key": "algorithm",
+    "statement": "From scaled design columns the algorithm constructs the exposed masks and an order visiting each at its rank, sorts singleton refit losses, and returns a nested guarded path with the pointwise calibration guarantee.",
+    "quote": "With positive scaled\nresiduals, \\code{NeuralCertified.prune} takes sample columns, weights,\nscales, a group map, a positive rank unit and a nondecreasing logarithmic\nmap on positive squared lengths. It enumerates masks, selects exposed\nsets, constructs both orders and proves their guarded guarantee.",
+    "dependencies": [
+      "pivots",
+      "exposure",
+      "guard"
+    ],
+    "assumptions": [
+      "Finite lists over a linearly ordered field with decidable comparisons and distinct input identifiers.",
+      "Scaled input columns have positive residuals against the other columns. The scalar map is nondecreasing on positives and takes products of positives to sums. The rank unit is positive.",
+      "The column scales and group labels are inputs. Arithmetic and order comparisons are exact."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralCertified.prune"
+  },
+  {
+    "key": "rigidity",
+    "statement": "A nested path that costs no more at each budget than a strictly greedy path must agree with it throughout.",
+    "quote": "If every step of a baseline uniquely minimizes the loss among\none-group extensions of its current set, any nested path that costs\nno more at every budget agrees with it everywhere.",
+    "dependencies": [],
+    "assumptions": [
+      "Both chains consist of sublists of the same reference enumeration. At each baseline step the minimizing one-group extension is unique."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralTransfer.rigid"
+  },
+  {
+    "key": "transfer",
+    "statement": "On the second design the guarded fit has error at most u/l times that of any baseline fit. If u times the guarded calibration loss is at most l times the baseline minimum, the factor improves to one.",
+    "quote": "Let $X'$ be a second design with the same columns. Assume, for all $a$,\n\\[\n  l\\norm{Xa}^2\\le\\norm{X'a}^2\\le u\\norm{Xa}^2,\\qquad 0<l\\le u .\n\\]\nWrite $E'$ for distortion on $X'$ with coefficients fixed. If $P_r$\nuses its calibration fit and $V$ is any fit on $S_r$, then\n\\[\n  l E'(P_r)\\le u E'(S_r,V).\n\\]\nIf $u\\calL(P_r)\\le l\\calL(S_r)$ then $E'(P_r)\\le E'(S_r,V)$.",
+    "dependencies": [
+      "guard"
+    ],
+    "assumptions": [
+      "Finite lists over a linearly ordered field with decidable comparisons and distinct input identifiers.",
+      "Two chains on a common enumeration. All design quadratic forms on the second sample lie between positive multiples l and u of their calibration values."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralTransfer.held_out"
+  },
+  {
+    "key": "factorizations",
+    "statement": "Twenty-four times the sum of dense Cholesky operation counts over all group masks is 2^n times (b^3 n^2(n+3) + 3 b^2 n(n+1) + 2bn).",
+    "quote": "A fresh dense right-looking Cholesky\nfactorization for every group mask costs exactly\n\\[\n T(n,b)=\\frac{2^n}{24}\n \\left[b^3 n^2(n+3)+3b^2n(n+1)+2bn\\right].\n\\]",
+    "dependencies": [],
+    "assumptions": [
+      "n groups of b columns each. The factorization kernel charges j squared scalar operations at remaining dimension j."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralCost.grouped_cholesky"
+  },
+  {
+    "key": "sixteen",
+    "statement": "At n = b = 16 the stated factorization model counts 54,974,742,528 operations.",
+    "quote": "For $n=b=16$ it is\n$54\\,974\\,742\\,528$ operations per calibration run.",
+    "dependencies": [
+      "factorizations"
+    ],
+    "assumptions": [],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralCost.cholesky_sixteen"
+  },
+  {
+    "key": "stack",
+    "statement": "For n+1 points, the stack uses at most 2n−2 slope comparisons when n is positive.",
+    "quote": "The stack uses at most $2n-2$ slope\ncomparisons for $n\\ge1$.",
+    "dependencies": [],
+    "assumptions": [
+      "The stack processes n+1 points with the specified pop rule."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralCost.hull_bound"
+  },
+  {
+    "key": "chords",
+    "statement": "The all-chords test makes (n^3−n)/6 comparisons.",
+    "quote": "Our\nindependent check uses $(n^3-n)/6$ chords.",
+    "dependencies": [],
+    "assumptions": [
+      "One check per triple of ranks from 0 through n."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralCost.chord_count"
+  },
+  {
+    "key": "scalar",
+    "statement": "The dense scalar recursion updates n(n+1)2^n/4 − n^2 Schur cells below the root.",
+    "quote": "At a nonempty mask of size $k$ it updates\n$(n-k)^2$ remaining Schur cells. Summing over the tree gives\n$n(n+1)2^n/4-n^2$ cell updates.",
+    "dependencies": [],
+    "assumptions": [
+      "The recursion visits each nonempty subset once and updates the square of the remaining width in cells."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralCost.update_count"
+  },
+  {
+    "key": "sweep",
+    "statement": "For d=nb, six times the modeled one-path cost is 6d^3−9d^2+3d+2b^2 n(n+1)(2n+1).",
+    "quote": "Each sweep costs\n$3\\sum_{j=0}^{d-1} j^2+2b^2\\sum_{r=1}^n r^2$ operations for Schur\nupdates and group-boundary contractions",
+    "dependencies": [],
+    "assumptions": [
+      "Three operations per remaining Schur cell and two per contraction cell at each group boundary."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralCost.grouped_path_count"
+  },
+  {
+    "key": "residual-gram",
+    "statement": "Eliminating a list of columns from right to left by the Schur updates with zero pivots skipped computes the Gram entries of their projection residuals.",
+    "quote": "On the remaining Gram this updates $h_{jk}$ to\n$h_{jk}-h_{ji}h_{ik}/h_{ii}$ for a nonzero pivot $i$.",
+    "dependencies": [],
+    "assumptions": [
+      "Finite design over a field with zero division interpreted as zero."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralRefit.schur"
+  },
+  {
+    "key": "prefix-loss",
+    "statement": "At every cut in a deletion order the sum of output-row quadratic forms in the suffix sweep equals the minimum squared loss, attained by the fitted changes of coefficients.",
+    "quote": "Running the\nelimination in reverse order conditions every prefix on its suffix.",
+    "dependencies": [
+      "residual-gram"
+    ],
+    "assumptions": [
+      "Finite lists over a linearly ordered field with decidable comparisons and distinct input identifiers.",
+      "The deletion order has no repeated column."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralRefit.all_budgets"
+  },
+  {
+    "key": "contraction",
+    "statement": "Contracting the residual Gram with the precomputed weight Gram on the deleted block gives the sum of quadratic forms used for the prefix loss.",
+    "quote": "Its entrywise inner product with the\ncorresponding block of $W\\st W$ gives the loss of that prefix.",
+    "dependencies": [
+      "prefix-loss"
+    ],
+    "assumptions": [
+      "Finite design and weights over a field."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralRefit.contraction"
+  }
+]

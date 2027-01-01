@@ -1,3 +1,4 @@
+import LatticeFiltration.NeuralCertified
 import LatticeFiltration.NeuralAlgorithm
 import LatticeFiltration.NeuralCalibration
 import LatticeFiltration.NeuralGap
