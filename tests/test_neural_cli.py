@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout, redirect_stderr
 from io import StringIO
 import json
+from math import lcm
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -32,6 +33,23 @@ class NeuralCliTests(unittest.TestCase):
         self.assertEqual(row["scores"]["loss"], "16")
         self.assertEqual(row["flag"]["loss"], "16/3")
         self.assertEqual(row["flag"]["deleted"], list(range(8, 16)))
+
+    def test_rejection_with_strict_scores_and_a_winning_stage(self):
+        W, H = walsh_layer()
+        H[:8, :8] *= Rational(99999, 100000)
+        path = hierarchy(W, H)
+        self.assertEqual(path.score_loss[1], Rational(99999, 100000))
+        self.assertEqual(path.flag_loss[1], 1)
+        self.assertEqual(path.order, tuple(range(16)))
+        self.assertEqual(path.loss[8], Rational(99999, 6250))
+        self.assertEqual(path.flag_loss[8], Rational(16, 3))
+        # Integer input preserves the ratio and allows an independent CLI run.
+        scale = lcm(*(int(v.q) for v in H))
+        data = {"W": [[1]*16], "H": [[int(scale*v) for v in row] for row in H.tolist()]}
+        row = report(["--budget", "8"], data)["results"][0]
+        self.assertEqual(row["scores"], row["guarded"])
+        self.assertEqual(row["flag"], row["oracle"])
+        self.assertEqual(row["best_of_two"], row["flag"])
 
     def test_guard_splices_two_paths(self):
         # The shear fails the first test. The Walsh proposal passes the next.

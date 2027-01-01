@@ -2253,7 +2253,11 @@ spectral theorem, Gaussian integration or the Python interpreter.
   candidate. `score_guarantee` combines the result with individual
   scoring for every rival sublist. Sets are recorded in a common label
   order. Both paths use the same loss function, even for an approximate
-  proposal.
+  proposal. `splice_reject` and `splice_sharp` give the matching
+  lower bound when the two orders disagree through rank eight and
+  the stated rank-one and rank-eight loss formulas hold on a
+  one-sided interval. The determinant comparison in the chapter
+  supplies that interval.
 - [NeuralSensitivity](LatticeFiltration/NeuralSensitivity.lean).
   `spectral_separation` proves the ordering, trace, reciprocal trace,
   determinant comparison and loss ratio identities for the two Walsh

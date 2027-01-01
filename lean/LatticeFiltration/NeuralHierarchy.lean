@@ -202,4 +202,54 @@ theorem score_guarantee {a b K : R} (M : NeuralPruning.Layer X a b)
     fun Y sub => le_trans (splice_le M.loss F (fun i => X.take i) sub.length_le)
       (M.score_order cap sorted sub)⟩
 
+omit [Field R] [OrderedRing R] [IsLinearOrder R] in
+/-- A strict defeat at one rank rejects the entire linked segment. -/
+theorem splice_reject {d i j : Nat} {loss : List ι → R}
+    (link : Linked F S i j) (hj : j ≤ d) (win : loss (S j) < loss (F j)) :
+    splice d loss F S i = S i := by
+  unfold splice
+  split
+  · rename_i ok
+    exact False.elim ((not_le_of_gt win) (ok j hj link))
+  · rfl
+
+/-- In the rescaled Walsh family the score path wins at one deletion.
+The determinant test giving a fixed open interval of scales, the
+common-prefix information and the four loss evaluations are inputs.
+No smaller factor than K works even against the candidate at rank 8. -/
+theorem splice_sharp {K p q t : R} (hk : 1 < K) (hp : 0 < p) (eq : q = K*p)
+    (threshold : t < 1) (loss : R → List ι → R) (F S : Nat → List ι)
+    (link : Linked F S 8 1)
+    (family : ∀ σ, t < σ → σ < 1 →
+      loss σ (S 1) = σ ∧ loss σ (F 1) = 1 ∧
+      loss σ (S 8) = 8*σ/p ∧ loss σ (F 8) = 8/q)
+    (C : R) (less : C < K) :
+    ∃ σ, t < σ ∧ σ < 1 ∧ splice 16 (loss σ) F S 8 = S 8 ∧
+      C * loss σ (F 8) < loss σ (splice 16 (loss σ) F S 8) := by
+  have pos : 0 < K := by grind
+  have div : C/K*K = C := Field.div_mul_cancel (by grind)
+  have small : C/K < 1 := by
+    apply (Field.IsOrdered.mul_lt_mul_iff_of_pos_right pos).mp
+    rw [div]; grind
+  let a := if t ≤ C/K then C/K else t
+  let σ := (a+1)/2
+  have both : t < σ ∧ C/K < σ ∧ σ < 1 := by
+    have mid : σ*2 = a+1 := Field.div_mul_cancel (by grind)
+    have bounds : t ≤ a ∧ C/K ≤ a ∧ a < 1 := by unfold a; split <;> grind
+    grind
+  obtain ⟨lo, cut, hi⟩ := both
+  obtain ⟨s1, f1, s8, f8⟩ := family σ lo hi
+  have reject := splice_reject (loss := loss σ) (d := 16) link (by decide)
+    (by rw [s1, f1]; exact hi)
+  refine ⟨σ, lo, hi, reject, ?_⟩
+  rw [reject, s8, f8]
+  have pq : 0 < q := eq.symm ▸ OrderedRing.mul_pos pos hp
+  have win := (Field.IsOrdered.mul_lt_mul_iff_of_pos_right pos).mpr cut
+  rw [div] at win
+  have l : 8/q*q = 8 := Field.div_mul_cancel (by grind)
+  have r : 8*σ/p*p = 8*σ := Field.div_mul_cancel (by grind)
+  apply (Field.IsOrdered.mul_lt_mul_iff_of_pos_right pq).mp
+  rw [Semiring.mul_assoc C, l, eq, CommSemiring.mul_comm K p, ← Semiring.mul_assoc, r]
+  grind
+
 end LatticeFiltration.NeuralHierarchy

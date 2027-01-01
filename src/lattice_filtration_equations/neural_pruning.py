@@ -363,10 +363,14 @@ def _report(W, H, test, args):
     results = []
     for r in budgets:
         row = {"budget": r}
-        for name, order, losses in (("flag", plan.order, path.flag_loss),
-                                    ("scores", plan.score_order, path.score_loss),
-                                    ("guarded", path.order, path.loss)):
-            row[name] = record(Choice(losses[r], tuple(sorted(order[:r]))))
+        flag = Choice(path.flag_loss[r], tuple(sorted(plan.order[:r])))
+        scores = Choice(path.score_loss[r], tuple(sorted(plan.score_order[:r])))
+        row["flag"] = record(flag)
+        row["scores"] = record(scores)
+        row["guarded"] = record(Choice(path.loss[r], tuple(sorted(path.order[:r]))))
+        if args.budget is not None:
+            # Match Comparison.best_of_two even at ties. Never use X_test.
+            row["best_of_two"] = row["flag"] if flag <= scores else row["scores"]
         if oracle is not None:
             row["oracle"] = record(oracle[r])
         results.append(row)

@@ -845,6 +845,36 @@ True
 
 ```
 
+**How much can the nesting constraint cost this rule?** The factor
+$K$ for the guarded hierarchy is sharp. In the Walsh construction
+multiply the input second moment on $B$ by $\sigma\lt1$, leaving the
+normalized precision unchanged. Let $D_A,D_B$ be the original
+precision determinants. For $(D_B/D_A)^{1/8}\lt\sigma\lt1$ the flag
+still starts with $A$, since $\sigma^8 D_A\gt D_B$.
+Every score in $B$ is now strictly below every score in $A$.
+The two orders have no common nontrivial prefix set. At rank one
+the score order wins strictly, so the guard uses it throughout.
+At rank eight it pays $8\sigma/p$ against the flag's $8/q$.
+The optimum is at most the latter. Sending $\sigma$ up to one gives
+the lower bound $K$. At $K=1$ all orders respecting the scores are
+optimal. This sharpness is for the specified guard. It leaves open
+the best possible hierarchy with complete data.
+
+If a single budget is fixed, `--budget` also returns `best_of_two`
+using only the calibration losses. The following perturbation forces
+the two criteria to disagree even without a tie across the groups.
+
+```pycon
+>>> from sympy import Rational
+>>> H[:8, :8] *= Rational(99999, 100000)
+>>> row = compare(W, H)[8]
+>>> row.flag == row.oracle == row.best_of_two
+True
+>>> hierarchy(W, H).loss[8] / row.oracle.loss
+299997/100000
+
+```
+
 **Use your own layer.** Save this as `layer.json`. Each row of `X`
 is an input. Use `H` instead of `X` to supply a second moment directly.
 
