@@ -33,8 +33,8 @@ proposed investigation. None of these labels asserts priority.
 
 [VII.A. Lattice modifications and spaces of sections on the arithmetic tensor curve](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/README.md) · [Introduction](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex#L135-L160) · [Lean scope](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md)
 
-**Source.** In the introduction, successive index-$p$ steps from $M$
-down to $pM$ encode a complete flag in $M/pM$. We use just this
+**Source.** In the introduction, successive steps of index $p$ from
+$M$ down to $pM$ encode a complete flag in $M/pM$. We use just this
 finite correspondence. The paper studies spaces of sections on an
 arithmetic curve. Its formal comparison statements do not certify
 the Euclidean conclusions below.
@@ -47,7 +47,7 @@ orthogonal projection of $M$ onto the complement of $V$.
 
 The following are equivalent.
 
-1. Every complete chain of index-$p$ steps from $M$ to $pM$ retains
+1. Every complete chain from $M$ to $pM$ in steps of index $p$ retains
    $V$ as a canonical stage at every step.
 2. One price exposes $V$ uniquely in every intermediate lattice.
 3. $b-a\gt\log_2 p$.
@@ -131,7 +131,7 @@ claims in the source.
 **Deduction.** Evaluate the monomials of degrees zero through $n-1$
 at $n\ge2$ distinct real sites of minimum spacing $\delta$. Their
 integer span is a Euclidean lattice. Let $\ell_j$ be the length of
-the degree-$j$ column after projecting off the lower degrees in the
+the column of degree $j$ after projecting off the lower degrees in the
 unweighted metric. Then
 
 ```math
