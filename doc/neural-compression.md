@@ -160,9 +160,9 @@ $2XX^\top+\lambda I$, giving a factor $2N$ at zero damping.
 Nonzero damping changes the metric. Conjugation by $D$ gives the
 normalized formula above.
 
-Put $s_i=1/(P_0)_{ii}=L(\lbrace i\rbrace)$,
+Put $`s_i=1/(P_0)_{ii}=L(\lbrace i\rbrace)`$,
 $E=\mathrm{diag}(\sqrt{s_i})$, $Q=E P_0 E$ and $V=UE$.
-Equivalently, $Q_{ij}=(P_0)_{ij}/\sqrt{(P_0)_{ii}(P_0)_{jj}}$.
+Equivalently, $`Q_{ij}=(P_0)_{ij}/\sqrt{(P_0)_{ii}(P_0)_{jj}}`$.
 It has unit diagonal, $G=E Q^{-1}E$ and
 
 ```math
