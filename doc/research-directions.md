@@ -74,7 +74,7 @@ The [modulus certificate](api-examples.md#arithmetic-persistence)
 also splits new discovery into smaller projected problems.
 
 [CCXXX — Extremal geometry of arithmetic persistence](extremal-persistence.md)
-proves cubic minimality at allowances below $c_2/(n-1)$ for largest
+proves cubic minimality at allowances below $6c_2/(5n-4)$ for largest
 rank $n\ge2$ by changing a common primal and dual flag. A cheap
 hyperplane beats the proposed simplex threshold already in rank seven.
 For sufficiently large ranks and primes the [first transition](extremal-persistence.md#9-solving-the-large-prime-optimization)

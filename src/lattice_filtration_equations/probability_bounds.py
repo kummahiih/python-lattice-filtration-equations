@@ -21,10 +21,10 @@ def _check_prime(p):
 
 def _certified(cut: PersistenceBoundary) -> bool:
     # 2^(power * theta) = p^power / ratio. Use the tighter incident
-    # cutoff c_2/(n-1), with c_2 = log2(4/3)/4. Equality is excluded.
+    # cutoff 6c_2/(5n-4), with c_2 = log2(4/3)/4. Equality is excluded.
     n = max(cut.left_rank, cut.right_rank)
-    return (n == 1 or (cut.modulus**cut.power / cut.ratio)**(4 * (n - 1))
-            < Fraction(4, 3)**cut.power)
+    return (n == 1 or (cut.modulus**cut.power / cut.ratio)**(2 * (5*n - 4))
+            < Fraction(4, 3)**(3 * cut.power))
 
 
 def _flag_counts(n, p):

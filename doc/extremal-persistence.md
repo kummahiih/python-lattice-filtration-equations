@@ -15,7 +15,7 @@ canonical projected grades of positive ranks at most $n$, with strictly
 increasing slopes $`\mu_i`$. Compare shapes after normalizing each grade
 to volume one. A semistable shape has
 $c(U)=\log\mathrm{covol}(L\cap U)\ge0$ on rational subspaces.
-Use the uniform complete chain of index-$p$ steps from $M$ to $pM$,
+Use the uniform complete chain of steps of index $p$ from $M$ to $pM$,
 $p$ prime. Survival means **every** old span stays canonical at **every**
 step. Refinement is allowed. Set $T=\log p$ and
 $`\theta_i=T-(\mu_{i+1}-\mu_i)`$. Split at negative allowances by
@@ -39,7 +39,7 @@ Here are the quantified candidates and the routes used to test them.
 | Candidate | Strategy and result |
 | --- | --- |
 | For every prime, $`R_p(n)\ge\min(c_*(n),T/n)`$. | **False.** Keep all basis lines cheap and lower the cost of their sum-zero hyperplane. Already $`R_p(7)\le h_7\lt c_*(7)`$ for every prime (§4). |
-| For every prime there is an absolute lower bound of order $1/n$. | **True.** Use four subspaces at a time, then two triangular changes of a random matrix. Section 6 proves $`R_p(n)\ge c_2/(n-1)`$, with the comparison proved for strict allowances. |
+| For every prime there is an absolute lower bound of order $1/n$. | **True.** Use four subspaces at a time, then two triangular changes of a random matrix. Section 6 proves $`R_p(n)\ge 6c_2/(5n-4)`$, with the comparison proved for strict allowances. |
 | A regular simplex beats the cube at $`c_j`$ whenever $`jc_j\lt T`$. | **True for all primes**, even when a modified section can pay an index. Section 7 compares conditioned column counts. Thus $`R_p(n)\le c_*(n)`$ and $`R_p(2)=c_2`$, with failure at equality. |
 | For fixed $n$, there is a prime-independent first obstruction for all sufficiently large $p$. | **True.** Section 8 identifies a finite geometric optimization. The first loss occurs at its endpoint. Section 9 solves it for all sufficiently large $n$. |
 
@@ -55,7 +55,7 @@ come from a rank-one change of the Gram matrix. The prime bound is
 deliberately crude. For **every** prime, including fixed $p$, we get
 
 ```math
-\frac{c_2}{n-1}\le R_p(n)\le c_*(n)
+\frac{6c_2}{5n-4}\le R_p(n)\le c_*(n)
 \sim\frac{\log n}{2n}.
 ```
 
@@ -164,7 +164,7 @@ $U$ of cost at most $\delta\dim U$. Call such a section **cheap** at
 $\delta$. Only inclusion-minimal nonzero ones need testing. Finiteness
 follows by discreteness of primitive exterior vectors.
 
-**Cubic test.** A rank-$r$ cubic section containing no coordinate line
+**Cubic test.** A cubic section of rank $r$ containing no coordinate line
 has squared volume at least $r+1$. Choose $r$ independent columns in
 an integer row basis. Each can be exchanged for an outside column,
 or a row combination isolates a coordinate. Apply Cauchy–Binet.
@@ -172,8 +172,8 @@ Consequently whenever $n\delta\lt T$ and
 $2\delta\lt\log(n+1)/n$, cubic failure at any allowance up to $\delta$
 requires and is implied by a coordinate line on each side.
 The function $\log(r+1)/r$ decreases. In particular both strict
-conditions hold in rank $n\ge2$ for $`\delta\lt c_2/(n-1)`$.
-Also $`c_*(n)\ge c_2/(n-1)`$ since $`jc_j`$ increases from $`2c_2`$
+conditions hold in rank $n\ge2$ for $`\delta\lt 6c_2/(5n-4)`$.
+Also $`c_*(n)\ge 6c_2/(5n-4)`$ since $`jc_j`$ increases from $`2c_2`$
 by differentiation. We will also use this test on a
 single grade while leaving the others unchanged.
 
@@ -210,8 +210,7 @@ The normalized dual root lattice $`A_j^*`$ realizes equality. Project
 $\mathbb Z^{j+1}$ off the all-ones vector and multiply by
 $(j+1)^{1/(2j)}$. Any $j$ projected coordinate vectors are a basis,
 the sum vanishes and their log lengths are $`c_j`$. To see semistability,
-the dual is the normalized sum-zero lattice $`A_j`$. Its rank-$r$
-squared section volumes are at least $(r+1)/(j+1)^{r/j}$ by the cubic
+the dual is the normalized sum-zero lattice $`A_j`$. Its squared section volumes in rank $r$ are at least $(r+1)/(j+1)^{r/j}$ by the cubic
 test before rescaling. This is at least one by concavity.
 At $`\theta=c_j`$ and $`jc_j\lt T`$, the first $j$ directions already
 cover every cubic failure in the right grade of a pair $(1,j)$.
@@ -375,7 +374,7 @@ This is the sum-intersection test discussed by
 [Klyachko](../neighbors.md#extremal-geometry-of-arithmetic-persistence).
 To check sufficiency, in each $`H_C`$ lift a basis modulo the sum on
 the right for $J=C^c$. In the integral case require also that the
-sum of sections there is saturated. Descending induction on $\#C$
+sum of sections there is saturated. Descending induction on $`\lvert C\rvert`$
 gives spanning by lifts from supersets. Their total number is the
 ambient dimension. Indeed the dimension of the right side is the
 inclusion-exclusion sum of the dimensions of $`H_{C\cup S}`$ over
@@ -457,7 +456,7 @@ distribution by subtraction.
 
 Finally $`c_3\gt c_2`$. With individual costs below $`c_2`$ all these
 tests hold. For the integral lifts the right side uses at most
-$(4-\#C)(\#C+1)\le6$ generator costs in total, so has exact
+$`(4-\lvert C\rvert)(\lvert C\rvert+1)\le6`$ generator costs in total, so has exact
 integral sums since $`6c_2\lt1`$. The triangular lattice realizes the
 three-line threshold, and the four simplex lines in rank three realize
 the four-way total bound with adapted triples. $\square$
@@ -507,7 +506,7 @@ coordinate count $3(p+1)-3$. Instead embed the same three lines
 in dimension four. At each positive codimension $h$, if $a,b$ are
 the containment probabilities for a fixed line and plane respectively,
 their union has probability $3a-2b$, at most $4a-6b$ when $4b\le a$.
-Here $b/a\le1/p$, so $p\ge5$ suffices by Bonferroni. At codimension
+For nonzero residual dimension $b/a\le1/p$, so $p\ge5$ suffices by Bonferroni. The zero space hits neither family. At codimension
 zero both hit. Couple the last hit times by a common uniform quantile,
 then sample conditional flags. No basis can hit the three dependent
 lines. These last arrangement examples concern logical implications,
@@ -519,7 +518,7 @@ without claiming that they are entire cheap families.
 larger incident rank $m\ge2$ suppose
 
 ```math
-0\le\theta_i\lt c_2/(m-1).
+0\le\theta_i\lt 6c_2/(5m-4).
 ```
 
 There is no further restriction between lines. Cubic grades attain
@@ -634,11 +633,48 @@ $U$ to a partial sum $S$ not containing it,
 d(S+U)\ge d(S)+d(U)-d(S\cap U)\ge d(S).
 ```
 
-Hence **every** partial sum has cost at most $`(r-1)\delta\lt c_2`$
-if proper, and zero otherwise. The sums reduce exactly by §2.
-Apply Theorem 5.1 to four such sums or annihilators, using equal
-dual costs. Since $r\delta\lt T$, every small modified endpoint
-supplies a witness. Cubic failure follows whenever the two output
+Hence every proper partial sum has cost at most $`(r-1)\delta\lt c_3`$,
+since $`6c_2/5\lt c_3`$ by integer powers. More strongly, for any
+subspace $I$ inside such a sum $A$, start with $I$ and add all
+generators of $A$ in turn. The same proof gives
+
+```math
+c(A)-c(I)\le\delta(\dim A-\dim I).
+```
+
+This extra inequality lets us go beyond the individual threshold
+in Theorem 5.1. In a triple of primal sums and annihilators of dual
+sums, at least two are on the same side. Dualize the whole triple
+if necessary so that $`A_1,A_2`$ are primal sums. Put
+$`I=A_1\cap A_2`$. In the proof of Theorem 5.1 for triples, the
+second overlap when adding the $`B_i`$ contains $I$ and equals it
+since $`B_i\subseteq A_i`$. Thus besides $`\sum c(B_i)\ge2c(B)`$
+we have $`\sum c(B_i)\ge c(B)+c(I)`$. Averaging these two bounds
+adds $`(c(I)-c(B))/2`$ to the right of the final cost inequality
+there. A nondistributive triple would therefore require
+
+```math
+3c_2+\tfrac12 c(I)\le\sum_{i=1}^3 c(A_i).
+```
+
+Write $`a_i=\dim A_i`$ and $`k=\dim I`$. We may take the first two
+spaces proper, since a triple containing the ambient space distributes.
+Use the stronger inequality on $`A_1`$ with weight one half and
+the usual cost bounds on the rest. The third may come from the dual.
+As $`k\ge a_1+a_2-r`$ we obtain
+
+```math
+3c_2\le\delta(a_1+a_2+r-1-k/2)
+\le\delta(5r-4)/2\lt3c_2,
+```
+
+a contradiction. Hence all triples are adapted. Each four now
+have total cost strictly below $`4c_3`$, so are rationally adapted
+by Theorem 5.1. The integral lifting proof there still works since
+$`6c_3\lt1`$. The partial sums themselves reduce exactly by §2.
+This verifies the four-space hypothesis modulo $p$.
+
+Since $r\delta\lt T$, every small modified endpoint supplies a witness. Cubic failure follows whenever the two output
 spaces contain coordinate lines. For lines the comparison is
 automatic. Independent changes within the grades and the same
 word now prove the claimed coupling.
@@ -663,7 +699,7 @@ A fixed simultaneous hitting basis would have sufficed, since every
 contained witness would then contain a coordinate line. The proof
 uses only a pairwise lifting condition and preserves the joint law.
 It proves no necessity of a fixed hitting basis for actual lattice
-families. The distinction matters even for the radius: full adaptation
+families. The distinction matters even for the radius. Full adaptation
 is already lost at order $(\log n)/n^2$ in §5, whereas probability
 comparison holds at order $1/n$.
 
@@ -681,7 +717,7 @@ Use the first $j$ simplex generators as a basis. For a word with
 $h$ right drops before the single left drop, only the instant of
 the left drop needs testing. Before it the left endpoint is its
 original slope and afterwards the right first slope can only rise.
-Failure is $`b_L(W)\le\theta`$ for a uniform codimension-$h$ space $W$.
+Failure is $`b_L(W)\le\theta`$ for a uniform space $W$ of codimension $h$.
 Both shapes fail for $h\le D$ by the full mean, and both pass at
 $h=j$. Every word has positive mass. We compare the remaining
 $D\lt h\lt j$ under the same $W$. Write $W=\ker H$, where $H$ is
@@ -792,15 +828,15 @@ E_{m+1}\le4m p^{m+1+(m+1)^2/4}
   For $m=1,p\ge5$ use $b\ge1/3$ and
   $`E_2\le2p^3\exp(-4p^2/9)\lt0.1`$.
   In both cases the bounds decrease from the indicated first prime.
-* For $m=2,p=2$ the ranges $42$–$61$, $62$–$99$, $100$ and above
+* For $m=2,p=2$ the ranges 42–61, 62–99, $100$ and above
   have $1/D$ at least $0.44,0.383,1/3$ respectively.
   Thus $b\ge1/D-1/7$ and $2jb^2\gt7.1$, giving
   $`E_3\le112\exp(-7.1)\lt0.1`$.
-  For $m=1,p=3$ the ranges $23$–$49$ and $50$ and above
+  For $m=1,p=3$ the ranges 23–49 and $50$ and above
   have $1/D$ at least $0.75,0.5$. Hence $b\ge1/D-1/4$ and
   $2jb^2\gt6$, giving $`E_2\le36\exp(-6)\lt0.1`$.
-* For $m=1,p=2$ the ranges $10$–$15$, $16$–$23$, $24$–$31$,
-  $32$–$41$ have $1/D$ at least $0.76,0.63,0.55,0.5$.
+* For $m=1,p=2$ the ranges 10–15, 16–23, 24–31,
+  32–41 have $1/D$ at least $0.76,0.63,0.55,0.5$.
   In particular $jb\ge4$, so $`E_h`$ at least halves each step.
   At $h=2$, successive binomial masses above the threshold have
   ratio at most $1/2$. Bounding the first mass with
@@ -843,10 +879,9 @@ witnesses at any single shape.
 
 **Lemma 8.1 (counting cheap sections).** Put
 $K=1+\lfloor\log n\rfloor$ and $`B_n=2^{n+2K\log n}`$.
-At allowance $`\delta\le c_*(n)`$ the number of cheap rank-$r$
-sections in any rank $m\le n$ is at most $`B_n^r`$.
+At allowance $`\delta\le c_*(n)`$ the number of cheap sections of rank $r$ in any rank $m\le n$ is at most $`B_n^r`$.
 
-**Proof.** If distinct rank-$r$ sections have the same reduction
+**Proof.** If distinct sections of rank $r$ have the same reduction
 modulo an integer $b\ge2$ and their sum has rank $r+t$, the integral
 sum has index at least $b^t$ in its saturation. Indeed its image
 modulo $b$ in that saturation has size $b^r$. Thus
@@ -859,8 +894,8 @@ one lift and use an integral basis extending its section. All other
 sections are graphs modulo $2^K$ over the first $r$ coordinates
 because the corresponding minor is odd. Over the rationals the
 graph matrix has rank at most $`t_0=\lfloor2r\delta\rfloor`$ by the
-index bound at two. Its reduction factors through $`t_0`$ coordinates:
-use the integer bottom block of a section basis, factor it through
+index bound at two. Its reduction factors through $`t_0`$ coordinates.
+Factor the integer bottom block of a section basis through
 an integral basis of its image, then multiply by the inverse top
 block modulo $2^K$. Thus there are at most $`2^{Kmt_0}`$ graphs.
 Multiplying bounds and using $2m\delta\le\log n$ proves even a
@@ -933,7 +968,7 @@ probability. Averaging and replacing the remaining grades proves the
 claim independently of the length of the sequence. $\square$
 
 The proof separates a geometric question from the finite probability
-comparison. It also gives a shape-dependent improvement: the error
+comparison. For a known shape the error
 sum may use actual counts of cheap sections containing no short line.
 The conditional comparison still works if each such sum fits within
 its missing-line saving, with the factor $1-(3m-1)/p$ retained from
@@ -952,7 +987,7 @@ coordinates of $U$ in the given vector basis. Discard the others.
 In their $k$-dimensional span put $r=\dim U$, $d=k-r\ge1$ and
 $a=2^\delta$. The $k$ vectors still have volume at least one.
 Project them orthogonally off $U$ to vectors $`w_i`$ of rank $d$.
-There are no zero vectors, and none is indispensable: each active
+There are no zero vectors. All are dispensable since each active
 index occurs with nonzero coefficient in a relation. The projected
 lattice of the saturated span has volume at least $a^{-r}$.
 In fact **any** independent $s$ projected vectors have volume
@@ -1113,7 +1148,7 @@ Section 9 identifies every such exception, including which side is
 dual. Leave these grades in place and replace the rest.
 
 For a line followed by rank $n$ only the primal exception matters.
-Its extra section is unique: in the short basis the signs making
+Its extra section is unique because in the short basis the signs making
 all off-diagonal entries positive are unique up to common reversal.
 Thus the only extra failure is the single hyperplane at the first
 drop. All other shapes have probability at least the cubic one.
@@ -1170,7 +1205,7 @@ Compare $p^e$ with $Q$ first. The comparison of §6 is used between
 lines and, for $m=\max(r,s)\ge2$, exactly when
 
 ```math
-(p^e/Q)^{4(m-1)}\lt (4/3)^e .
+(p^e/Q)^{2(5m-4)}\lt (4/3)^{3e} .
 ```
 
 For each component use the mean constraints

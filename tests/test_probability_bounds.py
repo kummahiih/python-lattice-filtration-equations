@@ -134,6 +134,10 @@ class ProbabilityBoundsTests(unittest.TestCase):
             self.assertEqual(cert.lower, line_before_cube(7, p))
             self.assertEqual(cert.upper, F(p**7 - 1, p**8 - 1))
             self.assertTrue(cert.verify())
+            # This allowance exceeds c_2/6 and uses the intersection term.
+            wider = bounds(((1, 1), (7, F(5, 6) * p**14)), prime=p)
+            self.assertTrue(wider.cubic_minimum_certified)
+            self.assertEqual(wider.lower, cert.lower)
             outside = bounds(((1, 1), (7, F(4, 5) * p**14)), prime=p)
             self.assertFalse(outside.cubic_minimum_certified)
             self.assertEqual(outside.lower, F(p-1, p**8 - 1))

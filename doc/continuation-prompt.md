@@ -52,7 +52,7 @@ The [chain observation](openai-math-neighbors.md#389-which-stages-survive-every-
 have different scopes.
 
 For each fixed prime determine $R_p(n)$ up to asymptotic equivalence.
-The all-prime lower bound is $c_2/(n-1)$, the simplex upper bound
+The all-prime lower bound is $6c_2/(5n-4)$, the simplex upper bound
 is asymptotic to $(\log_2 n)/(2n)$. The proposed simplex radius is
 false, even at rank seven. The [large-prime answer](extremal-persistence.md#9-solving-the-large-prime-optimization)
 comes from a sum-zero hyperplane. Its extra one-drop failure is hidden
