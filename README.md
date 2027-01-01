@@ -59,7 +59,7 @@ When we can measure only some sections of a lattice or some windows of a sequenc
 
 The four papers trace what a partial view can reveal. [Chapter CCXXVI](doc/coordinate-excess-entropy.md) shows how much information survives across time. In [Chapter CCXXVII](doc/forced-stages.md), seven readings force a plane to occur in every compatible lattice, yet they leave an earlier line undecided.
 
-The [final paper](https://certxiv.org/abs/certxiv:2612.00233v1) gives the shortest list of prices that can expose a forced stage across the whole family. [Papers and Lean proofs](doc/research-directions.md#papers-and-verification) · [Open questions](doc/research-directions.md#open-questions)
+The [final paper](https://certxiv.org/abs/certxiv:2612.00235v1) gives the shortest list of prices that can expose a forced stage across the whole family. [Papers and Lean proofs](doc/research-directions.md#papers-and-verification) · [Open questions](doc/research-directions.md#open-questions)
 
 [Follow the connections between chapters](doc/research-directions.md).
 Why does the same parity test appear in a square lattice and a digital filter?

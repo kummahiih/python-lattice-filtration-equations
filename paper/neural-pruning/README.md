@@ -1,21 +1,42 @@
 # Can a lattice filtration improve channel pruning?
 
-**Pauli Rikula · 1 January 2027 · Working draft** · [Chapter CCXXVIII](../../doc/neural-compression.md)
+**Pauli Rikula · 1 January 2027 · Version 1** · [Chapter CCXXVIII](../../doc/neural-compression.md)
 
 The [public verification repository](https://github.com/kummahiih/guarded-lattice-pruning-lean) is the source for publication
-downloads. Its [reviewed snapshot](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50)
+downloads. Its [verification snapshot](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58)
 contains the self-contained manuscript, Lean proofs and both experiments.
-Page 3 gives four pseudocode blocks. Page 8 traces the guard's decision
-on the eight-map layer.
+Pages 4 and 7 give five algorithms. Page 6 shows why knowing the full
+polygon still leaves the pruning decision open. Page 9 bounds the cost
+of both dense schedules. Page 12 traces the scalar experiment.
 
-[PDF](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.pdf) · [TeX](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.tex) · [BibTeX](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.bib) · [Claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-claims.json) · [Zenodo ZIP](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-zenodo.zip) · [Checksums](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-SHA256SUMS.txt)
+[PDF](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.pdf) · [TeX](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.tex) · [BibTeX](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.bib) · [Claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-claims.json) · [Zenodo ZIP](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-zenodo.zip) · [Checksums](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-SHA256SUMS.txt)
 
-The guard asks whether the flag can replace part of the sensitivity
-order **without increasing calibration error at any budget**. It switches
-only at common prefix sets, so every smaller model can be reached by
-deleting more groups and refitting. Strictly greedy baselines leave no
-room for any such rule to change the order. The one-shot baseline used
-here is greedy at its first step only by construction.
+## What does the filtration contribute?
+
+The flag proposes deletions that the score order misses. Proposition 4
+keeps the lattice, every exposed stage and all four distinct singleton
+scores fixed. Changing the sign of one output weight reverses the better
+choice. Only the comparison of the two refitted losses decides.
+
+The **segment guard** switches between the orders at common prefix sets.
+The **two-pass guard** allows any switch that keeps the sets nested.
+Among paths limited to the two proposed masks per rank and no worse
+than the score order at every rank, one path attains every available
+gain. Theorem 5 proves this and Algorithm 5 computes it. A strictly
+greedy baseline precludes all changes, even with other masks available.
+
+The [replay](reachability.py) checks 7,199 synthetic comparison patterns
+and a three-column case in which the two-pass guard lowers the rank-two
+loss from 23 to 38/9. In the stored grouped and scalar fits, the only
+safe sequence was the score path. Four of the five grouped runs have
+a calibration win at rank 11. None can be used in a safe path. This
+reanalysis uses the archived calibration losses without fresh inference.
+
+For the specified dense operations, Theorem 8 proves matching upper
+and lower bounds covering setup, enumeration, ranking, both loss
+curves, the guard and each requested fit. The bounds depend on the sum
+of the retained widths exported. They exclude indexing, memory traffic,
+Boolean control, bit complexity and elapsed time.
 
 ## What happened on a pretrained network?
 
@@ -75,6 +96,7 @@ recorded paths, comparisons, fold summaries, archive and claim passages.
 Only a fresh inference run can check the individual test predictions.
 
 ```bash
+python -I -S -B paper/neural-pruning/reachability.py
 python -m unittest discover -s tests -p 'test_pretrained_pruning.py' -v
 ```
 
@@ -123,7 +145,7 @@ in selecting or fitting models.
 
 ## Proof replay
 
-[Standalone replay](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/proof) · [Fifteen claim mappings](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-claims.json) · [Proof guide](../../lean/README.md#grouped-pruning)
+[Standalone replay](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/proof) · [43 claim mappings](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-claims.json) · [Proof guide](../../lean/README.md#grouped-pruning)
 
 The local archive is a small regression fixture for this checkout.
 Use the public project above for certXiv. To test the fixture, start
@@ -158,18 +180,18 @@ pdflatex -halt-on-error guarded-pruning.tex
 pdflatex -halt-on-error guarded-pruning.tex
 ```
 
-This draft targets certXiv TCB-0 for the exact mathematical claims.
+This edition targets certXiv TCB-0 for the exact mathematical claims.
 The conditional transfer theorem requires a uniform quadratic comparison
 of designs. We make no such assumption about MNIST. The identification
 of the pivot sum with log covolume is proved in prose. Python execution,
 floating-point decisions, experimental findings and timings are outside
 the Lean proofs.
 
-The [citation audit](https://certxiv.org/audit) matched four of five
+The [citation audit](https://certxiv.org/audit) matched 12 of 13
 references, with no mismatches. The ONNX model card has no registry
 match. We checked it manually against the pinned model revision, hashes
 and example. No submission or certification has taken place.
 For the first edition use verification commit
-[`437f19368eaaab22db70edd6ce15ea81dd1b7d50`](https://github.com/kummahiih/guarded-lattice-pruning-lean/commit/437f19368eaaab22db70edd6ce15ea81dd1b7d50).
+[`866414764a239ce77de14ea8d86f237bea8d4f58`](https://github.com/kummahiih/guarded-lattice-pruning-lean/commit/866414764a239ce77de14ea8d86f237bea8d4f58).
 Review the author contribution and claim matches before any submission.
 Only certXiv can award the tier after its own successful replay.

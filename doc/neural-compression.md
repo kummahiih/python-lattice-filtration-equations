@@ -1155,22 +1155,22 @@ such conclusion.
 ## Held-out pruning on a pretrained network
 
 The [standalone verification project](https://github.com/kummahiih/guarded-lattice-pruning-lean) contains the
-[versioned manuscript](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.pdf),
-[Lean proofs](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/proof) and
-[15 claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-claims.json).
+[versioned manuscript](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.pdf),
+[Lean proofs](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/proof) and
+[43 claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1-claims.json).
 Section 3 gives pseudocode for both orders, the guard, reverse
 elimination and refitting. Section 8 traces a rejected segment using
 the measured eight-map example. The exact proofs cover the calibration
 comparison and conditional transfer. The inference results are separate
 measurements.
 
-The [paper draft](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.pdf) tests the
+The [paper](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/866414764a239ce77de14ea8d86f237bea8d4f58/publication/guarded-lattice-pruning-lean-v1.pdf) tests the
 hierarchy on a frozen MNIST classifier. The [reproduction guide](../paper/neural-pruning/README.md)
 reports all 17 budgets, five disjoint calibration blocks and 10,000
 held-out images. The grouping here restricts the allowed sections to
 unions of entire feature maps. Every method refits the same classifier.
 At eight of 16 maps deleted, the flag gave mean squared logit error
-29.946 versus 20.935 for both the guard and one-shot refitted scores.
+29.946 versus 20.935 for the two guards and one-shot refitted scores.
 That rank was exposed in all five runs. Of 40 interior exposed stage
 occurrences the flag lost on logit error 36 times and tied four times.
 
@@ -1181,12 +1181,72 @@ this with the exact scalar implementation and a local objective.
 The [grouped proofs](../lean/README.md#grouped-pruning) explain when
 any pointwise guarantee forces an entire path to agree with its baseline.
 
+### Which improvements can coexist?
+
+The paper's Proposition 4 gives a four-channel layer with **all ranks
+exposed and full polygon agreement**. The four singleton scores are
+distinct. Reversing the sign of one output column leaves all of these
+observations unchanged. The flag's loss at two deletions changes from
+$2$ to $6$, while the score mask costs $50/21$ in both layers.
+A canonical stage can supply a better joint deletion. Determining
+whether to take it requires more information.
+
+Let $F_i,S_i$ be the two deleted sets at rank $i$, and write $g_i$ for
+the comparison $L(F_i)\le L(S_i)$. A safe path is nested, chooses one of
+these masks at each rank and never exceeds the score loss. Put
+$u_0=v_n=\mathrm{true}$ and scan forward then backward.
+
+```math
+u_i = g_i \land (u_{i-1}\lor S_{i-1}\subseteq F_i), \qquad 1\le i\le n.
+```
+
+```math
+v_i = g_i \land (v_{i+1}\lor F_i\subseteq S_{i+1}), \qquad 0\le i\lt n.
+```
+
+**Theorem 5 of the paper.** Take $F_i$ whenever $u_i\land v_i$ holds
+and $S_i$ otherwise. This single safe path minimizes loss at every
+rank among safe paths.
+
+**Proof.** Any safe path through $F_i$ must pass both tests by induction
+from the two ends. For sufficiency consider a switch from the flag at
+$i$ to the score order at $i+1$. If $v_{i+1}$ held, then $g_{i+1}$
+and $u_i$ would also give $u_{i+1}$. Thus $v_i$ forces the required
+inclusion into $S_{i+1}$. The reverse switch follows by exchanging the
+directions. Every selected flag mask passes the comparison. A safe
+competitor at any rank therefore has the same mask or pays at least
+as much on the score mask.
+
+[Algorithm 5](../paper/neural-pruning/reachability.py) computes the
+inclusions using running maxima of positions in the other order.
+Given the curves, selection takes linear time and space. A strict
+three-channel improvement over the segment guard is checked in
+[Lean](../lean/LatticeFiltration/NeuralReach.lean). On the saved
+MNIST-8 calibration comparisons, no distinct flag mask is reachable,
+even though there are isolated wins. This conclusion is restricted
+to those two proposed masks per rank.
+
+For positive dimensions with $N$ calibration rows, $m$ outputs,
+$n$ groups of $b$ columns and $d=nb$, define
+
+```math
+B=(N+m)d^2+d^3 2^n+md\sum_{r\in\mathcal B} b(n-r).
+```
+
+[Theorem 8](../lean/LatticeFiltration/NeuralScan.lean) bounds the
+specified arithmetic and comparison cost between $B/24$ and $12B$ for
+either guard, including the export of each requested budget in
+$\mathcal B$ once. The exhaustive determinant scan causes the exponential
+term. The bounds exclude memory traffic, indexing, Boolean control,
+bit complexity and timings.
+
 ## Verification
 
 Run the chapter and the independent checks from an installed checkout.
 
 ```bash
 python -m doctest doc/neural-compression.md
+python -I -S -B paper/neural-pruning/reachability.py
 python -m unittest discover -s tests -p 'test_neural*.py' -v
 python -m unittest discover -s tests -p 'test_pretrained_pruning.py' -v
 ```

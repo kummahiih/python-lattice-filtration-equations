@@ -16,11 +16,14 @@ only because the guard still evaluates the full supplied moment.
 The small-instance optimum is a separate benchmark.
 
 The [standalone proof project](https://github.com/kummahiih/guarded-lattice-pruning-lean) includes the
-[paper and claim mappings](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication).
+[paper and claim mappings](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/publication).
 The [pretrained CNN tests](../paper/neural-pruning/README.md)
 find no guard improvement on the last convolution of MNIST-8. All nine
-segments were rejected. Check which common prefix sets occur before
-expecting a local gain to survive splicing. The [rigidity theorem](../lean/LatticeFiltration/NeuralTransfer.lean)
+segments were rejected. The [two-pass theorem](neural-compression.md#which-improvements-can-coexist)
+also rules out every distinct flag prefix in the five stored grouped fits
+and the earlier-layer fit, conditional on their recorded comparisons.
+A natural next question is how to choose among three or more proposals
+when the best reachable masks at different ranks are incompatible. The [rigidity theorem](../lean/LatticeFiltration/NeuralTransfer.lean)
 rules out any change to a strictly greedy comparator under a pointwise
 guarantee. One-shot scores need not be strictly greedy after the first step.
 
@@ -44,7 +47,7 @@ comparing with a rate-distortion curve. Check subsequent work and
 now cover the polygon comparison, the test for a forced stage, compatibility
 over a prime field and the [shortest price lists](structural-recovery.md#prices-for-a-forced-stage).
 Keep the distinction between describing all compatible pairs and exposing
-a stage in each realization. The [same example](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22)
+a stage in each realization. The [same example](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=22)
 requires 81 rectangles and only two prices.
 
 For further work, choose one of the following general questions.
@@ -59,9 +62,9 @@ For further work, choose one of the following general questions.
 - **Prices.** Fix the boundary order $h$. For all dimensions, realizable
   labeled tables and forced proper coordinate stages with that boundary
   order in the standard metric, how large can the shortest list be?
-  Compare the [general upper bound](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=3)
+  Compare the [general upper bound](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=3)
   with what the geometry can actually realize. Separate strict exposure
-  from [optimal clearance](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=19).
+  from [optimal clearance](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=19).
 
 Begin with a quantified theorem and a proof strategy. Check subsequent
 work on main. Use examples to decide specific implications, then return

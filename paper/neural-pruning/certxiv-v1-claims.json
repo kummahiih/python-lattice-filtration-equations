@@ -199,5 +199,397 @@
     "references": [],
     "background": [],
     "declaration": "LatticeFiltration.NeuralRefit.contraction"
+  },
+  {
+    "key": "witness-gram",
+    "statement": "The four columns have exactly the stated Gram blocks and every weight has square one.",
+    "quote": "Use four one-column groups and $W=(1,1,\\sigma,1)$ for\n$\\sigma\\in\\{-1,1\\}$. Thus $D=I$. Set the cross-block entries of $H$\nto zero and take the two principal blocks\n\\[\n  H_{\\{1,3\\}}=\\begin{pmatrix}1&1\\\\1&3\\end{pmatrix},\n  \\qquad H_{\\{2,4\\}}=\\begin{pmatrix}3&3\\\\3&7\\end{pmatrix}.\n\\]",
+    "dependencies": [],
+    "assumptions": [
+      "Four singleton groups, the five-row rational design from Proposition 4 with labels shifted down by one, one output, and sign in {−1,+1}."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralWitness.gram"
+  },
+  {
+    "key": "basis",
+    "statement": "The two subtractions have the displayed integral inverse and the transformed Gram is diagonal with entries 1,3,2,4.",
+    "quote": "Subtract $x_1$\nfrom $x_3$ and $x_2$ from $x_4$. This invertible integer change of basis\ngives orthogonal columns with squared lengths $a=(1,3,2,4)$.",
+    "dependencies": [
+      "witness-gram"
+    ],
+    "assumptions": [
+      "Four singleton groups, the five-row rational design from Proposition 4 with labels shifted down by one, one output, and sign in {−1,+1}."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralWitness.orthogonal"
+  },
+  {
+    "key": "ordinates",
+    "statement": "The padded principal determinants at the proposed marked prefixes are 1,1,2,6,24.",
+    "quote": "The marked prefixes of $F=(1,3,2,4)$ have squared volumes\n$1,1,2,6,24$ including rank zero.",
+    "dependencies": [
+      "witness-gram"
+    ],
+    "assumptions": [
+      "Four singleton groups, the five-row rational design from Proposition 4 with labels shifted down by one, one output, and sign in {−1,+1}."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralWitness.ordinates"
+  },
+  {
+    "key": "minor-bound",
+    "statement": "The weighted sum of squares is bounded below by the corresponding prefix minor.",
+    "quote": "Indeed the weighted sum is at least $r!$ for any integral vector of\nminors with a nonzero entry,",
+    "dependencies": [
+      "basis",
+      "ordinates"
+    ],
+    "assumptions": [
+      "An integral array indexed by masks has a nonzero coordinate of the given rank. Applying the inequality to a lattice uses the written Cauchy–Binet argument."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralWitness.exterior_bound"
+  },
+  {
+    "key": "integer-exposure",
+    "statement": "Cross multiplication at the displayed rational parameter gives a strict inequality against every other mask.",
+    "quote": "At $e^{2\\lambda}=r+1/2$ the\nrank-$r$ prefix strictly beats every other mask after pricing.",
+    "dependencies": [
+      "ordinates"
+    ],
+    "assumptions": [
+      "Proposition 4, ranks zero through four. Exponentiating the logarithmic objective is a written step."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralWitness.exposed"
+  },
+  {
+    "key": "witness-scores",
+    "statement": "Both exact singleton loss lists and their increasing orders agree.",
+    "quote": "The singleton losses in label order are $2/3,12/7,2,4$, so\n$S=(1,2,3,4)$ for either sign.",
+    "dependencies": [
+      "witness-gram"
+    ],
+    "assumptions": [
+      "Four singleton groups, the five-row rational design from Proposition 4 with labels shifted down by one, one output, and sign in {−1,+1}."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralWitness.scores"
+  },
+  {
+    "key": "witness-loss",
+    "statement": "At two deletions the baseline loss is 50/21 and the flag loss is 2 or 6 depending on sign.",
+    "quote": "Deleting one column from each independent block gives\n$\\calL(S_2)=2/3+12/7=50/21$. Deleting the first block gives\n$\\calL(F_2)=4+2\\sigma$, hence $2$ or $6$.",
+    "dependencies": [
+      "witness-scores"
+    ],
+    "assumptions": [
+      "Four singleton groups, the five-row rational design from Proposition 4 with labels shifted down by one, one output, and sign in {−1,+1}."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralWitness.pair"
+  },
+  {
+    "key": "opposite",
+    "statement": "For the supplied flag permutation and the computed score order, the actual segment guard takes opposite paths for the two output signs.",
+    "quote": "The guard follows the flag for the minus sign and the score order for\nthe plus sign at every rank.",
+    "dependencies": [
+      "guard",
+      "integer-exposure",
+      "witness-loss"
+    ],
+    "assumptions": [
+      "Four singleton groups, the five-row rational design from Proposition 4 with labels shifted down by one, one output, and sign in {−1,+1}."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralWitness.paths"
+  },
+  {
+    "key": "crossing",
+    "statement": "Counting a maximum update per source label, the running maximum is at most the destination rank exactly when the source mask is a sublist of the destination mask.",
+    "quote": "Thus $A_i\\subseteq B_j$ exactly when $M_{AB}(i)\\le j$.\nEach running maximum uses one comparison per label.",
+    "dependencies": [],
+    "assumptions": [
+      "Distinct labels. The source prefix is a permutation of its mask. Inverse positions correctly characterize membership in the destination prefix."
+    ],
+    "references": [],
+    "background": [
+      "stanley"
+    ],
+    "declaration": "LatticeFiltration.NeuralReach.crossing"
+  },
+  {
+    "key": "attainable",
+    "statement": "The forward and backward predicates both hold exactly at ranks where some safe path takes the flag mask.",
+    "quote": "At rank $i$, $u_i\\land v_i$ holds exactly when some safe path uses $F_i$.",
+    "dependencies": [],
+    "assumptions": [
+      "Two chains of masks written as sublists of one enumeration. Loss is set-dependent with a decidable reflexive transitive comparison, and labels have decidable equality."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralReach.reachable_iff"
+  },
+  {
+    "key": "simultaneous",
+    "statement": "One nested two-order path dominates every safe two-order competitor pointwise in calibration loss.",
+    "quote": "Algorithm 5 itself is safe and minimizes loss at every rank simultaneously\namong all safe paths.",
+    "dependencies": [
+      "attainable"
+    ],
+    "assumptions": [
+      "Two chains of masks written as sublists of one enumeration. Loss is set-dependent with a decidable reflexive transitive comparison, and labels have decidable equality."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralReach.optimal"
+  },
+  {
+    "key": "improvement",
+    "statement": "The best two-order guard weakly dominates the common-cut segment guard at each rank.",
+    "quote": "In particular it costs no more than Algorithm 2\nat any rank.",
+    "dependencies": [
+      "guard",
+      "simultaneous"
+    ],
+    "assumptions": [
+      "Two chains of masks written as sublists of one enumeration. Loss is set-dependent with a decidable reflexive transitive comparison, and labels have decidable equality."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralReach.dominates_splice"
+  },
+  {
+    "key": "best-refit",
+    "statement": "From sample columns, labels, scales, weights and a logarithmic transform, the computed stages are precisely the exposed masks. The two-pass selector is safe and the fitted distortion is minimal on each selected support and bounded by any fit on any safe path.",
+    "quote": "From the same layer inputs, \\code{NeuralCertified.pruneBest}\nconstructs the orders and proves Algorithm 5's fit costs no more than\nany fit on any safe two-order path.",
+    "dependencies": [
+      "algorithm",
+      "simultaneous"
+    ],
+    "assumptions": [
+      "Same ordered-field, positivity, scale, transform and rank assumptions as the original certified selector. The safe competitor uses only masks from those two computed orders."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralCertified.pruneBest"
+  },
+  {
+    "key": "three-loss",
+    "statement": "Checks the given Gram, singleton losses and rank-two refitted losses 38/9 and 23 for the supplied prefixes.",
+    "quote": "The scores $11/9,3,11/4$ give $S=(0,2,1)$. Rank one vetoes the\nonly segment, yet $S_1\\subset F_2$. Algorithm 5 chooses $S_1,F_2$\nand reduces the rank-two loss from $23$ to $38/9$.",
+    "dependencies": [],
+    "assumptions": [
+      "The specific three-label rational design realizing the displayed Gram, unit output weights and the two indicated orders. The hull calculation is in the text."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralReach.Example.data"
+  },
+  {
+    "key": "strict-switch",
+    "statement": "For the supplied paths the two-pass guard takes the score mask then the flag mask, strictly improving the second loss over the segment guard.",
+    "quote": "Algorithm 5 chooses $S_1,F_2$\nand reduces the rank-two loss from $23$ to $38/9$.",
+    "dependencies": [
+      "three-loss",
+      "improvement"
+    ],
+    "assumptions": [
+      "The specific three-label rational design realizing the displayed Gram, unit output weights and the two indicated orders. The hull calculation is in the text."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralReach.Example.strict"
+  },
+  {
+    "key": "mask-enumeration",
+    "statement": "The mask generator, read as bit lists, is a permutation of the subset traversal used to count kernel operations.",
+    "quote": "The rank buckets contain each Boolean mask once.",
+    "dependencies": [],
+    "assumptions": [
+      "One bit per group. The passage to buckets uses that grouping preserves the list up to permutation."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.mask_traversal"
+  },
+  {
+    "key": "bucket-sum",
+    "statement": "Summing any natural-valued charge depending only on group count across the buckets yields the cost over the Boolean traversal.",
+    "quote": "Grouping by rank preserves that list up to permutation.",
+    "dependencies": [
+      "mask-enumeration"
+    ],
+    "assumptions": [
+      "Positive group count n and width b, positive rank unit in a linearly ordered field, d=nb. The explicit scalar arithmetic and comparison schedule of Theorem 8 excludes memory traffic and Boolean control."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.bucket_total"
+  },
+  {
+    "key": "rank-minima",
+    "statement": "Seeding each bucket once takes exactly 2^n−(n+1) comparisons inside the searches and supplies n+1 points for at most 2n−2 stack tests.",
+    "quote": "The bucket searches take $2^n-(n+1)$\ncomparisons and give $n+1$ points with $h\\le 2n-2$ hull tests.",
+    "dependencies": [
+      "bucket-sum",
+      "stack"
+    ],
+    "assumptions": [
+      "Positive group count n and width b, positive rank unit in a linearly ordered field, d=nb. The explicit scalar arithmetic and comparison schedule of Theorem 8 excludes memory traffic and Boolean control."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.point_counts"
+  },
+  {
+    "key": "scores-cost",
+    "statement": "Exact scheduled cost of one dense inverse, n block inverses and n contractions.",
+    "quote": "The singleton charge is\n\\[\n  U=\\chi(d)+2d^3+n\\bigl(\\chi(b)+2b^3+2b^2\\bigr).\n\\]",
+    "dependencies": [],
+    "assumptions": [
+      "The two Gram matrices are supplied. A p-dimensional inverse uses one Cholesky and two triangular solves for each right-hand side."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.score_count"
+  },
+  {
+    "key": "scan",
+    "statement": "The exact charge for the specified scan is T+(d+1)2^n+h+U+2J including the infinity initialization convention.",
+    "quote": "The scan charge and bounds are\n\\[\n A_0=T+(d+1)2^n+h+U+2J,",
+    "dependencies": [
+      "rank-minima",
+      "factorizations",
+      "scores-cost",
+      "sweep"
+    ],
+    "assumptions": [
+      "Positive group count n and width b, positive rank unit in a linearly ordered field, d=nb. The explicit scalar arithmetic and comparison schedule of Theorem 8 excludes memory traffic and Boolean control."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.scan_count"
+  },
+  {
+    "key": "scan-bounds",
+    "statement": "The subroutine cost is between d^3 2^n / 24 and 9d^3 2^n .",
+    "quote": "d^3 2^n/24\\le A_0\\le 9d^3 2^n .",
+    "dependencies": [
+      "scan"
+    ],
+    "assumptions": [
+      "Positive group count n and width b, positive rank unit in a linearly ordered field, d=nb. The explicit scalar arithmetic and comparison schedule of Theorem 8 excludes memory traffic and Boolean control."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.scan_bounds"
+  },
+  {
+    "key": "sort",
+    "statement": "The counted insertion sort agrees with the existing label-tiebroken sort and compares at most n(n−1)/2 keys.",
+    "quote": "Insertion sorting by score and label gives the same\norder with at most $n(n-1)/2$ key comparisons.",
+    "dependencies": [],
+    "assumptions": [
+      "Scores are cached. Lexicographic key comparison costs one unit."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.insertion_order"
+  },
+  {
+    "key": "cut-tests",
+    "statement": "Running maxima, equality tests and all non-cut comparisons cost at most three units per label.",
+    "quote": "The segment scan uses\nat most $3n$ comparisons for running maxima, equality and interior\nlosses.",
+    "dependencies": [],
+    "assumptions": [
+      "Given one position per label. This counts comparison units in the segment schedule."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.cut_bound"
+  },
+  {
+    "key": "export",
+    "statement": "The dense export cost for width p is χ(p)+2pdm+2mp².",
+    "quote": "The export charge per fit is $\\chi(p_r)+2p_rdm+2mp_r^2$ for the\nnormal matrix factorization, right side and solves.",
+    "dependencies": [],
+    "assumptions": [
+      "Full rank, supplied normal matrix and weight matrix. A triangular solve is charged by its dense row lengths."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.export_count"
+  },
+  {
+    "key": "export-sum",
+    "statement": "Combined dense export costs lie between 2md times total retained width and d^3 2^n plus 4md times total retained width.",
+    "quote": "Thus all exports\ncost between $2md\\sum p_r$ and $d^3 2^n+4md\\sum p_r$",
+    "dependencies": [
+      "export"
+    ],
+    "assumptions": [
+      "Valid distinct budgets, d=nb and retained width p=b(n−r)."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.exports_bounds"
+  },
+  {
+    "key": "all-exports",
+    "statement": "Exporting all fits costs at least md²(n+1) units in the dense schedule.",
+    "quote": "Exporting every fit alone costs at least $md^2(n+1)$.",
+    "dependencies": [
+      "export-sum"
+    ],
+    "assumptions": [
+      "The list of budgets is exactly 0,1,…,n."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.exports_all"
+  },
+  {
+    "key": "complete-cost",
+    "statement": "For the original segment guard the entire modelled cost, including Gram construction and the selected exports, lies between B/24 and 12B.",
+    "quote": "For the arithmetic and comparison\nschedule below, let $A$ be its total charge. Then\n\\[\n  B/24\\le A\\le 12B,\\qquad\n  B=(N+m)d^2+d^3 2^n+md\\sum_{r\\in\\mathcal B}p_r .\n\\]",
+    "dependencies": [
+      "scan-bounds",
+      "sort",
+      "cut-tests",
+      "export-sum"
+    ],
+    "assumptions": [
+      "Positive group count n and width b, positive rank unit in a linearly ordered field, d=nb. The explicit scalar arithmetic and comparison schedule of Theorem 8 excludes memory traffic and Boolean control. N observations and m outputs are positive. Each requested deletion budget lies between zero and n and appears at most once. Supply one position per label for the segment scan."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.full_bounds"
+  },
+  {
+    "key": "two-pass-cost",
+    "statement": "The two-pass schedule satisfies B/24 ≤ A ≤ 12B as well.",
+    "quote": "The same two-sided bound holds with Algorithm 5 in place of the segment scan.",
+    "dependencies": [
+      "scan-bounds",
+      "sort",
+      "crossing",
+      "export-sum"
+    ],
+    "assumptions": [
+      "Positive group count n and width b, positive rank unit in a linearly ordered field, d=nb. The explicit scalar arithmetic and comparison schedule of Theorem 8 excludes memory traffic and Boolean control. N observations and m outputs are positive. Each requested deletion budget lies between zero and n and appears at most once. Charge two prefix comparisons and two cross tests per transition and one loss test per interior rank, evaluated eagerly with inverse positions available."
+    ],
+    "references": [],
+    "background": [],
+    "declaration": "LatticeFiltration.NeuralScan.reach_bounds"
   }
 ]

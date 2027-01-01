@@ -373,7 +373,7 @@ and the [common neighbors of two rows](../overlap-incidence.md).
 227. [CCXXVII — Which canonical stages do the readings force?](../forced-stages.md)
      Identify a plane without knowing the earlier stages. Compare
      the two price intervals on [page 5 of the published paper](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=5).
-     See [why the two midpoints suffice](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf#page=22) for every compatible lattice.
+     See [why the two midpoints suffice](https://certxiv.org/pdf/certxiv:2612.00235v1.pdf#page=22) for every compatible lattice.
      Run `python -m doctest doc/forced-stages.md` to check both gap signs.
 
 228. [CCXXVIII — Canonical lattice filtrations and neural network compression](../neural-compression.md)
