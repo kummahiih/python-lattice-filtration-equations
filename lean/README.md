@@ -2377,6 +2377,13 @@ separately. No runtime bridge is required.
 
 ## CCXXIX — Arithmetic persistence
 
+See the [current verification matrix](../doc/arithmetic-verification.md#current-results),
+[Euclidean project](../geometry/README.md) and [chain law](../doc/prime-flags.md).
+[MarkedLaw](../geometry/Persistence/MarkedLaw.lean) derives the exact word law for
+arbitrary marked stages of a Euclidean lattice. [Factorization](../geometry/Persistence/Factorization.lean)
+proves independence for events on local group walks and the survival product.
+The original reductions below remain available without Mathlib.
+
 [ArithmeticPersistence](LatticeFiltration/ArithmeticPersistence.lean)
 uses the ordered-field model of nested cost increments from
 [NeuralCalibration](LatticeFiltration/NeuralCalibration.lean).
@@ -2413,6 +2420,10 @@ lake env leanchecker -v LatticeFiltration.ArithmeticPersistence
 
 ## CCXXX — Extremal persistence
 
+See the [verification matrix](../doc/extremal-verification.md#changes-since-the-baseline)
+and [adaptive comparison](../doc/adaptive-flags.md) for the matrix bijections,
+uniform pushforward, geometric inputs and remaining gaps.
+
 [ExtremalPersistence](LatticeFiltration/ExtremalPersistence.lean)
 formalizes three implications in the
 [flag comparison](../doc/extremal-persistence.md#6-a-uniform-comparison-by-changing-the-random-flag).
@@ -2424,9 +2435,14 @@ formalizes three implications in the
 - `comparison` compares weighted list sums under a supplied
   weight-preserving change and event inclusion.
 
-The choice of longest prescription, geometric incidence, invertibility
-of the change, preservation of uniform laws, sharp radii, algorithm
-and Python correctness are outside this model.
+The separate [Euclidean project](../geometry/README.md) derives the
+four-space bounds, geometric incidence and actual cubic endpoint
+comparison. It uses the invertible adaptive changes and uniform history
+counts of the root project. Equality for the normalized endpoint law is in
+[Maxima](../geometry/Persistence/Maxima.lean). [AmbientMinimum](../geometry/Persistence/AmbientMinimum.lean)
+constructs the ambient competitor and compares the survival probabilities
+of all old vertices with their equality criterion. Sharp radii and Python
+correctness remain open.
 
 ```bash
 lake build LatticeFiltration.ExtremalPersistence

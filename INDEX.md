@@ -77,6 +77,7 @@ CI checks this list and the link from the README.
 - [Repository instructions for coding agents](AGENTS.md) · `AGENTS.md`
 - [Documentation index](INDEX.md) · `INDEX.md`
 - [Canonical lattice filtration equations](README.md) · `README.md`
+- [Euclidean persistence proofs](geometry/README.md) · `geometry/README.md`
 - [Lean formalization](lean/README.md) · `lean/README.md`
 - [Research neighbors](neighbors.md) · `neighbors.md`
 
@@ -393,10 +394,12 @@ CI checks this list and the link from the README.
 
 [Back to file groups](#all-markdown-files)
 
+- [Matrix representatives for CCXXX §6](doc/adaptive-flags.md) · `doc/adaptive-flags.md`
 - [DSP V · Can several arithmetic rewrites do what one cannot?](doc/additive-rewrites.md) · `doc/additive-rewrites.md`
 - [Using the filtration API](doc/api-examples.md) · `doc/api-examples.md`
 - [Research track — Arithmetic control of canonical filtrations](doc/arithmetic-flag-control-roadmap.md) · `doc/arithmetic-flag-control-roadmap.md`
 - [DSP IV · Arithmetic guards on category-equation rewrites](doc/arithmetic-rewrite-neighbors.md) · `doc/arithmetic-rewrite-neighbors.md`
+- [Verification matrix for CCXXIX](doc/arithmetic-verification.md) · `doc/arithmetic-verification.md`
 - [Lattice search benchmarks](doc/benchmarks.md) · `doc/benchmarks.md`
 - [DSP V · How many observed wires does the equation need?](doc/block-characters.md) · `doc/block-characters.md`
 - [DSP V · Which observations determine an ordered equation?](doc/block-equations.md) · `doc/block-equations.md`
@@ -407,6 +410,7 @@ CI checks this list and the link from the README.
 - [Minimizing the divisibility walk equation](doc/divisibility-minimum.md) · `doc/divisibility-minimum.md`
 - [Paper companion — A divisibility network in two representations](doc/divisibility-walk.md) · `doc/divisibility-walk.md`
 - [Equality saturation, first implementation](doc/equality-saturation.md) · `doc/equality-saturation.md`
+- [Verification matrix for CCXXX](doc/extremal-verification.md) · `doc/extremal-verification.md`
 - [Which signal-flow results apply to category equations?](doc/filter-equation-neighbors.md) · `doc/filter-equation-neighbors.md`
 - [What does fixing a second vector cost?](doc/fixer-audit.md) · `doc/fixer-audit.md`
 - [Selective four-paper geometry salvage — 2026-12-05](doc/four-paper-geometry-salvage-2026-12-05.md) · `doc/four-paper-geometry-salvage-2026-12-05.md`
@@ -425,6 +429,7 @@ CI checks this list and the link from the README.
 - [How much of the target can the translates miss?](doc/overlap-audit.md) · `doc/overlap-audit.md`
 - [When do two rows say the same thing?](doc/overlap-incidence.md) · `doc/overlap-incidence.md`
 - [What can overlapping observations tell us together?](doc/overlap-information.md) · `doc/overlap-information.md`
+- [Prime chains and graded flag counts](doc/prime-flags.md) · `doc/prime-flags.md`
 - [When does the mean projection see the whole rank gain?](doc/projection-defect.md) · `doc/projection-defect.md`
 - [Second quality control review](doc/quality-control-followup.md) · `doc/quality-control-followup.md`
 - [Quality control review](doc/quality-control.md) · `doc/quality-control.md`
