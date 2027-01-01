@@ -140,6 +140,27 @@ flag is canonical. See [the witness and the exact cutoff](arithmetic-persistence
 and [lift the new bases](arithmetic-persistence.md#an-executable-rank-four-reconstruction)
 in a nonorthogonal rank-four example.
 
+### Survival on a random prime chain
+
+Use the same stages with a uniform complete chain. The first two grades
+are lines separated by exactly the prime gap. The right drop must come
+first. The third grade is separated by a guaranteed cut.
+
+```pycon
+>>> from lattice_filtration_equations import persistence_probability_bounds
+>>> bounds = persistence_probability_bounds(old, prime=2)
+>>> bounds.lower, bounds.upper, bounds.exact
+(Fraction(1, 3), Fraction(1, 3), True)
+>>> bounds.cubic_minimum_certified, bounds.verify(old, prime=2)
+(True, True)
+
+```
+
+A true cubic flag certifies attainment of the lower bound. False leaves
+the question open. The [count and complexity](extremal-persistence.md#10-exact-probability-certificates)
+use exact rational comparisons. Long runs of vulnerable grades can
+require exponential work.
+
 ## Mathematics and exactness
 
 For a Euclidean lattice L, define the slope of a nonzero lattice M as $\log(\det M)/\mathrm{rank}(M)$, where det means covolume. We use the convention with increasing slopes (equivalently, decreasing slopes if one uses negative log covolume). The canonical filtration is the increasing chain of saturated sublattices with semistable orthogonal-projection quotients and strictly increasing successive slopes. Semistability means every nonzero sublattice has slope at least that of the whole lattice. Rank zero has covolume 1 by convention, as used for the initial stage L0 of a positive-rank filtration. The original solver does not accept a standalone rank-zero Gram matrix.

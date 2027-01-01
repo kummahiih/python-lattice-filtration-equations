@@ -124,6 +124,11 @@ and an exact finite description at arbitrary gaps. The proof uses
 Euclidean section volumes and their duals. It requires no result on
 the arithmetic tensor curve beyond the elementary flag observation.
 
+[CCXXX](extremal-persistence.md) uses the same elementary correspondence.
+The [four-subspace bound](extremal-persistence.md#5-how-much-simultaneous-adaptation-survives)
+and [first hyperplane transition](extremal-persistence.md#9-solving-the-large-prime-optimization)
+concern Euclidean shapes in this repository.
+
 ## 384. When do degree prefixes form the canonical flag?
 
 [The extended Riemann hypothesis for Dedekind zeta functions](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/README.md) · [§2.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L546-L585) · [Lean scope](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/384.md)

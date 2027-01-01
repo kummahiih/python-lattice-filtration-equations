@@ -363,6 +363,7 @@ jobs:
       - run: python -m lattice_filtration_equations.shifted_sections
       - run: python -m lattice_filtration_equations.persistent_sections
       - run: python -I -S research/arithmetic_persistence.py
+      - run: python -I -S research/extremal_persistence.py
       - run: python -m lattice_filtration_equations.planar_examples
       - run: python -m lattice_filtration_equations.attachment_examples > "$RUNNER_TEMP/attachment-1"
         env:

@@ -44,21 +44,24 @@ comparing with a rate-distortion curve. Check subsequent work and
 
 ## Lattice stages under successive index changes
 
-**1 January 2027.** [CCXXIX](arithmetic-persistence.md) starts at
-[PR 409](https://github.com/kummahiih/python-lattice-filtration-equations/pull/409).
-The [finite flag correspondence](openai-math-neighbors.md#389-which-stages-survive-every-chain)
-and the repository's Euclidean deductions have different sources.
-Check main, later PRs and [upstream history](https://github.com/openai/math/blob/main/history.md)
-before assigning the next chapter.
+**1 January 2027.** [CCXXX](extremal-persistence.md) starts at
+[PR 410](https://github.com/kummahiih/python-lattice-filtration-equations/pull/410).
+Check main and subsequent PRs before choosing another chapter.
+The [chain observation](openai-math-neighbors.md#389-which-stages-survive-every-chain),
+[CCXXIX](arithmetic-persistence.md) and the [new comparison](extremal-persistence.md#6-a-uniform-comparison-by-changing-the-random-flag)
+have different scopes.
 
-For every fixed prime and list of ranks, determine the **largest**
-one-sided neighborhood below the prime gap in which cubic grades
-minimize survival for every choice of vulnerable gaps. Begin with
-[Theorem 8.1 and the simultaneous basis lemma](arithmetic-persistence.md#8-sharp-extrema-over-shapes).
-Can the first failure be detected by a small family of nearly minimal
-sections? Distinguish loss of the basis property from loss of the
-extremal probability. Use the [finite shape description](arithmetic-persistence.md#an-exact-finite-description-for-arbitrary-gaps)
-as an existence result. Seek a useful bound beyond quantifier elimination.
+For each fixed prime determine $R_p(n)$ up to asymptotic equivalence.
+The all-prime lower bound is $c_2/(n-1)$, the simplex upper bound
+is asymptotic to $(\log_2 n)/(2n)$. The proposed simplex radius is
+false, even at rank seven. The [large-prime answer](extremal-persistence.md#9-solving-the-large-prime-optimization)
+comes from a sum-zero hyperplane. Its extra one-drop failure is hidden
+when $nh_n\ge\log_2 p$. Look for witnesses surviving that masking,
+or compare the losses of missing short lines and the gains of higher
+sections. Preserve dependence of both tests of an interior grade.
+Check the [exact examples](../research/extremal_persistence.py),
+[probability certificates](extremal-persistence.md#10-exact-probability-certificates)
+and [references](../neighbors.md#extremal-geometry-of-arithmetic-persistence).
 
 For arbitrary semistable shapes keep both endpoint histories on the
 same flag. [The recurrence](arithmetic-persistence.md#two-exact-recurrences)
