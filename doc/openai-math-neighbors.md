@@ -112,10 +112,17 @@ the actual projected lattices but needs no further attachment data.
 Compare the [fixed-flag count](block-flag-control.md#3-counts-including-off-diagonal-freedom)
 and [sharp degree bounds](shifted-sections.md#95-sharp-degree-bounds-for-a-proposed-stage).
 
-**Question.** Keep only the prime, graded ranks and successive slope
-gaps. What are the sharp lower and upper fractions of chains preserving
-all stages as the semistable quotient shapes vary? Can one bound the
-fraction without listing the flags inside the grades?
+**Follow-up in [CCXXIX](arithmetic-persistence.md).** Rechecking
+[the original paragraph](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex#L144-L156)
+and [history](https://github.com/openai/math/blob/main/history.md)
+leaves the attribution above unchanged. The prime threshold and weights
+here were repository deductions in PR 409. The new chapter proves
+[normalization, independence and factorization](arithmetic-persistence.md#5-counting-complete-prime-chains),
+including a precedence order for every tuple of internal flags.
+It gives [sharp extrema near the threshold](arithmetic-persistence.md#8-sharp-extrema-over-shapes)
+and an exact finite description at arbitrary gaps. The proof uses
+Euclidean section volumes and their duals. It requires no result on
+the arithmetic tensor curve beyond the elementary flag observation.
 
 ## 384. When do degree prefixes form the canonical flag?
 

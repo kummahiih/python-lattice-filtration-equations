@@ -2374,3 +2374,39 @@ done
 
 Run the [independent Python checks](../doc/neural-compression.md#verification)
 separately. No runtime bridge is required.
+
+## CCXXIX — Arithmetic persistence
+
+[ArithmeticPersistence](LatticeFiltration/ArithmeticPersistence.lean)
+uses the ordered-field model of nested cost increments from
+[NeuralCalibration](LatticeFiltration/NeuralCalibration.lean).
+The domain, rank laws, original endpoint support, submodularity of
+the changed costs and bounds on their increments are supplied.
+
+- `compose` adds two pairs of increment bounds. This gives bounds
+  for a composite without assuming that either bound stays sharp.
+- `support` includes the endpoints for weak minimization.
+  `common_prices` identifies both the closed interval for weak
+  minimization and the open interval for unique exposure. The two
+  tight increments may come from different members of the family.
+- `one_price` uses `NeuralCalibration.persistence_iff` when one
+  member attains both bounds. Existence of an exposing price for
+  each member then implies existence of one price for all members.
+- `determinant_test` normalizes the integer comparison for two
+  rational squared covolumes given an exact powered ratio.
+  `strict_floor` excludes equality before taking an integer root.
+  `maximum_modulus` verifies the cutoff from two bracketing powers.
+  `verify_cutoff` proves that comparing the original determinant
+  data at two consecutive integers suffices to check the entire
+  threshold for that powered ratio.
+
+[CCXXIX](../doc/arithmetic-persistence.md) supplies the geometric
+arguments for these hypotheses, including the extreme lattice.
+The logarithmic interpretation of the powers, canonical filtration
+theory, chain counts, reconstruction and Python implementation remain
+outside this model.
+
+```bash
+lake build LatticeFiltration.ArithmeticPersistence
+lake env leanchecker -v LatticeFiltration.ArithmeticPersistence
+```

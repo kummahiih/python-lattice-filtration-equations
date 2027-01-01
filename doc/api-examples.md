@@ -7,7 +7,7 @@ Why does rank 2 disappear when one basis vector gets shorter?
 to create [tied slopes](#tied-slopes). Then use [a skew basis](#a-skew-basis)
 to find a pair of equal lengths hidden in a four-dimensional example.
 
-[Compare equations](#equations) · [Check solver limits](#mathematics-and-exactness) · [Search and benchmarks](#symbolic-shortest-search-and-benchmarks) · [Verification](#tests-and-verification)
+[Compare equations](#equations) · [Test persistence](#arithmetic-persistence) · [Check solver limits](#mathematics-and-exactness) · [Search and benchmarks](#symbolic-shortest-search-and-benchmarks) · [Verification](#tests-and-verification)
 
 ## Install and run
 
@@ -116,6 +116,29 @@ What if the edges carry maps? In [Chapter VII, §35](transformation-calculus.md#
 two expressions agree on edges and interfaces. The two-step route
 multiplies by 2 and then 3, while the direct map multiplies by 5.
 Checking that the diagram commutes requires comparing the maps.
+
+## Arithmetic persistence
+
+Given certified stages, which spans survive **every** intermediate lattice
+between $mM$ and $M$? The boundary test is strict. Here the first gap
+is exactly one bit, so some intermediate lattice can lose the line.
+
+```pycon
+>>> from lattice_filtration_equations import canonical_filtration, stage_persistence
+>>> old = canonical_filtration(((1, 0, 0), (0, 4, 0), (0, 0, 100)))
+>>> report = stage_persistence(old, modulus=2)
+>>> report.guaranteed_ranks, report.vulnerable_ranks, report.block_ranks
+((2,), (1,), (2, 1))
+>>> report.max_guaranteed_modulus, report.verify(old, modulus=2)
+(1, True)
+
+```
+
+The guaranteed plane splits the new problem into ranks two and one.
+New stages may appear. This arithmetic replay assumes the original
+flag is canonical. See [the witness and the exact cutoff](arithmetic-persistence.md#10-exact-certificates)
+and [lift the new bases](arithmetic-persistence.md#an-executable-rank-four-reconstruction)
+in a nonorthogonal rank-four example.
 
 ## Mathematics and exactness
 

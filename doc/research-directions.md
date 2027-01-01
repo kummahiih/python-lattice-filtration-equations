@@ -63,10 +63,19 @@ suggests indexing all paths by complete flags modulo $p$. An old stage
 survives **every** path exactly when its adjacent slope gap exceeds
 $\log_2 p$, using log base two of covolume per rank.
 
-**Next theorem.** When some gaps are smaller or equal, what fraction
-of paths preserve every old stage? The [counting reduction](openai-math-neighbors.md#counting-the-chains-that-preserve-all-old-stages)
-uses the shapes of the projected lattices. Find sharp bounds using
-only their ranks, the gaps and the prime. See the [research prompt](continuation-prompt.md#lattice-stages-under-successive-index-changes).
+[CCXXIX — Arithmetic persistence of canonical lattice filtrations](arithmetic-persistence.md)
+proves that the survival probability factors at guaranteed cuts.
+Inside a group the flags are independent and uniform, but the order
+of their steps is weighted. [Two sharp bounds near the threshold](arithmetic-persistence.md#8-sharp-extrema-over-shapes)
+come from a simultaneous integral basis for nearly minimal sections.
+In sufficiently high ranks a [volume estimate](arithmetic-persistence.md#7-when-no-block-can-split)
+makes the mean-slope upper bound attainable for every set of gaps.
+The [modulus certificate](api-examples.md#arithmetic-persistence)
+also splits new discovery into smaller projected problems.
+
+**Next question.** How far below the threshold do cubic blocks minimize
+survival? Seek a quantitative replacement when the first noncoordinate
+near-minimal sections appear. See the [research prompt](continuation-prompt.md#lattice-stages-under-successive-index-changes).
 
 Other starting points include [weighted polynomial evaluation](openai-math-neighbors.md#384-when-do-degree-prefixes-form-the-canonical-flag),
 [rank across a cut](openai-math-neighbors.md#382-how-much-rank-crosses-a-cut)

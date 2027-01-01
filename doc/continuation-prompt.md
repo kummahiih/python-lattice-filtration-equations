@@ -44,32 +44,30 @@ comparing with a rate-distortion curve. Check subsequent work and
 
 ## Lattice stages under successive index changes
 
-**1 January 2027.** A parallel direction from the [OpenAI Math reading list](openai-math-neighbors.md).
-Read the [chain correspondence and gap test](openai-math-neighbors.md#389-which-stages-survive-every-chain),
-[local degree bounds](shifted-sections.md#95-sharp-degree-bounds-for-a-proposed-stage)
-and [arithmetic flag control](../paper/README.md#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains).
+**1 January 2027.** [CCXXIX](arithmetic-persistence.md) starts at
+[PR 409](https://github.com/kummahiih/python-lattice-filtration-equations/pull/409).
+The [finite flag correspondence](openai-math-neighbors.md#389-which-stages-survive-every-chain)
+and the repository's Euclidean deductions have different sources.
+Check main, later PRs and [upstream history](https://github.com/openai/math/blob/main/history.md)
+before assigning the next chapter.
 
-For every rank $d\ge2$, Euclidean lattice $M$ and prime $p$, count the
-complete chains from $M$ to $pM$ with index $p$ at each step in which
-every original canonical span remains a stage at every step. Allow
-extra vertices. Count chains of actual sublattices with the original
-metric, before quotienting by isometries. Compare the count with the
-total number of complete flags in $M/pM$.
+For every fixed prime and list of ranks, determine the **largest**
+one-sided neighborhood below the prime gap in which cubic grades
+minimize survival for every choice of vulnerable gaps. Begin with
+[Theorem 8.1 and the simultaneous basis lemma](arithmetic-persistence.md#8-sharp-extrema-over-shapes).
+Can the first failure be detected by a small family of nearly minimal
+sections? Distinguish loss of the basis property from loss of the
+extremal probability. Use the [finite shape description](arithmetic-persistence.md#an-exact-finite-description-for-arbitrary-gaps)
+as an existence result. Seek a useful bound beyond quantifier elimination.
 
-Begin with a quantified theorem and a proof strategy. For fixed prime,
-graded ranks and adjacent log-covolume slope gaps, determine the infimum
-and supremum of the surviving fraction over all semistable quotient
-shapes. Start from the [weighted interleaving formula](openai-math-neighbors.md#counting-the-chains-that-preserve-all-old-stages).
-Check it against the total flag count when the slope tests are omitted.
-For rank-one grades the only variable is the order in which the lines
-acquire an index factor. Treat arbitrary semistable blocks, where
-intermediate stages can split. Recover the all-paths threshold,
-including the equality case, as a check.
-
-Check subsequent work on main and the [source history](https://github.com/openai/math/blob/main/history.md).
-Separate the upstream lemma, the repository’s earlier results and any
-new deductions. Aim for an all-rank count, recurrence or sharp bounds.
-Use examples only to decide a stated implication.
+For arbitrary semistable shapes keep both endpoint histories on the
+same flag. [The recurrence](arithmetic-persistence.md#two-exact-recurrences)
+and [direct check](../research/arithmetic_persistence.py) count actual
+chains with extra stages allowed. Repeated primes need compatible lift
+data. For implementation work, keep [arithmetic replay](arithmetic-persistence.md#10-exact-certificates),
+[geometric reconstruction](arithmetic-persistence.md#11-incremental-computation)
+and the [Lean hypotheses](../lean/README.md#ccxxix--arithmetic-persistence)
+separate. No timing improvement has been established.
 
 ## Which observations determine a canonical filtration?
 

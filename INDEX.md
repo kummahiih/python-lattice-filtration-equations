@@ -17,6 +17,7 @@ Can you still recognize the jump when neither direction is a basis vector?
 | [Group tied slopes](doc/api-examples.md#tied-slopes) | [I, §2](doc/worked-lattice-examples.md#2-see-why-a-filtration-is-canonical-rather-than-merely-a-flag) tries both ways of inserting a rank-two stage. Why does each fail? |
 | [Change to a skew basis](doc/api-examples.md#a-skew-basis) | [I, §4](doc/worked-lattice-examples.md#4-a-non-coordinate-short-direction) finds a short difference. [I, §5](doc/worked-lattice-examples.md#5-a-rank-four-lattice-with-hidden-orthogonal-blocks) combines two copies at different scales and recovers the tie. |
 | [Compare three category equations](doc/api-examples.md#equations) | Compare the exposed inputs and outputs. Even when those agree, [VII, §35](doc/transformation-calculus.md#35-a-counterexample-graph-equality-does-not-prove-commutativity) gives two routes that multiply by 6 and 5. |
+| [Test arithmetic persistence](doc/api-examples.md#arithmetic-persistence) | [CCXXIX](doc/arithmetic-persistence.md) gives the largest guaranteed modulus and [reconstructs the new stages](doc/arithmetic-persistence.md#an-executable-rank-four-reconstruction) from two projected planes. |
 | [Check the solver limits](doc/api-examples.md#mathematics-and-exactness) | [Crystal filtrations](doc/crystal-filtration.md) use a separate small-rank solver for rational data. |
 | [Search and check a result](doc/api-examples.md#symbolic-shortest-search-and-benchmarks) | Compare [shortest paths](doc/symbolic-shortest-path.md) with [shortest vectors](doc/symbolic-shortest-vector.md). See [what the certificates check](doc/benchmarks.md). |
 
@@ -66,7 +67,7 @@ CI checks this list and the link from the README.
 
 <!-- BEGIN generated Markdown catalog -->
 
-[Project and verification](#project-and-verification) · [Topic guides](#topic-guides) · [Chapters I to XXV](#chapters-i-to-xxv) · [Chapters XXVI to L](#chapters-xxvi-to-l) · [Chapters LI to LXXV](#chapters-li-to-lxxv) · [Chapters LXXVI to C](#chapters-lxxvi-to-c) · [Chapters CI to CXXV](#chapters-ci-to-cxxv) · [Chapters CXXVI to CL](#chapters-cxxvi-to-cl) · [Chapters CLI to CLXXV](#chapters-cli-to-clxxv) · [Chapters CLXXVI to CC](#chapters-clxxvi-to-cc) · [Chapters CCI to CCXXV](#chapters-cci-to-ccxxv) · [Chapters CCXXVI to CCXXVIII](#chapters-ccxxvi-to-ccxxviii) · [Digital filters](#digital-filters) · [Guides and companion notes](#guides-and-companion-notes) · [Papers and reviews](#papers-and-reviews) · [Research notes and replays](#research-notes-and-replays)
+[Project and verification](#project-and-verification) · [Topic guides](#topic-guides) · [Chapters I to XXV](#chapters-i-to-xxv) · [Chapters XXVI to L](#chapters-xxvi-to-l) · [Chapters LI to LXXV](#chapters-li-to-lxxv) · [Chapters LXXVI to C](#chapters-lxxvi-to-c) · [Chapters CI to CXXV](#chapters-ci-to-cxxv) · [Chapters CXXVI to CL](#chapters-cxxvi-to-cl) · [Chapters CLI to CLXXV](#chapters-cli-to-clxxv) · [Chapters CLXXVI to CC](#chapters-clxxvi-to-cc) · [Chapters CCI to CCXXV](#chapters-cci-to-ccxxv) · [Chapters CCXXVI to CCXXIX](#chapters-ccxxvi-to-ccxxix) · [Digital filters](#digital-filters) · [Guides and companion notes](#guides-and-companion-notes) · [Papers and reviews](#papers-and-reviews) · [Research notes and replays](#research-notes-and-replays)
 
 ### Project and verification
 
@@ -367,13 +368,14 @@ CI checks this list and the link from the README.
 - [CCXXIV — What does one more direction cost?](doc/shared-obstructions.md) · `doc/shared-obstructions.md`
 - [CCXXV — What can the selected forms pay for?](doc/gram-floor.md) · `doc/gram-floor.md`
 
-### Chapters CCXXVI to CCXXVIII
+### Chapters CCXXVI to CCXXIX
 
 [Back to file groups](#all-markdown-files)
 
 - [CCXXVI — Which coordinate views recover the canonical filtration?](doc/coordinate-excess-entropy.md) · `doc/coordinate-excess-entropy.md`
 - [CCXXVII — Which canonical stages do the readings force?](doc/forced-stages.md) · `doc/forced-stages.md`
 - [CCXXVIII — Canonical lattice filtrations and neural network compression](doc/neural-compression.md) · `doc/neural-compression.md`
+- [CCXXIX — Arithmetic persistence of canonical lattice filtrations](doc/arithmetic-persistence.md) · `doc/arithmetic-persistence.md`
 
 ### Digital filters
 
