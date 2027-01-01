@@ -1,5 +1,8 @@
 import LatticeFiltration.ArithmeticPersistence
 import LatticeFiltration.ExtremalPersistence
+import LatticeFiltration.AdaptiveFlags
+import LatticeFiltration.PrimeFlags
+import LatticeFiltration.FlagRepresentatives
 import LatticeFiltration.NeuralCertified
 import LatticeFiltration.NeuralReach
 import LatticeFiltration.NeuralScan

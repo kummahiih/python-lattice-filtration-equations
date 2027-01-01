@@ -454,10 +454,12 @@ jobs:
         run: lake env leanchecker -v LatticeFiltration.GlueExtension
       - name: Replay the local degree ledger lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.LocalDegrees
-      - name: Replay arithmetic persistence
-        run: lake env leanchecker -v LatticeFiltration.ArithmeticPersistence
-      - name: Replay extremal persistence
-        run: lake env leanchecker -v LatticeFiltration.ExtremalPersistence
+      - name: Audit and replay arithmetic and extremal persistence
+        run: ci/check_persistence.sh
+      - name: Build, audit and replay the isolated Euclidean geometry package
+        run: |
+          (cd geometry && lake exe cache get Mathlib.Algebra.Module.ZLattice.Covolume Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.InnerProductSpace.GramMatrix)
+          ci/check_persistence.sh geometry
       - name: Replay the shifted profiles and common lift lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.ShiftedProfiles LatticeFiltration.ShiftedSections
       - name: Replay planar bisectors, polygon moments and conorm recovery
