@@ -2,7 +2,7 @@
 
 [Chapter CCXXX §6](extremal-persistence.md#6-a-uniform-comparison-by-changing-the-random-flag) · [Verification matrix](extremal-verification.md) · [CCXXIX §5](arithmetic-persistence.md#5-counting-complete-prime-chains)
 
-The probability argument below proves an **incidence comparison** on actual index-$p$ chains in any finite collection of grades. The input consists of nonzero witnesses and simultaneous adaptation of any four partial sums or annihilators in a grade. The proof constructs a common coordinate system for the coupling. It does not need a common adapted basis of the whole family. The [geometric proof](extremal-verification.md#probability-comparison) derives the incidence hypotheses from the arithmetic cutoff. The tests specify which pairs of local times to check as a function of the deletion word. The comparison permits arbitrary ranks, interleavings and repeated tests on either side of one grade.
+The probability argument below proves an **incidence comparison** on chains of subgroups with index $p$ at every step in any finite collection of grades. The input consists of nonzero witnesses and simultaneous adaptation of any four partial sums or annihilators in a grade. The proof constructs a common coordinate system for the coupling. It does not need a common adapted basis of the whole family. The [geometric proof](extremal-verification.md#probability-comparison) derives the incidence hypotheses from the arithmetic cutoff. The tests specify which pairs of local times to check as a function of the deletion word. The comparison permits arbitrary ranks, interleavings and repeated tests on either side of one grade.
 
 ## What is compared
 
