@@ -328,6 +328,7 @@ jobs:
       - run: python -m lattice_filtration_equations.primitive_slopes
       - run: python -m lattice_filtration_equations.shared_obstructions
       - run: python -m lattice_filtration_equations.involution_cost
+      - run: python -m lattice_filtration_equations.neural_pruning --budget 8
       - run: python -m lattice_filtration_equations.observation_decisions
       - run: python -m lattice_filtration_equations.record_torsion
       - run: python -m lattice_filtration_equations.quantum_collision
@@ -403,6 +404,12 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build formalization
         run: lake build
+      - name: Replay the layer compression and hierarchy proofs
+        run: |
+          for module in Algorithm Hierarchy Sensitivity Pruning Sharpness Gap Orthogonal Signs Calibration Precision
+          do
+            lake env leanchecker -v "LatticeFiltration.Neural$module" || exit 1
+          done
       - name: Replay the sampled filter lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.SampledFilter
       - name: Replay the DSP II feedback, wiring and cascade lemmas
