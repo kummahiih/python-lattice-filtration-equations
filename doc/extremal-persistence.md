@@ -525,11 +525,12 @@ There is no further restriction between lines. Cubic grades attain
 the minimum. More strongly, keeping the word fixed, there is a
 coupling in which every failed cut at every time also fails for
 the cube. One may require this only on a chosen set of qualifying
-cuts, ignoring the rest. In this range the minimizing shapes are
-exactly those for which each incident side of rank $r$ supplies $r$
-short lines (primal on the right, dual on the left), with the sum of
-the **largest** two log lengths at each cut at most its allowance.
-Here short means at most that side's cut allowance in logs.
+cuts, ignoring the rest. For the survival probability averaged over
+words, a shape minimizes exactly when each incident side of rank $r$
+supplies $r$ short lines and the following bound holds at every tested
+cut. Add the **largest left dual** log length to the **largest right
+primal** log length. This sum must be at most the cut allowance.
+Here short means at most that cut's allowance in logs.
 
 We first isolate the weaker incidence hypothesis behind the bound.
 Use the paired finite spaces $`V,V^*`$ of one grade. For each of two
@@ -694,6 +695,17 @@ bases for the full lists (nested lists of full size agree).
 Their pairs force every cubic failure in this basis coupling.
 Together with the minimum bound this proves equality. At allowance
 zero Hadamard gives the earlier orthogonality criterion. $\square$
+
+The two maxima must come from opposite sides. For example, take
+$p=2$, ranks $(1,2)$, right Gram matrix
+$`\begin{pmatrix}17&8\cr8&17\end{pmatrix}/15`$ and allowance
+$`\theta=\tfrac12\log_2(17/15)\lt c_2`$. The determinant is one.
+Both right axes cost $\theta$, and a vector with both coordinates
+nonzero has squared length at least $18/15$ by the smallest eigenvalue.
+The left dual line costs zero. Thus every cross pair is affordable even
+though the two right costs add to $2\theta$. The
+[direct flag check](../tests/test_probability_bounds.py) finds five
+surviving flags out of 21 for this shape and for the cube.
 
 A fixed simultaneous hitting basis would have sufficed, since every
 contained witness would then contain a coordinate line. The proof

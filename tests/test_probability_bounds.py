@@ -8,8 +8,9 @@ from types import SimpleNamespace
 import unittest
 
 from lattice_filtration_equations import (
-    PersistenceProbabilityBounds, persistence_probability_bounds,
+    PersistenceProbabilityBounds, canonical_small_filtration, persistence_probability_bounds,
 )
+from lattice_filtration_equations.dual_examples import restricted_gram
 from lattice_filtration_equations.probability_bounds import _endpoint_counts
 
 
@@ -125,6 +126,34 @@ class ProbabilityBoundsTests(unittest.TestCase):
         self.assertEqual(tied.lower, F(1, 7))
         self.assertTrue(tied.exact)
         self.assertTrue(tied.cubic_minimum_certified)
+
+    def test_equality_uses_one_maximum_per_side(self):
+        # CCXXX §6.1. The left squared length a/4 sets theta = log2(a)/2.
+        # Both right axes cost theta in the oblique plane. Their sum
+        # exceeds theta, but the left dual line has normalized cost zero.
+        a, b = F(17, 15), F(8, 15)
+        chains = tuple(flags(3, 2))
+        self.assertEqual(len(chains), 21)
+        for diag, off in ((a, b), (1, 0)):
+            gram = ((a/4, 0, 0), (0, diag, off), (0, off, diag))
+            original = canonical_small_filtration(gram)
+            self.assertEqual(original.vertices, (0, 1, 3))
+            cert = persistence_probability_bounds(original.stages, prime=2)
+            self.assertTrue(cert.cubic_minimum_certified)
+
+            # Lift each actual residual space to a triangular integral basis.
+            # A missing last pivot doubles that coordinate. The first row
+            # therefore always spans the old line, even after its index changes.
+            survives = {}
+            for space in {s for chain in chains for s in chain}:
+                doubles = ((2, 0, 0), (0, 2, 0), (0, 0, 2))
+                rows = tuple(next((v for v in space if v[i] and not any(v[i+1:])), doubled)
+                             for i, doubled in enumerate(doubles))
+                first = canonical_small_filtration(restricted_gram(gram, rows)).stages[1]
+                survives[space] = first.rank == 1 and not any(first.basis[0][1:])
+            passed = sum(all(survives[s] for s in chain) for chain in chains)
+            self.assertEqual(passed, 5)
+            self.assertEqual(cert.lower, F(passed, len(chains)))
 
     def test_rank_seven_and_odd_prime(self):
         for p in (2, 3):

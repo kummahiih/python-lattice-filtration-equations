@@ -10,6 +10,8 @@ The root project stays on Lean 4.34.0 with no external Lake packages. This direc
 - [Universal](Persistence/Universal.lean) uses lower supporting lines of the rank versus base-two log covolume polygon. `Vertex` requires support at two different prices. The optimization is over all rational subspaces. No optimizer, list of stages, exact metric encoding or second lattice is given to `persistence`. In [Finiteness](Persistence/Finiteness.lean), bounded sections are counted by passing to one-higher-dimensional spans and bounding the integer coefficients of hyperplane kernels.
 - [Quotient](Persistence/Quotient.lean) embeds projected lattices back in the original space. Full sections of a projected lattice are automatically within the projected block. [Splice](Persistence/Splice.lean) proves the inverse-image correspondence. [Boundary](Persistence/Boundary.lean) uses lists of cuts with separate start and next arguments. The last cut must be the whole space. The reconstructed output is the set of spans, with order determined by inclusion. [NoExtras](Persistence/NoExtras.lean) tests equality without refinements.
 - Read [prime flags](../doc/prime-flags.md) and [adaptive changes](../doc/adaptive-flags.md) for the finite experiment. [Chains](Persistence/Chains.lean) defines `Split.Walk` directly on embedded submodules using relative index. [Survival](Persistence/Survival.lean) counts surviving chains at a single cut. Its `Allowed` predicate tests actual projected supporting prices at every prefix. It makes no probabilistic assumption.
+- [FourSpace](Persistence/FourSpace.lean) and [Obstruction](Persistence/Obstruction.lean) prove CCXXX §5.1 over the integers, rationals and residue fields. [FullFamily](Persistence/FullFamily.lean) gives §5.2. The sharp examples are in [Sharpness](Persistence/Sharpness.lean).
+- [GeometricIncidence](Persistence/GeometricIncidence.lean) derives the hypothesis for adaptive changes. [Minimum](Persistence/Minimum.lean) proves the same-history coupling and the cubic minimum for the modified endpoint experiment on normalized grades.
 
 ## Reproduction
 
@@ -18,7 +20,7 @@ Run from the repository root with the pinned toolchain. The cache step is option
 ```bash
 lake build
 ci/check_persistence.sh root
-(cd geometry && lake exe cache get Mathlib.Algebra.Module.ZLattice.Covolume Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.InnerProductSpace.GramMatrix)
+(cd geometry && lake exe cache get Mathlib.Algebra.Module.ZLattice.Covolume Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.InnerProductSpace.GramMatrix Mathlib.Algebra.Field.ZMod Mathlib.LinearAlgebra.BilinearForm.DualLattice)
 ci/check_persistence.sh geometry
 ```
 
@@ -28,6 +30,6 @@ For a focused check run `cd geometry`, then `lake env leanchecker -v Persistence
 
 ## Scope of a paper
 
-A focused manuscript on the complete modulus interval and its Euclidean foundations is a candidate for independent statement review and clean-room replay. The combined chapters are **not ready** for a claim of full verification. The pending work includes the Smith orbit, simultaneous multigrade history transport, sharp four-space geometry, duality and cubic failures, the deformation and eventual rigidity, and the complete probability certificate. No external estimates, software correctness or certification status should be inferred from these builds.
+A focused manuscript on the complete modulus interval and its Euclidean foundations is a candidate for independent statement review and clean-room replay. The combined chapters are **not ready** for a claim of full verification. The pending work includes the Smith orbit, simultaneous multigrade history transport, the equality classification in CCXXX §6, the deformation and eventual rigidity, and the complete probability certificate. No external estimates, software correctness or certification status should be inferred from these builds.
 
 The determinant calculation in `gram_vol` adapts [SpherePack, SecSubmodAux2.lean](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/fd20c5f3052ee6b67ca6705eae5bd2603ab1b82e/lattice-sphere-packing/lean/SpherePack/SecSubmodAux2.lean) to the ambient section basis and this toolchain. See [the retained Apache 2.0 license](UPSTREAM-LICENSE).

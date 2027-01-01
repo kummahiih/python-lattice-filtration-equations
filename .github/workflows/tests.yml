@@ -458,7 +458,7 @@ jobs:
         run: ci/check_persistence.sh
       - name: Build, audit and replay the isolated Euclidean geometry package
         run: |
-          (cd geometry && lake exe cache get Mathlib.Algebra.Module.ZLattice.Covolume Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.InnerProductSpace.GramMatrix)
+          (cd geometry && lake exe cache get Mathlib.Algebra.Module.ZLattice.Covolume Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.InnerProductSpace.GramMatrix Mathlib.Algebra.Field.ZMod Mathlib.LinearAlgebra.BilinearForm.DualLattice)
           ci/check_persistence.sh geometry
       - name: Replay the shifted profiles and common lift lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.ShiftedProfiles LatticeFiltration.ShiftedSections

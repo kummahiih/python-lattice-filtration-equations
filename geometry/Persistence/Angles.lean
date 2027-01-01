@@ -211,11 +211,28 @@ theorem trimmed_join (h : Normalized M) (full : ∀ i, Full M (F i))
       (show (finrank ℝ (join F J) : ℝ) + 1 ≤ finrank ℝ (F i ⊔ join F J : Submodule ℝ E) by exact_mod_cast lt) pos
     linarith [cheap i, submodular (full i) hj, h.nonneg ((full i).inf hj)]
 
-theorem distribute_exact (h : Normalized M) (full : ∀ i, Full M (F i))
-    (cheap : ∀ i, cost M (F i) ≤ τ) (pos : 0 ≤ τ)
-    (small : (2 * finrank ℝ E + 1) * τ ≤ 1/12) (C J : Set ι) :
+/-- The two budgets used to pass from triples to simultaneous integral
+coordinates. The first controls the index of the integral sums, the
+second tests the three actual subspaces occurring in each insertion. -/
+structure FamilyBound (M : Submodule ℤ E) (τ : ℝ) : Prop where
+  pos : 0 ≤ τ
+  index : (3 * finrank ℝ E + 1) * τ < 1
+  triple : ∀ {A B C : Submodule ℝ E}, Full M A → Full M B → Full M C →
+    cost M A + cost M B + cost M C ≤ (2 * finrank ℝ E + 1) * τ →
+    A ⊓ (B ⊔ C) = A ⊓ B ⊔ A ⊓ C
+
+omit [IsZLattice ℝ M] in
+theorem small_family_bound (h : Normalized M) (pos : 0 ≤ τ)
+    (small : (2 * finrank ℝ E + 1) * τ ≤ 1/12) : FamilyBound M τ :=
+  ⟨pos, by linarith, fun ha hb hc b => cheap_triple h ha hb hc (b.trans small)⟩
+
+theorem FamilyBound.distribute_exact (bound : FamilyBound M τ)
+    (h : Normalized M) (full : ∀ i, Full M (F i))
+    (cheap : ∀ i, cost M (F i) ≤ τ) (C J : Set ι) :
     meet F C ⊓ join F J = join (fun i => meet F C ⊓ F i) J ∧
     inside M (meet F C ⊓ join F J) = join (fun i => inside M (meet F C ⊓ F i)) J := by
+  have pos := bound.pos
+  have cap := bound.index
   obtain ⟨hc,bc⟩ := trimmed_meet h full cheap pos C
   have b : cost M (meet F C) ≤ finrank ℝ E * τ :=
     le_trans (le_add_of_nonneg_right (by positivity)) bc
@@ -227,7 +244,7 @@ theorem distribute_exact (h : Normalized M) (full : ∀ i, Full M (F i))
     obtain ⟨hj,bj⟩ := trimmed_join h full cheap pos J
     have d : cost M (join F J) ≤ finrank ℝ E * τ := bj.trans
       (mul_le_mul_of_nonneg_right (by exact_mod_cast (join F J).finrank_le) pos)
-    have triple := cheap_triple h hc (full i) hj (by linarith [cheap i])
+    have triple := bound.triple hc (full i) hj (by linarith [cheap i])
     have add := exact_join (hc.inf (full i)) (hc.inf hj) (by
       linarith [cheap i, submodular hc (full i), submodular hc hj,
         h.nonneg (hc.sup (full i)), h.nonneg (hc.sup hj),
@@ -239,11 +256,18 @@ theorem distribute_exact (h : Normalized M) (full : ∀ i, Full M (F i))
     · rw [add,ih.2]
       simp only [join, iSup_insert]
 
-theorem adapted_small (h : Normalized M) (full : ∀ i, Full M (F i))
+theorem distribute_exact (h : Normalized M) (full : ∀ i, Full M (F i))
     (cheap : ∀ i, cost M (F i) ≤ τ) (pos : 0 ≤ τ)
-    (small : (2 * finrank ℝ E + 1) * τ ≤ 1/12) :
+    (small : (2 * finrank ℝ E + 1) * τ ≤ 1/12) (C J : Set ι) :
+    meet F C ⊓ join F J = join (fun i => meet F C ⊓ F i) J ∧
+    inside M (meet F C ⊓ join F J) = join (fun i => inside M (meet F C ⊓ F i)) J :=
+  (small_family_bound h pos small).distribute_exact h full cheap C J
+
+theorem FamilyBound.adapted_small (bound : FamilyBound M τ)
+    (h : Normalized M) (full : ∀ i, Full M (F i))
+    (cheap : ∀ i, cost M (F i) ≤ τ) :
     Adapted (fun i => inside M (F i)) := by
-  have dist := distribute_exact h full cheap pos small
+  have dist := bound.distribute_exact h full cheap
   refine (lattice_iff M F (fun i => rational_iff.mpr (full i))).mpr
     ⟨fun C J _ => (dist C J).1, ?_⟩
   intro C
@@ -252,10 +276,16 @@ theorem adapted_small (h : Normalized M) (full : ∀ i, Full M (F i))
   rw [← inside_meet]
   rfl
 
+theorem adapted_small (h : Normalized M) (full : ∀ i, Full M (F i))
+    (cheap : ∀ i, cost M (F i) ≤ τ) (pos : 0 ≤ τ)
+    (small : (2 * finrank ℝ E + 1) * τ ≤ 1/12) :
+    Adapted (fun i => inside M (F i)) :=
+  (small_family_bound h pos small).adapted_small h full cheap
+
 /-- The basis works for all rational sections under the cutoff, with
 no enumeration or finiteness hypothesis on the family. -/
-theorem simultaneous (h : Normalized M) (pos : 0 ≤ τ)
-    (small : (2 * finrank ℝ E + 1) * τ ≤ 1/12) :
+theorem FamilyBound.simultaneous (bound : FamilyBound M τ)
+    (h : Normalized M) :
     ∃ (κ : Type) (b : Basis κ ℤ M), ∀ U, Full M U → cost M U ≤ τ →
       ∃ S : Set κ, inside M U = span ℤ (b '' S) ∧ U = span ℝ (b.ofZLatticeBasis ℝ M '' S) := by
   let T := {U : Submodule ℝ E | Full M U ∧ cost M U ≤ τ}
@@ -267,8 +297,8 @@ theorem simultaneous (h : Normalized M) (pos : 0 ≤ τ)
         Real.logb_rpow (by norm_num) (by norm_num)]
     exact hu.2
   let : Finite T := fin
-  obtain ⟨κ,b,S,coord⟩ := adapted_small h (F := fun u : T => u.val)
-    (fun u => u.property.1) (fun u => u.property.2) pos small
+  obtain ⟨κ,b,S,coord⟩ := bound.adapted_small h (F := fun u : T => u.val)
+    (fun u => u.property.1) (fun u => u.property.2)
   refine ⟨κ,b,?_⟩
   intro U hu cheap
   let u : T := ⟨U,hu,cheap⟩
@@ -280,6 +310,12 @@ theorem simultaneous (h : Normalized M) (pos : 0 ≤ τ)
       rw [eq, map_span, span_span_of_tower, Set.image_image]
       congr 2
       exact funext fun j => (b.ofZLatticeBasis_apply ℝ M j).symm
+
+theorem simultaneous (h : Normalized M) (pos : 0 ≤ τ)
+    (small : (2 * finrank ℝ E + 1) * τ ≤ 1/12) :
+    ∃ (κ : Type) (b : Basis κ ℤ M), ∀ U, Full M U → cost M U ≤ τ →
+      ∃ S : Set κ, inside M U = span ℤ (b '' S) ∧ U = span ℝ (b.ofZLatticeBasis ℝ M '' S) :=
+  (small_family_bound h pos small).simultaneous h
 
 /-- CCXXIX Lemma 8.2, at the chapter's stated threshold. -/
 theorem nearly_minimal (h : Normalized M) (n₀ : ℕ) (size : finrank ℝ E ≤ n₀) :

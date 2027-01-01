@@ -2,7 +2,7 @@
 
 [Chapter CCXXX §6](extremal-persistence.md#6-a-uniform-comparison-by-changing-the-random-flag) · [Verification matrix](extremal-verification.md) · [CCXXIX §5](arithmetic-persistence.md#5-counting-complete-prime-chains)
 
-The probability argument below proves an **incidence comparison** on actual index-$p$ chains in any finite collection of grades. The input consists of nonzero witnesses and simultaneous adaptation of any four partial sums or annihilators in a grade. The proof constructs a common coordinate system for the coupling. It does not need a common adapted basis of the whole family. The Euclidean theorem still needs a proof that the arithmetic cutoff gives these incidence hypotheses. The tests specify which pairs of local times to check as a function of the deletion word. The comparison permits arbitrary ranks, interleavings and repeated tests on either side of one grade.
+The probability argument below proves an **incidence comparison** on actual index-$p$ chains in any finite collection of grades. The input consists of nonzero witnesses and simultaneous adaptation of any four partial sums or annihilators in a grade. The proof constructs a common coordinate system for the coupling. It does not need a common adapted basis of the whole family. The [geometric proof](extremal-verification.md#probability-comparison) derives the incidence hypotheses from the arithmetic cutoff. The tests specify which pairs of local times to check as a function of the deletion word. The comparison permits arbitrary ranks, interleavings and repeated tests on either side of one grade.
 
 ## What is compared
 
@@ -45,7 +45,7 @@ For a layer from $H$ to $P$, `prior_disjoint` shows that the sum $E$ of earlier 
 
 The global construction in `assembly` chooses the coordinates of each layer in the order required on the dual side. In `choose_vector`, a functional separating a maximal proper partial sum of the shrunk dual witnesses from their total is represented by a vector in $P$. The vector can be adjusted by $H$ to annihilate $E$. This preserves its pairings with the shrunk witnesses. `prescribe` adds this direction without changing any earlier basis vector. The recursion in `layer` processes the witnesses vanishing there and fills the remaining positions. Its first released coordinate becomes the primal pivot of `make_primal`. The proof of `glue_plan` checks both orthogonality conditions between every pair of layers, including the two sides of one layer. `two_sided_change` combines the basis change with the adaptive matrix sweeps and proves both implications at every time. `count_joint` and `incidence_comparison` transfer the result to the original probability space.
 
-The full CCXXX theorem still needs the passage from small Euclidean endpoints to cheap witnesses, the four-space adaptation proof from the cutoff and the equality analysis. This work proves no correctness claim about Python.
+The [Euclidean comparison](../geometry/Persistence/Minimum.lean) now uses these changes to compare actual endpoint failures. The classification of all equality shapes remains open. This work proves no correctness claim about Python.
 
 ## Replay
 

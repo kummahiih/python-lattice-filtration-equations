@@ -2432,9 +2432,11 @@ formalizes three implications in the
 - `comparison` compares weighted list sums under a supplied
   weight-preserving change and event inclusion.
 
-The choice of longest prescription, geometric incidence, invertibility
-of the change, preservation of uniform laws, sharp radii, algorithm
-and Python correctness are outside this model.
+The separate [Euclidean project](../geometry/README.md) derives the
+four-space bounds, geometric incidence and actual cubic endpoint
+comparison. It uses the invertible adaptive changes and uniform history
+counts of the root project. Sharp radii, the full equality classification
+and Python correctness remain open.
 
 ```bash
 lake build LatticeFiltration.ExtremalPersistence

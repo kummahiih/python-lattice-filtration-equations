@@ -2,7 +2,11 @@ import Persistence.Angles
 import Persistence.Certificate
 import Persistence.Chains
 import Persistence.Counting
+import Persistence.FullFamily
 import Persistence.Lift
+import Persistence.Minimum
+import Persistence.Obstruction
 import Persistence.Schur
-import Persistence.Witness
+import Persistence.Sharpness
 import Persistence.Survival
+import Persistence.Witness
