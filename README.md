@@ -61,6 +61,8 @@ The four papers trace what a partial view can reveal. [Chapter CCXXVI](doc/coord
 
 The [final paper](https://certxiv.org/abs/certxiv:2612.00235v1) gives the shortest list of prices that can expose a forced stage across the whole family. [Papers and Lean proofs](doc/research-directions.md#papers-and-verification) · [Open questions](doc/research-directions.md#open-questions)
 
+[OpenAI Math neighbors](doc/openai-math-neighbors.md) · [Which stages survive successive changes of index?](doc/research-directions.md#transferring-results-from-openai-math)
+
 [Follow the connections between chapters](doc/research-directions.md).
 Why does the same parity test appear in a square lattice and a digital filter?
 How do overlapping sieve rows lead to separate questions about rank and index?

@@ -42,6 +42,35 @@ the decoder knows. Charge for overload and side information before
 comparing with a rate-distortion curve. Check subsequent work and
 [primary sources](../neighbors.md#neural-network-compression) first.
 
+## Lattice stages under successive index changes
+
+**1 January 2027.** A parallel direction from the [OpenAI Math reading list](openai-math-neighbors.md).
+Read the [chain correspondence and gap test](openai-math-neighbors.md#389-which-stages-survive-every-chain),
+[local degree bounds](shifted-sections.md#95-sharp-degree-bounds-for-a-proposed-stage)
+and [arithmetic flag control](../paper/README.md#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains).
+
+For every rank $d\ge2$, Euclidean lattice $M$ and prime $p$, count the
+complete chains from $M$ to $pM$ with index $p$ at each step in which
+every original canonical span remains a stage at every step. Allow
+extra vertices. Count chains of actual sublattices with the original
+metric, before quotienting by isometries. Compare the count with the
+total number of complete flags in $M/pM$.
+
+Begin with a quantified theorem and a proof strategy. For fixed prime,
+graded ranks and adjacent log-covolume slope gaps, determine the infimum
+and supremum of the surviving fraction over all semistable quotient
+shapes. Start from the [weighted interleaving formula](openai-math-neighbors.md#counting-the-chains-that-preserve-all-old-stages).
+Check it against the total flag count when the slope tests are omitted.
+For rank-one grades the only variable is the order in which the lines
+acquire an index factor. Treat arbitrary semistable blocks, where
+intermediate stages can split. Recover the all-paths threshold,
+including the equality case, as a check.
+
+Check subsequent work on main and the [source history](https://github.com/openai/math/blob/main/history.md).
+Separate the upstream lemma, the repository’s earlier results and any
+new deductions. Aim for an all-rank count, recurrence or sharp bounds.
+Use examples only to decide a stated implication.
+
 ## Which observations determine a canonical filtration?
 
 **31 December 2026.** The [four papers and their verification records](research-directions.md#papers-and-verification)

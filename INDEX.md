@@ -22,7 +22,7 @@ Can you still recognize the jump when neither direction is a basis vector?
 
 ## Research chapters
 
-[Overarching question](doc/structural-recovery.md) · [General theorems and related work](neighbors.md#recovering-a-filtration-from-observations)
+[Overarching question](doc/structural-recovery.md) · [General theorems and related work](neighbors.md#recovering-a-filtration-from-observations) · [OpenAI Math neighbors](doc/openai-math-neighbors.md)
 
 [Chapter numbers by topic](doc/research-guide.md#chapter-numbers) · [Research directions and their history](doc/research-directions.md) · [Papers](paper/README.md) · [Lean proofs](lean/README.md)
 
@@ -417,6 +417,7 @@ CI checks this list and the link from the README.
 - [Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades](doc/local-to-global.md) · `doc/local-to-global.md`
 - [Choosing one row for an entire fiber](doc/observation-decisions.md) · `doc/observation-decisions.md`
 - [Two lattices for the same observation](doc/observation-lattices.md) · `doc/observation-lattices.md`
+- [OpenAI Math neighbors for lattice filtrations](doc/openai-math-neighbors.md) · `doc/openai-math-neighbors.md`
 - [How much of the target can the translates miss?](doc/overlap-audit.md) · `doc/overlap-audit.md`
 - [When do two rows say the same thing?](doc/overlap-incidence.md) · `doc/overlap-incidence.md`
 - [What can overlapping observations tell us together?](doc/overlap-information.md) · `doc/overlap-information.md`

@@ -1,6 +1,6 @@
 # Research directions
 
-[README](../README.md) · [Documentation index](../INDEX.md) · [Papers and verification](#papers-and-verification) · [Open questions](#open-questions) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
+[README](../README.md) · [Documentation index](../INDEX.md) · [Papers and verification](#papers-and-verification) · [Open questions](#open-questions) · [OpenAI Math](#transferring-results-from-openai-math) · [Connections](#how-the-questions-connect) · [Original entries](#the-readme-record) · [History by date](#history-by-date) · [Chapter index](research-guide.md#chapter-numbers)
 
 ## Overarching research question
 
@@ -48,6 +48,31 @@ specifies what the determinants leave out. The same slopes also
 for an unclipped grid. Which guarantees survive a fixed alphabet?
 See the [next questions](continuation-prompt.md#neural-network-compression)
 and [related work](../neighbors.md#neural-network-compression).
+
+## Transferring results from OpenAI Math
+
+**Which finite arguments from [OpenAI Math](https://github.com/openai/math)
+give general theorems about canonical stages?** The separate
+[annotated reading list](openai-math-neighbors.md) traces each candidate
+to a specific passage and records what remains to prove.
+
+Start with a fixed Euclidean lattice $M$ and a prime $p$. Shrink $M$
+to $pM$ in steps of index $p$. The two endpoints have the same canonical
+spans. Along the way a stage can disappear. [Family 389](openai-math-neighbors.md#389-which-stages-survive-every-chain)
+suggests indexing all paths by complete flags modulo $p$. An old stage
+survives **every** path exactly when its adjacent slope gap exceeds
+$\log_2 p$, using log base two of covolume per rank.
+
+**Next theorem.** When some gaps are smaller or equal, what fraction
+of paths preserve every old stage? The [counting reduction](openai-math-neighbors.md#counting-the-chains-that-preserve-all-old-stages)
+uses the shapes of the projected lattices. Find sharp bounds using
+only their ranks, the gaps and the prime. See the [research prompt](continuation-prompt.md#lattice-stages-under-successive-index-changes).
+
+Other starting points include [weighted polynomial evaluation](openai-math-neighbors.md#384-when-do-degree-prefixes-form-the-canonical-flag),
+[rank across a cut](openai-math-neighbors.md#382-how-much-rank-crosses-a-cut)
+and [observation through noise](openai-math-neighbors.md#119-noise-at-one-tick-and-over-time).
+A useful transfer can be a short lemma independent of the manuscript’s
+main claim. Record which hypotheses carry over and where the analogy ends.
 
 <a name="next-research-direction"></a>
 
