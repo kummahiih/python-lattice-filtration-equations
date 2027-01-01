@@ -155,6 +155,27 @@ class ProbabilityBoundsTests(unittest.TestCase):
             self.assertEqual(passed, 5)
             self.assertEqual(cert.lower, F(passed, len(chains)))
 
+    def test_selected_adjacent_test_can_miss_a_lost_plane(self):
+        # CCXXX §6.1. In the deletion word (1, 3, 2), the second
+        # adjacent comparison passes even when the first one fails.
+        original = ((1, 0, 0), (0, 2, 0), (0, 0, 3))
+        scales = [1, 1, 1]
+        planes = []
+        for step in (None, 1, 3, 2):
+            if step is not None:
+                scales[step - 1] *= 2
+            rows = tuple(tuple(a if j == i else 0 for j in range(3))
+                         for i, a in enumerate(scales))
+            gram = restricted_gram(original, rows)
+            # Orthogonal grades stay lines. Compare their squared lengths.
+            self.assertLess(gram[1][1], gram[2][2])
+            result = canonical_small_filtration(gram)
+            self.assertEqual(result.vertices, (0, 1, 2, 3))
+            # The diagonal basis change preserves coordinate supports.
+            planes.append({i + 1 for i, col in enumerate(zip(*result.stages[2].basis))
+                           if any(col)})
+        self.assertEqual(planes, [{1, 2}, {2, 3}, {1, 2}, {1, 2}])
+
     def test_rank_seven_and_odd_prime(self):
         for p in (2, 3):
             values = ((1, 1), (7, F(9, 10) * p**14))

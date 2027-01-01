@@ -2,6 +2,7 @@ import Persistence.Angles
 import Persistence.Certificate
 import Persistence.Chains
 import Persistence.Counting
+import Persistence.Maxima
 import Persistence.FullFamily
 import Persistence.Lift
 import Persistence.Minimum

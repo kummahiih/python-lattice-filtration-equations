@@ -45,7 +45,7 @@ For a layer from $H$ to $P$, `prior_disjoint` shows that the sum $E$ of earlier 
 
 The global construction in `assembly` chooses the coordinates of each layer in the order required on the dual side. In `choose_vector`, a functional separating a maximal proper partial sum of the shrunk dual witnesses from their total is represented by a vector in $P$. The vector can be adjusted by $H$ to annihilate $E$. This preserves its pairings with the shrunk witnesses. `prescribe` adds this direction without changing any earlier basis vector. The recursion in `layer` processes the witnesses vanishing there and fills the remaining positions. Its first released coordinate becomes the primal pivot of `make_primal`. The proof of `glue_plan` checks both orthogonality conditions between every pair of layers, including the two sides of one layer. `two_sided_change` combines the basis change with the adaptive matrix sweeps and proves both implications at every time. `count_joint` and `incidence_comparison` transfer the result to the original probability space.
 
-The [Euclidean comparison](../geometry/Persistence/Minimum.lean) now uses these changes to compare actual endpoint failures. The classification of all equality shapes remains open. This work proves no correctness claim about Python.
+The [Euclidean comparison](../geometry/Persistence/Minimum.lean) now uses these changes to compare actual endpoint failures. The [equality proof](extremal-verification.md#necessity-and-sufficiency-at-equality) isolates a single swap at each cut. It classifies equality for the normalized endpoint law. For selected subsets this concerns the adjacent tests alone. This work proves no correctness claim about Python.
 
 ## Replay
 

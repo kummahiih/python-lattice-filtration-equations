@@ -75,21 +75,25 @@ The research checks in [extremal_persistence.py](../research/extremal_persistenc
 
 ## Changes since the baseline
 
-The table below supersedes the corresponding baseline rows. The comparison uses the original embedded-chain count and the actual modified endpoints of a sequence of normalized grades. The general transfer from an arbitrary filtered ambient Euclidean lattice to this sequence and the classification of every minimizing shape are separate obligations.
+The table below supersedes the corresponding baseline rows. The comparison uses the original embedded-chain count and the actual modified endpoints of a sequence of normalized grades. The general transfer from an arbitrary filtered ambient Euclidean lattice to this sequence is a separate obligation.
 
 | Claim | Current scope | Status |
 | --- | --- | --- |
 | A8.2 | All rational spans and their integral sections in one basis, including the stated cutoff, by `Persistence.Adaptation.nearly_minimal`. | Fully proved |
 | 3.1 | `Circuit.volume_bound` for the saturated span, `Circuit.exists_long` and the two directions of `Circuit.max_log_eq` in [Circuit.lean](../geometry/Persistence/Circuit.lean). | Fully proved |
+| 3.2 | `ShortLines.independent`, `matching`, `matching_dual`, `unit_pair`, `short_compatible` and `line_coordinates` give compatible bases on the two reductions at the stated bounds. | Fully proved |
 | 5.1 | `four_subspaces`, `incompatible_three`, `incompatible_four`, `Simplex.sharp_three` and `Simplex.sharp_four`. No distributivity or saturation assumption on the four cheap sections. | Fully proved |
 | 5.2 | `full_family`, `full_family_dual` and `cheap_families` at the strict $3c_2$ threshold. | Fully proved |
 | 6.1, incidence | `FiniteIncidence.geometric_four` and `geometric_change` derive the required finite-field hypothesis and change from the numerical cutoff and normalized geometry. | Fully proved |
 | 6.1, coupling and minimum for normalized grades | `FiniteIncidence.coupling` and `cubic_minimum` compare the actual modified endpoints for selected cuts at every prefix. The cubic grades are constructed in the same Euclidean spaces. | Fully proved |
-| 6.1, complete statement | The equality characterization and the general identification of all projected histories with the original canonical survival experiment still need proofs. | Unformalized in full |
+| 6.1, equality for normalized grades | `FiniteIncidence.equality_maxima` equates the original embedded-chain count with that for the cube exactly for full lists with affordable opposite maxima. | Fully proved |
+| 6.1, complete statement | The general identification of all projected histories with the original canonical survival experiment remains open. | Unformalized in full |
 
 ### Circuits and sharp examples
 
 In the namespace `Persistence.Adaptation`, `Circuit` takes $d+1$ lattice vectors spanning dimension $d$ with independent deletions. The bound uses the integral indices of those deletions, Cauchy–Binet and the spectrum of the frame operator. At equality `OptimalCircuit` specifies volume one, an integral basis for each deletion and the signed regular simplex Gram matrix. [Sharpness.lean](../geometry/Persistence/Sharpness.lean) constructs the normalized projection of the integer coordinate vectors onto the sum-zero hyperplane in every rank at least two. The proof of semistability uses invariance of the maximal minimum-cost section under transpositions. The simplex gives the two sharp thresholds in §5.1. The separate extremal section bounds on its dual in §3 require further work.
+
+The namespace `Persistence.ShortLines` treats $\delta\lt c_*(n)$ as the inequalities against every circuit constant through the ambient rank. [ShortLines.lean](../geometry/Persistence/ShortLines.lean) extracts a circuit from dependence of distinct lines and proves the matching by area and integral pairings. [ShortReduction.lean](../geometry/Persistence/ShortReduction.lean) controls the actual saturation index and constructs compatible finite-field bases, including unpaired vectors. [LineLists.lean](../geometry/Persistence/LineLists.lean) takes one representative of every short span and proves the bound on their number and injectivity under reduction. `threshold` derives the needed circuit inequalities from the §6 allowance.
 
 ### Integral adaptation
 
@@ -122,6 +126,14 @@ The bridge uses the namespace `Persistence.FiniteIncidence`.
 4. [Comparison.lean](../geometry/Persistence/Comparison.lean) takes the maximum incident allowance in `Qualifies.budgets`, with zero for unused grades. `simultaneous_failures` uses one product of bijections for all words, cuts and prefix counts. [Cubic.lean](../geometry/Persistence/Cubic.lean), [CubicModel.lean](../geometry/Persistence/CubicModel.lean) and [CubicEndpoint.lean](../geometry/Persistence/CubicEndpoint.lean) prove the geometry of the cube. `cubic_failure` in [Minimum.lean](../geometry/Persistence/Minimum.lean) gives both directions for cubic endpoints. Then `coupling` transfers simultaneous failures and `compare_history` cancels the common positive fiber multiplicity and sums counts over words. `cubic_minimum` has no incidence, comparison map, probability law or supplied extremizer premise.
 
 The event `survives` tests the incoming and outgoing slopes of modified normalized grades with the original slope gap restored. The count `PrimeFlags.NoMore` compares subsets of the same ambient experiment and hence has a common denominator. At a single split, `Split.surviving_fiber` separately treats actual Euclidean vertices. Extending that identification to every projected block at once remains open.
+
+### Necessity and sufficiency at equality
+
+[Chart.lean](../geometry/Persistence/Chart.lean) proves count invariance under changes of residue coordinates. For sufficiency, [Affordable.lean](../geometry/Persistence/Affordable.lean) chooses one basis per grade covering both lists at the largest incident allowance. Full size at a smaller allowance still covers every axis. Each cubic failure now implies an actual failure because the opposite costs add to at most the allowance. Combining with the lower bound gives equal counts.
+
+For necessity, [StrictCount.lean](../geometry/Persistence/StrictCount.lean) shows that a strict inclusion on a single scheduled word would force a strict inequality in the total count. [SwapWord.lean](../geometry/Persistence/SwapWord.lean) constructs such a test word at any selected cut. [BoundaryFlags.lean](../geometry/Persistence/BoundaryFlags.lean) computes the two residue dimensions and realizes every axis by a matrix. [LineFailure.lean](../geometry/Persistence/LineFailure.lean) identifies the two rank-one residuals with reductions of actual short lines. [SwapTest.lean](../geometry/Persistence/SwapTest.lean) proves that in the fixed line coordinates the single possible failure agrees pointwise on this word. Each pair of axes therefore comes from an affordable pair of lines. [Equality.lean](../geometry/Persistence/Equality.lean) gives both implications in `equality_iff`. [Maxima.lean](../geometry/Persistence/Maxima.lean) attains each maximum on the finite nonempty list.
+
+For a subset of cuts the event is passing just the chosen **adjacent endpoint tests**. Losing an individual old vertex can also result from a failure elsewhere. The diagonal regression in [test_probability_bounds.py](../tests/test_probability_bounds.py) demonstrates this distinction.
 
 The equality condition uses the maximum on the left dual side plus the maximum on the right primal side. Pooling the two lists would give an incorrect statement. The [21-flag regression](../tests/test_probability_bounds.py) checks this distinction on an oblique plane and a line. It proves no general equality claim.
 

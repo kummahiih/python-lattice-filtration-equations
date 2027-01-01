@@ -523,14 +523,25 @@ larger incident rank $m\ge2$ suppose
 
 There is no further restriction between lines. Cubic grades attain
 the minimum. More strongly, keeping the word fixed, there is a
-coupling in which every failed cut at every time also fails for
-the cube. One may require this only on a chosen set of qualifying
-cuts, ignoring the rest. For the survival probability averaged over
-words, a shape minimizes exactly when each incident side of rank $r$
+coupling in which every failed adjacent endpoint test at every time
+also fails for the cube. One may test only a chosen set of qualifying
+cuts, ignoring the rest. With all cuts tested, passing all these tests
+at every prefix is equivalent to survival.
+
+For the probability of passing the chosen tests averaged over words,
+a shape minimizes exactly when each incident side of rank $r$
 supplies $r$ short lines and the following bound holds at every tested
 cut. Add the **largest left dual** log length to the **largest right
 primal** log length. This sum must be at most the cut allowance.
 Here short means at most that cut's allowance in logs.
+
+A local test can pass even when the corresponding old span disappears
+after another cut fails. For example, take $p=2$, squared axis lengths
+$(1,2,3)$ and double the first axis. The second test still compares
+$2$ with $3$ in squared lengths. The new squared lengths are $(4,2,3)$,
+so the canonical plane now spans axes two and three. The selective
+comparison concerns the local tests. Section 10 enforces enough
+additional tests to guarantee survival of the entire flag.
 
 We first isolate the weaker incidence hypothesis behind the bound.
 Use the paired finite spaces $`V,V^*`$ of one grade. For each of two

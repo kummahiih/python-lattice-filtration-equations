@@ -15,9 +15,8 @@ def Qualifies (p : ℕ) (r : Fin d → ℕ) (selected : Fin d → Prop) (g : Fin
   ∀ i j : Fin d, selected i → j.val = i.val + 1 →
     0 < g i ∧ Allowance (max (r i) (r j)) (Real.logb 2 p - g i)
 
-omit [Fact p.Prime] in
 theorem Qualifies.budgets (q : Qualifies p r selected g) :
-    ∃ δ : Fin d → ℝ, (∀ i, Allowance (r i) (δ i)) ∧
+    ∃ δ : Fin d → ℝ, (∀ i, Allowance (r i) (δ i) ∧ δ i < Real.logb 2 p) ∧
       ∀ i j : Fin d, selected i → j.val = i.val + 1 →
         Real.logb 2 p - g i ≤ δ i ∧ Real.logb 2 p - g i ≤ δ j := by
   classical
@@ -30,11 +29,12 @@ theorem Qualifies.budgets (q : Qualifies p r selected g) :
     have mem := (s k).max'_mem (ne k)
     rcases Finset.mem_insert.mp mem with e|m
     · rw [e]
-      exact ⟨le_rfl,fun _ => by linarith [constants.1]⟩
+      exact ⟨⟨le_rfl,fun _ => by linarith [constants.1]⟩,
+        Real.logb_pos (by norm_num) (by exact_mod_cast (Fact.out : p.Prime).one_lt)⟩
     obtain ⟨i,hi,e⟩ := Finset.mem_image.mp m
     obtain ⟨sel,j,adj,side⟩ := (Finset.mem_filter.mp hi).2
     rw [← e]
-    apply (q i j sel adj).2.smaller
+    refine ⟨(q i j sel adj).2.smaller ?_,sub_lt_self _ (q i j sel adj).1⟩
     rcases side with rfl|rfl
     · exact le_max_left _ _
     · exact le_max_right _ _
@@ -83,7 +83,7 @@ theorem simultaneous_failures :
         Hit (coordinates (Fin p) (ranks E i)) (AdaptiveFlags.annihilator ((forget (c.run X) i).val a)) ∧
         Hit (coordinates (Fin p) (ranks E j)) ((forget (c.run X) j).val b) := by
   obtain ⟨δ,ok,le⟩ := q.budgets
-  choose c hc using fun i => geometric_change (h i) (ok i) (e i)
+  choose c hc using fun i => geometric_change (h i) (ok i).1 (e i)
   refine ⟨productChange c,?_⟩
   intro X i j a b sel adj ha hb fail
   obtain ⟨gap,u⟩ := q i j sel adj

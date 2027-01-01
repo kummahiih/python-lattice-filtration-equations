@@ -2435,8 +2435,9 @@ formalizes three implications in the
 The separate [Euclidean project](../geometry/README.md) derives the
 four-space bounds, geometric incidence and actual cubic endpoint
 comparison. It uses the invertible adaptive changes and uniform history
-counts of the root project. Sharp radii, the full equality classification
-and Python correctness remain open.
+counts of the root project. Equality for the normalized endpoint law is in
+[Maxima](../geometry/Persistence/Maxima.lean). Sharp radii and Python
+correctness remain open.
 
 ```bash
 lake build LatticeFiltration.ExtremalPersistence
