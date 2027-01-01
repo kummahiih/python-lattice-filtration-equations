@@ -1154,7 +1154,17 @@ such conclusion.
 
 ## Held-out pruning on a pretrained network
 
-The [paper draft](../paper/neural-pruning/guarded-pruning.pdf) tests the
+The [standalone verification project](https://github.com/kummahiih/guarded-lattice-pruning-lean) contains the
+[versioned manuscript](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.pdf),
+[Lean proofs](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/proof) and
+[15 claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-claims.json).
+Section 3 gives pseudocode for both orders, the guard, reverse
+elimination and refitting. Section 8 traces a rejected segment using
+the measured eight-map example. The exact proofs cover the calibration
+comparison and conditional transfer. The inference results are separate
+measurements.
+
+The [paper draft](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.pdf) tests the
 hierarchy on a frozen MNIST classifier. The [reproduction guide](../paper/neural-pruning/README.md)
 reports all 17 budgets, five disjoint calibration blocks and 10,000
 held-out images. The grouping here restricts the allowed sections to

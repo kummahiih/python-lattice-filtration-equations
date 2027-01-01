@@ -15,7 +15,9 @@ Changing the proposal to a block approximation preserves that comparison
 only because the guard still evaluates the full supplied moment.
 The small-instance optimum is a separate benchmark.
 
-The [working draft and pretrained CNN test](../paper/neural-pruning/README.md)
+The [standalone proof project](https://github.com/kummahiih/guarded-lattice-pruning-lean) includes the
+[paper and claim mappings](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication).
+The [pretrained CNN tests](../paper/neural-pruning/README.md)
 find no guard improvement on the last convolution of MNIST-8. All nine
 segments were rejected. Check which common prefix sets occur before
 expecting a local gain to survive splicing. The [rigidity theorem](../lean/LatticeFiltration/NeuralTransfer.lean)

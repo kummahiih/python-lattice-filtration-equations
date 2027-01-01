@@ -52,7 +52,7 @@ def files():
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
         "certxiv.json": b'{"lean":["proof"]}\n',
         "proof/lean-toolchain": (ROOT / "lean-toolchain").read_bytes(),
-        "proof/lakefile.toml": b'name = "GuardedPruning"\ndefaultTargets = ["LatticeFiltration"]\n'
+        "proof/lakefile.toml": b'name = "LatticeFiltration"\ndefaultTargets = ["LatticeFiltration"]\n'
                                b'[[lean_lib]]\nname = "LatticeFiltration"\n',
         "proof/LatticeFiltration.lean": b"import LatticeFiltration.NeuralCertified\n",
         "proof/Audit.lean": (HERE / "Audit.lean").read_bytes(),
@@ -68,12 +68,9 @@ With the pinned Lean toolchain installed, run the following in a shell.
 ~~~bash
 cd proof
 lake build
+lake env leanchecker -v
 lake env lean Claims.lean
 lake env lean Audit.lean
-for source in LatticeFiltration/Neural*.lean
-do
-  lake env leanchecker -v "LatticeFiltration.$(basename "$source" .lean)" || exit 1
-done
 ~~~
 
 The main result is LatticeFiltration.NeuralCertified.prune.

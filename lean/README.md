@@ -2238,7 +2238,7 @@ spectral theorem, Gaussian integration or the Python interpreter.
 
 ### Grouped pruning
 
-The [paper and independent replay](../paper/neural-pruning/README.md)
+The [paper](../paper/neural-pruning/README.md) and [independent Lean replay](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/proof)
 start from finite input columns, weights, a map to groups, scales and
 a positive rank unit. The input column identifiers are distinct.
 

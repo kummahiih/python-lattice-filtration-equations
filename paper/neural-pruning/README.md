@@ -1,6 +1,14 @@
 # Can a lattice filtration improve channel pruning?
 
-**Working draft, 1 January 2027** · [PDF](guarded-pruning.pdf) · [LaTeX](guarded-pruning.tex) · [Bibliography](references.bib) · [Chapter CCXXVIII](../../doc/neural-compression.md)
+**Pauli Rikula · 1 January 2027 · Working draft** · [Chapter CCXXVIII](../../doc/neural-compression.md)
+
+The [public verification repository](https://github.com/kummahiih/guarded-lattice-pruning-lean) is the source for publication
+downloads. Its [reviewed snapshot](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50)
+contains the self-contained manuscript, Lean proofs and both experiments.
+Page 3 gives four pseudocode blocks. Page 8 traces the guard's decision
+on the eight-map layer.
+
+[PDF](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.pdf) · [TeX](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.tex) · [BibTeX](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.bib) · [Claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-claims.json) · [Zenodo ZIP](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-zenodo.zip) · [Checksums](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-SHA256SUMS.txt)
 
 The guard asks whether the flag can replace part of the sensitivity
 order **without increasing calibration error at any budget**. It switches
@@ -115,9 +123,11 @@ in selecting or fitting models.
 
 ## Proof replay
 
-[Self-contained Lean archive](guarded-pruning-lean.zip) · [Fifteen draft claim mappings](certxiv-v1-claims.json) · [Proof guide](../../lean/README.md#grouped-pruning)
+[Standalone replay](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/proof) · [Fifteen claim mappings](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-claims.json) · [Proof guide](../../lean/README.md#grouped-pruning)
 
-Starting in this directory, unpack into a fresh location. With Lean
+The local archive is a small regression fixture for this checkout.
+Use the public project above for certXiv. To test the fixture, start
+in this directory and unpack into a fresh location. With Lean
 4.34.0 installed the project needs no external libraries.
 
 ```bash
@@ -125,12 +135,9 @@ dest=$(mktemp -d)
 unzip -q guarded-pruning-lean.zip -d "$dest"
 cd "$dest/proof"
 lake build
+lake env leanchecker -v
 lake env lean Claims.lean
 lake env lean Audit.lean
-for source in LatticeFiltration/Neural*.lean
-do
-  lake env leanchecker -v "LatticeFiltration.$(basename "$source" .lean)" || exit 1
-done
 ```
 
 [package.py](package.py) rebuilds the ZIP from an explicit list of
@@ -141,7 +148,8 @@ extensionality, classical choice and quotient soundness.
 
 ## Manuscript review
 
-Rebuild in this directory with a TeX distribution including PGFPlots.
+The local working copy uses a shorter BibTeX filename. Rebuild here
+with a TeX distribution including PGFPlots.
 
 ```bash
 pdflatex -halt-on-error guarded-pruning.tex
@@ -160,7 +168,8 @@ the Lean proofs.
 The [citation audit](https://certxiv.org/audit) matched four of five
 references, with no mismatches. The ONNX model card has no registry
 match. We checked it manually against the pinned model revision, hashes
-and example. No submission or certification has taken place. Before any
-submission, review the authorship and AI assistance disclosure, establish
-a dedicated public verification repository from the standalone sources,
-and recheck the manuscript, claims and replay on that exact commit.
+and example. No submission or certification has taken place.
+For the first edition use verification commit
+[`437f19368eaaab22db70edd6ce15ea81dd1b7d50`](https://github.com/kummahiih/guarded-lattice-pruning-lean/commit/437f19368eaaab22db70edd6ce15ea81dd1b7d50).
+Review the author contribution and claim matches before any submission.
+Only certXiv can award the tier after its own successful replay.

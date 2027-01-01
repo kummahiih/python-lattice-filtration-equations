@@ -33,11 +33,11 @@ certXiv awarded **TCB-0** for kernel-checked Lean proofs in eleven papers and **
 
 ## Other manuscripts
 
-Each title opens a PDF in this repository. The collection draft *Category equations and their roots* brings together six of the published papers.
+Each title opens a PDF. The collection draft *Category equations and their roots* brings together six of the published papers.
 
 | Manuscript | Files | Worked examples |
 | --- | --- | --- |
-| [Can a lattice filtration improve channel pruning?](neural-pruning/guarded-pruning.pdf) | [LaTeX](neural-pruning/guarded-pruning.tex) · [Lean replay](neural-pruning/guarded-pruning-lean.zip) | [CCXXVIII](../doc/neural-compression.md) · [Pretrained CNN experiment](neural-pruning/README.md) |
+| [Can a lattice filtration improve channel pruning?](https://github.com/kummahiih/guarded-lattice-pruning-lean/blob/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1.pdf) | [Verification repository](https://github.com/kummahiih/guarded-lattice-pruning-lean) · [Publication files](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication) · [Claim mappings](https://raw.githubusercontent.com/kummahiih/guarded-lattice-pruning-lean/437f19368eaaab22db70edd6ce15ea81dd1b7d50/publication/guarded-lattice-pruning-lean-v1-claims.json) | [CCXXVIII](../doc/neural-compression.md) · [Pretrained CNN experiment](neural-pruning/README.md) |
 | [Category equations and their roots](category-equations/category-equations.pdf) | [Source and build](category-equations/README.md) | [CCIV](../doc/category-equation-roots.md) · [Root checks](category-equations/root_replay.py) |
 | [Finite-list recovery from a rational observation](tied-roots/tied-roots.pdf) | [LaTeX](tied-roots/tied-roots.tex) · [Guide](tied-roots/README.md) | [CCVI](../doc/tied-roots.md) · [Record codec](tied-roots/integrity.py) · [Assignment decoder](tied-roots/incidence.py) |
 | [Sharp Bounds for Majority Obstructions in Prime-Divisor Assignment Fibres](sieve-certificates/sieve-certificates.pdf) | [Source and checks](sieve-certificates/README.md) · [Notes](sieve-certificates/certxiv.md) | [Checksum](sieve-certificates/README.md#try-a-checksum) · [Lean proofs](https://github.com/kummahiih/exact-cutoff-classification/tree/ce528c49393a412f086faf1d2f3b515d956cfae8) |

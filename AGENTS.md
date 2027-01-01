@@ -36,9 +36,38 @@ Check the current [submission form](https://certxiv.org/submit) and [developer g
 - Supply the `.bib` separately. certXiv checks the supplied bibliography and manuscript source and misses PDF-only references. Resolve duplicate keys, missing citations and unused entries. Check the rendered bibliography and run the [citation checker](https://certxiv.org/audit). On the new submission form, importing a bibliography appends entries. Check for an earlier draft first.
 - Fix nonexistent identifiers and title mismatches before submission. Retry lookup failures. Manually check and disclose unresolved entries. A failed title search alone does not block publication. A registry match alone cannot establish that the source proves a claim.
 
+### Publication files in a child verification repository
+
+Put each paper's submission files in the dedicated public child repository
+under `publication/`. Use the child's repository name and edition as the
+common download stem. For example, the first edition of
+[`guarded-lattice-pruning-lean`](https://github.com/kummahiih/guarded-lattice-pruning-lean)
+uses the following files.
+
+- `guarded-lattice-pruning-lean-v1.tex`, `guarded-lattice-pruning-lean-v1.bib` and `guarded-lattice-pruning-lean-v1.pdf`
+- `guarded-lattice-pruning-lean-v1-claims.json`
+- `guarded-lattice-pruning-lean-v1-zenodo.zip` and `guarded-lattice-pruning-lean-v1-SHA256SUMS.txt`
+
+Name the bibliography inside the TeX source with the same stem. Include
+the definitions, assumptions, pseudocode for algorithms and arguments a
+reader needs in the manuscript. Build the PDF from the downloadable
+sources in a clean directory. Check the author-approved byline, date,
+references, pseudocode, tables, links and page breaks.
+
+The Zenodo ZIP should unpack into one versioned directory with the
+paper, claims, proof project, replay settings, licenses and reproduction
+instructions, including any supporting inputs needed for the checks.
+Omit caches, credentials, nested archives and generated build directories.
+Compare its contents with the released files, hash the downloads, then
+build and replay both an extracted copy and a fresh public checkout.
+Check the default Lean replay command as well as named declarations.
+Keep the child README's download links together. Link the child project
+and pinned edition from the paper index, paper guide and research chapter.
+Packaging a ZIP does not authorize depositing it or publishing the paper.
+
 ### Claims in one paste
 
-For each edition, prepare the optional mappings in the verification repository as `publication/certxiv-vN-claims.json`, with the edition number in place of `N`. Preserve earlier files. Give the author a direct raw link pinned to the release commit. On a phone, paste the **whole JSON array** into **Your claims as JSON** and select **Fill in the claims**. For the API, use that array as `claim_mappings`.
+For each new edition, prepare the optional mappings in the verification repository as `publication/REPOSITORY-vN-claims.json`, replacing `REPOSITORY` with the child repository name and `N` with the edition number. Preserve earlier files and their links, including older `certxiv-vN-claims.json` names. Give the author a direct raw link pinned to the release commit. On a phone, paste the **whole JSON array** into **Your claims as JSON** and select **Fill in the claims**. For the API, use that array as `claim_mappings`.
 
 - Validate against the [claim schema](https://certxiv.org/api/openapi.json). Use at most 64 distinct stable keys. Each object needs `key`, `statement` (up to 4096 UTF-8 bytes), `quote` and `dependencies`. Use `[]` for no prerequisites. Reject missing keys and cycles.
 - Match each decoded quote exactly against the final source outside TeX comments (up to 1024 UTF-8 bytes). Escape backslashes in JSON. Set one-based `occurrence` for repeated passages.
