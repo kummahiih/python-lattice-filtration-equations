@@ -61,6 +61,8 @@ The four papers trace what a partial view can reveal. [Chapter CCXXVI](doc/coord
 
 The [final paper](https://certxiv.org/abs/certxiv:2612.00235v1) gives the shortest list of prices that can expose a forced stage across the whole family. [Papers and Lean proofs](doc/research-directions.md#papers-and-verification) · [Open questions](doc/research-directions.md#open-questions)
 
+[CCXXX — Extremal geometry of arithmetic persistence](doc/extremal-persistence.md) · [Bound survival along a random chain](doc/extremal-persistence.md#10-exact-probability-certificates)
+
 [CCXXIX — Arithmetic persistence of canonical lattice filtrations](doc/arithmetic-persistence.md) · [Test a modulus](doc/api-examples.md#arithmetic-persistence) · [OpenAI Math neighbors](doc/openai-math-neighbors.md)
 
 [Follow the connections between chapters](doc/research-directions.md).

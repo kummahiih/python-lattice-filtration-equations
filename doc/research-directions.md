@@ -73,9 +73,17 @@ makes the mean-slope upper bound attainable for every set of gaps.
 The [modulus certificate](api-examples.md#arithmetic-persistence)
 also splits new discovery into smaller projected problems.
 
-**Next question.** How far below the threshold do cubic blocks minimize
-survival? Seek a quantitative replacement when the first noncoordinate
-near-minimal sections appear. See the [research prompt](continuation-prompt.md#lattice-stages-under-successive-index-changes).
+[CCXXX — Extremal geometry of arithmetic persistence](extremal-persistence.md)
+proves cubic minimality at allowances below $6c_2/(5n-4)$ for largest
+rank $n\ge2$ by changing a common primal and dual flag. A cheap
+hyperplane beats the proposed simplex threshold already in rank seven.
+For sufficiently large ranks and primes the [first transition](extremal-persistence.md#9-solving-the-large-prime-optimization)
+is exact. [Compute rational bounds](extremal-persistence.md#10-exact-probability-certificates)
+without enumerating complete flags.
+
+**Next question.** For fixed prime, close the logarithmic gap between
+the two bounds. Determine which higher sections remain visible after
+the full mean has forced early losses. See the [research prompt](continuation-prompt.md#lattice-stages-under-successive-index-changes).
 
 Other starting points include [weighted polynomial evaluation](openai-math-neighbors.md#384-when-do-degree-prefixes-form-the-canonical-flag),
 [rank across a cut](openai-math-neighbors.md#382-how-much-rank-crosses-a-cut)

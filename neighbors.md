@@ -5,7 +5,7 @@ results we have reproduced. It separates sources the project reconstructs,
 standard tools it relies on, and neighboring approaches that ask a
 different question.
 
-[Arithmetic persistence](#arithmetic-persistence) · [General theorems on recovery from observations](#recovering-a-filtration-from-observations) · [Excess entropy](#excess-entropy-and-observation-lattices) · [Neural network compression](#neural-network-compression)
+[Arithmetic persistence](#arithmetic-persistence) · [Extremal shapes](#extremal-geometry-of-arithmetic-persistence) · [General theorems on recovery from observations](#recovering-a-filtration-from-observations) · [Excess entropy](#excess-entropy-and-observation-lattices) · [Neural network compression](#neural-network-compression)
 
 The separate [OpenAI Math reading list](doc/openai-math-neighbors.md)
 pairs individual manuscript passages with the lattice problems they
@@ -962,6 +962,85 @@ links the three relevant certXiv editions and verification commits.
   [Lemma 8.2](doc/arithmetic-persistence.md#an-integral-basis-for-nearly-minimal-sections),
   which uses the angle defect to obtain a distributive family and
   an integral basis for simultaneous primal and dual comparisons.
+
+## Extremal geometry of arithmetic persistence
+
+[CCXXX](doc/extremal-persistence.md) compares probabilities over
+semistable Euclidean shapes. The preceding [arithmetic references](#arithmetic-persistence)
+give the filtration and finite-flag background. Grayson's splicing
+and Chen's filtered map comparison explain how to order endpoints.
+The new question is how often the order fails on one random path.
+
+### Cheap sections and common bases
+
+- Shapira and Weiss, [Stable lattices and the diagonal group](https://doi.org/10.4171/JEMS/628),
+  [Lemma 2.8 and (2.11)](https://arxiv.org/pdf/1609.08481#page=8).
+  Their sum bound for near minimizers allows dimension-dependent
+  deterioration. Restricting to inclusion-minimal witnesses in
+  [§6](doc/extremal-persistence.md#6-a-uniform-comparison-by-changing-the-random-flag)
+  keeps the same slope bound on sums by supermodularity. Their
+  [volume estimate, Proposition 3](https://www.numdam.org/item/10.1016/j.crma.2014.08.019.pdf#page=2)
+  concerns the opposite regime of simultaneous **large** proper
+  section volumes on most high-dimensional lattices.
+- Oded Regev and Noah Stephens-Davidowitz,
+  [A reverse Minkowski theorem](https://annals.math.princeton.edu/2024/199-1/p01),
+  Annals of Mathematics 199 (2024). Compare the stability hypothesis
+  and Gaussian mass estimates. Our elementary count in §8 separates
+  primitive subspaces by rank and congruence, allowing loose bounds
+  on the prime.
+- A. A. Klyachko, [Equivariant bundles on toral varieties](https://doi.org/10.1070/IM1990v035n02ABEH000707),
+  Math. USSR-Izvestiya 35 (1990), [Remark 2.2.2 and equation (6.2)](https://pzhou.org/_media/blog/alexander_a_klyachko.pdf#page=30).
+  The sum-intersection criterion there is attributed to Johnson.
+  Theorem 6.1.2 gives the vector space Helly theorem. See also Amir
+  Jafari and Kiumars Kaveh, [Helly theorems for lattice of flats of
+  a matroid](https://arxiv.org/abs/2610.36566), Theorem 1.1 and
+  Proposition 4.4. One can test common adaptation on subfamilies
+  of size at most rank plus one. The uniform circuit shows sharpness.
+  In general matroids distributivity alone can miss the rank condition.
+  [Section 5](doc/extremal-persistence.md#5-how-much-simultaneous-adaptation-survives)
+  uses arithmetic cost to force compatibility of small arrangements
+  and checks saturation separately.
+- Rudrendra Kashyap, Kiumars Kaveh, Christopher Manon and
+  Boris Tsvelikhovskiy, [A Helly theorem for the Bruhat–Tits building](https://arxiv.org/abs/2611.17844).
+  Their common apartment problem uses full lattices over a discrete
+  valuation ring. Here integral adaptation concerns sections of
+  different ranks in a single Euclidean lattice.
+
+### Shape and incidence
+
+- Matthew Fickus, John Jasper, Emily J. King and Dustin G. Mixon,
+  [Equiangular tight frames that contain regular simplices](https://arxiv.org/pdf/1711.07081#page=6),
+  Theorem 3.1. Compare dependent sets at the Welch bound in an
+  equiangular tight frame. In §3 tightness follows from equality in
+  trace and the integer indices of all deletions. The circuit constant
+  is an elementary Cauchy–Binet deduction.
+- Avner Ash and Mark McConnell, [Cohomology at infinity and the
+  well-rounded retract for general linear groups](https://doi.org/10.1215/S0012-7094-97-09015-3),
+  [§4](https://arxiv.org/pdf/math/9611220#page=11), on successive
+  minima and the retraction. Christine Bachoc, Renaud Coulangeon
+  and Gabriele Nebe, [Designs in Grassmannian Spaces and Lattices](https://doi.org/10.1023/A:1020826329555),
+  [§§5–6](https://www.math.u-bordeaux.fr/~cbachocb/articles/grassmann.pdf#page=12),
+  connect projection perfection, eutaxy and local maxima of the
+  Rankin function. Their 4-design criterion fixes the section rank.
+  The first large-prime competitor here uses two different ranks.
+- Ameera Chowdhury and Balázs Patkós,
+  [Shadows and intersections in vector spaces](https://doi.org/10.1016/j.jcta.2009.10.010),
+  and Benjamin Rossman, [Thresholds in the Lattice of Subspaces](https://arxiv.org/abs/1910.00656),
+  Theorem 1. Shadow bounds control densities across adjacent levels
+  of the subspace lattice. Avoiding a fixed family of contained
+  witnesses gives such a downward-closed set. Our comparison uses
+  both the primal and annihilator processes of one flag. The
+  [flag cell and shuffle references](#flag-counts-and-shape-estimates)
+  explain the sampling weights.
+
+**Search scope, 1 January 2027.** The check covered the above primary
+texts, arXiv and web-indexed articles on stable lattices, small
+sublattice determinants, simultaneous splitting, common apartments,
+simplex circuits, Rankin extrema and finite-field shadows. The
+common-basis criteria strengthen the tools available for Lemma 8.2.
+We found no result in these sources giving the four-space arithmetic
+threshold, the joint flag comparison or the first hyperplane transition.
+This is a targeted search, not evidence of priority.
 
 ## Recovering a filtration from observations
 

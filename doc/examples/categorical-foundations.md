@@ -388,3 +388,9 @@ and the [common neighbors of two rows](../overlap-incidence.md).
      with `python -m lattice_filtration_equations.persistent_sections`.
      Check the [exploratory counts](../../research/arithmetic_persistence.py)
      with `python research/arithmetic_persistence.py`.
+
+230. [CCXXX — Extremal geometry of arithmetic persistence](../extremal-persistence.md)
+     Compute [probability bounds](../../src/lattice_filtration_equations/probability_bounds.py)
+     with `python -m doctest doc/extremal-persistence.md`.
+     Run `python -I -S research/extremal_persistence.py` to check the
+     [rank-seven example and tail bounds](../../research/extremal_persistence.py).

@@ -2410,3 +2410,25 @@ outside this model.
 lake build LatticeFiltration.ArithmeticPersistence
 lake env leanchecker -v LatticeFiltration.ArithmeticPersistence
 ```
+
+## CCXXX — Extremal persistence
+
+[ExtremalPersistence](LatticeFiltration/ExtremalPersistence.lean)
+formalizes three implications in the
+[flag comparison](../doc/extremal-persistence.md#6-a-uniform-comparison-by-changing-the-random-flag).
+
+- `longest` turns pairwise agreement of eligible prescriptions into
+  simultaneous agreement on the required prefixes.
+- `rectangle` deduces absence of simultaneous hits from avoidance of
+  a forbidden rectangle along the same history.
+- `comparison` compares weighted list sums under a supplied
+  weight-preserving change and event inclusion.
+
+The choice of longest prescription, geometric incidence, invertibility
+of the change, preservation of uniform laws, sharp radii, algorithm
+and Python correctness are outside this model.
+
+```bash
+lake build LatticeFiltration.ExtremalPersistence
+lake env leanchecker -v LatticeFiltration.ExtremalPersistence
+```
