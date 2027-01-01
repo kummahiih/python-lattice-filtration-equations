@@ -1,4 +1,5 @@
 import LatticeFiltration.ArithmeticPersistence
+import LatticeFiltration.ExtremalPersistence
 import LatticeFiltration.NeuralCertified
 import LatticeFiltration.NeuralReach
 import LatticeFiltration.NeuralScan
