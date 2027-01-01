@@ -410,6 +410,13 @@ jobs:
           do
             lake env leanchecker -v "LatticeFiltration.Neural$module" || exit 1
           done
+      - name: Replay the grouped pruning proof and audit its dependencies
+        run: |
+          for module in Cost GroupFlag Refit Transfer Refinement Volume Buckets Certified
+          do
+            lake env leanchecker -v "LatticeFiltration.Neural$module" || exit 1
+          done
+          lake env lean paper/neural-pruning/Audit.lean
       - name: Replay the sampled filter lemmas in the Lean kernel
         run: lake env leanchecker -v LatticeFiltration.SampledFilter
       - name: Replay the DSP II feedback, wiring and cascade lemmas

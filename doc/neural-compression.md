@@ -1152,6 +1152,25 @@ such conclusion.
    after charging for overload, scales and indices? Can one encoded
    stream attain the guarantee at every truncation?
 
+## Held-out pruning on a pretrained network
+
+The [paper draft](../paper/neural-pruning/guarded-pruning.pdf) tests the
+hierarchy on a frozen MNIST classifier. The [reproduction guide](../paper/neural-pruning/README.md)
+reports all 17 budgets, five disjoint calibration blocks and 10,000
+held-out images. The grouping here restricts the allowed sections to
+unions of entire feature maps. Every method refits the same classifier.
+At eight of 16 maps deleted, the flag gave mean squared logit error
+29.946 versus 20.935 for both the guard and one-shot refitted scores.
+That rank was exposed in all five runs. Of 40 interior exposed stage
+occurrences the flag lost on logit error 36 times and tied four times.
+
+The guard rejected all nine segments on calibration. Even a useful
+fixed-budget proposal can be vetoed at another rank in the same segment.
+The [eight-map experiment](../paper/neural-pruning/scalar.py) shows
+this with the exact scalar implementation and a local objective.
+The [grouped proofs](../lean/README.md#grouped-pruning) explain when
+any pointwise guarantee forces an entire path to agree with its baseline.
+
 ## Verification
 
 Run the chapter and the independent checks from an installed checkout.
@@ -1159,6 +1178,7 @@ Run the chapter and the independent checks from an installed checkout.
 ```bash
 python -m doctest doc/neural-compression.md
 python -m unittest discover -s tests -p 'test_neural*.py' -v
+python -m unittest discover -s tests -p 'test_pretrained_pruning.py' -v
 ```
 
 The [algorithm tests](../tests/test_neural_pruning.py) reconstruct the

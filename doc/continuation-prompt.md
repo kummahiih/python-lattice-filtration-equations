@@ -15,6 +15,13 @@ Changing the proposal to a block approximation preserves that comparison
 only because the guard still evaluates the full supplied moment.
 The small-instance optimum is a separate benchmark.
 
+The [working draft and pretrained CNN test](../paper/neural-pruning/README.md)
+find no guard improvement on the last convolution of MNIST-8. All nine
+segments were rejected. Check which common prefix sets occur before
+expecting a local gain to survive splicing. The [rigidity theorem](../lean/LatticeFiltration/NeuralTransfer.lean)
+rules out any change to a strictly greedy comparator under a pointwise
+guarantee. One-shot scores need not be strictly greedy after the first step.
+
 For a new theorem, fix $K\ge1$ and bound the worst over layers with
 $\kappa(Q)\le K$ of the best single ordering's maximum loss ratio
 over all positive budgets. [The known bounds](neural-compression.md#a-single-hierarchy-for-every-budget)

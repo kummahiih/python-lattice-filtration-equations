@@ -462,6 +462,7 @@ CI checks this list and the link from the README.
 - [Proof coverage for the divisibility walk](paper/divisibility-walk/CLAIM_MAP.md) · `paper/divisibility-walk/CLAIM_MAP.md`
 - [Finite-size bias in stationary coincidences on the divisibility graph](paper/divisibility-walk/README.md) · `paper/divisibility-walk/README.md`
 - [From the sieve to a finite test](paper/divisibility-walk/preliminary.md) · `paper/divisibility-walk/preliminary.md`
+- [Can a lattice filtration improve channel pruning?](paper/neural-pruning/README.md) · `paper/neural-pruning/README.md`
 - [Quantum Error Correction on Least-Prime-Factor Supports](paper/quantum-sieve/README.md) · `paper/quantum-sieve/README.md`
 - [Canonical filtrations of dyadic sieve probability roots](paper/root-tower/README.md) · `paper/root-tower/README.md`
 - [How the sieve lattice fits the literature](paper/root-tower/literature.md) · `paper/root-tower/literature.md`

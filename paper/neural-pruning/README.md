@@ -1,0 +1,158 @@
+# Can a lattice filtration improve channel pruning?
+
+**Working draft, 1 January 2027** · [PDF](guarded-pruning.pdf) · [LaTeX](guarded-pruning.tex) · [Bibliography](references.bib) · [Chapter CCXXVIII](../../doc/neural-compression.md)
+
+The guard asks whether the flag can replace part of the sensitivity
+order **without increasing calibration error at any budget**. It switches
+only at common prefix sets, so every smaller model can be reached by
+deleting more groups and refitting. Strictly greedy baselines leave no
+room for any such rule to change the order. The one-shot baseline used
+here is greedy at its first step only by construction.
+
+## What happened on a pretrained network?
+
+[Grouped measurements](results.json) · [Scalar measurements](scalar.json) · [Offline consistency tests](../../tests/test_pretrained_pruning.py)
+
+We deleted whole output maps of the last convolution in the frozen
+[ONNX Model Zoo MNIST-8 CNN](https://github.com/onnx/models/tree/c5cae0f1942c8d7727372c7b1f6b485aa39e4421/validated/vision/classification/mnist).
+Each map contributes 16 inputs to the final classifier. Every method
+uses the same refit of the surviving classifier weights with fixed bias.
+Each cell gives mean squared logit error / top-1 accuracy, averaged over
+five separate fits on the same 10,000 held-out images. The original
+model scored 98.90%.
+
+| Maps removed | Grouped coordinate flag | Guard | Static refitted score | Recomputed greedy |
+| --- | --- | --- | --- | --- |
+| 4 of 16 | 10.508 / 98.684% | 6.212 / 98.820% | 6.212 / 98.820% | 6.212 / 98.820% |
+| 8 of 16 | 29.946 / 98.248% | 20.935 / 98.380% | 20.935 / 98.380% | 20.994 / 98.370% |
+| 12 of 16 | 96.838 / 94.920% | 82.413 / 95.518% | 82.413 / 95.518% | 75.909 / 95.948% |
+
+The guard rejected all nine proposed segments. The flag had larger
+mean logit error at all 15 interior budgets. Restricting to the 40
+interior exposed stages across fits gives 36 losses and four ties.
+This controls for the arbitrary within-stage order. At eight deletions
+the paired error difference was +9.011 with standard error 0.204.
+At ten deletions accuracy favored the flag despite higher logit error.
+A single model and one held-out split cannot establish any general
+ranking of methods.
+
+- [experiment.py](experiment.py) refits with an input moment plus an
+  isotropic penalty on weight changes. The coefficient is 0.0001 times
+  the mean diagonal. Feature 48 (zero-based) vanished in the second
+  block of 4,096 training images. The five blocks are disjoint, starting
+  at image zero. Test images and labels enter after the fits are fixed.
+- The flag minimizes half log determinant on unions of complete groups,
+  using each classifier column norm as its scale. It enumerates 65,536
+  masks, keeps rank minima, checks every chord against the lower hull
+  and breaks within-stage ties by label. The manuscript derives the
+  exponential cost, a linear bound on stack comparisons and a cheaper
+  sweep for evaluating a **given** order. No runtime speedup is inferred.
+- `score` sorts one-group removal losses with refitting, once.
+  `greedy` repeats the comparison conditional on deletions so far.
+  `magnitude` and `unrefitted` rank by weight size and uncompensated
+  error. The latter also gets a refit for evaluation.
+- [scalar.py](scalar.py) runs the existing exact rational algorithm on
+  eight first-layer maps and checks all 256 masks for a local objective
+  on the first calibration block. The binary64 moment is converted
+  exactly. Stacking the kernel offsets omits cross-site terms. With
+  four deletions the flag improved local loss and final accuracy but
+  increased final logit error. The oracle optimizes only the local loss.
+
+## Reproduce the measurements
+
+For offline checks, run the following from the project root. Only the
+standard library and the checkout are required. These tests check the
+recorded paths, comparisons, fold summaries, archive and claim passages.
+Only a fresh inference run can check the individual test predictions.
+
+```bash
+python -m unittest discover -s tests -p 'test_pretrained_pruning.py' -v
+```
+
+For a fresh run, use a separate environment. We used CPython 3.12.16 and
+NumPy 2.3.5 on Linux. Only the scalar experiment needs the project
+installed. The scripts reject unexpected SHA-256 digests before reading
+the six weight tensors, the published reference example or the IDX data.
+The model reader supports this single pinned artifact.
+
+```bash
+python -m venv .venv-pruning
+. .venv-pruning/bin/activate
+python -m pip install --only-binary=:all: numpy==2.3.5
+python -m pip install .
+cd paper/neural-pruning
+data=$(mktemp -d)
+revision=c5cae0f1942c8d7727372c7b1f6b485aa39e4421
+root=https://media.githubusercontent.com/media/onnx/models/$revision/validated/vision/classification/mnist/model
+curl -fL "$root/mnist-8.onnx" -o "$data/mnist-8.onnx"
+curl -fL "$root/mnist-8.tar.gz" -o "$data/sample.tar.gz"
+for name in train-images-idx3-ubyte.gz t10k-images-idx3-ubyte.gz t10k-labels-idx1-ubyte.gz
+do
+  curl -fL "https://storage.googleapis.com/cvdf-datasets/mnist/$name" -o "$data/$name"
+done
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python experiment.py "$data" --out "$data/results.json"
+python scalar.py "$data" --out "$data/scalar.json"
+```
+
+Compare `budgets[r][method]` in the two grouped reports. Loss is the
+mean over images of the sum of ten squared logit differences. Accuracy
+and disagreement with the original model are percentages. For each
+metric `fold_sd` measures variation over the five calibrations.
+`minus_score` uses paired differences on each image. Its `image_se`
+uses the standard deviation of the 10,000 within-image averages divided
+by 100. The two entries in `train` are regularized and raw calibration
+loss. Orders and stage membership are in `calibrations`. Floating-point
+results may vary with BLAS and hardware. Data and weights stay outside Git.
+
+## Proof replay
+
+[Self-contained Lean archive](guarded-pruning-lean.zip) · [Twelve draft claim mappings](certxiv-v1-claims.json) · [Proof guide](../../lean/README.md#grouped-pruning)
+
+Starting in this directory, unpack into a fresh location. With Lean
+4.34.0 installed the project needs no external libraries.
+
+```bash
+dest=$(mktemp -d)
+unzip -q guarded-pruning-lean.zip -d "$dest"
+cd "$dest/proof"
+lake build
+lake env lean Claims.lean
+lake env lean Audit.lean
+for source in LatticeFiltration/Neural*.lean
+do
+  lake env leanchecker -v "LatticeFiltration.$(basename "$source" .lean)" || exit 1
+done
+```
+
+[package.py](package.py) rebuilds the ZIP from an explicit list of
+sources. It checks claim passages, their dependency order and bibliography
+keys. The Lean audit checks theorem dependencies including private
+declarations. The accepted foundational axioms are propositional
+extensionality, classical choice and quotient soundness.
+
+## Manuscript review
+
+Rebuild in this directory with a TeX distribution including PGFPlots.
+
+```bash
+pdflatex -halt-on-error guarded-pruning.tex
+bibtex guarded-pruning
+pdflatex -halt-on-error guarded-pruning.tex
+pdflatex -halt-on-error guarded-pruning.tex
+```
+
+This draft targets certXiv TCB-0 for the exact mathematical claims.
+The conditional transfer theorem requires a uniform quadratic comparison
+of designs. We make no such assumption about MNIST. The identification
+of the pivot sum with log covolume is proved in prose. Python execution,
+floating-point decisions, experimental findings and timings are outside
+the Lean proofs.
+
+The [citation audit](https://certxiv.org/audit) matched four of five
+references, with no mismatches. The ONNX model card has no registry
+match. We checked it manually against the pinned model revision, hashes
+and example. No submission or certification has taken place. Before any
+submission, review the authorship and AI assistance disclosure, establish
+a dedicated public verification repository from the standalone sources,
+and recheck the manuscript, claims and replay on that exact commit.
