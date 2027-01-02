@@ -12,6 +12,8 @@ import json
 
 from sympy import ImmutableMatrix, MatrixBase, Rational, zeros
 
+from ._rational import native_rational
+
 
 @dataclass(frozen=True)
 class Plan:
@@ -52,7 +54,7 @@ def _matrix(rows):
     if any(type(x) not in (int, Fraction) and not isinstance(x, Rational)
            for row in rows for x in row):
         raise ValueError("Use exact integers or rationals")
-    return ImmutableMatrix(rows)
+    return ImmutableMatrix([list(map(native_rational, row)) for row in rows])
 
 
 def _layer(W, H):
