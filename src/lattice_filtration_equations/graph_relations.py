@@ -71,9 +71,74 @@ class Derivation:
     relation: Relation | None
 
     def verify(self):
-        return (self.raw.operations == self.original.operations
-                and self.trimmed.operations == self.original.operations
-                and context_equal(self.result,self.original))
+        """Check the supplied incidence witness and each graph interface."""
+        try:
+            term, rel = self.original, self.relation
+            e = embed_equation(term, 1 if rel is None else rel.regularizer)
+            if not e.rows:
+                return False
+            if rel is None:
+                indices = tuple(range(len(e.rows)))
+            else:
+                if type(rel) is not Relation or not _balanced(e, rel):
+                    return False
+                indices = tuple(i for i, x in enumerate(rel.coefficients) if x)
+            if self.groups != _groups(e, indices):
+                return False
+
+            # Read expected stars and ports directly from the input.
+            # Trimming can remove exposed ports but cannot add any.
+            rows, cols = set(e.rows), set(e.columns)
+            remaining = rows.difference(e.rows[i] for i in indices)
+            edges = {(edge.source, edge.sink) for edge in term.operations}
+            rest = {(u, v) for u, v in edges if u in remaining}
+            if rest:
+                if not _matches(self.residual, term.operator, rest,
+                                remaining, {v for _, v in rest}):
+                    return False
+            elif self.residual is not None:
+                return False
+            return (_matches(self.raw, term.operator, edges, rows, cols)
+                    and _matches(self.trimmed, term.operator, edges,
+                                 rows & term.sinks, cols & term.sources)
+                    and context_equal(self.result, term)
+                    and _matches(term, term.operator, edges, term.sinks, term.sources))
+        except (AttributeError, TypeError, ValueError, ArithmeticError):
+            return False
+
+
+def _matches(term, operator, edges, sinks, sources):
+    if (term.operator is not operator or term.operations.operator is not operator
+            or term.sinks != sinks or term.sources != sources
+            or term.is_identity() or term.is_zero()):
+        return False
+    for atom in sinks | sources:
+        check_atom(atom, operator)
+    return (all(edge.operator is operator for edge in term.operations)
+            and {(edge.source, edge.sink) for edge in term.operations} == edges)
+
+
+def _balanced(e, rel):
+    """Check cancellation column by column without reconstructing the Gram."""
+    c = rel.coefficients
+    if (type(c) is not tuple or len(c) != len(e.rows)
+            or any(type(x) is not int for x in c)
+            or sorted(x for x in c if x) != [-1, -1, 1, 1]
+            or type(rel.residual) is not tuple
+            or any(type(x) is not int for x in
+                   (rel.diagonal, rel.cross, rel.norm, *rel.residual))):
+        return False
+    totals = dict.fromkeys(e.columns, 0)
+    diagonal = 0
+    for sign, neighbors in zip(c, e.neighborhoods):
+        if sign:
+            diagonal += len(neighbors) + e.regularizer
+            for col in neighbors:
+                totals[col] += sign
+    # Zero incidence residual leaves exactly four regularizer terms.
+    norm = 4 * e.regularizer
+    return (not any(totals.values()) and rel.residual == tuple(totals.values())
+            and (rel.diagonal, rel.cross, rel.norm) == (diagonal, norm - diagonal, norm))
 
 
 def _derive(term,e,indices,relation=None):
