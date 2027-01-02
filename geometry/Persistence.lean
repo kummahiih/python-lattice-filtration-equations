@@ -14,3 +14,5 @@ import Persistence.Schur
 import Persistence.Sharpness
 import Persistence.Survival
 import Persistence.Witness
+import Persistence.HyperplaneBound
+import Persistence.MeanBounds

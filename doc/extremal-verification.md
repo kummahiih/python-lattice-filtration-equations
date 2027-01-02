@@ -82,6 +82,8 @@ The table below supersedes the corresponding baseline rows. The comparison uses 
 | A8.2 | All rational spans and their integral sections in one basis, including the stated cutoff, by `Persistence.Adaptation.nearly_minimal`. | Fully proved |
 | 3.1 | `Circuit.volume_bound` for the saturated span, `Circuit.exists_long` and the two directions of `Circuit.max_log_eq` in [Circuit.lean](../geometry/Persistence/Circuit.lean). | Fully proved |
 | 3.2 | `ShortLines.independent`, `matching`, `matching_dual`, `unit_pair`, `short_compatible` and `line_coordinates` give compatible bases on the two reductions at the stated bounds. | Fully proved |
+| 4.1 | [Threshold.lean](../geometry/Persistence/Threshold.lean) proves the scalar crossover, strict monotonicity on the specified interval and the rank-seven comparisons for every prime. The geometric construction and the exact difference in survival probabilities require separate proofs. | Partial |
+| 4.2 | [HyperplaneBound.lean](../geometry/Persistence/HyperplaneBound.lean), `Persistence.Adaptation.Hyperplane.sharp`, with the rank restriction $k\ge2$. | Fully proved |
 | 5.1 | `four_subspaces`, `incompatible_three`, `incompatible_four`, `Simplex.sharp_three` and `Simplex.sharp_four`. No distributivity or saturation assumption on the four cheap sections. | Fully proved |
 | 5.2 | `full_family`, `full_family_dual` and `cheap_families` at the strict $3c_2$ threshold. | Fully proved |
 | 6.1, incidence | `FiniteIncidence.geometric_four` and `geometric_change` derive the required finite-field hypothesis and change from the numerical cutoff and normalized geometry. | Fully proved |
@@ -94,6 +96,20 @@ The table below supersedes the corresponding baseline rows. The comparison uses 
 In the namespace `Persistence.Adaptation`, `Circuit` takes $d+1$ lattice vectors spanning dimension $d$ with independent deletions. The bound uses the integral indices of those deletions, Cauchy–Binet and the spectrum of the frame operator. At equality `OptimalCircuit` specifies volume one, an integral basis for each deletion and the signed regular simplex Gram matrix. [Sharpness.lean](../geometry/Persistence/Sharpness.lean) constructs the normalized projection of the integer coordinate vectors onto the sum-zero hyperplane in every rank at least two. The proof of semistability uses invariance of the maximal minimum-cost section under transpositions. The simplex gives the two sharp thresholds in §5.1. The separate extremal section bounds on its dual in §3 require further work.
 
 The namespace `Persistence.ShortLines` treats $\delta\lt c_*(n)$ as the inequalities against every circuit constant through the ambient rank. [ShortLines.lean](../geometry/Persistence/ShortLines.lean) extracts a circuit from dependence of distinct lines and proves the matching by area and integral pairings. [ShortReduction.lean](../geometry/Persistence/ShortReduction.lean) controls the actual saturation index and constructs compatible finite-field bases, including unpaired vectors. [LineLists.lean](../geometry/Persistence/LineLists.lean) takes one representative of every short span and proves the bound on their number and injectivity under reduction. `threshold` derives the needed circuit inequalities from the §6 allowance.
+
+### Hyperplane inequality and equality
+
+[Hyperplane.lean](../geometry/Persistence/Hyperplane.lean) takes independent integral vectors and a rational hyperplane in **their span**. Its volume is that of the saturated section. The bound on each normal projection follows by adjoining the vector and comparing with the primitive quotient generator. The determinant comparison with saturation uses `gram_lattice`. The rank restriction excludes the undefined rank-one threshold.
+
+[TraceRigidity.lean](../geometry/Persistence/TraceRigidity.lean) uses a different trace argument from the chapter. Orient every vector toward the same normal. For their Gram matrix $G$, the trace against the inverse of $I+t\mathbf1\mathbf1^t$ is
+
+```math
+\sum_i\lVert w_i\rVert^2-\frac{t}{1+kt}\left\lVert\sum_i w_i\right\rVert^2.
+```
+
+At the proposed wall, the projection lower bound controls the subtracted term. Factoring the inverse as a symmetric square gives a positive semidefinite matrix whose determinant and trace force equality in arithmetic–geometric mean. Undoing the change of coordinates recovers every Gram entry. The determinant then forces an integral basis of a volume-one section. The same signs give the sum-zero equation of the hyperplane in `WallConfiguration`.
+
+For §9, `Normalized.projected_det` bounds the Gram determinant of every independent family in a projected lattice by lifting the span to a full section. This and the codimension-one argument leave open the contraction and asymptotic arguments that would force codimension one **for all sufficiently large ranks**.
 
 ### Integral adaptation
 
