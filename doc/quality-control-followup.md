@@ -4,9 +4,11 @@
 
 [Original review and resolved findings](quality-control.md) · [Dependency assessment](vulnerability-assessment.md) · [Research papers](../paper/README.md)
 
+**Status on 2 January 2027.** PRs #338–#343 resolved QC-12 through QC-17. See the [third review](quality-control-third.md) for the next findings. The order and priorities below refer to 22 December.
+
 ## Order of work
 
-The first review's QC-01 through QC-11 are implemented. The following are new, open findings. QC-12 and QC-13 extend the exactness and connector checks beyond the original entry points. P1 denotes a wrong result or false assurance at a core boundary, P2 a more limited numerical or certificate defect, and P3 a regression coverage gap.
+The first review's QC-01 through QC-11 are implemented. The following findings were open at the start of this review. QC-12 and QC-13 extend the exactness and connector checks beyond the original entry points. P1 denotes a wrong result or false assurance at a core boundary, P2 a more limited numerical or certificate defect, and P3 a regression coverage gap.
 
 | Order | Priority | Finding | First acceptance check | Paper revision indicated |
 | ---: | :---: | --- | --- | --- |
@@ -308,4 +310,4 @@ existing finite replay, not an additional mathematical proof.
 - Extracted the local arithmetic-flag-control v2 bundle and ran `check_bundle.py` (all three outputs matched). Checked the local quantum-sieve v3 bundle's evidence hashes and ran its four Python commands, including nine unit checks; all passed. Checked the extracted mean-square bundle's hashes and exact replay against its transcript; all passed. The mean-square working-file hash manifest also passed.
 - This is a targeted source and API review, with a specific comparison against the published companion evidence stored in this repository. It is not a new security-advisory audit, review of every public entry point, general proof audit, fresh Lean build, external archive verification, or a full independent reconstruction of the papers. Only Python 3.12 was run locally. The earlier merged QC-11 run supplies Python 3.10 and Lean evidence for its own revision.
 
-The immediate work is to fix QC-12, then QC-13, with one reviewable PR and independently checked counterexamples per finding. This review changes no mathematical code or paper.
+The original recommendation was to fix QC-12, then QC-13, with one reviewable PR and independently checked counterexamples per finding. This review changes no mathematical code or paper.

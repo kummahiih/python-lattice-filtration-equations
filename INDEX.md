@@ -433,6 +433,7 @@ CI checks this list and the link from the README.
 - [Prime chains and graded flag counts](doc/prime-flags.md) · `doc/prime-flags.md`
 - [When does the mean projection see the whole rank gain?](doc/projection-defect.md) · `doc/projection-defect.md`
 - [Second quality control review](doc/quality-control-followup.md) · `doc/quality-control-followup.md`
+- [Third quality control review](doc/quality-control-third.md) · `doc/quality-control-third.md`
 - [Quality control review](doc/quality-control.md) · `doc/quality-control.md`
 - [When does a joint integer function split into pair functions?](doc/record-torsion.md) · `doc/record-torsion.md`
 - [Research directions](doc/research-directions.md) · `doc/research-directions.md`

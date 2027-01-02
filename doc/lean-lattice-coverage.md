@@ -28,7 +28,7 @@ exercise the existing code independently of Lean.
 
 | Work and AI contribution | External Lean result | Local scope |
 | --- | --- | --- |
-| Gu · [GPT discovery and Claude formalization](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/fd20c5f3052ee6b67ca6705eae5bd2603ab1b82e/lattice-sphere-packing/paper/lattice-packing-d3-explicit.tex#L1219) | [`hsec_submodular`](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/fd20c5f3052ee6b67ca6705eae5bd2603ab1b82e/lattice-sphere-packing/lean/SpherePack/SecSubmod.lean#L17-L31) bounds the covolumes of full sections in sums of orthogonal spaces. | [Two primitive lines](../src/lattice_filtration_equations/slope_source_audit.py) in a plane. [`degree_parallelogram`](../lean/SlopeProof.lean) assumes additivity, projection and saturation bounds. The general section proof and asymptotic packing bound remain external. |
+| Gu · [GPT discovery and Claude formalization](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/fd20c5f3052ee6b67ca6705eae5bd2603ab1b82e/lattice-sphere-packing/paper/lattice-packing-d3-explicit.tex#L1219) | [`hsec_submodular`](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/fd20c5f3052ee6b67ca6705eae5bd2603ab1b82e/lattice-sphere-packing/lean/SpherePack/SecSubmod.lean#L17-L31) bounds the covolumes of full sections in sums of orthogonal spaces. | [Two primitive lines](../src/lattice_filtration_equations/slope_source_audit.py) in a plane. [`degree_parallelogram`](../lean/SlopeProof.lean) assumes additivity, projection and saturation bounds. Both results were external at the baseline. See the [later geometry proof](#real-section-update). |
 | Li · [Gemini, Claude and GPT contributed ideas](https://hexagonmath.org/2612.02146v2) | [`optimal_density`, `attainment`, `periodic_uniqueness`](https://github.com/Felpix-Studios/sphere-packing/blob/7c17998e895690854512d486e44a824a00c4ee59/preprints/D4/lean/SpherePacking.lean#L16-L43) give the sharp four-dimensional bound, a witness and periodic rigidity. | [Exact shells](theta-cosets.md) for the witness. [`same_contacts`](../lean/LatticeFiltration/ContactGraphs.lean) preserves a contact relation under supplied bounds. It gives no global optimality or rigidity theorem. |
 | Nilsson · [ChatGPT and Codex developed the argument and Lean proofs](https://certxiv.org/abs/certxiv:2612.00070v2) | [`degree_twelve_matrix_certificate` and `degree_twelve_explicit_counterexample`](https://github.com/WillyNilsson/isometric-unit-lattices-lean/blob/89eecfe1581616e975f68ff172aeda472eaa7bec/ExplicitTarget.lean#L16-L43) separate the matrix identities from full log-unit transport and regulator equality. | The [typed map](../src/lattice_filtration_equations/transformations.py) checks the cleared matrix. There is no local construction of the fields or proof that the unit groups are exhausted. |
 | Chen–Yuan · [Archon-Horizon with GPT-6 Astra, then author revisions](https://arxiv.org/pdf/2611.28474v1#page=8) | [`maximalSlope_orthogonalTensorPair` and `hermitianHNFiltration_orthogonalTensorPair`](https://github.com/YijunYuan/AdelicBostConjecture/blob/290aeed66c01138f66a39f50965bfb20d69da8b1/AdelicBostConjecture/Adelic/Induction/Bost.lean#L34-L104) concern Hermitian bundles over a countable characteristic-zero field with a proper, Archimedean-normalized adelic structure. Maximal slopes require nonzero factors. | [Positive integral diagonals](tensor-filters.md). [`product_cut`](../lean/LatticeFiltration/TensorFilters.lean) proves closure and [`tensor_iff`](../lean/LatticeFiltration/TensorAlternative.lean) characterizes rational feasibility by balanced comparisons. Neither supplies adelic semistability. |
@@ -75,7 +75,17 @@ starts from two subgroups spanning the proposed join over the rationals
 and derives the squared-index change. The
 [Python calculation](../src/lattice_filtration_equations/full_sections.py)
 also checks projection for overlapping and oblique sections. The real
-submodularity theorem remains external.
+submodularity theorem was external at this checkpoint.
+
+### Real section update
+
+The isolated geometry package now proves
+[`Persistence.submodular`](../geometry/Persistence/Geometry.lean#L338)
+for full sections of two real subspaces in a discrete module, including
+skew spans. A primitive projected generator bounds each increment along
+a saturated chain. This supplies the cost inequality used by
+[arithmetic persistence](arithmetic-verification.md).
+The asymptotic packing bound remains external.
 
 ### A packing witness in four dimensions
 
