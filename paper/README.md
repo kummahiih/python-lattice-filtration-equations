@@ -18,13 +18,15 @@ Each title links to the journal article. Where a Zenodo DOI is listed, it points
 | [Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument](https://certxiv.org/abs/certxiv:2612.00210v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00210v2.pdf) | — | [Lean 4](https://github.com/kummahiih/grh-lean-selected-rank/tree/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe) |
 | [Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades](https://certxiv.org/abs/certxiv:2612.00183v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00183v2.pdf) | [v2](https://doi.org/10.5281/zenodo.25693330) | [Lean 4](https://github.com/kummahiih/tensor-cascade-obstructions/tree/4f97313daf4a30ddcd1b557a48491f3ec37b88ab) |
 | [Arithmetic Control of Canonical Filtrations in Lattice Agreement Domains](https://certxiv.org/abs/certxiv:2612.00067v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00067v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517259) | [Lean 4](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5) |
-| [Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants](https://certxiv.org/abs/certxiv:2612.00054v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00054v2.pdf) | [v3](https://doi.org/10.5281/zenodo.24988676) | [Python](https://github.com/kummahiih/online-word-lattice-verification/tree/da1286352aacd66cb896fe2a86dc48ab40957958) |
+| [Online lattice geometry of words: Level-two Simon congruence, roots and exact invariants](https://certxiv.org/abs/certxiv:2612.00054v3) | [v3](https://certxiv.org/pdf/certxiv:2612.00054v3.pdf) | — | [Lean 4 and Python](https://github.com/kummahiih/online-word-lattice-lean/tree/e131c35d852d76ed5b29970be0146c503a45eeb2) |
 | [Canonical filtrations of dyadic sieve probability roots](https://certxiv.org/abs/certxiv:2612.00136v2) | [v2](https://certxiv.org/pdf/certxiv:2612.00136v2.pdf) | [v2](https://doi.org/10.5281/zenodo.25516844) | [Lean 4](https://github.com/kummahiih/lattice-root-probability-prime-sieve/tree/f7c2b34b0f4d262660b3bff9e44fd4c6b2c5253f) |
 | [Moving sieve boundaries and the mean square of the Riemann zeta function](https://certxiv.org/abs/certxiv:2612.00135v3) | [v3](https://certxiv.org/pdf/certxiv:2612.00135v3.pdf) | [v3](https://doi.org/10.5281/zenodo.25516861) | [Lean 4](https://github.com/kummahiih/Probability-root-prime-sieve/tree/54971a57f58fbe4b9c215ddd28e9f8385d13bf89) |
 | [Reconstructing Ordered Prime Sieves from Stationary Random-Walk Agreements](https://certxiv.org/abs/certxiv:2612.00128v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00128v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25517082) | [Lean 4](https://github.com/kummahiih/prime-sieve-functions/tree/2139568cdf086313be0a2c6f37333c6ac2a94167) |
 | [Quantum Error Correction on Least-Prime-Factor Supports](https://certxiv.org/abs/certxiv:2612.00131v4) | [v4](https://certxiv.org/pdf/certxiv:2612.00131v4.pdf) | [v4](https://doi.org/10.5281/zenodo.25693319) | [Lean 4](https://github.com/kummahiih/quantum-sieve-verification/tree/723a530f8e72829809d457c7481656d7cbb1c451) |
 
-certXiv awarded **TCB-0** for kernel-checked Lean proofs in twelve papers and **TCB-2** for reproducible Python computations in *Online lattice geometry of words*. See [sources and examples](#sources-and-examples) for BibTeX and verification reports.
+certXiv records **TCB-0** Lean replays for all thirteen editions above. *Online lattice geometry of words* also has a **TCB-2** Python replay. See [sources and examples](#sources-and-examples) for the scope of each check.
+
+To check the table against live journal records, run `python -I -S ci/check_paper_editions.py` from the repository root. The [checker](../ci/check_paper_editions.py) compares current versions, PDF hashes, proof repositories and recorded TCB-0 commits. It also checks direct, commit-pinned GitHub LaTeX links on the corresponding journal lines. Local manuscript links, archive DOIs and mathematical claims require separate review.
 
 <a name="related-manuscripts"></a>
 <a name="collection-draft"></a>
@@ -59,7 +61,7 @@ For a specific edition, use a **version DOI** from the [published papers](#publi
 | [Selected rank](#cancelling-the-main-height-at-the-selected-rank) | [v1](https://certxiv.org/abs/certxiv:2612.00210v1) | — | — |
 | [Tensors and cascades](#local-to-global-obstructions-in-tensor-filtrations-and-digital-filter-cascades) | [v1](https://certxiv.org/abs/certxiv:2612.00183v1) | — | [v2](https://doi.org/10.5281/zenodo.25693329) |
 | [Arithmetic control](#arithmetic-control-of-canonical-filtrations-in-lattice-agreement-domains) | [v3](https://certxiv.org/abs/certxiv:2612.00067v3) · [v2](https://certxiv.org/abs/certxiv:2612.00067v2) · [v1](https://certxiv.org/abs/certxiv:2612.00067v1) | [v2](https://doi.org/10.5281/zenodo.25158318) · [v1](https://doi.org/10.5281/zenodo.25157487) | [v4](https://doi.org/10.5281/zenodo.25517258) · [v1–v2](https://doi.org/10.5281/zenodo.25157486) |
-| [Word lattices](#online-lattice-geometry-of-words) | [v1](https://certxiv.org/abs/certxiv:2612.00054v1) | [v2](https://doi.org/10.5281/zenodo.24966040) · [v1](https://doi.org/10.5281/zenodo.24938394) | [v1–v3](https://doi.org/10.5281/zenodo.24938393) |
+| [Word lattices](#online-lattice-geometry-of-words) | [v2](https://certxiv.org/abs/certxiv:2612.00054v2) · [v1](https://certxiv.org/abs/certxiv:2612.00054v1) | [v3](https://doi.org/10.5281/zenodo.24988676) · [v2](https://doi.org/10.5281/zenodo.24966040) · [v1](https://doi.org/10.5281/zenodo.24938394) | [v1–v3](https://doi.org/10.5281/zenodo.24938393) |
 | [Dyadic sieve roots](#canonical-filtrations-of-dyadic-sieve-probability-roots) | [v1](https://certxiv.org/abs/certxiv:2612.00136v1) | — | [v2](https://doi.org/10.5281/zenodo.25516843) |
 | [Moving sieve boundaries](#moving-sieve-boundaries-and-the-mean-square-of-the-riemann-zeta-function) | [v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [v1](https://certxiv.org/abs/certxiv:2612.00135v1) | — | [v3](https://doi.org/10.5281/zenodo.25516860) |
 | [Ordered prime sieves](#reconstructing-ordered-prime-sieves-from-stationary-random-walk-agreements) | [v3](https://certxiv.org/abs/certxiv:2612.00128v3) · [v2](https://certxiv.org/abs/certxiv:2612.00128v2) · [v1](https://certxiv.org/abs/certxiv:2612.00128v1) | [v1](https://doi.org/10.5281/zenodo.25419852) | [v4](https://doi.org/10.5281/zenodo.25517081) · [v1](https://doi.org/10.5281/zenodo.25419851) |
@@ -123,7 +125,9 @@ Earlier edition · [Journal v1](https://certxiv.org/abs/certxiv:2612.00210v1) ·
 
 ### Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades
 
-[Journal v2](https://certxiv.org/abs/certxiv:2612.00183v2) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00183v2.bib) · [Verification report](https://certxiv.org/objects/verifications/job-215d008e2f34/2MK2I6TEDVAS3D4BPQJ7CRQE6F/report.json) · [LaTeX](https://github.com/kummahiih/tensor-cascade-obstructions/blob/4f97313daf4a30ddcd1b557a48491f3ec37b88ab/paper/tensor-cascade-obstructions.tex)
+[Journal v2](https://certxiv.org/abs/certxiv:2612.00183v2) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00183v2.bib) · [Verification report](https://certxiv.org/objects/verifications/job-215d008e2f34/2MK2I6TEDVAS3D4BPQJ7CRQE6F/report.json) · [LaTeX](https://github.com/kummahiih/tensor-cascade-obstructions/blob/66c2d5ec1f20f9070cd1c433d06b49aa4fd73f00/paper/tensor-cascade-obstructions.tex)
+
+[Section 7.1 and Table 1](https://certxiv.org/pdf/certxiv:2612.00183v2.pdf#page=13) describe the longer catalogue results. The [replayed commit](https://github.com/kummahiih/tensor-cascade-obstructions/tree/4f97313daf4a30ddcd1b557a48491f3ec37b88ab) contains an earlier manuscript. The linked LaTeX and [matching PDF](https://github.com/kummahiih/tensor-cascade-obstructions/blob/66c2d5ec1f20f9070cd1c433d06b49aa4fd73f00/paper/tensor-cascade-obstructions-v2.pdf) match the [journal digests](https://certxiv.org/api/v1/papers/certxiv:2612.00183/editions/2/evidence).
 
 Explore [tensor subgrids](../doc/tensor-subgrids.md), [arithmetic rewrites](../doc/arithmetic-rewrites.md) and [signed recombination](../doc/additive-rewrites.md). The [survey](../doc/local-to-global.md) relates the two obstruction problems.
 
@@ -181,9 +185,13 @@ Run `python -B verify_arithmetic_flag_control.py` from the repository root to re
 
 ### Online lattice geometry of words
 
-[Journal v2](https://certxiv.org/abs/certxiv:2612.00054v2) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00054v2.bib) · [Verification report](https://certxiv.org/objects/verifications/job-d28fd738200e/PFZJOIEGSJH5L3IOU3ARQJZNP2/report.json) · [Local PDF](online-word-lattices-v3.pdf) · [LaTeX](online-word-lattices-v3.tex) · [References](references-v3.bib) · [Verifier](../verify_word_lattice.py)
+[Journal v3](https://certxiv.org/abs/certxiv:2612.00054v3) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00054v3.bib) · [LaTeX](https://github.com/kummahiih/online-word-lattice-lean/blob/e131c35d852d76ed5b29970be0146c503a45eeb2/paper/online-word-lattices.tex) · [Lean replay](https://certxiv.org/objects/verifications/job-e5959811727d/EJ2YJB7MK3NQBOPQPFSYMWZNJU/report.json) · [Python replay](https://certxiv.org/objects/verifications/job-9b40c5c84671/42P6VMIJQACTYRK7ECN5LS6MJX/report.json)
 
-Run the finite checks from the repository root with the Python standard library.
+In the [27 December edition](https://certxiv.org/api/v1/papers/certxiv:2612.00054/editions/3/evidence), [`WordLattice.all_prefixes`](https://github.com/kummahiih/online-word-lattice-lean/blob/e131c35d852d76ed5b29970be0146c503a45eeb2/WordLattice/Correctness.lean#L36-L48) relates the Lean streaming fold to the position-defined Gram for every prefix. It gives the determinant, the empty answer and an attained squared minimum for nonempty prefixes. The [Python checks](https://github.com/kummahiih/online-word-lattice-lean/tree/e131c35d852d76ed5b29970be0146c503a45eeb2#computational-checks) test a separate implementation and include `verify_growth.py`. The local files below belong to journal v2, also called Zenodo preprint v3.
+
+[Journal v2](https://certxiv.org/abs/certxiv:2612.00054v2) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00054v2.bib) · [Python snapshot](https://github.com/kummahiih/online-word-lattice-verification/tree/da1286352aacd66cb896fe2a86dc48ab40957958) · [Verification report](https://certxiv.org/objects/verifications/job-d28fd738200e/PFZJOIEGSJH5L3IOU3ARQJZNP2/report.json) · [Local PDF](online-word-lattices-v3.pdf) · [LaTeX](online-word-lattices-v3.tex) · [References](references-v3.bib) · [Verifier](../verify_word_lattice.py)
+
+Run the shared finite checks from the repository root with the Python standard library. The additional growth checks are in the v3 verification repository.
 
 ```sh
 python -B verify_word_lattice.py
@@ -217,7 +225,7 @@ The revised verifier checks the named degrees, reconstructed adjacency, both Gra
 
 The ZIP provenance note records a different PDF hash. A build from the bundled LaTeX matched all seven rendered pages of the archived PDF.
 
-#### Offline reproducibility artifact (current v3 verifier)
+#### Offline reproducibility artifact (Zenodo v3, journal v2)
 
 The [companion repository](https://github.com/kummahiih/online-word-lattice-verification) and [CI run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/48174085564) for [PR #238](https://github.com/kummahiih/python-lattice-filtration-equations/pull/238) document the finite checks. The verifier uses independent adjacency, dense Gram, determinant and bounded enumeration checks. Its conclusions apply to the tested cases.
 
