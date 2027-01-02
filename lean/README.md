@@ -2435,6 +2435,12 @@ formalizes three implications in the
 - `comparison` compares weighted list sums under a supplied
   weight-preserving change and event inclusion.
 
+[AdaptiveFlags.JointEndpoints](LatticeFiltration/AdaptiveFlags.lean)
+proves [joint endpoint compression](../doc/extremal-verification.md#joint-endpoint-compression)
+for each positive-rank grade. It preserves any weighted sum based on
+both coordinate-hit histories and derives the mixed prerequisite rows.
+The Gaussian calculation of cumulative incidences remains separate.
+
 The separate [Euclidean project](../geometry/README.md) derives the
 four-space bounds, geometric incidence and actual cubic endpoint
 comparison. It uses the invertible adaptive changes and uniform history

@@ -97,7 +97,7 @@ The table below supersedes the corresponding baseline rows. The comparison uses 
 | 8.2, reverse inequality | [FirstLossConditioning.lean](../geometry/Persistence/FirstLossConditioning.lean), `full_minimum`, compares the counts under the list and index conditions below. Savings for incomplete lists and the general lower bound remain open. | Partial |
 | 9.1 | [FirstLossActive.lean](../geometry/Persistence/FirstLossActive.lean) reduces rigidity at a strict scalar record to excluding projected rank at least two. [FirstLossUnique.lean](../geometry/Persistence/FirstLossUnique.lean) identifies the signed frame, lattice and plane by isometry in the equality case. | Partial |
 | 9.2 | [FirstLossInterval.lean](../geometry/Persistence/FirstLossInterval.lean) proves geometric isolation on a positive interval conditional on that exclusion. Classification and persistence of probability minimizers remain open. | Partial |
-| 10.1 | [ProbabilityCertificate.lean](../geometry/Persistence/ProbabilityCertificate.lean), `Persistence.Replay.complete` and `verify_sound` for executable rational bounds by exhaustive flag and word enumeration. The optimized recurrence, joint endpoint table implementation and Python replay remain separate. | Fully proved for the reference certificate semantics |
+| 10.1 | [ProbabilityCertificate.lean](../geometry/Persistence/ProbabilityCertificate.lean), `Persistence.Replay.complete` and `verify_sound` for executable rational bounds by exhaustive flag and word enumeration. [Joint endpoint compression](#joint-endpoint-compression) now covers the threshold rows and finite differences. The full optimized algorithm and Python replay remain separate. | Fully proved for the reference certificate semantics |
 
 ### Circuits and sharp examples
 
@@ -214,6 +214,18 @@ The equality condition uses the maximum on the left dual side plus the maximum o
 
 `Replay.compute` validates the prime and profile and returns the reference result. `Certificate.checked` characterizes recomputation from the stored data. `Certificate.bound` additionally checks equality to the supplied data. `verify_sound` takes the external geometric evidence of canonicality and input binding. Replaying a different valid profile alone cannot certify the original metric.
 
-This exhaustive reference can be very expensive. The product decomposition, prefix recurrence and comparison are available as separate theorems. Equivalence of the optimized nested-pair tables, finite differences, early exit and component assembly to the reference still needs proof. No Python behavior, complexity bound or external estimate follows from the certificate theorem.
+This exhaustive reference can be very expensive. The product decomposition, prefix recurrence and comparison are available as separate theorems. No Python behavior, complexity bound or external estimate follows from the certificate theorem.
 
 For that comparison, target equality of the two rational endpoints and soundness of each cubic certificate. The reference flag tests all exposed cuts. Python can also certify attainment when the bounds coincide on a component. [QC-23](quality-control-third.md#qc-23) gives a profile with equal endpoints and different flags.
+
+### Joint endpoint compression
+
+For a fixed grade of positive rank, the first dual hit and last primal hit come from **one** internal flag. In [AdaptiveFlags.lean](../lean/LatticeFiltration/AdaptiveFlags.lean), `JointEndpoints.pair` derives both transitions from nested kernels over any nontrivial commutative ring. The first dual hit is at row index plus one. The last primal hit is at the column index. Both indices start at zero.
+
+- `finite_difference` recovers the number of flags in each cell from four counts of simultaneous hits. Subtract the previous row to isolate a first dual hit, then subtract the next column of that difference to isolate a last primal hit.
+- `compress` replaces a sum over a list of flags by a sum over the cells, weighted by these multiplicities. It holds for every natural-valued weight on the two complete hit histories. The weight may depend on both adjacent tests and every prefix. Taking it constant checks the total mass.
+- `prerequisites` gives the least required right count for the two tests. [Replay.pass_thresholds](../geometry/Persistence/FlagReplay.lean) applies it to every table of the exhaustive reference for positive widths. The chosen pairs work for every input price and word, including cuts where the first left drop requires the entire right grade to finish.
+
+The [rank-seven test](../tests/test_probability_bounds.py) enumerates 1,260 deletion words and all pairs of internal plane flags at primes 2 and 3. It weights words by increasing pairs without splitting the two runs. For prime 2 the lower probability is 19/2205. Resampling just one incident history independently changes it to 11/2205 while preserving both marginals. The first run certifies through coincident bounds and the second through the cutoffs. Relaxing a single mean tie removes the first certificate.
+
+The Lean cumulative counts here use incidence on the flags themselves. Proving the Gaussian nested-pair formula for those counts, assembling the optimized sums and early exits, and justifying the additional cubic conclusions across components remain open.

@@ -903,4 +903,212 @@ theorem mod_comparison {p d : Nat} [NeZero p] {r : Fin d → Nat}
     (Exhaustible.fin p) (Exhaustible.fin d) ok pr du⟩
 
 end Histories
+
+/-! CCXXX §10. Compress one internal flag in a sum over complete
+histories. Both adjacent tests and every prefix see that same flag.
+The cumulative counts below are defined by incidence, independently
+of the Gaussian formula used to compute them in Python. -/
+namespace JointEndpoints
+
+def dual (F : Flag K n) (h : Nat) :=
+  Hit (coordinates K n) (annihilator (F.val h))
+
+def primal (F : Flag K n) (h : Nat) :=
+  Hit (coordinates K n) (F.val h)
+
+private theorem nested (F : Flag K n) {i j : Nat} (le : i ≤ j) :
+    ∀ x, F.val j x → F.val i x := by
+  obtain ⟨X,rfl⟩ := toFlag_onto F
+  intro x hx k hk
+  exact hx k (Nat.lt_of_lt_of_le hk le)
+
+private theorem dual_mono (F : Flag K n) {i j : Nat} (le : i ≤ j) :
+    dual F i → dual F j := by
+  rintro ⟨U,coord,hit⟩
+  exact ⟨U,coord,fun y hy x hx => hit y hy x (nested F le x hx)⟩
+
+private theorem primal_anti (F : Flag K n) {i j : Nat} (le : i ≤ j) :
+    primal F j → primal F i := by
+  rintro ⟨U,coord,hit⟩
+  exact ⟨U,coord,fun x hx => nested F le x (hit x hx)⟩
+
+private theorem transition (P : Nat → Prop)
+    (mono : ∀ {i j}, i ≤ j → P i → P j) (start : ¬ P 0) (stop : P n) :
+    ∃ a < n, ∀ h, P h ↔ a < h := by
+  induction n with
+  | zero => exact (start stop).elim
+  | succ k ih =>
+    by_cases earlier : P k
+    · obtain ⟨a,ha,ok⟩ := ih earlier
+      exact ⟨a,by omega,ok⟩
+    refine ⟨k,by omega,fun h => ⟨fun ph => ?_,fun lt => mono lt stop⟩⟩
+    by_cases le : h ≤ k
+    · exact (earlier (mono le ph)).elim
+    omega
+
+/-- Zero-based row a means the first dual hit is at a+1.
+Column b is the last primal hit. Both are extracted from F. -/
+theorem pair (nz : (0 : K) ≠ 1) (pos : 0 < n) (F : Flag K n) :
+    ∃ a < n, ∃ b < n, dual F = (fun h => a < h) ∧ primal F = (fun h => h ≤ b) := by
+  obtain ⟨X,rfl⟩ := toFlag_onto F
+  let i : Fin n := ⟨0,pos⟩
+  have full (x) : (toFlag X).val 0 x := fun j hj => (Nat.not_lt_zero j.val hj).elim
+  have empty (y) : annihilator ((toFlag X).val n) y := by
+    apply (suffix_iff X n (Nat.le_refl _) y).mp
+    intro j hj
+    change n - (n - n) ≤ j.val at hj
+    omega
+  have impossible (j : Fin n) : dot (axis j) (axis j) ≠ (0 : K) := by
+    rw [dot_axis,axis,ite_eq_left rfl]
+    exact Ne.symm nz
+  have start : ¬ dual (toFlag X) 0 := by
+    rintro ⟨_,⟨j,rfl⟩,hit⟩
+    exact impossible j (hit _ rfl _ (full _))
+  have stop : ¬ primal (toFlag X) n := by
+    rintro ⟨_,⟨j,rfl⟩,hit⟩
+    exact impossible j (empty _ _ (hit _ rfl))
+  obtain ⟨a,ha,left⟩ := transition (dual (toFlag X)) (dual_mono _) start
+    (show dual (toFlag X) n from coordinate_hit _ i (empty _))
+  obtain ⟨b,hb,right⟩ := transition (fun h => ¬ primal (toFlag X) h)
+    (fun le miss hit => miss (primal_anti _ le hit))
+    (fun miss => miss (coordinate_hit _ i (full _))) stop
+  refine ⟨a,ha,b,hb,funext fun h => propext (left h),funext fun h => propext ?_⟩
+  exact ⟨fun hit => Nat.le_of_not_gt (fun gt => (right h).mpr gt hit),
+    fun le => Classical.byContradiction fun miss => Nat.not_lt_of_le le ((right h).mp miss)⟩
+
+noncomputable def cumulative (L : List (Flag K n)) (x y : Nat) :=
+  count L (fun F => dual F x ∧ primal F y)
+
+/-- Add both positive corners before subtracting, so natural subtraction
+cannot truncate an intermediate difference. -/
+def cell (C : Nat → Nat → Nat) (a b : Nat) :=
+  C (a+1) b + C a (b+1) - (C a b + C (a+1) (b+1))
+
+def atPair (F : Flag K n) (a b : Nat) :=
+  (dual F (a+1) ∧ ¬ dual F a) ∧ primal F b ∧ ¬ primal F (b+1)
+
+theorem finite_difference (L : List (Flag K n)) (a b : Nat) :
+    cell (cumulative L) a b = count L (fun F => atPair F a b) := by
+  let row (y : Nat) := count L (fun F => (dual F (a+1) ∧ ¬ dual F a) ∧ primal F y)
+  have step (y) : cumulative L (a+1) y = cumulative L a y + row y := by
+    apply split_count
+    · intro F
+      have := dual_mono F (Nat.le_succ a)
+      grind
+    exact fun _ h hh => hh.1.2 h.1
+  have col : row b = row (b+1) + count L (fun F => atPair F a b) := by
+    apply split_count
+    · intro F
+      have := primal_anti F (Nat.le_succ b)
+      unfold atPair
+      grind
+    exact fun _ h hh => hh.2.2 h.2
+  unfold cell
+  rw [step,step,col]
+  omega
+
+private def sumTo (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | k+1 => sumTo f k + f k
+
+private theorem sum_add (f g : Nat → Nat) (k) :
+    sumTo (fun i => f i + g i) k = sumTo f k + sumTo g k := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp only [sumTo,ih]; omega
+
+private theorem sum_pick (f : Nat → Nat) (k x : Nat) :
+    sumTo (fun i => if i = x then f i else 0) k = if x < k then f x else 0 := by
+  induction k with
+  | zero => simp [sumTo]
+  | succ k ih =>
+    rw [sumTo,ih]
+    by_cases h : k = x
+    · simp [h]
+    simp only [ite_eq_right h,Nat.add_zero,show (x < k+1) = (x < k) from propext (by omega)]
+
+private theorem sum_zero (k : Nat) : sumTo (fun _ => 0) k = 0 := by
+  induction k <;> simp [sumTo, *]
+
+/-- The caller can test any number of prefixes, on either side of the
+grade. W can include the lift weights and the sum over other grades. -/
+abbrev Weight := (Nat → Prop) → (Nat → Prop) → Nat
+
+def tabulate (n : Nat) (C : Nat → Nat → Nat) (W : Weight) :=
+  sumTo (fun a => sumTo (fun b =>
+    cell C a b * W (fun h => a < h) (fun h => h ≤ b)) n) n
+
+private theorem insert (nz : (0 : K) ≠ 1) (pos : 0 < n) (F : Flag K n)
+    (L : List (Flag K n)) (W : Weight) :
+    tabulate n (cumulative (F :: L)) W =
+      tabulate n (cumulative L) W + W (dual F) (primal F) := by
+  classical
+  obtain ⟨x,hx,y,hy,D,P⟩ := pair nz pos F
+  have delta (a b) : cell (cumulative (F :: L)) a b =
+      cell (cumulative L) a b + if a = x ∧ b = y then 1 else 0 := by
+    rw [finite_difference,finite_difference,count_cons]
+    have eq : atPair F a b ↔ a = x ∧ b = y := by
+      unfold atPair
+      rw [D,P]
+      omega
+    by_cases h : atPair F a b
+    · rw [ite_eq_left h,ite_eq_left (eq.mp h)]
+    rw [ite_eq_right h,ite_eq_right (mt eq.mpr h)]
+  let w (a b : Nat) := W (fun h => a < h) (fun h => h ≤ b)
+  have row (a) : sumTo (fun b => cell (cumulative (F :: L)) a b * w a b) n =
+      sumTo (fun b => cell (cumulative L) a b * w a b) n +
+        if a = x then w a y else 0 := by
+    simp only [delta,Nat.add_mul,sum_add]
+    by_cases ha : a = x
+    · have pick (i : Nat) : (if i = y then 1 else 0) * w x i = (if i = y then w x i else 0) := by
+        split <;> simp
+      simp only [ha,true_and,pick,sum_pick,ite_eq_left hy,ite_true]
+    simp [ha,sum_zero]
+  unfold tabulate
+  change sumTo (fun a => sumTo (fun b => cell (cumulative (F :: L)) a b * w a b) n) n = _
+  rw [D,P]
+  simp only [row,sum_add,sum_pick,ite_eq_left hx]
+  rfl
+
+/-- Exact elimination of one internal flag sum by a joint table.
+For a complete enumeration use the outcomes of a Uniform flag law.
+The equality holds even on partial lists and with multiplicities. -/
+theorem compress (nz : (0 : K) ≠ 1) (pos : 0 < n) (L : List (Flag K n)) (W : Weight) :
+    tabulate n (cumulative L) W = (L.map (fun F => W (dual F) (primal F))).sum := by
+  induction L with
+  | nil =>
+    have zero (a b) : cell (cumulative ([] : List (Flag K n))) a b = 0 := rfl
+    simp only [tabulate,zero,Nat.zero_mul,sum_zero,List.map_nil,List.sum_nil]
+  | cons F L ih =>
+    rw [insert nz pos,ih,List.map_cons,List.sum_cons,Nat.add_comm]
+
+/-- Minimum required right count after x left drops. Off the
+certified set, one left drop forces every right drop. -/
+def required (useAxes : Bool) (a b width x : Nat) :=
+  if useAxes then (if x < a then 0 else b+1)
+  else (if x = 0 then 0 else width)
+
+/-- Choose one pair per grade, independently of the words, prefix
+times and selected cuts. The middle grade supplies both the column on
+its incoming cut and the row on its outgoing cut. -/
+theorem prerequisites {I : Type} {r : I → Nat}
+    (nz : (0 : K) ≠ 1) (pos : ∀ i, 0 < r i) (F : Flags K r) :
+    ∃ A B : I → Nat, (∀ i, 1 ≤ A i ∧ A i ≤ r i ∧ B i < r i) ∧
+      ∀ (i j : I) (x y : Nat) (useAxes : Bool), y ≤ r j →
+        ((useAxes = true → ¬ (dual (F i) x ∧ primal (F j) y)) ∧
+         (useAxes ≠ true → x = 0 ∨ y = r j) ↔
+         required useAxes (A i) (B j) (r j) x ≤ y) := by
+  have one (i) : ∃ t : Nat × Nat, t.1 < r i ∧ t.2 < r i ∧
+      dual (F i) = (fun h => t.1 < h) ∧ primal (F i) = (fun h => h ≤ t.2) := by
+    obtain ⟨a,ha,b,hb,D,P⟩ := pair nz (pos i) (F i)
+    exact ⟨(a,b),ha,hb,D,P⟩
+  let t (i) := Classical.choose (one i)
+  have spec (i) := Classical.choose_spec (one i)
+  refine ⟨fun i => (t i).1 + 1, fun i => (t i).2,
+    fun i => ⟨Nat.succ_pos _,(spec i).1,(spec i).2.1⟩,?_⟩
+  intro i j x y useAxes bound
+  rw [(spec i).2.2.1,(spec j).2.2.2]
+  cases useAxes <;> simp [required,t] <;> split <;> omega
+
+end JointEndpoints
 end LatticeFiltration.AdaptiveFlags
