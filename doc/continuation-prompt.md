@@ -1,5 +1,15 @@
 # Research continuation prompt
 
+## Third quality review
+
+**2 January 2027.** Start with the [review handoff](quality-control-third.md#handoff)
+and refresh the [open PRs](https://github.com/kummahiih/python-lattice-filtration-equations/pulls).
+The [parallel verification proposal](https://github.com/kummahiih/python-lattice-filtration-equations/pull/421)
+and [joint endpoint proof](https://github.com/kummahiih/python-lattice-filtration-equations/pull/422)
+can be checked separately. For probability replay, distinguish equality
+of the endpoints from soundness of any extra attainment certificate.
+Keep the same flag at both tests on each interior grade.
+
 ## Neural network compression
 
 **1 January 2027.** [CCXXVIII](neural-compression.md) compares

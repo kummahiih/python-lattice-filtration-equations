@@ -3,7 +3,14 @@ import unittest
 from dataclasses import replace
 from fractions import Fraction as F
 
+from sympy import Integer, Matrix
+
 from lattice_filtration_equations import canonical_filtration
+from lattice_filtration_equations.block_characters import acceptance_lattice
+from lattice_filtration_equations.block_equations import StateEquation
+from lattice_filtration_equations.delay_filtration import cascade_indices
+from lattice_filtration_equations.filter_equations import feedback, unfolded
+from lattice_filtration_equations.sampled_filter import OnePole
 from lattice_filtration_equations.coupled_examples import certify_flag, reverse_dual_flag, units
 from lattice_filtration_equations.dual_examples import determinant, inverse, pair
 from lattice_filtration_equations.transformations import Lattice, LatticeMap
@@ -105,6 +112,58 @@ class NativeRationalTests(unittest.TestCase):
             for bad in (True, 10.0, "10"):
                 altered = replace(left, det_squared=bad)
                 self.assertFalse(replace(flag, quotients=(altered, right)).verify())
+
+    def test_cascade_indices_from_output_congruences(self):
+        # With both poles 3/4 the two outputs are x/16 and (3*x+2*y)/32.
+        # Integrality also forces x/4 and (3*x+4*y)/16 integral. Enumerate
+        # residues of both inputs mod 32 independently of the gcd formula.
+        allowed = [(x, y) for x in range(32) for y in range(32)
+                   if x % 16 == 0 and (3*x + 2*y) % 32 == 0]
+        self.assertTrue(all(x % 4 == 0 and (3*x + 4*y) % 16 == 0 for x, y in allowed))
+        self.assertEqual(len(allowed), 4)
+        pole = F(Ratio(0))
+        self.assertEqual(cascade_indices(pole, pole, 2), (256, 256, 256))
+        self.assertEqual(cascade_indices(pole, pole, 40), (16**40,)*3)
+        # With a second pole 1/5 the outputs are x/5 and (19*x+20*y)/100.
+        # This forces x=20*k and y=k mod 5. The 3/4 section first also
+        # requires y=k mod 4. In reverse there is no extra constraint.
+        self.assertEqual(cascade_indices(pole, F(1, 5), 2), (400, 100, 100))
+        self.assertEqual(cascade_indices(F(1, 5), pole, 2), (100, 400, 100))
+
+    def test_filter_impulses_and_ports(self):
+        # Comparing the two implementations alone misses a shared overflow.
+        a = F(Byte(100))
+        for name, net in (("feedback", feedback(a)), ("taps", unfolded(a, 1, 3))):
+            with self.subTest(net=name):
+                self.assertEqual(net.run({"x": (1, 0, 0)})["y"], (1, 100, 10000))
+        q = F(Ratio(0))
+        self.assertEqual(feedback(q).observe(5).operator[-1][0], F(81, 256))
+        self.assertEqual(feedback(0, 3).run({"x": (a,)})["y"], (300,))
+        self.assertEqual(feedback(3).run({"x": (0,)}, {"delay": a})["y"], (300,))
+        self.assertEqual(OnePole(5, 7).ports(0, a), (F(500, 7), F(2400, 49)))
+
+    def test_block_matrix_and_input_columns(self):
+        # Non-int components reproduce the SymPy conversion error without NumPy.
+        class Ratio13(int):
+            numerator = Integer(127)
+            denominator = Integer(13)
+
+        q = F(Ratio13())
+        self.assertIsInstance(q.denominator, Integer)
+        self.assertEqual(acceptance_lattice([[q]]), Matrix([[13]]))
+        eq = StateEquation([[1]], [[1]], [[1]], [[1]])
+        trace = eq.run([[q]], initial=[q])
+        self.assertEqual(trace.outputs, (Matrix([[F(254, 13)]]),))
+        self.assertEqual(trace.states[-1], trace.outputs[0])
+        for bad in (True, 1.0, "1"):
+            with self.assertRaises(ValueError):
+                acceptance_lattice([[bad]])
+            with self.assertRaises(ValueError):
+                eq.run([[bad]])
+            with self.assertRaises(ValueError):
+                feedback(bad)
+            with self.assertRaises(ValueError):
+                OnePole(5, 7).ports(bad, 0)
 
     def test_invalid_inputs_still_rejected(self):
         for value in (True, 1.0, "1"):

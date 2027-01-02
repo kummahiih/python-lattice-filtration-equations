@@ -15,6 +15,8 @@ from sympy.matrices.normalforms import (
     hermite_normal_form, smith_normal_decomp, smith_normal_form,
 )
 
+from ._rational import native_rational
+
 
 def _positive(n):
     if type(n) is not int or n < 1:
@@ -29,7 +31,7 @@ def _matrix(raw, *, integral=False):
         if any(type(x) not in (int, Fraction) and not isinstance(x, Rational)
                for row in rows for x in row):
             raise ValueError("expected exact rational entries")
-        a = Matrix(rows)
+        a = Matrix([tuple(map(native_rational, row)) for row in rows])
     kind = Integer if integral else Rational
     if not all(isinstance(x, kind) for x in a):
         raise ValueError("expected integral entries" if integral else "expected rational entries")

@@ -13,6 +13,7 @@ from types import MappingProxyType
 
 from category_equations import Category, EquationMap, from_operator, get_route
 
+from ._rational import native_fraction
 from .semantics import context_equal
 from .weighted_kernels import MeasuredSet, WeightedKernel
 
@@ -54,7 +55,7 @@ def boundary(term: Category, inputs: Sequence[str], outputs: Sequence[str]) -> C
 def exact(value: Scalar) -> Fraction:
     if type(value) not in (int, Fraction):
         raise ValueError("expected an integer or Fraction")
-    return Fraction(value)
+    return native_fraction(value)
 
 
 @dataclass(frozen=True)
