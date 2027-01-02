@@ -28,9 +28,14 @@ lake build "${roots[@]}"
 printf 'import %s\n' "${roots[@]}" > "$work/Audit.lean"
 cat "$audit" >> "$work/Audit.lean"
 lake env lean "$work/Audit.lean" | tee "$work/audit"
-mapfile -t modules < <(awk '$1 == "Replay" {print $2}' "$work/audit")
+# Process substitution hides the producer's exit status from set -e.
+# Validate the list that actually drives replay, including dependencies.
+awk '$1 == "Replay" {if (NF != 2) exit 1; print $2}' "$work/audit" > "$work/modules"
+mapfile -t modules < "$work/modules"
+grep '^Replay ' "$work/audit" > "$work/expected"
+printf 'Replay %s\n' "${modules[@]}" | diff -u "$work/expected" -
 for root in "${roots[@]}"; do
-  grep -Fxq "Replay $root" "$work/audit"
+  grep -Fxq "$root" "$work/modules"
 done
 # Bound peak memory on runners with many CPU cores.
 for module in "${modules[@]}"; do
