@@ -58,7 +58,7 @@ The finite multiplicity and normalization in [CCXXIX Proposition 9.1](arithmetic
 - `allocation_multiplicity` counts all ambient paths over any such data. Read from bottom to top, `offDiagonal` counts each insertion against all strictly later insertions of smaller grade. In deletion order this is the exponent $\sum_t\sum_{i\lt j}a_{ti}(d_{tj}-a_{tj})$ in the chapter. Simultaneous insertions do not contribute.
 - `small_step_count` partitions the nonzero cosets of an interval by the first intermediate subgroup they generate. `segment_count` counts refinements for arbitrary endpoints. `intermediate_count` cuts these refinements at any rank. `partial_normalization` gives the unconditional Gaussian multinomial for all ambient paths with prescribed jumps summing to the rank.
 
-The geometric test at the selected times still needs the separator and projection results from CCXXIX. These theorems do not give independent internal schedules for a general finite quotient.
+[PartialWalkTuple.lean](../geometry/Persistence/PartialWalkTuple.lean) now transports these counts to actual Euclidean walks. `Profile.prescribed_paths` counts lifts with and without the selected-time tests on the same tuple. `partial_drops` uses deletion order. These theorems do not give independent internal schedules for a general finite quotient.
 
 ## Replay
 

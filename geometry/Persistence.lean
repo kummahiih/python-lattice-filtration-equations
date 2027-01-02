@@ -23,3 +23,10 @@ import Persistence.Complement
 import Persistence.MeanEqualities
 import Persistence.SimplexFreeAmbient
 import Persistence.ProbabilityCertificate
+import Persistence.EscapeSupport
+import Persistence.FirstLossBound
+import Persistence.PartialWalkTuple
+import Persistence.PriceSandwich
+import Persistence.RadiusSeven
+import Persistence.SmithUniform
+import Persistence.Relative
