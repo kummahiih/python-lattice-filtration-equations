@@ -377,13 +377,17 @@ jobs:
       - run: python -m lattice_filtration_equations.population_counts
       - run: python -m lattice_filtration_equations.rounded_roots
       - run: python -m lattice_filtration_equations.count_equations
-  lean:
+  lean_root:
+    outputs:
+      verified: ${{ steps.verify.outputs.verified }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - &checkout-lean
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install pinned Lean toolchain
+      - &install-lean
+        name: Install pinned Lean toolchain
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -405,64 +409,45 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build formalization
-        run: lake build
-      - name: Replay the layer compression and hierarchy proofs
+      - name: Build, audit and replay the root project
+        id: verify
         run: |
-          for module in Algorithm Hierarchy Sensitivity Pruning Sharpness Gap Orthogonal Signs Calibration Precision
-          do
-            lake env leanchecker -v "LatticeFiltration.Neural$module" || exit 1
-          done
-      - name: Replay the grouped pruning proof and audit its dependencies
-        run: |
-          for module in Cost GroupFlag Refit Transfer Refinement Volume Buckets Reach Scan Witness Certified
-          do
-            lake env leanchecker -v "LatticeFiltration.Neural$module" || exit 1
-          done
-          lake env lean paper/neural-pruning/Audit.lean
-      - name: Replay the sampled filter lemmas in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.SampledFilter
-      - name: Replay the DSP II feedback, wiring and cascade lemmas
-        run: lake env leanchecker -v LatticeFiltration.FilterEquations LatticeFiltration.FilterWiring LatticeFiltration.FilterSynthesis
-      - name: Replay the DSP III character, lifting and denominator lemmas
-        run: lake env leanchecker -v LatticeFiltration.StreamEquations LatticeFiltration.StreamDenominator
-      - name: Replay DSP IV arithmetic rewrite guards and obstruction
-        run: lake env leanchecker -v LatticeFiltration.ArithmeticRewrites
-      - name: Replay DSP V block equations, characters, inverse and additive rewrites
-        run: lake env leanchecker -v LatticeFiltration.BlockEquations LatticeFiltration.BlockCharacters LatticeFiltration.BlockInverse LatticeFiltration.AdditiveRewrites
-      - name: Replay the divisibility walk modules in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.DivisibilityFinite LatticeFiltration.DivisibilityWalk LatticeFiltration.DivisibilityMinimum
-      - name: Replay the sieve equations and degree switches in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.HubEquation LatticeFiltration.Switches
-      - name: Replay the quantum support lemmas in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.QuantumSupports LatticeFiltration.OrbitOverlap
-      - name: Replay observation and cutoff recovery lemmas
-        run: lake env leanchecker -v LatticeFiltration.TiedRoots.Harmonic LatticeFiltration.ObservationRecovery LatticeFiltration.RootCollisions
-      - name: Replay short separators, decisions, integer sums and averaging
-        run: lake env leanchecker -v LatticeFiltration.ShortSeparators LatticeFiltration.ObservationDecisions LatticeFiltration.RecordTorsion LatticeFiltration.ConditionalOverlap
-      - name: Replay primitive slopes, integer synthesis and trace bounds
-        run: lake env leanchecker -v LatticeFiltration.PrimitiveSlopes LatticeFiltration.ProjectionBudget
-      - name: Replay selection with relative costs
-        run: lake env leanchecker -v LatticeFiltration.SharedObstructions LatticeFiltration.GramFloor
-      - name: Replay the sieve tensor lemmas in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.Sieve.TensorReadout LatticeFiltration.Sieve.TensorMeans LatticeFiltration.Sieve.TensorDiagonal
-      - name: Replay the tensor grade lemmas in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.TensorGrades
-      - name: Replay the full section and index lemmas in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.FullSections
-      - name: Replay the finite glue extension lemmas in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.GlueExtension
-      - name: Replay the local degree ledger lemmas in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.LocalDegrees
-      - name: Audit and replay arithmetic and extremal persistence
-        run: ci/check_persistence.sh
+          ci/check_lean.sh root
+          echo "verified=root-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+
+  lean_geometry:
+    runs-on: ubuntu-latest
+    outputs:
+      verified: ${{ steps.verify.outputs.verified }}
+    steps:
+      - *checkout-lean
+      - *install-lean
       - name: Build, audit and replay the isolated Euclidean geometry package
+        id: verify
+        env:
+          REPLAY_JOBS: '4'
         run: |
-          (cd geometry && lake exe cache get Mathlib.Algebra.Module.ZLattice.Covolume Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Analysis.InnerProductSpace.GramMatrix Mathlib.Algebra.Field.ZMod Mathlib.LinearAlgebra.BilinearForm.DualLattice)
-          ci/check_persistence.sh geometry
-      - name: Replay the shifted profiles and common lift lemmas in the Lean kernel
-        run: lake env leanchecker -v LatticeFiltration.ShiftedProfiles LatticeFiltration.ShiftedSections
-      - name: Replay planar bisectors, polygon moments and conorm recovery
-        run: lake env leanchecker -v LatticeFiltration.PlanarBisectors LatticeFiltration.PlanarMoments LatticeFiltration.PlanarConorms
-      - name: Replay layer comparisons and attachment moments
-        run: lake env leanchecker -v LatticeFiltration.LayerCrossing LatticeFiltration.AttachmentMoments
+          ci/check_lean.sh geometry
+          if [[ -r /sys/fs/cgroup/memory.peak ]]; then
+            echo "Cgroup peak memory in bytes $(cat /sys/fs/cgroup/memory.peak)"
+          fi
+          echo "verified=geometry-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+
+  # Preserve the existing check. A skipped job or missing output fails it.
+  lean:
+    needs: [lean_root, lean_geometry]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require both projects on this revision
+        env:
+          ROOT_RESULT: ${{ needs.lean_root.result }}
+          GEOMETRY_RESULT: ${{ needs.lean_geometry.result }}
+          ROOT_VERIFIED: ${{ needs.lean_root.outputs.verified }}
+          GEOMETRY_VERIFIED: ${{ needs.lean_geometry.outputs.verified }}
+        run: |
+          set -eu
+          test "$ROOT_RESULT" = success
+          test "$GEOMETRY_RESULT" = success
+          test "$ROOT_VERIFIED" = "root-$GITHUB_SHA"
+          test "$GEOMETRY_VERIFIED" = "geometry-$GITHUB_SHA"
