@@ -315,7 +315,7 @@ at the exact wall. Run `python -I -S research/extremal_persistence.py`
 to obtain $90469/1003935$ versus $347/3937$ at $p=2$ and to check
 the rational tail estimates in §7.
 
-**Proposition 4.2 (sharp hyperplane inequality).** Suppose $k$ independent
+**Proposition 4.2 (sharp hyperplane inequality).** Suppose $k\ge2$ independent
 lattice vectors in a normalized semistable lattice have length at most
 $a$, and a hyperplane of their span misses all their lines and has
 volume at most $a^{k-1}$. Then $`\log a\ge h_k`$. At equality those
@@ -1310,7 +1310,9 @@ comparison, all-prime simplex argument, reduction to a full list
 with an extra section, and large-rank rigidity are proved here.
 The [Lean model](../lean/README.md#ccxxx--extremal-persistence)
 covers only the logical prefix, rectangle and mass comparisons.
-The geometric and probabilistic proofs are on paper.
+The [geometry package](extremal-verification.md#changes-since-the-baseline)
+now includes the hyperplane obstruction, adaptation and the uniform
+comparison. The full large-prime transition remains open in Lean.
 
 An independent paper could lead with the failure of the simplex
 conjecture and the exact large-prime transition, then give the
