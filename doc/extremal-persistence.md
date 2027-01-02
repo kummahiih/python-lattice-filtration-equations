@@ -1310,7 +1310,9 @@ comparison, all-prime simplex argument, reduction to a full list
 with an extra section, and large-rank rigidity are proved here.
 The [Lean model](../lean/README.md#ccxxx--extremal-persistence)
 covers only the logical prefix, rectangle and mass comparisons.
-The geometric and probabilistic proofs are on paper.
+The [geometry package](extremal-verification.md#changes-since-the-baseline)
+now includes the hyperplane obstruction, adaptation and the uniform
+comparison. The full large-prime transition remains open in Lean.
 
 An independent paper could lead with the failure of the simplex
 conjecture and the exact large-prime transition, then give the

@@ -1343,8 +1343,10 @@ the geometric matching comparison, the survival product and precedence
 laws, the precise equality criteria, both shape regimes and the
 composite obstructions have proofs above. The [Lean proof map](../lean/README.md#ccxxix--arithmetic-persistence)
 specifies the abstract price and integer statements formalized here.
-It assumes geometric premises. It does not formalize the probability
-theorems, certify discovery or verify the Python implementation.
+The [geometry package](arithmetic-verification.md#current-results)
+proves the universal geometric criterion, the marked law and several
+probability bounds. Discovery and the Python implementation remain
+separate obligations.
 Run `python research/arithmetic_persistence.py` for the separate
 [exploratory recurrence](../research/arithmetic_persistence.py) and
 its direct 21-flag check. It uses no public counting API.

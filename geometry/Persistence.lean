@@ -16,3 +16,10 @@ import Persistence.Survival
 import Persistence.Witness
 import Persistence.HyperplaneBound
 import Persistence.MeanBounds
+import Persistence.ObstructionWall
+import Persistence.SimplexPayment
+import Persistence.ThresholdTrace
+import Persistence.Complement
+import Persistence.MeanEqualities
+import Persistence.SimplexFreeAmbient
+import Persistence.ProbabilityCertificate
