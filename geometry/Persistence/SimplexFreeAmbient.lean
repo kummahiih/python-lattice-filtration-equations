@@ -1,12 +1,14 @@
-import Persistence.SimplexFree
+import Persistence.PaymentMatrix
+import Persistence.Transfer
+import Persistence.ColumnComparison
+import Persistence.Tail
 import Persistence.PairAmbient
 import Persistence.AmbientTests
 
 /-!
-CCXXX §7. When D < 1 the simplex gives strictly lower survival
-probability on actual walks, using the same two-grade profile as
-the cube and the same prime. On the specified word, strict comparison
-holds at every prime.
+CCXXX §7. The simplex gives strictly lower survival probability
+on actual walks for every prime. Each scheduled word has a weak
+comparison. The word with k-1 earlier right drops is strict.
 -/
 noncomputable section
 namespace Persistence.Payment
@@ -16,8 +18,7 @@ open Split (Walk multiple)
 variable {k p : ℕ} [Fact p.Prime] [NeZero k]
 
 /-- Count the uniform internal tuples conditional on a scheduled word. -/
-theorem conditional (hk : 1 < k) {w : List ℕ} (hw : Schedule [1,k] w)
-    (cut : (k : ℝ) * circuitConstant k < Real.logb 2 p ∨ w.reverse = Pair.deletion k (k-1)) :
+theorem conditional (hk : 1 < k) {w : List ℕ} (hw : Schedule [1,k] w) :
     ∃ a b, Count (cube hk p w) a ∧ Count (simplex k p w) b ∧ b ≤ a ∧
       (w.reverse = Pair.deletion k (k-1) → b < a) := by
   classical
@@ -26,9 +27,26 @@ theorem conditional (hk : 1 < k) {w : List ℕ} (hw : Schedule [1,k] w)
       (Finset.nodup_toList _) (fun L => Finset.mem_toList.mpr (Packing.mem_tuples _ L)) P
   have cc := count (cube hk p w)
   have cs := count (simplex k p w)
-  have sub := cut.elim (fun h => cover hk h hw) (fun h => final_cover hk h)
-  refine ⟨_,_,cc,cs,cs.subset_le cc sub,?_⟩
+  refine ⟨_,_,cc,cs,?_,?_⟩
+  · by_cases cut : (k : ℝ) * circuitConstant k < Real.logb 2 p
+    · exact cs.subset_le cc (cover hk cut hw)
+    let m := ⌊(k:ℝ) * circuitConstant k / Real.logb 2 p⌋₊
+    have hm : 1 ≤ m := by
+      have pl : 0 < Real.logb 2 p := Real.logb_pos (by norm_num)
+        (by exact_mod_cast (Fact.out : p.Prime).one_lt)
+      apply Nat.le_floor
+      rw [Nat.cast_one,le_div_iff₀ pl,one_mul]
+      exact le_of_not_gt cut
+    obtain ⟨h,le,word⟩ := Pair.form hw
+    rcases le_or_gt h m with low|high
+    · exact cs.subset_le cc fun L good => (early hk hm rfl le low word L good).elim
+    by_cases slack : h+5 ≤ k
+    · exact transfer le _ _ _ _ cs cc (Compete m (needed k p)) Extra
+        (fun L v _ => on_columns hk hm rfl word L v)
+        (columns _ hm high slack (tail hk hm rfl high))
+    exact cs.subset_le cc (late hk hm rfl le (by omega) word)
   intro eq
+  have sub := final_cover (p:=p) hk eq
   obtain ⟨L,yes,no⟩ := extra (p:=p) hk eq
   apply (cs.disjoint (Count.single L) (by rintro _ a rfl; exact no a)).subset_le cc
   rintro X (h|rfl)
@@ -46,21 +64,34 @@ theorem strict_schedule (k : ℕ) :
   · simp [PrimeFlags.rankAt,Pair.deletion,List.count_append]
   · simp [PrimeFlags.rankAt,Pair.deletion,List.count_replicate,List.count_append]
 
-theorem strict_count (hk : 1 < k) (cut : (k : ℝ) * circuitConstant k < Real.logb 2 p)
+theorem strict_count (hk : 1 < k)
     {a b : ℕ} (cc : Count (AmbientEvent (prime p) (cube hk p)) a)
     (cs : Count (AmbientEvent (prime p) (simplex k p)) b) : b < a := by
   let w := (Pair.deletion k (k-1)).reverse
   have hw : Schedule (PrimeFlags.rankList ![1,k]) w := strict_schedule k
-  obtain ⟨L,yes,no⟩ := extra (p:=p) hk (List.reverse_reverse _)
+  obtain ⟨L,_,no⟩ := extra (p:=p) hk (List.reverse_reverse _)
   have paths := (PrimeFlags.joint_law (prime p) (PrimeFlags.point (prime p) L) hw).card
   rw [PrimeFlags.point_count,Nat.one_mul] at paths
+  let R (v : List ℕ) (K : ChainTuple p ![1,k]) := simplex k p v K ∨ (v = w ∧ K = L)
+  have cmp : PrimeFlags.NoMore (AmbientEvent (prime p) R)
+      (AmbientEvent (prime p) (cube hk p)) := by
+    apply PrimeFlags.recombine
+    intro v hv
+    obtain ⟨x,y,c,s,le,strict⟩ := conditional (p:=p) hk hv
+    by_cases e : v = w
+    · subst v
+      have add := s.disjoint (Count.single L) (by rintro _ a rfl; exact no a)
+      exact ⟨y+1,x,add.congr (by intro K; simp [R]),c,strict (List.reverse_reverse _)⟩
+    exact ⟨y,x,s.congr (by intro K; simp [R,e]),c,le⟩
+  obtain ⟨i,j,r,t,le⟩ := cmp
   have inc := (cs.disjoint paths (by
     rintro z ⟨v,hv,K,hk,tag⟩ hit
     obtain ⟨rfl,rfl⟩ := PrimeFlags.point_unique (prime p) hv hw tag hit
-    exact no hk)).subset_le cc (by
+    exact no hk)).subset_le r (by
       rintro z (⟨v,hv,K,ok,tag⟩|hit)
-      · exact ⟨v,hv,K,cover hk cut hv K ok,tag⟩
-      exact ⟨w,hw,L,yes,hit⟩)
+      · exact ⟨v,hv,K,Or.inl ok,tag⟩
+      exact ⟨w,hw,L,Or.inr ⟨rfl,rfl⟩,hit⟩)
+  have := t.unique cc
   have pos : 0 < p ^ PrimeFlags.pairs w := pow_pos (Fact.out : p.Prime).pos _
   omega
 
@@ -85,7 +116,7 @@ def Obstruction (p k : ℕ) :=
     (b : ℚ) / f < (a : ℚ) / f
 
 omit [NeZero k] in
-theorem obstruction (hk : 1 < k) (cut : (k : ℝ) * circuitConstant k < Real.logb 2 p) :
+theorem obstruction (hk : 1 < k) :
     Obstruction p k := by
   let : Fact (1 < k) := ⟨hk⟩
   let : Fact (0 ≤ (0:ℝ)) := ⟨le_rfl⟩
@@ -103,7 +134,7 @@ theorem obstruction (hk : 1 < k) (cut : (k : ℝ) * circuitConstant k < Real.log
     ⟨y,g,sF,sE,sL,sR,sl,sr,su,sv⟩,?_,?_,total,(c p _).mpr cc,(s p _).mpr cs,?_⟩
   · simpa only [Pair.Ambient,finrank_euclideanSpace_fin] using Profile.total_walks C p
   · simpa only [Pair.Ambient,finrank_euclideanSpace_fin] using Profile.total_walks S p
-  exact div_lt_div_of_pos_right (by exact_mod_cast strict_count hk cut cc cs)
+  exact div_lt_div_of_pos_right (by exact_mod_cast strict_count hk cc cs)
     (by exact_mod_cast total)
 
 end Persistence.Payment

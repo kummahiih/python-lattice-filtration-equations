@@ -30,3 +30,6 @@ import Persistence.PriceSandwich
 import Persistence.RadiusSeven
 import Persistence.SmithUniform
 import Persistence.Relative
+import Persistence.ShapeRange
+import Persistence.SimplexRadius
+import Persistence.WallDecrease
