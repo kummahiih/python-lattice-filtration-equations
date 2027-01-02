@@ -268,12 +268,9 @@ theorem estimate {m n : ℕ} (hm : m ≤ n) (hr : r ≤ m) (pos : 0 ≤ δ)
     mul_le_mul_of_nonneg_left v (Nat.cast_nonneg (α := ℝ) k),
     mul_le_mul_of_nonneg_left w (Nat.cast_nonneg (α := ℝ) k)]
 
-/-- CCXXX Lemma 8.1. Only the inequality at j = n in the definition
-of the minimum c_*(n) is required. -/
-theorem cheap_sections_nonneg (h : Normalized M) {n : ℕ} (hn : 2 ≤ n) (hm : finrank ℝ E ≤ n)
-    (r : ℕ) (pos : 0 ≤ δ)
+theorem section_budget {n : ℕ} (hn : 2 ≤ n)
     (cap : δ ≤ 1 / (2 * (n : ℝ)) * Real.logb 2 ((n : ℝ)^n / (n + 1 : ℝ)^(n-1))) :
-    {U | Cheap M r δ U}.Finite ∧ ({U | Cheap M r δ U}.ncard : ℝ) ≤ B n ^ r := by
+    2 * n * δ < Real.logb 2 n := by
   have pn : (0 : ℝ) < n := Nat.cast_pos.mpr (by omega)
   have budget : 2 * n * δ < Real.logb 2 n := by
     have le := mul_le_mul_of_nonneg_left cap (show (0:ℝ) ≤ 2 * n by positivity)
@@ -286,14 +283,46 @@ theorem cheap_sections_nonneg (h : Normalized M) {n : ℕ} (hn : 2 ≤ n) (hm : 
         rw [← pow_succ', Nat.sub_add_cancel (by omega)]
       _ < _ := mul_lt_mul_of_pos_left
         (pow_lt_pow_left₀ (by linarith) pn.le (by omega)) pn
+  exact budget
+
+theorem modulus_budget {n : ℕ} (hr : r ≤ n) (pos : 0 ≤ δ)
+    (budget : 2 * n * δ < Real.logb 2 n) :
+    2 * r * δ < Real.logb 2 ((2 ^ K n : ℕ) : ℝ) := by
+  rw [Nat.cast_pow, Nat.cast_ofNat, Real.logb_pow, Real.logb_self_eq_one (by norm_num), mul_one]
+  have a : (r : ℝ) ≤ n := by exact_mod_cast hr
+  refine lt_trans (lt_of_le_of_lt (by nlinarith : 2 * r * δ ≤ 2 * n * δ) budget) ?_
+  unfold K
+  rw [Nat.cast_add, Nat.cast_one, add_comm]
+  exact Nat.lt_floor_add_one _
+
+/-- The preimage of the reduction is the section plus the modulus
+times the lattice. This gives injectivity at the exact modulus in §8. -/
+theorem cheap_injOn (h : Normalized M) {n : ℕ} (hn : 2 ≤ n) (hm : finrank ℝ E ≤ n)
+    (r : ℕ) (cap : δ ≤ 1 / (2 * (n : ℝ)) * Real.logb 2 ((n : ℝ)^n / (n + 1 : ℝ)^(n-1))) :
+    Set.InjOn (fun U => fixSection M U (2 ^ K n)) {U | Cheap M r δ U} := by
+  intro U hu V hv eq
+  have hr := hu.2.1.ge.trans (U.finrank_le.trans hm)
+  by_cases pos : 0 ≤ δ
+  · have sub : sect M V ≤ fixSection M U (2 ^ K n) := by
+      change fixSection M U _ = fixSection M V _ at eq
+      rw [eq]
+      exact le_sup_left
+    exact separated h hu hv (by positivity) sub (modulus_budget hr pos (section_budget hn cap)) pos
+  have zero : r = 0 := by
+    by_contra nz
+    exact (mul_neg_of_pos_of_neg (Nat.cast_pos.mpr (Nat.pos_of_ne_zero nz))
+      (lt_of_not_ge pos)).not_ge ((h.nonneg hu.1).trans hu.2.2)
+  exact (finrank_eq_zero.mp (hu.2.1.trans zero)).trans (finrank_eq_zero.mp (hv.2.1.trans zero)).symm
+
+/-- CCXXX Lemma 8.1. Only the inequality at j = n in the definition
+of the minimum c_*(n) is required. -/
+theorem cheap_sections_nonneg (h : Normalized M) {n : ℕ} (hn : 2 ≤ n) (hm : finrank ℝ E ≤ n)
+    (r : ℕ) (pos : 0 ≤ δ)
+    (cap : δ ≤ 1 / (2 * (n : ℝ)) * Real.logb 2 ((n : ℝ)^n / (n + 1 : ℝ)^(n-1))) :
+    {U | Cheap M r δ U}.Finite ∧ ({U | Cheap M r δ U}.ncard : ℝ) ≤ B n ^ r := by
+  have budget := section_budget hn cap
   by_cases hr : r ≤ finrank ℝ E
-  · have enough : 2 * r * δ < Real.logb 2 ((2 ^ K n : ℕ) : ℝ) := by
-      rw [Nat.cast_pow, Nat.cast_ofNat, Real.logb_pow, Real.logb_self_eq_one (by norm_num), mul_one]
-      have a : (r : ℝ) ≤ n := by exact_mod_cast hr.trans hm
-      refine lt_trans (lt_of_le_of_lt (by nlinarith : 2 * r * δ ≤ 2 * n * δ) budget) ?_
-      unfold K
-      rw [Nat.cast_add, Nat.cast_one, add_comm]
-      exact Nat.lt_floor_add_one _
+  · have enough := modulus_budget (hr.trans hm) pos budget
     obtain ⟨fin,bd⟩ := count h (by positivity : 0 < 2 ^ K n) enough pos
     exact ⟨fin, (Nat.cast_le.mpr bd).trans (estimate hm hr pos budget)⟩
   · have e : {U | Cheap M r δ U} = ∅ := by

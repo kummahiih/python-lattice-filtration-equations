@@ -106,7 +106,7 @@ Start with [slopes and duality](doc/examples/slopes-and-duality.md) or [browse a
 <a name="quality-control"></a>
 <a name="dependency-security"></a>
 
-[CI runs](https://github.com/kummahiih/python-lattice-filtration-equations/actions) · [Quality review](doc/quality-control.md) · [Follow-up](doc/quality-control-followup.md) · [Dependency security](doc/vulnerability-assessment.md)
+[CI runs](https://github.com/kummahiih/python-lattice-filtration-equations/actions) · [Quality review](doc/quality-control.md) · [Lean coverage report](doc/lean-coverage.md) · [Follow-up](doc/quality-control-followup.md) · [Dependency security](doc/vulnerability-assessment.md)
 
 ## References
 
