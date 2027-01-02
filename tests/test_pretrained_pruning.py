@@ -205,3 +205,113 @@ class PretrainedPruningTests(unittest.TestCase):
                 self.assertTrue(0 <= result["correct"] <= 10000)
                 for key in ("train", "local", "loss"):
                     self.assertTrue(0 < result[key] and isfinite(result[key]))
+
+
+class PublishedPruningTests(unittest.TestCase):
+    """certXiv:2701.00007v1, §§7–8. Expected values transcribed from the PDF.
+
+    Recompute the table entries and safe paths from the archived measurements,
+    without using the experiment, guard implementation or printed summaries.
+    """
+
+    def check_paths(self, orders, loss, comparisons, wins):
+        # Extend every safe nested sequence by strict set inclusion. Collapse
+        # identical masks before counting paths, even when both names apply.
+        paths = [(frozenset(),)]
+        distinct, better = [], []
+        for r in range(1, len(orders["score"]) + 1):
+            flag, score = (frozenset(orders[m][:r]) for m in ("flag", "score"))
+            choices = {score}
+            if flag != score:
+                distinct.append(r)
+                f, s = loss("flag", r), loss("score", r)
+                self.assertNotEqual(f, s)
+                if f < s:
+                    better.append(r)
+                    choices.add(flag)
+            paths = [path + (mask,) for path in paths for mask in choices if path[-1] < mask]
+        self.assertEqual(len(distinct), comparisons)
+        self.assertEqual(better, wins)
+        score = orders["score"]
+        self.assertEqual(paths, [tuple(frozenset(score[:r]) for r in range(len(score) + 1))])
+
+    def check_scalar(self, data):
+        # Page 12. Local calibration objective (train), then top-1 percentages.
+        # The stored field named local measures a different, held-out quantity.
+        table = (
+            (0.420, 0.420, 0.420, 98.89, 98.89, 98.89),
+            (2.349, 2.349, 0.902, 98.40, 98.40, 98.74),
+            (4.280, 2.874, 1.692, 97.63, 98.32, 98.51),
+            (5.917, 8.454, 4.380, 95.71, 94.55, 97.37),
+            (14.386, 12.829, 7.894, 79.28, 83.67, 89.39),
+            (18.994, 18.994, 13.219, 57.66, 57.66, 49.03),
+            (28.231, 28.231, 23.793, 41.78, 41.78, 40.94),
+        )
+        methods = ("flag", "score", "oracle")
+        for r, expected in enumerate(table, 1):
+            row = data["rows"][str(r)]
+            losses = tuple(round(row[m]["train"], 3) for m in methods)
+            accuracy = tuple(row[m]["correct"] / 100 for m in methods)
+            self.assertEqual(losses + accuracy, expected, r)
+        row = data["rows"]["4"]
+        self.assertEqual(tuple(round(row[m]["loss"], 3) for m in ("flag", "score")),
+                         (168.375, 150.186))
+        self.assertEqual(data["flag"], [4, 5, 0, 2, 3, 7, 1, 6])
+        self.assertEqual(data["score"], [4, 5, 7, 3, 2, 0, 1, 6])
+        self.check_paths(data, lambda m, r: data["rows"][str(r)][m]["train"], 3, [4])
+
+    def check_grouped(self, data):
+        # Page 11. Recompute mean logit errors and accuracies across five fits.
+        table = {
+            0: (0, 0, 0, 98.900, 98.900, 98.900),
+            2: (5.296, 2.316, 2.316, 98.858, 98.802, 98.802),
+            4: (10.508, 6.212, 6.212, 98.684, 98.820, 98.820),
+            6: (15.783, 12.943, 12.943, 98.498, 98.580, 98.580),
+            8: (29.946, 20.935, 20.935, 98.248, 98.380, 98.380),
+            10: (49.199, 45.801, 45.801, 97.612, 97.372, 97.372),
+            12: (96.838, 82.413, 82.413, 94.920, 95.518, 95.518),
+            14: (203.491, 194.983, 194.983, 86.700, 87.302, 87.302),
+        }
+        budgets = data["budgets"]
+
+        def average(r, method, column):
+            return round(mean(x[column] for x in budgets[r][method]["by_fold"]), 3)
+
+        for r, expected in table.items():
+            self.assertEqual(tuple(average(r, m, c) for c in (0, 1)
+                                   for m in ("flag", "guard", "score")), expected, r)
+        self.assertEqual(tuple(average(8, m, 0) for m in ("magnitude", "unrefitted", "greedy")),
+                         (22.483, 23.518, 20.994))
+        self.assertEqual((average(12, "greedy", 0), average(12, "greedy", 1)), (75.909, 95.948))
+        paired = budgets[8]["flag"]["minus_score"]
+        self.assertEqual(tuple(round(paired[m][k], 3) for m in ("loss", "accuracy")
+                               for k in ("mean", "image_se")), (9.011, 0.204, -0.132, 0.101))
+        self.assertEqual(len(data["calibrations"]), 5)
+        for i, fit in enumerate(data["calibrations"]):
+            self.assertEqual(fit["segments"], [[0, 16, False]] if i == 0 else
+                             [[0, 14, False], [14, 16, False]])
+            self.check_paths(fit["orders"], lambda m, r: budgets[r][m]["train_by_fold"][i][0],
+                             15 if i == 0 else 14, [] if i == 3 else [11])
+
+    def test_scalar_values_and_negative_controls(self):
+        data = json.loads((PAPER / "scalar.json").read_text(encoding="utf-8"))
+        self.check_scalar(data)
+        row = data["rows"]["4"]
+        for change in (dict(train=9), dict(correct=0), dict(loss=1)):
+            with self.subTest(change=change), self.assertRaises(AssertionError):
+                altered = dict(row, flag=dict(row["flag"], **change))
+                self.check_scalar(dict(data, rows={**data["rows"], "4": altered}))
+
+    def test_grouped_values_and_negative_controls(self):
+        data = json.loads((PAPER / "results.json").read_text(encoding="utf-8"))
+        self.check_grouped(data)
+        # Reverse just the first fit's win and keep the aggregate consistent.
+        flag = data["budgets"][11]["flag"]
+        flag["train_by_fold"][0][0] = 61.0
+        flag["train"][0] = mean(x[0] for x in flag["train_by_fold"])
+        with self.assertRaises(AssertionError):
+            self.check_grouped(data)
+        data = json.loads((PAPER / "results.json").read_text(encoding="utf-8"))
+        data["budgets"][10]["flag"]["by_fold"][0][1] -= 2
+        with self.assertRaises(AssertionError):
+            self.check_grouped(data)

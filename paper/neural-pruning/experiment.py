@@ -186,7 +186,7 @@ def sweep(H, weight_gram, order, width):
 
 
 def design_comparison(H, test_moment):
-    """Post-fit diagnostic for Theorem 4. No certified roundoff bounds."""
+    """Post-fit diagnostic for Theorem 6 (conditional transfer), v1 p. 8. No certified roundoff bounds."""
     L = np.linalg.cholesky(H)
     left = np.linalg.solve(L, test_moment)
     relative = np.linalg.solve(L, left.T).T
