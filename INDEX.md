@@ -421,6 +421,7 @@ CI checks this list and the link from the README.
 - [Introduction: lattices and lattice equations](doc/introduction.md) · `doc/introduction.md`
 - [What does an involutive translate add?](doc/involution-cost.md) · `doc/involution-cost.md`
 - [How often does a reading leave a long list?](doc/large-fibers.md) · `doc/large-fibers.md`
+- [Lean coverage report](doc/lean-coverage.md) · `doc/lean-coverage.md`
 - [How much of the recent lattice mathematics is here?](doc/lean-lattice-coverage.md) · `doc/lean-lattice-coverage.md`
 - [Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades](doc/local-to-global.md) · `doc/local-to-global.md`
 - [Choosing one row for an entire fiber](doc/observation-decisions.md) · `doc/observation-decisions.md`

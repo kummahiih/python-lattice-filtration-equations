@@ -36,3 +36,7 @@ import Persistence.WallDecrease
 import Persistence.RadiusLower
 import Persistence.ShapeMaximum
 import Persistence.ZeroCube
+import Persistence.FirstLossBasis
+import Persistence.FirstLossInterval
+import Persistence.FirstLossConditioning
+import Persistence.FirstLossTail
