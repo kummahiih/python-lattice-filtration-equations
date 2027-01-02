@@ -26,7 +26,11 @@ The root project stays on Lean 4.34.0 with no external Lake packages. This direc
 
 ## Reproduction
 
-Run from the repository root with the pinned toolchain. The cache step is optional if building dependencies from source.
+Run `ci/check_lean.sh` from a clean repository root with the pinned toolchain for the complete Lean workflow. It runs both projects in sequence, including the general builds, grouped pruning audit and individual kernel checks. Use `ci/check_lean.sh root` or `ci/check_lean.sh geometry` for one project. CI runs these commands in separate clean checkouts. Only geometry downloads Mathlib. The final `lean` job requires success and the matching project and revision from each job.
+
+Persistence replay defaults to one worker. On a host with enough memory, `REPLAY_JOBS=4 ci/check_lean.sh geometry` matches the geometry job. With four workers, each takes every fourth module, starting at its own offset in the checked audit list. Every worker must finish successfully and provide evidence. A final comparison checks all replay markers against the original audit with multiplicity. Peak memory can increase with concurrent checkers. No compiled output passes between jobs.
+
+For persistence alone, run the following commands. The cache step is optional if building dependencies from source.
 
 ```bash
 lake build

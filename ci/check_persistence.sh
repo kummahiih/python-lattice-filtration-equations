@@ -4,12 +4,14 @@ set -euo pipefail
 audit="$PWD/ci/PersistenceAudit.lean"
 case "${1:-root}" in
   root)
+    source=lean
     roots=(LatticeFiltration.ArithmeticPersistence LatticeFiltration.ExtremalPersistence
            LatticeFiltration.AdaptiveFlags LatticeFiltration.PrimeFlags
            LatticeFiltration.FlagRepresentatives)
     ;;
   geometry)
     cd geometry
+    source=.
     roots=()
     for path in Persistence/*.lean; do
       file=${path##*/}
@@ -37,11 +39,58 @@ printf 'Replay %s\n' "${modules[@]}" | diff -u "$work/expected" -
 for root in "${roots[@]}"; do
   grep -Fxq "$root" "$work/modules"
 done
-# Bound peak memory on runners with many CPU cores.
+# The audit is authoritative. Reject duplicate or cross-project assignments
+# before splitting it. Keep the default serial on memory-constrained machines.
+jobs=${REPLAY_JOBS-1}
+[[ "$jobs" =~ ^[1-4]$ && "$jobs" -le "${#modules[@]}" ]] || {
+  echo "Expected 1 to 4 nonempty replay workers" >&2
+  exit 2
+}
+sort -u "$work/modules" > "$work/unique"
+[[ $(wc -l < "$work/unique") -eq ${#modules[@]} ]]
 for module in "${modules[@]}"; do
-  lake env leanchecker -v "$module" 2>&1 | tee "$work/replay"
-  grep -Fxq "replaying $module" "$work/replay"
+  [[ -f "$source/${module//.//}.lean" ]] || {
+    echo "Missing local source for $module in $source" >&2
+    exit 1
+  }
 done
+
+# One process per residue class. Each checker must both succeed and name
+# its target. A replay marker can precede a later kernel failure.
+replay() {
+  local i module log="$work/log-$1"
+  for ((i=$1; i<${#modules[@]}; i+=jobs)); do
+    module=${modules[i]}
+    if ! lake env leanchecker -v "$module" > "$log" 2>&1; then
+      cat "$log" >&2
+      return 1
+    fi
+    cat "$log"
+    grep -Fxq "replaying $module" "$log"
+    grep '^replaying ' "$log" >> "$work/done-$1"
+  done
+}
+
+echo "Replaying ${#modules[@]} modules with $jobs worker(s)"
+pids=()
+for ((worker=0; worker<jobs; worker++)); do
+  replay "$worker" &
+  pids+=("$!")
+done
+failed=0
+for pid in "${pids[@]}"; do
+  wait "$pid" || failed=1
+done
+[[ "$failed" == 0 ]]
+
+# Compare the multiset of actual markers to the raw audit independently
+# of the parser and partition. Each worker must contribute evidence.
+for ((worker=0; worker<jobs; worker++)); do
+  [[ -s "$work/done-$worker" ]]
+done
+sed 's/^Replay /replaying /' "$work/expected" | sort > "$work/wanted"
+sort "$work"/done-* | diff -u "$work/wanted" -
+echo "Verified ${#modules[@]} kernel replays against the audit."
 
 # Negative control, isolated from the proof modules. Test the transitive
 # check on a theorem using a private helper proved by native evaluation.
