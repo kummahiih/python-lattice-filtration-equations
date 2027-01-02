@@ -1,3 +1,4 @@
+from dataclasses import replace
 import unittest
 
 from category_equations import from_operator
@@ -69,6 +70,47 @@ class GraphRelationTests(unittest.TestCase):
         self.assertEqual(wrong.sources,near.sources)
         self.assertFalse(context_equal(wrong,near))
         self.assertEqual(collective_candidates(near),(3,()))
+
+    def test_replay_binds_relation_to_actual_edges(self):
+        term = example(1)
+        good, = collective_candidates(term)[1]
+        _, _, C = from_operator(term.operator)
+        near = direct_grouping(term + C("a")*C("extra"))
+        actual = certificate(embed_equation(near.original), good.relation.coefficients)
+        self.assertEqual((actual.norm, actual.residual), (5, (1, 0, 0, 0, 0)))
+        self.assertTrue(near.verify())
+        for relation in (good.relation, actual):
+            with self.subTest(relation=relation):
+                self.assertFalse(replace(near, relation=relation).verify())
+
+    def test_replay_checks_all_relation_fields_and_support(self):
+        term = example(1)
+        d, = collective_candidates(term, regularizer=7)[1]
+        self.assertTrue(d.verify())
+        for field, value in (("norm", 4), ("regularizer", 1), ("cross", 0),
+                             ("diagonal", 0), ("residual", (1, 0, 0, 0)),
+                             ("coefficients", (True, 1, -1, -1))):
+            with self.subTest(field=field):
+                bad = replace(d.relation, **{field: value})
+                self.assertFalse(replace(d, relation=bad).verify())
+        # An exact multiple is not a balanced four-sign witness.
+        twice = certificate(embed_equation(term), (2, 2, -2, -2))
+        self.assertTrue(twice.exact)
+        self.assertFalse(replace(d, relation=twice).verify())
+
+    def test_replay_checks_signatures_residual_and_exposed_ports(self):
+        term = example(1, boundary=True)
+        _, _, C = from_operator(term.operator)
+        d, = collective_candidates(term + C("e")*C("out"))[1]
+        direct = direct_grouping(d.original)
+        self.assertTrue(d.verify() and direct.verify())
+        self.assertFalse(replace(direct, groups=()).verify())
+        for field, value in (("groups", direct.groups), ("residual", None),
+                             ("residual", C("e")*C("wrong")),
+                             ("raw", d.trimmed), ("trimmed", d.result),
+                             ("result", d.raw), ("relation", None)):
+            with self.subTest(field=field):
+                self.assertFalse(replace(d, **{field: value}).verify())
 
     def test_matched_saturation(self):
         from lattice_filtration_equations.saturation import saturate
