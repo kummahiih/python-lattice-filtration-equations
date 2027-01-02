@@ -63,6 +63,57 @@ def direct_three_grades(p, reverse_last=False):
     return F(passed, total), F(means, total)
 
 
+def ambient_histories(chains, ranks, p):
+    """Observe all cuts on one ambient flag, before counting repeated traces."""
+    histories = Counter()
+    for chain in chains:
+        history = []
+        for space in chain:
+            start = 0
+            row = []
+            for n in ranks:
+                stop = start + n
+                grade = {v[start:stop] for v in space if not any(v[stop:])}
+                drops = next(h for h in range(n + 1) if p**(n-h) == len(grade))
+                row.append((drops, dual_hit(grade), primal_hit(grade)))
+                start = stop
+            history.append(tuple(row))
+        histories[tuple(history)] += 1
+    return histories
+
+
+def direct_bounds(histories, ranks, p, squares):
+    """Apply the reference tests without insertion words or component splitting."""
+    tests = []
+    for i, (r, s) in enumerate(zip(ranks, ranks[1:])):
+        q = F(squares[i+1]**r, squares[i]**s)
+        m = max(r, s)
+        if q > p**(2*r*s):
+            tests.append("free")
+        elif m == 1 or (p**(2*r*s) / q)**(5*m-4) < F(4, 3)**(3*r*s):
+            tests.append("axes")
+        else:
+            tests.append("reverse")
+    lo = hi = 0
+    for history, count in histories.items():
+        safe = ordered = True
+        for row in history:
+            for i, test in enumerate(tests):
+                x, dual, _ = row[i]
+                y, _, primal = row[i+1]
+                left = squares[i] * p**(2*x)
+                right = squares[i+1] * p**(2*y)
+                ordered &= left**ranks[i+1] < right**ranks[i]
+                if test == "axes":
+                    safe &= not (dual and primal)
+                elif test == "reverse":
+                    safe &= x == 0 or y == ranks[i+1]
+        lo += count * safe
+        hi += count * ordered
+    total = sum(histories.values())
+    return F(lo, total), F(hi, total), "reverse" not in tests
+
+
 def line_before_cube(n, p):
     """One-sided reference via incidence of fixed coordinate subsets."""
     def subspaces(d, k):
@@ -115,6 +166,30 @@ class ProbabilityBoundsTests(unittest.TestCase):
         dual = bounds(((1, F(1, 9)), (2, F(1, 16)), (1, 1)), prime=2)
         self.assertEqual((dual.lower, dual.upper), (mixed.lower, mixed.upper))
 
+    def test_bounds_against_complete_ambient_histories(self):
+        for p in (2, 3):
+            chains = {n: tuple(flags(n, p)) for n in (2, 3, 4)}
+            self.assertEqual(len(chains[4]), 315 if p == 2 else 2080)
+            ratios = (F(5, 4), p, p*p, F(19, 20)*p*p, p*p+1)
+            for ranks in ((1, 1), (2, 1), (1, 2), (2, 2), (1, 1, 1),
+                          (1, 2, 1), (1, 1, 2), (2, 1, 1)):
+                histories = ambient_histories(chains[sum(ranks)], ranks, p)
+                for gaps in product(ratios, repeat=len(ranks)-1):
+                    scale = [F(1)]
+                    for gap in gaps:
+                        scale.append(scale[-1] * gap)
+                    squares = tuple(x**n for x, n in zip(scale, ranks))
+                    with self.subTest(p=p, ranks=ranks, squares=squares):
+                        lo, hi, all_cuts = direct_bounds(histories, ranks, p, squares)
+                        cert = bounds(zip(ranks, squares), prime=p)
+                        self.assertEqual((cert.lower, cert.upper), (lo, hi))
+                        self.assertEqual(cert.exact, lo == hi)
+                        self.assertTrue(cert.verify())
+                        # At most three grades give at most one run of exposed
+                        # cuts. In general equality is tested per component.
+                        self.assertEqual(cert.cubic_minimum_certified,
+                                         all_cuts or lo == hi)
+
     def test_strict_cutoff_and_mean_tie(self):
         for sign in (-1, 0, 1):
             # theta = c_2 at determinant 12. Tiny displacements are exact.
@@ -122,6 +197,9 @@ class ProbabilityBoundsTests(unittest.TestCase):
             self.assertEqual(cert.cubic_minimum_certified, sign > 0)
             self.assertEqual(cert.lower, F(5 if sign > 0 else 3, 21))
             self.assertEqual(cert.upper, F(3, 7))
+        histories = ambient_histories(flags(3, 2), (2, 1), 2)
+        self.assertEqual(direct_bounds(histories, (2, 1), 2, (1, 2)),
+                         (F(1, 7), F(1, 7), False))
         tied = bounds(((2, 1), (1, 2)), prime=2)
         self.assertEqual(tied.lower, F(1, 7))
         self.assertTrue(tied.exact)
