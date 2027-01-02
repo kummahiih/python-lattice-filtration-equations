@@ -141,7 +141,8 @@ results may vary with BLAS and hardware. Data and weights stay outside Git.
 The post-fit `design_comparison` entries report the smallest and largest
 generalized eigenvalues of the test moment relative to the regularized
 calibration moment. Their ratios range from 12.81 to 140.72. This makes
-the uniform bound in Theorem 4 too loose to explain the observed equality.
+the uniform bound in [Theorem 6, p. 8](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf#page=8)
+too loose to explain the observed equality.
 These are floating-point diagnostics on the two samples. They play no role
 in selecting or fitting models.
 
