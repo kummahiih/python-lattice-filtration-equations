@@ -33,3 +33,6 @@ import Persistence.Relative
 import Persistence.ShapeRange
 import Persistence.SimplexRadius
 import Persistence.WallDecrease
+import Persistence.RadiusLower
+import Persistence.ShapeMaximum
+import Persistence.ZeroCube
