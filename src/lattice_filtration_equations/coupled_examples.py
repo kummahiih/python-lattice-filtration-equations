@@ -12,6 +12,7 @@ from itertools import permutations
 from operator import add, mul
 
 from category_equations import from_operator
+from ._rational import native_fraction
 from .advanced_examples import matmul, projected_gram
 from .dual_examples import (
     _rational_matrix, determinant, inverse, rational_filtration, restricted_gram,
@@ -37,6 +38,13 @@ class QuotientCertificate:
     gram: tuple
     det_squared: F
     semistable: bool
+
+    def __post_init__(self):
+        # Supplied records can compare equal to reconstructed ones while
+        # retaining bounded powers or using float division for reciprocals.
+        # Leave invalid types intact so verification still rejects them.
+        if type(self.det_squared) in (int, F):
+            object.__setattr__(self, "det_squared", native_fraction(self.det_squared))
 
     def compare_slope(self, other):
         a = self.det_squared ** other.rank
