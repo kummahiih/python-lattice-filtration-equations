@@ -55,6 +55,26 @@ theorem Reads.pass_iff {T : Table p r} {F : Flags (Fin p) r}
   exact ⟨fun h i j x y test hx hy => h i j ⟨x,Nat.lt_succ_of_le hx⟩ ⟨y,Nat.lt_succ_of_le hy⟩ test,
     fun h i j x y test => h i j x y test (Nat.le_of_lt_succ x.isLt) (Nat.le_of_lt_succ y.isLt)⟩
 
+/-- For every flag table in the reference replay, choose thresholds
+once. Their prerequisite rows work across all prices and all words. -/
+theorem pass_thresholds {T : Table p r} (mem : T ∈ tables p r)
+    (pos : ∀ i, 0 < r i) :
+    ∃ B C : Fin d → ℕ, (∀ i, 1 ≤ B i ∧ B i ≤ r i ∧ C i < r i) ∧
+      ∀ (A : Fin d → ℚ) (w : List ℕ), pass A T w ↔
+        ∀ i j x y, Ordering.prefixTest (exposed r A p) w.reverse i j x y →
+          x ≤ r i → y ≤ r j →
+          JointEndpoints.required (decide (certified r A p i)) (B i) (C j) (r j) x ≤ y := by
+  obtain ⟨X,rfl⟩ := (mem_tables T).mp mem
+  obtain ⟨B,C,ok,test⟩ := JointEndpoints.prerequisites
+    (Ordering.zero_ne_one (prime p)) pos (forget X)
+  refine ⟨B,C,ok,fun A w => ?_⟩
+  rw [(reads X).pass_iff]
+  have criterion (i j) (x y) (hy : y ≤ r j) :=
+    test i j x y (decide (certified r A p i)) hy
+  simp only [ne_eq,decide_eq_true_eq] at criterion
+  exact ⟨fun h i j x y atCut hx hy => (criterion i j x y hy).mp (h i j x y atCut hx hy),
+    fun h i j x y atCut hx hy => (criterion i j x y hy).mpr (h i j x y atCut hx hy)⟩
+
 def good (p : ℕ) [Fact p.Prime] (r : Fin d → ℕ) (A : Fin d → ℚ) : ℕ :=
   ∑ T ∈ tables p r, ∑ w ∈ words (rankList r) with pass A T w, p ^ pairs w
 

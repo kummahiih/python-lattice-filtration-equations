@@ -2,7 +2,7 @@
 from collections import Counter
 from dataclasses import replace
 from fractions import Fraction as F
-from itertools import product
+from itertools import permutations, product
 from math import comb, prod
 from types import SimpleNamespace
 import unittest
@@ -114,6 +114,33 @@ def direct_bounds(histories, ranks, p, squares):
     return F(lo, total), F(hi, total), "reverse" not in tests
 
 
+def two_runs(p, independent=False):
+    """Enumerate all words and internal flags, with no component splitting.
+
+    Grade widths are (2,1) | (1,2,1). The first plane has only an
+    outgoing test. The second plane sees both tests.
+    """
+    line = ((0, False, True), (1, True, False))
+    planes = [tuple((i, dual_hit(space), primal_hit(space))
+                    for i, space in enumerate(flag)) for flag in flags(2, p)]
+    middle = planes
+    if independent:
+        # Keep each marginal but deliberately break the common history.
+        middle = [tuple((h, d, z) for (h, d, _), (_, _, z) in zip(f, g))
+                  for f, g in product(planes, repeat=2)]
+    choices = tuple(product(Counter(planes).items(), Counter(middle).items()))
+    histories = Counter()
+    for word in set(permutations((0, 0, 1, 2, 3, 3, 4))):
+        # The lift exponent counts increasing pairs in deletion order.
+        lifts = p**sum(x < y for i, x in enumerate(word) for y in word[i+1:])
+        prefixes = [tuple(word[:k].count(i) for i in range(5)) for k in range(8)]
+        for (first, m), (inner, n) in choices:
+            history = tuple((first[a], line[b], line[c], inner[d], line[e])
+                            for a, b, c, d, e in prefixes)
+            histories[history] += lifts * m * n
+    return histories
+
+
 def line_before_cube(n, p):
     """One-sided reference via incidence of fixed coordinate subsets."""
     def subspaces(d, k):
@@ -189,6 +216,40 @@ class ProbabilityBoundsTests(unittest.TestCase):
                         # cuts. In general equality is tested per component.
                         self.assertEqual(cert.cubic_minimum_certified,
                                          all_cuts or lo == hi)
+
+    def test_shared_plane_and_componentwise_cubic_certificate(self):
+        for p in (2, 3):
+            ranks = (2, 1, 1, 2, 1)
+            # At the first cut a left drop before the right one ties
+            # the means. Thus this run is exact despite missing the cutoff.
+            # The other run has certified cuts and unequal endpoints.
+            scale = (p+1) * (p*p + 1)
+            squares = (1, p, scale, (scale*p*p)**2, scale*p**4)
+            histories = two_runs(p)
+            self.assertEqual(sum(histories.values()),
+                             prod((p**k - 1) // (p - 1) for k in range(1, 8)))
+            lo, hi, all_cuts = direct_bounds(histories, ranks, p, squares)
+            wrong, same_hi, _ = direct_bounds(two_runs(p, independent=True), ranks, p, squares)
+            if p == 2:
+                self.assertEqual((lo, hi, wrong), (F(19, 2205), F(17, 735), F(11, 2205)))
+            self.assertNotEqual(wrong, lo)
+            self.assertEqual(same_hi, hi)
+            self.assertFalse(all_cuts)
+            self.assertLess(lo, hi)
+            cert = bounds(zip(ranks, squares), prime=p)
+            self.assertEqual((cert.lower, cert.upper), (lo, hi))
+            self.assertTrue(cert.cubic_minimum_certified)
+            self.assertTrue(cert.verify())
+
+            # Relax just the tie. One component now has neither reason
+            # to certify attainment, although the guaranteed cut remains.
+            relaxed = (1, p+1, *squares[2:])
+            lo2, hi2, _ = direct_bounds(histories, ranks, p, relaxed)
+            self.assertEqual(lo2, lo)
+            self.assertGreater(hi2, hi)
+            changed = bounds(zip(ranks, relaxed), prime=p)
+            self.assertEqual((changed.lower, changed.upper), (lo2, hi2))
+            self.assertFalse(changed.cubic_minimum_certified)
 
     def test_strict_cutoff_and_mean_tie(self):
         for sign in (-1, 0, 1):
