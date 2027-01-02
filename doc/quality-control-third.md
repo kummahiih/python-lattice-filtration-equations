@@ -1,39 +1,56 @@
 # Third quality control review
 
-**2 January 2027 · [Reviewed main at fbe4d28](https://github.com/kummahiih/python-lattice-filtration-equations/commit/fbe4d28da157505471fe0ec7e05d4e180f141c05)**
+**2 January 2027 · [Initial review at fbe4d28](https://github.com/kummahiih/python-lattice-filtration-equations/commit/fbe4d28da157505471fe0ec7e05d4e180f141c05) · [Continuation at a806b4a](https://github.com/kummahiih/python-lattice-filtration-equations/commit/a806b4a9ee02c40dbe52c4afb2158ded35be730f)**
 
-[Findings](#findings) · [Publication inventory](#publication-inventory) · [Mathematical checks](#mathematical-checks) · [Lean audit](#lean-audit) · [Handoff](#handoff)
+[Findings](#findings) · [Publication inventory](#publication-inventory) · [Mathematical checks](#mathematical-checks) · [Sources](#primary-sources-behind-the-15-unresolved-entries) · [Lean audit](#lean-audit) · [CI timings](#parallel-lean-verification) · [Handoff](#handoff)
 
-**Three reproducible P1 defects.** A noncanonical flag passed as canonical, a
-graph witness survived a change of input, and a failed parser could skip
-kernel replay. Review the three fixes independently. The sampled proofs,
-journal records and finite replays yielded no confirmed P0 error or reason
-to revise a published result. This assessment does not certify every theorem,
-citation, implementation or experiment.
+**Four confirmed P1 defects across both passes.** Main now rejects the
+altered graph and quotient evidence and checks that the persistence
+replay list survived parsing. The new [filter finding](#qc-27) can turn
+a lattice index of 256 into zero. The sampled proofs, journal records and
+finite replays yielded no confirmed P0 error or reason to revise a published
+result. This assessment does not certify every theorem, citation,
+implementation or experiment.
 
-The revision above applies to **each finding**. Main still matched the supplied
-revision when checked. No PR was open at the outset. The [first review](quality-control.md)
-covers resolved QC-01–11. The [second](quality-control-followup.md) records
-the corrections for QC-12–17. Checked that PRs #338–#343 merged and sampled
-their current regressions, including actual observable transcript replay.
-PRs #412–#414 were already merged. The status below records proposals at
-review time. Each branch starts from the same main.
+The [first review](quality-control.md) covers QC-01–11. The
+[second](quality-control-followup.md) records the fixes for QC-12–17
+in PRs #338–#343. QC-18–26 were first recorded at `fbe4d28` after #414.
+Main still pointed there at the start of this continuation. Each PR below
+passed its Lean and both Python jobs at the listed head, then merged in
+order. The run links refer to the PRs, independently of later push runs.
+
+| PR | Tested head | Merged commit | Result on main |
+| --- | --- | --- | --- |
+| [#415](https://github.com/kummahiih/python-lattice-filtration-equations/pull/415) | [f193626](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53279829909) | `ec289b9` | QC-18 graph replay |
+| [#416](https://github.com/kummahiih/python-lattice-filtration-equations/pull/416) | [3c03a57](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53279977602) | `534106c` | QC-19 replay manifest |
+| [#417](https://github.com/kummahiih/python-lattice-filtration-equations/pull/417) | [575536e](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53280229557) | `ad7c89c` | QC-20 quotient arithmetic |
+| [#418](https://github.com/kummahiih/python-lattice-filtration-equations/pull/418) | [b0c8928](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53280679650) | `26e197d` | QC-21–22 edition provenance |
+| [#419](https://github.com/kummahiih/python-lattice-filtration-equations/pull/419) | [f489182](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53281990308) | `a806b4a` | QC-23 independent comparison and this review |
+
+The new proposals are independent branches from `a806b4a`. Status here
+is a snapshot. Check the linked PRs for later edits and results.
 
 ## Findings
 
 | ID | Priority | Risk | Correction or next action |
 | --- | --- | --- | --- |
-| [QC-18](#qc-18) | P1 | False graph evidence | [#415](https://github.com/kummahiih/python-lattice-filtration-equations/pull/415) proposed |
-| [QC-19](#qc-19) | P1 | Successful audit driver with zero replays | [#416](https://github.com/kummahiih/python-lattice-filtration-equations/pull/416) proposed |
-| [QC-20](#qc-20) | P1 | False canonicality and inexact dual | [#417](https://github.com/kummahiih/python-lattice-filtration-equations/pull/417) proposed |
-| [QC-21](#qc-21) | P2 | Wrong tensor manuscript | [#418](https://github.com/kummahiih/python-lattice-filtration-equations/pull/418) proposed |
-| [QC-22](#qc-22) | P3 | Stale word-lattice edition | [#418](https://github.com/kummahiih/python-lattice-filtration-equations/pull/418) proposed |
-| [QC-23](#qc-23) | P2 | Ambiguous probability comparison target | [Review PR][review] adds finite comparison and clarification. General proof open |
-| [QC-24](#qc-24) | P2 | Exact pruning input fails conversion | [Recorded][review], fix open |
-| [QC-25](#qc-25) | P2 | Pruning comparison can change unnoticed | [Recorded][review], tests open |
-| [QC-26](#qc-26) | P3 | Obsolete theorem locator | [Recorded][review], correction open |
+| [QC-18](#qc-18) | P1 | False graph evidence | [#415](https://github.com/kummahiih/python-lattice-filtration-equations/pull/415) merged |
+| [QC-19](#qc-19) | P1 | Successful audit driver with zero replays | [#416](https://github.com/kummahiih/python-lattice-filtration-equations/pull/416) merged |
+| [QC-20](#qc-20) | P1 | False canonicality and inexact dual | [#417](https://github.com/kummahiih/python-lattice-filtration-equations/pull/417) merged |
+| [QC-21](#qc-21) | P2 | Wrong tensor manuscript | [#418](https://github.com/kummahiih/python-lattice-filtration-equations/pull/418) merged |
+| [QC-22](#qc-22) | P3 | Stale word-lattice edition | [#418](https://github.com/kummahiih/python-lattice-filtration-equations/pull/418) merged |
+| [QC-23](#qc-23) | P2 | Ambiguous probability comparison target | [#419][review] merged, [#422][proof] proposes a partial proof |
+| [QC-24](#qc-24) | P2 | Exact pruning input fails conversion | [#420][pruning] open |
+| [QC-25](#qc-25) | P2 | Pruning comparison can change unnoticed | [#423][evidence] open |
+| [QC-26](#qc-26) | P3 | Obsolete theorem locator | [#423][evidence] open |
+| [QC-27](#qc-27) | P1 | Filter cascade indices collapse to zero | [Correction proposed][filters] |
 
-[review]: https://github.com/kummahiih/python-lattice-filtration-equations/pulls?q=is%3Apr+head%3Aqc3%2Fthird-review
+[review]: https://github.com/kummahiih/python-lattice-filtration-equations/pull/419
+[pruning]: https://github.com/kummahiih/python-lattice-filtration-equations/pull/420
+[parallel]: https://github.com/kummahiih/python-lattice-filtration-equations/pull/421
+[proof]: https://github.com/kummahiih/python-lattice-filtration-equations/pull/422
+[evidence]: https://github.com/kummahiih/python-lattice-filtration-equations/pull/423
+[filters]: https://github.com/kummahiih/python-lattice-filtration-equations/pulls?q=is%3Apr+head%3Aqc3%2Fblock-rationals-review
 
 ### QC-18
 
@@ -152,7 +169,17 @@ matched for 240 profiles over primes 2 and 3, total rank 2–4. In this grid
 With at most three grades there is at most one nonempty run of exposed
 cuts. For longer profiles prove endpoint equality and justify **each**
 additional true flag component by component. This comparison uses the Lean
-definitions on paper. There was no local execution of Lean.
+definitions on paper. The initial enumeration did not run Lean.
+
+**Continuation.** [#422][proof] derives joint endpoint compression in
+Lean. Its independent rank-seven regression weighs all 1,260 deletion
+words and both plane flags at primes 2 and 3. At prime 2 the reference
+gives 19/2205 and 17/735. Making the two sides of the middle plane
+independent preserves both marginals but reduces the lower endpoint
+to 11/2205. The first vulnerable run has equal bounds, the second has
+certified cutoffs. The whole profile has unequal bounds and still
+certifies cubic attainment in Python. Relaxing the first mean tie
+removes this certificate. General assembly remains open.
 
 ### QC-24
 
@@ -162,10 +189,13 @@ On Python 3.12.16 with SymPy 1.14.0 and NumPy 2.3.5, set
 `q = Fraction(np.int8(127), np.int8(13))` and call
 `refit([[q]], [[1]], [0])`. The conversion raises a PythonMPQ `TypeError`.
 The native fraction gives the required squared error 16129/169, since no
-regressor survives. Normalize the components before constructing
-`ImmutableMatrix`. Add a native-versus-foreign regression using a test
-scalar, retaining float rejection and avoiding a new dependency. No silent
-wrong answer or effect on the archived pruning data established.
+regressor survives. [#420][pruning] applies `native_rational`
+after validation and before constructing `ImmutableMatrix`. The test
+provides non-native numerator and denominator via SymPy integers.
+It reproduced the exception, then passed for both weights and moments,
+including `plan` and `compare`. The original NumPy example now returns
+16129/169. Float, string and Boolean rejection remain. The Walsh fixture
+already converted components explicitly. No effect on archived data found.
 
 ### QC-25
 
@@ -179,21 +209,89 @@ Change just `rows["4"]["flag"]` in an in-memory copy of `scalar.json`
 with `update(train=9, correct=0, loss=1)` when the test loads it.
 All seven [pretrained tests](../tests/test_pretrained_pruning.py) still
 pass. The neighboring vetoes preserve the guard. [report](../paper/neural-pruning/reachability.py)
-prints the wins but checks reachability. Assert all seven printed rows,
-the logit pair, scalar win at four and grouped wins at eleven in fits
-1, 2, 3 and 5. The altered record must fail. The real records agree.
-This checks stored measurements only. No fresh model inference or new
-edition is implied.
+prints the wins but checks reachability. An independent
+change to grouped rank 11, setting the first flag fit's regularized loss
+to 61 and recomputing its mean, also passed all seven tests. This removes
+one of the four reported wins on p. 11.
+
+[#423][evidence] checks all seven scalar and eight grouped rows from
+pp. 11–12, including the original model, using the printed precision.
+It checks both scalar logit errors, other rankings and the paired
+summaries. The wins are rank four for the scalar fit and rank eleven
+in grouped fits 1, 2, 3 and 5. Directly extending all nested sequences
+by mask inclusion leaves exactly the score path for each fit. All five
+corruption controls rejected the altered evidence. All nine tests passed
+normally and with `-O`.
+
+The journal PDF and verified [child snapshot](https://github.com/kummahiih/guarded-lattice-pruning-lean/tree/866414764a239ce77de14ea8d86f237bea8d4f58/publication)
+match SHA-256 `14dc87e3136bec0cf1003b0561de23cf71a7cca262113a445efe220f6efff1d4`.
+Both data files match the published ZIP byte for byte. This verifies
+stored measurements only. No new inference or recalculation of
+per-image standard errors was performed. No edition change indicated.
 
 ### QC-26
 
 **F · Editorial.** The [experiment guide](../paper/neural-pruning/README.md#L144)
 and [diagnostic](../paper/neural-pruning/experiment.py#L189) call the
 conditional transfer bound Theorem 4. In pruning v1 the bound is Theorem 6
-on p. 8. Proposition 4 on p. 6 concerns opposite decisions. Update both
-locators to “Theorem 6 (conditional transfer)” and check against the
-published heading and discussion on p. 11. The number drift affects
+on p. 8. Proposition 4 on p. 6 concerns opposite decisions. [#423][evidence]
+corrects both references. Checked the heading and discussion on p. 11.
+The chapter's Theorem 4 concerns sharp persistence and keeps its local
+number. The archived diagnostic remains as published. The number drift affects
 navigation only. No measurement, proof or edition change is needed.
+
+### QC-27
+
+**P1 · Incorrect digital filter arithmetic at a806b4a.**
+[Filter equations §4.2](filter-equations.md#42-the-arithmetic-cost-of-an-exchange)
+counts integral state histories and integral output histories. With
+`q = Fraction(Ratio(0))` from the [bounded test scalar](../tests/test_native_rationals.py)
+or `Fraction(np.int8(3), np.int8(4))`, both poles are 3/4.
+[The index calculation](../src/lattice_filtration_equations/delay_filtration.py)
+returned `(0, 0, 0)` for `cascade_indices(q, q, 2)`. All three indices are 256.
+
+With inputs x and y the final section reads `x/16` and `(3*x + 2*y)/32`.
+These are integral on exactly four pairs modulo 32. All four also make
+the first section's `x/4` and `(3*x + 4*y)/16` integral. The orders agree
+because the poles are equal. The quotient has size 1024/4. The regression
+counts these pairs directly. With second pole 1/5 the error can
+look plausible. The old code returned `(144, 36, 36)`. Enumerating
+the two-tick output and intermediate-state congruences modulo 400
+gave `(400, 100, 100)`. The test checks both orders.
+
+- [feedback and unfolded](../src/lattice_filtration_equations/filter_equations.py)
+  both gave the impulse response `(1, 100, 16)` at coefficient
+  `Fraction(Byte(100))`. The third sample must be 10,000. Agreement between
+  implementations hid the defect. At pole 3/4 the fourth power even
+  produced `Fraction(81, 0)` in the impulse operator on CPython 3.12.16.
+- [OnePole(5, 7).ports](../src/lattice_filtration_equations/sampled_filter.py)
+  at zero input and old state `Fraction(Byte(100))` returned `(244/7, -1184/49)`
+  instead of `(500/7, 2400/49)`.
+- [Block observations](../src/lattice_filtration_equations/block_characters.py)
+  and [input and state columns](../src/lattice_filtration_equations/block_equations.py)
+  failed conversion as in QC-24. One observation of 127/13 accepts
+  precisely multiples of 13. A unit feedthrough plus an equal initial
+  state gives 254/13.
+
+These later readers retained foreign components through `Fraction(value)`
+or handed them directly to SymPy. The [proposed correction][filters]
+normalizes them after domain validation, before arithmetic or matrix
+construction. It preserves the integer-only sample domain. Four failures
+and one exception reproduced before the change. All eight rational tests
+then passed normally and with `-O`. Another 91 related tests passed
+on Python 3.12.16 and a wider set of 106 on Python 3.10.22.
+The NumPy examples passed separately. Thirteen example transcripts from
+`filter_arrows` through `tensor_filters` matched main byte for byte.
+No dependency or permanent archive changed.
+
+**Publication impact.** [Tensor v2, pp. 7–8](https://certxiv.org/pdf/certxiv:2612.00183v2.pdf#page=7)
+uses rational register transport during a stopped clock. The local
+argument orders the odds by valuation. An inverted pair has a locally
+integral exchange ratio. The reverse route on the same compatible states
+retraces checked coordinates, without asserting an integral inverse on
+the whole grid. That argument neither uses a bounded machine product
+nor promises future sample integrality. No correction to the theorem
+or new edition is indicated.
 
 ## Publication inventory
 
@@ -312,6 +410,18 @@ papers and proof projects above give the versions used.
   occurs once on each side. Summing contradicts strict additive scores.
   Recomputed the twelve increasing sums for each of the eight single
   deletions. Restricting one such witness covers every proper rectangle.
+- **Pruning v1, Proposition 4, p. 6.** Rebuilt the five-row design
+  and solved the normal equations for both signs and all 16 deletion
+  masks, checking orthogonal residuals independently of the library.
+  The two column subtractions are unimodular and leave orthogonal
+  columns of squared lengths 1, 3, 2, 4. The integral-minor argument
+  above bounds the squared volume from below by the rank factorial.
+  The marked order 1, 3, 2, 4 attains it at every rank. Testing each
+  mask at all five printed prices gave a unique winning prefix at each
+  price. The singleton losses stay at 2/3, 12/7, 2, 4. At rank two,
+  deleting 1 and 2 costs 50/21 in both layers. Deleting 1 and 3
+  instead costs 2 or 6. Thus even complete exposure and all singleton
+  scores leave the sign of the improvement undetermined.
 - **Pruning v1, Theorem 5.** Forward and backward reachability at a
   flag prefix let the two paths splice there. Every safe selector must
   choose score when the flag is unreachable. The feasible best path
@@ -319,6 +429,14 @@ papers and proof projects above give the versions used.
   [NeuralReach.optimal](../lean/LatticeFiltration/NeuralReach.lean#L151)
   does not optimize over all masks. Replayed 7,199 order and comparison
   cases and six stored fits. QC-25 separates local and logit objectives.
+- **Pruning v1, Theorem 6, p. 8.** The comparison of squared norms
+  must hold for every coefficient difference. Apply its upper bound to
+  each output row of the calibration guard with discarded weights
+  extended by zero. Apply its positive lower bound to the rival rows.
+  Sum, use calibration optimality for the score mask, then use safety
+  of the guard on the calibration design. The resulting factor is the
+  ratio of the two bounds. This gives no guarantee on classification
+  accuracy. The ratios on p. 11 are estimates.
 - **Ordered sieve v4.** Under the witness and separation assumptions of
   `SieveRank.Family.threshold`, a later rival shares the first r + 1
   positions. Erasures can hide d further positions and the two error
@@ -336,13 +454,90 @@ papers and proof projects above give the versions used.
 
 **Citation checks.** The [VII.A introduction](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex#L135-L160)
 supports the complete prime-chain setting. The retention and counting
-arguments need their own proofs. In tensor v2 p. 6, reference 13 uses
-[Stacks Lemma 10.23.1(1)](https://stacks.math.columbia.edu/tag/00HN)
-on the class of 1 in the integers modulo the route ideal. Vanishing at
-every prime gives global vanishing. The route generators are proved in
-the paper. Fifteen entries in nine current editions lacked verified
-reference status. This includes the Stacks citation. Resolver failures
-alone do not establish fabrication. Full primary-source review is pending.
+arguments need their own proofs.
+
+### Primary sources behind the 15 unresolved entries
+
+The 13 live edition-evidence records on 2 January still showed 15
+unresolved references across nine articles. Each affected journal PDF
+matched its edition SHA-256. All 15 sources were identifiable. The
+registry status has not changed. The checks below address the cited uses.
+This sample gave no reason to revise
+a mathematical conclusion or issue a new edition.
+
+- [Pruning v1](https://certxiv.org/pdf/certxiv:2701.00007v1.pdf#page=10), p. 10 [12].
+  The [model card](https://github.com/onnx/models/blob/c5cae0f1942c8d7727372c7b1f6b485aa39e4421/validated/vision/classification/mnist/README.md)
+  identifies the CNTK model, opset 8, normalization by 255 and
+  pre-softmax scores. The model and sample archive match both pinned
+  hashes. The card's 1.1% top-1 error agrees with 9,890 correct out of
+  10,000. No new inference was run.
+- [Forced stages v1](https://certxiv.org/pdf/certxiv:2612.00231v1.pdf#page=22),
+  pp. 9, 22 [15]. The [pinned question](https://github.com/kummahiih/python-lattice-filtration-equations/blob/91226e2165110ad7945568136cae53ff6b561b70/doc/continuation-prompt.md#L16-L21)
+  concerns all compatible finite-index lattices. The [reflection argument](https://github.com/kummahiih/python-lattice-filtration-equations/blob/91226e2165110ad7945568136cae53ff6b561b70/doc/structural-recovery.md#L420-L428)
+  forces a coordinate span. Restrict a strictly exposing price to
+  coordinate sections to see why only a coordinate vertex can qualify.
+- [Coordinate excess v2](https://certxiv.org/pdf/certxiv:2612.00225v2.pdf#page=12),
+  p. 12 [6]. The [Finna record](https://www.finna.fi/Record/oy.9911728373906252)
+  confirms Rikula's Finnish master's thesis, Oulu, 2012. The passage
+  concerns motivation only. The catalogue supplies no online thesis text.
+- [Selected rank v2](https://certxiv.org/pdf/certxiv:2612.00210v2.pdf#page=12),
+  p. 12 [2,3]. Git blobs match the identifiers on p. 19.
+  [Brox §4, (4.1)–(4.2)](https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/lsernau-mathematical-extraction-2026-11-26.md#L290-L428)
+  retains completion cost and the signed missing-rank term.
+  [His partial-rank note, §§1, 3](https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/lsernau-partial-rank-comparison.md)
+  needs a common injective form on the span, integral mixed pairing
+  and a ratio-height estimate. Full determinant identities alone do not
+  provide those data.
+- Same edition, p. 12 [5]. In the 24 December source,
+  [Nelson 5.4.3](https://github.com/ultronozm/grh-workbook/blob/a1831a8da0e4ab10bd739b91d4dff671fd9dfe1a/20261125T000000--slope-method__workbook.tex#L340-L345)
+  ([227E](https://ultronozm.github.io/grh-workbook/tag/227E.html), sheet 5 p. 8)
+  gives $0\le c+2\delta$ for independent images in his lattice datum.
+  [Problem 42.1.4](https://github.com/ultronozm/grh-workbook/blob/a1831a8da0e4ab10bd739b91d4dff671fd9dfe1a/20261126T031100--theorem-c-and-the-main-inequality__workbook.tex#L130-L139)
+  keeps the deficit term. The [next hint](https://github.com/ultronozm/grh-workbook/blob/a1831a8da0e4ab10bd739b91d4dff671fd9dfe1a/20261126T031100--theorem-c-and-the-main-inequality__workbook.tex#L244)
+  uses positive main height and at least half the target rank. On
+  p. 1 [8], [Rozsavolgyi with Claude, v5.26 §6, Workshop 5](https://aleph1.fr/maths/rh-grh/synthese_en.html)
+  drops $H+F\ge0$ in its numerical counterexample. At ranks 1 and 2,
+  $H=-10$, $c=-20$, $\delta=0$, the corrected volume is negative.
+  This example cannot refute Theorem 1, which requires nonnegativity.
+- [Tensor v2](https://certxiv.org/pdf/certxiv:2612.00183v2.pdf#page=6),
+  p. 6 [13]. [Stacks 10.23.1(1)](https://stacks.math.columbia.edu/tag/00HN)
+  tests vanishing of one module element at every maximal ideal.
+  Here the element is the class of 1 in the integers modulo the route
+  ideal. Theorem 5 derives its generators separately.
+- [Words v3](https://certxiv.org/pdf/certxiv:2612.00054v3.pdf#page=8),
+  pp. 4, 8–9 [6–9]. [XXII §2](https://github.com/kummahiih/python-lattice-filtration-equations/blob/18c7b6448d0f23710b1cfba343fd1c55dce3b1e6/doc/categorical-foundations.md#L42-L71)
+  fixes one connector and matched pass-through flags. Restricting to
+  equal boundaries and true flags gives [CXL §1](https://github.com/kummahiih/python-lattice-filtration-equations/blob/18c7b6448d0f23710b1cfba343fd1c55dce3b1e6/doc/optional-factor-lattices.md#L12-L34).
+  [CXLI §§2–4](https://github.com/kummahiih/python-lattice-filtration-equations/blob/18c7b6448d0f23710b1cfba343fd1c55dce3b1e6/doc/simon-congruence.md#L40-L199)
+  requires named supports with both Grams. The [two scans](https://github.com/kummahiih/python-lattice-filtration-equations/blob/18c7b6448d0f23710b1cfba343fd1c55dce3b1e6/src/lattice_filtration_equations/optional_factor_examples.py#L116-L133)
+  first materialize a tuple. The online module at the same revision
+  matches the [earlier replay copy](https://github.com/kummahiih/online-word-lattice-verification/blob/da1286352aacd66cb896fe2a86dc48ab40957958/online_word_lattice.py) byte for byte.
+- [Mean square v3](https://certxiv.org/pdf/certxiv:2612.00135v3.pdf#page=1),
+  p. 1 [11]. [CXCII §§2, 4, 6](https://github.com/kummahiih/python-lattice-filtration-equations/blob/e3229f30fbb512032d0527be0768d578558bd3c3/doc/sieve-origin-spectrum.md)
+  gives the two independent walkers on the unpruned graph, the limiting
+  transform and the leading jump count. The later finite-graph rate
+  needs its own argument.
+- [Dyadic roots v2](https://certxiv.org/pdf/certxiv:2612.00136v2.pdf#page=16),
+  pp. 1, 16 [5]. [Ramanujan §2, (2.3), (2.6)](https://ramanujan.sirinudi.org/Volumes/published/ram21.pdf#page=2)
+  sums the primitive-root sums over divisors. Pairing complex conjugates
+  recovers the cosine convention. Subtract the identities at consecutive
+  powers of two to obtain the signed jumps.
+- [Quantum supports v4](https://certxiv.org/pdf/certxiv:2612.00131v4.pdf#page=8),
+  Theorem 4, p. 8 [7]. [Conrad §3 p. 2 n. 1](https://kconrad.math.uconn.edu/blurbs/galoistheory/linearchar.pdf#page=2)
+  states the primitive-root basis criterion over the rationals. For prime
+  $q\ge7$, $T$ is the product of primes from 5 up to but excluding $q$.
+  Both $T$ and $3T$ are squarefree. The paper also supplies the spanning
+  argument. At three periods, after factoring out the common rotation,
+  each rational triple must be constant by independence of the two
+  primitive cube roots. The zero frequency imposes zero row sum.
+
+For the reused slope criterion, [Grayson pp. 612–613](https://www.graysonfamily.org/dan/Papers/ReductionTheoryI.pdf#page=14),
+Discussion 1.27 and Corollaries 1.29–1.31, distinguish lying on the
+polygon from being a vertex. Semistable successive quotients with
+strictly increasing slopes give the canonical flag. A single proper
+saturated stage requires its last slope strictly below the quotient's
+first. Equality allows a tie on an edge. Compare coordinate excess v2
+p. 12, forced stages v1 p. 9 and dyadic roots v2 p. 9.
 
 ## Lean audit
 
@@ -365,7 +560,16 @@ at `1a2e49c8` had identical audit and replay sequences for 14 root and
 import walk found all eleven root modules used by geometry covered by
 the root audit. Recheck that inclusion when imports change. Each package
 selects local files separately. QC-19 concerns the shell step after audit.
-This review adds no Lean theorem.
+The original review added no theorem. In [#422][proof], the root
+`JointEndpoints.pair`, `finite_difference`, `compress` and `prerequisites`
+were checked locally on Lean 4.34.0. All 14 root modules passed audit
+and replay with the native evaluation control. For positive rank, the
+nested kernels give exactly one first dual and last primal hit. Taking
+differences of the simultaneous incidence counts recovers the joint
+cell multiplicities. This preserves sums for every natural weight on
+both complete histories. `Replay.pass_thresholds` applies the resulting
+rows to the exhaustive reference. Its isolated Mathlib check needs the
+PR run. A reduced local check is insufficient to establish that result.
 
 - [rho_minimum](../geometry/Persistence/FirstLossAttainment.lean#L69)
   proves attainment from rank two on. Its prime endpoint still requires
@@ -388,23 +592,180 @@ This review adds no Lean theorem.
   three and total rank at most eight. Search budget exhaustion remains
   inconclusive. The old-to-new identification is separate.
 
+## Parallel Lean verification
+
+[PR #421][parallel] moves the verification commands into
+[one script](https://github.com/kummahiih/python-lattice-filtration-equations/blob/fb1b334aac4f1f190a4cc6f61b449fe93ef321ec/ci/check_lean.sh).
+From a clean checkout of that revision, run `ci/check_lean.sh` with
+the pinned Lean toolchain. This runs both projects sequentially.
+`REPLAY_JOBS=4 ci/check_lean.sh geometry` repeats the geometry job.
+On smaller machines keep the default single worker.
+
+### Baseline
+
+Times in seconds from the successful Actions logs linked above. Wall
+time spans the first timestamp of the earliest job to the last timestamp
+of the latest. This includes gaps between jobs but excludes waiting
+before the first runner starts. Runner minutes sum all job durations,
+including both Python jobs, without billing rounding or double-counting
+the separate push workflow. Lean time spans the first Lean job through
+the final Lean check. Step times use adjacent step or phase markers.
+Individual medians need not sum to the median total.
+
+| PR | Wall | Lean | Python 3.10 | Python 3.12 | Geometry | Geometry replay | Runner min |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| #415 | 1048 | 1048 | 770 | 447 | 857 | 560 | 37.74 |
+| #416 | 1754 | 1754 | 533 | 691 | 1510 | 1159 | 49.62 |
+| #417 | 1586 | 1586 | 770 | 686 | 1357 | 1010 | 50.70 |
+| #418 | 1794 | 1794 | 433 | 522 | 1527 | 1101 | 45.83 |
+| #419 | 999 | 989 | 766 | 462 | 814 | 534 | 36.95 |
+| **Median** | **1586** | **1586** | **766** | **522** | **1357** | **1010** | **45.83** |
+
+The serial Lean job was the longest job in each run. Its phases had the following median durations.
+
+- Checkout and setup 3 s, Elan 0.65 s. The first Lake command installed
+  Lean in about 12.5 s. Root compilation took another 122 s. Lake
+  overlapped compilation within the project. On #419 the `Switches`,
+  `NeuralGap` and `TiedRoots.Examples` builds took 17, 13 and 13 s.
+- Root checks outside persistence took 72 s, including 15 s for the
+  first layer proofs, 16 s for grouped pruning with its 4.8 s axiom
+  audit and 6.3 s for the tied-root and observation group. Other
+  families individually took under 5 s at the median. Root persistence
+  took 14.8 s, including 0.16 s incremental build, 1.4 s audit,
+  12.3 s replay and 0.9 s negative control.
+- The same job then initialized the geometry dependencies in about 43 s,
+  built the cache executable in 12.6 s, retrieved 2,957 files in 11.6 s
+  and built the isolated project in 274 s. The explicit roots cost
+  another 1.65 s incrementally. The audit took 4.1 s, serial replay
+  1,010 s and the negative control 1.8 s. The three remaining root
+  groups ran only after geometry. Geometry replay alone ranged from
+  534 to 1,159 s.
+
+### Design and controls
+
+The import walk at `a806b4a` found 11 root modules used by geometry
+through `PrimeFlags` and `FlagRepresentatives`. All 11 were among the
+14 root persistence modules. CI uses two independent clean checkouts.
+Geometry rebuilds the needed path dependency. Only that job initializes
+Mathlib. A common artifact would serialize startup and require trust in
+the transfer. Splitting root proof families further would duplicate
+setup while leaving geometry on the critical path. Two named jobs make
+their separate completion conditions explicit. No project build cache
+or executable artifact crosses jobs.
+
+The [driver](https://github.com/kummahiih/python-lattice-filtration-equations/blob/fb1b334aac4f1f190a4cc6f61b449fe93ef321ec/ci/check_persistence.sh)
+preserves #416. It checks extraction, the ordered audit lines and all
+roots. It rejects duplicate modules and modules without source in the
+selected project. Four workers take successive residue classes of the
+geometry manifest, with 50, 49, 49 and 49 targets this time. Each runs
+one checker at a time. Every checker must succeed and name its target.
+Every worker must exit successfully with evidence. A separate sorted
+comparison matches actual replay markers to the raw audit with
+multiplicity. New modules enter through the existing root imports or
+geometry glob. No static shard list is needed.
+
+The `lean` job runs even after upstream failure and requires both
+success statuses and both project-specific outputs for the workflow
+revision. The [driver tests](https://github.com/kummahiih/python-lattice-filtration-equations/blob/fb1b334aac4f1f190a4cc6f61b449fe93ef321ec/tests/test_persistence_replay.py)
+exercise bad parsers, lost dependencies, wrong projects, invalid worker
+counts, killed and unsuccessful checkers, missing, substituted, duplicate
+and extra markers, skipped or cancelled jobs and stale or missing outputs.
+A real local four-worker root test passed all 78 replays including the
+14-module manifest, the 1,818-theorem pruning audit and the expected
+native evaluation rejection.
+
+### Measured comparison
+
+The [#421 PR run](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53285777168)
+used merge revision `79cc7a4`. Its separate
+[branch push](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53285773850)
+tested `fb1b334`. Each revised column represents one workflow, with the
+first column giving medians for the five original PRs.
+
+| Measure | #415–419 | #421 PR | #421 push |
+| --- | ---: | ---: | ---: |
+| Workflow wall, s | 1,586 | 1,082 | 581 |
+| Lean span through final check, s | 1,586 | 711 | 577 |
+| Longest job, s | Lean 1,586 | Python 3.10 670 | Python 3.12 526 |
+| Python 3.10 / 3.12, s | 766 / 522 | 670 / 393 | 500 / 526 |
+| Lean runner min | 26.44 | 15.50 | 11.68 |
+| All runner min | 45.83 | 33.22 | 28.77 |
+| Package setup / cache build / retrieval, s | 43 / 13 / 12 | 50 / 13 / 11 | 37 / 10 / 8 |
+| Geometry compilation / replay, s | 274 / 1,010 | 278 / 283 | 211 / 191 |
+| Persistence audit, root + geometry | 14 + 197 | 14 + 197 | 14 + 197 |
+| Pruning audit, modules / theorems | 21 / 1,818 | 21 / 1,818 | 21 / 1,818 |
+| Kernel replays, total / distinct | 275 / 273 | 275 / 273 | 275 / 273 |
+| Native evaluation negative controls rejected | 2/2 | 2/2 | 2/2 |
+
+PR wall time was 31.8% lower and total runner minutes fell
+27.5% relative to the medians. Lean elapsed time fell 55% and its
+runner minutes fell 41%. Four-worker geometry replay took 283 s,
+compared with 534 s in the fastest serial sample. The job still spent 278 s
+building geometry and 4.3 s on its audit. The 658 s geometry job
+started first. Root started 434 s later, took 272 s and finished last
+among the Lean builds. It spent 156 s compiling, 11.8 s auditing
+pruning and 16.6 s on persistence. Both jobs required a fresh Lean
+installation, 11.1 and 12.5 s respectively. The final gate waited
+4.4 s and ran for 0.19 s. Python 3.10 started 412 s after
+geometry and determined overall wall time. This run finished later than
+#419 despite Lean finishing faster than in all five baselines.
+
+For each run, take only lines starting with `Replay ` or `replaying `
+after stripping timestamps from the Lean job logs. Retain the prefix
+and all duplicates. Combine both projects, sort with `LC_ALL=C sort`
+and use LF line endings including the last line. The 486 lines matched
+all five baselines. Their SHA-256 is
+`e5c9d030cbefbf11c5e92d129d77cb89ae6d3e851bd77b1dfaa76121e0871549`.
+
+The pruning audit includes 484 private theorems. Two of its 21 modules
+also occur in root persistence, giving 230 distinct audited modules.
+Root still accounts for 78 replay markers. The geometry audit and
+kernel replay each account for 197 modules.
+
+These are two successful runs of one change. Runner variation and
+scheduling affect the comparison. The push gate alone waited 99 s.
+Four concurrent checker processes can use more memory than one.
+Neither run reported a cgroup memory peak, so the change in peak usage
+is unknown. Runner time measures allocation. It cannot establish CPU
+savings, peak memory or long-term reliability.
+
 ## Handoff
+
+The initial pass at `fbe4d28` ran 125 targeted tests and 34 under
+`-O`, rising to 126 and 35 with the QC-23 comparison.
 
 Local checks used Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0 and
 `python-category-equations` at `77fe468c8b05159eb74de25540d649afc9f26395`.
-Dependency preflight passed. The baseline sample had 125 tests plus 34
-under `-O`, chapter doctests and byte comparisons of root-tower and
-observable output. With the new probability test, 126 targeted tests,
-35 optimized-mode tests and the changed-page doctests passed.
-No dependency or CI policy changes. Use the per-PR
-Tests jobs for Python 3.10, the complete suite and fresh kernel replay.
-Historical logs do not establish results on a new head.
+All 29 preflight queries passed. With the pinned wheels on Python
+3.10.22, 56 targeted tests and 24 under `-O` passed in the combined
+checkout. On Python 3.12.16, the ten standalone verifier outputs matched
+across the filter change, including the archived root tower and
+observable transcripts. With all five proposals combined,
+1,635 unit tests and the chapter doctests passed. A clean root build
+completed 255 Lake jobs, the 21-module pruning audit, 78 kernel replay
+checks and the root negative control. Local checks did not include a
+combined isolated geometry build. The mixed-pole checks passed in a
+separate rerun after the full suite.
 
-**Continue in order.** Refresh main and open PRs. Verify the exact heads
-for QC-18 through QC-23 before treating proposals as resolved. Reproduce
-QC-24 with an in-tree scalar and fix the matrix boundary. Add a negative
-control for QC-25 using a copy of the archived data. Correct QC-26.
-For the next proof milestone, compare one optimized probability component
-with the exhaustive reference, retaining a common history on both incident
-sides and proving the extra cubic implication separately. Keep the
-remaining geometric gaps explicit. Preserve prior releases and archives.
+At the handoff [#421][parallel] passed all five jobs. Both Python
+versions and the installed-package audits passed on
+[#420](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53285293308),
+[#422](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53285864844)
+and [#423](https://github.com/kummahiih/python-lattice-filtration-equations/actions/runs/53286052393)
+while their Lean jobs were still running the isolated geometry checks.
+The [filter branch][filters] also needs its own CI result.
+
+**Continuation prompt.** Continue this third review in place. Refresh
+main and the heads, CI and merge status of [#420][pruning],
+[#421][parallel], [#422][proof], [#423][evidence] and the
+[filter correction][filters]. Preserve #416. Compare several additional
+parallel runs with the five baselines above, including queueing, peak
+memory and exact module lists. Check whether geometry still imports only
+root modules covered by the root audit. Next prove the nested-subspace
+counts behind the joint table, then verify the weighted recurrence,
+early returns, product assembly and each extra cubic conclusion. Retain
+the 1/7 and rank-seven controls. Do not equate complete records.
+Keep the unrestricted reverse comparison, eventual rank exclusion,
+classification, effective chambers and general quotient histories open
+until proved. Check the original thesis text if it becomes available.
+Use independent PRs and preserve published editions and permanent archives.

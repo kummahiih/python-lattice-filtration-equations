@@ -11,6 +11,7 @@ from math import lcm
 from sympy import ImmutableMatrix, Matrix, MatrixBase, Rational, eye, zeros
 from sympy.matrices.normalforms import hermite_normal_form
 
+from ._rational import native_fraction
 from .filter_equations import C, Circuit, Gate, boundary
 from .block_characters import (
     _blocks, _fraction, _matrix as _validated, acceptance_lattice, block_convolution,
@@ -20,7 +21,7 @@ from .block_characters import (
 def _scalar(x):
     if type(x) not in (int, Fraction) and not isinstance(x, Rational):
         raise ValueError("expected an exact rational")
-    return Fraction(x)
+    return native_fraction(x)
 
 
 def _matrix(rows):

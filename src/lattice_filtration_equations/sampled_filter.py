@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from math import gcd
 
+from ._rational import native_fraction
+
 
 def _samples(xs: Iterable[int]) -> tuple[int, ...]:
     values = tuple(xs)
@@ -25,7 +27,7 @@ def _size(n: int) -> range:
 def _exact(value: int | Fraction) -> Fraction:
     if type(value) not in (int, Fraction):
         raise ValueError("a port value must be an integer or Fraction")
-    return Fraction(value)
+    return native_fraction(value)
 
 
 @dataclass(frozen=True)
