@@ -4,7 +4,7 @@ from itertools import combinations
 from math import prod
 import unittest
 
-from sympy import ImmutableMatrix, Matrix, Rational, diag, eye, ones, zeros
+from sympy import ImmutableMatrix, Integer, Matrix, Rational, diag, eye, ones, zeros
 
 from lattice_filtration_equations.neural_fixture import walsh_layer
 from lattice_filtration_equations.neural_pruning import compare, plan, refit
@@ -123,10 +123,27 @@ class NeuralPruningTests(unittest.TestCase):
         self.assertEqual(compare(W, H)[1].oracle.deleted, (0,))
         self.assertEqual(refit(W, H, [1])[1], Rational(1, 4))
 
+    def test_fraction_with_non_native_components(self):
+        # Like a bounded integer provider, but with no NumPy dependency.
+        class Ratio(int):
+            numerator = Integer(127)
+            denominator = Integer(13)
+
+        q = Fraction(Ratio())
+        self.assertIsInstance(q.numerator, Integer)
+        self.assertIsInstance(q.denominator, Integer)
+        self.assertEqual(refit([[q]], [[1]], [0])[1], Rational(16129, 169))
+        self.assertEqual(refit([[1]], [[q]], [0])[1], Rational(127, 13))
+        native = Fraction(127, 13)
+        for solve in (plan, compare):
+            self.assertEqual(solve([[q, 1]], [[q, 1], [1, 2]]),
+                             solve([[native, 1]], [[native, 1], [1, 2]]))
+
     def test_rejections(self):
         for W, H in (([[0, 0]], eye(2)), ([[1]], eye(2)), ([[1], [2, 3]], eye(2)),
                      ([[1, 1]], [[2, 1], [0, 2]]), ([[1, 1]], diag(1, -1)),
-                     ([[1, 1]], ones(2)), ([[1.0]], [[1]]), ([[1]], [["1"]])):
+                     ([[1, 1]], ones(2)), ([[1.0]], [[1]]), ([[1]], [[1.0]]),
+                     ([[True]], [[1]]), ([[1]], [["1"]])):
             with self.subTest(W=W, H=H):
                 for call, args in ((plan, ()), (compare, ()), (refit, ((),))):
                     with self.assertRaises(ValueError):
